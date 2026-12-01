@@ -36,7 +36,9 @@
                             <div class="card-body py-4">
                                 <div class="row">
                                     @if (choosesEmployee()) {
-                                        <!-- Only on the Employee Leaves list; inside an employee's record the employee is given. -->
+                                        <!-- Only on the Employee Leaves list; inside an employee's record the employee is given.
+                                             The list renders inside the dialog: appended to <body> it would sit
+                                             beneath the dialog, where it cannot be clicked. -->
                                         <div class="col-md-8 mb-5">
                                             <label class="form-label required" for="EmployeeAbsence_EmployeeId">{{ 'Employee' | localize }}</label>
                                             <p-select
@@ -44,7 +46,7 @@
                                                 #employeeIdInput="ngModel"
                                                 name="EmployeeId"
                                                 styleClass="w-100"
-                                                appendTo="body"
+                                                [appendTo]="null"
                                                 [options]="employeeOptions()"
                                                 optionLabel="label"
                                                 optionValue="id"

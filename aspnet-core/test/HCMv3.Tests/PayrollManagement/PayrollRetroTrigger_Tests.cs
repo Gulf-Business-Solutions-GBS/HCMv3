@@ -1,4 +1,6 @@
 using System;
+using HCMv3.PersonnelAdministration.Dto;
+using Abp.Application.Services.Dto;
 using System.Linq;
 using System.Threading.Tasks;
 using Abp.Domain.Repositories;
@@ -223,6 +225,41 @@ public class PayrollRetroTrigger_Tests : AppTestBase
             await repository.UpdateAsync(row);
         });
 
+        EarliestMasterDataChange().ShouldBe(new DateTime(2026, 6, 1));
+    }
+
+    [Fact]
+    public async Task Should_Recalculate_From_The_New_BasicPay_Only_When_It_Closes_The_Previous_One()
+    {
+        // The January record is before the earliest date that may still be recalculated. Re-closing it must neither
+        // refuse the June raise nor pull the recalculation back to January.
+        var previousId = SeedBasicPay(new DateTime(2026, 1, 1));
+        SeedStatus(earliestRetroAccounting: new DateTime(2026, 3, 1));
+
+        await Resolve<IEmployeeBasicPaysAppService>().CreateOrEdit(new CreateOrEditEmployeeBasicPayDto
+        {
+            EmployeeId = _employeeId, StartDate = new DateTime(2026, 6, 1)
+        });
+
+        UsingDbContext(c => c.Set<EmployeeBasicPay>().Single(p => p.Id == previousId).EndDate)
+            .ShouldBe(new DateTime(2026, 5, 31));
+        EarliestMasterDataChange().ShouldBe(new DateTime(2026, 6, 1));
+    }
+
+    [Fact]
+    public async Task Should_Recalculate_From_The_Deleted_BasicPay_Only_When_It_Reopens_The_Previous_One()
+    {
+        var basicPays = Resolve<IEmployeeBasicPaysAppService>();
+        var previousId = SeedBasicPay(new DateTime(2026, 1, 1));
+        SeedStatus(earliestRetroAccounting: new DateTime(2026, 3, 1));
+        var laterId = await basicPays.CreateOrEdit(new CreateOrEditEmployeeBasicPayDto
+        {
+            EmployeeId = _employeeId, StartDate = new DateTime(2026, 6, 1)
+        });
+
+        await basicPays.Delete(new EntityDto(laterId));
+
+        UsingDbContext(c => c.Set<EmployeeBasicPay>().Single(p => p.Id == previousId).EndDate).ShouldBe(OpenEnded);
         EarliestMasterDataChange().ShouldBe(new DateTime(2026, 6, 1));
     }
 

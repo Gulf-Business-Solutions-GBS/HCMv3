@@ -21,4 +21,7 @@ public interface IEmployeeBasicPayDetailsAppService : IApplicationService
     /// arrear nor calculated pay. A small id/name list, so the line dialog does not load the full wage type master.
     /// </summary>
     Task<List<BasicPayWageTypeLookupDto>> GetSelectableWageTypes(GetSelectableBasicPayWageTypesInput input);
+
+    /// <summary>The currency a new line starts with, as in the legacy HRMS; null when it is not set up.</summary>
+    Task<int?> GetDefaultCurrencyId();
 }

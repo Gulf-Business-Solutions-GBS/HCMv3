@@ -4,9 +4,11 @@ using System.Threading.Tasks;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Domain.Repositories;
+using Abp.Extensions;
 using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
+using HCMv3.GeneralMasterInfo.Dto;
 using HCMv3.PersonnelAdministration.Dto;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -22,10 +24,14 @@ namespace HCMv3.PersonnelAdministration;
 public class EmployeeRemunerationsAppService : HCMv3AppServiceBase, IEmployeeRemunerationsAppService
 {
     private readonly IRepository<EmployeeRemuneration> _repository;
+    private readonly IRepository<Employee> _employeeRepository;
 
-    public EmployeeRemunerationsAppService(IRepository<EmployeeRemuneration> repository)
+    public EmployeeRemunerationsAppService(
+        IRepository<EmployeeRemuneration> repository,
+        IRepository<Employee> employeeRepository)
     {
         _repository = repository;
+        _employeeRepository = employeeRepository;
     }
 
     [HttpPost]
@@ -36,7 +42,12 @@ public class EmployeeRemunerationsAppService : HCMv3AppServiceBase, IEmployeeRem
         var query = _repository.GetAll()
             .Include(e => e.Employee)
             .Include(e => e.WageType)
-            .WhereIf(input.EmployeeId.HasValue, e => e.EmployeeId == input.EmployeeId.Value);
+            .WhereIf(input.EmployeeId.HasValue, e => e.EmployeeId == input.EmployeeId.Value)
+            .WhereIf(!input.Filter.IsNullOrWhiteSpace(), e =>
+                e.Employee.Code.Contains(input.Filter) ||
+                e.Employee.FullNameEn.Contains(input.Filter) ||
+                e.Employee.FullNameAr.Contains(input.Filter) ||
+                e.Comments.Contains(input.Filter));
 
         var totalCount = await query.CountAsync();
 
@@ -48,9 +59,40 @@ public class EmployeeRemunerationsAppService : HCMv3AppServiceBase, IEmployeeRem
         return new PagedResultDto<EmployeeRemunerationDto>(totalCount, items.Select(ToDto).ToList());
     }
 
+    /// <summary>
+    /// Every employee, for the form's dropdown when it is opened from the Remuneration list (legacy menu
+    /// Payroll Transaction > Remuneration). Under this screen's own permission.
+    /// </summary>
+    [HttpPost]
+    public async Task<ListResultDto<SimpleLookupDto>> GetEmployeesForLookup(GetEmployeeRemunerationEmployeesInput input)
+    {
+        var filter = input.Filter?.Trim();
+
+        var items = await _employeeRepository.GetAll()
+            .WhereIf(!filter.IsNullOrWhiteSpace(), e =>
+                e.Code.Contains(filter) ||
+                e.FullNameEn.Contains(filter) ||
+                e.FullNameAr.Contains(filter))
+            .OrderBy(e => e.Code.Length)
+            .ThenBy(e => e.Code)
+            .Select(e => new SimpleLookupDto
+            {
+                Id = e.Id,
+                Code = e.Code,
+                NameEn = e.FullNameEn,
+                NameAr = e.FullNameAr
+            })
+            .ToListAsync();
+
+        return new ListResultDto<SimpleLookupDto>(items);
+    }
+
     public async Task<GetEmployeeRemunerationForEditOutput> GetEmployeeRemunerationForEdit(EntityDto input)
     {
-        var entity = await _repository.GetAsync(input.Id);
+        var entity = await _repository.GetAll()
+            .Include(e => e.Employee)
+            .FirstOrDefaultAsync(e => e.Id == input.Id)
+            ?? throw new Abp.Domain.Entities.EntityNotFoundException(typeof(EmployeeRemuneration), input.Id);
 
         return new GetEmployeeRemunerationForEditOutput
         {
@@ -63,7 +105,9 @@ public class EmployeeRemunerationsAppService : HCMv3AppServiceBase, IEmployeeRem
                 PaymentNumber = entity.PaymentNumber,
                 PaymentUnit = entity.PaymentUnit,
                 Comments = entity.Comments
-            }
+            },
+            EmployeeCode = entity.Employee?.Code,
+            EmployeeFullNameEn = entity.Employee?.FullNameEn
         };
     }
 
@@ -107,6 +151,12 @@ public class EmployeeRemunerationsAppService : HCMv3AppServiceBase, IEmployeeRem
 
     private void ValidateEntity(EmployeeRemuneration entity)
     {
+        // Legacy PerformValidations order: Employee, PaymentDate, PaymentNumber. [Required] cannot catch a 0 id.
+        if (entity.EmployeeId <= 0)
+        {
+            throw new UserFriendlyException(L("EmployeeCannotBeBlank"));
+        }
+
         if (entity.PaymentNumber == 0)
         {
             throw new UserFriendlyException(L("PaymentNumberCannotBeZero"));

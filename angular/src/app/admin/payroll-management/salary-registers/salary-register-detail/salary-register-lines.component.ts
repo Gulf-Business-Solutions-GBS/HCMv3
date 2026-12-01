@@ -37,14 +37,14 @@ export class SalaryRegisterLinesComponent extends AppComponentBase {
 
     /**
      * Legacy CustomizeAppearanceController row colours: Net Pay slate grey; earnings and deductions that
-     * impact net pay green and salmon; everything else (time types, provisions, non-net-pay) plain.
+     * impact net pay green and salmon; everything else (time types, provisions, non-net-pay) keeps the standard grid look.
      */
     rowClass(record: SalaryRegisterDetailDto): string {
         if (record.wageTypeCode === NET_PAY_WAGE_TYPE_CODE) {
             return 'sr-line-net-pay';
         }
         if (record.dontImpactNetPay) {
-            return 'sr-line-plain';
+            return '';
         }
         if (record.billingType === BillingType.Earning) {
             return 'sr-line-earning';
@@ -52,7 +52,7 @@ export class SalaryRegisterLinesComponent extends AppComponentBase {
         if (record.billingType === BillingType.Deduction) {
             return 'sr-line-deduction';
         }
-        return 'sr-line-plain';
+        return '';
     }
 
     // No getRecords() in ngOnInit: the PrimeNG table's (onLazyLoad) triggers the first load.

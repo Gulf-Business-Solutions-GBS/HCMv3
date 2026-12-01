@@ -8,7 +8,7 @@ import { DateTime } from 'luxon';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 
 /**
- * A basic pay's own fields, shared by the Create/Edit modal and the basic pay detail view.
+ * A basic pay's own fields, shown at the top of the Create/Edit popup.
  * Laid out as in the legacy HRMS: Effective Date | Pay Type, then Total Amount | Pay Interval.
  * End Date and Employee Action are hidden there, so they are not shown here either (their values are kept).
  *
@@ -24,7 +24,7 @@ import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 export class EmployeeBasicPayFormComponent extends AppComponentBase {
     readonly record = model.required<CreateOrEditEmployeeBasicPayDto>();
     readonly readOnly = input<boolean>(false);
-    /** Sum of the Basic Pay Detail lines; read-only, as in the legacy HRMS. Blank for a new basic pay. */
+    /** Sum of the Basic Pay Detail lines; read-only, as in the legacy HRMS. */
     readonly totalAmount = input<number | undefined>(undefined);
 
     readonly payTypes = [

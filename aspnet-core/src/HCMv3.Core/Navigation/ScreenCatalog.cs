@@ -256,6 +256,7 @@ public static class ScreenCatalog
         new("app.admin.employee-overtimes", "SPA019","PersonnelAdministration", "EmployeeOvertimes", "/app/admin/employee-overtimes", "Pages.PersonnelAdministration.EmployeeOvertimes"),
         new("app.admin.employee-tickets", "SPA022", "PersonnelAdministration", "EmployeeTickets", "/app/admin/employee-tickets", "Pages.PersonnelAdministration.EmployeeTickets"),
         new("app.admin.employee-tkt-adjustments", "SPA024", "PersonnelAdministration", "EmployeeTktAdjustments", "/app/admin/employee-tkt-adjustments", "Pages.PersonnelAdministration.EmployeeTktAdjustments"),
+        new("app.admin.employee-remunerations", "SPA025", "PersonnelAdministration", "Remuneration", "/app/admin/employee-remunerations", "Pages.PersonnelAdministration.EmployeeRemunerations"),
         new("app.admin.employee-loan-exemptions", "SPA005", "PersonnelAdministration", "EmployeeLoanExemptions", "/app/admin/employee-loan-exemptions", "Pages.PersonnelAdministration.EmployeeLoanExemptions"),
         new("app.admin.employee-loan-recoveries", "SPA006", "PersonnelAdministration", "EmployeeLoanRecoveries", "/app/admin/employee-loan-recoveries", "Pages.PersonnelAdministration.EmployeeLoanRecoveries"),
         new("app.admin.announcements", "SPA009", "PersonnelAdministration", "Announcements", "/app/admin/announcements", "Pages.PersonnelAdministration.News"),

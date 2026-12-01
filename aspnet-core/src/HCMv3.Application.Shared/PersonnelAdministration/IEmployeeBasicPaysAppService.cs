@@ -11,7 +11,7 @@ public interface IEmployeeBasicPaysAppService : IApplicationService
 
     Task<GetEmployeeBasicPayForEditOutput> GetEmployeeBasicPayForEdit(EntityDto input);
 
-    /// <summary>Saves the basic pay and returns its id.</summary>
+    /// <summary>Saves the basic pay, with its detail lines when they are given, and returns its id.</summary>
     Task<int> CreateOrEdit(CreateOrEditEmployeeBasicPayDto input);
 
     Task Delete(EntityDto input);

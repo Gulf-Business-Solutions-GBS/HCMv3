@@ -8,36 +8,128 @@
     aria-labelledby="createOrEditModal"
     aria-hidden="true"
     [config]="{ backdrop: 'static', keyboard: !saving() }">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-xl">
         <div class="modal-content">
             @if (active()) {
                 <form #recordForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
                     <div class="modal-header">
                         <h4 class="modal-title">
-                            @if (record().id) {
-                                <span>{{ 'Edit' | localize }}</span>
-                            } @else {
+                            @if (isNew()) {
                                 <span>{{ 'CreateNew' | localize }}</span>
+                            } @else if (readOnly()) {
+                                <span>{{ 'BasicPay' | localize }}</span>
+                            } @else {
+                                <span>{{ 'Edit' | localize }}</span>
                             }
                         </h4>
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
-                        <employeeBasicPayForm [(record)]="record" />
+                        <employeeBasicPayForm [(record)]="record" [totalAmount]="totalAmount()" [readOnly]="readOnly()" />
+
+                        @if (showLines()) {
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <h5 class="mb-0">{{ 'BasicPayDetail' | localize }}</h5>
+                                @if (canAddLines && !readOnly()) {
+                                    <button type="button" class="btn btn-light-primary btn-sm" (click)="addLine()">
+                                        <i class="fa fa-plus"></i>
+                                        {{ 'Add' | localize }}
+                                    </button>
+                                }
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th style="min-width: 220px">{{ 'WageType' | localize }} *</th>
+                                            <th style="min-width: 140px">{{ 'Amount' | localize }} *</th>
+                                            <th style="min-width: 180px">{{ 'Currency' | localize }} *</th>
+                                            <th style="width: 60px"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @for (line of lines(); track line.key) {
+                                            <tr>
+                                                <td>
+                                                    <select
+                                                        class="form-select"
+                                                        [name]="'LineWageType_' + line.key"
+                                                        [attr.aria-label]="'WageType' | localize"
+                                                        [ngModel]="line.wageTypeId"
+                                                        (ngModelChange)="updateLine(line.key, { wageTypeId: $event })"
+                                                        [disabled]="!canEditLine(line)"
+                                                        required>
+                                                        <option [ngValue]="undefined"></option>
+                                                        @for (type of wageTypes(); track type.id) {
+                                                            <option [ngValue]="type.id">{{ type.nameEn }}</option>
+                                                        }
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <input
+                                                        class="form-control"
+                                                        type="number"
+                                                        step="any"
+                                                        [name]="'LineAmount_' + line.key"
+                                                        [attr.aria-label]="'Amount' | localize"
+                                                        [ngModel]="line.amount"
+                                                        (ngModelChange)="updateLine(line.key, { amount: $event })"
+                                                        [disabled]="!canEditLine(line)"
+                                                        required />
+                                                </td>
+                                                <td>
+                                                    <select
+                                                        class="form-select"
+                                                        [name]="'LineCurrency_' + line.key"
+                                                        [attr.aria-label]="'Currency' | localize"
+                                                        [ngModel]="line.currencyId"
+                                                        (ngModelChange)="updateLine(line.key, { currencyId: $event })"
+                                                        [disabled]="!canEditLine(line)"
+                                                        required>
+                                                        <option [ngValue]="undefined"></option>
+                                                        @for (currency of currencies(); track currency.id) {
+                                                            <option [ngValue]="currency.id">{{ currency.nameEn }}</option>
+                                                        }
+                                                    </select>
+                                                </td>
+                                                <td class="text-end">
+                                                    @if (canRemoveLine(line)) {
+                                                        <button
+                                                            type="button"
+                                                            class="btn btn-icon btn-sm btn-light-danger"
+                                                            [title]="'Delete' | localize"
+                                                            [attr.aria-label]="'Delete' | localize"
+                                                            (click)="removeLine(line.key)">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    }
+                                                </td>
+                                            </tr>
+                                        } @empty {
+                                            <tr>
+                                                <td colspan="4" class="text-center text-muted">{{ 'NoData' | localize }}</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
                     </div>
                     <div class="modal-footer">
                         <button [disabled]="saving()" type="button" class="btn btn-light-primary fw-bold" (click)="close()">
-                            {{ 'Cancel' | localize }}
+                            {{ (readOnly() ? 'Close' : 'Cancel') | localize }}
                         </button>
-                        <button
-                            type="submit"
-                            class="btn btn-primary fw-bold"
-                            [disabled]="!recordForm.form.valid"
-                            [buttonBusy]="saving()"
-                            [busyText]="l('SavingWithThreeDot')">
-                            <i class="fa fa-save"></i>
-                            <span>{{ 'Save' | localize }}</span>
-                        </button>
+                        @if (!readOnly()) {
+                            <button
+                                type="submit"
+                                class="btn btn-primary fw-bold"
+                                [disabled]="!recordForm.form.valid || saving()"
+                                [buttonBusy]="saving()"
+                                [busyText]="l('SavingWithThreeDot')">
+                                <i class="fa fa-save"></i>
+                                <span>{{ 'Save' | localize }}</span>
+                            </button>
+                        }
                     </div>
                 </form>
             }

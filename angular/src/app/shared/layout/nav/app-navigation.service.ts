@@ -2420,6 +2420,14 @@ export class AppNavigationService {
                         'flaticon-alarm',
                         '/app/admin/overtime-batches'
                     ),
+                    // Every employee's remuneration (legacy Payroll Transaction > "Remuneration"); also on each
+                    // employee's Remunerations tab.
+                    new AppMenuItem(
+                        'Remuneration',
+                        'Pages.PersonnelAdministration.EmployeeRemunerations',
+                        'flaticon-coins',
+                        '/app/admin/employee-remunerations'
+                    ),
                     // Every employee's funds (legacy Personnel Administration "Fund"); also on each employee's
                     // Funds tab. A fund's details and exemptions are tabs on the fund itself, so they have no menu
                     // entries of their own.

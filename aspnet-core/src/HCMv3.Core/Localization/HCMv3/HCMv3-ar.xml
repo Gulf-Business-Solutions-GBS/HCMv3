@@ -2254,6 +2254,7 @@
     <text name="EmployeePayments">مدفوعات الموظف</text>
     <text name="EmployeeRecurringPayments">المدفوعات المتكررة للموظف</text>
     <text name="EmployeeRemunerations">مكافآت الموظف</text>
+    <text name="Remuneration">المكافآت</text>
     <text name="EmployeeRewards">حوافز الموظف</text>
     <text name="EmployeeCostDistributions">توزيع تكاليف الموظف</text>
     <text name="EmployeeAccountAssignments">تخصيص حسابات الموظف</text>

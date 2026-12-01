@@ -200,4 +200,101 @@ public class EmployeeRemunerationsAppService_Tests : AppTestBase
         //Assert
         (await _appService.GetAll(new GetAllEmployeeRemunerationsInput { EmployeeId = employee.Id })).TotalCount.ShouldBe(0);
     }
+
+    [Fact]
+    public async Task Should_List_All_Employees_And_Filter_By_Code_Or_Comments()
+    {
+        //Arrange
+        var first = CreateTestEmployee("ER700");
+        var second = CreateTestEmployee("ER701");
+        foreach (var employee in new[] { first, second })
+        {
+            await _appService.CreateOrEdit(new CreateOrEditEmployeeRemunerationDto
+            {
+                EmployeeId = employee.Id,
+                PaymentDate = new DateTime(2024, 3, 15),
+                PaymentNumber = 1,
+                PaymentUnit = PaymentUnit.Days,
+                Comments = "note-" + employee.Code
+            });
+        }
+
+        //Act
+        var all = await _appService.GetAll(new GetAllEmployeeRemunerationsInput { Filter = "ER70" });
+        var byCode = await _appService.GetAll(new GetAllEmployeeRemunerationsInput { Filter = "ER700" });
+        var byComment = await _appService.GetAll(new GetAllEmployeeRemunerationsInput { Filter = "note-ER701" });
+
+        //Assert
+        all.TotalCount.ShouldBe(2);
+        byCode.Items.ShouldHaveSingleItem().EmployeeId.ShouldBe(first.Id);
+        byComment.Items.ShouldHaveSingleItem().EmployeeId.ShouldBe(second.Id);
+    }
+
+    [Fact]
+    public async Task Should_Filter_Employees_For_Lookup()
+    {
+        //Arrange
+        var employee = CreateTestEmployee("ER800");
+        CreateTestEmployee("ER801");
+
+        //Act
+        var result = await _appService.GetEmployeesForLookup(new GetEmployeeRemunerationEmployeesInput { Filter = " ER800 " });
+
+        //Assert
+        var item = result.Items.ShouldHaveSingleItem();
+        item.Id.ShouldBe(employee.Id);
+        item.Code.ShouldBe("ER800");
+    }
+
+    [Fact]
+    public async Task Should_Return_The_Employee_For_Edit()
+    {
+        //Arrange
+        var employee = CreateTestEmployee("ER900");
+        await _appService.CreateOrEdit(new CreateOrEditEmployeeRemunerationDto
+        {
+            EmployeeId = employee.Id,
+            PaymentDate = new DateTime(2024, 3, 15),
+            PaymentNumber = 1,
+            PaymentUnit = PaymentUnit.Days
+        });
+        var id = (await _appService.GetAll(new GetAllEmployeeRemunerationsInput { EmployeeId = employee.Id })).Items[0].Id;
+
+        //Act
+        var output = await _appService.GetEmployeeRemunerationForEdit(new Abp.Application.Services.Dto.EntityDto(id));
+
+        //Assert
+        output.EmployeeCode.ShouldBe("ER900");
+        output.EmployeeFullNameEn.ShouldBe(employee.FullNameEn);
+    }
+
+    [Fact]
+    public async Task Should_Throw_When_Employee_Is_Not_Chosen()
+    {
+        //Act
+        var ex = await Assert.ThrowsAsync<UserFriendlyException>(async () =>
+            await _appService.CreateOrEdit(new CreateOrEditEmployeeRemunerationDto
+            {
+                PaymentDate = new DateTime(2024, 3, 15),
+                PaymentNumber = 1,
+                PaymentUnit = PaymentUnit.Days
+            }));
+
+        //Assert
+        ex.Message.ShouldBe("Employee cannot be blank.");
+    }
+
+    [Fact]
+    public void Should_Register_The_Remuneration_Screen_With_A_Unique_Code_And_Permission()
+    {
+        //Act
+        var screen = System.Linq.Enumerable.Single(HCMv3.Navigation.ScreenCatalog.All,
+            s => s.Route == "/app/admin/employee-remunerations");
+
+        //Assert
+        System.Linq.Enumerable.Count(HCMv3.Navigation.ScreenCatalog.All, s => s.Code == screen.Code).ShouldBe(1);
+        Resolve<Abp.Authorization.IPermissionManager>()
+            .GetPermissionOrNull(HCMv3.Authorization.AppPermissions.Pages_PersonnelAdministration_EmployeeRemunerations)
+            .ShouldNotBeNull();
+    }
 }

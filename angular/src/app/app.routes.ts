@@ -3012,6 +3012,14 @@ export const appRoutes: Routes = [
                         data: { permission: 'Pages.PersonnelAdministration.EmployeeOvertimes' },
                     },
                     {
+                        path: 'employee-remunerations',
+                        loadComponent: () =>
+                            import('./admin/personnel-administration/employee-remunerations-list/employee-remunerations-list.component').then(
+                                (m) => m.EmployeeRemunerationsListComponent
+                            ),
+                        data: { permission: 'Pages.PersonnelAdministration.EmployeeRemunerations' },
+                    },
+                    {
                         path: 'employee-tickets',
                         loadComponent: () =>
                             import('./admin/personnel-administration/employee-tickets-list/employee-tickets-list.component').then(

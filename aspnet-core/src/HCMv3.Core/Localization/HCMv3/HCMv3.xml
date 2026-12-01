@@ -2278,6 +2278,7 @@
     <text name="EmployeePayments">Employee Payments</text>
     <text name="EmployeeRecurringPayments">Employee Recurring Payments</text>
     <text name="EmployeeRemunerations">Employee Remunerations</text>
+    <text name="Remuneration">Remuneration</text>
     <text name="EmployeeRewards">Employee Rewards</text>
     <text name="EmployeeCostDistributions">Employee Cost Distributions</text>
     <text name="EmployeeAccountAssignments">Employee Account Assignments</text>

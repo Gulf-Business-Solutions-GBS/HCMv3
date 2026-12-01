@@ -10,6 +10,7 @@ using Abp.Extensions;
 using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
+using HCMv3.GeneralMasterInfo.Services;
 using HCMv3.PayrollManagement;
 using HCMv3.PersonnelAdministration.Dto;
 using Microsoft.AspNetCore.Mvc;
@@ -30,15 +31,23 @@ public class EmployeeBasicPayDetailsAppService : HCMv3AppServiceBase, IEmployeeB
     private readonly IRepository<EmployeeBasicPayDetail> _repository;
     private readonly IRepository<EmployeeBasicPay> _basicPayRepository;
     private readonly IRepository<WageType> _wageTypeRepository;
+    private readonly ICurrencyService _currencyService;
 
     public EmployeeBasicPayDetailsAppService(
         IRepository<EmployeeBasicPayDetail> repository,
         IRepository<EmployeeBasicPay> basicPayRepository,
-        IRepository<WageType> wageTypeRepository)
+        IRepository<WageType> wageTypeRepository,
+        ICurrencyService currencyService)
     {
         _repository = repository;
         _basicPayRepository = basicPayRepository;
         _wageTypeRepository = wageTypeRepository;
+        _currencyService = currencyService;
+    }
+
+    public async Task<int?> GetDefaultCurrencyId()
+    {
+        return (await _currencyService.GetDefaultCurrencyAsync())?.Id;
     }
 
     [HttpPost]

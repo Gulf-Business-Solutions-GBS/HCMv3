@@ -1,8 +1,14 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Abp.Application.Services.Dto;
+using Abp.Authorization;
+using Abp.Domain.Entities;
+using Abp.MultiTenancy;
 using Abp.UI;
+using HCMv3.Authorization;
+using HCMv3.Authorization.Users;
 using HCMv3.GeneralMasterInfo;
 using HCMv3.PayrollManagement;
 using HCMv3.PersonnelAdministration;
@@ -206,6 +212,212 @@ public class EmployeeBasicPaysAppService_Tests : AppTestBase
         records.Count.ShouldBe(1);
         records[0].EndDate.ShouldBe(new DateTime(9999, 12, 31));
     }
+
+    // ------------------------------------------------------------------ header and lines saved together
+
+    [Fact]
+    public async Task Should_Create_BasicPay_With_Its_Lines_In_One_Save()
+    {
+        var employee = CreateTestEmployee("BPL100");
+        var basic = CreateWageType("BPL100A");
+        var housing = CreateWageType("BPL100B");
+        var currency = CreateCurrency("BPL100C");
+
+        var id = await SaveAsync(employee.Id, null, Line(basic, currency, 400), Line(housing, currency, 150.25));
+
+        var lines = await GetLinesAsync(id);
+        lines.Select(l => l.WageTypeId).ShouldBe(new[] { basic, housing }, ignoreOrder: true);
+        lines.Single(l => l.WageTypeId == basic).WageTypeName.ShouldBe("BPL100A");
+        (await GetPeriodsAsync(employee.Id)).Single().Amount.ShouldBe(550.25);
+    }
+
+    [Fact]
+    public async Task Should_Add_Change_And_Remove_Lines_In_One_Save()
+    {
+        var employee = CreateTestEmployee("BPL200");
+        var basic = CreateWageType("BPL200A");
+        var housing = CreateWageType("BPL200B");
+        var transport = CreateWageType("BPL200C");
+        var currency = CreateCurrency("BPL200D");
+        var id = await SaveAsync(employee.Id, null, Line(basic, currency, 400), Line(housing, currency, 100));
+        var kept = (await GetLinesAsync(id)).Single(l => l.WageTypeId == basic);
+
+        kept.Amount = 450;
+        await SaveAsync(employee.Id, id, kept, Line(transport, currency, 50));
+
+        var lines = await GetLinesAsync(id);
+        lines.Count.ShouldBe(2);
+        lines.Single(l => l.Id == kept.Id).Amount.ShouldBe(450);
+        lines.ShouldContain(l => l.WageTypeId == transport);
+        lines.ShouldNotContain(l => l.WageTypeId == housing);
+        (await GetPeriodsAsync(employee.Id)).Single().Amount.ShouldBe(500);
+    }
+
+    [Fact]
+    public async Task Should_Leave_Lines_Alone_When_None_Are_Sent()
+    {
+        var employee = CreateTestEmployee("BPL300");
+        var id = await SaveAsync(employee.Id, null, Line(CreateWageType("BPL300A"), CreateCurrency("BPL300B"), 400));
+
+        await SaveAsync(employee.Id, id, (EmployeeBasicPayLineDto[])null);
+
+        (await GetLinesAsync(id)).Single().Amount.ShouldBe(400);
+        (await GetPeriodsAsync(employee.Id)).Single().Amount.ShouldBe(400);
+    }
+
+    [Fact]
+    public async Task Should_Keep_Hidden_Dependant_Values_When_A_Line_Is_Changed()
+    {
+        var employee = CreateTestEmployee("BPL350");
+        var id = await SaveAsync(employee.Id, null, Line(CreateWageType("BPL350A"), CreateCurrency("BPL350B"), 400));
+        var line = (await GetLinesAsync(id)).Single();
+        UsingDbContext(context => context.Set<EmployeeBasicPayDetail>().Single(d => d.Id == line.Id).DependantNumber = 25);
+
+        line.Amount = 500;
+        await SaveAsync(employee.Id, id, line);
+
+        UsingDbContext(context =>
+            context.Set<EmployeeBasicPayDetail>().Single(d => d.Id == line.Id).DependantNumber.ShouldBe(25));
+    }
+
+    [Fact]
+    public async Task Should_Reject_Two_Lines_With_The_Same_WageType()
+    {
+        var employee = CreateTestEmployee("BPL400");
+        var basic = CreateWageType("BPL400A");
+        var currency = CreateCurrency("BPL400B");
+
+        await Should.ThrowAsync<UserFriendlyException>(() =>
+            SaveAsync(employee.Id, null, Line(basic, currency, 400), Line(basic, currency, 100)));
+
+        (await GetPeriodsAsync(employee.Id)).ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task Should_Allow_Two_Lines_To_Swap_WageTypes()
+    {
+        var employee = CreateTestEmployee("BPL500");
+        var basic = CreateWageType("BPL500A");
+        var housing = CreateWageType("BPL500B");
+        var currency = CreateCurrency("BPL500C");
+        var id = await SaveAsync(employee.Id, null, Line(basic, currency, 400), Line(housing, currency, 100));
+        var lines = await GetLinesAsync(id);
+        var first = lines.Single(l => l.WageTypeId == basic);
+        var second = lines.Single(l => l.WageTypeId == housing);
+
+        first.WageTypeId = housing;
+        second.WageTypeId = basic;
+        await SaveAsync(employee.Id, id, first, second);
+
+        var saved = await GetLinesAsync(id);
+        saved.Single(l => l.Id == first.Id).WageTypeId.ShouldBe(housing);
+        saved.Single(l => l.Id == second.Id).WageTypeId.ShouldBe(basic);
+    }
+
+    [Fact]
+    public async Task Should_Reject_A_New_Line_Without_An_Amount()
+    {
+        var employee = CreateTestEmployee("BPL600");
+        var line = Line(CreateWageType("BPL600A"), CreateCurrency("BPL600B"), 0);
+
+        await Should.ThrowAsync<UserFriendlyException>(() => SaveAsync(employee.Id, null, line));
+    }
+
+    [Fact]
+    public async Task Should_Not_Change_A_Line_Of_Another_BasicPay()
+    {
+        var employee = CreateTestEmployee("BPL700");
+        var other = CreateTestEmployee("BPL701");
+        var basic = CreateWageType("BPL700A");
+        var currency = CreateCurrency("BPL700B");
+        var id = await SaveAsync(employee.Id, null, Line(basic, currency, 400));
+        var foreignLine = (await GetLinesAsync(await SaveAsync(other.Id, null, Line(basic, currency, 900)))).Single();
+
+        foreignLine.Amount = 1;
+        await Should.ThrowAsync<EntityNotFoundException>(() => SaveAsync(employee.Id, id, foreignLine));
+    }
+
+    [Fact]
+    public async Task Should_Hide_And_Protect_Lines_Without_The_Detail_Permissions()
+    {
+        var employee = CreateTestEmployee("BPL800");
+        var id = await SaveAsync(employee.Id, null, Line(CreateWageType("BPL800A"), CreateCurrency("BPL800B"), 400));
+        var line = (await GetLinesAsync(id)).Single();
+        await LoginAsUserWithAsync(
+            AppPermissions.Pages_PersonnelAdministration_EmployeeBasicPays,
+            AppPermissions.Pages_PersonnelAdministration_EmployeeBasicPays_Edit);
+
+        (await GetLinesAsync(id)).ShouldBeNull();
+        line.Amount = 900;
+        await Should.ThrowAsync<AbpAuthorizationException>(() => SaveAsync(employee.Id, id, line));
+        await Should.ThrowAsync<AbpAuthorizationException>(() => SaveAsync(employee.Id, id));
+    }
+
+    private async Task LoginAsUserWithAsync(params string[] permissions)
+    {
+        var userName = "bp" + Guid.NewGuid().ToString("N").Substring(0, 8);
+        var user = new User
+        {
+            TenantId = AbpSession.TenantId,
+            UserName = userName,
+            Name = "Limited",
+            Surname = "User",
+            EmailAddress = userName + "@example.com",
+            IsEmailConfirmed = true,
+            Password = "AM4OLBpptxBYmM79lGOX9egzZk3vIQU3d/gFCJzaBjAPXzYIK3tQ2N7X4fcrHtElTw=="
+        };
+        user.SetNormalizedNames();
+        UsingDbContext(context => context.Users.Add(user));
+
+        await WithUnitOfWorkAsync(async () =>
+        {
+            var userManager = Resolve<UserManager>();
+            var saved = await userManager.GetUserByIdAsync(user.Id);
+            foreach (var permission in permissions)
+            {
+                await userManager.GrantPermissionAsync(saved, Resolve<IPermissionManager>().GetPermission(permission));
+            }
+        });
+
+        LoginAsTenant(AbpTenantBase.DefaultTenantName, userName);
+    }
+
+    private int CreateWageType(string code)
+    {
+        WageType wageType = null;
+        UsingDbContext(context => wageType = context.Set<WageType>().Add(new WageType
+        {
+            TenantId = AbpSession.TenantId ?? 1, Code = code, NameEn = code, NameAr = code
+        }).Entity);
+        return wageType.Id;
+    }
+
+    private int CreateCurrency(string code)
+    {
+        Currency currency = null;
+        UsingDbContext(context => currency = context.Set<Currency>().Add(new Currency
+        {
+            TenantId = AbpSession.TenantId ?? 1, Code = code, NameEn = code, NameAr = code
+        }).Entity);
+        return currency.Id;
+    }
+
+    private static EmployeeBasicPayLineDto Line(int wageTypeId, int currencyId, double amount) =>
+        new() { WageTypeId = wageTypeId, CurrencyId = currencyId, Amount = amount };
+
+    private Task<int> SaveAsync(int employeeId, int? id, params EmployeeBasicPayLineDto[] lines) =>
+        _appService.CreateOrEdit(new CreateOrEditEmployeeBasicPayDto
+        {
+            Id = id,
+            EmployeeId = employeeId,
+            StartDate = new DateTime(2024, 1, 1),
+            PayType = PayType.Regular,
+            PayInterval = PayInterval.Monthly,
+            Details = lines?.ToList()
+        });
+
+    private async Task<List<EmployeeBasicPayLineDto>> GetLinesAsync(int id) =>
+        (await _appService.GetEmployeeBasicPayForEdit(new EntityDto(id))).EmployeeBasicPay.Details;
 
     private Task<int> CreateAsync(int employeeId, DateTime effectiveDate)
     {

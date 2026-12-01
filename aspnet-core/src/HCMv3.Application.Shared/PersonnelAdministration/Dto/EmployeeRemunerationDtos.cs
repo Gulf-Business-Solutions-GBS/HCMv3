@@ -41,11 +41,25 @@ public class CreateOrEditEmployeeRemunerationDto
 public class GetEmployeeRemunerationForEditOutput
 {
     public CreateOrEditEmployeeRemunerationDto EmployeeRemuneration { get; set; }
+
+    /// <summary>The record's employee, shown on the form when it is opened from the Remuneration list.</summary>
+    public string EmployeeCode { get; set; }
+
+    public string EmployeeFullNameEn { get; set; }
+}
+
+public class GetEmployeeRemunerationEmployeesInput
+{
+    /// <summary>Optional text matched against the employee's code and English and Arabic names.</summary>
+    public string Filter { get; set; }
 }
 
 public class GetAllEmployeeRemunerationsInput : PagedAndSortedResultRequestDto, IShouldNormalize
 {
     public int? EmployeeId { get; set; }
+
+    /// <summary>Optional text matched against employee code / names and the comments.</summary>
+    public string Filter { get; set; }
 
     public void Normalize()
     {

@@ -251,6 +251,11 @@ export class CreateOrEditEmployeeAbsenceModalComponent extends AppComponentBase 
         }
 
         this._service.getLeaveTypesForEmployee(employeeId).subscribe((result) => {
+            // Another employee was picked while this was on its way: its answer is the one to show.
+            if (this.record().employeeId !== employeeId) {
+                return;
+            }
+
             const items = result.items ?? [];
             const currentId = this.record().absenceTypeId;
             const current = this.absenceTypes().find((t) => t.id === currentId);
@@ -345,9 +350,12 @@ export class CreateOrEditEmployeeAbsenceModalComponent extends AppComponentBase 
         return true;
     }
 
+    /**
+     * Legacy's Employee setter (lines 48-56) only refreshes which leave types are offered; a leave type already
+     * chosen stays, and the save refuses it if it does not suit the new employee.
+     */
     onEmployeeChanged(employeeId: number | undefined): void {
         this.updateField('employeeId', employeeId);
-        this.updateField('absenceTypeId', undefined as any);
         this.loadLeaveTypes(employeeId);
     }
 

@@ -1,10 +1,13 @@
-import { Component, inject, output, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, output, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     CreateOrEditEmployeeRemunerationDto,
     EmployeeRemunerationsServiceProxy,
+    GetEmployeeRemunerationEmployeesInput,
     PaymentUnit,
+    SimpleLookupDto,
 } from '@shared/service-proxies/service-proxies';
+import { SelectModule } from 'primeng/select';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
 import { AppBsModalDirective } from '@shared/common/appBsModal/app-bs-modal.directive';
@@ -25,6 +28,7 @@ import { DateInputDirective } from '@shared/common/dates/date-input.directive';
         ValidationMessagesComponent,
         ButtonBusyDirective,
         LocalizePipe,
+        SelectModule,
     ],
 })
 export class CreateOrEditEmployeeRemunerationModalComponent extends AppComponentBase {
@@ -42,8 +46,32 @@ export class CreateOrEditEmployeeRemunerationModalComponent extends AppComponent
         { value: PaymentUnit.Hours, name: 'Hours' },
     ];
 
-    show(employeeId: number, id?: number): void {
+    /**
+     * True when opened from the Remuneration list (no employee given): the employee is chosen here, as on
+     * legacy's own Remuneration screen. False inside an employee's record, where the employee is fixed.
+     */
+    readonly choosesEmployee = signal<boolean>(false);
+
+    readonly employees = signal<SimpleLookupDto[]>([]);
+
+    /** The dropdown's entries, "code - name" (legacy CodeWithFullNameEn). */
+    readonly employeeOptions = computed(() =>
+        this.employees().map((e) => ({ id: e.id, label: `${e.code} - ${e.nameEn}` }))
+    );
+
+    /** The record's employee as loaded for edit; always offered in the dropdown. */
+    readonly currentEmployee = signal<SimpleLookupDto | undefined>(undefined);
+
+    show(employeeId: number | undefined, id?: number): void {
+        this.choosesEmployee.set(!employeeId);
+        this.currentEmployee.set(undefined);
         this.active.set(true);
+
+        if (this.choosesEmployee()) {
+            this._service
+                .getEmployeesForLookup(new GetEmployeeRemunerationEmployeesInput({ filter: undefined }))
+                .subscribe((result) => this.employees.set(this.withCurrentEmployee(result.items)));
+        }
 
         if (!id) {
             const record = new CreateOrEditEmployeeRemunerationDto();
@@ -57,13 +85,35 @@ export class CreateOrEditEmployeeRemunerationModalComponent extends AppComponent
         } else {
             this._service.getEmployeeRemunerationForEdit(id).subscribe((result) => {
                 this.record.set(result.employeeRemuneration);
+                this.currentEmployee.set(
+                    new SimpleLookupDto({
+                        id: result.employeeRemuneration.employeeId,
+                        code: result.employeeCode,
+                        nameEn: result.employeeFullNameEn,
+                        nameAr: undefined,
+                    })
+                );
+                this.employees.set(this.withCurrentEmployee(this.employees()));
                 this.modal().show();
             });
         }
     }
 
+    /** The record's own employee stays selectable even if the lookup has not come back yet. */
+    private withCurrentEmployee(items: SimpleLookupDto[]): SimpleLookupDto[] {
+        const current = this.currentEmployee();
+        if (!current || items.some((e) => e.id === current.id)) {
+            return items;
+        }
+        return [current, ...items];
+    }
+
     onShown(): void {
-        document.getElementById('EmployeeRemuneration_PaymentDate')?.focus();
+        document
+            .getElementById(
+                this.choosesEmployee() ? 'EmployeeRemuneration_EmployeeId' : 'EmployeeRemuneration_PaymentDate'
+            )
+            ?.focus();
     }
 
     save(): void {

@@ -26,6 +26,31 @@
                         <!-- LHRMS EmployeeRemuneration_DetailView order: (Employee), PaymentDate, PaymentUnit,
                              PaymentNumber, Comments. Inside an employee's record the employee is fixed. WageType is
                              hidden in LHRMS; an existing value is kept unchanged on save. -->
+                        @if (choosesEmployee()) {
+                            <div class="row">
+                                <div class="col-md-6 mb-5">
+                                    <label class="form-label required" for="EmployeeRemuneration_EmployeeId">{{ 'Employee' | localize }}</label>
+                                    <p-select
+                                        inputId="EmployeeRemuneration_EmployeeId"
+                                        #employeeIdInput="ngModel"
+                                        name="EmployeeId"
+                                        styleClass="w-100"
+                                        [appendTo]="null"
+                                        [options]="employeeOptions()"
+                                        optionLabel="label"
+                                        optionValue="id"
+                                        [filter]="true"
+                                        filterBy="label"
+                                        [showClear]="true"
+                                        [virtualScroll]="true"
+                                        [virtualScrollItemSize]="38"
+                                        [ngModel]="record().employeeId"
+                                        (ngModelChange)="updateField('employeeId', $event)"
+                                        required />
+                                    <validation-messages [formCtrl]="employeeIdInput" />
+                                </div>
+                            </div>
+                        }
                         <div class="row">
                             <div class="col-md-6 mb-5">
                                 <label class="form-label required" for="EmployeeRemuneration_PaymentDate">{{ 'PaymentDate' | localize }}</label>

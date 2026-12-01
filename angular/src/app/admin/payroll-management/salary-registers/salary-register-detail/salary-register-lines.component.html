@@ -14,19 +14,19 @@
             [resizableColumns]="primengTableHelper.resizableColumns">
             <ng-template #header>
                 <tr>
-                    <th style="width: 50%; min-width: 240px" pSortableColumn="WageType.PayrollOrder">
+                    <th style="min-width: 180px" pSortableColumn="WageType.PayrollOrder">
                         {{ 'WageTypeId' | localize }}
                         <p-sortIcon field="WageType.PayrollOrder" />
                     </th>
-                    <th style="width: 16%; min-width: 110px" pSortableColumn="rate">
+                    <th style="min-width: 100px" pSortableColumn="rate">
                         {{ 'Rate' | localize }}
                         <p-sortIcon field="rate" />
                     </th>
-                    <th style="width: 17%; min-width: 110px" pSortableColumn="number">
+                    <th style="min-width: 100px" pSortableColumn="number">
                         {{ 'Number' | localize }}
                         <p-sortIcon field="number" />
                     </th>
-                    <th style="width: 17%; min-width: 110px" pSortableColumn="amount">
+                    <th style="min-width: 120px" pSortableColumn="amount">
                         {{ 'Amount' | localize }}
                         <p-sortIcon field="amount" />
                     </th>
@@ -35,10 +35,10 @@
             <ng-template #body let-record="$implicit">
                 <!-- Legacy grid numbers: thousands separator, decimals only when present (up to 6), e.g. 3,542 / 33.246575 / -7. -->
                 <tr [class]="rowClass(record)">
-                    <td>{{ record.wageTypeName }}</td>
-                    <td class="text-end">{{ record.rate | number: '1.0-6' }}</td>
-                    <td class="text-end">{{ record.number | number: '1.0-6' }}</td>
-                    <td class="text-end">{{ record.amount | number: '1.0-6' }}</td>
+                    <td style="min-width: 180px">{{ record.wageTypeName }}</td>
+                    <td style="min-width: 100px">{{ record.rate | number: '1.0-6' }}</td>
+                    <td style="min-width: 100px">{{ record.number | number: '1.0-6' }}</td>
+                    <td style="min-width: 120px">{{ record.amount | number: '1.0-6' }}</td>
                 </tr>
             </ng-template>
         </p-table>
