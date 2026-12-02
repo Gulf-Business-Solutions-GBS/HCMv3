@@ -565,11 +565,13 @@ export class PayrollEngineComponent extends AppComponentBase implements OnInit, 
         const input = new RunPayrollEngineInput({
             payrollRunType: +this.payrollRunType() as PayrollRunType,
             employeeCodes: this.employeeCodes() ? this.employeeCodes() : undefined,
-            payInDate: DateTime.fromISO(this.payInDate()),
+            // Plain "dd/MM/yyyy" text, as legacy passed txtEndDate.Text: a DateTime would carry the browser's
+            // time zone and the server would turn 31/12 into 30/12 when its own zone is behind the browser's.
+            payInDate: this.toEngineDate(this.payInDate()),
             payrollAreaName: this.payrollAreaName(),
             offCyclePaymentDate:
                 this.showOffCyclePaymentDate() && this.offCyclePaymentDate()
-                    ? DateTime.fromISO(this.offCyclePaymentDate())
+                    ? this.toEngineDate(this.offCyclePaymentDate())
                     : undefined,
             offCycleReason: this.isOffCycle() && this.offCycleReason() ? this.offCycleReason() : undefined,
             isSimulation: this.isSimulation(),
@@ -620,6 +622,12 @@ export class PayrollEngineComponent extends AppComponentBase implements OnInit, 
         }
 
         return this.payInDate();
+    }
+
+    /** A date input's "yyyy-MM-dd" as the engine's "dd/MM/yyyy" text (RunPayrollEngineInput.PayrollEngineDateFormat). */
+    private toEngineDate(dateInput: string): string {
+        // Locale pinned to 'en': under Arabic the default locale would write Arabic-Indic digits the server cannot read.
+        return DateTime.fromFormat(dateInput, 'yyyy-MM-dd', { locale: 'en' }).toFormat('dd/MM/yyyy');
     }
 
     private toDateInput(value: DateTime | undefined): string {

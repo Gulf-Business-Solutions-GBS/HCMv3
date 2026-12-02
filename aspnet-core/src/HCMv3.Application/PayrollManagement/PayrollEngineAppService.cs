@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Threading.Tasks;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
@@ -70,8 +71,14 @@ public class PayrollEngineAppService : HCMv3AppServiceBase, IPayrollEngineAppSer
     {
         var isOtherPeriodSimulation = input.IsSimulation && input.SimulationOtherPeriod;
 
+        // Legacy Program.cs lines 196/205: both dates arrive as "dd/MM/yyyy" text and are read with TryParseExact,
+        // so the day is the one the screen showed whatever the server's time zone. Unreadable text leaves the
+        // date empty, which is then refused below as "no pay date" -- legacy's outcome too.
+        var payInDate = ParseEngineDate(input.PayInDate);
+        var offCyclePaymentDate = ParseEngineDate(input.OffCyclePaymentDate);
+
         // Legacy Program.cs lines 218-224. (A simulation of another period gets its date worked out below.)
-        if (!isOtherPeriodSimulation && input.PayInDate == default(DateTime))
+        if (!isOtherPeriodSimulation && payInDate == default(DateTime))
         {
             throw new UserFriendlyException(L("PayrollEnginePayInDateRequired"));
         }
@@ -81,8 +88,6 @@ public class PayrollEngineAppService : HCMv3AppServiceBase, IPayrollEngineAppSer
         {
             throw new UserFriendlyException(L("PayrollEnginePayrollAreaRequired"));
         }
-
-        var payInDate = input.PayInDate;
 
         if (input.IsSimulation)
         {
@@ -139,13 +144,35 @@ public class PayrollEngineAppService : HCMv3AppServiceBase, IPayrollEngineAppSer
                 EmployeeCodes = input.EmployeeCodes,
                 PayInDate = payInDate.Date,
                 PayrollAreaName = input.PayrollAreaName,
-                OffCyclePaymentDate = input.OffCyclePaymentDate?.Date ?? default(DateTime),
+                OffCyclePaymentDate = offCyclePaymentDate,
                 OffCycleReason = input.OffCycleReason,
                 // Legacy args[3]: the screen called SimulationPayrollHelper.Main instead of Program.Main.
                 RegisterTarget = input.IsSimulation ? PayrollRegisterTarget.Simulation : PayrollRegisterTarget.Live
             });
 
         return new RunPayrollEngineOutput { Queued = true };
+    }
+
+    /// <summary>
+    /// Legacy <c>DateTime.TryParseExact(text, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out d)</c>
+    /// (<c>HCM10.PayrollEngine/Program.cs</c> lines 196 and 205): the calendar date as written, with no time and
+    /// no time zone; blank or unreadable text gives <c>default(DateTime)</c>.
+    /// </summary>
+    private static DateTime ParseEngineDate(string text)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return default(DateTime);
+        }
+
+        return DateTime.TryParseExact(
+            text.Trim(),
+            RunPayrollEngineInput.PayrollEngineDateFormat,
+            CultureInfo.InvariantCulture,
+            DateTimeStyles.None,
+            out var date)
+            ? date
+            : default(DateTime);
     }
 
     /// <summary>

@@ -250602,6 +250602,7 @@ export class GetAllPayrollCalendarsInput implements IGetAllPayrollCalendarsInput
     maxResultCount!: number;
     skipCount!: number;
     sorting!: string | undefined;
+    filter!: string | undefined;
     payrollAreaId!: number | undefined;
 
     constructor(data?: IGetAllPayrollCalendarsInput) {
@@ -250618,6 +250619,7 @@ export class GetAllPayrollCalendarsInput implements IGetAllPayrollCalendarsInput
             this.maxResultCount = _data["maxResultCount"];
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
+            this.filter = _data["filter"];
             this.payrollAreaId = _data["payrollAreaId"];
         }
     }
@@ -250634,6 +250636,7 @@ export class GetAllPayrollCalendarsInput implements IGetAllPayrollCalendarsInput
         data["maxResultCount"] = this.maxResultCount;
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
+        data["filter"] = this.filter;
         data["payrollAreaId"] = this.payrollAreaId;
         return data;
     }
@@ -250643,6 +250646,7 @@ export interface IGetAllPayrollCalendarsInput {
     maxResultCount: number;
     skipCount: number;
     sorting: string | undefined;
+    filter: string | undefined;
     payrollAreaId: number | undefined;
 }
 
@@ -353686,9 +353690,9 @@ export interface IRuleRecordTableDto {
 export class RunPayrollEngineInput implements IRunPayrollEngineInput {
     payrollRunType!: PayrollRunType;
     employeeCodes!: string | undefined;
-    payInDate!: DateTime;
+    payInDate!: string;
     payrollAreaName!: string;
-    offCyclePaymentDate!: DateTime | undefined;
+    offCyclePaymentDate!: string | undefined;
     offCycleReason!: string | undefined;
     isSimulation!: boolean;
     simulationOtherPeriod!: boolean;
@@ -353708,9 +353712,9 @@ export class RunPayrollEngineInput implements IRunPayrollEngineInput {
         if (_data) {
             this.payrollRunType = _data["payrollRunType"];
             this.employeeCodes = _data["employeeCodes"];
-            this.payInDate = _data["payInDate"] ? DateTime.fromISO(_data["payInDate"].toString()) : undefined as any;
+            this.payInDate = _data["payInDate"];
             this.payrollAreaName = _data["payrollAreaName"];
-            this.offCyclePaymentDate = _data["offCyclePaymentDate"] ? DateTime.fromISO(_data["offCyclePaymentDate"].toString()) : undefined as any;
+            this.offCyclePaymentDate = _data["offCyclePaymentDate"];
             this.offCycleReason = _data["offCycleReason"];
             this.isSimulation = _data["isSimulation"];
             this.simulationOtherPeriod = _data["simulationOtherPeriod"];
@@ -353730,9 +353734,9 @@ export class RunPayrollEngineInput implements IRunPayrollEngineInput {
         data = typeof data === 'object' ? data : {};
         data["payrollRunType"] = this.payrollRunType;
         data["employeeCodes"] = this.employeeCodes;
-        data["payInDate"] = this.payInDate ? this.payInDate.toString() : undefined as any;
+        data["payInDate"] = this.payInDate;
         data["payrollAreaName"] = this.payrollAreaName;
-        data["offCyclePaymentDate"] = this.offCyclePaymentDate ? this.offCyclePaymentDate.toString() : undefined as any;
+        data["offCyclePaymentDate"] = this.offCyclePaymentDate;
         data["offCycleReason"] = this.offCycleReason;
         data["isSimulation"] = this.isSimulation;
         data["simulationOtherPeriod"] = this.simulationOtherPeriod;
@@ -353745,9 +353749,9 @@ export class RunPayrollEngineInput implements IRunPayrollEngineInput {
 export interface IRunPayrollEngineInput {
     payrollRunType: PayrollRunType;
     employeeCodes: string | undefined;
-    payInDate: DateTime;
+    payInDate: string;
     payrollAreaName: string;
-    offCyclePaymentDate: DateTime | undefined;
+    offCyclePaymentDate: string | undefined;
     offCycleReason: string | undefined;
     isSimulation: boolean;
     simulationOtherPeriod: boolean;

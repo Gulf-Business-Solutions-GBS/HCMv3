@@ -30,7 +30,7 @@
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-md-12 mb-5">
-                                <label class="form-label required" for="PayrollCalendar_PayrollAreaId">{{ 'PayrollAreaId' | localize }}</label>
+                                <label class="form-label required" for="PayrollCalendar_PayrollAreaId">{{ 'PayrollArea' | localize }}</label>
                                 <select
                                     id="PayrollCalendar_PayrollAreaId"
                                     #payrollAreaIdInput="ngModel"
@@ -72,6 +72,7 @@
                                     type="number"
                                     name="PayrollYear"
                                     required
+                                    min="1"
                                     [ngModel]="payrollCalendar().payrollYear"
                                     (ngModelChange)="updateField('payrollYear', $event)" />
                                 <validation-messages [formCtrl]="payrollYearInput" />

@@ -56,7 +56,12 @@ export class CreateOrEditPayrollCalendarModalComponent extends AppComponentBase 
             .subscribe((result) => this.payrollAreas.set(result.items));
 
         if (!payrollCalendarId) {
-            this.payrollCalendar.set(new CreateOrEditPayrollCalendarDto());
+            // Legacy AfterConstruction: Start Date and End Date default to today.
+            const today = DateTime.now().startOf('day');
+            const dto = new CreateOrEditPayrollCalendarDto();
+            dto.startDate = today;
+            dto.endDate = today;
+            this.payrollCalendar.set(dto);
             this.modal().show();
         } else {
             this._payrollCalendarsService.getPayrollCalendarForEdit(payrollCalendarId).subscribe((result) => {

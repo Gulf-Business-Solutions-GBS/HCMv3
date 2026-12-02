@@ -8182,5 +8182,8 @@
     <text name="TicketDependantBirthDateNotFound">Birth date not found for ticket type: {0}.</text>
     <text name="TicketAmountCalculatedOnSave">Calculated from the ticket fare setup; recalculated when you save.</text>
     <text name="WorkbenchView_Tickets">Tickets</text>
+    <text name="PayrollMonthMustBeBetween1And12">Payroll Month must be between 1 and 12.</text>
+    <text name="PayrollYearCannotBeZero">Payroll Year cannot be zero.</text>
+    <text name="PayrollCalendarConflictForPayrollArea">Conflict found with another Payroll Calendar for Payroll Area: {0}</text>
   </texts>
 </localizationDictionary>

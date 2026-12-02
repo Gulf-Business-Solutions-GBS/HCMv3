@@ -14,6 +14,13 @@ namespace HCMv3.PayrollManagement.Dto;
 /// </summary>
 public class RunPayrollEngineInput
 {
+    /// <summary>
+    /// The text format of <see cref="PayInDate"/> and <see cref="OffCyclePaymentDate"/>: legacy's own
+    /// (<c>HCM10.PayrollEngine/Program.cs</c> parses <c>args[2]</c>/<c>args[5]</c> with
+    /// <c>TryParseExact(..., "dd/MM/yyyy", InvariantCulture)</c>).
+    /// </summary>
+    public const string PayrollEngineDateFormat = "dd/MM/yyyy";
+
     /// <summary>Legacy <c>args[0]</c>: "O" =&gt; OffCycle, anything else =&gt; Regular.</summary>
     public PayrollRunType PayrollRunType { get; set; }
 
@@ -24,17 +31,30 @@ public class RunPayrollEngineInput
     [StringLength(4000)]
     public string EmployeeCodes { get; set; }
 
-    /// <summary>Legacy <c>args[2]</c>. REQUIRED.</summary>
+    /// <summary>
+    /// Legacy <c>args[2]</c>. REQUIRED. Plain calendar-date TEXT in <see cref="PayrollEngineDateFormat"/>
+    /// ("dd/MM/yyyy"), exactly as legacy's screen passed <c>txtEndDate.Text</c> to the engine.
+    ///
+    /// <para>Deliberately NOT a <see cref="DateTime"/>: a DateTime travels with the browser's time-zone offset and
+    /// is converted to the SERVER's time zone on arrival, so on a server whose zone is behind the browser's,
+    /// 31/12 midnight arrives as 30/12 evening and the regular run is refused as "Payroll Control Record not
+    /// locked or is not current". Text carries no zone, so the server reads exactly the day the screen showed.</para>
+    /// </summary>
     [Required]
-    public DateTime PayInDate { get; set; }
+    [StringLength(10)]
+    public string PayInDate { get; set; }
 
     /// <summary>Legacy <c>args[4]</c>: matched against <c>PayrollArea.Name</c> (NOT Code).</summary>
     [Required]
     [StringLength(256)]
     public string PayrollAreaName { get; set; }
 
-    /// <summary>Legacy <c>args[5]</c>. Required for off-cycle runs unless time-engine autorun is on.</summary>
-    public DateTime? OffCyclePaymentDate { get; set; }
+    /// <summary>
+    /// Legacy <c>args[5]</c>. Required for off-cycle runs unless time-engine autorun is on. Plain date text in
+    /// <see cref="PayrollEngineDateFormat"/>, for the same reason as <see cref="PayInDate"/>.
+    /// </summary>
+    [StringLength(10)]
+    public string OffCyclePaymentDate { get; set; }
 
     /// <summary>
     /// Legacy <c>args[6]</c>. Must be non-blank for off-cycle runs and is matched BY VALUE against

@@ -31,6 +31,7 @@ public class PayrollEngineSimulation_Tests : AppTestBase
 {
     private const string DefaultArea = "Default Payroll Area";
     private static readonly DateTime September = new(2026, 9, 30);
+    private const string SeptemberText = "30/09/2026";
     private static readonly DateTime Joined = new(2020, 1, 15);
 
     private readonly IGoLiveSetupAppService _goLive;
@@ -198,7 +199,7 @@ public class PayrollEngineSimulation_Tests : AppTestBase
         var jobsBefore = QueuedPayrollJobs().Count;
 
         await Should.ThrowAsync<UserFriendlyException>(() => Resolve<IPayrollEngineAppService>().RunPayrollEngine(
-            new RunPayrollEngineInput { PayInDate = September, PayrollAreaName = DefaultArea, IsSimulation = true }));
+            new RunPayrollEngineInput { PayInDate = SeptemberText, PayrollAreaName = DefaultArea, IsSimulation = true }));
 
         QueuedPayrollJobs().Count.ShouldBe(jobsBefore);
     }
@@ -212,7 +213,7 @@ public class PayrollEngineSimulation_Tests : AppTestBase
         GivenSimulationIsAllowed(true);
 
         await Resolve<IPayrollEngineAppService>().RunPayrollEngine(
-            new RunPayrollEngineInput { PayInDate = September, PayrollAreaName = DefaultArea, IsSimulation = true });
+            new RunPayrollEngineInput { PayInDate = SeptemberText, PayrollAreaName = DefaultArea, IsSimulation = true });
 
         var args = QueuedPayrollJobs().Last();
         args.RegisterTarget.ShouldBe(PayrollRegisterTarget.Simulation);
@@ -232,7 +233,7 @@ public class PayrollEngineSimulation_Tests : AppTestBase
 
         await Resolve<IPayrollEngineAppService>().RunPayrollEngine(new RunPayrollEngineInput
         {
-            PayInDate = September,
+            PayInDate = SeptemberText,
             PayrollAreaName = "Sim Area",
             IsSimulation = true,
             SimulationOtherPeriod = true,
@@ -253,7 +254,7 @@ public class PayrollEngineSimulation_Tests : AppTestBase
 
         await Resolve<IPayrollEngineAppService>().RunPayrollEngine(new RunPayrollEngineInput
         {
-            PayInDate = September,
+            PayInDate = SeptemberText,
             PayrollAreaName = "Sim Area",
             IsSimulation = true,
             SimulationOtherPeriod = true,
@@ -273,7 +274,7 @@ public class PayrollEngineSimulation_Tests : AppTestBase
         await Should.ThrowAsync<UserFriendlyException>(() => Resolve<IPayrollEngineAppService>().RunPayrollEngine(
             new RunPayrollEngineInput
             {
-                PayInDate = September,
+                PayInDate = SeptemberText,
                 PayrollAreaName = "Sim Area",
                 IsSimulation = true,
                 SimulationOtherPeriod = true,
@@ -296,7 +297,7 @@ public class PayrollEngineSimulation_Tests : AppTestBase
         await Should.ThrowAsync<UserFriendlyException>(() => Resolve<IPayrollEngineAppService>().RunPayrollEngine(
             new RunPayrollEngineInput
             {
-                PayInDate = September,
+                PayInDate = SeptemberText,
                 PayrollAreaName = "Sim Area",
                 IsSimulation = true,
                 SimulationOtherPeriod = true,
@@ -315,7 +316,7 @@ public class PayrollEngineSimulation_Tests : AppTestBase
 
         await Resolve<IPayrollEngineAppService>().RunPayrollEngine(new RunPayrollEngineInput
         {
-            PayInDate = September,
+            PayInDate = SeptemberText,
             PayrollAreaName = DefaultArea,
             SimulationOtherPeriod = true,
             SimulationMonth = 1,

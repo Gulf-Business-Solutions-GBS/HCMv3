@@ -16,6 +16,21 @@
         <div class="card card-custom">
             <div class="card-body">
                 <div class="row align-items-center">
+                    <div class="col-md-4 mb-5">
+                        <div class="input-group">
+                            <input
+                                type="text"
+                                class="form-control"
+                                name="filterText"
+                                [placeholder]="'SearchWithThreeDot' | localize"
+                                [ngModel]="filterText()"
+                                (ngModelChange)="filterText.set($event)"
+                                (keyup.enter)="search()" />
+                            <button class="btn btn-primary" type="button" (click)="search()">
+                                <i class="flaticon-search-1"></i>
+                            </button>
+                        </div>
+                    </div>
                     <!--<Primeng-TurboTable-Start>-->
                     <p-tieredMenu #actionsMenu [model]="activeMenuItems()" [popup]="true" appendTo="body" />
                     <div class="primeng-datatable-container" [busyIf]="primengTableHelper.isLoading()">
@@ -43,7 +58,10 @@
                                         ">
                                         {{ 'Actions' | localize }}
                                     </th>
-                                    <th style="min-width: 220px">{{ 'PayrollAreaId' | localize }}</th>
+                                    <th style="min-width: 220px" pSortableColumn="payrollArea.name">
+                                        {{ 'PayrollArea' | localize }}
+                                        <p-sortIcon field="payrollArea.name" />
+                                    </th>
                                     <th style="min-width: 100px" pSortableColumn="payrollMonth">
                                         {{ 'PayrollMonth' | localize }}
                                         <p-sortIcon field="payrollMonth" />

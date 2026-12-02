@@ -48,6 +48,7 @@ export class PayrollCalendarsComponent extends AppComponentBase implements OnIni
     readonly paginator = viewChild<Paginator>('paginator');
 
     readonly activeMenuItems = signal<MenuItem[]>([]);
+    readonly filterText = signal<string>('');
 
     ngOnInit(): void {
         // Intentionally empty: the PrimeNG table's (onLazyLoad) triggers the first getPayrollCalendars().
@@ -64,6 +65,7 @@ export class PayrollCalendarsComponent extends AppComponentBase implements OnIni
         this._payrollCalendarsService
             .getAll(
                 new GetAllPayrollCalendarsInput({
+                    filter: this.filterText(),
                     payrollAreaId: undefined,
                     sorting: this.primengTableHelper.getSorting(this.dataTable()),
                     maxResultCount: this.primengTableHelper.getMaxResultCount(this.paginator(), event),
@@ -76,6 +78,17 @@ export class PayrollCalendarsComponent extends AppComponentBase implements OnIni
                 this.primengTableHelper.records.set(result.items);
                 this.primengTableHelper.hideLoadingIndicator();
             });
+    }
+
+    /** Runs the search from page 1. changePage(0) emits nothing when already on page 1, so load directly then. */
+    search(): void {
+        if (this.paginator().getPage() !== 0) {
+            this.paginator().changePage(0);
+            return;
+        }
+
+        const rows = this.paginator().rows || this.primengTableHelper.defaultRecordsCountPerPage;
+        this.getPayrollCalendars({ first: 0, rows } as LazyLoadEvent);
     }
 
     reloadPage(): void {

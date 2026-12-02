@@ -8017,5 +8017,8 @@
     <text name="TicketDependantBirthDateNotFound">لم يتم العثور على تاريخ الميلاد لنوع التذكرة: {0}.</text>
     <text name="TicketAmountCalculatedOnSave">يُحسب من إعدادات أسعار التذاكر ويُعاد حسابه عند الحفظ.</text>
     <text name="WorkbenchView_Tickets">التذاكر</text>
+    <text name="PayrollMonthMustBeBetween1And12">يجب أن يكون شهر الرواتب بين 1 و 12.</text>
+    <text name="PayrollYearCannotBeZero">لا يمكن أن تكون سنة الرواتب صفراً.</text>
+    <text name="PayrollCalendarConflictForPayrollArea">يوجد تعارض مع تقويم رواتب آخر لمنطقة الرواتب: {0}</text>
   </texts>
 </localizationDictionary>

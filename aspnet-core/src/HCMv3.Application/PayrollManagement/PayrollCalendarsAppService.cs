@@ -1,3 +1,5 @@
+using System;
+using System.Globalization;
 using System.Linq;
 using System.Linq.Dynamic.Core;
 using System.Threading.Tasks;
@@ -32,9 +34,21 @@ public class PayrollCalendarsAppService : HCMv3AppServiceBase, IPayrollCalendars
     {
         input.Normalize();
 
+        var filter = input.Filter?.Trim();
+        var filterNumber = int.TryParse(filter, out var parsedNumber) ? parsedNumber : (int?)null;
+        var filterDate = DateTime.TryParseExact(filter, "yyyy-MM-dd", CultureInfo.InvariantCulture,
+            DateTimeStyles.None, out var parsedDate)
+            ? parsedDate.Date
+            : (DateTime?)null;
+
         var query = _payrollCalendarRepository.GetAll()
             .Include(c => c.PayrollArea)
-            .WhereIf(input.PayrollAreaId.HasValue, c => c.PayrollAreaId == input.PayrollAreaId);
+            .WhereIf(input.PayrollAreaId.HasValue, c => c.PayrollAreaId == input.PayrollAreaId)
+            .WhereIf(!string.IsNullOrEmpty(filter), c =>
+                c.PayrollArea.Code.Contains(filter) ||
+                c.PayrollArea.Name.Contains(filter) ||
+                (filterNumber.HasValue && (c.PayrollMonth == filterNumber || c.PayrollYear == filterNumber)) ||
+                (filterDate.HasValue && (c.StartDate.Date == filterDate || c.EndDate.Date == filterDate)));
 
         var totalCount = await query.CountAsync();
 
@@ -115,19 +129,33 @@ public class PayrollCalendarsAppService : HCMv3AppServiceBase, IPayrollCalendars
     /// </summary>
     private async Task ValidateAsync(PayrollCalendar entity)
     {
+        // Legacy only rejected 0; a month outside 1-12 is equally meaningless to the payroll engine.
+        if (entity.PayrollMonth < 1 || entity.PayrollMonth > 12)
+        {
+            throw new UserFriendlyException(L("PayrollMonthMustBeBetween1And12"));
+        }
+
+        if (entity.PayrollYear <= 0)
+        {
+            throw new UserFriendlyException(L("PayrollYearCannotBeZero"));
+        }
+
         if (entity.EndDate.Date < entity.StartDate.Date)
         {
             throw new UserFriendlyException(L("EndDateCannotBeEarlierThanStartDate"));
         }
 
-        var overlap = await _payrollCalendarRepository.GetAll()
-            .AnyAsync(c => c.Id != entity.Id &&
-                           c.PayrollAreaId == entity.PayrollAreaId &&
-                           c.StartDate.Date <= entity.EndDate.Date &&
-                           c.EndDate.Date >= entity.StartDate.Date);
-        if (overlap)
+        var conflict = await _payrollCalendarRepository.GetAll()
+            .Where(c => c.Id != entity.Id &&
+                        c.PayrollAreaId == entity.PayrollAreaId &&
+                        c.StartDate.Date <= entity.EndDate.Date &&
+                        c.EndDate.Date >= entity.StartDate.Date)
+            .Select(c => c.PayrollArea.Name)
+            .FirstOrDefaultAsync();
+        if (conflict != null)
         {
-            throw new UserFriendlyException(L("DateRangeOverlapFound"));
+            // Legacy: "Conflict found with other PayrollCalendar for PayrollArea : {0}".
+            throw new UserFriendlyException(L("PayrollCalendarConflictForPayrollArea", conflict));
         }
     }
 
