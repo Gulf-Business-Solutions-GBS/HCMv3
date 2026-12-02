@@ -321,12 +321,21 @@ public class EmployeeAbsenceQuotasAppService_Tests : AppTestBase
 
     private void CreateMaxLimitNotification(bool isActive)
     {
+        var tenantId = AbpSession.TenantId ?? 1;
         UsingDbContext(context =>
         {
+            var config = context.Set<NotificationConfig>().Add(new NotificationConfig
+            {
+                TenantId = tenantId,
+                Name = "AL max limit " + Guid.NewGuid().ToString("N").Substring(0, 6)
+            }).Entity;
+            context.SaveChanges();
+
             context.Set<SystemNotification>().Add(new SystemNotification
             {
-                TenantId = AbpSession.TenantId ?? 1,
+                TenantId = tenantId,
                 NotificationName = EmployeeAbsenceQuotasAppService.AnnualLeaveMaxLimitNotificationName,
+                NotificationConfigId = config.Id,
                 IsActive = isActive
             });
         });
