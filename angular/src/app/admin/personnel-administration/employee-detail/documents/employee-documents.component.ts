@@ -1,6 +1,7 @@
 import { Component, effect, inject, input, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
+    DocumentMvmtStatus,
     DocumentStatus,
     EmployeeDocumentDto,
     EmployeeDocumentsServiceProxy,
@@ -38,6 +39,7 @@ export class EmployeeDocumentsComponent extends AppComponentBase {
 
     readonly employeeId = input<number>();
     readonly documentStatus = DocumentStatus;
+    readonly documentMvmtStatus = DocumentMvmtStatus;
 
     readonly createOrEditModal = viewChild<CreateOrEditEmployeeDocumentModalComponent>('createOrEditModal');
     readonly movementsModal = viewChild<EmployeeDocumentMovementsModalComponent>('movementsModal');

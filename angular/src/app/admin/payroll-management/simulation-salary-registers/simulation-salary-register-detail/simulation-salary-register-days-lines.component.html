@@ -1,0 +1,27 @@
+<div class="ps-10 py-3" [busyIf]="loading()">
+    <div class="fw-bold mb-2">{{ 'SimulationSalaryRegisterDaysDetails' | localize }}</div>
+    <table class="table table-sm table-row-bordered mb-0">
+        <thead>
+            <tr class="fw-bold">
+                <th>{{ 'Period' | localize }}</th>
+                <th class="text-end">{{ 'Rate' | localize }}</th>
+                <th class="text-end">{{ 'Number' | localize }}</th>
+                <th class="text-end">{{ 'Amount' | localize }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (record of records(); track record.id) {
+                <tr>
+                    <td>{{ record.period | luxonFormat: 'dd/MM/yyyy' }}</td>
+                    <td class="text-end">{{ record.rate | number: '1.0-6' }}</td>
+                    <td class="text-end">{{ record.number | number: '1.0-6' }}</td>
+                    <td class="text-end">{{ record.amount | number: '1.0-6' }}</td>
+                </tr>
+            } @empty {
+                <tr>
+                    <td colspan="4" class="text-muted">{{ 'NoData' | localize }}</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

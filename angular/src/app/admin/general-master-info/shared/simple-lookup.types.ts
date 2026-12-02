@@ -29,6 +29,11 @@ export interface SimpleLookupRouteData {
     serviceProxyType: Type<ISimpleLookupServiceProxy>;
     /** Optional yes/no column the user ticks straight in the list, e.g. Include in Workflow. */
     flag?: SimpleLookupFlag;
+    /**
+     * Optional page that shows one record with its child lists, e.g. `/app/admin/absence-violation-rules`. When set,
+     * the code links to `<detailRoute>/<id>` and Edit opens that page instead of the pop-up.
+     */
+    detailRoute?: string;
 }
 
 /**

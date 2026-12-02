@@ -18,7 +18,8 @@ public class GetAllSimulationSalaryRegisterDetailsInput : PagedAndSortedResultRe
     {
         if (Sorting.IsNullOrWhiteSpace())
         {
-            Sorting = "Id ASC";
+            // Payslip order, as the Salary Register lines.
+            Sorting = "WageType.PayrollOrder ASC, Id ASC";
         }
     }
 }

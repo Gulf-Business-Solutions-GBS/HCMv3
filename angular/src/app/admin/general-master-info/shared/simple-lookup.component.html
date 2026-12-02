@@ -86,7 +86,11 @@
                                         </button>
                                     </td>
                                     <td style="min-width: 120px">
-                                        <span pTooltip="{{ record.code }}" class="hide-overflown">{{ record.code }}</span>
+                                        @if (detailRoute) {
+                                            <a [routerLink]="[detailRoute, record.id]" pTooltip="{{ record.code }}" class="hide-overflown">{{ record.code }}</a>
+                                        } @else {
+                                            <span pTooltip="{{ record.code }}" class="hide-overflown">{{ record.code }}</span>
+                                        }
                                     </td>
                                     <td style="min-width: 220px">
                                         <span pTooltip="{{ record.nameEn }}" class="hide-overflown">{{ record.nameEn }}</span>

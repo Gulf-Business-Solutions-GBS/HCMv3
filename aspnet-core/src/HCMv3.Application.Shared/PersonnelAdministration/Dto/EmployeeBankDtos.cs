@@ -36,10 +36,9 @@ public class CreateOrEditEmployeeBankDto
 
     public int? BankId { get; set; }
 
+    /// <summary>Legacy "Effective Date". The End Date is not entered: each record ends the day before the next.</summary>
     [Required]
     public DateTime StartDate { get; set; }
-
-    public DateTime EndDate { get; set; }
 
     public int? BankCountryId { get; set; }
 

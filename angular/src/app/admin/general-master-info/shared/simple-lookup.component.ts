@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, viewChild, signal, Injector } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { SimpleLookupDto, GetAllSimpleLookupsInput } from '@shared/service-proxies/service-proxies';
@@ -25,6 +25,7 @@ import { ISimpleLookupServiceProxy, SimpleLookupFlag, SimpleLookupRouteData } fr
         SubHeaderComponent,
         BusyIfDirective,
         FormsModule,
+        RouterLink,
         TableModule,
         PaginatorModule,
         TieredMenu,
@@ -38,6 +39,7 @@ import { ISimpleLookupServiceProxy, SimpleLookupFlag, SimpleLookupRouteData } fr
 export class SimpleLookupComponent extends AppComponentBase implements OnInit {
     private _route = inject(ActivatedRoute);
     private _injector = inject(Injector);
+    private _router = inject(Router);
 
     private _service!: ISimpleLookupServiceProxy;
 
@@ -51,6 +53,7 @@ export class SimpleLookupComponent extends AppComponentBase implements OnInit {
     deletePermission = '';
 
     flag: SimpleLookupFlag | undefined;
+    detailRoute: string | undefined;
     readonly flaggedIds = signal<ReadonlySet<number>>(new Set());
 
     readonly filterText = signal<string>('');
@@ -68,6 +71,7 @@ export class SimpleLookupComponent extends AppComponentBase implements OnInit {
         this.deletePermission = data.deletePermission;
         this._service = this._injector.get(data.serviceProxyType);
         this.flag = data.flag;
+        this.detailRoute = data.detailRoute;
     }
 
     getRecords(event?: LazyLoadEvent): void {
@@ -142,11 +146,23 @@ export class SimpleLookupComponent extends AppComponentBase implements OnInit {
     getMenuItems(record: SimpleLookupDto): MenuItem[] {
         const items: MenuItem[] = [];
 
+        if (this.detailRoute) {
+            items.push({
+                label: this.l('Details'),
+                icon: 'pi pi-eye',
+                command: () => this._router.navigate([this.detailRoute, record.id]),
+            });
+        }
+
         if (this.permission.isGranted(this.editPermission)) {
             items.push({
                 label: this.l('Edit'),
                 icon: 'pi pi-pencil',
-                command: () => this.createOrEditModal().show(record.id),
+                // With a detail page, Edit opens it with its fields unlocked (?edit=true), as other rule screens do.
+                command: () =>
+                    this.detailRoute
+                        ? this._router.navigate([this.detailRoute, record.id], { queryParams: { edit: true } })
+                        : this.createOrEditModal().show(record.id),
             });
         }
 

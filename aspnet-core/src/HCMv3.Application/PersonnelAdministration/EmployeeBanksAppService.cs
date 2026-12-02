@@ -9,6 +9,7 @@ using Abp.UI;
 using HCMv3.Authorization;
 using HCMv3.GeneralMasterInfo;
 using HCMv3.PersonnelAdministration.Dto;
+using HCMv3.PersonnelAdministration.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using HCMv3.Workflow.Services;
@@ -18,21 +19,25 @@ namespace HCMv3.PersonnelAdministration;
 
 /// <summary>
 /// Application service for <see cref="EmployeeBank"/> (ported from legacy XAF EmployeeBank business
-/// object, Wave 4 deferred bucket). Ports the essential active validation only: Employee/StartDate
-/// required, Bank required when PaymentType == Bank, and no duplicate StartDate per employee. The legacy
-/// auto-EndDate cascade is NOT ported -- see class remarks on <see cref="EmployeeBank"/>.
+/// object, Wave 4 deferred bucket). Ports the validation (Employee/StartDate required, Bank required when
+/// PaymentType == Bank, no duplicate StartDate per employee) and the legacy end-date cascade: the End Date is
+/// never entered, <see cref="EmployeeBankEndDateChain"/> recomputes it for all the employee's records on every
+/// save and delete.
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_PersonnelAdministration_EmployeeBanks)]
 public class EmployeeBanksAppService : HCMv3AppServiceBase, IEmployeeBanksAppService
 {
     private readonly IRepository<EmployeeBank> _repository;
     private readonly IAdminTransactionSubmitter _transactionSubmitter;
+    private readonly EmployeeBankEndDateChain _endDateChain;
 
     public EmployeeBanksAppService(IRepository<EmployeeBank> repository,
-        IAdminTransactionSubmitter transactionSubmitter)
+        IAdminTransactionSubmitter transactionSubmitter,
+        EmployeeBankEndDateChain endDateChain)
     {
         _transactionSubmitter = transactionSubmitter;
         _repository = repository;
+        _endDateChain = endDateChain;
     }
 
     [HttpPost]
@@ -70,7 +75,6 @@ public class EmployeeBanksAppService : HCMv3AppServiceBase, IEmployeeBanksAppSer
                 EmployeeId = entity.EmployeeId,
                 BankId = entity.BankId,
                 StartDate = entity.StartDate,
-                EndDate = entity.EndDate,
                 BankCountryId = entity.BankCountryId,
                 PaymentType = entity.PaymentType,
                 AccountNum = entity.AccountNum,
@@ -111,22 +115,34 @@ public class EmployeeBanksAppService : HCMv3AppServiceBase, IEmployeeBanksAppSer
             "BANK",
             null,
             input.RecordDirectly);
+
+        await _endDateChain.RecalculateAsync(entity.EmployeeId);
     }
 
     [AbpAuthorize(AppPermissions.Pages_PersonnelAdministration_EmployeeBanks_Edit)]
     protected virtual async Task UpdateAsync(CreateOrEditEmployeeBankDto input)
     {
         var entity = await _repository.GetAsync(input.Id.Value);
+        var previousEmployeeId = entity.EmployeeId;
         MapToEntity(input, entity);
 
         await ValidateEntityAsync(entity);
         await _repository.UpdateAsync(entity);
+
+        await _endDateChain.RecalculateAsync(entity.EmployeeId);
+        if (previousEmployeeId != entity.EmployeeId)
+        {
+            await _endDateChain.RecalculateAsync(previousEmployeeId);
+        }
     }
 
     [AbpAuthorize(AppPermissions.Pages_PersonnelAdministration_EmployeeBanks_Delete)]
     public async Task Delete(EntityDto input)
     {
-        await _repository.DeleteAsync(input.Id);
+        var entity = await _repository.GetAsync(input.Id);
+        await _repository.DeleteAsync(entity);
+
+        await _endDateChain.RecalculateAsync(entity.EmployeeId);
     }
 
     private async Task ValidateEntityAsync(EmployeeBank entity)
@@ -149,7 +165,11 @@ public class EmployeeBanksAppService : HCMv3AppServiceBase, IEmployeeBanksAppSer
         entity.EmployeeId = input.EmployeeId;
         entity.BankId = input.BankId;
         entity.StartDate = input.StartDate.Date;
-        entity.EndDate = input.EndDate.Date;
+        if (entity.EndDate == default)
+        {
+            // Placeholder until the end-date chain runs after the save.
+            entity.EndDate = EmployeeBankEndDateChain.OpenEnded;
+        }
         entity.BankCountryId = input.BankCountryId;
         entity.PaymentType = input.PaymentType;
         entity.AccountNum = input.AccountNum;

@@ -1680,6 +1680,69 @@ export class AbsenceViolationRuleDetailsServiceProxy {
     }
 
     /**
+     * @param body (optional) 
+     * @return OK
+     */
+    getActionTypeOptions(body?: GetActionTypeOptionsInput | undefined): Observable<SimpleLookupDto[]> {
+        let url_ = this.baseUrl + "/api/services/app/AbsenceViolationRuleDetails/GetActionTypeOptions";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetActionTypeOptions(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetActionTypeOptions(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<SimpleLookupDto[]>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<SimpleLookupDto[]>;
+        }));
+    }
+
+    protected processGetActionTypeOptions(response: HttpResponseBase): Observable<SimpleLookupDto[]> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (Array.isArray(resultData200)) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200!.push(SimpleLookupDto.fromJS(item));
+            }
+            else {
+                result200 = null as any;
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
      * @param id (optional) 
      * @return OK
      */
@@ -175245,6 +175308,7 @@ export class AbsenceViolationRuleDetailDto implements IAbsenceViolationRuleDetai
     dayInterval!: number;
     action!: AbsenceViolationAction;
     actionTypeId!: number | undefined;
+    actionTypeName!: string | undefined;
     holdTillPunchFound!: boolean;
     notificationConfigId!: number | undefined;
     notificationConfigName!: string | undefined;
@@ -175267,6 +175331,7 @@ export class AbsenceViolationRuleDetailDto implements IAbsenceViolationRuleDetai
             this.dayInterval = _data["dayInterval"];
             this.action = _data["action"];
             this.actionTypeId = _data["actionTypeId"];
+            this.actionTypeName = _data["actionTypeName"];
             this.holdTillPunchFound = _data["holdTillPunchFound"];
             this.notificationConfigId = _data["notificationConfigId"];
             this.notificationConfigName = _data["notificationConfigName"];
@@ -175289,6 +175354,7 @@ export class AbsenceViolationRuleDetailDto implements IAbsenceViolationRuleDetai
         data["dayInterval"] = this.dayInterval;
         data["action"] = this.action;
         data["actionTypeId"] = this.actionTypeId;
+        data["actionTypeName"] = this.actionTypeName;
         data["holdTillPunchFound"] = this.holdTillPunchFound;
         data["notificationConfigId"] = this.notificationConfigId;
         data["notificationConfigName"] = this.notificationConfigName;
@@ -175304,6 +175370,7 @@ export interface IAbsenceViolationRuleDetailDto {
     dayInterval: number;
     action: AbsenceViolationAction;
     actionTypeId: number | undefined;
+    actionTypeName: string | undefined;
     holdTillPunchFound: boolean;
     notificationConfigId: number | undefined;
     notificationConfigName: string | undefined;
@@ -175314,6 +175381,7 @@ export class AbsenceViolationRuleExceptionDto implements IAbsenceViolationRuleEx
     absenceViolationRuleId!: number;
     absenceViolationRuleName!: string | undefined;
     employeeId!: number;
+    employeeCode!: string | undefined;
     employeeName!: string | undefined;
     startDate!: DateTime;
     endDate!: DateTime;
@@ -175333,6 +175401,7 @@ export class AbsenceViolationRuleExceptionDto implements IAbsenceViolationRuleEx
             this.absenceViolationRuleId = _data["absenceViolationRuleId"];
             this.absenceViolationRuleName = _data["absenceViolationRuleName"];
             this.employeeId = _data["employeeId"];
+            this.employeeCode = _data["employeeCode"];
             this.employeeName = _data["employeeName"];
             this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
             this.endDate = _data["endDate"] ? DateTime.fromISO(_data["endDate"].toString()) : undefined as any;
@@ -175352,6 +175421,7 @@ export class AbsenceViolationRuleExceptionDto implements IAbsenceViolationRuleEx
         data["absenceViolationRuleId"] = this.absenceViolationRuleId;
         data["absenceViolationRuleName"] = this.absenceViolationRuleName;
         data["employeeId"] = this.employeeId;
+        data["employeeCode"] = this.employeeCode;
         data["employeeName"] = this.employeeName;
         data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
         data["endDate"] = this.endDate ? this.endDate.toString() : undefined as any;
@@ -175364,6 +175434,7 @@ export interface IAbsenceViolationRuleExceptionDto {
     absenceViolationRuleId: number;
     absenceViolationRuleName: string | undefined;
     employeeId: number;
+    employeeCode: string | undefined;
     employeeName: string | undefined;
     startDate: DateTime;
     endDate: DateTime;
@@ -192412,7 +192483,6 @@ export class CreateOrEditEmployeeBankDto implements ICreateOrEditEmployeeBankDto
     employeeId!: number;
     bankId!: number | undefined;
     startDate!: DateTime;
-    endDate!: DateTime;
     bankCountryId!: number | undefined;
     paymentType!: PaymentType;
     accountNum!: string | undefined;
@@ -192437,7 +192507,6 @@ export class CreateOrEditEmployeeBankDto implements ICreateOrEditEmployeeBankDto
             this.employeeId = _data["employeeId"];
             this.bankId = _data["bankId"];
             this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
-            this.endDate = _data["endDate"] ? DateTime.fromISO(_data["endDate"].toString()) : undefined as any;
             this.bankCountryId = _data["bankCountryId"];
             this.paymentType = _data["paymentType"];
             this.accountNum = _data["accountNum"];
@@ -192462,7 +192531,6 @@ export class CreateOrEditEmployeeBankDto implements ICreateOrEditEmployeeBankDto
         data["employeeId"] = this.employeeId;
         data["bankId"] = this.bankId;
         data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
-        data["endDate"] = this.endDate ? this.endDate.toString() : undefined as any;
         data["bankCountryId"] = this.bankCountryId;
         data["paymentType"] = this.paymentType;
         data["accountNum"] = this.accountNum;
@@ -192480,7 +192548,6 @@ export interface ICreateOrEditEmployeeBankDto {
     employeeId: number;
     bankId: number | undefined;
     startDate: DateTime;
-    endDate: DateTime;
     bankCountryId: number | undefined;
     paymentType: PaymentType;
     accountNum: string | undefined;
@@ -237188,6 +237255,42 @@ export class GetActionRegisterForEditOutput implements IGetActionRegisterForEdit
 
 export interface IGetActionRegisterForEditOutput {
     actionRegister: CreateOrEditActionRegisterDto;
+}
+
+export class GetActionTypeOptionsInput implements IGetActionTypeOptionsInput {
+    action!: AbsenceViolationAction;
+
+    constructor(data?: IGetActionTypeOptionsInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.action = _data["action"];
+        }
+    }
+
+    static fromJS(data: any): GetActionTypeOptionsInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetActionTypeOptionsInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["action"] = this.action;
+        return data;
+    }
+}
+
+export interface IGetActionTypeOptionsInput {
+    action: AbsenceViolationAction;
 }
 
 export class GetAirTicketQuotaBalanceReportInput implements IGetAirTicketQuotaBalanceReportInput {
@@ -358946,7 +359049,11 @@ export class SimulationSalaryRegisterDetailDto implements ISimulationSalaryRegis
     id!: number;
     simulationSalaryRegisterId!: number;
     wageTypeId!: number;
+    wageTypeCode!: string | undefined;
     wageTypeName!: string | undefined;
+    payrollOrder!: number;
+    billingType!: BillingType;
+    dontImpactNetPay!: boolean;
     rate!: number;
     number!: number;
     amount!: number;
@@ -358965,7 +359072,11 @@ export class SimulationSalaryRegisterDetailDto implements ISimulationSalaryRegis
             this.id = _data["id"];
             this.simulationSalaryRegisterId = _data["simulationSalaryRegisterId"];
             this.wageTypeId = _data["wageTypeId"];
+            this.wageTypeCode = _data["wageTypeCode"];
             this.wageTypeName = _data["wageTypeName"];
+            this.payrollOrder = _data["payrollOrder"];
+            this.billingType = _data["billingType"];
+            this.dontImpactNetPay = _data["dontImpactNetPay"];
             this.rate = _data["rate"];
             this.number = _data["number"];
             this.amount = _data["amount"];
@@ -358984,7 +359095,11 @@ export class SimulationSalaryRegisterDetailDto implements ISimulationSalaryRegis
         data["id"] = this.id;
         data["simulationSalaryRegisterId"] = this.simulationSalaryRegisterId;
         data["wageTypeId"] = this.wageTypeId;
+        data["wageTypeCode"] = this.wageTypeCode;
         data["wageTypeName"] = this.wageTypeName;
+        data["payrollOrder"] = this.payrollOrder;
+        data["billingType"] = this.billingType;
+        data["dontImpactNetPay"] = this.dontImpactNetPay;
         data["rate"] = this.rate;
         data["number"] = this.number;
         data["amount"] = this.amount;
@@ -358996,7 +359111,11 @@ export interface ISimulationSalaryRegisterDetailDto {
     id: number;
     simulationSalaryRegisterId: number;
     wageTypeId: number;
+    wageTypeCode: string | undefined;
     wageTypeName: string | undefined;
+    payrollOrder: number;
+    billingType: BillingType;
+    dontImpactNetPay: boolean;
     rate: number;
     number: number;
     amount: number;
@@ -359006,6 +359125,7 @@ export class SimulationSalaryRegisterDto implements ISimulationSalaryRegisterDto
     id!: number;
     employeeId!: number;
     employeeCode!: string | undefined;
+    employeeName!: string | undefined;
     forPeriod!: DateTime;
     inPeriod!: DateTime;
     payrollRunType!: PayrollRunType;
@@ -359027,6 +359147,7 @@ export class SimulationSalaryRegisterDto implements ISimulationSalaryRegisterDto
             this.id = _data["id"];
             this.employeeId = _data["employeeId"];
             this.employeeCode = _data["employeeCode"];
+            this.employeeName = _data["employeeName"];
             this.forPeriod = _data["forPeriod"] ? DateTime.fromISO(_data["forPeriod"].toString()) : undefined as any;
             this.inPeriod = _data["inPeriod"] ? DateTime.fromISO(_data["inPeriod"].toString()) : undefined as any;
             this.payrollRunType = _data["payrollRunType"];
@@ -359048,6 +359169,7 @@ export class SimulationSalaryRegisterDto implements ISimulationSalaryRegisterDto
         data["id"] = this.id;
         data["employeeId"] = this.employeeId;
         data["employeeCode"] = this.employeeCode;
+        data["employeeName"] = this.employeeName;
         data["forPeriod"] = this.forPeriod ? this.forPeriod.toString() : undefined as any;
         data["inPeriod"] = this.inPeriod ? this.inPeriod.toString() : undefined as any;
         data["payrollRunType"] = this.payrollRunType;
@@ -359062,6 +359184,7 @@ export interface ISimulationSalaryRegisterDto {
     id: number;
     employeeId: number;
     employeeCode: string | undefined;
+    employeeName: string | undefined;
     forPeriod: DateTime;
     inPeriod: DateTime;
     payrollRunType: PayrollRunType;

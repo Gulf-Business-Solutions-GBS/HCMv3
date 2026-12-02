@@ -127,6 +127,7 @@ public class SimulationSalaryRegistersAppService : HCMv3AppServiceBase, ISimulat
             Id = entity.Id,
             EmployeeId = entity.EmployeeId,
             EmployeeCode = entity.Employee?.Code,
+            EmployeeName = entity.Employee?.FullNameEn,
             ForPeriod = entity.ForPeriod,
             InPeriod = entity.InPeriod,
             PayrollRunType = entity.PayrollRunType,

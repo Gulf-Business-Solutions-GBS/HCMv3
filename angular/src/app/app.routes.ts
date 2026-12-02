@@ -104,7 +104,8 @@ function simpleLookupRoute(
     titleKey: string,
     serviceProxyType: Type<ISimpleLookupServiceProxy>,
     modulePrefix: string = 'GeneralMasterInfo',
-    flag?: SimpleLookupFlag
+    flag?: SimpleLookupFlag,
+    detailRoute?: string
 ): Route {
     const base = `Pages.${modulePrefix}.${permissionSuffix}`;
     return {
@@ -119,6 +120,7 @@ function simpleLookupRoute(
             titleKey,
             serviceProxyType,
             flag,
+            detailRoute,
         },
     };
 }
@@ -1096,8 +1098,19 @@ export const appRoutes: Routes = [
                         'AbsenceViolationRules',
                         'AbsenceViolationRules',
                         AbsenceViolationRulesServiceProxy,
-                        'PayrollManagement'
+                        'PayrollManagement',
+                        undefined,
+                        '/app/admin/absence-violation-rules'
                     ),
+                    {
+                        // One rule with its Detail and Exception lists as tabs, as in LHRMS.
+                        path: 'absence-violation-rules/:id',
+                        loadComponent: () =>
+                            import('./admin/payroll-management/absence-violation-rules/absence-violation-rule-detail.component').then(
+                                (m) => m.AbsenceViolationRuleDetailComponent
+                            ),
+                        data: { permission: 'Pages.PayrollManagement.AbsenceViolationRules' },
+                    },
                     simpleLookupRoute(
                         'payroll-periods',
                         'PayrollPeriods',

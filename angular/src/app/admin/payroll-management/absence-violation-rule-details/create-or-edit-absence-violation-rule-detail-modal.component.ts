@@ -5,6 +5,7 @@ import {
     AbsenceViolationRuleDetailsServiceProxy,
     AbsenceViolationRulesServiceProxy,
     CreateOrEditAbsenceViolationRuleDetailDto,
+    GetActionTypeOptionsInput,
     GetAllNotificationConfigsInput,
     GetAllSimpleLookupsInput,
     NotificationConfigDto,
@@ -39,6 +40,12 @@ export class CreateOrEditAbsenceViolationRuleDetailModalComponent extends AppCom
     );
     readonly absenceViolationRules = signal<SimpleLookupDto[]>([]);
 
+    /** Set when the pop-up is opened from a rule page: the step belongs to that rule and the rule picker is hidden. */
+    readonly fixedRuleId = signal<number | undefined>(undefined);
+
+    /** Absence types (Action = Leave) or disciplinary types (Action = Violation) to pick the Action Type from. */
+    readonly actionTypeOptions = signal<SimpleLookupDto[]>([]);
+
     /** Who is told when this step fires. A step with none set takes its action and tells nobody. */
     readonly notificationConfigs = signal<NotificationConfigDto[]>([]);
 
@@ -48,19 +55,23 @@ export class CreateOrEditAbsenceViolationRuleDetailModalComponent extends AppCom
         { value: AbsenceViolationAction.Leave, name: 'Leave' },
     ];
 
-    show(absenceViolationRuleDetailId?: number): void {
+    show(absenceViolationRuleDetailId?: number, absenceViolationRuleId?: number): void {
+        this.fixedRuleId.set(absenceViolationRuleId);
+        this.actionTypeOptions.set([]);
         this.active.set(true);
 
-        this._absenceViolationRulesService
-            .getAll(
-                new GetAllSimpleLookupsInput({
-                    maxResultCount: 1000,
-                    skipCount: 0,
-                    sorting: undefined,
-                    filter: undefined,
-                })
-            )
-            .subscribe((result) => this.absenceViolationRules.set(result.items));
+        if (!absenceViolationRuleId) {
+            this._absenceViolationRulesService
+                .getAll(
+                    new GetAllSimpleLookupsInput({
+                        maxResultCount: 1000,
+                        skipCount: 0,
+                        sorting: undefined,
+                        filter: undefined,
+                    })
+                )
+                .subscribe((result) => this.absenceViolationRules.set(result.items));
+        }
 
         this._notificationConfigsService
             .getAll(
@@ -74,20 +85,28 @@ export class CreateOrEditAbsenceViolationRuleDetailModalComponent extends AppCom
             .subscribe((result) => this.notificationConfigs.set(result.items));
 
         if (!absenceViolationRuleDetailId) {
-            this.absenceViolationRuleDetail.set(new CreateOrEditAbsenceViolationRuleDetailDto());
+            const detail = new CreateOrEditAbsenceViolationRuleDetailDto();
+            detail.absenceViolationRuleId = absenceViolationRuleId;
+            detail.action = AbsenceViolationAction.Notification;
+            this.absenceViolationRuleDetail.set(detail);
             this.modal().show();
         } else {
             this._absenceViolationRuleDetailsService
                 .getAbsenceViolationRuleDetailForEdit(absenceViolationRuleDetailId)
                 .subscribe((result) => {
                     this.absenceViolationRuleDetail.set(result.absenceViolationRuleDetail);
+                    this.loadActionTypeOptions(result.absenceViolationRuleDetail.action);
                     this.modal().show();
                 });
         }
     }
 
     onShown(): void {
-        document.getElementById('AbsenceViolationRuleDetail_AbsenceViolationRuleId')?.focus();
+        document
+            .getElementById(
+                this.fixedRuleId() ? 'AbsenceViolationRuleDetail_Step' : 'AbsenceViolationRuleDetail_AbsenceViolationRuleId'
+            )
+            ?.focus();
     }
 
     save(): void {
@@ -107,11 +126,35 @@ export class CreateOrEditAbsenceViolationRuleDetailModalComponent extends AppCom
         this.modal().hide();
     }
 
+    /** A new Action points the step at a different list (absence types or disciplinary types), so the old pick goes. */
+    changeAction(action: AbsenceViolationAction): void {
+        this.updateField('action', action);
+        this.updateField('actionTypeId', undefined);
+        this.loadActionTypeOptions(action);
+    }
+
+    /** Notification steps have no Action Type, as in LHRMS. */
+    hasActionType(): boolean {
+        const action = this.absenceViolationRuleDetail().action;
+        return action === AbsenceViolationAction.Leave || action === AbsenceViolationAction.Violation;
+    }
+
     updateField(field: keyof CreateOrEditAbsenceViolationRuleDetailDto, value: any): void {
         const current = this.absenceViolationRuleDetail();
         (current as any)[field] = value;
         const next = new CreateOrEditAbsenceViolationRuleDetailDto();
         Object.assign(next, current);
         this.absenceViolationRuleDetail.set(next);
+    }
+
+    private loadActionTypeOptions(action: AbsenceViolationAction | undefined): void {
+        this.actionTypeOptions.set([]);
+        if (action !== AbsenceViolationAction.Leave && action !== AbsenceViolationAction.Violation) {
+            return;
+        }
+
+        this._absenceViolationRuleDetailsService
+            .getActionTypeOptions(new GetActionTypeOptionsInput({ action }))
+            .subscribe((result) => this.actionTypeOptions.set(result));
     }
 }

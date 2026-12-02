@@ -689,7 +689,6 @@ public class GoLiveEmployeeLoader : AbpServiceBase, ITransientDependency
             PaymentCurrencyId = existing?.PaymentCurrencyId,
             PayerBankId = existing?.PayerBankId,
             StartDate = existing?.StartDate ?? employee.JoiningDate,
-            EndDate = existing?.EndDate ?? OpenEnded,
         });
         await CurrentUnitOfWork.SaveChangesAsync();
         return true;

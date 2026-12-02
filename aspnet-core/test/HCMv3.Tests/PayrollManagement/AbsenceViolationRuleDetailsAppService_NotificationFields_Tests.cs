@@ -18,7 +18,7 @@ public class AbsenceViolationRuleDetailsAppService_NotificationFields_Tests : Pa
 {
     private AbsenceViolationRuleDetailsAppService CreateAppService()
     {
-        return CreateService(() => new AbsenceViolationRuleDetailsAppService(FakeRepository.For<AbsenceViolationRuleDetail>(Context)));
+        return CreateService(() => new AbsenceViolationRuleDetailsAppService(FakeRepository.For<AbsenceViolationRuleDetail>(Context), FakeRepository.For<AbsenceType>(Context), FakeRepository.For<HCMv3.GeneralMasterInfo.DisciplinaryType>(Context)));
     }
 
     private int CreateRule()

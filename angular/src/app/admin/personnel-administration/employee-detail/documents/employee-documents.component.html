@@ -27,12 +27,14 @@
                             {{ 'Actions' | localize }}
                         </th>
                         <th>{{ 'DocumentType' | localize }}</th>
+                        <th>{{ 'Status' | localize }}</th>
                         <th>{{ 'DocumentNum' | localize }}</th>
                         <th>{{ 'IssueDate' | localize }}</th>
+                        <th>{{ 'Description' | localize }}</th>
                         <th>{{ 'ExpiryDate' | localize }}</th>
                         <th>{{ 'DocumentPlace' | localize }}</th>
-                        <th>{{ 'Status' | localize }}</th>
                         <th>{{ 'DaysLeft' | localize }}</th>
+                        <th>{{ 'DocumentMvmtStatus' | localize }}</th>
                     </tr>
                 </ng-template>
                 <ng-template #body let-record="$implicit">
@@ -47,10 +49,6 @@
                             </button>
                         </td>
                         <td>{{ record.documentTypeName }}</td>
-                        <td>{{ record.documentNum }}</td>
-                        <td>{{ record.issueDate | luxonFormat: 'DD' }}</td>
-                        <td>{{ record.expiryDate | luxonFormat: 'DD' }}</td>
-                        <td>{{ record.docPlaceName }}</td>
                         <td>
                             @if (record.isActive === documentStatus.Active) {
                                 <span class="badge badge-success">{{ 'Active' | localize }}</span>
@@ -60,7 +58,19 @@
                                 <span class="badge badge-secondary">{{ 'Inactive' | localize }}</span>
                             }
                         </td>
+                        <td>{{ record.documentNum }}</td>
+                        <td>{{ record.issueDate | luxonFormat: 'DD' }}</td>
+                        <td>{{ record.description }}</td>
+                        <td>{{ record.expiryDate | luxonFormat: 'DD' }}</td>
+                        <td>{{ record.docPlaceName }}</td>
                         <td>{{ record.daysLeft }}</td>
+                        <td>
+                            @if (record.documentMvmtStatus === documentMvmtStatus.OUT) {
+                                <span class="badge badge-warning">{{ 'DocumentMvmtStatusOUT' | localize }}</span>
+                            } @else {
+                                <span class="badge badge-light">{{ 'DocumentMvmtStatusIN' | localize }}</span>
+                            }
+                        </td>
                     </tr>
                 </ng-template>
             </p-table>

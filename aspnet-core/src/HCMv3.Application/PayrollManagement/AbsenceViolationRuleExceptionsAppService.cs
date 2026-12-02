@@ -141,7 +141,8 @@ public class AbsenceViolationRuleExceptionsAppService : HCMv3AppServiceBase, IAb
             AbsenceViolationRuleId = entity.AbsenceViolationRuleId,
             AbsenceViolationRuleName = entity.AbsenceViolationRule?.NameEn,
             EmployeeId = entity.EmployeeId,
-            EmployeeName = entity.Employee?.FirstNameEn,
+            EmployeeCode = entity.Employee?.Code,
+            EmployeeName = entity.Employee?.FullNameEn,
             StartDate = entity.StartDate,
             EndDate = entity.EndDate
         };

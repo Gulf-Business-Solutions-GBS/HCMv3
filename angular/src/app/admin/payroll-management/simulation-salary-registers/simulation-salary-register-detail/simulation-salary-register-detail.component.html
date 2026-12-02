@@ -19,35 +19,44 @@
     </sub-header>
 
     <div [class]="containerClass">
+        <!-- Same layout as the Salary Register page: four columns, header read-only. LHRMS SimulationSalaryRegister
+             has no Payroll Area or Off-Cycle Payment Date, so its six fields fill the first two columns' rows. -->
         <div class="card card-custom mb-5" [busyIf]="loading()">
-            <div class="card-body">
+            <div class="card-header min-h-50px">
+                <h3 class="card-title fs-6">{{ 'SimulationSalaryRegister' | localize }}</h3>
+            </div>
+            <div class="card-body py-4">
                 @if (register(); as register) {
-                    <div class="row">
-                        <div class="col-md-4 mb-5">
-                            <label class="form-label">{{ 'EmployeeId' | localize }}</label>
-                            <div class="form-control-plaintext fw-bold">{{ register.employeeCode }}</div>
+                    <div class="row g-4">
+                        <div class="col-md-3">
+                            <label class="form-label">{{ 'Employee' | localize }}:</label>
+                            <input class="form-control form-control-sm" readonly [value]="employeeText(register)" />
                         </div>
-                        <div class="col-md-4 mb-5">
-                            <label class="form-label">{{ 'ForPeriod' | localize }}</label>
-                            <div class="form-control-plaintext fw-bold">{{ register.forPeriod | luxonFormat: 'DD' }}</div>
+                        <div class="col-md-3">
+                            <label class="form-label">{{ 'ForPeriod' | localize }}:</label>
+                            <input class="form-control form-control-sm" readonly [value]="register.forPeriod | luxonFormat: 'dd/MM/yyyy'" />
                         </div>
-                        <div class="col-md-4 mb-5">
-                            <label class="form-label">{{ 'InPeriod' | localize }}</label>
-                            <div class="form-control-plaintext fw-bold">{{ register.inPeriod | luxonFormat: 'DD' }}</div>
+                        <div class="col-md-3">
+                            <label class="form-label">{{ 'PayrollRunType' | localize }}:</label>
+                            <input
+                                class="form-control form-control-sm"
+                                readonly
+                                [value]="(register.payrollRunType === 0 ? 'Regular' : 'OffCycle') | localize" />
                         </div>
-                        <div class="col-md-4 mb-5">
-                            <label class="form-label">{{ 'PayrollRunType' | localize }}</label>
-                            <div class="form-control-plaintext fw-bold">
-                                {{ register.payrollRunType === 0 ? ('Regular' | localize) : ('OffCycle' | localize) }}
-                            </div>
+                        <div class="col-md-3">
+                            <label class="form-label">{{ 'PayrollReasonTypeId' | localize }}:</label>
+                            <input class="form-control form-control-sm" readonly [value]="register.payrollReasonTypeName ?? ''" />
                         </div>
-                        <div class="col-md-4 mb-5">
-                            <label class="form-label">{{ 'PayrollResultType' | localize }}</label>
-                            <div class="form-control-plaintext fw-bold">{{ payrollResultTypeKey(register.payrollResultType) | localize }}</div>
+                        <div class="col-md-3 offset-md-3">
+                            <label class="form-label">{{ 'InPeriod' | localize }}:</label>
+                            <input class="form-control form-control-sm" readonly [value]="register.inPeriod | luxonFormat: 'dd/MM/yyyy'" />
                         </div>
-                        <div class="col-md-4 mb-5">
-                            <label class="form-label">{{ 'PayrollReasonTypeId' | localize }}</label>
-                            <div class="form-control-plaintext fw-bold">{{ register.payrollReasonTypeName }}</div>
+                        <div class="col-md-3">
+                            <label class="form-label">{{ 'PayrollResultType' | localize }}:</label>
+                            <input
+                                class="form-control form-control-sm"
+                                readonly
+                                [value]="payrollResultTypeKey(register.payrollResultType) | localize" />
                         </div>
                     </div>
                 }
@@ -55,32 +64,13 @@
         </div>
 
         @if (registerId(); as id) {
-            @if (tabs.length > 0) {
+            @if (canSeeLines) {
                 <div class="card card-custom">
-                    <div class="card-body">
-                        <ul class="nav at-detail-tabs mb-5" role="tablist">
-                            @for (tab of tabs; track tab.id) {
-                                <li class="nav-item" role="presentation">
-                                    <button
-                                        type="button"
-                                        role="tab"
-                                        class="at-detail-tab"
-                                        [class.at-detail-tab-active]="activeTabId() === tab.id"
-                                        [attr.aria-selected]="activeTabId() === tab.id"
-                                        (click)="selectTab(tab)">
-                                        {{ tab.labelKey | localize }}
-                                    </button>
-                                </li>
-                            }
-                        </ul>
-
-                        <div role="tabpanel">
-                            @switch (activeTabId()) {
-                                @case ('details') {
-                                    <simulationSalaryRegisterDetailsTab [simulationSalaryRegisterId]="id" />
-                                }
-                            }
-                        </div>
+                    <div class="card-header min-h-50px">
+                        <h3 class="card-title fs-6">{{ 'SimulationSalaryRegisterDetails' | localize }}</h3>
+                    </div>
+                    <div class="card-body py-4">
+                        <simulationSalaryRegisterLines [simulationSalaryRegisterId]="id" />
                     </div>
                 </div>
             }

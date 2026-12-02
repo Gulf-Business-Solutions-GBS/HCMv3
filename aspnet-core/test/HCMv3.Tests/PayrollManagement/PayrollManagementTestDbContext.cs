@@ -114,6 +114,7 @@ public class PayrollManagementTestDbContext : DbContext
     public DbSet<HCMv3.GeneralMasterInfo.BenefitType> BenefitTypes { get; set; }
     public DbSet<HCMv3.GeneralMasterInfo.DependantType> DependantTypes { get; set; }
     public DbSet<HCMv3.GeneralMasterInfo.Currency> Currencies { get; set; }
+    public DbSet<HCMv3.GeneralMasterInfo.DisciplinaryType> DisciplinaryTypes { get; set; }
     public DbSet<HCMv3.GeneralMasterInfo.Country> Countries { get; set; }
     public DbSet<HCMv3.GeneralMasterInfo.EducationBranch> EducationBranches { get; set; }
     public DbSet<HCMv3.GeneralMasterInfo.MaritalStatus> MaritalStatuses { get; set; }

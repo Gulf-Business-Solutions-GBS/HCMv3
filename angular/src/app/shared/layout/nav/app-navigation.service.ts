@@ -1849,30 +1849,8 @@ export class AppNavigationService {
                         'flaticon-list-3',
                         '/app/admin/absence-violation-rules'
                     ),
-                    new AppMenuItem(
-                        'AbsenceViolationRuleDetails',
-                        'Pages.PayrollManagement.AbsenceViolationRuleDetails',
-                        'flaticon-list-3',
-                        '/app/admin/absence-violation-rule-details'
-                    ),
-                    new AppMenuItem(
-                        'AbsenceViolationRuleExceptions',
-                        'Pages.PayrollManagement.AbsenceViolationRuleExceptions',
-                        'flaticon-list-3',
-                        '/app/admin/absence-violation-rule-exceptions'
-                    ),
-                    new AppMenuItem(
-                        'AbsenceViolationActionRecords',
-                        'Pages.PayrollManagement.AbsenceViolationActionRecords',
-                        'flaticon-list-3',
-                        '/app/admin/absence-violation-action-records'
-                    ),
-                    new AppMenuItem(
-                        'AbsenceViolationActionLogs',
-                        'Pages.PayrollManagement.AbsenceViolationActionLogs',
-                        'flaticon-list-3',
-                        '/app/admin/absence-violation-action-logs'
-                    ),
+                    // As in LHRMS, a rule's Details and Exceptions are tabs on the rule page, and the action
+                    // records/logs the violation job writes are not menu items. Their routes stay for direct links.
                     new AppMenuItem(
                         'EmployeeGroups',
                         'Pages.PayrollManagement.EmployeeGroups',
@@ -2070,18 +2048,8 @@ export class AppNavigationService {
                         'flaticon-list-3',
                         '/app/admin/simulation-salary-registers'
                     ),
-                    new AppMenuItem(
-                        'SimulationSalaryRegisterDetails',
-                        'Pages.PayrollManagement.SimulationSalaryRegisterDetails',
-                        'flaticon-list-3',
-                        '/app/admin/simulation-salary-register-details'
-                    ),
-                    new AppMenuItem(
-                        'SimulationSalaryRegisterDaysDetails',
-                        'Pages.PayrollManagement.SimulationSalaryRegisterDaysDetails',
-                        'flaticon-list-3',
-                        '/app/admin/simulation-salary-register-days-details'
-                    ),
+                    // As in LHRMS, Simulation Salary Register Details are a tab on the register page and each line's
+                    // Days Detail opens under that line. No menu items; their routes stay for direct links.
                     new AppMenuItem(
                         'GratuityAccrualSummaries',
                         'Pages.PayrollManagement.GratuityAccrualSummaries',

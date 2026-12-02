@@ -495,6 +495,23 @@ public class EmployeeEducationAttachmentOwnerPolicy : ScreenPermissionAttachment
     protected override string EditPermission => AppPermissions.Pages_PersonnelAdministration_EmployeeEducations_Edit;
 }
 
+/// <summary>Bank letter or account proof on a bank record (legacy <c>EmployeeBank.DocAttachment</c>).</summary>
+public class EmployeeBankAttachmentOwnerPolicy : ScreenPermissionAttachmentOwnerPolicy<EmployeeBank>
+{
+    public const string Type = "EmployeeBank";
+
+    public EmployeeBankAttachmentOwnerPolicy(IRepository<EmployeeBank> repository, IPermissionChecker permissionChecker)
+        : base(repository, permissionChecker)
+    {
+    }
+
+    public override string EntityType => Type;
+
+    protected override string ViewPermission => AppPermissions.Pages_PersonnelAdministration_EmployeeBanks;
+
+    protected override string EditPermission => AppPermissions.Pages_PersonnelAdministration_EmployeeBanks_Edit;
+}
+
 /// <summary>Certificates and attendance sheets on an employee training record.</summary>
 public class EmployeeTrainingAttachmentOwnerPolicy : ScreenPermissionAttachmentOwnerPolicy<EmployeeTraining>
 {

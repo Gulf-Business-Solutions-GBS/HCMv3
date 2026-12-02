@@ -1,6 +1,6 @@
 <div class="row align-items-center mb-4">
     <div class="col-12 text-end">
-        @if ('Pages.PayrollManagement.SimulationSalaryRegisterDetails.Create' | permission) {
+        @if ('Pages.PayrollManagement.AbsenceViolationRuleExceptions.Create' | permission) {
             <button type="button" class="btn btn-primary" (click)="createRecord()">
                 <i class="fa fa-plus"></i>
                 {{ 'CreateNew' | localize }}
@@ -30,25 +30,22 @@
                         [hidden]="
                             !(
                                 [
-                                    'Pages.PayrollManagement.SimulationSalaryRegisterDetails.Edit',
-                                    'Pages.PayrollManagement.SimulationSalaryRegisterDetails.Delete',
+                                    'Pages.PayrollManagement.AbsenceViolationRuleExceptions.Edit',
+                                    'Pages.PayrollManagement.AbsenceViolationRuleExceptions.Delete',
                                 ] | permissionAny
                             )
                         ">
                         {{ 'Actions' | localize }}
                     </th>
-                    <th style="min-width: 180px">{{ 'WageTypeId' | localize }}</th>
-                    <th style="min-width: 100px" pSortableColumn="rate">
-                        {{ 'Rate' | localize }}
-                        <p-sortIcon field="rate" />
+                    <th style="min-width: 110px">{{ 'EmpCode' | localize }}</th>
+                    <th style="min-width: 220px">{{ 'Employee' | localize }}</th>
+                    <th style="min-width: 130px" pSortableColumn="startDate">
+                        {{ 'StartDate' | localize }}
+                        <p-sortIcon field="startDate" />
                     </th>
-                    <th style="min-width: 100px" pSortableColumn="number">
-                        {{ 'Number' | localize }}
-                        <p-sortIcon field="number" />
-                    </th>
-                    <th style="min-width: 120px" pSortableColumn="amount">
-                        {{ 'Amount' | localize }}
-                        <p-sortIcon field="amount" />
+                    <th style="min-width: 130px" pSortableColumn="endDate">
+                        {{ 'EndDate' | localize }}
+                        <p-sortIcon field="endDate" />
                     </th>
                 </tr>
             </ng-template>
@@ -59,8 +56,8 @@
                         [hidden]="
                             !(
                                 [
-                                    'Pages.PayrollManagement.SimulationSalaryRegisterDetails.Edit',
-                                    'Pages.PayrollManagement.SimulationSalaryRegisterDetails.Delete',
+                                    'Pages.PayrollManagement.AbsenceViolationRuleExceptions.Edit',
+                                    'Pages.PayrollManagement.AbsenceViolationRuleExceptions.Delete',
                                 ] | permissionAny
                             )
                         ">
@@ -69,10 +66,10 @@
                             {{ 'Actions' | localize }}
                         </button>
                     </td>
-                    <td style="min-width: 180px">{{ record.wageTypeName }}</td>
-                    <td style="min-width: 100px">{{ record.rate }}</td>
-                    <td style="min-width: 100px">{{ record.number }}</td>
-                    <td style="min-width: 120px">{{ record.amount }}</td>
+                    <td style="min-width: 110px">{{ record.employeeCode }}</td>
+                    <td style="min-width: 220px">{{ record.employeeName }}</td>
+                    <td style="min-width: 130px">{{ record.startDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                    <td style="min-width: 130px">{{ record.endDate | luxonFormat: 'yyyy-MM-dd' }}</td>
                 </tr>
             </ng-template>
         </p-table>
@@ -95,4 +92,4 @@
     <!--<Primeng-TurboTable-End>-->
 </div>
 
-<createOrEditSimulationSalaryRegisterDetailModal #createOrEditModal (modalSave)="reloadPage()" />
+<createOrEditAbsenceViolationRuleExceptionModal #createOrEditModal (modalSave)="reloadPage()" />

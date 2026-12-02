@@ -4,6 +4,7 @@ import {
     EmployeeBankDto,
     EmployeeBanksServiceProxy,
     GetAllEmployeeBanksInput,
+    PaymentType,
 } from '@shared/service-proxies/service-proxies';
 import { LazyLoadEvent, MenuItem } from 'primeng/api';
 import { Paginator, PaginatorModule } from 'primeng/paginator';
@@ -87,6 +88,18 @@ export class EmployeeBanksComponent extends AppComponentBase {
             ? paginator.rows || this.primengTableHelper.defaultRecordsCountPerPage
             : this.primengTableHelper.defaultRecordsCountPerPage;
         this.getRecords({ first: (paginator ? paginator.getPage() : 0) * rows, rows } as LazyLoadEvent);
+    }
+
+    /** Localization key for the payment type, matching the modal's choices. */
+    paymentTypeName(value: PaymentType): string {
+        switch (value) {
+            case PaymentType.Bank:
+                return 'Bank';
+            case PaymentType.Cash:
+                return 'Cash';
+            default:
+                return 'Na';
+        }
     }
 
     createRecord(): void {

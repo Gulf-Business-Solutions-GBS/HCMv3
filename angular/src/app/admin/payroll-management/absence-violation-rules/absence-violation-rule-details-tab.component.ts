@@ -1,9 +1,10 @@
 import { Component, inject, input, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
-    GetAllSimulationSalaryRegisterDetailsInput,
-    SimulationSalaryRegisterDetailDto,
-    SimulationSalaryRegisterDetailsServiceProxy,
+    AbsenceViolationAction,
+    AbsenceViolationRuleDetailDto,
+    AbsenceViolationRuleDetailsServiceProxy,
+    GetAllAbsenceViolationRuleDetailsInput,
 } from '@shared/service-proxies/service-proxies';
 import { LazyLoadEvent, MenuItem } from 'primeng/api';
 import { Paginator, PaginatorModule } from 'primeng/paginator';
@@ -14,37 +15,45 @@ import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
-import { CreateOrEditSimulationSalaryRegisterDetailModalComponent } from '../../simulation-salary-register-details/create-or-edit-simulation-salary-register-detail-modal.component';
+import { CreateOrEditAbsenceViolationRuleDetailModalComponent } from '../absence-violation-rule-details/create-or-edit-absence-violation-rule-detail-modal.component';
 
-/** Details tab of the simulation salary register page: the wage type lines of this register only. */
+/**
+ * Detail tab of the absence violation rule page: the rule's escalation steps, in LHRMS column order
+ * (Step, Day Interval, Action, Action Type, Notification Config, Hold Till Punch Found).
+ */
 @Component({
-    selector: 'simulationSalaryRegisterDetailsTab',
-    templateUrl: './simulation-salary-register-details-tab.component.html',
+    selector: 'absenceViolationRuleDetailsTab',
+    templateUrl: './absence-violation-rule-details-tab.component.html',
     imports: [
         BusyIfDirective,
         TableModule,
         PaginatorModule,
         TieredMenu,
-        CreateOrEditSimulationSalaryRegisterDetailModalComponent,
+        CreateOrEditAbsenceViolationRuleDetailModalComponent,
         LocalizePipe,
         PermissionPipe,
         PermissionAnyPipe,
     ],
 })
-export class SimulationSalaryRegisterDetailsTabComponent extends AppComponentBase {
-    private _detailsService = inject(SimulationSalaryRegisterDetailsServiceProxy);
+export class AbsenceViolationRuleDetailsTabComponent extends AppComponentBase {
+    private _absenceViolationRuleDetailsService = inject(AbsenceViolationRuleDetailsServiceProxy);
 
-    readonly simulationSalaryRegisterId = input.required<number>();
+    readonly absenceViolationRuleId = input.required<number>();
 
-    readonly createOrEditModal =
-        viewChild<CreateOrEditSimulationSalaryRegisterDetailModalComponent>('createOrEditModal');
+    readonly createOrEditModal = viewChild<CreateOrEditAbsenceViolationRuleDetailModalComponent>('createOrEditModal');
     readonly dataTable = viewChild<Table>('dataTable');
     readonly paginator = viewChild<Paginator>('paginator');
 
     readonly activeMenuItems = signal<MenuItem[]>([]);
 
-    // No getRecords() in ngOnInit: the PrimeNG table's (onLazyLoad) triggers the first load.
+    /** Localization keys of the action names, as the Create/Edit pop-up shows them. */
+    private readonly _actionKeys: Record<number, string> = {
+        [AbsenceViolationAction.Notification]: 'Notification',
+        [AbsenceViolationAction.Violation]: 'Violation',
+        [AbsenceViolationAction.Leave]: 'Leave',
+    };
 
+    // No ngOnInit load: the PrimeNG table's (onLazyLoad) triggers the first getRecords().
     getRecords(event?: LazyLoadEvent): void {
         if (this.primengTableHelper.shouldResetPaging(event)) {
             this.paginator().changePage(0);
@@ -53,10 +62,10 @@ export class SimulationSalaryRegisterDetailsTabComponent extends AppComponentBas
 
         this.primengTableHelper.showLoadingIndicator();
 
-        this._detailsService
+        this._absenceViolationRuleDetailsService
             .getAll(
-                new GetAllSimulationSalaryRegisterDetailsInput({
-                    simulationSalaryRegisterId: this.simulationSalaryRegisterId(),
+                new GetAllAbsenceViolationRuleDetailsInput({
+                    absenceViolationRuleId: this.absenceViolationRuleId(),
                     sorting: this.primengTableHelper.getSorting(this.dataTable()),
                     maxResultCount: this.primengTableHelper.getMaxResultCount(this.paginator(), event),
                     skipCount: this.primengTableHelper.getSkipCount(this.paginator(), event),
@@ -75,27 +84,32 @@ export class SimulationSalaryRegisterDetailsTabComponent extends AppComponentBas
         this.getRecords({ first: this.paginator().getPage() * rows, rows } as LazyLoadEvent);
     }
 
-    createRecord(): void {
-        this.createOrEditModal().show(undefined, this.simulationSalaryRegisterId());
+    actionName(action: AbsenceViolationAction): string {
+        const key = this._actionKeys[action];
+        return key ? this.l(key) : '';
     }
 
-    showMenu(event: Event, record: SimulationSalaryRegisterDetailDto, menu: any): void {
+    createRecord(): void {
+        this.createOrEditModal().show(undefined, this.absenceViolationRuleId());
+    }
+
+    showMenu(event: Event, record: AbsenceViolationRuleDetailDto, menu: any): void {
         this.activeMenuItems.set(this.getMenuItems(record));
         menu.toggle(event);
     }
 
-    getMenuItems(record: SimulationSalaryRegisterDetailDto): MenuItem[] {
+    getMenuItems(record: AbsenceViolationRuleDetailDto): MenuItem[] {
         const items: MenuItem[] = [];
 
-        if (this.permission.isGranted('Pages.PayrollManagement.SimulationSalaryRegisterDetails.Edit')) {
+        if (this.permission.isGranted('Pages.PayrollManagement.AbsenceViolationRuleDetails.Edit')) {
             items.push({
                 label: this.l('Edit'),
                 icon: 'pi pi-pencil',
-                command: () => this.createOrEditModal().show(record.id, this.simulationSalaryRegisterId()),
+                command: () => this.createOrEditModal().show(record.id, this.absenceViolationRuleId()),
             });
         }
 
-        if (this.permission.isGranted('Pages.PayrollManagement.SimulationSalaryRegisterDetails.Delete')) {
+        if (this.permission.isGranted('Pages.PayrollManagement.AbsenceViolationRuleDetails.Delete')) {
             items.push({
                 label: this.l('Delete'),
                 icon: 'pi pi-trash',
@@ -106,13 +120,14 @@ export class SimulationSalaryRegisterDetailsTabComponent extends AppComponentBas
         return items;
     }
 
-    deleteRecord(record: SimulationSalaryRegisterDetailDto): void {
+    deleteRecord(record: AbsenceViolationRuleDetailDto): void {
+        // Steps have no name of their own; the step number identifies one within its rule.
         this.message.confirm(
-            this.l('SimpleLookupDeleteWarningMessage', record.wageTypeName),
+            this.l('SimpleLookupDeleteWarningMessage', `${this.l('Step')} ${record.step}`),
             this.l('AreYouSure'),
             (isConfirmed) => {
                 if (isConfirmed) {
-                    this._detailsService.delete(record.id).subscribe(() => {
+                    this._absenceViolationRuleDetailsService.delete(record.id).subscribe(() => {
                         this.reloadPage();
                         this.notify.success(this.l('SuccessfullyDeleted'));
                     });

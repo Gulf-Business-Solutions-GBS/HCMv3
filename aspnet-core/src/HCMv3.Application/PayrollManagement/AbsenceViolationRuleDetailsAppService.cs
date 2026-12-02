@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Dynamic.Core;
 using System.Threading.Tasks;
@@ -7,6 +8,8 @@ using Abp.Domain.Repositories;
 using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
+using HCMv3.GeneralMasterInfo;
+using HCMv3.GeneralMasterInfo.Dto;
 using HCMv3.PayrollManagement.Dto;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -24,10 +27,17 @@ namespace HCMv3.PayrollManagement;
 public class AbsenceViolationRuleDetailsAppService : HCMv3AppServiceBase, IAbsenceViolationRuleDetailsAppService
 {
     private readonly IRepository<AbsenceViolationRuleDetail> _absenceViolationRuleDetailRepository;
+    private readonly IRepository<AbsenceType> _absenceTypeRepository;
+    private readonly IRepository<DisciplinaryType> _disciplinaryTypeRepository;
 
-    public AbsenceViolationRuleDetailsAppService(IRepository<AbsenceViolationRuleDetail> absenceViolationRuleDetailRepository)
+    public AbsenceViolationRuleDetailsAppService(
+        IRepository<AbsenceViolationRuleDetail> absenceViolationRuleDetailRepository,
+        IRepository<AbsenceType> absenceTypeRepository,
+        IRepository<DisciplinaryType> disciplinaryTypeRepository)
     {
         _absenceViolationRuleDetailRepository = absenceViolationRuleDetailRepository;
+        _absenceTypeRepository = absenceTypeRepository;
+        _disciplinaryTypeRepository = disciplinaryTypeRepository;
     }
 
     [HttpPost]
@@ -47,9 +57,73 @@ public class AbsenceViolationRuleDetailsAppService : HCMv3AppServiceBase, IAbsen
             .PageBy(input)
             .ToListAsync();
 
-        return new PagedResultDto<AbsenceViolationRuleDetailDto>(
-            totalCount,
-            items.Select(ToDto).ToList());
+        var dtos = items.Select(ToDto).ToList();
+        await FillActionTypeNamesAsync(dtos);
+
+        return new PagedResultDto<AbsenceViolationRuleDetailDto>(totalCount, dtos);
+    }
+
+    /// <remarks>
+    /// POST with an input DTO: as a GET query parameter the enum is inlined in Swagger and NSwag would invent a
+    /// generic <c>Action</c> type for it instead of reusing <see cref="AbsenceViolationAction"/>.
+    /// </remarks>
+    [HttpPost]
+    public async Task<List<SimpleLookupDto>> GetActionTypeOptions(GetActionTypeOptionsInput input)
+    {
+        switch (input.Action)
+        {
+            case AbsenceViolationAction.Leave:
+                return await _absenceTypeRepository.GetAll()
+                    .OrderBy(t => t.NameEn)
+                    .Select(t => new SimpleLookupDto { Id = t.Id, Code = t.Code, NameEn = t.NameEn, NameAr = t.NameAr })
+                    .ToListAsync();
+            case AbsenceViolationAction.Violation:
+                return await _disciplinaryTypeRepository.GetAll()
+                    .OrderBy(t => t.NameEn)
+                    .Select(t => new SimpleLookupDto { Id = t.Id, Code = t.Code, NameEn = t.NameEn, NameAr = t.NameAr })
+                    .ToListAsync();
+            default:
+                return new List<SimpleLookupDto>();
+        }
+    }
+
+    /// <summary>
+    /// <see cref="AbsenceViolationRuleDetail.ActionTypeId"/> has no foreign key (it points at an absence type or a
+    /// disciplinary type depending on the action), so its name is looked up here, one query per table.
+    /// </summary>
+    private async Task FillActionTypeNamesAsync(List<AbsenceViolationRuleDetailDto> dtos)
+    {
+        var leaveIds = dtos
+            .Where(d => d.Action == AbsenceViolationAction.Leave && d.ActionTypeId.HasValue)
+            .Select(d => d.ActionTypeId.Value).Distinct().ToList();
+        var violationIds = dtos
+            .Where(d => d.Action == AbsenceViolationAction.Violation && d.ActionTypeId.HasValue)
+            .Select(d => d.ActionTypeId.Value).Distinct().ToList();
+
+        var leaveNames = leaveIds.Count == 0
+            ? new Dictionary<int, string>()
+            : await _absenceTypeRepository.GetAll()
+                .Where(t => leaveIds.Contains(t.Id))
+                .ToDictionaryAsync(t => t.Id, t => t.NameEn);
+        var violationNames = violationIds.Count == 0
+            ? new Dictionary<int, string>()
+            : await _disciplinaryTypeRepository.GetAll()
+                .Where(t => violationIds.Contains(t.Id))
+                .ToDictionaryAsync(t => t.Id, t => t.NameEn);
+
+        foreach (var dto in dtos.Where(d => d.ActionTypeId.HasValue))
+        {
+            var names = dto.Action switch
+            {
+                AbsenceViolationAction.Leave => leaveNames,
+                AbsenceViolationAction.Violation => violationNames,
+                _ => null
+            };
+            if (names != null && names.TryGetValue(dto.ActionTypeId.Value, out var name))
+            {
+                dto.ActionTypeName = name;
+            }
+        }
     }
 
     public async Task<GetAbsenceViolationRuleDetailForEditOutput> GetAbsenceViolationRuleDetailForEdit(EntityDto input)

@@ -2270,6 +2270,7 @@
     <text name="PaymentCurrencyId">عملة الدفع</text>
     <text name="AccountNum">رقم الحساب</text>
     <text name="BankBranch">فرع البنك</text>
+    <text name="BankDetails">تفاصيل البنك</text>
     <text name="AssetId">العهدة</text>
     <text name="AssetDeductionMode">طريقة خصم العهدة</text>
     <text name="WorkLocationId">مكان العمل</text>
@@ -7999,6 +8000,7 @@
     <text name="CurrencyCannotBeBlank">لا يمكن ترك العملة فارغة.</text>
     <text name="PaymentDateCannotBeBlank">لا يمكن ترك تاريخ الدفع فارغاً.</text>
     <text name="SalaryRegister">سجل الرواتب</text>
+    <text name="SimulationSalaryRegister">سجل الرواتب التجريبي</text>
     <text name="SalaryRegisterDetail">تفاصيل سجل الرواتب</text>
     <text name="TicketDateCannotBeBlank">لا يمكن ترك تاريخ التذكرة فارغاً.</text>
     <text name="TicketCompensateCannotBeBlankOrZero">لا يمكن أن يكون التعويض فارغاً أو صفراً.</text>

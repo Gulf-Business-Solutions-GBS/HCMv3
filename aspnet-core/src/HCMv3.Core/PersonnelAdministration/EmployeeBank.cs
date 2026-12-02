@@ -24,10 +24,9 @@ namespace HCMv3.PersonnelAdministration;
 /// a "may cause cycles or multiple cascade paths" migration error. NOT configured here since this wave does
 /// not touch <c>HCMv3DbContext</c>.
 ///
-/// DELIBERATE SIMPLIFICATION: the legacy auto-EndDate cascade (each new/edited/deleted EmployeeBank record
-/// recomputes sibling records' <c>EndDate</c> so periods never overlap) is NOT ported -- only the essential
-/// no-duplicate-StartDate-per-employee validation is (see <c>EmployeeBanksAppService</c>, same
-/// cross-record-cascade omission approach as every other ledger entity in this port).
+/// END DATE: never entered. As in legacy <c>SetEndDate</c>, every save, delete and approval recomputes the
+/// employee's records so each ends the day before the next Effective Date and the latest is open-ended
+/// (<see cref="Services.EmployeeBankEndDateChain"/>).
 /// </summary>
 public class EmployeeBank : FullAuditedEntity, IMustHaveTenant, IHasEmployeeId, IWorkflowEnabledEntity
 {

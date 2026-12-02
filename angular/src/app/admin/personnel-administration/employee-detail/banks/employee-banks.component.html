@@ -35,19 +35,23 @@
                             ">
                             {{ 'Actions' | localize }}
                         </th>
-                        <th>{{ 'BankId' | localize }}</th>
-                        <th>{{ 'PayerBankId' | localize }}</th>
+                        <!-- Legacy EmployeeBank_ListView: End Date and Payer Bank are not columns. -->
+                        <th>{{ 'Bank' | localize }}</th>
                         <th pSortableColumn="startDate">
-                            {{ 'StartDate' | localize }}
+                            {{ 'EffectiveDate' | localize }}
                             <p-sortIcon field="startDate" />
                         </th>
-                        <th pSortableColumn="endDate">
-                            {{ 'EndDate' | localize }}
-                            <p-sortIcon field="endDate" />
+                        <th>{{ 'BankCountry' | localize }}</th>
+                        <th pSortableColumn="paymentType">
+                            {{ 'PaymentType' | localize }}
+                            <p-sortIcon field="paymentType" />
                         </th>
-                        <th>{{ 'PaymentType' | localize }}</th>
-                        <th>{{ 'AccountNum' | localize }}</th>
-                        <th>{{ 'Iban' | localize }}</th>
+                        <th pSortableColumn="accountNum">
+                            {{ 'AccountNumber' | localize }}
+                            <p-sortIcon field="accountNum" />
+                        </th>
+                        <th>{{ 'PaymentCurrency' | localize }}</th>
+                        <th>{{ 'IBAN' | localize }}</th>
                         <th>{{ 'BankBranch' | localize }}</th>
                     </tr>
                 </ng-template>
@@ -71,11 +75,11 @@
                             </button>
                         </td>
                         <td>{{ record.bankNameEn }}</td>
-                        <td>{{ record.payerBankNameEn }}</td>
                         <td>{{ record.startDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                        <td>{{ record.endDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                        <td>{{ record.paymentType }}</td>
+                        <td>{{ record.bankCountryNameEn }}</td>
+                        <td>{{ paymentTypeName(record.paymentType) | localize }}</td>
                         <td>{{ record.accountNum }}</td>
+                        <td>{{ record.paymentCurrencyNameEn }}</td>
                         <td>{{ record.iban }}</td>
                         <td>{{ record.bankBranch }}</td>
                     </tr>

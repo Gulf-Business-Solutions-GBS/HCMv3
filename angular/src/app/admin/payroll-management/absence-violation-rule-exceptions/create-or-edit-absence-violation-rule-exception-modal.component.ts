@@ -67,20 +67,26 @@ export class CreateOrEditAbsenceViolationRuleExceptionModalComponent extends App
     readonly absenceViolationRules = signal<SimpleLookupDto[]>([]);
     readonly employees = signal<EmployeeDto[]>([]);
 
-    show(absenceViolationRuleExceptionId?: number): void {
+    /** Set when the pop-up is opened from a rule page: the exception belongs to that rule and the rule picker is hidden. */
+    readonly fixedRuleId = signal<number | undefined>(undefined);
+
+    show(absenceViolationRuleExceptionId?: number, absenceViolationRuleId?: number): void {
         this.isNew.set(!absenceViolationRuleExceptionId);
+        this.fixedRuleId.set(absenceViolationRuleId);
         this.active.set(true);
 
-        this._absenceViolationRulesService
-            .getAll(
-                new GetAllSimpleLookupsInput({
-                    maxResultCount: 1000,
-                    skipCount: 0,
-                    sorting: undefined,
-                    filter: undefined,
-                })
-            )
-            .subscribe((result) => this.absenceViolationRules.set(result.items));
+        if (!absenceViolationRuleId) {
+            this._absenceViolationRulesService
+                .getAll(
+                    new GetAllSimpleLookupsInput({
+                        maxResultCount: 1000,
+                        skipCount: 0,
+                        sorting: undefined,
+                        filter: undefined,
+                    })
+                )
+                .subscribe((result) => this.absenceViolationRules.set(result.items));
+        }
 
         this._employeesService
             .getAll(
@@ -89,7 +95,9 @@ export class CreateOrEditAbsenceViolationRuleExceptionModalComponent extends App
             .subscribe((result) => this.employees.set(result.items));
 
         if (!absenceViolationRuleExceptionId) {
-            this.absenceViolationRuleException.set(new CreateOrEditAbsenceViolationRuleExceptionDto());
+            const exception = new CreateOrEditAbsenceViolationRuleExceptionDto();
+            exception.absenceViolationRuleId = absenceViolationRuleId;
+            this.absenceViolationRuleException.set(exception);
             this.modal().show();
         } else {
             this._absenceViolationRuleExceptionsService
@@ -102,7 +110,13 @@ export class CreateOrEditAbsenceViolationRuleExceptionModalComponent extends App
     }
 
     onShown(): void {
-        document.getElementById('AbsenceViolationRuleException_AbsenceViolationRuleId')?.focus();
+        document
+            .getElementById(
+                this.fixedRuleId()
+                    ? 'AbsenceViolationRuleException_EmployeeId'
+                    : 'AbsenceViolationRuleException_AbsenceViolationRuleId'
+            )
+            ?.focus();
     }
 
     save(): void {

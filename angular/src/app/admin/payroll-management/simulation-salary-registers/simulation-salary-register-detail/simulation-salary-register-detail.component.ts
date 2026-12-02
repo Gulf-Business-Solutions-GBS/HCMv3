@@ -6,42 +6,28 @@ import {
     SimulationSalaryRegisterDto,
     SimulationSalaryRegistersServiceProxy,
 } from '@shared/service-proxies/service-proxies';
+import { DateTime } from 'luxon';
 import { finalize } from 'rxjs/operators';
 import { SubHeaderComponent } from '@app/shared/common/sub-header/sub-header.component';
 import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { CreateOrEditSimulationSalaryRegisterModalComponent } from '../create-or-edit-simulation-salary-register-modal.component';
-import { SimulationSalaryRegisterDetailsTabComponent } from './simulation-salary-register-details-tab.component';
-
-interface RecordTab {
-    /** Goes in the URL fragment (`/simulation-salary-registers/12#details`), so a refresh keeps the tab. */
-    id: string;
-    labelKey: string;
-    permission: string;
-}
-
-const SIMULATION_SALARY_REGISTER_TABS: RecordTab[] = [
-    {
-        id: 'details',
-        labelKey: 'SimulationSalaryRegisterDetails',
-        permission: 'Pages.PayrollManagement.SimulationSalaryRegisterDetails',
-    },
-];
+import { SimulationSalaryRegisterLinesComponent } from './simulation-salary-register-lines.component';
 
 /**
- * One simulation salary register: its header read-only (Edit opens the usual dialog) and its wage type lines
- * as a tab below, filtered to this register. Same layout as the absence deduction rule page.
+ * One simulation salary register, laid out like the Salary Register page: the header read-only (Edit opens the
+ * usual dialog) and the wage type lines below it, read-only (payroll engine simulation output), each line
+ * expanding to its Days Detail.
  */
 @Component({
     templateUrl: './simulation-salary-register-detail.component.html',
-    styleUrl: '../../../../shared/common/detail-tabs/detail-tabs.css',
     animations: [appModuleAnimation()],
     imports: [
         SubHeaderComponent,
         BusyIfDirective,
         CreateOrEditSimulationSalaryRegisterModalComponent,
-        SimulationSalaryRegisterDetailsTabComponent,
+        SimulationSalaryRegisterLinesComponent,
         LocalizePipe,
         LuxonFormatPipe,
     ],
@@ -57,17 +43,23 @@ export class SimulationSalaryRegisterDetailComponent extends AppComponentBase im
     readonly register = signal<SimulationSalaryRegisterDto | undefined>(undefined);
     readonly loading = signal<boolean>(false);
 
+    /** Legacy caption, e.g. "5363 Reg(Jun-2024)", with "Retro(May-2024)" when for and in period differ. */
     readonly title = computed(() => {
         const register = this.register();
-        return register?.employeeCode
-            ? `${this.l('SimulationSalaryRegisters')} - ${register.employeeCode}`
-            : this.l('SimulationSalaryRegisters');
+        if (!register?.employeeCode) {
+            return this.l('SimulationSalaryRegisters');
+        }
+        const run = register.payrollRunType === 0 ? this.l('Regular') : this.l('OffCycle');
+        const month = (d: DateTime) => d?.toFormat('MMM-yyyy');
+        const retro =
+            register.forPeriod && register.inPeriod && !register.forPeriod.hasSame(register.inPeriod, 'day')
+                ? ` ${this.l('Retro')}(${month(register.forPeriod)})`
+                : '';
+        return `${this.l('SimulationSalaryRegisters')} - ${register.employeeCode} ${run} (${month(register.inPeriod)})${retro}`;
     });
 
     readonly canEdit = this.permission.isGranted('Pages.PayrollManagement.SimulationSalaryRegisters.Edit');
-
-    readonly tabs = SIMULATION_SALARY_REGISTER_TABS.filter((tab) => this.permission.isGranted(tab.permission));
-    readonly activeTabId = signal<string | undefined>(this.tabs[0]?.id);
+    readonly canSeeLines = this.permission.isGranted('Pages.PayrollManagement.SimulationSalaryRegisterDetails');
 
     ngOnInit(): void {
         this._route.paramMap.subscribe((params) => {
@@ -77,11 +69,6 @@ export class SimulationSalaryRegisterDetailComponent extends AppComponentBase im
                 this.load(id);
             }
         });
-
-        this._route.fragment.subscribe((fragment) => {
-            const requested = this.tabs.find((tab) => tab.id === fragment);
-            this.activeTabId.set((requested ?? this.tabs[0])?.id);
-        });
     }
 
     load(id: number): void {
@@ -90,14 +77,6 @@ export class SimulationSalaryRegisterDetailComponent extends AppComponentBase im
             .getSimulationSalaryRegister(id)
             .pipe(finalize(() => this.loading.set(false)))
             .subscribe((result) => this.register.set(result));
-    }
-
-    selectTab(tab: RecordTab): void {
-        if (this.activeTabId() === tab.id) {
-            return;
-        }
-        this.activeTabId.set(tab.id);
-        this._router.navigate([], { relativeTo: this._route, fragment: tab.id, replaceUrl: true });
     }
 
     edit(): void {
@@ -114,6 +93,10 @@ export class SimulationSalaryRegisterDetailComponent extends AppComponentBase im
 
     goBack(): void {
         this._router.navigate(['/app/admin/simulation-salary-registers']);
+    }
+
+    employeeText(register: SimulationSalaryRegisterDto): string {
+        return [register.employeeCode, register.employeeName].filter((part) => !!part).join(' - ');
     }
 
     payrollResultTypeKey(value: number | undefined): string {

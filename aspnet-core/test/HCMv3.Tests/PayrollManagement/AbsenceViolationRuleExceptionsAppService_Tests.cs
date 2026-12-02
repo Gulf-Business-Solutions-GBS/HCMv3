@@ -100,6 +100,31 @@ public class AbsenceViolationRuleExceptionsAppService_Tests : PayrollManagementA
     }
 
     [Fact]
+    public async Task Should_List_Employee_Code_And_Full_Name()
+    {
+        var ruleId = CreateAbsenceViolationRule("AVR4");
+        var employeeId = CreateEmployee("Mary");
+        var employee = Context.Employees.Find(employeeId);
+        employee.Code = "E100";
+        employee.FullNameEn = "Mary Ann Doe";
+        Context.SaveChanges();
+        var service = CreateAppService();
+
+        await service.CreateOrEdit(new CreateOrEditAbsenceViolationRuleExceptionDto
+        {
+            AbsenceViolationRuleId = ruleId,
+            EmployeeId = employeeId,
+            StartDate = new DateTime(2026, 1, 1),
+            EndDate = new DateTime(2026, 1, 31)
+        });
+
+        var result = await service.GetAll(new GetAllAbsenceViolationRuleExceptionsInput { AbsenceViolationRuleId = ruleId });
+
+        result.Items[0].EmployeeCode.ShouldBe("E100");
+        result.Items[0].EmployeeName.ShouldBe("Mary Ann Doe");
+    }
+
+    [Fact]
     public async Task Should_Throw_On_Overlapping_Date_Range_For_Same_Employee()
     {
         var ruleId = CreateAbsenceViolationRule("AVR3");

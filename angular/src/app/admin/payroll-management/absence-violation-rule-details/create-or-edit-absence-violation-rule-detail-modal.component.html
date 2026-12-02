@@ -28,6 +28,7 @@
                             [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
+                        @if (!fixedRuleId()) {
                         <div class="row">
                             <div class="col-md-12 mb-5">
                                 <label class="form-label required" for="AbsenceViolationRuleDetail_AbsenceViolationRuleId">{{ 'AbsenceViolationRules' | localize }}</label>
@@ -47,6 +48,7 @@
                                 <validation-messages [formCtrl]="absenceViolationRuleIdInput" />
                             </div>
                         </div>
+                        }
                         <div class="row">
                             <div class="col-md-3 mb-5">
                                 <label class="form-label" for="AbsenceViolationRuleDetail_Step">{{ 'Step' | localize }}</label>
@@ -75,7 +77,7 @@
                                     class="form-select"
                                     name="Action"
                                     [ngModel]="absenceViolationRuleDetail().action"
-                                    (ngModelChange)="updateField('action', $event)">
+                                    (ngModelChange)="changeAction($event)">
                                     @for (action of actions; track action.value) {
                                         <option [ngValue]="action.value">{{ action.name | localize }}</option>
                                     }
@@ -83,13 +85,19 @@
                             </div>
                             <div class="col-md-3 mb-5">
                                 <label class="form-label" for="AbsenceViolationRuleDetail_ActionTypeId">{{ 'ActionType' | localize }}</label>
-                                <input
+                                <!-- Absence types for Leave, disciplinary types for Violation; none for Notification. -->
+                                <select
                                     id="AbsenceViolationRuleDetail_ActionTypeId"
-                                    class="form-control"
-                                    type="number"
+                                    class="form-select"
                                     name="ActionTypeId"
+                                    [disabled]="!hasActionType()"
                                     [ngModel]="absenceViolationRuleDetail().actionTypeId"
-                                    (ngModelChange)="updateField('actionTypeId', $event)" />
+                                    (ngModelChange)="updateField('actionTypeId', $event)">
+                                    <option [ngValue]="undefined"></option>
+                                    @for (option of actionTypeOptions(); track option.id) {
+                                        <option [ngValue]="option.id">{{ option.nameEn }}</option>
+                                    }
+                                </select>
                             </div>
                         </div>
                         <div class="row">

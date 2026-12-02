@@ -14,6 +14,8 @@ public class AbsenceViolationRuleExceptionDto : EntityDto<int>
 
     public int EmployeeId { get; set; }
 
+    public string EmployeeCode { get; set; }
+
     public string EmployeeName { get; set; }
 
     public DateTime StartDate { get; set; }

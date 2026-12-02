@@ -126,6 +126,29 @@ public class SimulationSalaryRegistersAppService_Tests : PayrollManagementAppSer
     }
 
     [Fact]
+    public async Task Should_Return_The_Employee_Name_For_The_Page_Header()
+    {
+        var employeeId = CreateEmployee();
+        var employee = Context.Employees.Find(employeeId);
+        employee.FullNameEn = "SSR Employee Name";
+        Context.SaveChanges();
+        var reasonTypeId = CreatePayrollReasonType("SSR_RT5");
+        var service = CreateAppService();
+        await service.CreateOrEdit(new CreateOrEditSimulationSalaryRegisterDto
+        {
+            EmployeeId = employeeId,
+            ForPeriod = new DateTime(2026, 5, 1),
+            InPeriod = new DateTime(2026, 5, 1),
+            PayrollReasonTypeId = reasonTypeId
+        });
+        var id = (await service.GetAll(new GetAllSimulationSalaryRegistersInput { EmployeeId = employeeId })).Items[0].Id;
+
+        var register = await service.GetSimulationSalaryRegister(new Abp.Application.Services.Dto.EntityDto(id));
+
+        register.EmployeeName.ShouldBe("SSR Employee Name");
+    }
+
+    [Fact]
     public async Task Should_Throw_When_The_Register_Does_Not_Exist()
     {
         var service = CreateAppService();

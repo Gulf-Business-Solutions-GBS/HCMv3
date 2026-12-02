@@ -1,4 +1,4 @@
-import { Component, inject, output, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, output, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     BankDto,
@@ -8,6 +8,7 @@ import {
     CurrencyDto,
     CountriesServiceProxy,
     EmployeeBanksServiceProxy,
+    EmployeesServiceProxy,
     GetAllBanksInput,
     GetAllCurrenciesInput,
     GetAllSimpleLookupsInput,
@@ -25,11 +26,16 @@ import { DateTime } from 'luxon';
 import { attachEffectiveDatedPrefill } from '@app/shared/common/effective-dated/attach-effective-dated-prefill';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 import { RecordDirectlyCheckComponent } from '@app/shared/common/record-directly/record-directly-check.component';
+import { AttachmentsComponent } from '@app/shared/common/attachments/attachments.component';
+
+/** Legacy CurrencyService.GetDefaultCurrency, which the server's CurrencyService also uses. */
+const DefaultCurrencyCode = 'KWD';
 
 @Component({
     selector: 'createOrEditEmployeeBankModal',
     templateUrl: './create-or-edit-employee-bank-modal.component.html',
     imports: [
+        AttachmentsComponent,
         RecordDirectlyCheckComponent,
         DateInputDirective,
         AppBsModalDirective,
@@ -44,6 +50,7 @@ export class CreateOrEditEmployeeBankModalComponent extends AppComponentBase {
     private _banksService = inject(BanksServiceProxy);
     private _countriesService = inject(CountriesServiceProxy);
     private _currenciesService = inject(CurrenciesServiceProxy);
+    private _employeesService = inject(EmployeesServiceProxy);
 
     readonly modal = viewChild<ModalDirective>('createOrEditModal');
     readonly modalSave = output<void>();
@@ -63,9 +70,23 @@ export class CreateOrEditEmployeeBankModalComponent extends AppComponentBase {
             record: this.record,
             isNew: this.isNew,
             keys: () => ({ EmployeeId: this.record().employeeId }),
-            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat('dd/MM/yyyy'))),
+            onPrefilled: (sourceDate) => {
+                const filled = this.record() as any;
+                if (filled.iBAN !== undefined) {
+                    this.updateField('iban', filled.iBAN);
+                }
+                // The prefill writes a copy taken before the lookups landed, so the default may need setting again.
+                this.applyDefaultCurrency();
+                this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat('dd/MM/yyyy')));
+            },
         });
     }
+
+    /** "Code - Name", shown read-only: the record belongs to the employee whose page this is. */
+    readonly employeeLabel = signal<string>('');
+
+    /** Legacy rule: a Bank is required only when the salary is paid into one. */
+    readonly isBankPayment = computed(() => this.record().paymentType === PaymentType.Bank);
 
     readonly banks = signal<BankDto[]>([]);
     readonly countries = signal<SimpleLookupDto[]>([]);
@@ -82,11 +103,25 @@ export class CreateOrEditEmployeeBankModalComponent extends AppComponentBase {
         this.active.set(true);
 
         this.loadLookups();
+        this.loadEmployeeLabel(employeeId);
 
         if (!id) {
-            const record = new CreateOrEditEmployeeBankDto();
+            // Legacy EmployeeBank.AfterConstruction: effective today, paid in the default currency.
+            // Every field named, even if empty: the effective-dated prefill fills only fields the record has.
+            const record = new CreateOrEditEmployeeBankDto({
+                bankId: undefined,
+                bankCountryId: undefined,
+                accountNum: undefined,
+                paymentCurrencyId: undefined,
+                iban: undefined,
+                bankBranch: undefined,
+                payerBankId: undefined,
+                // The prefill names IBAN "iBAN" (camel-cased from the entity); taken across in onPrefilled.
+                iBAN: undefined,
+            } as any);
             record.employeeId = employeeId;
             record.paymentType = PaymentType.Bank;
+            record.startDate = DateTime.now().startOf('day');
             this.record.set(record);
             this.modal().show();
         } else {
@@ -117,7 +152,33 @@ export class CreateOrEditEmployeeBankModalComponent extends AppComponentBase {
             .getAll(
                 new GetAllCurrenciesInput({ maxResultCount: 1000, skipCount: 0, sorting: undefined, filter: undefined })
             )
-            .subscribe((result) => this.currencies.set(result.items));
+            .subscribe((result) => {
+                this.currencies.set(result.items);
+                this.applyDefaultCurrency();
+            });
+    }
+
+    /** Legacy EmployeeBank.AfterConstruction: a new record is paid in the default currency unless one is chosen. */
+    private applyDefaultCurrency(): void {
+        if (!this.isNew() || this.record().paymentCurrencyId) {
+            return;
+        }
+
+        const defaultCurrency = this.currencies().find((c) => c.code === DefaultCurrencyCode);
+        if (defaultCurrency) {
+            this.updateField('paymentCurrencyId', defaultCurrency.id);
+        }
+    }
+
+    private loadEmployeeLabel(employeeId: number): void {
+        this.employeeLabel.set('');
+        this._employeesService.getEmployeeForEdit(employeeId).subscribe((result) => {
+            const employee = result.employee;
+            const name = [employee.firstNameEn, employee.secondNameEn, employee.thirdNameEn, employee.lastNameEn]
+                .filter((part) => !!part)
+                .join(' ');
+            this.employeeLabel.set(`${employee.code} - ${name}`);
+        });
     }
 
     onShown(): void {

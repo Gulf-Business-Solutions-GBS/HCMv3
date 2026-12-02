@@ -29,6 +29,7 @@
                     </div>
                     <div class="modal-body">
                         <div class="row">
+                            @if (!fixedRuleId()) {
                             <div class="col-md-6 mb-5">
                                 <label class="form-label required" for="AbsenceViolationRuleException_AbsenceViolationRuleId">{{ 'AbsenceViolationRules' | localize }}</label>
                                 <select
@@ -46,6 +47,7 @@
                                 </select>
                                 <validation-messages [formCtrl]="absenceViolationRuleIdInput" />
                             </div>
+                            }
                             <div class="col-md-6 mb-5">
                                 <label class="form-label required" for="AbsenceViolationRuleException_EmployeeId">{{ 'Employee' | localize }}</label>
                                 <select

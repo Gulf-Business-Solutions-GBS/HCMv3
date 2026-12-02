@@ -2294,6 +2294,7 @@
     <text name="PaymentCurrencyId">Payment Currency</text>
     <text name="AccountNum">Account Number</text>
     <text name="BankBranch">Bank Branch</text>
+    <text name="BankDetails">Bank Details</text>
     <text name="AssetId">Asset</text>
     <text name="AssetDeductionMode">Asset Deduction Mode</text>
     <text name="WorkLocationId">Work Location</text>
@@ -8164,6 +8165,7 @@
     <text name="CurrencyCannotBeBlank">Currency cannot be blank.</text>
     <text name="PaymentDateCannotBeBlank">Payment date cannot be blank.</text>
     <text name="SalaryRegister">Salary Register</text>
+    <text name="SimulationSalaryRegister">Simulation Salary Register</text>
     <text name="SalaryRegisterDetail">Salary Register Detail</text>
     <text name="TicketDateCannotBeBlank">Ticket date cannot be blank.</text>
     <text name="TicketCompensateCannotBeBlankOrZero">Compensate cannot be blank or zero.</text>

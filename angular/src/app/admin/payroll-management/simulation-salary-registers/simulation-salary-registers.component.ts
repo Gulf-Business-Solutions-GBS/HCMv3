@@ -99,8 +99,8 @@ export class SimulationSalaryRegistersComponent extends AppComponentBase impleme
         const items: MenuItem[] = [];
 
         items.push({
-            label: this.l('Details'),
-            icon: 'pi pi-list',
+            label: this.l('View'),
+            icon: 'pi pi-eye',
             command: () => this._router.navigate(['/app/admin/simulation-salary-registers', record.id]),
         });
 

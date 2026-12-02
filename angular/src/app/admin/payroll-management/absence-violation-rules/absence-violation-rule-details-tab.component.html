@@ -1,0 +1,108 @@
+<div class="row align-items-center mb-4">
+    <div class="col-12 text-end">
+        @if ('Pages.PayrollManagement.AbsenceViolationRuleDetails.Create' | permission) {
+            <button type="button" class="btn btn-primary" (click)="createRecord()">
+                <i class="fa fa-plus"></i>
+                {{ 'CreateNew' | localize }}
+            </button>
+        }
+    </div>
+</div>
+<div class="row align-items-center">
+    <!--<Primeng-TurboTable-Start>-->
+    <p-tieredMenu #actionsMenu [model]="activeMenuItems()" [popup]="true" appendTo="body" />
+    <div class="primeng-datatable-container" [busyIf]="primengTableHelper.isLoading()">
+        <p-table
+            #dataTable
+            sortMode="multiple"
+            (onLazyLoad)="getRecords($event)"
+            [value]="primengTableHelper.records()"
+            rows="{{ primengTableHelper.defaultRecordsCountPerPage }}"
+            [paginator]="false"
+            [lazy]="true"
+            [scrollable]="true"
+            scrollDirection="horizontal"
+            [resizableColumns]="primengTableHelper.resizableColumns">
+            <ng-template #header>
+                <tr>
+                    <th
+                        style="width: 130px"
+                        [hidden]="
+                            !(
+                                [
+                                    'Pages.PayrollManagement.AbsenceViolationRuleDetails.Edit',
+                                    'Pages.PayrollManagement.AbsenceViolationRuleDetails.Delete',
+                                ] | permissionAny
+                            )
+                        ">
+                        {{ 'Actions' | localize }}
+                    </th>
+                    <th style="min-width: 90px" pSortableColumn="step">
+                        {{ 'Step' | localize }}
+                        <p-sortIcon field="step" />
+                    </th>
+                    <th style="min-width: 110px" pSortableColumn="dayInterval">
+                        {{ 'DayInterval' | localize }}
+                        <p-sortIcon field="dayInterval" />
+                    </th>
+                    <th style="min-width: 120px" pSortableColumn="action">
+                        {{ 'Action' | localize }}
+                        <p-sortIcon field="action" />
+                    </th>
+                    <th style="min-width: 180px">{{ 'ActionType' | localize }}</th>
+                    <th style="min-width: 180px">{{ 'NotificationConfig' | localize }}</th>
+                    <th style="min-width: 150px">{{ 'HoldTillPunchFound' | localize }}</th>
+                </tr>
+            </ng-template>
+            <ng-template #body let-record="$implicit">
+                <tr>
+                    <td
+                        style="width: 130px"
+                        [hidden]="
+                            !(
+                                [
+                                    'Pages.PayrollManagement.AbsenceViolationRuleDetails.Edit',
+                                    'Pages.PayrollManagement.AbsenceViolationRuleDetails.Delete',
+                                ] | permissionAny
+                            )
+                        ">
+                        <button type="button" class="btn btn-primary btn-sm dropdown-toggle" (click)="showMenu($event, record, actionsMenu)">
+                            <i class="fa fa-cog"></i>
+                            {{ 'Actions' | localize }}
+                        </button>
+                    </td>
+                    <td style="min-width: 90px">{{ record.step }}</td>
+                    <td style="min-width: 110px">{{ record.dayInterval }}</td>
+                    <td style="min-width: 120px">{{ actionName(record.action) }}</td>
+                    <td style="min-width: 180px">{{ record.actionTypeName }}</td>
+                    <td style="min-width: 180px">{{ record.notificationConfigName }}</td>
+                    <td style="min-width: 150px">
+                        @if (record.holdTillPunchFound) {
+                            <span class="badge badge-light-success">{{ 'Yes' | localize }}</span>
+                        } @else {
+                            <span class="badge badge-light-dark">{{ 'No' | localize }}</span>
+                        }
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+        @if (primengTableHelper.totalRecordsCount() == 0) {
+            <div class="primeng-no-data">
+                {{ 'NoData' | localize }}
+            </div>
+        }
+        <div class="primeng-paging-container">
+            <p-paginator
+                [rows]="primengTableHelper.defaultRecordsCountPerPage"
+                #paginator
+                (onPageChange)="getRecords($event)"
+                [totalRecords]="primengTableHelper.totalRecordsCount()"
+                [rowsPerPageOptions]="primengTableHelper.predefinedRecordsCountPerPage"
+                [showCurrentPageReport]="true"
+                [currentPageReportTemplate]="'TotalRecordsCount' | localize: primengTableHelper.totalRecordsCount()" />
+        </div>
+    </div>
+    <!--<Primeng-TurboTable-End>-->
+</div>
+
+<createOrEditAbsenceViolationRuleDetailModal #createOrEditModal (modalSave)="reloadPage()" />

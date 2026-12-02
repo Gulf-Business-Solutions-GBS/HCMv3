@@ -39,14 +39,18 @@ namespace HCMv3.Ess;
 [AbpAuthorize(AppPermissions.Ess_MyBank)]
 public class MyBankAppService : MyTransactionAppServiceBase<EmployeeBank>, IMyBankAppService
 {
+    private readonly EmployeeBankEndDateChain _endDateChain;
+
     public MyBankAppService(
         IRepository<EmployeeBank> repository,
         IRepository<WorkflowRequest> requestRepository,
         IEmployeeScopeProvider employeeScopeProvider,
         IRequestMasterResolver requestMasterResolver,
-        IWorkflowApprovalService workflowApprovalService)
+        IWorkflowApprovalService workflowApprovalService,
+        EmployeeBankEndDateChain endDateChain)
         : base(repository, requestRepository, employeeScopeProvider, requestMasterResolver, workflowApprovalService)
     {
+        _endDateChain = endDateChain;
     }
 
     protected override string RequestType => BankWorkflowTransactionHandler.BankRequestType;
@@ -76,7 +80,7 @@ public class MyBankAppService : MyTransactionAppServiceBase<EmployeeBank>, IMyBa
         }
     }
 
-    public Task<MyRequestSubmissionDto> RequestBankChange(RequestBankChangeInput input)
+    public async Task<MyRequestSubmissionDto> RequestBankChange(RequestBankChangeInput input)
     {
         // One or the other, not necessarily both: some countries pay on an account number, others on IBAN.
         // The handler enforces this too; refused here so the employee is told before the row is created.
@@ -85,11 +89,12 @@ public class MyBankAppService : MyTransactionAppServiceBase<EmployeeBank>, IMyBa
             throw new UserFriendlyException(L("AccountNumberOrIbanIsRequired"));
         }
 
-        return CreateAndSubmitAsync(
-            employeeId => new EmployeeBank
+        var employeeId = 0;
+        var submission = await CreateAndSubmitAsync(
+            id => new EmployeeBank
             {
                 TenantId = AbpSession.TenantId ?? 0,
-                EmployeeId = employeeId,
+                EmployeeId = employeeId = id,
                 BankId = input.BankId,
                 AccountNum = input.AccountNum?.Trim(),
                 IBAN = input.IBAN?.Trim(),
@@ -98,9 +103,15 @@ public class MyBankAppService : MyTransactionAppServiceBase<EmployeeBank>, IMyBa
 
                 // Open-ended until superseded. A change with an end date would silently stop paying the
                 // employee on that day, which nobody asked for.
-                EndDate = new DateTime(9999, 12, 31)
+                EndDate = EmployeeBankEndDateChain.OpenEnded
             },
             input.BankId);
+
+        // Live at once only when the type is not routed for approval; a pending row is hidden from the chain,
+        // which then runs again on approval (BankWorkflowTransactionHandler.OnApprovedAsync).
+        await _endDateChain.RecalculateAsync(employeeId);
+
+        return submission;
     }
 
     public Task CancelMyBank(EntityDto input) => CancelAsync(input.Id);

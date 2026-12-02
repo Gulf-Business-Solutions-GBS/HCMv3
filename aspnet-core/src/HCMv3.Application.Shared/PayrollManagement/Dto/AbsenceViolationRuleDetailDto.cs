@@ -19,6 +19,12 @@ public class AbsenceViolationRuleDetailDto : EntityDto<int>
 
     public int? ActionTypeId { get; set; }
 
+    /// <summary>
+    /// Name of the absence type (Action = Leave) or disciplinary type (Action = Violation) that
+    /// <see cref="ActionTypeId"/> points to; empty for a notification step.
+    /// </summary>
+    public string ActionTypeName { get; set; }
+
     public bool HoldTillPunchFound { get; set; }
 
     public int? NotificationConfigId { get; set; }

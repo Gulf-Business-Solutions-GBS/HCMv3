@@ -97,4 +97,37 @@ public class SimulationSalaryRegisterDetailsAppService_Tests : PayrollManagement
         result.TotalCount.ShouldBe(1);
         result.Items[0].Amount.ShouldBe(50);
     }
+
+    [Fact]
+    public async Task Should_List_Lines_In_Payslip_Order_With_Wage_Type_Colouring_Fields()
+    {
+        var employeeId = CreateEmployee();
+        var reasonTypeId = CreatePayrollReasonType("SSRD_RT2");
+        var registerId = CreateSimulationSalaryRegister(employeeId, reasonTypeId);
+        var deduction = new WageType
+        {
+            TenantId = AbpSession.TenantId ?? 1, Code = "SSRD_DED", NameEn = "Ded", NameAr = "Ded",
+            PayrollOrder = 20, BillingType = BillingType.Deduction, DontImpactNetPay = true
+        };
+        var earning = new WageType
+        {
+            TenantId = AbpSession.TenantId ?? 1, Code = "SSRD_ERN", NameEn = "Ern", NameAr = "Ern",
+            PayrollOrder = 10, BillingType = BillingType.Earning
+        };
+        Context.WageTypes.AddRange(deduction, earning);
+        Context.SaveChanges();
+        var service = CreateAppService();
+        // Created deduction first, so Id order and payslip order differ.
+        await service.CreateOrEdit(new CreateOrEditSimulationSalaryRegisterDetailDto { SimulationSalaryRegisterId = registerId, WageTypeId = deduction.Id, Amount = 5 });
+        await service.CreateOrEdit(new CreateOrEditSimulationSalaryRegisterDetailDto { SimulationSalaryRegisterId = registerId, WageTypeId = earning.Id, Amount = 100 });
+
+        var result = await service.GetAll(new GetAllSimulationSalaryRegisterDetailsInput { SimulationSalaryRegisterId = registerId });
+
+        result.Items[0].WageTypeCode.ShouldBe("SSRD_ERN");
+        result.Items[0].PayrollOrder.ShouldBe(10);
+        result.Items[0].BillingType.ShouldBe(BillingType.Earning);
+        result.Items[1].WageTypeCode.ShouldBe("SSRD_DED");
+        result.Items[1].BillingType.ShouldBe(BillingType.Deduction);
+        result.Items[1].DontImpactNetPay.ShouldBeTrue();
+    }
 }

@@ -5,6 +5,7 @@ using Abp.Domain.Uow;
 using Abp.Extensions;
 using Abp.UI;
 using HCMv3.GeneralMasterInfo;
+using HCMv3.PersonnelAdministration.Services;
 using HCMv3.Workflow;
 using HCMv3.Workflow.Services;
 
@@ -31,18 +32,36 @@ public class BankWorkflowTransactionHandler : WorkflowTransactionHandlerBase<Emp
 
     private readonly IRepository<Bank> _bankRepository;
     private readonly IUnitOfWorkManager _unitOfWorkManager;
+    private readonly EmployeeBankEndDateChain _endDateChain;
 
     public BankWorkflowTransactionHandler(
         IRepository<EmployeeBank> repository,
         IRepository<Bank> bankRepository,
-        IUnitOfWorkManager unitOfWorkManager)
+        IUnitOfWorkManager unitOfWorkManager,
+        EmployeeBankEndDateChain endDateChain)
         : base(repository, unitOfWorkManager)
     {
         _bankRepository = bankRepository;
         _unitOfWorkManager = unitOfWorkManager;
+        _endDateChain = endDateChain;
     }
 
     public override string RequestType => BankRequestType;
+
+    /// <summary>
+    /// The approved row joins the employee's chain only now: it closes the account in force the day before its
+    /// Effective Date, exactly as a record HR enters directly does (legacy <c>EmployeeBank.SetEndDate</c>).
+    /// </summary>
+    public override async Task OnApprovedAsync(WorkflowTransactionContext context)
+    {
+        await base.OnApprovedAsync(context);
+
+        var bank = await GetTargetAsync(context);
+        if (bank != null)
+        {
+            await _endDateChain.RecalculateAsync(bank.EmployeeId);
+        }
+    }
 
     public override async Task ValidateBeforeSubmitAsync(WorkflowTransactionContext context)
     {
