@@ -102,7 +102,7 @@ public class EmployeeBasicPaysAppService : HCMv3AppServiceBase, IEmployeeBasicPa
         entity.TenantId = AbpSession.TenantId ?? 0;
 
         await ValidateAsync(entity);
-        ValidateDetails(input.Details);
+        ValidateDetails(input.Details, requireLines: true);
         var id = await _repository.InsertAndGetIdAsync(entity);
 
         await SaveDetailsAsync(entity, input.Details);
@@ -118,7 +118,8 @@ public class EmployeeBasicPaysAppService : HCMv3AppServiceBase, IEmployeeBasicPa
         MapToEntity(input, entity);
 
         await ValidateAsync(entity);
-        ValidateDetails(input.Details);
+        var hasLines = await _detailRepository.GetAll().AnyAsync(d => d.EmployeeBasicPayId == entity.Id);
+        ValidateDetails(input.Details, requireLines: hasLines);
         await _repository.UpdateAsync(entity);
         await SaveDetailsAsync(entity, input.Details);
         await CurrentUnitOfWork.SaveChangesAsync();
@@ -222,10 +223,28 @@ public class EmployeeBasicPaysAppService : HCMv3AppServiceBase, IEmployeeBasicPa
         basicPay.Amount = Math.Round(lines.Sum(l => l.Amount), 3);
     }
 
-    /// <summary>Checked on the final list, so two lines can swap wage types in one save.</summary>
-    private void ValidateDetails(List<EmployeeBasicPayLineDto> lines)
+    /// <summary>
+    /// Checked on the final list, so two lines can swap wage types in one save. With <paramref name="requireLines"/>
+    /// a sent list must hold at least one line: the payroll engine pays, and reads the employee's currency, from the
+    /// newest basic pay, so a record with no lines leaves the employee with no salary and fails the run with
+    /// "WageDetail has blank currency". That is asked of every new record, and of an edit that would remove the lines
+    /// an existing record has; an edit of a record that already has none (older data) may still change its header.
+    /// A list that is left out (null) is not checked, because that is how a user who may not see the lines saves
+    /// the header.
+    /// </summary>
+    private void ValidateDetails(List<EmployeeBasicPayLineDto> lines, bool requireLines)
     {
-        if (lines != null && lines.GroupBy(l => l.WageTypeId).Any(g => g.Count() > 1))
+        if (lines == null)
+        {
+            return;
+        }
+
+        if (requireLines && lines.Count == 0)
+        {
+            throw new UserFriendlyException(L("BasicPayRequiresAtLeastOneLine"));
+        }
+
+        if (lines.GroupBy(l => l.WageTypeId).Any(g => g.Count() > 1))
         {
             throw new UserFriendlyException(L("WageTypeAlreadyExistsForBasicPay"));
         }

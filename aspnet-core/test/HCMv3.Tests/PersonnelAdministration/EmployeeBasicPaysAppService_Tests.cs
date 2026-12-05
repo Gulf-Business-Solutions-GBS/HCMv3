@@ -294,6 +294,29 @@ public class EmployeeBasicPaysAppService_Tests : AppTestBase
     }
 
     [Fact]
+    public async Task Should_Reject_A_New_BasicPay_Saved_With_No_Lines()
+    {
+        var employee = CreateTestEmployee("BPL410");
+
+        await Should.ThrowAsync<UserFriendlyException>(() =>
+            SaveAsync(employee.Id, null, Array.Empty<EmployeeBasicPayLineDto>()));
+
+        (await GetPeriodsAsync(employee.Id)).ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task Should_Reject_Removing_Every_Line_Of_A_BasicPay()
+    {
+        var employee = CreateTestEmployee("BPL420");
+        var id = await SaveAsync(employee.Id, null, Line(CreateWageType("BPL420A"), CreateCurrency("BPL420B"), 400));
+
+        await Should.ThrowAsync<UserFriendlyException>(() =>
+            SaveAsync(employee.Id, id, Array.Empty<EmployeeBasicPayLineDto>()));
+
+        (await GetLinesAsync(id)).Single().Amount.ShouldBe(400);
+    }
+
+    [Fact]
     public async Task Should_Allow_Two_Lines_To_Swap_WageTypes()
     {
         var employee = CreateTestEmployee("BPL500");
@@ -350,7 +373,25 @@ public class EmployeeBasicPaysAppService_Tests : AppTestBase
         (await GetLinesAsync(id)).ShouldBeNull();
         line.Amount = 900;
         await Should.ThrowAsync<AbpAuthorizationException>(() => SaveAsync(employee.Id, id, line));
-        await Should.ThrowAsync<AbpAuthorizationException>(() => SaveAsync(employee.Id, id));
+        // Wiping every line is refused for everyone before any permission is looked at (see
+        // Should_Reject_Removing_Every_Line_Of_A_BasicPay), so the line survives here too.
+        await Should.ThrowAsync<UserFriendlyException>(() => SaveAsync(employee.Id, id));
+        LoginAsDefaultTenantAdmin();
+        (await GetLinesAsync(id)).Single().Amount.ShouldBe(400);
+    }
+
+    [Fact]
+    public async Task Should_Still_Edit_The_Header_Of_An_Older_BasicPay_That_Has_No_Lines()
+    {
+        var employee = CreateTestEmployee("BPL430");
+        var id = await CreateAsync(employee.Id, new DateTime(2024, 1, 1));
+
+        var edit = (await _appService.GetEmployeeBasicPayForEdit(new EntityDto(id))).EmployeeBasicPay;
+        edit.Details.ShouldBeEmpty();
+        edit.StartDate = new DateTime(2024, 2, 1);
+        await _appService.CreateOrEdit(edit);
+
+        (await GetPeriodsAsync(employee.Id)).Single().StartDate.ShouldBe(new DateTime(2024, 2, 1));
     }
 
     private async Task LoginAsUserWithAsync(params string[] permissions)

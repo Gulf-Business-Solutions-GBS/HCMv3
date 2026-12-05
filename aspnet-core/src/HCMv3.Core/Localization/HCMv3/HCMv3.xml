@@ -4767,6 +4767,7 @@
     <text name="BulkImportUnsupportedImage">'{0}' is not a supported image file (.jpg, .jpeg, .png, .gif).</text>
     <text name="BasicPayImportValueBlank">{0} is blank.</text>
     <text name="BasicPayImportAmountBlankOrZero">Amount cannot be blank Or Zero.</text>
+    <text name="BasicPayRequiresAtLeastOneLine">A basic pay must have at least one line. Add a wage type line, or delete the basic pay instead.</text>
     <text name="BasicPayImportColumnMissing">Column '{0}' does not belong to table.</text>
     <text name="BasicPayImportAllRowsImported">Data has been imported successfully.</text>
     <text name="BasicPayImportCompleted">Employee Basic Pay has been imported successfully.</text>

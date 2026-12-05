@@ -15,6 +15,8 @@ The header of the employee's pay for a period. Its detail lines hold the wagetyp
 
 Payroll uses the basic pay whose period covers the pay date. Saving a new one does not close the previous one, and only a duplicate start date is refused, so set the previous record's end date yourself.
 
+A basic pay must have at least one line. Saving without any line, or removing the last line, is refused: payroll takes the employee's pay and currency from the newest basic pay, so an empty one would stop the employee's payroll run. To stop paying from a record, delete the record itself.
+
 ## PayType {#EmployeeBasicPay.PayType}
 <!-- alias: loc:PayType, dom:EmployeeBasicPay_PayType -->
 

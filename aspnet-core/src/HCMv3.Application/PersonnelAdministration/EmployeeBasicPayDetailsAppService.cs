@@ -162,6 +162,16 @@ public class EmployeeBasicPayDetailsAppService : HCMv3AppServiceBase, IEmployeeB
     public async Task Delete(EntityDto input)
     {
         var entity = await _repository.GetAsync(input.Id);
+
+        // The last line of a basic pay cannot be deleted: the record would pay nothing and the payroll engine
+        // would fail on it (see EmployeeBasicPaysAppService.ValidateDetails). Delete the basic pay instead.
+        var isLastLine = !await _repository.GetAll()
+            .AnyAsync(d => d.EmployeeBasicPayId == entity.EmployeeBasicPayId && d.Id != entity.Id);
+        if (isLastLine)
+        {
+            throw new UserFriendlyException(L("BasicPayRequiresAtLeastOneLine"));
+        }
+
         await _repository.DeleteAsync(entity);
         await UpdateBasicPayTotalAsync(entity.EmployeeBasicPayId);
     }

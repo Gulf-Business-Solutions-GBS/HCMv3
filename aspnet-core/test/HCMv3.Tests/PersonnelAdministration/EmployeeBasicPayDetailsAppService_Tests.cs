@@ -193,6 +193,27 @@ public class EmployeeBasicPayDetailsAppService_Tests : AppTestBase
     }
 
     [Fact]
+    public async Task Should_Not_Delete_The_Last_Line_Of_A_BasicPay()
+    {
+        //Arrange
+        var employee = CreateTestEmployee("BPD310");
+        var basic = CreateTestWageType("WT310");
+        var currency = CreateTestCurrency("CUR310");
+        var basicPayId = await CreateTestBasicPayAsync(employee.Id, new DateTime(2024, 1, 1));
+        await _appService.CreateOrEdit(new CreateOrEditEmployeeBasicPayDetailDto
+        {
+            EmployeeBasicPayId = basicPayId, WageTypeId = basic.Id, CurrencyId = currency.Id, Amount = 400
+        });
+        var onlyLine = (await _appService.GetAll(new GetAllEmployeeBasicPayDetailsInput { EmployeeBasicPayId = basicPayId }))
+            .Items.Single();
+
+        //Act & Assert
+        await Should.ThrowAsync<UserFriendlyException>(() => _appService.Delete(new EntityDto(onlyLine.Id)));
+        (await _appService.GetAll(new GetAllEmployeeBasicPayDetailsInput { EmployeeBasicPayId = basicPayId }))
+            .TotalCount.ShouldBe(1);
+    }
+
+    [Fact]
     public async Task Should_Filter_Lines_By_Wage_Type()
     {
         //Arrange

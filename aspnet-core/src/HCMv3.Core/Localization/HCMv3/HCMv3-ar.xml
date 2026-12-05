@@ -4677,6 +4677,7 @@
     <text name="BulkImportUnsupportedImage">'{0}' ليس ملف صورة مدعوماً (.jpg أو .jpeg أو .png أو .gif).</text>
     <text name="BasicPayImportValueBlank">{0} فارغ.</text>
     <text name="BasicPayImportAmountBlankOrZero">لا يجوز أن يكون المبلغ فارغاً أو صفراً.</text>
+    <text name="BasicPayRequiresAtLeastOneLine">يجب أن يحتوي الراتب الأساسي على بند واحد على الأقل. أضف بند نوع أجر، أو احذف الراتب الأساسي بدلاً من ذلك.</text>
     <text name="BasicPayImportColumnMissing">العمود '{0}' غير موجود في الملف.</text>
     <text name="BasicPayImportAllRowsImported">تم استيراد البيانات بنجاح.</text>
     <text name="BasicPayImportCompleted">تم استيراد الرواتب الأساسية للموظفين بنجاح.</text>
