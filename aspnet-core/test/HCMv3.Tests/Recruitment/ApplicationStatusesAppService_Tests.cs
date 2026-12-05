@@ -23,7 +23,7 @@ public class ApplicationStatusesAppService_Tests : RecruitmentAppServiceTestBase
             FakeRepository.For<ApplicantCV>(Context),
             employeeRepository,
             new EmployeeCodeGenerator(employeeRepository, FakeRepository.For<HCMv3.GeneralMasterInfo.NumberSeries>(Context)),
-            new EmployeeValidator(employeeRepository)));
+            new EmployeeValidator(employeeRepository, FakeRepository.For<HCMv3.PayrollManagement.SalaryRegister>(Context))));
     }
 
     /// <summary>An applicant with all four name parts in both languages and the dates Joined requires.</summary>

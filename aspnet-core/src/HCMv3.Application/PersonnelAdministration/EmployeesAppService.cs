@@ -252,6 +252,10 @@ public class EmployeesAppService : HCMv3AppServiceBase, IEmployeesAppService
         ApplyComputedFields(employee);
         _employeeValidator.Validate(employee);
 
+        // Legacy Employee.ValidateJoiningDate: once payroll has produced a salary register for the employee, the
+        // joining date can no longer be changed. Checked before anything below cascades the new date.
+        _employeeValidator.EnsureJoiningDateCanChange(employee.Id, previousJoiningDate, employee.JoiningDate);
+
         employee.PhotoPath = await _imageStore.SaveIfChangedAsync(
             EntityImageKinds.EmployeePhoto, employee.TenantId, employee.Id, employee.PhotoPath, input.Photo);
 

@@ -589,4 +589,87 @@ public class EmployeesAppService_Tests : AppTestBase
             context.Set<Employee>().Count(e => e.Code == "E930" || e.Code == "E931").ShouldBe(2);
         });
     }
+
+    #region Joining date locked by salary register (legacy Employee.ValidateJoiningDate)
+
+    private void AddSalaryRegister(int employeeId, DateTime period, HCMv3.PayrollManagement.PayrollRunType runType)
+    {
+        UsingDbContext(context =>
+        {
+            context.Set<HCMv3.PayrollManagement.SalaryRegister>().Add(new HCMv3.PayrollManagement.SalaryRegister
+            {
+                TenantId = AbpSession.TenantId ?? 1,
+                EmployeeId = employeeId,
+                ForPeriod = period,
+                InPeriod = period,
+                PayrollRunType = runType
+            });
+        });
+    }
+
+    [Fact]
+    public async Task Changing_The_Joining_Date_Should_Be_Refused_Once_A_Salary_Register_Exists()
+    {
+        var nationality = CreateTestNationality();
+        await _employeesAppService.CreateOrEdit(ValidCreateDto(nationality.Id, "E940"));
+        var id = UsingDbContext(context => context.Set<Employee>().Single(e => e.Code == "E940").Id);
+        AddSalaryRegister(id, new DateTime(2020, 1, 1), HCMv3.PayrollManagement.PayrollRunType.Regular);
+
+        var forEdit = await _employeesAppService.GetEmployeeForEdit(new EntityDto(id));
+        forEdit.Employee.JoiningDate = new DateTime(2020, 2, 1);
+
+        var exception = await Assert.ThrowsAsync<UserFriendlyException>(() =>
+            _employeesAppService.CreateOrEdit(forEdit.Employee));
+        exception.Message.ShouldContain("salary register has already been processed");
+
+        UsingDbContext(context =>
+            context.Set<Employee>().Single(e => e.Id == id).JoiningDate.ShouldBe(new DateTime(2020, 1, 1)));
+    }
+
+    /// <summary>Legacy checks for ANY register row, not only a regular run for the affected period.</summary>
+    [Fact]
+    public async Task An_Off_Cycle_Register_For_A_Later_Period_Should_Also_Lock_The_Joining_Date()
+    {
+        var nationality = CreateTestNationality();
+        await _employeesAppService.CreateOrEdit(ValidCreateDto(nationality.Id, "E941"));
+        var id = UsingDbContext(context => context.Set<Employee>().Single(e => e.Code == "E941").Id);
+        AddSalaryRegister(id, new DateTime(2021, 6, 1), HCMv3.PayrollManagement.PayrollRunType.OffCycle);
+
+        var forEdit = await _employeesAppService.GetEmployeeForEdit(new EntityDto(id));
+        forEdit.Employee.JoiningDate = new DateTime(2019, 12, 15);
+
+        await Assert.ThrowsAsync<UserFriendlyException>(() => _employeesAppService.CreateOrEdit(forEdit.Employee));
+    }
+
+    [Fact]
+    public async Task Saving_Other_Fields_Should_Still_Work_When_A_Salary_Register_Exists()
+    {
+        var nationality = CreateTestNationality();
+        await _employeesAppService.CreateOrEdit(ValidCreateDto(nationality.Id, "E942"));
+        var id = UsingDbContext(context => context.Set<Employee>().Single(e => e.Code == "E942").Id);
+        AddSalaryRegister(id, new DateTime(2020, 1, 1), HCMv3.PayrollManagement.PayrollRunType.Regular);
+
+        var forEdit = await _employeesAppService.GetEmployeeForEdit(new EntityDto(id));
+        forEdit.Employee.FirstNameEn = "Jonathan";
+        await _employeesAppService.CreateOrEdit(forEdit.Employee);
+
+        UsingDbContext(context => context.Set<Employee>().Single(e => e.Id == id).FirstNameEn.ShouldBe("Jonathan"));
+    }
+
+    [Fact]
+    public async Task Changing_The_Joining_Date_Should_Be_Allowed_When_No_Salary_Register_Exists()
+    {
+        var nationality = CreateTestNationality();
+        await _employeesAppService.CreateOrEdit(ValidCreateDto(nationality.Id, "E943"));
+        var id = UsingDbContext(context => context.Set<Employee>().Single(e => e.Code == "E943").Id);
+
+        var forEdit = await _employeesAppService.GetEmployeeForEdit(new EntityDto(id));
+        forEdit.Employee.JoiningDate = new DateTime(2020, 3, 1);
+        await _employeesAppService.CreateOrEdit(forEdit.Employee);
+
+        UsingDbContext(context =>
+            context.Set<Employee>().Single(e => e.Id == id).JoiningDate.ShouldBe(new DateTime(2020, 3, 1)));
+    }
+
+    #endregion
 }
