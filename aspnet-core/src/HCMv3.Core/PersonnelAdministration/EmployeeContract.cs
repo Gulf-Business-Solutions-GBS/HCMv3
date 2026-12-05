@@ -12,7 +12,7 @@ namespace HCMv3.PersonnelAdministration;
 /// is NOT ported. Only the active validations (required fields, no-duplicate-StartDate, no-overlapping
 /// date range for the same employee) are ported -- see <c>EmployeeContractsAppService</c>.
 /// </summary>
-public class EmployeeContract : FullAuditedEntity, IMustHaveTenant
+public class EmployeeContract : FullAuditedEntity, IMustHaveTenant, IEmployeeDatedRecord
 {
     public int TenantId { get; set; }
 

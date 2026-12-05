@@ -43,7 +43,7 @@ namespace HCMv3.PersonnelAdministration;
 /// The EndDate auto-chaining (legacy <c>SetEndDate</c>), no-duplicate-StartDate validation, and
 /// <c>PrefillFromPrevious</c> are ported in <c>EmployeeOrgAssignmentsAppService</c>.
 /// </summary>
-public class EmployeeOrgAssignment : FullAuditedEntity, IMustHaveTenant
+public class EmployeeOrgAssignment : FullAuditedEntity, IMustHaveTenant, IEmployeeDatedRecord
 {
     public int TenantId { get; set; }
 

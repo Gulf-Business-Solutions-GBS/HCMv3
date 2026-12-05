@@ -4,6 +4,7 @@ using Abp.Domain.Repositories;
 using Abp.Extensions;
 using Abp.Linq.Extensions;
 using Abp.UI;
+using HCMv3.PayrollManagement;
 
 namespace HCMv3.PersonnelAdministration.Services;
 
@@ -18,10 +19,34 @@ namespace HCMv3.PersonnelAdministration.Services;
 public class EmployeeValidator : HCMv3DomainServiceBase, IEmployeeValidator
 {
     private readonly IRepository<Employee> _employeeRepository;
+    private readonly IRepository<SalaryRegister> _salaryRegisterRepository;
 
-    public EmployeeValidator(IRepository<Employee> employeeRepository)
+    public EmployeeValidator(
+        IRepository<Employee> employeeRepository,
+        IRepository<SalaryRegister> salaryRegisterRepository)
     {
         _employeeRepository = employeeRepository;
+        _salaryRegisterRepository = salaryRegisterRepository;
+    }
+
+    /// <summary>
+    /// Legacy <c>Employee.ValidateJoiningDate</c> (Employee.cs 1758-1775): on an existing employee whose joining
+    /// date is being changed, ANY salary register row for the employee -- regular or off-cycle, any period --
+    /// blocks the save. Legacy checked this before cascading the new date into contract/quota start dates, so
+    /// the check runs before the quota realignment here too.
+    /// </summary>
+    public void EnsureJoiningDateCanChange(int employeeId, DateTime previousJoiningDate, DateTime newJoiningDate)
+    {
+        if (previousJoiningDate.Date == newJoiningDate.Date)
+        {
+            return;
+        }
+
+        var hasSalaryRegister = _salaryRegisterRepository.GetAll().Any(r => r.EmployeeId == employeeId);
+        if (hasSalaryRegister)
+        {
+            throw new UserFriendlyException(L("JoiningDateLockedBySalaryRegister"));
+        }
     }
 
     public void Validate(Employee employee)

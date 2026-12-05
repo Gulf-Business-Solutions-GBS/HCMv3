@@ -1808,6 +1808,7 @@
     <text name="DuplicateLoginIdFound">رمز الدخول '{0}' مخصص مسبقاً للموظف {1}. لا يمكن أن ينتمي رمز الدخول لأكثر من موظف واحد — الرجاء إزالته من الموظف الآخر أولاً.</text>
     <text name="BirthDateCannotBeFutureOrCurrent">لا يمكن أن يكون تاريخ الميلاد في المستقبل أو اليوم نفسه.</text>
     <text name="JoiningDateCannotBeEarlierThanBirthDate">لا يمكن أن يكون تاريخ الالتحاق قبل تاريخ الميلاد أو مساوياً له.</text>
+    <text name="JoiningDateLockedBySalaryRegister">تمت معالجة سجل الرواتب لهذا الموظف بالفعل، ولذلك لا يمكن تغيير تاريخ الالتحاق. يرجى التواصل مع مسؤول النظام بهذا الشأن.</text>
     <text name="ProbationDaysCannotBeNegative">لا يمكن أن تقل أيام الاختبار عن 0.</text>
     <text name="EndDateCannotBeEarlierThanStartDate">لا يمكن أن يكون تاريخ النهاية قبل تاريخ البداية.</text>
     <text name="DuplicateEmployeeActionExists">هذا الإجراء مسجل مسبقاً لهذا الموظف في التاريخ نفسه.</text>

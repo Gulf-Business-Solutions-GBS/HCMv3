@@ -25,7 +25,7 @@ namespace HCMv3.PersonnelAdministration;
 /// adds one defensively per instruction). This is NOT ported on the entity itself, consistent with every
 /// other cross-entity cascade in Waves 1-3.
 /// </summary>
-public class EmployeeSponsor : FullAuditedEntity, IMustHaveTenant
+public class EmployeeSponsor : FullAuditedEntity, IMustHaveTenant, IEmployeeDatedRecord
 {
     public int TenantId { get; set; }
 

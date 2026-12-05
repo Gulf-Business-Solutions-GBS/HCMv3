@@ -23,7 +23,7 @@ namespace HCMv3.TimeManagement;
 /// resolution -- not appropriate to port as a side-effect-free static helper without the engine it feeds).
 /// The legacy <c>IExcelImport</c> marker is an XAF UI concept and is not ported.
 /// </summary>
-public class EmployeeDutyPeriod : FullAuditedEntity, IMustHaveTenant
+public class EmployeeDutyPeriod : FullAuditedEntity, IMustHaveTenant, HCMv3.PersonnelAdministration.IEmployeeDatedRecord
 {
     public int TenantId { get; set; }
 
