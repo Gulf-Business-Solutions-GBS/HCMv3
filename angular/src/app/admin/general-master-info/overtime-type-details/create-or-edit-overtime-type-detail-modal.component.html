@@ -34,6 +34,7 @@
                                 id="OvertimeTypeDetail_OvertimeTypeId"
                                 class="form-select"
                                 name="OvertimeTypeId"
+                                [disabled]="!!fixedOvertimeTypeId()"
                                 [ngModel]="overtimeTypeDetail().overtimeTypeId"
                                 (ngModelChange)="updateField('overtimeTypeId', $event)">
                                 <option [ngValue]="undefined"></option>

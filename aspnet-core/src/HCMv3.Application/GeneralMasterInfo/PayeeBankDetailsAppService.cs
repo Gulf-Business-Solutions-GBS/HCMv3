@@ -34,7 +34,8 @@ public class PayeeBankDetailsAppService : HCMv3AppServiceBase, IPayeeBankDetails
         var query = _payeeBankDetailRepository.GetAll()
             .Include(p => p.Bank)
             .Include(p => p.PayeeBank)
-            .Include(p => p.BankFile);
+            .Include(p => p.BankFile)
+            .WhereIf(input.BankId.HasValue, p => p.BankId == input.BankId);
 
         var totalCount = await query.CountAsync();
 

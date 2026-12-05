@@ -1,5 +1,4 @@
-import { Component, OnInit, inject, viewChild, signal } from '@angular/core';
-import { appModuleAnimation } from '@shared/animations/routerTransition';
+import { Component, inject, input, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     PayeeBankDetailDto,
@@ -12,22 +11,22 @@ import { LazyLoadEvent } from 'primeng/api';
 import { TieredMenu } from 'primeng/tieredmenu';
 import { MenuItem } from 'primeng/api';
 import { Tooltip } from 'primeng/tooltip';
-import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs/operators';
 import { CreateOrEditPayeeBankDetailModalComponent } from './create-or-edit-payee-bank-detail-modal.component';
-import { SubHeaderComponent } from '../../../shared/common/sub-header/sub-header.component';
 import { BusyIfDirective } from '../../../../shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 
+/**
+ * The payee bank details of one bank, shown inside that bank's detail view (legacy Bank.PayeeBankDetail collection).
+ * Created only once the bank is saved, so the table's first (onLazyLoad) already has the bank.
+ */
 @Component({
+    selector: 'payee-bank-details',
     templateUrl: './payee-bank-details.component.html',
-    animations: [appModuleAnimation()],
     imports: [
-        SubHeaderComponent,
         BusyIfDirective,
-        FormsModule,
         TableModule,
         PaginatorModule,
         TieredMenu,
@@ -38,23 +37,24 @@ import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
         PermissionAnyPipe,
     ],
 })
-export class PayeeBankDetailsComponent extends AppComponentBase implements OnInit {
+export class PayeeBankDetailsComponent extends AppComponentBase {
     private _payeeBankDetailsService = inject(PayeeBankDetailsServiceProxy);
+
+    readonly bankId = input<number>();
 
     readonly createOrEditModal = viewChild<CreateOrEditPayeeBankDetailModalComponent>('createOrEditModal');
     readonly dataTable = viewChild<Table>('dataTable');
     readonly paginator = viewChild<Paginator>('paginator');
 
-    readonly filterText = signal<string>('');
     readonly activeMenuItems = signal<MenuItem[]>([]);
 
-    ngOnInit(): void {
-        // Intentionally empty: the PrimeNG table's (onLazyLoad) triggers the first getPayeeBankDetails().
-    }
-
     getPayeeBankDetails(event?: LazyLoadEvent): void {
+        if (!this.bankId()) {
+            return;
+        }
+
         if (this.primengTableHelper.shouldResetPaging(event)) {
-            this.paginator().changePage(0);
+            this.paginator()?.changePage(0);
             return;
         }
 
@@ -63,6 +63,7 @@ export class PayeeBankDetailsComponent extends AppComponentBase implements OnIni
         this._payeeBankDetailsService
             .getAll(
                 new GetAllPayeeBankDetailsInput({
+                    bankId: this.bankId(),
                     sorting: this.primengTableHelper.getSorting(this.dataTable()),
                     maxResultCount: this.primengTableHelper.getMaxResultCount(this.paginator(), event),
                     skipCount: this.primengTableHelper.getSkipCount(this.paginator(), event),
@@ -77,12 +78,15 @@ export class PayeeBankDetailsComponent extends AppComponentBase implements OnIni
     }
 
     reloadPage(): void {
-        const rows = this.paginator().rows || this.primengTableHelper.defaultRecordsCountPerPage;
-        this.getPayeeBankDetails({ first: this.paginator().getPage() * rows, rows } as LazyLoadEvent);
+        const paginator = this.paginator();
+        const rows = paginator
+            ? paginator.rows || this.primengTableHelper.defaultRecordsCountPerPage
+            : this.primengTableHelper.defaultRecordsCountPerPage;
+        this.getPayeeBankDetails({ first: (paginator ? paginator.getPage() : 0) * rows, rows } as LazyLoadEvent);
     }
 
     createPayeeBankDetail(): void {
-        this.createOrEditModal().show();
+        this.createOrEditModal()?.show(this.bankId());
     }
 
     showMenu(event: Event, record: PayeeBankDetailDto, menu: any): void {
@@ -97,7 +101,7 @@ export class PayeeBankDetailsComponent extends AppComponentBase implements OnIni
             items.push({
                 label: this.l('Edit'),
                 icon: 'pi pi-pencil',
-                command: () => this.createOrEditModal().show(record.id),
+                command: () => this.createOrEditModal()?.show(this.bankId(), record.id),
             });
         }
 

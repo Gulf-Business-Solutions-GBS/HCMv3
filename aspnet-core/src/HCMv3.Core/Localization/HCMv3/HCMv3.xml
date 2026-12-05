@@ -135,10 +135,10 @@
     <text name="CreatingNewDisciplinaryType">Creating new disciplinary type</text>
     <text name="EditingDisciplinaryType">Editing disciplinary type</text>
     <text name="DisciplinaryTypeDeleteWarningMessage">Are you sure you want to delete the disciplinary type '{0}'?</text>
-    <text name="DisciplinaryCount">Disciplinary Count</text>
-    <text name="CreatingNewDisciplinaryTypeDetail">Creating new disciplinary type detail</text>
-    <text name="EditingDisciplinaryTypeDetail">Editing disciplinary type detail</text>
-    <text name="DisciplinaryTypeDetailDeleteWarningMessage">Are you sure you want to delete this disciplinary type detail?</text>
+    <text name="DisciplinaryCount">Violation Count</text>
+    <text name="CreatingNewDisciplinaryTypeDetail">Creating new violation type detail</text>
+    <text name="EditingDisciplinaryTypeDetail">Editing violation type detail</text>
+    <text name="DisciplinaryTypeDetailDeleteWarningMessage">Are you sure you want to delete this violation type detail?</text>
     <text name="SendNotification">Send Notification</text>
     <text name="SendEmail">Send Email</text>
     <text name="ToEmployee">To Employee</text>
@@ -1424,6 +1424,10 @@
     <text name="EntityId">Entity Id</text>
     <text name="SelfUserDelegationErrorMessage">You can't delegate authorization to yourself !</text>
     <text name="Severity">Severity</text>
+    <text name="Minor">Minor</text>
+    <text name="Moderate">Moderate</text>
+    <text name="Serious">Serious</text>
+    <text name="Critical">Critical</text>
     <text name="Fatal">Fatal</text>
     <text name="Info">Info</text>
     <text name="AppId">App Id</text>
@@ -2298,11 +2302,11 @@
     <text name="AssetId">Asset</text>
     <text name="AssetDeductionMode">Asset Deduction Mode</text>
     <text name="WorkLocationId">Work Location</text>
-    <text name="DisciplinaryTypeId">Disciplinary Type</text>
+    <text name="DisciplinaryTypeId">Violation Type</text>
     <text name="ReportedById">Reported By</text>
-    <text name="DisciplinaryDeductionTypeId">Disciplinary Deduction Type</text>
-    <text name="DisciplinaryDate">Disciplinary Date</text>
-    <text name="DisciplinaryTime">Disciplinary Time</text>
+    <text name="DisciplinaryDeductionTypeId">Violation Deduction Type</text>
+    <text name="DisciplinaryDate">Violation Date</text>
+    <text name="DisciplinaryTime">Violation Time</text>
     <text name="WlSendToEmp">Warning Letter Sent To Employee</text>
     <text name="WlRecvFromEmp">Warning Letter Received From Employee</text>
     <text name="GrievanceTypeId">Grievance Type</text>
@@ -4951,7 +4955,7 @@
     <text name="EmployeeContractReport">Employee Contract</text>
     <text name="NewsReport">News</text>
     <text name="EmployeeAssetInvoiceReport">Employee Asset Invoice</text>
-    <text name="EmployeeDisciplinaryReport">Employee Disciplinary</text>
+    <text name="EmployeeDisciplinaryReport">Employee Violation</text>
     <text name="EmployeeDocumentReport">Employee Document</text>
     <text name="EmployeeDocumentCustom033Report">Employee Document (Custom033)</text>
     <text name="EmployeeHealthReimburseReport">Employee Health Reimburse</text>
@@ -6008,7 +6012,7 @@
     <text name="EmpSection_TalentMatrix">Talent Matrix</text>
     <text name="EmpSection_TalentFlags">Talent Flags</text>
     <text name="EmpSection_Rewards">Rewards</text>
-    <text name="EmpSection_Disciplinaries">Violations</text>
+    <text name="EmpSection_Disciplinaries">Employee Violation</text>
     <text name="EmpSection_Grievances">Grievances</text>
     <text name="EmpSection_Tasks">Tasks</text>
     <text name="EmpSection_Assets">Assets</text>
@@ -8188,5 +8192,9 @@
     <text name="PayrollMonthMustBeBetween1And12">Payroll Month must be between 1 and 12.</text>
     <text name="PayrollYearCannotBeZero">Payroll Year cannot be zero.</text>
     <text name="PayrollCalendarConflictForPayrollArea">Conflict found with another Payroll Calendar for Payroll Area: {0}</text>
+    <text name="DependantOverlapForTicketType">This employee already has a dependant with the same ticket type in this period. Dependant periods for one ticket type cannot overlap.</text>
+    <text name="DependantExceptionsMustFallWithinDependantPeriod">The dependant's exceptions must fall between its Start Date and End Date. Change the exceptions first, or keep the dates around them.</text>
+    <text name="DependantExceptions">Exceptions</text>
+    <text name="SaveDependantToAddExceptions">Fill in the dependant first; it is saved when you add an exception.</text>
   </texts>
 </localizationDictionary>

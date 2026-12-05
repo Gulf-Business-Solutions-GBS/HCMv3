@@ -193,20 +193,19 @@ public class LoanTypesAppService : HCMv3AppServiceBase, ILoanTypesAppService
         };
     }
 
-    public async Task CreateOrEdit(CreateOrEditLoanTypeDto input)
+    public async Task<int> CreateOrEdit(CreateOrEditLoanTypeDto input)
     {
         if (input.Id.HasValue)
         {
             await UpdateAsync(input);
+            return input.Id.Value;
         }
-        else
-        {
-            await CreateAsync(input);
-        }
+
+        return await CreateAsync(input);
     }
 
     [AbpAuthorize(AppPermissions.Pages_GeneralMasterInfo_LoanTypes_Create)]
-    protected virtual async Task CreateAsync(CreateOrEditLoanTypeDto input)
+    protected virtual async Task<int> CreateAsync(CreateOrEditLoanTypeDto input)
     {
         var entity = new LoanType
         {
@@ -227,7 +226,7 @@ public class LoanTypesAppService : HCMv3AppServiceBase, ILoanTypesAppService
         await AssignCodeIfEmptyAsync(entity);
         await ValidateUniquenessAsync(entity);
 
-        await _repository.InsertAsync(entity);
+        return await _repository.InsertAndGetIdAsync(entity);
     }
 
     [AbpAuthorize(AppPermissions.Pages_GeneralMasterInfo_LoanTypes_Edit)]

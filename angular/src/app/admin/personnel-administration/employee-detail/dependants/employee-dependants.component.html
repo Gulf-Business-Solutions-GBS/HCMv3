@@ -20,7 +20,7 @@
                 [lazy]="true"
                 [scrollable]="true"
                 scrollDirection="horizontal"
-                [tableStyle]="{ 'min-width': '90rem' }">
+                [tableStyle]="{ 'min-width': '60rem' }">
                 <ng-template #header>
                     <tr>
                         <th
@@ -35,22 +35,23 @@
                             ">
                             {{ 'Actions' | localize }}
                         </th>
-                        <th>{{ 'NameEn' | localize }}</th>
-                        <th>{{ 'NameAr' | localize }}</th>
-                        <th>{{ 'DependantTypeId' | localize }}</th>
-                        <th pSortableColumn="birthDate">
-                            {{ 'BirthDate' | localize }}
-                            <p-sortIcon field="birthDate" />
-                        </th>
+                        <!-- Columns and order as legacy (LHRMS) Employee Dependant list: Ticket Type, Dependant
+                             Type, Start Date, Name En, Name Ar, Birth Date. -->
                         <th>{{ 'TicketTypeId' | localize }}</th>
+                        <th>{{ 'DependantTypeId' | localize }}</th>
                         <th pSortableColumn="startDate">
                             {{ 'StartDate' | localize }}
                             <p-sortIcon field="startDate" />
                         </th>
-                        <th>{{ 'EndDate' | localize }}</th>
-                        <th>{{ 'SpecialNeed' | localize }}</th>
-                        <th>{{ 'IncludeInSocialSecurity' | localize }}</th>
-                        <th>{{ 'IncludeInHealthInsurance' | localize }}</th>
+                        <th pSortableColumn="nameEn">
+                            {{ 'NameEn' | localize }}
+                            <p-sortIcon field="nameEn" />
+                        </th>
+                        <th>{{ 'NameAr' | localize }}</th>
+                        <th pSortableColumn="birthDate">
+                            {{ 'BirthDate' | localize }}
+                            <p-sortIcon field="birthDate" />
+                        </th>
                     </tr>
                 </ng-template>
                 <ng-template #body let-record="$implicit">
@@ -72,16 +73,12 @@
                                 {{ 'Actions' | localize }}
                             </button>
                         </td>
+                        <td>{{ record.ticketTypeName }}</td>
+                        <td>{{ record.dependantTypeName }}</td>
+                        <td>{{ record.startDate | luxonFormat: 'yyyy-MM-dd' }}</td>
                         <td>{{ record.nameEn }}</td>
                         <td>{{ record.nameAr }}</td>
-                        <td>{{ record.dependantTypeName }}</td>
                         <td>{{ record.birthDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                        <td>{{ record.ticketTypeName }}</td>
-                        <td>{{ record.startDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                        <td>{{ record.endDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                        <td>{{ record.specialNeed }}</td>
-                        <td>{{ record.includeInSocialSecurity }}</td>
-                        <td>{{ record.includeInHealthInsurance }}</td>
                     </tr>
                 </ng-template>
             </p-table>

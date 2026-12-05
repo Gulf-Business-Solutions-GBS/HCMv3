@@ -65,6 +65,7 @@ export class OvertimeTypeDetailsComponent extends AppComponentBase implements On
         this._overtimeTypeDetailsService
             .getAll(
                 new GetAllOvertimeTypeDetailsInput({
+                    overtimeTypeId: undefined,
                     sorting: this.primengTableHelper.getSorting(this.dataTable()),
                     maxResultCount: this.primengTableHelper.getMaxResultCount(this.paginator(), event),
                     skipCount: this.primengTableHelper.getSkipCount(this.paginator(), event),

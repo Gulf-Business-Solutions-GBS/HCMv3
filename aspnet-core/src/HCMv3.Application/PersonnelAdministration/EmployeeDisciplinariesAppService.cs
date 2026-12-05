@@ -6,7 +6,9 @@ using Abp.Authorization;
 using Abp.Domain.Repositories;
 using Abp.Linq.Extensions;
 using Abp.UI;
+using Abp.Extensions;
 using HCMv3.Authorization;
+using HCMv3.GeneralMasterInfo.Dto;
 using HCMv3.PersonnelAdministration.Dto;
 using HCMv3.PersonnelAdministration.Services;
 using HCMv3.PersonnelAdministration.Workflow;
@@ -25,7 +27,7 @@ namespace HCMv3.PersonnelAdministration;
 /// about SOMEBODY ELSE -- legacy pre-filled the reporter with the logged-in employee while the subject was
 /// picked separately -- so this is an admin submission, never self-service. While the transaction type is
 /// dormant the record is simply filed, exactly as before; once an admin routes it, the record stays
-/// invisible until an approver agrees to it, and approval is what stamps the penalty
+/// invisible until an approver agrees to it
 /// (see <see cref="DisciplinaryWorkflowTransactionHandler"/>).
 /// </para>
 ///
@@ -42,17 +44,20 @@ public class EmployeeDisciplinariesAppService : HCMv3AppServiceBase, IEmployeeDi
     private readonly IAdminTransactionSubmitter _transactionSubmitter;
     private readonly IDisciplinaryEscalationService _escalationService;
     private readonly IEmployeeSessionService _employeeSessionService;
+    private readonly IRepository<Employee> _employeeRepository;
 
     public EmployeeDisciplinariesAppService(
         IRepository<EmployeeDisciplinary> repository,
         IAdminTransactionSubmitter transactionSubmitter,
         IDisciplinaryEscalationService escalationService,
-        IEmployeeSessionService employeeSessionService)
+        IEmployeeSessionService employeeSessionService,
+        IRepository<Employee> employeeRepository)
     {
         _repository = repository;
         _transactionSubmitter = transactionSubmitter;
         _escalationService = escalationService;
         _employeeSessionService = employeeSessionService;
+        _employeeRepository = employeeRepository;
     }
 
     [HttpPost]
@@ -65,8 +70,14 @@ public class EmployeeDisciplinariesAppService : HCMv3AppServiceBase, IEmployeeDi
             .Include(e => e.WorkLocation)
             .Include(e => e.DisciplinaryType)
             .Include(e => e.ReportedBy)
-            .Include(e => e.DisciplinaryDeductionType)
-            .WhereIf(input.EmployeeId.HasValue, e => e.EmployeeId == input.EmployeeId.Value);
+            .WhereIf(input.EmployeeId.HasValue, e => e.EmployeeId == input.EmployeeId.Value)
+            .WhereIf(!input.Filter.IsNullOrWhiteSpace(), e =>
+                e.Employee.Code.Contains(input.Filter) ||
+                e.Employee.FullNameEn.Contains(input.Filter) ||
+                e.Employee.FullNameAr.Contains(input.Filter) ||
+                e.DisciplinaryType.NameEn.Contains(input.Filter) ||
+                e.DisciplinaryType.NameAr.Contains(input.Filter) ||
+                e.Comments.Contains(input.Filter));
 
         var totalCount = await query.CountAsync();
 
@@ -75,7 +86,21 @@ public class EmployeeDisciplinariesAppService : HCMv3AppServiceBase, IEmployeeDi
             .PageBy(input)
             .ToListAsync();
 
-        return new PagedResultDto<EmployeeDisciplinaryDto>(totalCount, items.Select(ToDto).ToList());
+        // The penalty is not stored (legacy LHRMS never stored it either); it is worked out for the page.
+        var penalties = await _escalationService.ResolvePenaltiesAsync(items
+            .Select(e => new DisciplinaryPenaltyQuery(e.Id, e.EmployeeId, e.DisciplinaryTypeId, e.DisciplinaryDate))
+            .ToList());
+
+        var dtos = items.Select(e =>
+        {
+            var dto = ToDto(e);
+            var penalty = penalties[e.Id];
+            dto.DisciplinaryDeductionTypeId = penalty.DisciplinaryDeductionTypeId;
+            dto.DisciplinaryDeductionTypeNameEn = penalty.DisciplinaryDeductionTypeNameEn;
+            return dto;
+        }).ToList();
+
+        return new PagedResultDto<EmployeeDisciplinaryDto>(totalCount, dtos);
     }
 
     /// <summary>
@@ -95,6 +120,34 @@ public class EmployeeDisciplinariesAppService : HCMv3AppServiceBase, IEmployeeDi
         return ToDto(escalation);
     }
 
+    /// <summary>
+    /// Every employee, for the form's picker when it is opened from the Employee Violation list rather than an
+    /// employee's record. Under this screen's own permission, so the list does not need Employees access.
+    /// </summary>
+    [HttpPost]
+    public async Task<ListResultDto<SimpleLookupDto>> GetEmployeesForLookup(GetEmployeeDisciplinaryEmployeesInput input)
+    {
+        var filter = input.Filter?.Trim();
+
+        var items = await _employeeRepository.GetAll()
+            .WhereIf(!filter.IsNullOrWhiteSpace(), e =>
+                e.Code.Contains(filter) ||
+                e.FullNameEn.Contains(filter) ||
+                e.FullNameAr.Contains(filter))
+            .OrderBy(e => e.Code.Length)
+            .ThenBy(e => e.Code)
+            .Select(e => new SimpleLookupDto
+            {
+                Id = e.Id,
+                Code = e.Code,
+                NameEn = e.FullNameEn,
+                NameAr = e.FullNameAr
+            })
+            .ToListAsync();
+
+        return new ListResultDto<SimpleLookupDto>(items);
+    }
+
     public async Task<GetEmployeeDisciplinaryForEditOutput> GetEmployeeDisciplinaryForEdit(EntityDto input)
     {
         // The record being edited may itself still be awaiting approval, and an editor has to be able to
@@ -111,8 +164,15 @@ public class EmployeeDisciplinariesAppService : HCMv3AppServiceBase, IEmployeeDi
             entity.DisciplinaryDate,
             entity.Id);
 
+        var employee = await _employeeRepository.GetAll()
+            .Where(e => e.Id == entity.EmployeeId)
+            .Select(e => new { e.Code, e.FullNameEn })
+            .FirstOrDefaultAsync();
+
         return new GetEmployeeDisciplinaryForEditOutput
         {
+            EmployeeCode = employee?.Code,
+            EmployeeFullNameEn = employee?.FullNameEn,
             Escalation = ToDto(escalation),
             EmployeeDisciplinary = new CreateOrEditEmployeeDisciplinaryDto
             {
@@ -127,8 +187,7 @@ public class EmployeeDisciplinariesAppService : HCMv3AppServiceBase, IEmployeeDi
                 WLSendToEmp = entity.WLSendToEmp,
                 WLRecvFromEmp = entity.WLRecvFromEmp,
                 Comments = entity.Comments,
-                Severity = entity.Severity,
-                DisciplinaryDeductionTypeId = entity.DisciplinaryDeductionTypeId
+                Severity = entity.Severity
             }
         };
     }
@@ -201,7 +260,6 @@ public class EmployeeDisciplinariesAppService : HCMv3AppServiceBase, IEmployeeDi
         entity.WLRecvFromEmp = input.WLRecvFromEmp;
         entity.Comments = input.Comments;
         entity.Severity = input.Severity;
-        entity.DisciplinaryDeductionTypeId = input.DisciplinaryDeductionTypeId;
         return entity;
     }
 
@@ -226,8 +284,6 @@ public class EmployeeDisciplinariesAppService : HCMv3AppServiceBase, IEmployeeDi
             WLRecvFromEmp = entity.WLRecvFromEmp,
             Comments = entity.Comments,
             Severity = entity.Severity,
-            DisciplinaryDeductionTypeId = entity.DisciplinaryDeductionTypeId,
-            DisciplinaryDeductionTypeNameEn = entity.DisciplinaryDeductionType?.NameEn,
             WorkflowStatus = entity.WorkflowStatus,
             WorkflowRequestId = entity.WorkflowRequestId
         };

@@ -32,7 +32,8 @@ public class OvertimeTypeDetailsAppService : HCMv3AppServiceBase, IOvertimeTypeD
         input.Normalize();
 
         var query = _repository.GetAll()
-            .Include(d => d.OvertimeType);
+            .Include(d => d.OvertimeType)
+            .WhereIf(input.OvertimeTypeId.HasValue, d => d.OvertimeTypeId == input.OvertimeTypeId.Value);
 
         var totalCount = await query.CountAsync();
 

@@ -60,8 +60,12 @@ export class CreateOrEditOvertimeTypeDetailModalComponent extends AppComponentBa
     }
     readonly overtimeTypes = signal<OvertimeTypeDto[]>([]);
 
-    show(overtimeTypeDetailId?: number): void {
+    /** Set when opened from an Overtime Type's Detail tab: the detail belongs to that type, so it is not chosen. */
+    readonly fixedOvertimeTypeId = signal<number | undefined>(undefined);
+
+    show(overtimeTypeDetailId?: number, overtimeTypeId?: number): void {
         this.isNew.set(!overtimeTypeDetailId);
+        this.fixedOvertimeTypeId.set(overtimeTypeId);
         this.active.set(true);
 
         this._overtimeTypesService
@@ -78,7 +82,9 @@ export class CreateOrEditOvertimeTypeDetailModalComponent extends AppComponentBa
             });
 
         if (!overtimeTypeDetailId) {
-            this.overtimeTypeDetail.set(new CreateOrEditOvertimeTypeDetailDto());
+            const record = new CreateOrEditOvertimeTypeDetailDto();
+            record.overtimeTypeId = overtimeTypeId;
+            this.overtimeTypeDetail.set(record);
             this.modal().show();
         } else {
             this._overtimeTypeDetailService.getOvertimeTypeDetailForEdit(overtimeTypeDetailId).subscribe((result) => {

@@ -35,7 +35,8 @@ public class LoanTypeDetailsAppService : HCMv3AppServiceBase, ILoanTypeDetailsAp
 
         var query = _repository.GetAll()
             .Include(d => d.LoanType)
-            .Include(d => d.WageType);
+            .Include(d => d.WageType)
+            .WhereIf(input.LoanTypeId.HasValue, d => d.LoanTypeId == input.LoanTypeId.Value);
 
         var totalCount = await query.CountAsync();
 

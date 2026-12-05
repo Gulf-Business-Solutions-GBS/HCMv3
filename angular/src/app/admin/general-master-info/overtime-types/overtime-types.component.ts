@@ -13,6 +13,7 @@ import { TieredMenu } from 'primeng/tieredmenu';
 import { MenuItem } from 'primeng/api';
 import { Tooltip } from 'primeng/tooltip';
 import { FormsModule } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs/operators';
 import { CreateOrEditOvertimeTypeModalComponent } from './create-or-edit-overtime-type-modal.component';
 import { SubHeaderComponent } from '../../../shared/common/sub-header/sub-header.component';
@@ -32,6 +33,7 @@ import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
         PaginatorModule,
         TieredMenu,
         Tooltip,
+        RouterLink,
         CreateOrEditOvertimeTypeModalComponent,
         LocalizePipe,
         PermissionPipe,
@@ -40,6 +42,7 @@ import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 })
 export class OvertimeTypesComponent extends AppComponentBase implements OnInit {
     private _overtimeTypesService = inject(OvertimeTypesServiceProxy);
+    private _router = inject(Router);
 
     readonly createOrEditModal = viewChild<CreateOrEditOvertimeTypeModalComponent>('createOrEditModal');
     readonly dataTable = viewChild<Table>('dataTable');
@@ -92,13 +95,21 @@ export class OvertimeTypesComponent extends AppComponentBase implements OnInit {
     }
 
     getMenuItems(record: OvertimeTypeDto): MenuItem[] {
-        const items: MenuItem[] = [];
+        // Details opens the type's own page, with its dated rates as the Detail tab (as in LHRMS).
+        const items: MenuItem[] = [
+            {
+                label: this.l('Details'),
+                icon: 'pi pi-eye',
+                command: () => this._router.navigate(['/app/admin/overtime-types', record.id]),
+            },
+        ];
 
         if (this.permission.isGranted('Pages.GeneralMasterInfo.OvertimeTypes.Edit')) {
             items.push({
                 label: this.l('Edit'),
                 icon: 'pi pi-pencil',
-                command: () => this.createOrEditModal().show(record.id),
+                command: () =>
+                    this._router.navigate(['/app/admin/overtime-types', record.id], { queryParams: { edit: true } }),
             });
         }
 

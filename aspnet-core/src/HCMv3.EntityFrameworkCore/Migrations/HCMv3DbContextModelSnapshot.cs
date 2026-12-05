@@ -21353,9 +21353,6 @@ namespace HCMv3.Migrations
                     b.Property<DateTime>("DisciplinaryDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int?>("DisciplinaryDeductionTypeId")
-                        .HasColumnType("int");
-
                     b.Property<DateTime>("DisciplinaryTime")
                         .HasColumnType("datetime2");
 
@@ -21402,8 +21399,6 @@ namespace HCMv3.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("DisciplinaryDeductionTypeId");
 
                     b.HasIndex("DisciplinaryTypeId");
 
@@ -40052,10 +40047,6 @@ namespace HCMv3.Migrations
 
             modelBuilder.Entity("HCMv3.PersonnelAdministration.EmployeeDisciplinary", b =>
                 {
-                    b.HasOne("HCMv3.GeneralMasterInfo.DisciplinaryDeductionType", "DisciplinaryDeductionType")
-                        .WithMany()
-                        .HasForeignKey("DisciplinaryDeductionTypeId");
-
                     b.HasOne("HCMv3.GeneralMasterInfo.DisciplinaryType", "DisciplinaryType")
                         .WithMany()
                         .HasForeignKey("DisciplinaryTypeId")
@@ -40079,8 +40070,6 @@ namespace HCMv3.Migrations
                     b.HasOne("HCMv3.OrganizationManagement.WorkLocation", "WorkLocation")
                         .WithMany()
                         .HasForeignKey("WorkLocationId");
-
-                    b.Navigation("DisciplinaryDeductionType");
 
                     b.Navigation("DisciplinaryType");
 

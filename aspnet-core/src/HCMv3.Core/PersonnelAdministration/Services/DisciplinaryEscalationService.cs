@@ -35,7 +35,7 @@ public class DisciplinaryEscalationService : HCMv3DomainServiceBase, IDisciplina
         _unitOfWorkManager = unitOfWorkManager;
     }
 
-    public Task<DisciplinaryEscalation> ResolveAsync(
+    public async Task<DisciplinaryEscalation> ResolveAsync(
         int employeeId,
         int disciplinaryTypeId,
         DateTime disciplinaryDate,
@@ -69,26 +69,18 @@ public class DisciplinaryEscalationService : HCMv3DomainServiceBase, IDisciplina
         // either is decided -- see the interface remarks.
         using (_unitOfWorkManager.Current.DisableFilter(HCMv3DataFilters.ApprovedOnly))
         {
-            var priorOfThisType = _disciplinaryRepository.GetAll()
+            var priorOfThisType = CountedViolations()
                 .Where(r => r.EmployeeId == employeeId
                             && r.DisciplinaryTypeId == disciplinaryTypeId
                             && r.DisciplinaryDate <= windowEnd
-                            && (excludeDisciplinaryId == null || r.Id != excludeDisciplinaryId.Value)
-
-                            // Everything except a refused one. An accusation an approver rejected is not an
-                            // offence and must not push the next one up a rung.
-                            && (r.WorkflowStatus == null
-                                || r.WorkflowStatus == RequestStatus.Draft
-                                || r.WorkflowStatus == RequestStatus.Open
-                                || r.WorkflowStatus == RequestStatus.Approved
-                                || r.WorkflowStatus == RequestStatus.Closed))
+                            && (excludeDisciplinaryId == null || r.Id != excludeDisciplinaryId.Value))
                 .Select(r => new
                 {
                     r.Id,
+                    r.EmployeeId,
+                    r.DisciplinaryTypeId,
                     r.DisciplinaryDate,
                     r.Severity,
-                    r.DisciplinaryDeductionTypeId,
-                    DeductionTypeNameEn = r.DisciplinaryDeductionType != null ? r.DisciplinaryDeductionType.NameEn : null,
                     r.WorkflowStatus
                 })
                 .OrderByDescending(r => r.DisciplinaryDate)
@@ -100,19 +92,126 @@ public class DisciplinaryEscalationService : HCMv3DomainServiceBase, IDisciplina
                     Id = r.Id,
                     DisciplinaryDate = r.DisciplinaryDate,
                     Severity = r.Severity,
-                    DisciplinaryDeductionTypeId = r.DisciplinaryDeductionTypeId,
-                    DisciplinaryDeductionTypeNameEn = r.DeductionTypeNameEn,
                     IsWithinRepeatWindow = r.DisciplinaryDate.Date >= windowStart,
                     WorkflowStatus = r.WorkflowStatus
                 })
                 .ToList();
 
             result.PriorDisciplinaryCount = result.History.Count(h => h.IsWithinRepeatWindow);
+
+            // Each earlier offence shows the penalty it resolves to itself -- worked out, like this one,
+            // because no penalty is stored on the record.
+            var historyPenalties = await ResolvePenaltiesAsync(priorOfThisType
+                .Select(r => new DisciplinaryPenaltyQuery(r.Id, r.EmployeeId, r.DisciplinaryTypeId, r.DisciplinaryDate))
+                .ToList());
+
+            foreach (var entry in result.History)
+            {
+                var penalty = historyPenalties[entry.Id];
+                entry.DisciplinaryDeductionTypeId = penalty.DisciplinaryDeductionTypeId;
+                entry.DisciplinaryDeductionTypeNameEn = penalty.DisciplinaryDeductionTypeNameEn;
+            }
         }
 
-        ApplyLadder(result);
+        var tier = PickTier(LoadTiers(new[] { disciplinaryTypeId }), disciplinaryTypeId, result.OffenceNumber);
+        if (tier != null)
+        {
+            result.DisciplinaryDeductionTypeId = tier.DisciplinaryDeductionTypeId;
+            result.DisciplinaryDeductionTypeNameEn = tier.NameEn;
+            result.DisciplinaryDeductionTypeNameAr = tier.NameAr;
+        }
 
-        return Task.FromResult(result);
+        return result;
+    }
+
+    public Task<IReadOnlyDictionary<int, DisciplinaryPenalty>> ResolvePenaltiesAsync(
+        IReadOnlyCollection<DisciplinaryPenaltyQuery> violations)
+    {
+        var result = new Dictionary<int, DisciplinaryPenalty>();
+        if (violations == null || violations.Count == 0)
+        {
+            return Task.FromResult<IReadOnlyDictionary<int, DisciplinaryPenalty>>(result);
+        }
+
+        var typeIds = violations.Select(v => v.DisciplinaryTypeId).Distinct().ToList();
+        var employeeIds = violations.Select(v => v.EmployeeId).Distinct().ToList();
+        var latestDate = violations.Max(v => v.DisciplinaryDate).Date;
+
+        var repeatDays = _typeRepository.GetAll()
+            .Where(t => typeIds.Contains(t.Id))
+            .Select(t => new { t.Id, t.RepeatDurationInDays })
+            .ToList()
+            .ToDictionary(t => t.Id, t => t.RepeatDurationInDays);
+
+        var tiers = LoadTiers(typeIds);
+
+        List<(int Id, int EmployeeId, int DisciplinaryTypeId, DateTime Date)> candidates;
+        using (_unitOfWorkManager.Current.DisableFilter(HCMv3DataFilters.ApprovedOnly))
+        {
+            candidates = CountedViolations()
+                .Where(r => employeeIds.Contains(r.EmployeeId)
+                            && typeIds.Contains(r.DisciplinaryTypeId)
+                            && r.DisciplinaryDate <= latestDate)
+                .Select(r => new { r.Id, r.EmployeeId, r.DisciplinaryTypeId, r.DisciplinaryDate })
+                .ToList()
+                .Select(r => (r.Id, r.EmployeeId, r.DisciplinaryTypeId, r.DisciplinaryDate.Date))
+                .ToList();
+        }
+
+        var byEmployeeAndType = candidates.ToLookup(c => (c.EmployeeId, c.DisciplinaryTypeId));
+
+        foreach (var violation in violations)
+        {
+            var windowEnd = violation.DisciplinaryDate.Date;
+            var windowStart = windowEnd.AddDays(-repeatDays.GetValueOrDefault(violation.DisciplinaryTypeId));
+
+            var prior = byEmployeeAndType[(violation.EmployeeId, violation.DisciplinaryTypeId)]
+                .Count(c => c.Id != violation.Id && c.Date >= windowStart && c.Date <= windowEnd);
+
+            var penalty = new DisciplinaryPenalty { OffenceNumber = prior + 1 };
+            var tier = PickTier(tiers, violation.DisciplinaryTypeId, penalty.OffenceNumber);
+            if (tier != null)
+            {
+                penalty.DisciplinaryDeductionTypeId = tier.DisciplinaryDeductionTypeId;
+                penalty.DisciplinaryDeductionTypeNameEn = tier.NameEn;
+                penalty.DisciplinaryDeductionTypeNameAr = tier.NameAr;
+            }
+
+            result[violation.Id] = penalty;
+        }
+
+        return Task.FromResult<IReadOnlyDictionary<int, DisciplinaryPenalty>>(result);
+    }
+
+    /// <summary>
+    /// Every record that counts as an offence: everything except a refused one. An accusation an approver
+    /// rejected is not an offence and must not push the next one up a rung.
+    /// </summary>
+    private IQueryable<EmployeeDisciplinary> CountedViolations()
+    {
+        return _disciplinaryRepository.GetAll()
+            .Where(r => r.WorkflowStatus == null
+                        || r.WorkflowStatus == RequestStatus.Draft
+                        || r.WorkflowStatus == RequestStatus.Open
+                        || r.WorkflowStatus == RequestStatus.Approved
+                        || r.WorkflowStatus == RequestStatus.Closed);
+    }
+
+    private List<Tier> LoadTiers(IEnumerable<int> typeIds)
+    {
+        var ids = typeIds.Select(id => (int?)id).ToList();
+
+        return _typeDetailRepository.GetAll()
+            .Where(d => ids.Contains(d.DisciplinaryTypeId))
+            .Select(d => new Tier
+            {
+                DisciplinaryTypeId = d.DisciplinaryTypeId.Value,
+                DisciplinaryCount = d.DisciplinaryCount,
+                DisciplinaryDeductionTypeId = d.DisciplinaryDeductionTypeId,
+                NameEn = d.DisciplinaryDeductionType != null ? d.DisciplinaryDeductionType.NameEn : null,
+                NameAr = d.DisciplinaryDeductionType != null ? d.DisciplinaryDeductionType.NameAr : null
+            })
+            .ToList();
     }
 
     /// <summary>
@@ -121,27 +220,24 @@ public class DisciplinaryEscalationService : HCMv3DomainServiceBase, IDisciplina
     /// three and four, and tier 5 from the fifth on -- the ladder holds at its top rung rather than falling
     /// off it.
     /// </summary>
-    private void ApplyLadder(DisciplinaryEscalation escalation)
+    private static Tier PickTier(IEnumerable<Tier> tiers, int disciplinaryTypeId, int offenceNumber)
     {
-        var tier = _typeDetailRepository.GetAll()
-            .Where(d => d.DisciplinaryTypeId == escalation.DisciplinaryTypeId
-                        && d.DisciplinaryCount <= escalation.OffenceNumber)
-            .OrderByDescending(d => d.DisciplinaryCount)
-            .Select(d => new
-            {
-                d.DisciplinaryDeductionTypeId,
-                NameEn = d.DisciplinaryDeductionType != null ? d.DisciplinaryDeductionType.NameEn : null,
-                NameAr = d.DisciplinaryDeductionType != null ? d.DisciplinaryDeductionType.NameAr : null
-            })
+        return tiers
+            .Where(t => t.DisciplinaryTypeId == disciplinaryTypeId && t.DisciplinaryCount <= offenceNumber)
+            .OrderByDescending(t => t.DisciplinaryCount)
             .FirstOrDefault();
+    }
 
-        if (tier == null)
-        {
-            return;
-        }
+    private class Tier
+    {
+        public int DisciplinaryTypeId { get; set; }
 
-        escalation.DisciplinaryDeductionTypeId = tier.DisciplinaryDeductionTypeId;
-        escalation.DisciplinaryDeductionTypeNameEn = tier.NameEn;
-        escalation.DisciplinaryDeductionTypeNameAr = tier.NameAr;
+        public int DisciplinaryCount { get; set; }
+
+        public int? DisciplinaryDeductionTypeId { get; set; }
+
+        public string NameEn { get; set; }
+
+        public string NameAr { get; set; }
     }
 }

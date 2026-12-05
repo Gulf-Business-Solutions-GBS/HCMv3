@@ -29,21 +29,6 @@
                     </div>
                     <div class="modal-body">
                         <div class="mb-5">
-                            <label class="form-label" for="PayeeBankDetail_BankId">{{ 'Bank' | localize }}</label>
-                            <select
-                                id="PayeeBankDetail_BankId"
-                                class="form-select"
-                                name="BankId"
-                                [ngModel]="payeeBankDetail().bankId"
-                                (ngModelChange)="updateField('bankId', $event)">
-                                <option [ngValue]="undefined"></option>
-                                @for (bank of banks(); track bank.id) {
-                                    <option [ngValue]="bank.id">{{ bank.nameEn }}</option>
-                                }
-                            </select>
-                        </div>
-
-                        <div class="mb-5">
                             <label class="form-label" for="PayeeBankDetail_PayeeBankId">{{ 'PayeeBank' | localize }}</label>
                             <select
                                 id="PayeeBankDetail_PayeeBankId"

@@ -742,7 +742,7 @@ public class AbsenceViolationService : HCMv3DomainServiceBase, IAbsenceViolation
             DisciplinaryDate = disciplinaryDate.Date,
             DisciplinaryTime = disciplinaryTime,
             DisciplinaryTypeId = disciplinaryTypeId.Value,
-            Severity = Severity.Low,
+            Severity = Severity.Minor,
             Comments = Truncate(comments, 500),
             WorkflowStatus = null,
             WorkflowRequestId = null

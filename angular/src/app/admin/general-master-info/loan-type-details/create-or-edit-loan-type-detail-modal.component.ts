@@ -37,16 +37,26 @@ export class CreateOrEditLoanTypeDetailModalComponent extends AppComponentBase {
     readonly loanTypes = signal<LoanTypeDto[]>([]);
     readonly wageTypes = signal<WageTypeDto[]>([]);
 
-    show(loanTypeDetailId?: number): void {
-        this.active.set(true);
+    /** True when opened from a Loan Type's form: the detail belongs to that loan type and it is not offered. */
+    readonly fixedLoanType = signal<boolean>(false);
 
-        this._loanTypesService
-            .getAll(
-                new GetAllLoanTypesInput({ maxResultCount: 1000, skipCount: 0, sorting: undefined, filter: undefined })
-            )
-            .subscribe((result) => {
-                this.loanTypes.set(result.items);
-            });
+    /**
+     * @param loanTypeDetailId the detail to edit; omitted to add one.
+     * @param loanTypeId the loan type the detail belongs to, when opened from that loan type's form.
+     */
+    show(loanTypeDetailId?: number, loanTypeId?: number): void {
+        this.active.set(true);
+        this.fixedLoanType.set(!!loanTypeId);
+
+        if (!loanTypeId) {
+            this._loanTypesService
+                .getAll(
+                    new GetAllLoanTypesInput({ maxResultCount: 1000, skipCount: 0, sorting: undefined, filter: undefined })
+                )
+                .subscribe((result) => {
+                    this.loanTypes.set(result.items);
+                });
+        }
 
         // The register line the percentage is taken of; legacy offered every wage type here.
         this._wageTypesService
@@ -56,7 +66,9 @@ export class CreateOrEditLoanTypeDetailModalComponent extends AppComponentBase {
             .subscribe((result) => this.wageTypes.set(result.items));
 
         if (!loanTypeDetailId) {
-            this.loanTypeDetail.set(new CreateOrEditLoanTypeDetailDto());
+            const detail = new CreateOrEditLoanTypeDetailDto();
+            detail.loanTypeId = loanTypeId;
+            this.loanTypeDetail.set(detail);
             this.modal().show();
         } else {
             this._loanTypeDetailService.getLoanTypeDetailForEdit(loanTypeDetailId).subscribe((result) => {

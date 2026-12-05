@@ -1054,6 +1054,10 @@
     <text name="EntityId">Entity Id</text>
     <text name="SelfUserDelegationErrorMessage">لا يمكنك تفويض الإذن لنفسك!</text>
     <text name="Severity">خطورة</text>
+    <text name="Minor">بسيطة</text>
+    <text name="Moderate">متوسطة</text>
+    <text name="Serious">جسيمة</text>
+    <text name="Critical">حرجة</text>
     <text name="Fatal">مهلك</text>
     <text name="Info">معلومات</text>
     <text name="AppId">معرف التطبيق</text>
@@ -2276,9 +2280,9 @@
     <text name="WorkLocationId">مكان العمل</text>
     <text name="DisciplinaryTypeId">نوع المخالفة</text>
     <text name="ReportedById">الجهة المبلِّغة</text>
-    <text name="DisciplinaryDeductionTypeId">نوع الخصم التأديبي</text>
-    <text name="DisciplinaryDate">تاريخ الإجراء التأديبي</text>
-    <text name="DisciplinaryTime">وقت الإجراء التأديبي</text>
+    <text name="DisciplinaryDeductionTypeId">نوع خصم المخالفة</text>
+    <text name="DisciplinaryDate">تاريخ المخالفة</text>
+    <text name="DisciplinaryTime">وقت المخالفة</text>
     <text name="WlSendToEmp">لفت النظر أُرسل للموظف</text>
     <text name="WlRecvFromEmp">لفت النظر استلمه الموظف</text>
     <text name="GrievanceTypeId">نوع التظلم</text>
@@ -5851,7 +5855,7 @@
     <text name="EmpSection_TalentMatrix">مصفوفة المواهب</text>
     <text name="EmpSection_TalentFlags">مؤشرات المواهب</text>
     <text name="EmpSection_Rewards">الحوافز</text>
-    <text name="EmpSection_Disciplinaries">المخالفات</text>
+    <text name="EmpSection_Disciplinaries">مخالفات الموظف</text>
     <text name="EmpSection_Grievances">التظلمات</text>
     <text name="EmpSection_Tasks">المهام</text>
     <text name="EmpSection_Assets">العهد</text>
@@ -8023,5 +8027,9 @@
     <text name="PayrollMonthMustBeBetween1And12">يجب أن يكون شهر الرواتب بين 1 و 12.</text>
     <text name="PayrollYearCannotBeZero">لا يمكن أن تكون سنة الرواتب صفراً.</text>
     <text name="PayrollCalendarConflictForPayrollArea">يوجد تعارض مع تقويم رواتب آخر لمنطقة الرواتب: {0}</text>
+    <text name="DependantOverlapForTicketType">لدى هذا الموظف عائل آخر بنفس نوع التذكرة في هذه الفترة. لا يمكن أن تتداخل فترات العائلين لنفس نوع التذكرة.</text>
+    <text name="DependantExceptionsMustFallWithinDependantPeriod">يجب أن تقع استثناءات العائل بين تاريخ البداية وتاريخ النهاية الخاصين به. عدّل الاستثناءات أولاً أو أبقِ التواريخ شاملة لها.</text>
+    <text name="DependantExceptions">الاستثناءات</text>
+    <text name="SaveDependantToAddExceptions">أكمل بيانات العائل أولاً؛ سيتم حفظه عند إضافة استثناء.</text>
   </texts>
 </localizationDictionary>

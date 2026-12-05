@@ -11,7 +11,11 @@ public interface ILoanTypesAppService : IApplicationService
 
     Task<GetLoanTypeForEditOutput> GetLoanTypeForEdit(EntityDto input);
 
-    Task CreateOrEdit(CreateOrEditLoanTypeDto input);
+    /// <summary>
+    /// Saves the loan type and returns its id, so a loan type just added can have its details (wage type
+    /// percentages) recorded under it without closing the dialog.
+    /// </summary>
+    Task<int> CreateOrEdit(CreateOrEditLoanTypeDto input);
 
     Task Delete(EntityDto input);
 

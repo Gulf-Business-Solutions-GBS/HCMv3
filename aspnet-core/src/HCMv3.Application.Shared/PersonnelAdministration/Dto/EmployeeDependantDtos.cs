@@ -65,11 +65,25 @@ public class CreateOrEditEmployeeDependantDto
 public class GetEmployeeDependantForEditOutput
 {
     public CreateOrEditEmployeeDependantDto EmployeeDependant { get; set; }
+
+    /// <summary>The dependant's employee, shown on the form when it is opened from the all-employees list.</summary>
+    public string EmployeeCode { get; set; }
+
+    public string EmployeeFullNameEn { get; set; }
+}
+
+public class GetEmployeeDependantEmployeesInput
+{
+    /// <summary>Optional text matched against the employee's code and English and Arabic names.</summary>
+    public string Filter { get; set; }
 }
 
 public class GetAllEmployeeDependantsInput : PagedAndSortedResultRequestDto, IShouldNormalize
 {
     public int? EmployeeId { get; set; }
+
+    /// <summary>Optional text matched against the employee's code and names and the dependant's names.</summary>
+    public string Filter { get; set; }
 
     public void Normalize()
     {

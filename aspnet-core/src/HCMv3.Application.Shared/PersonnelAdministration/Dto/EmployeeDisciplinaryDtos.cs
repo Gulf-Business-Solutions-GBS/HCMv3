@@ -26,6 +26,7 @@ public class EmployeeDisciplinaryDto : EntityDto<int>
     public bool WLRecvFromEmp { get; set; }
     public string Comments { get; set; }
     public Severity Severity { get; set; }
+    /// <summary>Worked out when read, never stored -- legacy LHRMS had no column for it either.</summary>
     public int? DisciplinaryDeductionTypeId { get; set; }
     public string DisciplinaryDeductionTypeNameEn { get; set; }
 
@@ -148,8 +149,6 @@ public class CreateOrEditEmployeeDisciplinaryDto
     public string Comments { get; set; }
 
     public Severity Severity { get; set; }
-
-    public int? DisciplinaryDeductionTypeId { get; set; }
 }
 
 public class GetEmployeeDisciplinaryForEditOutput
@@ -158,15 +157,30 @@ public class GetEmployeeDisciplinaryForEditOutput
 
     /// <summary>
     /// Where this record sits on its type's ladder, recomputed on every read rather than stored. Read-only:
-    /// nothing on it is sent back, and the penalty that finally lands on the row is written by the workflow
-    /// handler on approval, not by whoever edits the form.
+    /// nothing on it is sent back. The penalty is never stored on the row; it is worked out like this every
+    /// time the record is shown, as legacy LHRMS did.
     /// </summary>
     public DisciplinaryEscalationDto Escalation { get; set; }
+
+    /// <summary>The employee's code, so the Employee Violation list can show the record's employee before its lookup loads.</summary>
+    public string EmployeeCode { get; set; }
+
+    public string EmployeeFullNameEn { get; set; }
+}
+
+/// <summary>Employees offered when a violation is entered from the Employee Violation list rather than an employee's record.</summary>
+public class GetEmployeeDisciplinaryEmployeesInput
+{
+    /// <summary>Optional text matched against the employee's code and English and Arabic names.</summary>
+    public string Filter { get; set; }
 }
 
 public class GetAllEmployeeDisciplinariesInput : PagedAndSortedResultRequestDto, IShouldNormalize
 {
     public int? EmployeeId { get; set; }
+
+    /// <summary>Optional text matched against employee code / names, violation type and comments.</summary>
+    public string Filter { get; set; }
 
     public void Normalize()
     {

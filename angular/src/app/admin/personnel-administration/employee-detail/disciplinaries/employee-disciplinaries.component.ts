@@ -4,6 +4,7 @@ import {
     EmployeeDisciplinaryDto,
     EmployeeDisciplinariesServiceProxy,
     GetAllEmployeeDisciplinariesInput,
+    Severity,
 } from '@shared/service-proxies/service-proxies';
 import { LazyLoadEvent, MenuItem } from 'primeng/api';
 import { Paginator, PaginatorModule } from 'primeng/paginator';
@@ -68,6 +69,7 @@ export class EmployeeDisciplinariesComponent extends AppComponentBase {
             .getAll(
                 new GetAllEmployeeDisciplinariesInput({
                     employeeId: this.employeeId(),
+                    filter: undefined,
                     sorting: this.primengTableHelper.getSorting(this.dataTable()),
                     maxResultCount: this.primengTableHelper.getMaxResultCount(this.paginator(), event),
                     skipCount: this.primengTableHelper.getSkipCount(this.paginator(), event),
@@ -87,6 +89,11 @@ export class EmployeeDisciplinariesComponent extends AppComponentBase {
             ? paginator.rows || this.primengTableHelper.defaultRecordsCountPerPage
             : this.primengTableHelper.defaultRecordsCountPerPage;
         this.getRecords({ first: (paginator ? paginator.getPage() : 0) * rows, rows } as LazyLoadEvent);
+    }
+
+    /** Localization key for the severity (Minor, Moderate, Serious or Critical), as the pop-up shows it. */
+    severityName(severity: Severity): string {
+        return Severity[severity] ?? '';
     }
 
     createRecord(): void {

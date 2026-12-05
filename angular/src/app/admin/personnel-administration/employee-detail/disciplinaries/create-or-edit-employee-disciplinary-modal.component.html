@@ -23,6 +23,32 @@
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
+                        <!-- From the Employee Violation list the employee is chosen here; inside an employee's record it is fixed. -->
+                        @if (choosesEmployee()) {
+                            <div class="row">
+                                <div class="col-md-6 mb-5">
+                                    <label class="form-label required" for="EmployeeDisciplinary_EmployeeId">{{ 'Employee' | localize }}</label>
+                                    <p-select
+                                        inputId="EmployeeDisciplinary_EmployeeId"
+                                        #employeeIdInput="ngModel"
+                                        name="EmployeeId"
+                                        styleClass="w-100"
+                                        [appendTo]="null"
+                                        [options]="employeeOptions()"
+                                        optionLabel="label"
+                                        optionValue="id"
+                                        [filter]="true"
+                                        filterBy="label"
+                                        [showClear]="true"
+                                        [virtualScroll]="true"
+                                        [virtualScrollItemSize]="38"
+                                        [ngModel]="record().employeeId"
+                                        (ngModelChange)="updateField('employeeId', $event)"
+                                        required />
+                                    <validation-messages [formCtrl]="employeeIdInput" />
+                                </div>
+                            </div>
+                        }
                         <div class="row">
                             <div class="col-md-4 mb-5">
                                 <label class="form-label" for="EmployeeDisciplinary_OrganizationUnitId">{{ 'OrganizationUnitId' | localize }}</label>
@@ -126,17 +152,13 @@
                         <div class="row">
                             <div class="col-md-4 mb-5">
                                 <label class="form-label" for="EmployeeDisciplinary_DisciplinaryDeductionTypeId">{{ 'DisciplinaryDeductionTypeId' | localize }}</label>
-                                <select
+                                <!-- View only: worked out from the violation type's escalation steps, never saved (as in LHRMS). -->
+                                <input
                                     id="EmployeeDisciplinary_DisciplinaryDeductionTypeId"
-                                    class="form-select"
-                                    name="DisciplinaryDeductionTypeId"
-                                    [ngModel]="record().disciplinaryDeductionTypeId"
-                                    (ngModelChange)="updateField('disciplinaryDeductionTypeId', $event)">
-                                    <option [ngValue]="undefined"></option>
-                                    @for (type of disciplinaryDeductionTypes(); track type.id) {
-                                        <option [ngValue]="type.id">{{ type.nameEn }}</option>
-                                    }
-                                </select>
+                                    class="form-control"
+                                    type="text"
+                                    readonly
+                                    [value]="deductionTypeName()" />
                             </div>
                             <div class="col-md-4 mb-5 d-flex align-items-end">
                                 <div class="form-check">

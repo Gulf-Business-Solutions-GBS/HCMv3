@@ -63,6 +63,7 @@ export class LoanTypeDetailsComponent extends AppComponentBase implements OnInit
         this._loanTypeDetailsService
             .getAll(
                 new GetAllLoanTypeDetailsInput({
+                    loanTypeId: undefined,
                     sorting: this.primengTableHelper.getSorting(this.dataTable()),
                     maxResultCount: this.primengTableHelper.getMaxResultCount(this.paginator(), event),
                     skipCount: this.primengTableHelper.getSkipCount(this.paginator(), event),

@@ -9,6 +9,9 @@ namespace HCMv3.GeneralMasterInfo.Dto;
 /// </summary>
 public class GetAllPayeeBankDetailsInput : PagedAndSortedResultRequestDto, IShouldNormalize
 {
+    /// <summary>Only this bank's details: the Bank screen lists its own payee banks.</summary>
+    public int? BankId { get; set; }
+
     public void Normalize()
     {
         if (Sorting.IsNullOrWhiteSpace())

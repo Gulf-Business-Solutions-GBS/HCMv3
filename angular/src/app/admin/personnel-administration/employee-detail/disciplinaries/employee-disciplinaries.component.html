@@ -69,7 +69,7 @@
                         <td>{{ record.disciplinaryDate | luxonFormat: 'yyyy-MM-dd' }}</td>
                         <td>{{ record.disciplinaryTypeNameEn }}</td>
                         <td>{{ record.reportedByFullNameEn }}</td>
-                        <td>{{ record.severity }}</td>
+                        <td>{{ severityName(record.severity) | localize }}</td>
                         <td>{{ record.disciplinaryDeductionTypeNameEn }}</td>
                     </tr>
                 </ng-template>

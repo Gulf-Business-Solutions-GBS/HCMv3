@@ -1411,12 +1411,6 @@ export class AppNavigationService {
                     ),
                     new AppMenuItem('Banks', 'Pages.GeneralMasterInfo.Banks', 'flaticon-list-3', '/app/admin/banks'),
                     new AppMenuItem(
-                        'PayeeBankDetails',
-                        'Pages.GeneralMasterInfo.PayeeBankDetails',
-                        'flaticon-list-3',
-                        '/app/admin/payee-bank-details'
-                    ),
-                    new AppMenuItem(
                         'BudgetingGroupRateDetails',
                         'Pages.GeneralMasterInfo.BudgetingGroupRateDetails',
                         'flaticon-list-3',
@@ -1434,12 +1428,7 @@ export class AppNavigationService {
                         'flaticon-list-3',
                         '/app/admin/disciplinary-types'
                     ),
-                    new AppMenuItem(
-                        'DisciplinaryTypeDetails',
-                        'Pages.GeneralMasterInfo.DisciplinaryTypeDetails',
-                        'flaticon-list-3',
-                        '/app/admin/disciplinary-type-details'
-                    ),
+                    // Violation Type Details: no menu item; the steps are the Detail tab of each Violation Type, as in LHRMS.
                     new AppMenuItem(
                         'NotificationConfigs',
                         'Pages.GeneralMasterInfo.NotificationConfigs',
@@ -1460,24 +1449,16 @@ export class AppNavigationService {
                         'flaticon-list-3',
                         '/app/admin/loan-types'
                     ),
-                    new AppMenuItem(
-                        'LoanTypeDetails',
-                        'Pages.GeneralMasterInfo.LoanTypeDetails',
-                        'flaticon-list-3',
-                        '/app/admin/loan-type-details'
-                    ),
+                    // Loan Type Details are edited inside the Loan Type dialog (as legacy did), so the separate
+                    // screen is no longer in the menu. Its route still resolves for old bookmarks.
                     new AppMenuItem(
                         'OvertimeTypes',
                         'Pages.GeneralMasterInfo.OvertimeTypes',
                         'flaticon-list-3',
                         '/app/admin/overtime-types'
                     ),
-                    new AppMenuItem(
-                        'OvertimeTypeDetails',
-                        'Pages.GeneralMasterInfo.OvertimeTypeDetails',
-                        'flaticon-list-3',
-                        '/app/admin/overtime-type-details'
-                    ),
+                    // Overtime Type Details have no menu entry: they are the Detail tab of each Overtime Type's
+                    // page (Overtime Types > a type), as in LHRMS.
                     new AppMenuItem('Assets', 'Pages.GeneralMasterInfo.Assets', 'flaticon-list-3', '/app/admin/assets'),
                     new AppMenuItem(
                         'NumberSeries',
@@ -2364,6 +2345,13 @@ export class AppNavigationService {
                         'flaticon-calendar-2',
                         '/app/admin/employee-abs-adjustments'
                     ),
+                    // Every employee's violations in one list; also on each employee's Employee Violation tab.
+                    new AppMenuItem(
+                        'EmployeeDisciplinaries',
+                        'Pages.PersonnelAdministration.EmployeeDisciplinaries',
+                        'flaticon-warning',
+                        '/app/admin/employee-disciplinaries'
+                    ),
                     new AppMenuItem(
                         'EmployeeLetterRequests',
                         'Pages.PersonnelAdministration.EmployeeLetterRequests',
@@ -2405,11 +2393,14 @@ export class AppNavigationService {
                         'flaticon-coins',
                         '/app/admin/employee-funds'
                     ),
+                    // Every employee's dependants (legacy Personnel Administration "Employee Dependant"); also on
+                    // each employee's Dependants section. A dependant's exceptions are a grid on the dependant itself,
+                    // so they have no menu entry of their own (as in legacy).
                     new AppMenuItem(
-                        'EmployeeDependantExceptions',
-                        'Pages.PersonnelAdministration.EmployeeDependantExceptions',
-                        'flaticon-list-3',
-                        '/app/admin/employee-dependant-exceptions'
+                        'EmployeeDependants',
+                        'Pages.PersonnelAdministration.EmployeeDependants',
+                        'flaticon-users',
+                        '/app/admin/employee-dependants'
                     ),
                 ]
             ),

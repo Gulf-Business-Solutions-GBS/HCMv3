@@ -13,6 +13,7 @@ import { TieredMenu } from 'primeng/tieredmenu';
 import { MenuItem } from 'primeng/api';
 import { Tooltip } from 'primeng/tooltip';
 import { FormsModule } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs/operators';
 import { CreateOrEditDisciplinaryTypeModalComponent } from './create-or-edit-disciplinary-type-modal.component';
 import { SubHeaderComponent } from '../../../shared/common/sub-header/sub-header.component';
@@ -32,6 +33,7 @@ import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
         PaginatorModule,
         TieredMenu,
         Tooltip,
+        RouterLink,
         CreateOrEditDisciplinaryTypeModalComponent,
         LocalizePipe,
         PermissionPipe,
@@ -40,6 +42,7 @@ import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 })
 export class DisciplinaryTypesComponent extends AppComponentBase implements OnInit {
     private _disciplinaryTypesService = inject(DisciplinaryTypesServiceProxy);
+    private _router = inject(Router);
 
     readonly createOrEditModal = viewChild<CreateOrEditDisciplinaryTypeModalComponent>('createOrEditModal');
     readonly dataTable = viewChild<Table>('dataTable');
@@ -92,13 +95,21 @@ export class DisciplinaryTypesComponent extends AppComponentBase implements OnIn
     }
 
     getMenuItems(record: DisciplinaryTypeDto): MenuItem[] {
-        const items: MenuItem[] = [];
+        // Details opens the type's own page, with its escalation steps as the Detail tab (as in LHRMS).
+        const items: MenuItem[] = [
+            {
+                label: this.l('Details'),
+                icon: 'pi pi-eye',
+                command: () => this._router.navigate(['/app/admin/disciplinary-types', record.id]),
+            },
+        ];
 
         if (this.permission.isGranted('Pages.GeneralMasterInfo.DisciplinaryTypes.Edit')) {
             items.push({
                 label: this.l('Edit'),
                 icon: 'pi pi-pencil',
-                command: () => this.createOrEditModal().show(record.id),
+                command: () =>
+                    this._router.navigate(['/app/admin/disciplinary-types', record.id], { queryParams: { edit: true } }),
             });
         }
 

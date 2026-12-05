@@ -9,6 +9,9 @@ namespace HCMv3.GeneralMasterInfo.Dto;
 /// </summary>
 public class GetAllOvertimeTypeDetailsInput : PagedAndSortedResultRequestDto, IShouldNormalize
 {
+    /// <summary>Only the details of this overtime type: the Detail tab of the Overtime Type page.</summary>
+    public int? OvertimeTypeId { get; set; }
+
     public void Normalize()
     {
         if (Sorting.IsNullOrWhiteSpace())

@@ -28,20 +28,22 @@
                             [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
-                        <div class="mb-5">
-                            <label class="form-label" for="DisciplinaryTypeDetail_DisciplinaryTypeId">{{ 'DisciplinaryType' | localize }}</label>
-                            <select
-                                id="DisciplinaryTypeDetail_DisciplinaryTypeId"
-                                class="form-select"
-                                name="DisciplinaryTypeId"
-                                [ngModel]="disciplinaryTypeDetail().disciplinaryTypeId"
-                                (ngModelChange)="updateField('disciplinaryTypeId', $event)">
-                                <option [ngValue]="undefined"></option>
-                                @for (disciplinaryType of disciplinaryTypes(); track disciplinaryType.id) {
-                                    <option [ngValue]="disciplinaryType.id">{{ disciplinaryType.nameEn }}</option>
-                                }
-                            </select>
-                        </div>
+                        @if (!fixedDisciplinaryTypeId()) {
+                            <div class="mb-5">
+                                <label class="form-label" for="DisciplinaryTypeDetail_DisciplinaryTypeId">{{ 'DisciplinaryType' | localize }}</label>
+                                <select
+                                    id="DisciplinaryTypeDetail_DisciplinaryTypeId"
+                                    class="form-select"
+                                    name="DisciplinaryTypeId"
+                                    [ngModel]="disciplinaryTypeDetail().disciplinaryTypeId"
+                                    (ngModelChange)="updateField('disciplinaryTypeId', $event)">
+                                    <option [ngValue]="undefined"></option>
+                                    @for (disciplinaryType of disciplinaryTypes(); track disciplinaryType.id) {
+                                        <option [ngValue]="disciplinaryType.id">{{ disciplinaryType.nameEn }}</option>
+                                    }
+                                </select>
+                            </div>
+                        }
 
                         <div class="mb-5">
                             <label class="form-label required" for="DisciplinaryTypeDetail_DisciplinaryCount">{{ 'DisciplinaryCount' | localize }}</label>

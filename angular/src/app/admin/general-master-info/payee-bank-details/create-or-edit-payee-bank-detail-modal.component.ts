@@ -37,7 +37,8 @@ export class CreateOrEditPayeeBankDetailModalComponent extends AppComponentBase 
     readonly banks = signal<BankDto[]>([]);
     readonly bankFiles = signal<SimpleLookupDto[]>([]);
 
-    show(payeeBankDetailId?: number): void {
+    /** The detail always belongs to the bank whose detail view opened it. */
+    show(bankId: number, payeeBankDetailId?: number): void {
         this.active.set(true);
 
         this._banksService
@@ -60,7 +61,9 @@ export class CreateOrEditPayeeBankDetailModalComponent extends AppComponentBase 
             });
 
         if (!payeeBankDetailId) {
-            this.payeeBankDetail.set(new CreateOrEditPayeeBankDetailDto());
+            const record = new CreateOrEditPayeeBankDetailDto();
+            record.bankId = bankId;
+            this.payeeBankDetail.set(record);
             this.modal().show();
         } else {
             this._payeeBankDetailService.getPayeeBankDetailForEdit(payeeBankDetailId).subscribe((result) => {

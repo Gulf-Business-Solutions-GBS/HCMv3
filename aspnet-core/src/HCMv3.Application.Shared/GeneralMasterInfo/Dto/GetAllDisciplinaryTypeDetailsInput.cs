@@ -9,6 +9,9 @@ namespace HCMv3.GeneralMasterInfo.Dto;
 /// </summary>
 public class GetAllDisciplinaryTypeDetailsInput : PagedAndSortedResultRequestDto, IShouldNormalize
 {
+    /// <summary>Only the steps of this violation type -- the Detail tab of its detail screen. All steps when omitted.</summary>
+    public int? DisciplinaryTypeId { get; set; }
+
     public void Normalize()
     {
         if (Sorting.IsNullOrWhiteSpace())

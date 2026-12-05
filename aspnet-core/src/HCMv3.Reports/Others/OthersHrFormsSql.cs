@@ -240,7 +240,7 @@ WHERE emp.TenantId  = @TenantId
         /// <c>WorkflowRequest</c> for the employee. HCMv3 has no DisciplinaryRequest; the equivalent
         /// record is the admin-side <c>EmployeeDisciplinaries</c>, which carries EmployeeId directly
         /// (so the WorkflowRequest join disappears) plus DisciplinaryDate, DisciplinaryTime,
-        /// DisciplinaryTypeId, WorkLocationId and DisciplinaryDeductionTypeId. @PrmOid now addresses
+        /// DisciplinaryTypeId and WorkLocationId. @PrmOid now addresses
         /// EmployeeDisciplinaries.Id.
         ///
         /// TWO EXTRA COLUMNS replace XAF code-behind that opened an XPObjectSpaceProvider from inside
@@ -290,10 +290,34 @@ LEFT JOIN DisciplinaryTypes discType
       AND discType.TenantId  = @TenantId
       AND discType.IsDeleted = 0
 
-LEFT JOIN DisciplinaryDeductionTypes deductionType
-       ON deductionType.Id        = disc.DisciplinaryDeductionTypeId
-      AND deductionType.TenantId  = @TenantId
-      AND deductionType.IsDeleted = 0
+-- The penalty is not stored (legacy LHRMS never stored it): the highest tier of the violation type whose
+-- count does not exceed this offence's number inside the repeat window. Same rules as
+-- IDisciplinaryEscalationService: refused records (WorkflowStatus 2) and other non-offence states are
+-- not counted.
+OUTER APPLY (
+    SELECT TOP 1 tierDeduction.NameEn
+    FROM DisciplinaryTypeDetails tier
+    JOIN DisciplinaryDeductionTypes tierDeduction
+      ON tierDeduction.Id        = tier.DisciplinaryDeductionTypeId
+     AND tierDeduction.TenantId  = @TenantId
+     AND tierDeduction.IsDeleted = 0
+    WHERE tier.DisciplinaryTypeId = disc.DisciplinaryTypeId
+      AND tier.TenantId           = @TenantId
+      AND tier.IsDeleted          = 0
+      AND tier.DisciplinaryCount <= 1 + (
+            SELECT COUNT(*)
+            FROM EmployeeDisciplinaries windowDisc
+            WHERE windowDisc.EmployeeId         = disc.EmployeeId
+              AND windowDisc.DisciplinaryTypeId = disc.DisciplinaryTypeId
+              AND windowDisc.Id                <> disc.Id
+              AND windowDisc.TenantId           = @TenantId
+              AND windowDisc.IsDeleted          = 0
+              AND (windowDisc.WorkflowStatus IS NULL OR windowDisc.WorkflowStatus IN (0, 1, 3, 4))
+              AND CAST(windowDisc.DisciplinaryDate AS date) <= CAST(disc.DisciplinaryDate AS date)
+              AND CAST(windowDisc.DisciplinaryDate AS date) >=
+                  DATEADD(day, -ISNULL(discType.RepeatDurationInDays, 0), CAST(disc.DisciplinaryDate AS date)))
+    ORDER BY tier.DisciplinaryCount DESC
+) deductionType
 
 LEFT JOIN EmployeeOrgAssignments orgAsg
        ON orgAsg.EmployeeId = emp.Id

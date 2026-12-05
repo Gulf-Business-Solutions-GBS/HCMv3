@@ -8,7 +8,7 @@
     aria-labelledby="createOrEditModal"
     aria-hidden="true"
     [config]="{ backdrop: 'static', keyboard: !saving() }">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-xl">
         <div class="modal-content">
             @if (active()) {
                 <form #recordForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
@@ -23,116 +23,144 @@
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
+                        <!-- Layout follows legacy (LHRMS) EmployeeDependant: Employee, Name En, Name Ar, Dependant Type,
+                             Birth Date on the left; Ticket Type, Start Date, End Date, Special Need, Include in
+                             Social Security, Include in Health Insurance on the right. -->
                         <div class="row">
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="EmployeeDependant_StartDate">{{ 'StartDate' | localize }}</label>
-                                <input
-                                    id="EmployeeDependant_StartDate"
-                                    #startDateInput="ngModel"
-                                    type="date"
-                                    class="form-control"
-                                    name="StartDate"
-                                    [ngModel]="record().startDate?.toISODate()"
-                                    (ngModelChange)="updateDateField('startDate', $event)"
-                                    required />
-                                <validation-messages [formCtrl]="startDateInput" />
+                            <div class="col-md-6">
+                                <!-- Inside an employee's record the employee is the record's own, so it is not repeated
+                                     here (legacy's nested list view hid it too); on the Employee Dependants list it is
+                                     chosen here. -->
+                                @if (choosesEmployee()) {
+                                    <div class="mb-5">
+                                        <label class="form-label required" for="EmployeeDependant_EmployeeId">{{ 'Employee' | localize }}</label>
+                                        <!-- The list renders inside the dialog: appended to <body> it would sit beneath it. -->
+                                        <p-select
+                                            inputId="EmployeeDependant_EmployeeId"
+                                            #employeeIdInput="ngModel"
+                                            name="EmployeeId"
+                                            styleClass="w-100"
+                                            [appendTo]="null"
+                                            [options]="employeeOptions()"
+                                            optionLabel="label"
+                                            optionValue="id"
+                                            [filter]="true"
+                                            filterBy="label"
+                                            [showClear]="true"
+                                            [virtualScroll]="true"
+                                            [virtualScrollItemSize]="38"
+                                            [ngModel]="record().employeeId"
+                                            (ngModelChange)="updateField('employeeId', $event)"
+                                            required />
+                                        <validation-messages [formCtrl]="employeeIdInput" />
+                                    </div>
+                                }
+                                <div class="mb-5">
+                                    <label class="form-label required" for="EmployeeDependant_NameEn">{{ 'NameEn' | localize }}</label>
+                                    <input
+                                        id="EmployeeDependant_NameEn"
+                                        #nameEnInput="ngModel"
+                                        type="text"
+                                        class="form-control"
+                                        name="NameEn"
+                                        [ngModel]="record().nameEn"
+                                        (ngModelChange)="updateField('nameEn', $event)"
+                                        (blur)="copyNameEnToNameAr()"
+                                        required
+                                        maxlength="256" />
+                                    <validation-messages [formCtrl]="nameEnInput" />
+                                </div>
+                                <div class="mb-5">
+                                    <label class="form-label required" for="EmployeeDependant_NameAr">{{ 'NameAr' | localize }}</label>
+                                    <input
+                                        id="EmployeeDependant_NameAr"
+                                        #nameArInput="ngModel"
+                                        type="text"
+                                        class="form-control"
+                                        name="NameAr"
+                                        dir="auto"
+                                        [ngModel]="record().nameAr"
+                                        (ngModelChange)="updateField('nameAr', $event)"
+                                        required
+                                        maxlength="256" />
+                                    <validation-messages [formCtrl]="nameArInput" />
+                                </div>
+                                <div class="mb-5">
+                                    <label class="form-label required" for="EmployeeDependant_DependantTypeId">{{ 'DependantTypeId' | localize }}</label>
+                                    <select
+                                        id="EmployeeDependant_DependantTypeId"
+                                        #dependantTypeIdInput="ngModel"
+                                        class="form-select"
+                                        name="DependantTypeId"
+                                        [ngModel]="record().dependantTypeId"
+                                        (ngModelChange)="updateField('dependantTypeId', $event)"
+                                        required>
+                                        <option [ngValue]="undefined"></option>
+                                        @for (type of dependantTypes(); track type.id) {
+                                            <option [ngValue]="type.id">{{ type.nameEn }}</option>
+                                        }
+                                    </select>
+                                    <validation-messages [formCtrl]="dependantTypeIdInput" />
+                                </div>
+                                <div class="mb-5">
+                                    <label class="form-label required" for="EmployeeDependant_BirthDate">{{ 'BirthDate' | localize }}</label>
+                                    <input
+                                        id="EmployeeDependant_BirthDate"
+                                        #birthDateInput="ngModel"
+                                        type="date"
+                                        class="form-control"
+                                        name="BirthDate"
+                                        [ngModel]="record().birthDate?.toISODate()"
+                                        (ngModelChange)="updateDateField('birthDate', $event)"
+                                        required />
+                                    <validation-messages [formCtrl]="birthDateInput" />
+                                </div>
                             </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="EmployeeDependant_EndDate">{{ 'EndDate' | localize }}</label>
-                                <input
-                                    id="EmployeeDependant_EndDate"
-                                    #endDateInput="ngModel"
-                                    type="date"
-                                    class="form-control"
-                                    name="EndDate"
-                                    [ngModel]="record().endDate?.toISODate()"
-                                    (ngModelChange)="updateDateField('endDate', $event)"
-                                    required />
-                                <validation-messages [formCtrl]="endDateInput" />
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="EmployeeDependant_NameEn">{{ 'NameEn' | localize }}</label>
-                                <input
-                                    id="EmployeeDependant_NameEn"
-                                    #nameEnInput="ngModel"
-                                    type="text"
-                                    class="form-control"
-                                    name="NameEn"
-                                    [ngModel]="record().nameEn"
-                                    (ngModelChange)="updateField('nameEn', $event)"
-                                    required
-                                    maxlength="256" />
-                                <validation-messages [formCtrl]="nameEnInput" />
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="EmployeeDependant_NameAr">{{ 'NameAr' | localize }}</label>
-                                <input
-                                    id="EmployeeDependant_NameAr"
-                                    #nameArInput="ngModel"
-                                    type="text"
-                                    class="form-control"
-                                    name="NameAr"
-                                    [ngModel]="record().nameAr"
-                                    (ngModelChange)="updateField('nameAr', $event)"
-                                    required
-                                    maxlength="256" />
-                                <validation-messages [formCtrl]="nameArInput" />
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-4 mb-5">
-                                <label class="form-label required" for="EmployeeDependant_DependantTypeId">{{ 'DependantTypeId' | localize }}</label>
-                                <select
-                                    id="EmployeeDependant_DependantTypeId"
-                                    #dependantTypeIdInput="ngModel"
-                                    class="form-select"
-                                    name="DependantTypeId"
-                                    [ngModel]="record().dependantTypeId"
-                                    (ngModelChange)="updateField('dependantTypeId', $event)"
-                                    required>
-                                    <option [ngValue]="undefined"></option>
-                                    @for (type of dependantTypes(); track type.id) {
-                                        <option [ngValue]="type.id">{{ type.nameEn }}</option>
-                                    }
-                                </select>
-                                <validation-messages [formCtrl]="dependantTypeIdInput" />
-                            </div>
-                            <div class="col-md-4 mb-5">
-                                <label class="form-label required" for="EmployeeDependant_BirthDate">{{ 'BirthDate' | localize }}</label>
-                                <input
-                                    id="EmployeeDependant_BirthDate"
-                                    #birthDateInput="ngModel"
-                                    type="date"
-                                    class="form-control"
-                                    name="BirthDate"
-                                    [ngModel]="record().birthDate?.toISODate()"
-                                    (ngModelChange)="updateDateField('birthDate', $event)"
-                                    required />
-                                <validation-messages [formCtrl]="birthDateInput" />
-                            </div>
-                            <div class="col-md-4 mb-5">
-                                <label class="form-label required" for="EmployeeDependant_TicketTypeId">{{ 'TicketTypeId' | localize }}</label>
-                                <select
-                                    id="EmployeeDependant_TicketTypeId"
-                                    #ticketTypeIdInput="ngModel"
-                                    class="form-select"
-                                    name="TicketTypeId"
-                                    [ngModel]="record().ticketTypeId"
-                                    (ngModelChange)="updateField('ticketTypeId', $event)"
-                                    required>
-                                    <option [ngValue]="undefined"></option>
-                                    @for (type of ticketTypes(); track type.id) {
-                                        <option [ngValue]="type.id">{{ type.nameEn }}</option>
-                                    }
-                                </select>
-                                <validation-messages [formCtrl]="ticketTypeIdInput" />
-                            </div>
-                        </div>
-                        <div class="row">
-                        </div>
-                        <div class="row">
-                            <div class="col-md-4 mb-5">
-                                <div class="form-check mt-8">
+                            <div class="col-md-6">
+                                <div class="mb-5">
+                                    <label class="form-label required" for="EmployeeDependant_TicketTypeId">{{ 'TicketTypeId' | localize }}</label>
+                                    <select
+                                        id="EmployeeDependant_TicketTypeId"
+                                        #ticketTypeIdInput="ngModel"
+                                        class="form-select"
+                                        name="TicketTypeId"
+                                        [ngModel]="record().ticketTypeId"
+                                        (ngModelChange)="updateField('ticketTypeId', $event)"
+                                        required>
+                                        <option [ngValue]="undefined"></option>
+                                        @for (type of ticketTypes(); track type.id) {
+                                            <option [ngValue]="type.id">{{ type.nameEn }}</option>
+                                        }
+                                    </select>
+                                    <validation-messages [formCtrl]="ticketTypeIdInput" />
+                                </div>
+                                <div class="mb-5">
+                                    <label class="form-label required" for="EmployeeDependant_StartDate">{{ 'StartDate' | localize }}</label>
+                                    <input
+                                        id="EmployeeDependant_StartDate"
+                                        #startDateInput="ngModel"
+                                        type="date"
+                                        class="form-control"
+                                        name="StartDate"
+                                        [ngModel]="record().startDate?.toISODate()"
+                                        (ngModelChange)="updateDateField('startDate', $event)"
+                                        required />
+                                    <validation-messages [formCtrl]="startDateInput" />
+                                </div>
+                                <div class="mb-5">
+                                    <label class="form-label required" for="EmployeeDependant_EndDate">{{ 'EndDate' | localize }}</label>
+                                    <input
+                                        id="EmployeeDependant_EndDate"
+                                        #endDateInput="ngModel"
+                                        type="date"
+                                        class="form-control"
+                                        name="EndDate"
+                                        [ngModel]="record().endDate?.toISODate()"
+                                        (ngModelChange)="updateDateField('endDate', $event)"
+                                        required />
+                                    <validation-messages [formCtrl]="endDateInput" />
+                                </div>
+                                <div class="form-check mb-5">
                                     <input
                                         id="EmployeeDependant_SpecialNeed"
                                         class="form-check-input"
@@ -142,9 +170,7 @@
                                         (ngModelChange)="updateField('specialNeed', $event)" />
                                     <label class="form-check-label" for="EmployeeDependant_SpecialNeed">{{ 'SpecialNeed' | localize }}</label>
                                 </div>
-                            </div>
-                            <div class="col-md-4 mb-5">
-                                <div class="form-check mt-8">
+                                <div class="form-check mb-5">
                                     <input
                                         id="EmployeeDependant_IncludeInSocialSecurity"
                                         class="form-check-input"
@@ -154,9 +180,7 @@
                                         (ngModelChange)="updateField('includeInSocialSecurity', $event)" />
                                     <label class="form-check-label" for="EmployeeDependant_IncludeInSocialSecurity">{{ 'IncludeInSocialSecurity' | localize }}</label>
                                 </div>
-                            </div>
-                            <div class="col-md-4 mb-5">
-                                <div class="form-check mt-8">
+                                <div class="form-check mb-5">
                                     <input
                                         id="EmployeeDependant_IncludeInHealthInsurance"
                                         class="form-check-input"
@@ -169,21 +193,30 @@
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer">
-                        <button [disabled]="saving()" type="button" class="btn btn-light-primary fw-bold" (click)="close()">
-                            {{ 'Cancel' | localize }}
-                        </button>
-                        <button
-                            type="submit"
-                            class="btn btn-primary fw-bold"
-                            [disabled]="!recordForm.form.valid"
-                            [buttonBusy]="saving()"
-                            [busyText]="l('SavingWithThreeDot')">
-                            <i class="fa fa-save"></i>
-                            <span>{{ 'Save' | localize }}</span>
-                        </button>
-                    </div>
                 </form>
+                <!-- Outside the form on purpose: the exception dialog has a form of its own. Shown for a new dependant
+                     too, as in legacy: "Create new" saves the dependant first, then adds the exception under it. -->
+                <div class="modal-body pt-0">
+                    <employeeDependantExceptionsTab
+                        [dependantId]="record().id"
+                        [ensureDependant]="saveForDetails"
+                        (changed)="onDetailsChanged()" />
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving()" type="button" class="btn btn-light-primary fw-bold" (click)="close()">
+                        {{ 'Cancel' | localize }}
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-primary fw-bold"
+                        (click)="save()"
+                        [disabled]="!recordForm.form.valid"
+                        [buttonBusy]="saving()"
+                        [busyText]="l('SavingWithThreeDot')">
+                        <i class="fa fa-save"></i>
+                        <span>{{ 'Save' | localize }}</span>
+                    </button>
+                </div>
             }
         </div>
     </div>

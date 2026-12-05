@@ -63,6 +63,7 @@ export class DisciplinaryTypeDetailsComponent extends AppComponentBase implement
         this._disciplinaryTypeDetailsService
             .getAll(
                 new GetAllDisciplinaryTypeDetailsInput({
+                    disciplinaryTypeId: undefined,
                     sorting: this.primengTableHelper.getSorting(this.dataTable()),
                     maxResultCount: this.primengTableHelper.getMaxResultCount(this.paginator(), event),
                     skipCount: this.primengTableHelper.getSkipCount(this.paginator(), event),

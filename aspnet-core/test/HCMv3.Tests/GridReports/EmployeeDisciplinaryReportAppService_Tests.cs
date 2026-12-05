@@ -149,6 +149,49 @@ public class EmployeeDisciplinaryReportAppService_Tests : AppTestBase
         result.Items.Single().DisciplinaryTypeName.ShouldBe("DIS-TYPE-MATCH");
     }
 
+    [Fact]
+    public async Task Should_Work_Out_The_Violation_Deduction_Type_From_The_Escalation_Steps()
+    {
+        // Arrange: first offence gets the first step's deduction, the second inside the window the second's.
+        // Not stored on the record -- as in legacy LHRMS it is worked out when shown.
+        var employee = CreateEmployee("DIS-3");
+        var type = CreateDisciplinaryType("DIS-TYPE-LADDER");
+        UsingDbContext(context =>
+        {
+            context.Set<DisciplinaryType>().Find(type.Id).RepeatDurationInDays = 90;
+            var warning = context.Set<DisciplinaryDeductionType>().Add(new DisciplinaryDeductionType
+            {
+                TenantId = TenantId, Code = "DIS-W", NameEn = "Written warning", NameAr = "إنذار"
+            }).Entity;
+            var deduction = context.Set<DisciplinaryDeductionType>().Add(new DisciplinaryDeductionType
+            {
+                TenantId = TenantId, Code = "DIS-D", NameEn = "Deduction 4 hours", NameAr = "خصم"
+            }).Entity;
+            context.SaveChanges();
+            context.Set<DisciplinaryTypeDetail>().Add(new DisciplinaryTypeDetail
+            {
+                TenantId = TenantId, DisciplinaryTypeId = type.Id, DisciplinaryCount = 1, DisciplinaryDeductionTypeId = warning.Id
+            });
+            context.Set<DisciplinaryTypeDetail>().Add(new DisciplinaryTypeDetail
+            {
+                TenantId = TenantId, DisciplinaryTypeId = type.Id, DisciplinaryCount = 2, DisciplinaryDeductionTypeId = deduction.Id
+            });
+        });
+
+        CreateDisciplinary(employee, type, new DateTime(2024, 6, 1));
+        CreateDisciplinary(employee, type, new DateTime(2024, 6, 20));
+
+        // Act
+        var result = await _appService.GetEmployeeDisciplinaryReport(
+            Input(new DateTime(2024, 1, 1), new DateTime(2024, 12, 31), "DIS-3"));
+
+        // Assert
+        result.Items.Single(r => r.DisciplinaryDate == new DateTime(2024, 6, 1))
+            .DisciplinaryDeductionTypeName.ShouldBe("Written warning");
+        result.Items.Single(r => r.DisciplinaryDate == new DateTime(2024, 6, 20))
+            .DisciplinaryDeductionTypeName.ShouldBe("Deduction 4 hours");
+    }
+
     /// <summary>Every exported header must resolve to real text, not the "[KeyName]" missing-key fallback.</summary>
     [Fact]
     public async Task Should_Resolve_Every_Export_Header_To_Localized_Text_Not_A_Missing_Key_Placeholder()

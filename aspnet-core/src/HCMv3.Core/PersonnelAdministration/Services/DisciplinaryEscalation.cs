@@ -90,3 +90,41 @@ public class DisciplinaryEscalationHistoryEntry
     /// </summary>
     public RequestStatus? WorkflowStatus { get; set; }
 }
+
+/// <summary>One violation whose penalty is wanted, as <see cref="IDisciplinaryEscalationService.ResolvePenaltiesAsync"/> takes it.</summary>
+public class DisciplinaryPenaltyQuery
+{
+    public DisciplinaryPenaltyQuery(int id, int employeeId, int disciplinaryTypeId, DateTime disciplinaryDate)
+    {
+        Id = id;
+        EmployeeId = employeeId;
+        DisciplinaryTypeId = disciplinaryTypeId;
+        DisciplinaryDate = disciplinaryDate;
+    }
+
+    /// <summary>The violation itself, so it does not count itself as a prior offence.</summary>
+    public int Id { get; }
+
+    public int EmployeeId { get; }
+
+    public int DisciplinaryTypeId { get; }
+
+    public DateTime DisciplinaryDate { get; }
+}
+
+/// <summary>
+/// The penalty a violation resolves to, worked out when it is read. Legacy LHRMS never stored it: its
+/// <c>ViolationDeductionType</c> was a non-persistent property, so neither is it stored here.
+/// </summary>
+public class DisciplinaryPenalty
+{
+    /// <summary>Which offence of its type inside the repeat window this one is. Starts at 1.</summary>
+    public int OffenceNumber { get; set; }
+
+    /// <summary><c>null</c> when the type has no tier at or below <see cref="OffenceNumber"/>.</summary>
+    public int? DisciplinaryDeductionTypeId { get; set; }
+
+    public string DisciplinaryDeductionTypeNameEn { get; set; }
+
+    public string DisciplinaryDeductionTypeNameAr { get; set; }
+}

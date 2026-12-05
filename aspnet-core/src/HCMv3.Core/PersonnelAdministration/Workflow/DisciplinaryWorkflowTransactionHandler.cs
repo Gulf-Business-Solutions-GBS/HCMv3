@@ -31,11 +31,10 @@ namespace HCMv3.PersonnelAdministration.Workflow;
 /// </para>
 ///
 /// <para>
-/// <b>What approval actually decides.</b> The penalty. Until this handler runs, the record says what
-/// happened; it does not say what it costs. <see cref="OnApprovedAsync"/> reads the employee's offence
-/// count for this type inside the type's repeat window and stamps the matching tier's deduction type onto
-/// the row -- which is why <see cref="BuildSummaryAsync"/> puts that penalty in front of the approver
-/// rather than only the offence.
+/// <b>What approval actually decides.</b> Whether the offence stands -- and with it the penalty its place on
+/// the escalation ladder gives, which is why <see cref="BuildSummaryAsync"/> puts that penalty in front of
+/// the approver rather than only the offence. The penalty is not written onto the record on approval:
+/// legacy LHRMS never stored it, and neither does HCMv3. It is worked out whenever the record is shown.
 /// </para>
 /// </summary>
 public class DisciplinaryWorkflowTransactionHandler : WorkflowTransactionHandlerBase<EmployeeDisciplinary>
@@ -44,7 +43,6 @@ public class DisciplinaryWorkflowTransactionHandler : WorkflowTransactionHandler
     public const string DisciplinaryRequestType = "EmployeeDisciplinary";
 
     private readonly IDisciplinaryEscalationService _escalationService;
-    private readonly IUnitOfWorkManager _unitOfWorkManager;
 
     public DisciplinaryWorkflowTransactionHandler(
         IRepository<EmployeeDisciplinary> repository,
@@ -53,7 +51,6 @@ public class DisciplinaryWorkflowTransactionHandler : WorkflowTransactionHandler
         : base(repository, unitOfWorkManager)
     {
         _escalationService = escalationService;
-        _unitOfWorkManager = unitOfWorkManager;
     }
 
     public override string RequestType => DisciplinaryRequestType;
@@ -104,51 +101,6 @@ public class DisciplinaryWorkflowTransactionHandler : WorkflowTransactionHandler
     }
 
     /// <summary>
-    /// Stamps the penalty. This is the whole reason a disciplinary record is worth routing.
-    ///
-    /// <para>
-    /// The record is not merely made visible on approval -- it acquires its consequence. The escalation
-    /// ladder is read at THIS moment, not at creation, and that is deliberate: between raising and
-    /// approving, another offence of the same type may have been raised or one may have aged out of the
-    /// repeat window, and the penalty that gets written must be the one that is true when the decision is
-    /// made.
-    /// </para>
-    /// <para>
-    /// It overwrites whatever deduction type was on the row. The ladder, not the person filling the form,
-    /// decides what a third offence in a fortnight costs -- otherwise the tiers configured on the type are
-    /// a suggestion.
-    /// </para>
-    /// <para>
-    /// If the type has no tier at or below this offence number, the deduction is cleared rather than left
-    /// stale. A record carrying a penalty the ladder does not support is worse than one carrying none,
-    /// because nothing downstream can tell it was never resolved.
-    /// </para>
-    /// </summary>
-    public override async Task OnApprovedAsync(WorkflowTransactionContext context)
-    {
-        await base.OnApprovedAsync(context);
-
-        var record = await GetTargetAsync(context);
-        if (record == null)
-        {
-            return;
-        }
-
-        var escalation = await _escalationService.ResolveAsync(
-            record.EmployeeId,
-            record.DisciplinaryTypeId,
-            record.DisciplinaryDate,
-            record.Id);
-
-        record.DisciplinaryDeductionTypeId = escalation.DisciplinaryDeductionTypeId;
-
-        using (_unitOfWorkManager.Current.DisableFilter(HCMv3DataFilters.ApprovedOnly))
-        {
-            await Repository.UpdateAsync(record);
-        }
-    }
-
-    /// <summary>
     /// The offence, when it happened, and -- the part that matters -- the penalty it resolves to.
     ///
     /// <para>
@@ -159,8 +111,9 @@ public class DisciplinaryWorkflowTransactionHandler : WorkflowTransactionHandler
     /// </para>
     /// <para>
     /// The penalty shown here is a projection from the state at submission time, and the summary is a
-    /// snapshot -- if the count moves before the decision, <see cref="OnApprovedAsync"/> writes the newer
-    /// answer. Showing the approver the projection is still far better than showing them nothing.
+    /// snapshot -- the penalty shown on the record itself is always worked out afresh, as legacy LHRMS did, so it
+    /// follows the ladder if the count moves later. Showing the approver the projection is still far better than
+    /// showing them nothing.
     /// </para>
     /// </summary>
     public override async Task<WorkflowSummary> BuildSummaryAsync(WorkflowTransactionContext context)

@@ -14,11 +14,21 @@ import { FormsModule } from '@angular/forms';
 import { ValidationMessagesComponent } from '../../../../shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '../../../../shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
+import { PayeeBankDetailsComponent } from '../payee-bank-details/payee-bank-details.component';
 
 @Component({
     selector: 'createOrEditBankModal',
     templateUrl: './create-or-edit-bank-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [
+        AppBsModalDirective,
+        FormsModule,
+        ValidationMessagesComponent,
+        ButtonBusyDirective,
+        LocalizePipe,
+        PermissionPipe,
+        PayeeBankDetailsComponent,
+    ],
 })
 export class CreateOrEditBankModalComponent extends AppComponentBase {
     private _bankService = inject(BanksServiceProxy);

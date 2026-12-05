@@ -39,8 +39,15 @@ export class CreateOrEditDisciplinaryTypeDetailModalComponent extends AppCompone
     readonly disciplinaryTypes = signal<DisciplinaryTypeDto[]>([]);
     readonly disciplinaryDeductionTypes = signal<DisciplinaryDeductionTypeDto[]>([]);
 
-    show(disciplinaryTypeDetailId?: number): void {
+    /**
+     * Set when opened from a violation type's Detail tab: the step belongs to that type, so the type is not
+     * offered for choosing.
+     */
+    readonly fixedDisciplinaryTypeId = signal<number | undefined>(undefined);
+
+    show(disciplinaryTypeDetailId?: number, disciplinaryTypeId?: number): void {
         this.active.set(true);
+        this.fixedDisciplinaryTypeId.set(disciplinaryTypeId);
 
         this._disciplinaryTypesService
             .getAll(
@@ -69,7 +76,9 @@ export class CreateOrEditDisciplinaryTypeDetailModalComponent extends AppCompone
             });
 
         if (!disciplinaryTypeDetailId) {
-            this.disciplinaryTypeDetail.set(new CreateOrEditDisciplinaryTypeDetailDto());
+            const record = new CreateOrEditDisciplinaryTypeDetailDto();
+            record.disciplinaryTypeId = disciplinaryTypeId;
+            this.disciplinaryTypeDetail.set(record);
             this.modal().show();
         } else {
             this._disciplinaryTypeDetailService

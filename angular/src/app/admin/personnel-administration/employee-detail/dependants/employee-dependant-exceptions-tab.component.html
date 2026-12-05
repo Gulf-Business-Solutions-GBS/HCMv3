@@ -1,0 +1,67 @@
+<!-- Legacy (LHRMS) EmployeeDependant form: the Exception grid under the fields -- Benefit Type, Start Date,
+     End Date, Amount. -->
+@if ('Pages.PersonnelAdministration.EmployeeDependantExceptions' | permission) {
+    <ul class="nav nav-tabs mb-3 fs-6">
+        <li class="nav-item">
+            <a class="nav-link active" href="javascript:;">
+                <i class="fa fa-user-tag text-primary me-1"></i>
+                {{ 'DependantExceptions' | localize }}
+            </a>
+        </li>
+    </ul>
+
+    <div class="d-flex justify-content-end mb-3">
+        @if ('Pages.PersonnelAdministration.EmployeeDependantExceptions.Create' | permission) {
+            <button type="button" class="btn btn-primary" (click)="create()">
+                <i class="fa fa-plus btn-md-icon"></i>
+                <span class="d-none d-md-inline-block">{{ 'CreateNew' | localize }}</span>
+            </button>
+        }
+    </div>
+    <div class="primeng-datatable-container" [busyIf]="loading()">
+        <p-table [value]="exceptions()" [paginator]="exceptions().length > 10" [rows]="10" [tableStyle]="{ 'min-width': '40rem' }">
+            <ng-template #header>
+                <tr>
+                    <th style="width: 100px">{{ 'Actions' | localize }}</th>
+                    <th>{{ 'ExceptionBenefitType' | localize }}</th>
+                    <th>{{ 'StartDate' | localize }}</th>
+                    <th>{{ 'EndDate' | localize }}</th>
+                    <th>{{ 'Amount' | localize }}</th>
+                </tr>
+            </ng-template>
+            <ng-template #body let-record="$implicit">
+                <tr>
+                    <td class="text-nowrap">
+                        @if ('Pages.PersonnelAdministration.EmployeeDependantExceptions.Edit' | permission) {
+                            <button
+                                type="button"
+                                class="btn btn-icon btn-sm btn-light-primary me-1"
+                                [title]="'Edit' | localize"
+                                (click)="edit(record)">
+                                <i class="fa fa-pen"></i>
+                            </button>
+                        }
+                        @if ('Pages.PersonnelAdministration.EmployeeDependantExceptions.Delete' | permission) {
+                            <button
+                                type="button"
+                                class="btn btn-icon btn-sm btn-light-danger"
+                                [title]="'Delete' | localize"
+                                (click)="delete(record)">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        }
+                    </td>
+                    <td>{{ benefitTypeName(record.exceptionBenefitType) }}</td>
+                    <td>{{ record.startDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                    <td>{{ record.endDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                    <td>{{ record.amount }}</td>
+                </tr>
+            </ng-template>
+        </p-table>
+        @if (exceptions().length === 0) {
+            <div class="primeng-no-data">{{ 'NoData' | localize }}</div>
+        }
+    </div>
+
+    <createOrEditEmployeeDependantExceptionModal #exceptionModal (modalSave)="onSaved()" />
+}

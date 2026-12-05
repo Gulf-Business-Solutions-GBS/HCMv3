@@ -365,7 +365,7 @@ public class AbsenceViolationService_Tests : AppTestBase
         disciplinary.DisciplinaryTypeId.ShouldBe(violationTypeId);
         disciplinary.DisciplinaryDate.ShouldBe(AbsentDay.AddDays(2));
         disciplinary.ReportedById.ShouldBe(employeeId);
-        disciplinary.Severity.ShouldBe(Severity.Low);
+        disciplinary.Severity.ShouldBe(Severity.Minor);
         disciplinary.WorkflowStatus.ShouldBeNull();
         disciplinary.Comments.ShouldContain("02/03/2026");
 

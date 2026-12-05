@@ -9,6 +9,9 @@ namespace HCMv3.GeneralMasterInfo.Dto;
 /// </summary>
 public class GetAllLoanTypeDetailsInput : PagedAndSortedResultRequestDto, IShouldNormalize
 {
+    /// <summary>Only the details of this loan type, as listed under it on the Loan Type form. Null lists all.</summary>
+    public int? LoanTypeId { get; set; }
+
     public void Normalize()
     {
         if (Sorting.IsNullOrWhiteSpace())

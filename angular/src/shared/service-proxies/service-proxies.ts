@@ -37930,7 +37930,7 @@ export class EmployeeDependantsServiceProxy {
      * @param body (optional) 
      * @return OK
      */
-    createOrEdit(body?: CreateOrEditEmployeeDependantDto | undefined): Observable<void> {
+    createOrEdit(body?: CreateOrEditEmployeeDependantDto | undefined): Observable<number> {
         let url_ = this.baseUrl + "/api/services/app/EmployeeDependants/CreateOrEdit";
         url_ = url_.replace(/[?&]$/, "");
 
@@ -37942,6 +37942,7 @@ export class EmployeeDependantsServiceProxy {
             responseType: "blob",
             headers: new HttpHeaders({
                 "Content-Type": "application/json",
+                "Accept": "application/json"
             })
         };
 
@@ -37952,14 +37953,14 @@ export class EmployeeDependantsServiceProxy {
                 try {
                     return this.processCreateOrEdit(response_ as any);
                 } catch (e) {
-                    return _observableThrow(e) as any as Observable<void>;
+                    return _observableThrow(e) as any as Observable<number>;
                 }
             } else
-                return _observableThrow(response_) as any as Observable<void>;
+                return _observableThrow(response_) as any as Observable<number>;
         }));
     }
 
-    protected processCreateOrEdit(response: HttpResponseBase): Observable<void> {
+    protected processCreateOrEdit(response: HttpResponseBase): Observable<number> {
         const status = response.status;
         const responseBlob =
             response instanceof HttpResponse ? response.body :
@@ -37968,7 +37969,11 @@ export class EmployeeDependantsServiceProxy {
         let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
         if (status === 200) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
-            return _observableOf(null as any);
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+                result200 = resultData200 !== undefined ? resultData200 : null as any;
+    
+            return _observableOf(result200);
             }));
         } else if (status !== 200 && status !== 204) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
@@ -38021,6 +38026,111 @@ export class EmployeeDependantsServiceProxy {
         if (status === 200) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
             return _observableOf(null as any);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param filter (optional) 
+     * @return OK
+     */
+    getEmployeesForLookup(filter?: string | null | undefined): Observable<ListResultDtoOfSimpleLookupDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeDependants/GetEmployeesForLookup?";
+        if (filter !== undefined && filter !== null)
+            url_ += "Filter=" + encodeURIComponent("" + filter) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetEmployeesForLookup(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetEmployeesForLookup(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+        }));
+    }
+
+    protected processGetEmployeesForLookup(response: HttpResponseBase): Observable<ListResultDtoOfSimpleLookupDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ListResultDtoOfSimpleLookupDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @return OK
+     */
+    getTicketTypesForLookup(): Observable<ListResultDtoOfSimpleLookupDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeDependants/GetTicketTypesForLookup";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetTicketTypesForLookup(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetTicketTypesForLookup(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+        }));
+    }
+
+    protected processGetTicketTypesForLookup(response: HttpResponseBase): Observable<ListResultDtoOfSimpleLookupDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ListResultDtoOfSimpleLookupDto.fromJS(resultData200);
+            return _observableOf(result200);
             }));
         } else if (status !== 200 && status !== 204) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
@@ -38144,6 +38254,62 @@ export class EmployeeDisciplinariesServiceProxy {
             let result200: any = null;
             let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
             result200 = DisciplinaryEscalationDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    getEmployeesForLookup(body?: GetEmployeeDisciplinaryEmployeesInput | undefined): Observable<ListResultDtoOfSimpleLookupDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeDisciplinaries/GetEmployeesForLookup";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetEmployeesForLookup(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetEmployeesForLookup(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+        }));
+    }
+
+    protected processGetEmployeesForLookup(response: HttpResponseBase): Observable<ListResultDtoOfSimpleLookupDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ListResultDtoOfSimpleLookupDto.fromJS(resultData200);
             return _observableOf(result200);
             }));
         } else if (status !== 200 && status !== 204) {
@@ -88318,7 +88484,7 @@ export class LoanTypesServiceProxy {
      * @param body (optional) 
      * @return OK
      */
-    createOrEdit(body?: CreateOrEditLoanTypeDto | undefined): Observable<void> {
+    createOrEdit(body?: CreateOrEditLoanTypeDto | undefined): Observable<number> {
         let url_ = this.baseUrl + "/api/services/app/LoanTypes/CreateOrEdit";
         url_ = url_.replace(/[?&]$/, "");
 
@@ -88330,6 +88496,7 @@ export class LoanTypesServiceProxy {
             responseType: "blob",
             headers: new HttpHeaders({
                 "Content-Type": "application/json",
+                "Accept": "application/json"
             })
         };
 
@@ -88340,14 +88507,14 @@ export class LoanTypesServiceProxy {
                 try {
                     return this.processCreateOrEdit(response_ as any);
                 } catch (e) {
-                    return _observableThrow(e) as any as Observable<void>;
+                    return _observableThrow(e) as any as Observable<number>;
                 }
             } else
-                return _observableThrow(response_) as any as Observable<void>;
+                return _observableThrow(response_) as any as Observable<number>;
         }));
     }
 
-    protected processCreateOrEdit(response: HttpResponseBase): Observable<void> {
+    protected processCreateOrEdit(response: HttpResponseBase): Observable<number> {
         const status = response.status;
         const responseBlob =
             response instanceof HttpResponse ? response.body :
@@ -88356,7 +88523,11 @@ export class LoanTypesServiceProxy {
         let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
         if (status === 200) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
-            return _observableOf(null as any);
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+                result200 = resultData200 !== undefined ? resultData200 : null as any;
+    
+            return _observableOf(result200);
             }));
         } else if (status !== 200 && status !== 204) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
@@ -193191,7 +193362,6 @@ export class CreateOrEditEmployeeDisciplinaryDto implements ICreateOrEditEmploye
     wlRecvFromEmp!: boolean;
     comments!: string | undefined;
     severity!: Severity;
-    disciplinaryDeductionTypeId!: number | undefined;
 
     constructor(data?: ICreateOrEditEmployeeDisciplinaryDto) {
         if (data) {
@@ -193216,7 +193386,6 @@ export class CreateOrEditEmployeeDisciplinaryDto implements ICreateOrEditEmploye
             this.wlRecvFromEmp = _data["wlRecvFromEmp"];
             this.comments = _data["comments"];
             this.severity = _data["severity"];
-            this.disciplinaryDeductionTypeId = _data["disciplinaryDeductionTypeId"];
         }
     }
 
@@ -193241,7 +193410,6 @@ export class CreateOrEditEmployeeDisciplinaryDto implements ICreateOrEditEmploye
         data["wlRecvFromEmp"] = this.wlRecvFromEmp;
         data["comments"] = this.comments;
         data["severity"] = this.severity;
-        data["disciplinaryDeductionTypeId"] = this.disciplinaryDeductionTypeId;
         return data;
     }
 }
@@ -193259,7 +193427,6 @@ export interface ICreateOrEditEmployeeDisciplinaryDto {
     wlRecvFromEmp: boolean;
     comments: string | undefined;
     severity: Severity;
-    disciplinaryDeductionTypeId: number | undefined;
 }
 
 export class CreateOrEditEmployeeDocumentDto implements ICreateOrEditEmployeeDocumentDto {
@@ -240229,6 +240396,7 @@ export class GetAllDisciplinaryTypeDetailsInput implements IGetAllDisciplinaryTy
     maxResultCount!: number;
     skipCount!: number;
     sorting!: string | undefined;
+    disciplinaryTypeId!: number | undefined;
 
     constructor(data?: IGetAllDisciplinaryTypeDetailsInput) {
         if (data) {
@@ -240244,6 +240412,7 @@ export class GetAllDisciplinaryTypeDetailsInput implements IGetAllDisciplinaryTy
             this.maxResultCount = _data["maxResultCount"];
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
+            this.disciplinaryTypeId = _data["disciplinaryTypeId"];
         }
     }
 
@@ -240259,6 +240428,7 @@ export class GetAllDisciplinaryTypeDetailsInput implements IGetAllDisciplinaryTy
         data["maxResultCount"] = this.maxResultCount;
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
+        data["disciplinaryTypeId"] = this.disciplinaryTypeId;
         return data;
     }
 }
@@ -240267,6 +240437,7 @@ export interface IGetAllDisciplinaryTypeDetailsInput {
     maxResultCount: number;
     skipCount: number;
     sorting: string | undefined;
+    disciplinaryTypeId: number | undefined;
 }
 
 export class GetAllDisciplinaryTypesInput implements IGetAllDisciplinaryTypesInput {
@@ -242066,6 +242237,7 @@ export class GetAllEmployeeDependantsInput implements IGetAllEmployeeDependantsI
     skipCount!: number;
     sorting!: string | undefined;
     employeeId!: number | undefined;
+    filter!: string | undefined;
 
     constructor(data?: IGetAllEmployeeDependantsInput) {
         if (data) {
@@ -242082,6 +242254,7 @@ export class GetAllEmployeeDependantsInput implements IGetAllEmployeeDependantsI
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
             this.employeeId = _data["employeeId"];
+            this.filter = _data["filter"];
         }
     }
 
@@ -242098,6 +242271,7 @@ export class GetAllEmployeeDependantsInput implements IGetAllEmployeeDependantsI
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
         data["employeeId"] = this.employeeId;
+        data["filter"] = this.filter;
         return data;
     }
 }
@@ -242107,6 +242281,7 @@ export interface IGetAllEmployeeDependantsInput {
     skipCount: number;
     sorting: string | undefined;
     employeeId: number | undefined;
+    filter: string | undefined;
 }
 
 export class GetAllEmployeeDisciplinariesInput implements IGetAllEmployeeDisciplinariesInput {
@@ -242114,6 +242289,7 @@ export class GetAllEmployeeDisciplinariesInput implements IGetAllEmployeeDiscipl
     skipCount!: number;
     sorting!: string | undefined;
     employeeId!: number | undefined;
+    filter!: string | undefined;
 
     constructor(data?: IGetAllEmployeeDisciplinariesInput) {
         if (data) {
@@ -242130,6 +242306,7 @@ export class GetAllEmployeeDisciplinariesInput implements IGetAllEmployeeDiscipl
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
             this.employeeId = _data["employeeId"];
+            this.filter = _data["filter"];
         }
     }
 
@@ -242146,6 +242323,7 @@ export class GetAllEmployeeDisciplinariesInput implements IGetAllEmployeeDiscipl
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
         data["employeeId"] = this.employeeId;
+        data["filter"] = this.filter;
         return data;
     }
 }
@@ -242155,6 +242333,7 @@ export interface IGetAllEmployeeDisciplinariesInput {
     skipCount: number;
     sorting: string | undefined;
     employeeId: number | undefined;
+    filter: string | undefined;
 }
 
 export class GetAllEmployeeDocumentMvmtsInput implements IGetAllEmployeeDocumentMvmtsInput {
@@ -248221,6 +248400,7 @@ export class GetAllLoanTypeDetailsInput implements IGetAllLoanTypeDetailsInput {
     maxResultCount!: number;
     skipCount!: number;
     sorting!: string | undefined;
+    loanTypeId!: number | undefined;
 
     constructor(data?: IGetAllLoanTypeDetailsInput) {
         if (data) {
@@ -248236,6 +248416,7 @@ export class GetAllLoanTypeDetailsInput implements IGetAllLoanTypeDetailsInput {
             this.maxResultCount = _data["maxResultCount"];
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
+            this.loanTypeId = _data["loanTypeId"];
         }
     }
 
@@ -248251,6 +248432,7 @@ export class GetAllLoanTypeDetailsInput implements IGetAllLoanTypeDetailsInput {
         data["maxResultCount"] = this.maxResultCount;
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
+        data["loanTypeId"] = this.loanTypeId;
         return data;
     }
 }
@@ -248259,6 +248441,7 @@ export interface IGetAllLoanTypeDetailsInput {
     maxResultCount: number;
     skipCount: number;
     sorting: string | undefined;
+    loanTypeId: number | undefined;
 }
 
 export class GetAllLoanTypesInput implements IGetAllLoanTypesInput {
@@ -249637,6 +249820,7 @@ export class GetAllOvertimeTypeDetailsInput implements IGetAllOvertimeTypeDetail
     maxResultCount!: number;
     skipCount!: number;
     sorting!: string | undefined;
+    overtimeTypeId!: number | undefined;
 
     constructor(data?: IGetAllOvertimeTypeDetailsInput) {
         if (data) {
@@ -249652,6 +249836,7 @@ export class GetAllOvertimeTypeDetailsInput implements IGetAllOvertimeTypeDetail
             this.maxResultCount = _data["maxResultCount"];
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
+            this.overtimeTypeId = _data["overtimeTypeId"];
         }
     }
 
@@ -249667,6 +249852,7 @@ export class GetAllOvertimeTypeDetailsInput implements IGetAllOvertimeTypeDetail
         data["maxResultCount"] = this.maxResultCount;
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
+        data["overtimeTypeId"] = this.overtimeTypeId;
         return data;
     }
 }
@@ -249675,6 +249861,7 @@ export interface IGetAllOvertimeTypeDetailsInput {
     maxResultCount: number;
     skipCount: number;
     sorting: string | undefined;
+    overtimeTypeId: number | undefined;
 }
 
 export class GetAllOvertimeTypesInput implements IGetAllOvertimeTypesInput {
@@ -250613,6 +250800,7 @@ export class GetAllPayeeBankDetailsInput implements IGetAllPayeeBankDetailsInput
     maxResultCount!: number;
     skipCount!: number;
     sorting!: string | undefined;
+    bankId!: number | undefined;
 
     constructor(data?: IGetAllPayeeBankDetailsInput) {
         if (data) {
@@ -250628,6 +250816,7 @@ export class GetAllPayeeBankDetailsInput implements IGetAllPayeeBankDetailsInput
             this.maxResultCount = _data["maxResultCount"];
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
+            this.bankId = _data["bankId"];
         }
     }
 
@@ -250643,6 +250832,7 @@ export class GetAllPayeeBankDetailsInput implements IGetAllPayeeBankDetailsInput
         data["maxResultCount"] = this.maxResultCount;
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
+        data["bankId"] = this.bankId;
         return data;
     }
 }
@@ -250651,6 +250841,7 @@ export interface IGetAllPayeeBankDetailsInput {
     maxResultCount: number;
     skipCount: number;
     sorting: string | undefined;
+    bankId: number | undefined;
 }
 
 export class GetAllPayrollAreasInput implements IGetAllPayrollAreasInput {
@@ -262083,6 +262274,8 @@ export interface IGetEmployeeDependantExceptionForEditOutput {
 
 export class GetEmployeeDependantForEditOutput implements IGetEmployeeDependantForEditOutput {
     employeeDependant!: CreateOrEditEmployeeDependantDto;
+    employeeCode!: string | undefined;
+    employeeFullNameEn!: string | undefined;
 
     constructor(data?: IGetEmployeeDependantForEditOutput) {
         if (data) {
@@ -262096,6 +262289,8 @@ export class GetEmployeeDependantForEditOutput implements IGetEmployeeDependantF
     init(_data?: any) {
         if (_data) {
             this.employeeDependant = _data["employeeDependant"] ? CreateOrEditEmployeeDependantDto.fromJS(_data["employeeDependant"]) : undefined as any;
+            this.employeeCode = _data["employeeCode"];
+            this.employeeFullNameEn = _data["employeeFullNameEn"];
         }
     }
 
@@ -262109,17 +262304,59 @@ export class GetEmployeeDependantForEditOutput implements IGetEmployeeDependantF
     toJSON(data?: any) {
         data = typeof data === 'object' ? data : {};
         data["employeeDependant"] = this.employeeDependant ? this.employeeDependant.toJSON() : undefined as any;
+        data["employeeCode"] = this.employeeCode;
+        data["employeeFullNameEn"] = this.employeeFullNameEn;
         return data;
     }
 }
 
 export interface IGetEmployeeDependantForEditOutput {
     employeeDependant: CreateOrEditEmployeeDependantDto;
+    employeeCode: string | undefined;
+    employeeFullNameEn: string | undefined;
+}
+
+export class GetEmployeeDisciplinaryEmployeesInput implements IGetEmployeeDisciplinaryEmployeesInput {
+    filter!: string | undefined;
+
+    constructor(data?: IGetEmployeeDisciplinaryEmployeesInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.filter = _data["filter"];
+        }
+    }
+
+    static fromJS(data: any): GetEmployeeDisciplinaryEmployeesInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetEmployeeDisciplinaryEmployeesInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["filter"] = this.filter;
+        return data;
+    }
+}
+
+export interface IGetEmployeeDisciplinaryEmployeesInput {
+    filter: string | undefined;
 }
 
 export class GetEmployeeDisciplinaryForEditOutput implements IGetEmployeeDisciplinaryForEditOutput {
     employeeDisciplinary!: CreateOrEditEmployeeDisciplinaryDto;
     escalation!: DisciplinaryEscalationDto;
+    employeeCode!: string | undefined;
+    employeeFullNameEn!: string | undefined;
 
     constructor(data?: IGetEmployeeDisciplinaryForEditOutput) {
         if (data) {
@@ -262134,6 +262371,8 @@ export class GetEmployeeDisciplinaryForEditOutput implements IGetEmployeeDiscipl
         if (_data) {
             this.employeeDisciplinary = _data["employeeDisciplinary"] ? CreateOrEditEmployeeDisciplinaryDto.fromJS(_data["employeeDisciplinary"]) : undefined as any;
             this.escalation = _data["escalation"] ? DisciplinaryEscalationDto.fromJS(_data["escalation"]) : undefined as any;
+            this.employeeCode = _data["employeeCode"];
+            this.employeeFullNameEn = _data["employeeFullNameEn"];
         }
     }
 
@@ -262148,6 +262387,8 @@ export class GetEmployeeDisciplinaryForEditOutput implements IGetEmployeeDiscipl
         data = typeof data === 'object' ? data : {};
         data["employeeDisciplinary"] = this.employeeDisciplinary ? this.employeeDisciplinary.toJSON() : undefined as any;
         data["escalation"] = this.escalation ? this.escalation.toJSON() : undefined as any;
+        data["employeeCode"] = this.employeeCode;
+        data["employeeFullNameEn"] = this.employeeFullNameEn;
         return data;
     }
 }
@@ -262155,6 +262396,8 @@ export class GetEmployeeDisciplinaryForEditOutput implements IGetEmployeeDiscipl
 export interface IGetEmployeeDisciplinaryForEditOutput {
     employeeDisciplinary: CreateOrEditEmployeeDisciplinaryDto;
     escalation: DisciplinaryEscalationDto;
+    employeeCode: string | undefined;
+    employeeFullNameEn: string | undefined;
 }
 
 export class GetEmployeeDisciplinaryReportInput implements IGetEmployeeDisciplinaryReportInput {
@@ -358785,8 +359028,10 @@ export enum SetupItemStatus {
 }
 
 export enum Severity {
-    Low = 0,
-    High = 1,
+    Minor = 0,
+    Moderate = 1,
+    Serious = 2,
+    Critical = 3,
 }
 
 export class SharedQuickLinkDto implements ISharedQuickLinkDto {

@@ -26,7 +26,7 @@ namespace HCMv3.Tests.Workflow;
 ///
 /// <para>
 /// The bulk of these tests is the ESCALATION LADDER, because that is where the risk is. Approving a
-/// disciplinary record does not merely make it visible -- it decides what the offence COSTS, by counting
+/// disciplinary record makes the offence stand, and what it COSTS is worked out (never stored) by counting
 /// the employee's prior offences of the same type inside the type's repeat window and reading the matching
 /// penalty tier. Getting the window boundary or the tier selection wrong docks the wrong amount from
 /// somebody's pay, quietly.
@@ -230,7 +230,7 @@ public class DisciplinaryWorkflow_Tests : AppTestBase
                 DisciplinaryTypeId = disciplinaryTypeId,
                 DisciplinaryDate = on.Date,
                 DisciplinaryTime = on,
-                Severity = Severity.High,
+                Severity = Severity.Moderate,
                 WorkflowStatus = status
             }).Entity;
         });
@@ -253,7 +253,7 @@ public class DisciplinaryWorkflow_Tests : AppTestBase
             ReportedById = reportedById,
             DisciplinaryDate = on.Date,
             DisciplinaryTime = on,
-            Severity = Severity.High,
+            Severity = Severity.Moderate,
             Comments = "Arrived 40 minutes late"
         };
     }
@@ -264,6 +264,23 @@ public class DisciplinaryWorkflow_Tests : AppTestBase
             .Where(r => r.EmployeeId == employeeId && !r.IsDeleted)
             .OrderByDescending(r => r.Id)
             .First());
+
+    /// <summary>
+    /// The Violation Deduction Type the Employee Violation list shows for the employee's newest record (or the
+    /// given one). Not stored -- worked out from the ladder when read, as in legacy LHRMS.
+    /// </summary>
+    private async Task<int?> PenaltyShownFor(int employeeId, int? recordId = null)
+    {
+        var id = recordId ?? RecordRow(employeeId).Id;
+
+        var page = await _disciplinaries.GetAll(new GetAllEmployeeDisciplinariesInput
+        {
+            EmployeeId = employeeId,
+            MaxResultCount = 100
+        });
+
+        return page.Items.Single(i => i.Id == id).DisciplinaryDeductionTypeId;
+    }
 
     private async Task ApproveTheOnlyRequestAsync(int approverId)
     {
@@ -378,7 +395,7 @@ public class DisciplinaryWorkflow_Tests : AppTestBase
 
         var row = RecordRow(employeeId);
         row.WorkflowStatus.ShouldBe(RequestStatus.Approved);
-        row.DisciplinaryDeductionTypeId.ShouldBe(tier1);
+        (await PenaltyShownFor(employeeId)).ShouldBe(tier1);
     }
 
     [Fact]
@@ -397,7 +414,7 @@ public class DisciplinaryWorkflow_Tests : AppTestBase
 
         await ApproveTheOnlyRequestAsync(approverId);
 
-        RecordRow(employeeId).DisciplinaryDeductionTypeId.ShouldBe(tier3);
+        (await PenaltyShownFor(employeeId)).ShouldBe(tier3);
     }
 
     [Fact]
@@ -418,7 +435,7 @@ public class DisciplinaryWorkflow_Tests : AppTestBase
 
         await ApproveTheOnlyRequestAsync(approverId);
 
-        RecordRow(employeeId).DisciplinaryDeductionTypeId.ShouldBe(tier1);
+        (await PenaltyShownFor(employeeId)).ShouldBe(tier1);
     }
 
     [Fact]
@@ -441,7 +458,7 @@ public class DisciplinaryWorkflow_Tests : AppTestBase
         await ApproveTheOnlyRequestAsync(approverId);
 
         // Only the -90 one counted, so this is the SECOND offence, not the third.
-        RecordRow(employeeId).DisciplinaryDeductionTypeId.ShouldBe(tier2);
+        (await PenaltyShownFor(employeeId)).ShouldBe(tier2);
     }
 
     [Fact]
@@ -461,7 +478,7 @@ public class DisciplinaryWorkflow_Tests : AppTestBase
 
         await ApproveTheOnlyRequestAsync(approverId);
 
-        RecordRow(employeeId).DisciplinaryDeductionTypeId.ShouldBe(tier2);
+        (await PenaltyShownFor(employeeId)).ShouldBe(tier2);
     }
 
     [Fact]
@@ -480,7 +497,7 @@ public class DisciplinaryWorkflow_Tests : AppTestBase
 
         await ApproveTheOnlyRequestAsync(approverId);
 
-        RecordRow(employeeId).DisciplinaryDeductionTypeId.ShouldBe(tier1);
+        (await PenaltyShownFor(employeeId)).ShouldBe(tier1);
     }
 
     [Fact]
@@ -500,7 +517,7 @@ public class DisciplinaryWorkflow_Tests : AppTestBase
 
         await ApproveTheOnlyRequestAsync(approverId);
 
-        RecordRow(employeeId).DisciplinaryDeductionTypeId.ShouldBe(tier1);
+        (await PenaltyShownFor(employeeId)).ShouldBe(tier1);
     }
 
     [Fact]
@@ -519,7 +536,7 @@ public class DisciplinaryWorkflow_Tests : AppTestBase
 
         await ApproveTheOnlyRequestAsync(approverId);
 
-        RecordRow(employeeId).DisciplinaryDeductionTypeId.ShouldBe(tier1);
+        (await PenaltyShownFor(employeeId)).ShouldBe(tier1);
     }
 
     [Fact]
@@ -541,7 +558,7 @@ public class DisciplinaryWorkflow_Tests : AppTestBase
 
         await ApproveTheOnlyRequestAsync(approverId);
 
-        RecordRow(employeeId).DisciplinaryDeductionTypeId.ShouldBe(tier3);
+        (await PenaltyShownFor(employeeId)).ShouldBe(tier3);
     }
 
     [Fact]
@@ -560,25 +577,31 @@ public class DisciplinaryWorkflow_Tests : AppTestBase
 
         var row = RecordRow(employeeId);
         row.WorkflowStatus.ShouldBe(RequestStatus.Approved);
-        row.DisciplinaryDeductionTypeId.ShouldBeNull();
+        (await PenaltyShownFor(employeeId)).ShouldBeNull();
     }
 
     [Fact]
-    public async Task Approval_Should_Overrule_A_Penalty_Typed_Into_The_Form()
+    public async Task The_Penalty_Should_Be_Worked_Out_When_Shown_Not_Stored()
     {
-        // The ladder decides what a repeat offence costs, not whoever filled in the form. Otherwise the
-        // tiers configured on the type are a suggestion.
+        // Legacy LHRMS never stored a violation's penalty: it was a non-persistent property worked out from
+        // the ladder each time. So the record has no column for it, and the penalty shown follows the ladder
+        // even when an earlier offence inside the window is entered afterwards.
+        typeof(EmployeeDisciplinary).GetProperty("DisciplinaryDeductionTypeId").ShouldBeNull();
+
         var employeeId = CreateEmployee("DS300");
         var approverId = EnableWorkflow("DS300APP");
-        var (typeId, tier1, _, tier3) = CreateLadderedType(90, 1, 2, 3);
+        var (typeId, tier1, tier2, _) = CreateLadderedType(90, 1, 2, 3);
 
-        var input = RecordFor(employeeId, typeId, CreateWorkLocation(), CreateEmployee("DS300RPT"), DateTime.Today);
-        input.DisciplinaryDeductionTypeId = tier3;
-
-        await _disciplinaries.CreateOrEdit(input);
+        await _disciplinaries.CreateOrEdit(
+            RecordFor(employeeId, typeId, CreateWorkLocation(), CreateEmployee("DS300RPT"), DateTime.Today));
         await ApproveTheOnlyRequestAsync(approverId);
 
-        RecordRow(employeeId).DisciplinaryDeductionTypeId.ShouldBe(tier1);
+        var recordId = RecordRow(employeeId).Id;
+        (await PenaltyShownFor(employeeId, recordId)).ShouldBe(tier1);
+
+        PlantPriorOffence(employeeId, typeId, DateTime.Today.AddDays(-10));
+
+        (await PenaltyShownFor(employeeId, recordId)).ShouldBe(tier2);
     }
 
     // ---------------------------------------------------------------------------------------------------

@@ -446,14 +446,8 @@ export const appRoutes: Routes = [
                             import('./admin/general-master-info/banks/banks.component').then((m) => m.BanksComponent),
                         data: { permission: 'Pages.GeneralMasterInfo.Banks' },
                     },
-                    {
-                        path: 'payee-bank-details',
-                        loadComponent: () =>
-                            import('./admin/general-master-info/payee-bank-details/payee-bank-details.component').then(
-                                (m) => m.PayeeBankDetailsComponent
-                            ),
-                        data: { permission: 'Pages.GeneralMasterInfo.PayeeBankDetails' },
-                    },
+                    // Payee bank details are kept on each Bank now; old links land on the banks list.
+                    { path: 'payee-bank-details', redirectTo: 'banks' },
                     {
                         path: 'budgeting-group-rate-details',
                         loadComponent: () =>
@@ -495,6 +489,16 @@ export const appRoutes: Routes = [
                         data: { permission: 'Pages.GeneralMasterInfo.DisciplinaryTypes' },
                     },
                     {
+                        // One violation type with its escalation steps as the Detail tab, as in LHRMS.
+                        path: 'disciplinary-types/:id',
+                        loadComponent: () =>
+                            import('./admin/general-master-info/disciplinary-types/disciplinary-type-detail.component').then(
+                                (m) => m.DisciplinaryTypeDetailComponent
+                            ),
+                        data: { permission: 'Pages.GeneralMasterInfo.DisciplinaryTypes' },
+                    },
+                    {
+                        // No menu item any more (the steps are on the violation type's page); kept for old links.
                         path: 'disciplinary-type-details',
                         loadComponent: () =>
                             import('./admin/general-master-info/disciplinary-type-details/disciplinary-type-details.component').then(
@@ -547,6 +551,14 @@ export const appRoutes: Routes = [
                         loadComponent: () =>
                             import('./admin/general-master-info/overtime-types/overtime-types.component').then(
                                 (m) => m.OvertimeTypesComponent
+                            ),
+                        data: { permission: 'Pages.GeneralMasterInfo.OvertimeTypes' },
+                    },
+                    {
+                        path: 'overtime-types/:id',
+                        loadComponent: () =>
+                            import('./admin/general-master-info/overtime-types/overtime-type-detail.component').then(
+                                (m) => m.OvertimeTypeDetailComponent
                             ),
                         data: { permission: 'Pages.GeneralMasterInfo.OvertimeTypes' },
                     },
@@ -3033,6 +3045,15 @@ export const appRoutes: Routes = [
                         data: { permission: 'Pages.PersonnelAdministration.EmployeeRemunerations' },
                     },
                     {
+                        // Every employee's violations; also on each employee's Employee Violation tab.
+                        path: 'employee-disciplinaries',
+                        loadComponent: () =>
+                            import('./admin/personnel-administration/employee-disciplinaries-list/employee-disciplinaries-list.component').then(
+                                (m) => m.EmployeeDisciplinariesListComponent
+                            ),
+                        data: { permission: 'Pages.PersonnelAdministration.EmployeeDisciplinaries' },
+                    },
+                    {
                         path: 'employee-tickets',
                         loadComponent: () =>
                             import('./admin/personnel-administration/employee-tickets-list/employee-tickets-list.component').then(
@@ -3127,6 +3148,14 @@ export const appRoutes: Routes = [
                                 (m) => m.EmployeeFundExemptionsComponent
                             ),
                         data: { permission: 'Pages.PersonnelAdministration.EmployeeFundExemptions' },
+                    },
+                    {
+                        path: 'employee-dependants',
+                        loadComponent: () =>
+                            import('./admin/personnel-administration/employee-dependants-list/employee-dependants-list.component').then(
+                                (m) => m.EmployeeDependantsListComponent
+                            ),
+                        data: { permission: 'Pages.PersonnelAdministration.EmployeeDependants' },
                     },
                     {
                         path: 'employee-dependant-exceptions',

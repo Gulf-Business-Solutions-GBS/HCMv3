@@ -34,7 +34,8 @@ public class DisciplinaryTypeDetailsAppService : HCMv3AppServiceBase, IDisciplin
 
         var query = _repository.GetAll()
             .Include(d => d.DisciplinaryType)
-            .Include(d => d.DisciplinaryDeductionType);
+            .Include(d => d.DisciplinaryDeductionType)
+            .WhereIf(input.DisciplinaryTypeId.HasValue, d => d.DisciplinaryTypeId == input.DisciplinaryTypeId.Value);
 
         var totalCount = await query.CountAsync();
 

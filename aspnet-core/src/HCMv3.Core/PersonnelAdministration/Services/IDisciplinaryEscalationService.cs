@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace HCMv3.PersonnelAdministration.Services;
@@ -8,12 +9,10 @@ namespace HCMv3.PersonnelAdministration.Services;
 /// <c>CurrentDeductionCount</c> / <c>DisciplinaryDeductionType</c> computed properties).
 ///
 /// <para>
-/// It lives here, in the domain, rather than in either of its two callers because both of them need the
-/// same answer and they must not be able to disagree. The workflow handler uses it on approval to STAMP the
-/// penalty onto the record; the app service uses it before submission to SHOW the person raising the record
-/// what penalty they are about to trigger. If those two computed the ladder separately, the number an
-/// approver agreed to and the number that got written would drift apart -- and the disagreement would only
-/// ever surface as an employee being docked something nobody signed off.
+/// The penalty is never stored on the record. Legacy LHRMS had no column for it -- its
+/// <c>ViolationDeductionType</c> was a non-persistent property worked out each time the record was shown --
+/// and HCMv3 follows that. Every screen, report and approval summary that shows a penalty asks this service,
+/// so they cannot disagree with one another.
 /// </para>
 /// </summary>
 public interface IDisciplinaryEscalationService
@@ -42,4 +41,12 @@ public interface IDisciplinaryEscalationService
         int disciplinaryTypeId,
         DateTime disciplinaryDate,
         int? excludeDisciplinaryId = null);
+
+    /// <summary>
+    /// The penalty of each given violation, worked out in a fixed number of queries however many there are,
+    /// so a list page or a report can show the column without asking once per row. Same rules as
+    /// <see cref="ResolveAsync"/>: the same window, the same exclusion of refused records, the same tiers.
+    /// </summary>
+    /// <returns>Keyed by <see cref="DisciplinaryPenaltyQuery.Id"/>; every requested id is present.</returns>
+    Task<IReadOnlyDictionary<int, DisciplinaryPenalty>> ResolvePenaltiesAsync(IReadOnlyCollection<DisciplinaryPenaltyQuery> violations);
 }

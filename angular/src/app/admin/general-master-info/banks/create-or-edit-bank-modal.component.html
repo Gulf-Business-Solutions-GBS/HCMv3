@@ -11,7 +11,7 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             @if (active()) {
-                <form #bankForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                <form id="Bank_Form" #bankForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
                     <div class="modal-header">
                         <h4 class="modal-title">
                             @if (bank().id) {
@@ -126,7 +126,16 @@
                             </select>
                         </div>
                     </div>
-                    <div class="modal-footer">
+                </form>
+
+                <!-- Outside the bank's form: the detail grid opens its own form, and forms must not nest. -->
+                @if (bank().id && ('Pages.GeneralMasterInfo.PayeeBankDetails' | permission)) {
+                    <div class="modal-body pt-0">
+                        <payee-bank-details [bankId]="bank().id" />
+                    </div>
+                }
+
+                <div class="modal-footer">
                         <button
                             [disabled]="saving()"
                             type="button"
@@ -136,6 +145,7 @@
                         </button>
                         <button
                             type="submit"
+                            form="Bank_Form"
                             class="btn btn-primary fw-bold"
                             [disabled]="!bankForm.form.valid"
                             [buttonBusy]="saving()"
@@ -144,7 +154,6 @@
                             <span>{{ 'Save' | localize }}</span>
                         </button>
                     </div>
-                </form>
             }
         </div>
     </div>

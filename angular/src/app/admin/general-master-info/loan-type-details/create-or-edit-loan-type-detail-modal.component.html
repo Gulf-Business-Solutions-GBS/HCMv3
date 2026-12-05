@@ -28,20 +28,23 @@
                             [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
-                        <div class="mb-5">
-                            <label class="form-label" for="LoanTypeDetail_LoanTypeId">{{ 'LoanType' | localize }}</label>
-                            <select
-                                id="LoanTypeDetail_LoanTypeId"
-                                class="form-select"
-                                name="LoanTypeId"
-                                [ngModel]="loanTypeDetail().loanTypeId"
-                                (ngModelChange)="updateField('loanTypeId', $event)">
-                                <option [ngValue]="undefined"></option>
-                                @for (loanType of loanTypes(); track loanType.id) {
-                                    <option [ngValue]="loanType.id">{{ loanType.nameEn }}</option>
-                                }
-                            </select>
-                        </div>
+                        <!-- Opened from a Loan Type's own form the loan type is fixed, so it is not offered. -->
+                        @if (!fixedLoanType()) {
+                            <div class="mb-5">
+                                <label class="form-label" for="LoanTypeDetail_LoanTypeId">{{ 'LoanType' | localize }}</label>
+                                <select
+                                    id="LoanTypeDetail_LoanTypeId"
+                                    class="form-select"
+                                    name="LoanTypeId"
+                                    [ngModel]="loanTypeDetail().loanTypeId"
+                                    (ngModelChange)="updateField('loanTypeId', $event)">
+                                    <option [ngValue]="undefined"></option>
+                                    @for (loanType of loanTypes(); track loanType.id) {
+                                        <option [ngValue]="loanType.id">{{ loanType.nameEn }}</option>
+                                    }
+                                </select>
+                            </div>
+                        }
                         <div class="mb-5">
                             <label class="form-label required" for="LoanTypeDetail_WageTypeId">{{ 'WageType' | localize }}</label>
                             <select

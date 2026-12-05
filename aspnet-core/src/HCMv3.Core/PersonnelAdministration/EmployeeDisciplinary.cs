@@ -18,8 +18,8 @@ namespace HCMv3.PersonnelAdministration;
 /// mapped to <see cref="OrganizationUnitId"/>, Zero's own built-in <c>long</c> <c>Abp.Organizations.OrganizationUnit</c>
 /// id -- same pattern already used for <see cref="GovtRelationsManagement.Sponsor"/> and
 /// <c>GovtRelationsManagement.OrganizationDocument</c>. <see cref="WorkLocationId"/> FKs
-/// <c>HCMv3.OrganizationManagement.WorkLocation</c> (already ported). <see cref="DisciplinaryTypeId"/>/
-/// <see cref="DisciplinaryDeductionTypeId"/> both FK <c>HCMv3.GeneralMasterInfo</c> lookups (already
+/// <c>HCMv3.OrganizationManagement.WorkLocation</c> (already ported). <see cref="DisciplinaryTypeId"/>
+/// FKs the <c>HCMv3.GeneralMasterInfo</c> lookup (already
 /// ported).
 ///
 /// MULTI-CASCADE-PATH FK RISK: <see cref="ReportedById"/> is a self-referencing FK back to
@@ -32,13 +32,11 @@ namespace HCMv3.PersonnelAdministration;
 /// conflict with the primary Employee-&gt;EmployeeDisciplinary cascade path. NOT configured here since this
 /// wave does not touch <c>HCMv3DbContext</c>.
 ///
-/// DROPPED: the legacy <c>DisciplinaryDeductionType</c>/<c>DisciplinaryDeductionTypeAr</c> computed string
-/// properties are pure denormalized display duplicates of the <see cref="DisciplinaryDeductionTypeId"/> FK's
-/// NameEn/NameAr and are not ported (the app service resolves display text via the FK navigation). The
-/// legacy <c>DocAttachment</c> FK is dropped, consistent with every other entity in this port. The legacy
-/// <c>LastDisciplinaryDate</c>/<c>RepeatDurationInDays</c>/<c>CurrentDeductionCount</c>/
-/// <c>ViolationDeductionType</c> computed properties are NOT ported on the entity -- equivalent read-time
-/// lookups belong in <c>EmployeeDisciplinariesAppService</c> if/when needed, not stored here.
+/// NOT STORED -- the penalty (Violation Deduction Type). Legacy LHRMS had no column for it: its
+/// <c>ViolationDeductionType</c>, <c>DisciplinaryDeductionType</c>, <c>CurrentDeductionCount</c> and
+/// <c>LastDisciplinaryDate</c> were non-persistent properties worked out each time the record was shown. HCMv3
+/// does the same through <c>IDisciplinaryEscalationService</c>, so the record holds only what legacy held. The
+/// legacy <c>DocAttachment</c> FK is dropped, consistent with every other entity in this port.
 ///
 /// <para>
 /// <b>WORKFLOW.</b> This row IS the disciplinary request. Legacy carried a separate
@@ -91,15 +89,6 @@ public class EmployeeDisciplinary : FullAuditedEntity, IMustHaveTenant, IHasEmpl
     public virtual string Comments { get; set; }
 
     public virtual Severity Severity { get; set; }
-
-    public virtual int? DisciplinaryDeductionTypeId { get; set; }
-
-    /// <summary>
-    /// The penalty. Left alone on a routed record until approval, where
-    /// <c>DisciplinaryWorkflowTransactionHandler</c> stamps whichever <c>DisciplinaryTypeDetail</c> tier the
-    /// employee's offence count inside the repeat window has reached.
-    /// </summary>
-    public virtual DisciplinaryDeductionType DisciplinaryDeductionType { get; set; }
 
     /// <inheritdoc/>
     public virtual int? WorkflowRequestId { get; set; }

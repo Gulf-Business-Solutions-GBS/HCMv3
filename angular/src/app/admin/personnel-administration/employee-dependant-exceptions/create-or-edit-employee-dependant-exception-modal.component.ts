@@ -69,24 +69,39 @@ export class CreateOrEditEmployeeDependantExceptionModalComponent extends AppCom
         { value: ExceptionBenefitType.HealthReimbursment, name: 'HealthReimbursment' },
     ];
 
-    show(id?: number): void {
+    /** Opened from a dependant's own Exceptions tab: the dependant is fixed and not offered for choosing. */
+    readonly dependantFixed = signal<boolean>(false);
+
+    /**
+     * @param employeeDependantId set when opened under one dependant (its Exceptions tab); left out on the
+     * stand-alone Employee Dependant Exceptions list, where the dependant is chosen in the dialog.
+     */
+    show(id?: number, employeeDependantId?: number): void {
         this.isNew.set(!id);
+        this.dependantFixed.set(!!employeeDependantId);
         this.active.set(true);
 
-        this._employeeDependantsService
-            .getAll(
-                new GetAllEmployeeDependantsInput({
-                    employeeId: undefined,
-                    maxResultCount: 1000,
-                    skipCount: 0,
-                    sorting: undefined,
-                })
-            )
-            .subscribe((result) => this.employeeDependants.set(result.items));
+        if (!employeeDependantId) {
+            this._employeeDependantsService
+                .getAll(
+                    new GetAllEmployeeDependantsInput({
+                        employeeId: undefined,
+                        filter: undefined,
+                        maxResultCount: 1000,
+                        skipCount: 0,
+                        sorting: undefined,
+                    })
+                )
+                .subscribe((result) => this.employeeDependants.set(result.items));
+        }
 
         if (!id) {
             const record = new CreateOrEditEmployeeDependantExceptionDto();
+            record.employeeDependantId = employeeDependantId;
             record.exceptionBenefitType = ExceptionBenefitType.Ticket;
+            // Legacy EmployeeDependantException.AfterConstruction: from today, open-ended.
+            record.startDate = DateTime.now().startOf('day');
+            record.endDate = DateTime.fromISO('9999-12-31');
             record.amount = 0;
             this.record.set(record);
             this.modal().show();
@@ -99,7 +114,13 @@ export class CreateOrEditEmployeeDependantExceptionModalComponent extends AppCom
     }
 
     onShown(): void {
-        document.getElementById('EmployeeDependantException_EmployeeDependantId')?.focus();
+        document
+            .getElementById(
+                this.dependantFixed()
+                    ? 'EmployeeDependantException_ExceptionBenefitType'
+                    : 'EmployeeDependantException_EmployeeDependantId'
+            )
+            ?.focus();
     }
 
     save(): void {

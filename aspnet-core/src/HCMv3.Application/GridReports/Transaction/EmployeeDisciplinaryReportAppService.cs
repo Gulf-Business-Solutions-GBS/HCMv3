@@ -13,6 +13,7 @@ using HCMv3.GridReports.Employees;
 using HCMv3.GridReports.Exporting;
 using HCMv3.GridReports.Transaction.Dto;
 using HCMv3.PersonnelAdministration;
+using HCMv3.PersonnelAdministration.Services;
 using HCMv3.SystemSecurity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -27,7 +28,8 @@ namespace HCMv3.GridReports.Transaction;
 /// LEGACY DISPLAY QUIRK, NOT REPRODUCED: legacy line 583 assigned the raw <c>DisciplinaryDeductionType</c>
 /// FK object (not its Name) to the DataTable cell, relying on the XPO business object's default
 /// <c>ToString()</c> -- meaningless once ported to EF Core entities (no XPO <c>ToString()</c> override
-/// exists here). <see cref="EmployeeDisciplinaryReportRowDto.DisciplinaryDeductionTypeName"/> resolves the
+/// exists here). <see cref="EmployeeDisciplinaryReportRowDto.DisciplinaryDeductionTypeName"/> is worked out from the
+/// escalation ladder (it is not stored, as in legacy LHRMS) and shows the
 /// proper NameEn/NameAr instead, consistent with every other lookup column in this report.
 ///
 /// NOT PORTED (DevExpress/WebForms UI plumbing, no data meaning): the drill-up/drill-down session stack,
@@ -40,15 +42,18 @@ public class EmployeeDisciplinaryReportAppService : GridReportAppServiceBase, IE
     private readonly IRepository<EmployeeDisciplinary> _employeeDisciplinaryRepository;
     private readonly IRepository<EmployeeOrgAssignment> _employeeOrgAssignmentRepository;
     private readonly EmployeeOrgLevelNameResolver _orgLevelNameResolver;
+    private readonly IDisciplinaryEscalationService _escalationService;
 
     public EmployeeDisciplinaryReportAppService(
         IRepository<EmployeeDisciplinary> employeeDisciplinaryRepository,
         IRepository<EmployeeOrgAssignment> employeeOrgAssignmentRepository,
-        EmployeeOrgLevelNameResolver orgLevelNameResolver)
+        EmployeeOrgLevelNameResolver orgLevelNameResolver,
+        IDisciplinaryEscalationService escalationService)
     {
         _employeeDisciplinaryRepository = employeeDisciplinaryRepository;
         _employeeOrgAssignmentRepository = employeeOrgAssignmentRepository;
         _orgLevelNameResolver = orgLevelNameResolver;
+        _escalationService = escalationService;
     }
 
     protected override string LegacyScreenName => "uscRptEmployeeDisciplinary";
@@ -71,6 +76,7 @@ public class EmployeeDisciplinaryReportAppService : GridReportAppServiceBase, IE
             .ToListAsync();
 
         await StampOrgLevelsAsync(rows);
+        await StampPenaltiesAsync(rows);
 
         await WriteExecutionLogAsync(ExecutionLogAction.VIEW, BuildParameterString(input), totalCount);
 
@@ -90,6 +96,7 @@ public class EmployeeDisciplinaryReportAppService : GridReportAppServiceBase, IE
             .ToListAsync();
 
         await StampOrgLevelsAsync(rows);
+        await StampPenaltiesAsync(rows);
 
         return await ExportToFileAsync(
             "EmployeeDisciplinary.xlsx",
@@ -157,9 +164,8 @@ public class EmployeeDisciplinaryReportAppService : GridReportAppServiceBase, IE
             DisciplinaryTypeName = d.DisciplinaryType == null
                 ? string.Empty
                 : (useArabicNames ? d.DisciplinaryType.NameAr : d.DisciplinaryType.NameEn),
-            DisciplinaryDeductionTypeName = d.DisciplinaryDeductionType == null
-                ? string.Empty
-                : (useArabicNames ? d.DisciplinaryDeductionType.NameAr : d.DisciplinaryDeductionType.NameEn),
+            // Not stored (legacy LHRMS never stored it); filled in by StampPenaltiesAsync once the rows are read.
+            DisciplinaryDeductionTypeName = string.Empty,
             Comments = d.Comments ?? string.Empty
         });
     }
@@ -207,6 +213,39 @@ public class EmployeeDisciplinaryReportAppService : GridReportAppServiceBase, IE
             row.OrgLevel5 = levels[4];
             row.OrgLevel6 = levels[5];
             row.OrgLevel7 = levels[6];
+        }
+    }
+
+    /// <summary>
+    /// The Violation Deduction Type column. Legacy LHRMS never stored a violation's penalty -- it was worked out
+    /// from the violation type's escalation steps each time -- so it is worked out here for the rows read.
+    /// </summary>
+    private async Task StampPenaltiesAsync(List<EmployeeDisciplinaryReportRowDto> rows)
+    {
+        if (rows.Count == 0)
+        {
+            return;
+        }
+
+        var ids = rows.Select(r => r.Id).ToList();
+        var violations = await _employeeDisciplinaryRepository.GetAll()
+            .Where(d => ids.Contains(d.Id))
+            .Select(d => new { d.Id, d.EmployeeId, d.DisciplinaryTypeId, d.DisciplinaryDate })
+            .ToListAsync();
+
+        var penalties = await _escalationService.ResolvePenaltiesAsync(violations
+            .Select(v => new DisciplinaryPenaltyQuery(v.Id, v.EmployeeId, v.DisciplinaryTypeId, v.DisciplinaryDate))
+            .ToList());
+
+        var useArabicNames = UseArabicNames;
+        foreach (var row in rows)
+        {
+            if (penalties.TryGetValue(row.Id, out var penalty))
+            {
+                row.DisciplinaryDeductionTypeName =
+                    (useArabicNames ? penalty.DisciplinaryDeductionTypeNameAr : penalty.DisciplinaryDeductionTypeNameEn)
+                    ?? string.Empty;
+            }
         }
     }
 }

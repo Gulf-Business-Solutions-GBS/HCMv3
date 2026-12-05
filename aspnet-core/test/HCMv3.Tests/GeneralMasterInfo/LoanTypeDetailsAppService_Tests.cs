@@ -72,6 +72,36 @@ public class LoanTypeDetailsAppService_Tests : AppTestBase
     }
 
     [Fact]
+    public async Task Should_List_Only_The_Details_Of_The_Given_LoanType()
+    {
+        // Arrange: a detail on this loan type and one on another.
+        var (loanTypeId, basicId) = Arrange();
+        var otherLoanTypeId = 0;
+        UsingDbContext(context =>
+        {
+            var other = context.LoanTypes.Add(new LoanType
+            {
+                TenantId = AbpSession.TenantId ?? 1,
+                Code = "LT2",
+                NameEn = "Car Loan",
+                NameAr = "قرض سيارة",
+                LoanDeductionType = LoanDeductionType.Variable
+            }).Entity;
+            context.SaveChanges();
+            otherLoanTypeId = other.Id;
+        });
+        await _appService.CreateOrEdit(new CreateOrEditLoanTypeDetailDto { LoanTypeId = loanTypeId, WageTypeId = basicId, Percent = 10 });
+        await _appService.CreateOrEdit(new CreateOrEditLoanTypeDetailDto { LoanTypeId = otherLoanTypeId, WageTypeId = basicId, Percent = 20 });
+
+        // Act
+        var result = await _appService.GetAll(new GetAllLoanTypeDetailsInput { LoanTypeId = loanTypeId, MaxResultCount = 10 });
+
+        // Assert
+        result.TotalCount.ShouldBe(1);
+        result.Items.Single().Percent.ShouldBe(10);
+    }
+
+    [Fact]
     public async Task Should_Reject_A_Row_Without_A_WageType()
     {
         var (loanTypeId, _) = Arrange();
