@@ -174,7 +174,9 @@ public class EmployeeIndemnityQuotaSyncService_Tests : AppTestBase
             });
             context.SaveChanges();
         });
-        _accrualService.GetTotalIndemnityDaysAsync(employeeId, lastDay, Arg.Any<int?>(), Arg.Any<int?>(), null)
+        // NSubstitute: once one int? argument uses a matcher, every int? argument must, so the literal null
+        // becomes an explicit "is null" matcher.
+        _accrualService.GetTotalIndemnityDaysAsync(employeeId, lastDay, Arg.Any<int?>(), Arg.Any<int?>(), Arg.Is<int?>(x => x == null))
             .Returns(Task.FromResult(123.456));
 
         // Act
