@@ -35,8 +35,7 @@ public class EmployeesAppService : HCMv3AppServiceBase, IEmployeesAppService
     private readonly HCMv3.SystemSettings.Services.ISysSettingsAccessor _sysSettingsAccessor;
     private readonly IRepository<HCMv3.PayrollManagement.EmployeeWageAccount> _employeeWageAccountRepository;
     private readonly IActiveEmployeeLimitChecker _activeEmployeeLimitChecker;
-    private readonly HCMv3.PersonnelAdministration.Services.IEmployeeIndemnityQuotaSyncService _indemnityQuotaSyncService;
-    private readonly HCMv3.PersonnelAdministration.Services.IEmployeeLeaveQuotaRealignService _leaveQuotaRealignService;
+    private readonly HCMv3.PersonnelAdministration.Services.IEmployeeJoiningDateChangeService _joiningDateChangeService;
 
     public EmployeesAppService(
         IRepository<Employee> employeeRepository,
@@ -46,11 +45,9 @@ public class EmployeesAppService : HCMv3AppServiceBase, IEmployeesAppService
         HCMv3.SystemSettings.Services.ISysSettingsAccessor sysSettingsAccessor,
         IRepository<HCMv3.PayrollManagement.EmployeeWageAccount> employeeWageAccountRepository,
         IActiveEmployeeLimitChecker activeEmployeeLimitChecker,
-        HCMv3.PersonnelAdministration.Services.IEmployeeIndemnityQuotaSyncService indemnityQuotaSyncService,
-        HCMv3.PersonnelAdministration.Services.IEmployeeLeaveQuotaRealignService leaveQuotaRealignService)
+        HCMv3.PersonnelAdministration.Services.IEmployeeJoiningDateChangeService joiningDateChangeService)
     {
-        _indemnityQuotaSyncService = indemnityQuotaSyncService;
-        _leaveQuotaRealignService = leaveQuotaRealignService;
+        _joiningDateChangeService = joiningDateChangeService;
         _activeEmployeeLimitChecker = activeEmployeeLimitChecker;
         _employeeWageAccountRepository = employeeWageAccountRepository;
         _employeeRepository = employeeRepository;
@@ -259,13 +256,10 @@ public class EmployeesAppService : HCMv3AppServiceBase, IEmployeesAppService
         employee.PhotoPath = await _imageStore.SaveIfChangedAsync(
             EntityImageKinds.EmployeePhoto, employee.TenantId, employee.Id, employee.PhotoPath, input.Photo);
 
-        // Legacy Employee.OnSaving "Update Indemnity StartDate": the first Indemnity Quota follows the joining date.
-        if (employee.JoiningDate.Date != previousJoiningDate.Date)
-        {
-            await _indemnityQuotaSyncService.AlignToJoiningDateAsync(employee.Id, employee.JoiningDate);
-            // Legacy "Update LeaveQuota EntitlmentFrom and DeductionFrom": the first Leave Quota follows it too.
-            await _leaveQuotaRealignService.RealignAsync(employee.Id, employee.JoiningDate);
-        }
+        // Legacy Employee.ValidateJoiningDate cascade: time-register trim, first contract / org assignment / basic pay /
+        // time policy / duty period / manager / sponsor / bank / hire action start dates, first leave and indemnity
+        // quotas, and the payroll-status retro dates all follow the new joining date. No-op when unchanged.
+        await _joiningDateChangeService.ApplyAsync(employee, previousJoiningDate);
 
         await _employeeRepository.UpdateAsync(employee);
     }

@@ -19,7 +19,7 @@ namespace HCMv3.TimeManagement;
 /// port; the <c>TimeRegister</c> cross-check is deferred as not worth the coupling this wave). The legacy
 /// <c>IExcelImport</c> marker is an XAF UI concept and is not ported.
 /// </summary>
-public class EmployeeTimePolicy : FullAuditedEntity, IMustHaveTenant
+public class EmployeeTimePolicy : FullAuditedEntity, IMustHaveTenant, HCMv3.PersonnelAdministration.IEmployeeDatedRecord
 {
     public int TenantId { get; set; }
 

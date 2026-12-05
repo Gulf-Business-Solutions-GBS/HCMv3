@@ -21,7 +21,7 @@ namespace HCMv3.PersonnelAdministration;
 /// not re-ported.</description></item>
 /// </list>
 /// </summary>
-public class EmployeeBasicPay : FullAuditedEntity, IMustHaveTenant
+public class EmployeeBasicPay : FullAuditedEntity, IMustHaveTenant, IEmployeeDatedRecord
 {
     public int TenantId { get; set; }
 

@@ -28,7 +28,7 @@ namespace HCMv3.PersonnelAdministration;
 /// employee's records so each ends the day before the next Effective Date and the latest is open-ended
 /// (<see cref="Services.EmployeeBankEndDateChain"/>).
 /// </summary>
-public class EmployeeBank : FullAuditedEntity, IMustHaveTenant, IHasEmployeeId, IWorkflowEnabledEntity
+public class EmployeeBank : FullAuditedEntity, IMustHaveTenant, IHasEmployeeId, IWorkflowEnabledEntity, IEmployeeDatedRecord
 {
     public int TenantId { get; set; }
 

@@ -11,7 +11,7 @@ namespace HCMv3.PersonnelAdministration;
 /// (<c>SetEndDate</c>) and no-duplicate-StartDate validation are ported in
 /// <c>EmployeeManagersAppService</c>.
 /// </summary>
-public class EmployeeManager : FullAuditedEntity, IMustHaveTenant
+public class EmployeeManager : FullAuditedEntity, IMustHaveTenant, IEmployeeDatedRecord
 {
     public int TenantId { get; set; }
 
