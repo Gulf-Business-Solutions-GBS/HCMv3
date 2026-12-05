@@ -66,7 +66,7 @@ public partial class PayrollEngineService
         foreach (var payForDate in periods)
         {
             // Legacy lines 1045-1050.
-            if (payrollStatus.DoNoAccountAfter < payForDate && payrollStatus.DoNoAccountAfter != new DateTime(1, 1, 1))
+            if (PayrollDates.IsSet(payrollStatus.DoNoAccountAfter) && payrollStatus.DoNoAccountAfter < payForDate)
             {
                 continue;
             }
@@ -214,7 +214,7 @@ public partial class PayrollEngineService
         foreach (var payForDate in periods)
         {
             // Legacy lines 1296-1303.
-            if (payrollStatus.DoNoAccountAfter < payForDate && payrollStatus.DoNoAccountAfter != new DateTime(1, 1, 1))
+            if (PayrollDates.IsSet(payrollStatus.DoNoAccountAfter) && payrollStatus.DoNoAccountAfter < payForDate)
             {
                 continue;
             }

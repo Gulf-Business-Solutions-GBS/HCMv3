@@ -45,7 +45,7 @@ public partial class PayrollEngineService
 
         #region << Check JoiningDate (legacy lines 787-800) >>
 
-        if (employee.JoiningDate == default(DateTime))
+        if (PayrollDates.IsUnset(employee.JoiningDate))
         {
             throw new UserFriendlyException("JoiningDate not found.");
         }
@@ -389,7 +389,7 @@ public partial class PayrollEngineService
             var mdChangeDate = payrollStatus.EarliestMasterDataChange;
             var minRetroAccountingDate = payrollStatus.EarliestRetroAccountingDate;
 
-            if (mdChangeDate != default(DateTime) && minRetroAccountingDate != default(DateTime) && mdChangeDate < minRetroAccountingDate)
+            if (PayrollDates.IsSet(mdChangeDate) && PayrollDates.IsSet(minRetroAccountingDate) && mdChangeDate < minRetroAccountingDate)
             {
                 if (throwWhenBeforeEarliestRetroAccountingDate)
                 {
@@ -404,14 +404,14 @@ public partial class PayrollEngineService
                 mdChangeDate = minRetroAccountingDate;
             }
 
-            if (mdChangeDate != default(DateTime) && settings.EarliestEvaluationDate != default(DateTime) && mdChangeDate < settings.EarliestEvaluationDate)
+            if (PayrollDates.IsSet(mdChangeDate) && PayrollDates.IsSet(settings.EarliestEvaluationDate) && mdChangeDate < settings.EarliestEvaluationDate)
             {
                 mdChangeDate = settings.EarliestEvaluationDate;
             }
 
             // Legacy 2023 "not before JoiningDate" clamp. Never added to the simulation clone -- see
             // clampToJoiningDate.
-            if (clampToJoiningDate && mdChangeDate != default(DateTime) && employee.JoiningDate != default(DateTime) && mdChangeDate < employee.JoiningDate)
+            if (clampToJoiningDate && PayrollDates.IsSet(mdChangeDate) && PayrollDates.IsSet(employee.JoiningDate) && mdChangeDate < employee.JoiningDate)
             {
                 mdChangeDate = employee.JoiningDate;
             }
@@ -421,12 +421,12 @@ public partial class PayrollEngineService
 
         var accountedTo = payrollStatus.AccountedTo;
 
-        if (accountedTo != default(DateTime) && settings.EarliestEvaluationDate != default(DateTime) && accountedTo < settings.EarliestEvaluationDate)
+        if (PayrollDates.IsSet(accountedTo) && PayrollDates.IsSet(settings.EarliestEvaluationDate) && accountedTo < settings.EarliestEvaluationDate)
         {
             accountedTo = settings.EarliestEvaluationDate;
         }
 
-        if (clampToJoiningDate && accountedTo != default(DateTime) && employee.JoiningDate != default(DateTime) && accountedTo < employee.JoiningDate)
+        if (clampToJoiningDate && PayrollDates.IsSet(accountedTo) && PayrollDates.IsSet(employee.JoiningDate) && accountedTo < employee.JoiningDate)
         {
             accountedTo = employee.JoiningDate;
         }
@@ -443,7 +443,7 @@ public partial class PayrollEngineService
     /// </summary>
     private static void AddMonthEndsUpTo(List<DateTime> periods, DateTime seed, DateTime payInDate, bool addOneMonth)
     {
-        if (seed != default(DateTime) && seed != new DateTime(1, 1, 1))
+        if (PayrollDates.IsSet(seed))
         {
             var cursor = PayrollControlRecordGuard.MonthEnd(seed);
 

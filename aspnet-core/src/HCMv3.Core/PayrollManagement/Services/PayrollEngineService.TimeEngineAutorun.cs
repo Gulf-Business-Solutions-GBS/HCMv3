@@ -288,7 +288,7 @@ public partial class PayrollEngineService
     /// </summary>
     private static bool IsTimeEvaluationDateSet(DateTime value)
     {
-        return value != default(DateTime) && value.Date != LegacyDbMinDate;
+        return PayrollDates.IsSet(value) && value.Date != LegacyDbMinDate;
     }
 
     /// <summary>Legacy <c>DateTimeExtension.DBDtMinDate</c>.</summary>

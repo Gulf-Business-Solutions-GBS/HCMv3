@@ -809,6 +809,39 @@ public class PayrollEngineServiceTests
     }
 
     /// <summary>
+    /// Employee 1001, December 2026: the Edit dialog had saved an "empty" DoNoAccountAfter as 01/01/0001 23:48
+    /// (browser zone shift), the exact-minimum comparison took it for a real date, and every period was skipped
+    /// while the employee was reported successful. Any date in year 1 is unset now.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_Should_Still_Create_The_Register_When_DoNoAccountAfter_Is_A_Shifted_Empty_Date()
+    {
+        var harness = new Harness();
+        harness.PayrollStatuses.Single().DoNoAccountAfter = new DateTime(1, 1, 1, 23, 48, 0);
+
+        var result = await harness.Build().RunAsync(harness.RegularInput());
+
+        harness.SalaryRegisters.Count.ShouldBe(1);
+        harness.SalaryRegisters.Single().ForPeriod.ShouldBe(PayInDate);
+        result.EmployeeResults.Single().Succeeded.ShouldBeTrue();
+        result.EmployeeResults.Single().SalaryRegisterIds.ShouldHaveSingleItem();
+    }
+
+    /// <summary>Legacy lines 1045-1050: a REAL DoNoAccountAfter before the period still skips it, silently.</summary>
+    [Fact]
+    public async Task RunAsync_Should_Skip_Periods_After_A_Real_DoNoAccountAfter()
+    {
+        var harness = new Harness();
+        harness.PayrollStatuses.Single().DoNoAccountAfter = PayInDate.AddMonths(-1);
+
+        var result = await harness.Build().RunAsync(harness.RegularInput());
+
+        harness.SalaryRegisters.ShouldBeEmpty();
+        result.EmployeeResults.Single().Succeeded.ShouldBeTrue();
+        result.EmployeeResults.Single().SalaryRegisterIds.ShouldBeEmpty();
+    }
+
+    /// <summary>
     /// Wave P7 must stay a parameter flip: whatever <see cref="PayrollEngineRunInput.RegisterTarget"/> says
     /// has to reach <see cref="PayrollRegisterRef.Target"/> unchanged.
     /// </summary>

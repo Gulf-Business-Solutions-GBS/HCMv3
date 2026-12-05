@@ -81,6 +81,9 @@ public class HCMv3CoreModule : AbpModule
         //related github issue: https://github.com/aspnet/EntityFrameworkCore/issues/10407
         AppContext.SetSwitch("Microsoft.EntityFrameworkCore.Issue9825", true);
 
+        // HCMv3: empty dates from the browser become exactly 01/01/0001 (see HCMv3ClockProvider).
+        Clock.Provider = new HCMv3.Timing.HCMv3ClockProvider();
+
         Configuration.Auditing.IsEnabledForAnonymousUsers = true;
 
         //Declare entity types

@@ -634,8 +634,8 @@ public partial class ProjectCostEngineService : HCMv3DomainServiceBase, IProject
         foreach (var payForDate in payrollForPeriods)
         {
             // Legacy lines 487-493.
-            if (empPayrollStatus.DoNoAccountAfter < payForDate
-                && empPayrollStatus.DoNoAccountAfter != new DateTime(1, 1, 1))
+            if (PayrollDates.IsSet(empPayrollStatus.DoNoAccountAfter)
+                && empPayrollStatus.DoNoAccountAfter < payForDate)
             {
                 continue;
             }
