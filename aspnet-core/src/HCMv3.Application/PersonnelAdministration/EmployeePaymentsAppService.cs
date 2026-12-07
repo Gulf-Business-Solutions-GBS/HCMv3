@@ -132,27 +132,26 @@ public class EmployeePaymentsAppService : HCMv3AppServiceBase, IEmployeePayments
         };
     }
 
-    public async Task CreateOrEdit(CreateOrEditEmployeePaymentDto input)
+    public async Task<int> CreateOrEdit(CreateOrEditEmployeePaymentDto input)
     {
         await ValidateAndDefaultAsync(input);
 
         if (input.Id.HasValue)
         {
             await UpdateAsync(input);
+            return input.Id.Value;
         }
-        else
-        {
-            await CreateAsync(input);
-        }
+
+        return await CreateAsync(input);
     }
 
     [AbpAuthorize(AppPermissions.Pages_PersonnelAdministration_EmployeePayments_Create)]
-    protected virtual async Task CreateAsync(CreateOrEditEmployeePaymentDto input)
+    protected virtual async Task<int> CreateAsync(CreateOrEditEmployeePaymentDto input)
     {
         var entity = MapToEntity(input, new EmployeePayment());
         entity.TenantId = AbpSession.TenantId ?? 0;
 
-        await _repository.InsertAsync(entity);
+        return await _repository.InsertAndGetIdAsync(entity);
     }
 
     [AbpAuthorize(AppPermissions.Pages_PersonnelAdministration_EmployeePayments_Edit)]
@@ -205,11 +204,16 @@ public class EmployeePaymentsAppService : HCMv3AppServiceBase, IEmployeePayments
 
     public async Task<ListResultDto<EmployeePaymentWageTypeLookupDto>> GetWageTypesForLookup()
     {
-        // Legacy EmployeePayment_DetailView WageType criteria:
-        // [IncludeInBasicPay] = False Or [IncludeInArrearPay] = False Or [IncludeInCalculatedPay] = False
+        // Legacy (LHRMS web) EmployeePayment_DetailView WageType criteria, which overrides the module's looser one:
+        // [Status] = 1 And [IncludeInCalculatedPay] = 1 And [IncludeInArrearPay] = 0 And [IncludeInBasicPay] = 0
+        // And [BillingType] In (Earning, Deduction). The list shows the name, so it is sorted by name.
         var wageTypes = await _wageTypeRepository.GetAll()
-            .Where(w => !w.IncludeInBasicPay || !w.IncludeInArrearPay || !w.IncludeInCalculatedPay)
-            .OrderBy(w => w.Code)
+            .Where(w => w.Status
+                        && w.IncludeInCalculatedPay
+                        && !w.IncludeInArrearPay
+                        && !w.IncludeInBasicPay
+                        && (w.BillingType == BillingType.Earning || w.BillingType == BillingType.Deduction))
+            .OrderBy(w => w.NameEn)
             .ToListAsync();
 
         return new ListResultDto<EmployeePaymentWageTypeLookupDto>(wageTypes

@@ -5,17 +5,25 @@ import {
     AbsenceTypesServiceProxy,
     CreateOrEditEmployeeAbsenceQuotaDto,
     EmployeeAbsenceQuotasServiceProxy,
+    EmployeesServiceProxy,
     GetAllAbsenceTypesInput,
+    GetAllEmployeesInput,
 } from '@shared/service-proxies/service-proxies';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
 import { AppBsModalDirective } from '@shared/common/appBsModal/app-bs-modal.directive';
 import { FormsModule } from '@angular/forms';
+import { SelectModule } from 'primeng/select';
 import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
+
+interface EmployeeOption {
+    id: number;
+    label: string;
+}
 
 @Component({
     selector: 'createOrEditEmployeeAbsenceQuotaModal',
@@ -24,6 +32,7 @@ import { DateInputDirective } from '@shared/common/dates/date-input.directive';
         DateInputDirective,
         AppBsModalDirective,
         FormsModule,
+        SelectModule,
         ValidationMessagesComponent,
         ButtonBusyDirective,
         LocalizePipe,
@@ -32,6 +41,7 @@ import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 export class CreateOrEditEmployeeAbsenceQuotaModalComponent extends AppComponentBase {
     private _service = inject(EmployeeAbsenceQuotasServiceProxy);
     private _absenceTypesService = inject(AbsenceTypesServiceProxy);
+    private _employeesService = inject(EmployeesServiceProxy);
 
     readonly modal = viewChild<ModalDirective>('createOrEditModal');
     readonly modalSave = output<void>();
@@ -53,8 +63,42 @@ export class CreateOrEditEmployeeAbsenceQuotaModalComponent extends AppComponent
         return Math.round(balance * 100) / 100;
     });
 
-    show(employeeId: number, id?: number): void {
+    /** Opened from the all-employees Leave Quota list rather than an employee's record: the employee is chosen here. */
+    readonly choosesEmployee = signal<boolean>(false);
+    readonly employees = signal<EmployeeOption[]>([]);
+    /** "code name" of the record's employee (passed in from the row on edit), kept if not in the loaded list. */
+    readonly currentEmployee = signal<EmployeeOption | undefined>(undefined);
+
+    readonly employeeOptions = computed(() => {
+        const list = this.employees();
+        const current = this.currentEmployee();
+        return current && !list.some((e) => e.id === current.id) ? [current, ...list] : list;
+    });
+
+    readonly employeeLabel = computed(
+        () => this.employeeOptions().find((e) => e.id === this.record().employeeId)?.label ?? ''
+    );
+
+    /**
+     * @param employeeId fixed employee (employee's Leave Quota tab); undefined to choose one (all-employees list).
+     * @param employeeLabel "code name" of the record's employee when editing from the list.
+     */
+    show(employeeId: number | undefined, id?: number, employeeLabel?: string): void {
         this.active.set(true);
+        this.choosesEmployee.set(!employeeId);
+        this.currentEmployee.set(undefined);
+
+        this.employees.set([]);
+        if (employeeId) {
+            // Fixed employee: show its code and name in the read-only field.
+            this._employeesService
+                .getEmployeeProfile(employeeId)
+                .subscribe((e) =>
+                    this.currentEmployee.set({ id: employeeId, label: `${e.code ?? ''} ${e.fullNameEn ?? ''}`.trim() })
+                );
+        } else {
+            this.searchEmployees('');
+        }
 
         this._absenceTypesService
             .getAll(
@@ -79,6 +123,9 @@ export class CreateOrEditEmployeeAbsenceQuotaModalComponent extends AppComponent
         } else {
             this._service.getEmployeeAbsenceQuotaForEdit(id).subscribe((result) => {
                 this.record.set(result.employeeAbsenceQuota);
+                if (employeeLabel) {
+                    this.currentEmployee.set({ id: result.employeeAbsenceQuota.employeeId, label: employeeLabel });
+                }
                 this.modal().show();
             });
         }
@@ -86,6 +133,32 @@ export class CreateOrEditEmployeeAbsenceQuotaModalComponent extends AppComponent
 
     onShown(): void {
         document.getElementById('EmployeeAbsenceQuota_AbsenceTypeId')?.focus();
+    }
+
+    /**
+     * Employees are searched on the server as the user types (code or name), so every employee can be found:
+     * a tenant can have far more employees than one page of options.
+     */
+    onEmployeeFilter(text: string): void {
+        clearTimeout(this.employeeSearchTimer);
+        this.employeeSearchTimer = setTimeout(() => this.searchEmployees(text), 300);
+    }
+
+    private employeeSearchTimer: ReturnType<typeof setTimeout> | undefined;
+
+    private searchEmployees(text: string): void {
+        this._employeesService
+            .getAll(
+                new GetAllEmployeesInput({
+                    maxResultCount: 50,
+                    skipCount: 0,
+                    sorting: undefined,
+                    filter: text?.trim() || undefined,
+                })
+            )
+            .subscribe((result) =>
+                this.employees.set(result.items.map((e) => ({ id: e.id, label: `${e.code} ${e.fullNameEn ?? ''}`.trim() })))
+            );
     }
 
     save(): void {

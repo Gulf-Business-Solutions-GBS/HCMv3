@@ -275,6 +275,34 @@ public class EmployeeAbsenceQuotasAppService_Tests : AppTestBase
         (await SingleQuotaAsync(employee.Id)).NotificationSent.ShouldBeTrue();
     }
 
+    [Fact]
+    public void Should_Register_The_Leave_Quota_Screen_With_A_Unique_Code_And_Permission()
+    {
+        //Act
+        var screen = HCMv3.Navigation.ScreenCatalog.All.Single(s => s.Route == "/app/admin/employee-absence-quotas");
+
+        //Assert
+        HCMv3.Navigation.ScreenCatalog.All.Count(s => s.Code == screen.Code).ShouldBe(1);
+        screen.PermissionName.ShouldBe(HCMv3.Authorization.AppPermissions.Pages_PersonnelAdministration_EmployeeAbsenceQuotas);
+        Resolve<Abp.Authorization.IPermissionManager>()
+            .GetPermissionOrNull(HCMv3.Authorization.AppPermissions.Pages_PersonnelAdministration_EmployeeAbsenceQuotas)
+            .ShouldNotBeNull();
+    }
+
+    [Theory]
+    [InlineData(HCMv3.Authorization.AppPermissions.Pages_PersonnelAdministration_EmployeeAbsenceQuotas)]
+    [InlineData(HCMv3.Authorization.AppPermissions.Pages_PersonnelAdministration_EmployeeAbsenceQuotas_Create)]
+    [InlineData(HCMv3.Authorization.AppPermissions.Pages_PersonnelAdministration_EmployeeAbsenceQuotas_Edit)]
+    [InlineData(HCMv3.Authorization.AppPermissions.Pages_PersonnelAdministration_EmployeeAbsenceQuotas_Delete)]
+    public async Task Should_Grant_Leave_Quota_Permissions_To_Tenant_Admin(string permissionName)
+    {
+        //Act
+        var granted = await Resolve<Abp.Authorization.IPermissionChecker>().IsGrantedAsync(permissionName);
+
+        //Assert
+        granted.ShouldBeTrue();
+    }
+
     private static CreateOrEditEmployeeAbsenceQuotaDto NewQuota(int employeeId, int absenceTypeId, double accrued, double used)
     {
         return new CreateOrEditEmployeeAbsenceQuotaDto

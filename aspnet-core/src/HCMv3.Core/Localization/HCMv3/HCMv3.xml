@@ -7805,6 +7805,7 @@
     <text name="AbsAdjustmentAppliedQuotaLine">Applied Quota : {0} days</text>
     <text name="EffectiveDateCannotBeEmpty">Effective Date cannot be empty.</text>
     <text name="LeaveAbsAdjustment">Leave Abs Adjustment</text>
+    <text name="EmployeeLeaveQuotas">Employee Leave Quotas</text>
     <text name="IndemnityPaidDateCannotBeNull">Indemnity Paid Date cannot be null.</text>
     <text name="IndemnityQuotaNotFoundForEmployee">Indemnity Quota not found for Employee : '{0}'</text>
     <text name="IndemnityQuotaNotAvailable">Indemnity Quota not available. Only {0} days available for Employee : {1}</text>

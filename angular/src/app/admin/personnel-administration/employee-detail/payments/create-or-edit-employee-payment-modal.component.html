@@ -185,15 +185,18 @@
                                     <textarea
                                         id="EmployeePayment_Comments"
                                         class="form-control"
-                                        rows="5"
+                                        rows="6"
                                         maxlength="500"
                                         name="Comments"
                                         [ngModel]="record().comments"
                                         (ngModelChange)="updateField('comments', $event)"></textarea>
                                 </div>
-                                <!-- Legacy DocAttachment grid. Files hang off the saved payment, so it appears once saved. -->
+                                <!-- Legacy DocAttachment grid. LHRMS lets files be attached before the first save, so a
+                                     new payment holds them here and attaches them once it is saved. -->
                                 @if (record().id) {
                                     <app-attachments entityType="EmployeePayment" [entityId]="record().id" />
+                                } @else {
+                                    <app-attachments #pendingAttachments entityType="EmployeePayment" [entityId]="null" />
                                 }
                             </div>
                         </div>

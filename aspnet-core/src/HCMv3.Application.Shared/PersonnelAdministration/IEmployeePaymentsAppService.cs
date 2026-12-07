@@ -12,7 +12,8 @@ public interface IEmployeePaymentsAppService : IApplicationService
 
     Task<GetEmployeePaymentForEditOutput> GetEmployeePaymentForEdit(EntityDto input);
 
-    Task CreateOrEdit(CreateOrEditEmployeePaymentDto input);
+    /// <summary>Saves the payment and returns its id, so files chosen before the first save can be attached to it.</summary>
+    Task<int> CreateOrEdit(CreateOrEditEmployeePaymentDto input);
 
     Task Delete(EntityDto input);
 

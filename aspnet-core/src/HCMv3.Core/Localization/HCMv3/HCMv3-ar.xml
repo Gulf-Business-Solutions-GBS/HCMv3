@@ -7640,6 +7640,7 @@
     <text name="AbsAdjustmentAppliedQuotaLine">الرصيد المطلوب : {0} يوم</text>
     <text name="EffectiveDateCannotBeEmpty">تاريخ السريان لا يمكن أن يكون فارغاً.</text>
     <text name="LeaveAbsAdjustment">تعديل رصيد الإجازات</text>
+    <text name="EmployeeLeaveQuotas">أرصدة إجازات الموظفين</text>
     <text name="IndemnityPaidDateCannotBeNull">لا يمكن ترك تاريخ صرف مكافأة نهاية الخدمة فارغاً.</text>
     <text name="IndemnityQuotaNotFoundForEmployee">لم يتم العثور على رصيد مكافأة نهاية الخدمة للموظف : '{0}'</text>
     <text name="IndemnityQuotaNotAvailable">رصيد مكافأة نهاية الخدمة غير متوفر. المتاح {0} يوم فقط للموظف : {1}</text>

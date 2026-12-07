@@ -23,7 +23,40 @@
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
+                        <!-- Field order follows the legacy (LHRMS) EmployeeAbsenceQuota detail view: Employee, Absence Type,
+                             Entitlement From/To, Deduction From/To, Accrued, Used, Adjusted, Forfeited, Balance. -->
                         <div class="row">
+                            <div class="col-md-4 mb-5">
+                                <label class="form-label required" for="EmployeeAbsenceQuota_EmployeeId">{{ 'Employee' | localize }}</label>
+                                @if (choosesEmployee()) {
+                                    <p-select
+                                        inputId="EmployeeAbsenceQuota_EmployeeId"
+                                        #employeeIdInput="ngModel"
+                                        name="EmployeeId"
+                                        styleClass="w-100"
+                                        [appendTo]="null"
+                                        [options]="employeeOptions()"
+                                        optionLabel="label"
+                                        optionValue="id"
+                                        [filter]="true"
+                                        filterBy="label"
+                                        [showClear]="true"
+                                        [virtualScroll]="true"
+                                        [virtualScrollItemSize]="38"
+                                        (onFilter)="onEmployeeFilter($event.filter)"
+                                        [ngModel]="record().employeeId"
+                                        (ngModelChange)="updateField('employeeId', $event)"
+                                        required />
+                                    <validation-messages [formCtrl]="employeeIdInput" />
+                                } @else {
+                                    <input
+                                        id="EmployeeAbsenceQuota_EmployeeId"
+                                        class="form-control"
+                                        type="text"
+                                        [value]="employeeLabel()"
+                                        disabled />
+                                }
+                            </div>
                             <div class="col-md-4 mb-5">
                                 <label class="form-label required" for="EmployeeAbsenceQuota_AbsenceTypeId">{{ 'AbsenceTypeId' | localize }}</label>
                                 <select

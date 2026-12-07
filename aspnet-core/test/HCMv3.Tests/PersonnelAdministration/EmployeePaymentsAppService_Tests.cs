@@ -64,8 +64,9 @@ public class EmployeePaymentsAppService_Tests : AppTestBase
     }
 
     private WageType CreateTestWageType(string code, BillingType billingType = BillingType.Earning,
-        BillingMethod billingMethod = BillingMethod.CalendarDaysPerMonth, bool includedEverywhere = false,
-        bool includeInPartialPay = false)
+        BillingMethod billingMethod = BillingMethod.CalendarDaysPerMonth, bool includeInPartialPay = false,
+        bool active = true, bool includeInCalculatedPay = true, bool includeInArrearPay = false,
+        bool includeInBasicPay = false, string nameEn = null)
     {
         WageType wageType = null;
         UsingDbContext(context =>
@@ -74,14 +75,15 @@ public class EmployeePaymentsAppService_Tests : AppTestBase
             {
                 TenantId = TenantId,
                 Code = code,
-                NameEn = code,
+                NameEn = nameEn ?? code,
                 NameAr = code,
                 PayrollOrder = 1,
+                Status = active,
                 BillingType = billingType,
                 BillingMethod = billingMethod,
-                IncludeInBasicPay = includedEverywhere,
-                IncludeInArrearPay = includedEverywhere,
-                IncludeInCalculatedPay = includedEverywhere,
+                IncludeInBasicPay = includeInBasicPay,
+                IncludeInArrearPay = includeInArrearPay,
+                IncludeInCalculatedPay = includeInCalculatedPay,
                 IncludeInPartialPay = includeInPartialPay
             }).Entity;
         });
@@ -205,6 +207,41 @@ public class EmployeePaymentsAppService_Tests : AppTestBase
     }
 
     [Fact]
+    public async Task Should_Return_The_New_Payments_Id_On_Create()
+    {
+        var employee = CreateTestEmployee("EP130");
+        var wageType = CreateTestWageType("WT130");
+        var kwd = CreateCurrency();
+
+        var returnedId = await _appService.CreateOrEdit(new CreateOrEditEmployeePaymentDto
+        {
+            EmployeeId = employee.Id,
+            WageTypeId = wageType.Id,
+            CurrencyId = kwd.Id,
+            Amount = 10,
+            PaymentDate = new DateTime(2025, 4, 15),
+            UnitType = UnitType.Amount
+        });
+
+        var savedId = UsingDbContext(context => context.Set<EmployeePayment>().Single(p => p.EmployeeId == employee.Id).Id);
+        returnedId.ShouldBe(savedId);
+    }
+
+    [Fact]
+    public async Task Should_Return_The_Same_Id_On_Update()
+    {
+        var employee = CreateTestEmployee("EP131");
+        var wageType = CreateTestWageType("WT131");
+        var kwd = CreateCurrency();
+        var id = await CreatePayment(employee.Id, wageType.Id, kwd.Id);
+
+        var edit = (await _appService.GetEmployeePaymentForEdit(new EntityDto(id))).EmployeePayment;
+        edit.Amount = 20;
+
+        (await _appService.CreateOrEdit(edit)).ShouldBe(id);
+    }
+
+    [Fact]
     public async Task Should_Delete_EmployeePayment()
     {
         var employee = CreateTestEmployee("EP106");
@@ -312,15 +349,54 @@ public class EmployeePaymentsAppService_Tests : AppTestBase
     }
 
     [Fact]
-    public async Task Should_Exclude_Wage_Types_Included_In_Basic_Arrear_And_Calculated_Pay()
+    public async Task Should_Offer_Active_Calculated_Pay_Earnings_And_Deductions()
     {
-        var offered = CreateTestWageType("WT112");
-        var excluded = CreateTestWageType("WT113", includedEverywhere: true);
+        var earning = CreateTestWageType("WT112");
+        var deduction = CreateTestWageType("WT112D", BillingType.Deduction);
 
         var result = await _appService.GetWageTypesForLookup();
 
-        result.Items.ShouldContain(w => w.Id == offered.Id && w.BillingType == "Earning");
+        result.Items.ShouldContain(w => w.Id == earning.Id && w.BillingType == "Earning");
+        result.Items.ShouldContain(w => w.Id == deduction.Id && w.BillingType == "Deduction");
+    }
+
+    [Theory]
+    [InlineData("inactive")]
+    [InlineData("notInCalculatedPay")]
+    [InlineData("inArrearPay")]
+    [InlineData("inBasicPay")]
+    [InlineData("timeType")]
+    [InlineData("provision")]
+    public async Task Should_Not_Offer_A_Wage_Type_Outside_The_Legacy_Criteria(string reason)
+    {
+        var excluded = CreateTestWageType(
+            "WT113",
+            billingType: reason switch
+            {
+                "timeType" => BillingType.TimeType,
+                "provision" => BillingType.Provision,
+                _ => BillingType.Earning
+            },
+            active: reason != "inactive",
+            includeInCalculatedPay: reason != "notInCalculatedPay",
+            includeInArrearPay: reason == "inArrearPay",
+            includeInBasicPay: reason == "inBasicPay");
+
+        var result = await _appService.GetWageTypesForLookup();
+
         result.Items.ShouldNotContain(w => w.Id == excluded.Id);
+    }
+
+    [Fact]
+    public async Task Should_Sort_Wage_Types_By_Name()
+    {
+        CreateTestWageType("WT120", nameEn: "Zeta Bonus");
+        CreateTestWageType("WT121", nameEn: "Alpha Bonus");
+
+        var result = await _appService.GetWageTypesForLookup();
+
+        var names = result.Items.Select(w => w.NameEn).ToList();
+        names.IndexOf("Alpha Bonus").ShouldBeLessThan(names.IndexOf("Zeta Bonus"));
     }
 
     [Fact]

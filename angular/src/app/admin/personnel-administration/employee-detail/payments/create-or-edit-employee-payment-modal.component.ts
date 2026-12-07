@@ -17,8 +17,8 @@ import {
     UnitType,
 } from '@shared/service-proxies/service-proxies';
 import { ModalDirective } from 'ngx-bootstrap/modal';
-import { Subject, of } from 'rxjs';
-import { catchError, debounceTime, finalize, switchMap } from 'rxjs/operators';
+import { Subject, firstValueFrom, of } from 'rxjs';
+import { catchError, debounceTime, switchMap } from 'rxjs/operators';
 import { AppBsModalDirective } from '@shared/common/appBsModal/app-bs-modal.directive';
 import { FormsModule } from '@angular/forms';
 import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
@@ -57,6 +57,8 @@ export class CreateOrEditEmployeePaymentModalComponent extends AppComponentBase 
     private _costCentersService = inject(CostCentersServiceProxy);
 
     readonly modal = viewChild<ModalDirective>('createOrEditModal');
+    /** Files chosen for a payment that is not saved yet; attached once the save returns its id. */
+    readonly pendingAttachments = viewChild<AttachmentsComponent>('pendingAttachments');
     readonly modalSave = output<void>();
 
     readonly active = signal<boolean>(false);
@@ -141,6 +143,7 @@ export class CreateOrEditEmployeePaymentModalComponent extends AppComponentBase 
         this.currentEmployee.set(undefined);
         this.currentWageType.set(undefined);
         this.expectedAmount.set(0);
+        this.pendingAttachments()?.clearPending();
         this.active.set(true);
 
         this.loadLookups();
@@ -239,16 +242,23 @@ export class CreateOrEditEmployeePaymentModalComponent extends AppComponentBase 
         document.getElementById(this.choosesEmployee() ? 'EmployeePayment_EmployeeId' : 'EmployeePayment_WageTypeId')?.focus();
     }
 
-    save(): void {
+    async save(): Promise<void> {
         this.saving.set(true);
-        this._service
-            .createOrEdit(this.record())
-            .pipe(finalize(() => this.saving.set(false)))
-            .subscribe(() => {
-                this.notify.info(this.l('SavedSuccessfully'));
-                this.close();
-                this.modalSave.emit();
-            });
+        try {
+            const id = await firstValueFrom(this._service.createOrEdit(this.record()));
+
+            // Attached before closing, which destroys the component holding the files. A file that fails is
+            // reported by the component and skipped; the payment itself is already saved.
+            await this.pendingAttachments()?.attachPending(id);
+
+            this.notify.info(this.l('SavedSuccessfully'));
+            this.close();
+            this.modalSave.emit();
+        } catch {
+            // The server's message is already shown by the global error handler.
+        } finally {
+            this.saving.set(false);
+        }
     }
 
     close(): void {
