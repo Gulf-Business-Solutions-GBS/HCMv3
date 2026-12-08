@@ -1,0 +1,135 @@
+<div
+    appBsModal
+    #copyModal="bs-modal"
+    (onShown)="onShown()"
+    class="modal fade"
+    tabindex="-1"
+    role="dialog"
+    aria-labelledby="copyModal"
+    aria-hidden="true"
+    [config]="{ backdrop: 'static', keyboard: !saving() }">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            @if (active()) {
+                <form #copyForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                    <div class="modal-header">
+                        <h4 class="modal-title">{{ 'CopyGrade' | localize }}</h4>
+                        <button
+                            type="button"
+                            class="btn-close"
+                            (click)="close()"
+                            [attr.aria-label]="l('Close')"
+                            [disabled]="saving()"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-5">
+                                <label class="form-label required" for="CopyGrade_EmployeeGroupId">{{ 'EmployeeGroup' | localize }}</label>
+                                <select
+                                    id="CopyGrade_EmployeeGroupId"
+                                    class="form-select"
+                                    name="SourceEmployeeGroupId"
+                                    required
+                                    [ngModel]="sourceEmployeeGroupId()"
+                                    (ngModelChange)="selectSourceGroup($event)">
+                                    <option [ngValue]="undefined"></option>
+                                    @for (group of employeeGroups(); track group.id) {
+                                        <option [ngValue]="group.id">{{ group.nameEn }}</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-5">
+                                <label class="form-label required" for="CopyGrade_SourceEmployeeSubGroupId">{{ 'CopyFromGrade' | localize }}</label>
+                                <select
+                                    id="CopyGrade_SourceEmployeeSubGroupId"
+                                    class="form-select"
+                                    name="SourceEmployeeSubGroupId"
+                                    required
+                                    [ngModel]="record().sourceEmployeeSubGroupId"
+                                    (ngModelChange)="updateField('sourceEmployeeSubGroupId', $event)">
+                                    <option [ngValue]="undefined"></option>
+                                    @for (grade of sourceGrades(); track grade.id) {
+                                        <option [ngValue]="grade.id">{{ grade.code }} - {{ grade.nameEn }}</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-5">
+                                <label class="form-label required" for="CopyGrade_NameEn">{{ 'NameEn' | localize }}</label>
+                                <input
+                                    id="CopyGrade_NameEn"
+                                    #nameEnInput="ngModel"
+                                    class="form-control"
+                                    type="text"
+                                    name="NameEn"
+                                    required
+                                    maxlength="200"
+                                    [ngModel]="record().nameEn"
+                                    (ngModelChange)="updateField('nameEn', $event)"
+                                    (blur)="mirrorNameAr()" />
+                                <validation-messages [formCtrl]="nameEnInput" />
+                            </div>
+                            <div class="col-md-6 mb-5">
+                                <label class="form-label" for="CopyGrade_NameAr">{{ 'NameAr' | localize }}</label>
+                                <input
+                                    id="CopyGrade_NameAr"
+                                    class="form-control"
+                                    type="text"
+                                    name="NameAr"
+                                    dir="rtl"
+                                    maxlength="200"
+                                    [ngModel]="record().nameAr"
+                                    (ngModelChange)="updateField('nameAr', $event)" />
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <span class="fw-bold">{{ 'CopyTheseTabs' | localize }}</span>
+                            <span>
+                                <button type="button" class="btn btn-sm btn-light me-2" (click)="setAllFlags(true)">
+                                    {{ 'SelectAll' | localize }}
+                                </button>
+                                <button type="button" class="btn btn-sm btn-light" (click)="setAllFlags(false)">
+                                    {{ 'UnselectAll' | localize }}
+                                </button>
+                            </span>
+                        </div>
+                        <div class="row">
+                            @for (flag of flags; track flag.field) {
+                                <div class="col-md-4 mb-3">
+                                    <div class="form-check">
+                                        <input
+                                            type="checkbox"
+                                            class="form-check-input"
+                                            [id]="'CopyGrade_' + flag.field"
+                                            [name]="flag.field"
+                                            [ngModel]="record()[flag.field]"
+                                            (ngModelChange)="updateField(flag.field, $event)" />
+                                        <label class="form-check-label" [for]="'CopyGrade_' + flag.field">
+                                            {{ flag.labelKey | localize }}
+                                        </label>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button [disabled]="saving()" type="button" class="btn btn-light-primary fw-bold" (click)="close()">
+                            {{ 'Cancel' | localize }}
+                        </button>
+                        <button
+                            type="submit"
+                            class="btn btn-primary fw-bold"
+                            [disabled]="!copyForm.form.valid"
+                            [buttonBusy]="saving()"
+                            [busyText]="l('SavingWithThreeDot')">
+                            <i class="fa fa-copy"></i>
+                            <span>{{ 'Copy' | localize }}</span>
+                        </button>
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+</div>

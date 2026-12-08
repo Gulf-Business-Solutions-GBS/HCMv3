@@ -23,10 +23,14 @@ namespace HCMv3.PayrollManagement;
 public class EmployeeSubGroupTicketsAppService : HCMv3AppServiceBase, IEmployeeSubGroupTicketsAppService
 {
     private readonly IRepository<EmployeeSubGroupTicket> _employeeSubGroupTicketRepository;
+    private readonly IRepository<TicketType> _ticketTypeRepository;
 
-    public EmployeeSubGroupTicketsAppService(IRepository<EmployeeSubGroupTicket> employeeSubGroupTicketRepository)
+    public EmployeeSubGroupTicketsAppService(
+        IRepository<EmployeeSubGroupTicket> employeeSubGroupTicketRepository,
+        IRepository<TicketType> ticketTypeRepository)
     {
         _employeeSubGroupTicketRepository = employeeSubGroupTicketRepository;
+        _ticketTypeRepository = ticketTypeRepository;
     }
 
     [HttpPost]
@@ -45,9 +49,19 @@ public class EmployeeSubGroupTicketsAppService : HCMv3AppServiceBase, IEmployeeS
             .PageBy(input)
             .ToListAsync();
 
+        var ticketTypeIds = items.Where(t => t.TicketTypeId.HasValue).Select(t => t.TicketTypeId.Value).Distinct().ToList();
+        var ticketTypeNames = await _ticketTypeRepository.GetAll()
+            .Where(t => ticketTypeIds.Contains(t.Id))
+            .ToDictionaryAsync(t => t.Id, t => t.NameEn);
+
         return new PagedResultDto<EmployeeSubGroupTicketDto>(
             totalCount,
-            items.Select(ToDto).ToList());
+            items.Select(t =>
+            {
+                var dto = ToDto(t);
+                dto.TicketTypeName = t.TicketTypeId.HasValue && ticketTypeNames.TryGetValue(t.TicketTypeId.Value, out var name) ? name : null;
+                return dto;
+            }).ToList());
     }
 
     public async Task<GetEmployeeSubGroupTicketForEditOutput> GetEmployeeSubGroupTicketForEdit(EntityDto input)
@@ -123,6 +137,11 @@ public class EmployeeSubGroupTicketsAppService : HCMv3AppServiceBase, IEmployeeS
     /// </summary>
     private async Task ValidateAsync(EmployeeSubGroupTicket entity)
     {
+        if (!entity.TicketTypeId.HasValue)
+        {
+            throw new UserFriendlyException(L("RequiredField", L("TicketType")));
+        }
+
         if (entity.EndDate < entity.StartDate)
         {
             throw new UserFriendlyException(L("EndDateCannotBeEarlierThanStartDate"));

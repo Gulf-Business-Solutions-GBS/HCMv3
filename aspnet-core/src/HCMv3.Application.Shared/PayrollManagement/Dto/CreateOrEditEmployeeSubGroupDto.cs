@@ -24,7 +24,7 @@ public class CreateOrEditEmployeeSubGroupDto
     [StringLength(SimpleLookupConsts.MaxNameLength)]
     public string NameEn { get; set; }
 
-    [Required]
+    /// <summary>Optional: a blank Arabic name takes the English name (legacy NameEn mirror).</summary>
     [StringLength(SimpleLookupConsts.MaxNameLength)]
     public string NameAr { get; set; }
 

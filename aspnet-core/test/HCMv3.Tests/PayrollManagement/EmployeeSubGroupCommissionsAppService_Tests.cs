@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Threading.Tasks;
 using Abp.UI;
 using HCMv3.PayrollManagement;
@@ -12,7 +13,7 @@ public class EmployeeSubGroupCommissionsAppService_Tests : PayrollManagementAppS
 {
     private EmployeeSubGroupCommissionsAppService CreateAppService()
     {
-        return CreateService(() => new EmployeeSubGroupCommissionsAppService(FakeRepository.For<EmployeeSubGroupCommission>(Context)));
+        return CreateService(() => new EmployeeSubGroupCommissionsAppService(FakeRepository.For<EmployeeSubGroupCommission>(Context), FakeRepository.For<WageType>(Context)));
     }
 
     private int CreateEmployeeSubGroup(string code)
@@ -68,5 +69,33 @@ public class EmployeeSubGroupCommissionsAppService_Tests : PayrollManagementAppS
                 EmployeeSubGroupId = subGroupId,
                 WageTypeId = 200
             }));
+    }
+
+    [Fact]
+    public async Task Should_Throw_When_WageType_Missing()
+    {
+        var grade = AddGrade("REQCommission");
+
+        await Should.ThrowAsync<UserFriendlyException>(() => CreateAppService().CreateOrEdit(new CreateOrEditEmployeeSubGroupCommissionDto
+        {
+            EmployeeSubGroupId = grade.Id
+        }));
+    }
+
+    [Fact]
+    public async Task Should_Return_WageType_Name_In_List()
+    {
+        var grade = AddGrade("NAMCommission");
+        var wageType = AddWageType("N10");
+        var service = CreateAppService();
+
+        await service.CreateOrEdit(new CreateOrEditEmployeeSubGroupCommissionDto
+        {
+            EmployeeSubGroupId = grade.Id,
+            WageTypeId = wageType.Id
+        });
+
+        var result = await service.GetAll(new GetAllEmployeeSubGroupCommissionsInput { EmployeeSubGroupId = grade.Id });
+        result.Items.Single().WageTypeName.ShouldBe(wageType.NameEn);
     }
 }

@@ -135,7 +135,7 @@ public class EmployeeSubGroupFundsAppService : HCMv3AppServiceBase, IEmployeeSub
                            f.ToPay >= entity.FromPay);
         if (overlap)
         {
-            throw new UserFriendlyException(L("DateRangeOverlapFound"));
+            throw new UserFriendlyException(L("FundPayRangeOverlapFound"));
         }
     }
 

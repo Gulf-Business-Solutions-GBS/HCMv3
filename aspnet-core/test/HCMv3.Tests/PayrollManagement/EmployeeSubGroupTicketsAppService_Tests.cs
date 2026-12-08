@@ -1,3 +1,4 @@
+using System.Linq;
 using System;
 using System.Threading.Tasks;
 using Abp.UI;
@@ -13,7 +14,7 @@ public class EmployeeSubGroupTicketsAppService_Tests : PayrollManagementAppServi
 {
     private EmployeeSubGroupTicketsAppService CreateAppService()
     {
-        return CreateService(() => new EmployeeSubGroupTicketsAppService(FakeRepository.For<EmployeeSubGroupTicket>(Context)));
+        return CreateService(() => new EmployeeSubGroupTicketsAppService(FakeRepository.For<EmployeeSubGroupTicket>(Context), FakeRepository.For<TicketType>(Context)));
     }
 
     private int CreateEmployeeSubGroup(string code)
@@ -71,5 +72,39 @@ public class EmployeeSubGroupTicketsAppService_Tests : PayrollManagementAppServi
                 StartDate = new DateTime(2020, 6, 1),
                 EndDate = new DateTime(2021, 6, 1)
             }));
+    }
+
+    [Fact]
+    public async Task Should_Throw_When_TicketType_Missing()
+    {
+        var grade = AddGrade("TKREQ");
+
+        await Should.ThrowAsync<UserFriendlyException>(() => CreateAppService().CreateOrEdit(new CreateOrEditEmployeeSubGroupTicketDto
+        {
+            EmployeeSubGroupId = grade.Id,
+            StartDate = new DateTime(2026, 1, 1),
+            EndDate = new DateTime(2026, 12, 31)
+        }));
+    }
+
+    [Fact]
+    public async Task Should_Return_TicketType_Name_In_List()
+    {
+        var grade = AddGrade("TKNAM");
+        var ticketType = new TicketType { TenantId = grade.TenantId, Code = "ANN", NameEn = "Annual Ticket", NameAr = "Annual Ticket" };
+        Context.TicketTypes.Add(ticketType);
+        Context.SaveChanges();
+        var service = CreateAppService();
+
+        await service.CreateOrEdit(new CreateOrEditEmployeeSubGroupTicketDto
+        {
+            EmployeeSubGroupId = grade.Id,
+            TicketTypeId = ticketType.Id,
+            StartDate = new DateTime(2026, 1, 1),
+            EndDate = new DateTime(2026, 12, 31)
+        });
+
+        var result = await service.GetAll(new GetAllEmployeeSubGroupTicketsInput { EmployeeSubGroupId = grade.Id });
+        result.Items.Single().TicketTypeName.ShouldBe("Annual Ticket");
     }
 }

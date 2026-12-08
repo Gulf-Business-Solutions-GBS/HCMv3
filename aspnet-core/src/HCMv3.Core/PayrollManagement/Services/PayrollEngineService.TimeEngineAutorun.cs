@@ -63,15 +63,18 @@ public partial class PayrollEngineService
         var payrollStatus = _employeePayrollStatusRepository.GetAll()
             .FirstOrDefault(r => r.EmployeeId == employee.Id);
 
-        // Legacy lines 570-572: resume from where time evaluation last reached, so a re-run does not redo work
-        // already done. BOTH legacy sentinels are treated as unset -- default(DateTime) and its DBDtMinDate.
-        if (payrollStatus != null && IsTimeEvaluationDateSet(payrollStatus.NextTimeEvaluationFrom))
-        {
-            teStartDate = payrollStatus.NextTimeEvaluationFrom;
-        }
-
         if (input.PayrollRunType == PayrollRunType.Regular)
         {
+            // Legacy Program.cs lines 578-583 (SimulationPayrollHelper.cs 483-489, which shares this method):
+            // resume from where time evaluation last reached, so a re-run does not redo work already done.
+            // REGULAR ONLY -- legacy applies it inside the Regular branch, so an off-cycle run always evaluates
+            // from the 1st of the pay-in month. BOTH legacy sentinels are treated as unset -- default(DateTime)
+            // and its DBDtMinDate.
+            if (payrollStatus != null && IsTimeEvaluationDateSet(payrollStatus.NextTimeEvaluationFrom))
+            {
+                teStartDate = payrollStatus.NextTimeEvaluationFrom;
+            }
+
             // Legacy lines 575-585: a leave paid in full WITH this payroll pushes the window out to the leave's
             // end, so the spilled months are evaluated before payroll reads them.
             var advanceLeave = EmployeeAbsences(employee.Id)

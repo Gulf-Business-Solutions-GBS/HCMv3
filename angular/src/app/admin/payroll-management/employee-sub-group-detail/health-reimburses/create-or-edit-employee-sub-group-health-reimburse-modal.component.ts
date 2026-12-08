@@ -72,6 +72,9 @@ export class CreateOrEditEmployeeSubGroupHealthReimburseModalComponent extends A
         if (!id) {
             const record = new CreateOrEditEmployeeSubGroupHealthReimburseDto();
             record.employeeSubGroupId = employeeSubGroupId;
+            // Legacy default: a new row starts and ends today.
+            record.startDate = DateTime.now().startOf('day');
+            record.endDate = DateTime.now().startOf('day');
             this.record.set(record);
             this.modal().show();
         } else {

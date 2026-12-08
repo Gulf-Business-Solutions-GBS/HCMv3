@@ -3,6 +3,7 @@ import { NgClass } from '@angular/common';
 import { Router } from '@angular/router';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
+    AirTicketPayType,
     EmployeeSubGroupDto,
     EmployeeSubGroupsServiceProxy,
     GetAllEmployeeSubGroupsInput,
@@ -15,6 +16,7 @@ import { Tooltip } from 'primeng/tooltip';
 import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs/operators';
 import { CreateOrEditEmployeeSubGroupModalComponent } from './create-or-edit-employee-sub-group-modal.component';
+import { CopyEmployeeSubGroupModalComponent } from './copy-employee-sub-group-modal.component';
 import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
@@ -35,6 +37,7 @@ import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
         TieredMenu,
         Tooltip,
         CreateOrEditEmployeeSubGroupModalComponent,
+        CopyEmployeeSubGroupModalComponent,
         LocalizePipe,
         PermissionPipe,
     ],
@@ -47,6 +50,7 @@ export class EmployeeSubGroupsComponent extends AppComponentBase implements OnIn
     readonly employeeGroupId = input.required<number>();
 
     readonly createOrEditModal = viewChild<CreateOrEditEmployeeSubGroupModalComponent>('createOrEditModal');
+    readonly copyModal = viewChild<CopyEmployeeSubGroupModalComponent>('copyModal');
     readonly dataTable = viewChild<Table>('dataTable');
     readonly paginator = viewChild<Paginator>('paginator');
 
@@ -92,6 +96,15 @@ export class EmployeeSubGroupsComponent extends AppComponentBase implements OnIn
         this.createOrEditModal().show(undefined, this.employeeGroupId());
     }
 
+    /** Legacy "Copy Grade": a new grade in this profile, from any existing grade. */
+    copyEmployeeSubGroup(source?: EmployeeSubGroupDto): void {
+        this.copyModal().show(this.employeeGroupId(), source?.employeeGroupId, source?.id);
+    }
+
+    airTicketPayTypeName(value: AirTicketPayType): string {
+        return AirTicketPayType[value] ?? '';
+    }
+
     viewDetails(record: EmployeeSubGroupDto): void {
         this._router.navigate(['/app/admin/employee-sub-groups', record.id]);
     }
@@ -115,6 +128,14 @@ export class EmployeeSubGroupsComponent extends AppComponentBase implements OnIn
                 label: this.l('Edit'),
                 icon: 'pi pi-pencil',
                 command: () => this.createOrEditModal().show(record.id),
+            });
+        }
+
+        if (this.permission.isGranted('Pages.PayrollManagement.EmployeeSubGroups.Create')) {
+            items.push({
+                label: this.l('CopyGrade'),
+                icon: 'pi pi-copy',
+                command: () => this.copyEmployeeSubGroup(record),
             });
         }
 

@@ -37,11 +37,10 @@ namespace HCMv3.PayrollManagement.Services;
 /// caches' windows, so collapsing the caches is behaviour-preserving. <b>Two methods are exceptions and must
 /// not be assumed safe:</b></para>
 /// <list type="bullet">
-/// <item><description><see cref="GetPresentDaysAsync"/> reads with a month-start..month-<i>END</i>
-/// predicate, which on an off-cycle run ending mid-month runs PAST the cache's
-/// <c>offCycleEndDate</c> upper bound. The cap is therefore re-applied explicitly in the implementation --
-/// without it the fixed-days/actual-days switch sees a full month of rows and over-pays. Covered by
-/// <c>PayrollDayCountServiceTests.GetPresentDaysAsync_Should_Switch_To_Actual_Working_Days_When_The_OffCycle_Leave_Ends_MidMonth</c>.</description></item>
+/// <item><description><see cref="GetPresentDaysAsync"/> reads each recovery month from its 1st to its month
+/// END, first cut at <c>offCycleEndDate</c> when the leave ends inside the month -- except on End Of Service
+/// (legacy <c>Program.cs</c> lines 4644-4658). There is no further cache cap: legacy's time-register query is
+/// unfiltered (lines 2772-2775). Covered by <c>PayrollDayCountService_PresentDaysWindow_Tests</c>.</description></item>
 /// <item><description><see cref="GetAbsentDaysAsync"/>, when its wage type is
 /// <c>IncludeInCutoff</c>, shifts its window START back into the PREVIOUS month, below the cache's
 /// <c>payStartDate</c> lower bound. <b>KNOWN, DELIBERATE DIVERGENCE:</b> legacy's Regular branch reads

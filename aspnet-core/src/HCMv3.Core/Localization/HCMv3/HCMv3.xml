@@ -2899,9 +2899,9 @@
     <text name="MaxDependantAirTicketCount">Max Dependant Air Ticket Count</text>
     <text name="MaxDependantHealthReimburseCount">Max Dependant Health Reimburse Count</text>
     <text name="MaxHealthReimburseAmount">Max Health Reimburse Amount</text>
-    <text name="IndemnityMaxNumber">Indemnity Max Number</text>
-    <text name="IndemnityMaxUnit">Indemnity Max Unit</text>
-    <text name="IndemnityMaxAccruePercentage">Indemnity Max Accrue Percentage</text>
+    <text name="IndemnityMaxNumber">Indemnity Maximum Number</text>
+    <text name="IndemnityMaxUnit">Indemnity Maximum Unit</text>
+    <text name="IndemnityMaxAccruePercentage">Indemnity Maximum Accrue Percentage</text>
     <text name="Unit">Unit</text>
     <text name="WageTypeAlreadyExists">Entry already exists for this Wagetype.</text>
     <text name="AbsenceTypeAlreadyAssigned">Entry already exists for this Absence Type.</text>
@@ -8198,5 +8198,23 @@
     <text name="DependantExceptionsMustFallWithinDependantPeriod">The dependant's exceptions must fall between its Start Date and End Date. Change the exceptions first, or keep the dates around them.</text>
     <text name="DependantExceptions">Exceptions</text>
     <text name="SaveDependantToAddExceptions">Fill in the dependant first; it is saved when you add an exception.</text>
+    <text name="SubGroupPaymentWageTypeMustBeIncludeInCalculatedPay">End of Service and Yearly payments need a wage type that is Include In Calculated Pay. Choose another wage type.</text>
+    <text name="SubGroupPaymentWageTypeMustBeIncludeInBasicPay">Monthly, Daily and Hourly payments need a wage type that is Include In Basic Pay. Choose another wage type.</text>
+    <text name="CannotDeleteRecordLinkedWith">This {0} can't be deleted because it is used in {1}.</text>
+    <text name="FundPayRangeOverlapFound">This pay range overlaps another fund range of this grade.</text>
+    <text name="CopyGrade">Copy Grade</text>
+    <text name="CopyFromGrade">Copy From Grade</text>
+    <text name="CopyTheseTabs">Copy these tabs</text>
+    <text name="Benefit">Benefit</text>
+    <text name="HealthReimburse">Health Reimburse</text>
+    <text name="AssetAllowance">Asset Allowance</text>
+    <text name="Bonus">Bonus</text>
+    <text name="PercentageWithSign">Percentage (%)</text>
+    <text name="PayOvertimeTooltip">Whether employees of this grade are paid overtime.</text>
+    <text name="AutoPayAirTicketTooltip">Whether the air ticket is paid automatically.</text>
+    <text name="MaxDependantAirTicketCountTooltip">The most dependants who get an air ticket.</text>
+    <text name="MaxDependantHealthReimburseCountTooltip">The most dependants who get health reimbursement.</text>
+    <text name="FareAmount">Fare Amount</text>
+    <text name="ActualAmountWithinMaxlimit">Actual Amount Within Max Limit</text>
   </texts>
 </localizationDictionary>

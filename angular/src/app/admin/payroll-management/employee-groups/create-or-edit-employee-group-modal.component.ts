@@ -68,6 +68,14 @@ export class CreateOrEditEmployeeGroupModalComponent extends AppComponentBase {
         this.modal().hide();
     }
 
+    /** Legacy NameEn setter: a blank Arabic name takes the English name once it is typed. */
+    mirrorNameAr(): void {
+        const current = this.record();
+        if (current.nameEn && !current.nameAr) {
+            this.updateField('nameAr', current.nameEn);
+        }
+    }
+
     updateField(field: keyof CreateOrEditEmployeeGroupDto, value: any): void {
         const current = this.record();
         (current as any)[field] = value;

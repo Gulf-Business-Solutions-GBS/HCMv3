@@ -33,8 +33,8 @@ namespace HCMv3.PayrollManagement.Services;
 /// interface's remarks. (c) Legacy passes <c>empTicket.Session</c>/<c>empTicket.Employee</c>; both collapse to
 /// this port's repository access.</para>
 ///
-/// <para><b>GATE DIVERGENCE (report item).</b> Legacy's 29 branch has its <c>IsOnHold</c> call commented out
-/// (legacy lines 899-902); this port's resolver applies the gate to every wage type.</para>
+/// <para><b>Hold gate.</b> Legacy's 29 branch has its <c>IsOnHold</c> call commented out (legacy lines
+/// 899-902), so the resolver exempts 29 from the all-earnings/all-deductions hold.</para>
 /// </summary>
 public class AverageTicketWageTypeCalculator : HCMv3DomainServiceBase, IWageTypeCalculator, ITransientDependency
 {

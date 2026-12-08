@@ -290,6 +290,35 @@ public class PayrollRunSetupAppService_Tests : PayrollManagementAppServiceTestBa
         reasons.ShouldAllBe(r => r.IsKnownToEngine);
     }
 
+    [Fact]
+    public async Task Should_Offer_The_Three_Engine_Reasons_When_The_Table_Holds_Only_The_None_Placeholder()
+    {
+        // The placeholder row a migration leaves behind must not hide the built-in reasons (Advance Leave).
+        Context.PayrollReasonTypes.Add(new PayrollReasonType { TenantId = TenantId, Code = "(none)", NameEn = "(none)", NameAr = "(none)" });
+        Context.SaveChanges();
+
+        var reasons = await CreateAppService().GetOffCycleReasons();
+
+        reasons.Select(r => r.Value).ShouldBe(new[]
+        {
+            PayrollOffCycleReasons.EndOfService,
+            PayrollOffCycleReasons.AdvanceLeave,
+            PayrollOffCycleReasons.LeaveEncashment
+        });
+    }
+
+    [Fact]
+    public async Task Should_Leave_The_None_Placeholder_Out_When_Real_Reasons_Exist()
+    {
+        Context.PayrollReasonTypes.Add(new PayrollReasonType { TenantId = TenantId, Code = "(none)", NameEn = "(none)", NameAr = "(none)" });
+        Context.PayrollReasonTypes.Add(new PayrollReasonType { TenantId = TenantId, Code = "ADV", NameEn = PayrollOffCycleReasons.AdvanceLeave, NameAr = "إجازة مقدمة" });
+        Context.SaveChanges();
+
+        var reasons = await CreateAppService().GetOffCycleReasons();
+
+        reasons.Select(r => r.Value).ShouldBe(new[] { PayrollOffCycleReasons.AdvanceLeave });
+    }
+
     #endregion
 
     #region << GetPayrollRunCandidates / GetPayrollRunCandidateCodes >>

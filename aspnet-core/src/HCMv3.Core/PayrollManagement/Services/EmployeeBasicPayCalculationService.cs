@@ -37,8 +37,10 @@ namespace HCMv3.PayrollManagement.Services;
 /// <c>salaryRegister.InPeriod == salaryRegister.ForPeriod</c> (legacy lines 478, 567, 608, 652) -- which is
 /// false by construction there. The condition is reproduced literally, so the branch stays dead exactly as in
 /// legacy rather than silently gaining rows.</description></item>
-/// <item><description><b><c>Program.AdvancePaymentDed</c> (wage code 2005) is NOT ported and THROWS.</b> See
-/// <see cref="AdvancePaymentDedAsync"/>.</description></item>
+/// <item><description><b><c>Program.AdvancePaymentDed</c> (wage code 2005)</b> delegates to
+/// <see cref="IPayrollAdvancePaymentService"/> (see <see cref="AdvancePaymentDedAsync"/>) and, as in legacy
+/// (lines 781, 886, 944, 1006), is only called when the wage type's <c>DontImpactNetPay</c> is false
+/// (<see cref="PayrollRunGates.ShouldPostAdvancePaymentDed"/>).</description></item>
 /// <item><description><b>No rounding anywhere.</b> Legacy's basic-pay body contains no <c>Math.Round</c> at
 /// all -- rounding happens later, once, in <c>Program.SetRoundoff</c> (see
 /// <see cref="IPayrollRoundingService"/>). <see cref="IPayrollRoundingService"/> is deliberately NOT injected
@@ -855,7 +857,12 @@ public class EmployeeBasicPayCalculationService : HCMv3DomainServiceBase, IEmplo
                     amountpay = 0;
                 }
 
-                await AdvancePaymentDedAsync(context, rec, amountpay);
+                // Legacy EmployeeBasicPayService.cs lines 1005-1011: only when the wage type impacts net pay.
+                if (PayrollRunGates.ShouldPostAdvancePaymentDed(context))
+                {
+                    await AdvancePaymentDedAsync(context, rec, amountpay);
+                }
+
                 AddMonthWiseInfo(context, line, monthWiseDays, rec, workingDays, amountpay);
                 continue;
             }
@@ -874,7 +881,15 @@ public class EmployeeBasicPayCalculationService : HCMv3DomainServiceBase, IEmplo
                 amountpay = 0;
             }
 
-            await AdvancePaymentDedAsync(context, rec, amountpay);
+            // Legacy EmployeeBasicPayService.cs lines 780-785 (CalendarDays), 885-890 (WorkingDays) and 943-948
+            // (FixedDays): every AdvancePaymentDed call sits inside "if (currWageType.DontImpactNetPay == false)".
+            // ShouldPostAdvancePaymentDed also requires OffCycle, which always holds on this recovery-period arm
+            // (only reached from the OffCycle branch, legacy line 366).
+            if (PayrollRunGates.ShouldPostAdvancePaymentDed(context))
+            {
+                await AdvancePaymentDedAsync(context, rec, amountpay);
+            }
+
             AddMonthWiseInfo(context, line, monthWiseDays, rec, workingDays, amountpay);
         }
     }

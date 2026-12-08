@@ -57685,6 +57685,62 @@ export class EmployeeSubGroupsServiceProxy {
         }
         return _observableOf(null as any);
     }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    copyGrade(body?: CopyEmployeeSubGroupInput | undefined): Observable<EntityDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeSubGroups/CopyGrade";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processCopyGrade(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processCopyGrade(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<EntityDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<EntityDto>;
+        }));
+    }
+
+    protected processCopyGrade(response: HttpResponseBase): Observable<EntityDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = EntityDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
 }
 
 @Injectable()
@@ -168353,6 +168409,62 @@ export class WageTypesServiceProxy {
     }
 
     /**
+     * @param body (optional) 
+     * @return OK
+     */
+    getLookup(body?: GetWageTypeLookupInput | undefined): Observable<ListResultDtoOfWageTypeDto> {
+        let url_ = this.baseUrl + "/api/services/app/WageTypes/GetLookup";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetLookup(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetLookup(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ListResultDtoOfWageTypeDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ListResultDtoOfWageTypeDto>;
+        }));
+    }
+
+    protected processGetLookup(response: HttpResponseBase): Observable<ListResultDtoOfWageTypeDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ListResultDtoOfWageTypeDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
      * @param id (optional) 
      * @return OK
      */
@@ -185890,6 +186002,102 @@ export interface ICompetencyTypeDto {
     foreColor: string | undefined;
 }
 
+export class CopyEmployeeSubGroupInput implements ICopyEmployeeSubGroupInput {
+    sourceEmployeeSubGroupId!: number;
+    targetEmployeeGroupId!: number;
+    nameEn!: string;
+    nameAr!: string | undefined;
+    copyLeave!: boolean;
+    copyIndemnity!: boolean;
+    copyAirTicket!: boolean;
+    copyHealthReimburse!: boolean;
+    copyBenefit!: boolean;
+    copyFund!: boolean;
+    copyPayment!: boolean;
+    copyAssetAllowance!: boolean;
+    copyBonus!: boolean;
+    copyCommission!: boolean;
+    copyWageType!: boolean;
+    copyLeaveTypes!: boolean;
+
+    constructor(data?: ICopyEmployeeSubGroupInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.sourceEmployeeSubGroupId = _data["sourceEmployeeSubGroupId"];
+            this.targetEmployeeGroupId = _data["targetEmployeeGroupId"];
+            this.nameEn = _data["nameEn"];
+            this.nameAr = _data["nameAr"];
+            this.copyLeave = _data["copyLeave"];
+            this.copyIndemnity = _data["copyIndemnity"];
+            this.copyAirTicket = _data["copyAirTicket"];
+            this.copyHealthReimburse = _data["copyHealthReimburse"];
+            this.copyBenefit = _data["copyBenefit"];
+            this.copyFund = _data["copyFund"];
+            this.copyPayment = _data["copyPayment"];
+            this.copyAssetAllowance = _data["copyAssetAllowance"];
+            this.copyBonus = _data["copyBonus"];
+            this.copyCommission = _data["copyCommission"];
+            this.copyWageType = _data["copyWageType"];
+            this.copyLeaveTypes = _data["copyLeaveTypes"];
+        }
+    }
+
+    static fromJS(data: any): CopyEmployeeSubGroupInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new CopyEmployeeSubGroupInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["sourceEmployeeSubGroupId"] = this.sourceEmployeeSubGroupId;
+        data["targetEmployeeGroupId"] = this.targetEmployeeGroupId;
+        data["nameEn"] = this.nameEn;
+        data["nameAr"] = this.nameAr;
+        data["copyLeave"] = this.copyLeave;
+        data["copyIndemnity"] = this.copyIndemnity;
+        data["copyAirTicket"] = this.copyAirTicket;
+        data["copyHealthReimburse"] = this.copyHealthReimburse;
+        data["copyBenefit"] = this.copyBenefit;
+        data["copyFund"] = this.copyFund;
+        data["copyPayment"] = this.copyPayment;
+        data["copyAssetAllowance"] = this.copyAssetAllowance;
+        data["copyBonus"] = this.copyBonus;
+        data["copyCommission"] = this.copyCommission;
+        data["copyWageType"] = this.copyWageType;
+        data["copyLeaveTypes"] = this.copyLeaveTypes;
+        return data;
+    }
+}
+
+export interface ICopyEmployeeSubGroupInput {
+    sourceEmployeeSubGroupId: number;
+    targetEmployeeGroupId: number;
+    nameEn: string;
+    nameAr: string | undefined;
+    copyLeave: boolean;
+    copyIndemnity: boolean;
+    copyAirTicket: boolean;
+    copyHealthReimburse: boolean;
+    copyBenefit: boolean;
+    copyFund: boolean;
+    copyPayment: boolean;
+    copyAssetAllowance: boolean;
+    copyBonus: boolean;
+    copyCommission: boolean;
+    copyWageType: boolean;
+    copyLeaveTypes: boolean;
+}
+
 export class CopyLoanTypeInput implements ICopyLoanTypeInput {
     loanTypeId!: number;
     nameEn!: string;
@@ -194642,7 +194850,7 @@ export class CreateOrEditEmployeeGroupDto implements ICreateOrEditEmployeeGroupD
     id!: number | undefined;
     code!: string | undefined;
     nameEn!: string;
-    nameAr!: string;
+    nameAr!: string | undefined;
     indemnityMaxNumber!: number;
     indemnityMaxUnit!: Unit;
     indemnityMaxAccruePercentage!: number;
@@ -194692,7 +194900,7 @@ export interface ICreateOrEditEmployeeGroupDto {
     id: number | undefined;
     code: string | undefined;
     nameEn: string;
-    nameAr: string;
+    nameAr: string | undefined;
     indemnityMaxNumber: number;
     indemnityMaxUnit: Unit;
     indemnityMaxAccruePercentage: number;
@@ -197147,7 +197355,7 @@ export class CreateOrEditEmployeeSubGroupDto implements ICreateOrEditEmployeeSub
     employeeGroupId!: number;
     code!: string | undefined;
     nameEn!: string;
-    nameAr!: string;
+    nameAr!: string | undefined;
     ticketClassId!: number | undefined;
     payOvertime!: boolean;
     airTicketPayType!: AirTicketPayType;
@@ -197215,7 +197423,7 @@ export interface ICreateOrEditEmployeeSubGroupDto {
     employeeGroupId: number;
     code: string | undefined;
     nameEn: string;
-    nameAr: string;
+    nameAr: string | undefined;
     ticketClassId: number | undefined;
     payOvertime: boolean;
     airTicketPayType: AirTicketPayType;
@@ -228780,6 +228988,7 @@ export class EmployeeSubGroupAbsenceDto implements IEmployeeSubGroupAbsenceDto {
     totalDays!: number;
     maxLimit!: number;
     absenceDeductionRuleId!: number | undefined;
+    absenceDeductionRuleName!: string | undefined;
     maxLimitReachNotificationInDays!: number;
 
     constructor(data?: IEmployeeSubGroupAbsenceDto) {
@@ -228804,6 +229013,7 @@ export class EmployeeSubGroupAbsenceDto implements IEmployeeSubGroupAbsenceDto {
             this.totalDays = _data["totalDays"];
             this.maxLimit = _data["maxLimit"];
             this.absenceDeductionRuleId = _data["absenceDeductionRuleId"];
+            this.absenceDeductionRuleName = _data["absenceDeductionRuleName"];
             this.maxLimitReachNotificationInDays = _data["maxLimitReachNotificationInDays"];
         }
     }
@@ -228828,6 +229038,7 @@ export class EmployeeSubGroupAbsenceDto implements IEmployeeSubGroupAbsenceDto {
         data["totalDays"] = this.totalDays;
         data["maxLimit"] = this.maxLimit;
         data["absenceDeductionRuleId"] = this.absenceDeductionRuleId;
+        data["absenceDeductionRuleName"] = this.absenceDeductionRuleName;
         data["maxLimitReachNotificationInDays"] = this.maxLimitReachNotificationInDays;
         return data;
     }
@@ -228845,6 +229056,7 @@ export interface IEmployeeSubGroupAbsenceDto {
     totalDays: number;
     maxLimit: number;
     absenceDeductionRuleId: number | undefined;
+    absenceDeductionRuleName: string | undefined;
     maxLimitReachNotificationInDays: number;
 }
 
@@ -228905,6 +229117,7 @@ export class EmployeeSubGroupAssetAllowanceDto implements IEmployeeSubGroupAsset
     employeeSubGroupId!: number;
     employeeSubGroupName!: string | undefined;
     wageTypeId!: number | undefined;
+    wageTypeName!: string | undefined;
     amount!: number;
 
     constructor(data?: IEmployeeSubGroupAssetAllowanceDto) {
@@ -228922,6 +229135,7 @@ export class EmployeeSubGroupAssetAllowanceDto implements IEmployeeSubGroupAsset
             this.employeeSubGroupId = _data["employeeSubGroupId"];
             this.employeeSubGroupName = _data["employeeSubGroupName"];
             this.wageTypeId = _data["wageTypeId"];
+            this.wageTypeName = _data["wageTypeName"];
             this.amount = _data["amount"];
         }
     }
@@ -228939,6 +229153,7 @@ export class EmployeeSubGroupAssetAllowanceDto implements IEmployeeSubGroupAsset
         data["employeeSubGroupId"] = this.employeeSubGroupId;
         data["employeeSubGroupName"] = this.employeeSubGroupName;
         data["wageTypeId"] = this.wageTypeId;
+        data["wageTypeName"] = this.wageTypeName;
         data["amount"] = this.amount;
         return data;
     }
@@ -228949,6 +229164,7 @@ export interface IEmployeeSubGroupAssetAllowanceDto {
     employeeSubGroupId: number;
     employeeSubGroupName: string | undefined;
     wageTypeId: number | undefined;
+    wageTypeName: string | undefined;
     amount: number;
 }
 
@@ -229137,6 +229353,7 @@ export class EmployeeSubGroupCommissionDto implements IEmployeeSubGroupCommissio
     employeeSubGroupId!: number;
     employeeSubGroupName!: string | undefined;
     wageTypeId!: number | undefined;
+    wageTypeName!: string | undefined;
 
     constructor(data?: IEmployeeSubGroupCommissionDto) {
         if (data) {
@@ -229153,6 +229370,7 @@ export class EmployeeSubGroupCommissionDto implements IEmployeeSubGroupCommissio
             this.employeeSubGroupId = _data["employeeSubGroupId"];
             this.employeeSubGroupName = _data["employeeSubGroupName"];
             this.wageTypeId = _data["wageTypeId"];
+            this.wageTypeName = _data["wageTypeName"];
         }
     }
 
@@ -229169,6 +229387,7 @@ export class EmployeeSubGroupCommissionDto implements IEmployeeSubGroupCommissio
         data["employeeSubGroupId"] = this.employeeSubGroupId;
         data["employeeSubGroupName"] = this.employeeSubGroupName;
         data["wageTypeId"] = this.wageTypeId;
+        data["wageTypeName"] = this.wageTypeName;
         return data;
     }
 }
@@ -229178,6 +229397,7 @@ export interface IEmployeeSubGroupCommissionDto {
     employeeSubGroupId: number;
     employeeSubGroupName: string | undefined;
     wageTypeId: number | undefined;
+    wageTypeName: string | undefined;
 }
 
 export class EmployeeSubGroupDto implements IEmployeeSubGroupDto {
@@ -229188,6 +229408,7 @@ export class EmployeeSubGroupDto implements IEmployeeSubGroupDto {
     nameEn!: string | undefined;
     nameAr!: string | undefined;
     ticketClassId!: number | undefined;
+    ticketClassName!: string | undefined;
     payOvertime!: boolean;
     airTicketPayType!: AirTicketPayType;
     maxHealthReimburseAmount!: number;
@@ -229214,6 +229435,7 @@ export class EmployeeSubGroupDto implements IEmployeeSubGroupDto {
             this.nameEn = _data["nameEn"];
             this.nameAr = _data["nameAr"];
             this.ticketClassId = _data["ticketClassId"];
+            this.ticketClassName = _data["ticketClassName"];
             this.payOvertime = _data["payOvertime"];
             this.airTicketPayType = _data["airTicketPayType"];
             this.maxHealthReimburseAmount = _data["maxHealthReimburseAmount"];
@@ -229240,6 +229462,7 @@ export class EmployeeSubGroupDto implements IEmployeeSubGroupDto {
         data["nameEn"] = this.nameEn;
         data["nameAr"] = this.nameAr;
         data["ticketClassId"] = this.ticketClassId;
+        data["ticketClassName"] = this.ticketClassName;
         data["payOvertime"] = this.payOvertime;
         data["airTicketPayType"] = this.airTicketPayType;
         data["maxHealthReimburseAmount"] = this.maxHealthReimburseAmount;
@@ -229259,6 +229482,7 @@ export interface IEmployeeSubGroupDto {
     nameEn: string | undefined;
     nameAr: string | undefined;
     ticketClassId: number | undefined;
+    ticketClassName: string | undefined;
     payOvertime: boolean;
     airTicketPayType: AirTicketPayType;
     maxHealthReimburseAmount: number;
@@ -229481,6 +229705,7 @@ export class EmployeeSubGroupPaymentDto implements IEmployeeSubGroupPaymentDto {
     employeeSubGroupId!: number;
     employeeSubGroupName!: string | undefined;
     wageTypeId!: number | undefined;
+    wageTypeName!: string | undefined;
     amount!: number;
     payInterval!: PayInterval;
     payMonth!: CustomStartMonth;
@@ -229500,6 +229725,7 @@ export class EmployeeSubGroupPaymentDto implements IEmployeeSubGroupPaymentDto {
             this.employeeSubGroupId = _data["employeeSubGroupId"];
             this.employeeSubGroupName = _data["employeeSubGroupName"];
             this.wageTypeId = _data["wageTypeId"];
+            this.wageTypeName = _data["wageTypeName"];
             this.amount = _data["amount"];
             this.payInterval = _data["payInterval"];
             this.payMonth = _data["payMonth"];
@@ -229519,6 +229745,7 @@ export class EmployeeSubGroupPaymentDto implements IEmployeeSubGroupPaymentDto {
         data["employeeSubGroupId"] = this.employeeSubGroupId;
         data["employeeSubGroupName"] = this.employeeSubGroupName;
         data["wageTypeId"] = this.wageTypeId;
+        data["wageTypeName"] = this.wageTypeName;
         data["amount"] = this.amount;
         data["payInterval"] = this.payInterval;
         data["payMonth"] = this.payMonth;
@@ -229531,6 +229758,7 @@ export interface IEmployeeSubGroupPaymentDto {
     employeeSubGroupId: number;
     employeeSubGroupName: string | undefined;
     wageTypeId: number | undefined;
+    wageTypeName: string | undefined;
     amount: number;
     payInterval: PayInterval;
     payMonth: CustomStartMonth;
@@ -229541,6 +229769,7 @@ export class EmployeeSubGroupTicketDto implements IEmployeeSubGroupTicketDto {
     employeeSubGroupId!: number;
     employeeSubGroupName!: string | undefined;
     ticketTypeId!: number | undefined;
+    ticketTypeName!: string | undefined;
     startDate!: DateTime;
     endDate!: DateTime;
     ticketCount!: number;
@@ -229565,6 +229794,7 @@ export class EmployeeSubGroupTicketDto implements IEmployeeSubGroupTicketDto {
             this.employeeSubGroupId = _data["employeeSubGroupId"];
             this.employeeSubGroupName = _data["employeeSubGroupName"];
             this.ticketTypeId = _data["ticketTypeId"];
+            this.ticketTypeName = _data["ticketTypeName"];
             this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
             this.endDate = _data["endDate"] ? DateTime.fromISO(_data["endDate"].toString()) : undefined as any;
             this.ticketCount = _data["ticketCount"];
@@ -229589,6 +229819,7 @@ export class EmployeeSubGroupTicketDto implements IEmployeeSubGroupTicketDto {
         data["employeeSubGroupId"] = this.employeeSubGroupId;
         data["employeeSubGroupName"] = this.employeeSubGroupName;
         data["ticketTypeId"] = this.ticketTypeId;
+        data["ticketTypeName"] = this.ticketTypeName;
         data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
         data["endDate"] = this.endDate ? this.endDate.toString() : undefined as any;
         data["ticketCount"] = this.ticketCount;
@@ -229606,6 +229837,7 @@ export interface IEmployeeSubGroupTicketDto {
     employeeSubGroupId: number;
     employeeSubGroupName: string | undefined;
     ticketTypeId: number | undefined;
+    ticketTypeName: string | undefined;
     startDate: DateTime;
     endDate: DateTime;
     ticketCount: number;
@@ -229621,6 +229853,7 @@ export class EmployeeSubGroupWageTypeDto implements IEmployeeSubGroupWageTypeDto
     employeeSubGroupId!: number;
     employeeSubGroupName!: string | undefined;
     wageTypeId!: number | undefined;
+    wageTypeName!: string | undefined;
 
     constructor(data?: IEmployeeSubGroupWageTypeDto) {
         if (data) {
@@ -229637,6 +229870,7 @@ export class EmployeeSubGroupWageTypeDto implements IEmployeeSubGroupWageTypeDto
             this.employeeSubGroupId = _data["employeeSubGroupId"];
             this.employeeSubGroupName = _data["employeeSubGroupName"];
             this.wageTypeId = _data["wageTypeId"];
+            this.wageTypeName = _data["wageTypeName"];
         }
     }
 
@@ -229653,6 +229887,7 @@ export class EmployeeSubGroupWageTypeDto implements IEmployeeSubGroupWageTypeDto
         data["employeeSubGroupId"] = this.employeeSubGroupId;
         data["employeeSubGroupName"] = this.employeeSubGroupName;
         data["wageTypeId"] = this.wageTypeId;
+        data["wageTypeName"] = this.wageTypeName;
         return data;
     }
 }
@@ -229662,6 +229897,7 @@ export interface IEmployeeSubGroupWageTypeDto {
     employeeSubGroupId: number;
     employeeSubGroupName: string | undefined;
     wageTypeId: number | undefined;
+    wageTypeName: string | undefined;
 }
 
 export class EmployeeSubstituteDutyDto implements IEmployeeSubstituteDutyDto {
@@ -284457,6 +284693,42 @@ export interface IGetWageTypeLeaveForEditOutput {
     wageTypeLeave: CreateOrEditWageTypeLeaveDto;
 }
 
+export class GetWageTypeLookupInput implements IGetWageTypeLookupInput {
+    purpose!: WageTypeLookupPurpose;
+
+    constructor(data?: IGetWageTypeLookupInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.purpose = _data["purpose"];
+        }
+    }
+
+    static fromJS(data: any): GetWageTypeLookupInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetWageTypeLookupInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["purpose"] = this.purpose;
+        return data;
+    }
+}
+
+export interface IGetWageTypeLookupInput {
+    purpose: WageTypeLookupPurpose;
+}
+
 export class GetWageTypeRegisterForEditOutput implements IGetWageTypeRegisterForEditOutput {
     wageTypeRegister!: CreateOrEditWageTypeRegisterDto;
 
@@ -297629,6 +297901,50 @@ export class ListResultDtoOfViolationWageTypeDto implements IListResultDtoOfViol
 
 export interface IListResultDtoOfViolationWageTypeDto {
     items: ViolationWageTypeDto[] | undefined;
+}
+
+export class ListResultDtoOfWageTypeDto implements IListResultDtoOfWageTypeDto {
+    items!: WageTypeDto[] | undefined;
+
+    constructor(data?: IListResultDtoOfWageTypeDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            if (Array.isArray(_data["items"])) {
+                this.items = [] as any;
+                for (let item of _data["items"])
+                    this.items!.push(WageTypeDto.fromJS(item));
+            }
+        }
+    }
+
+    static fromJS(data: any): ListResultDtoOfWageTypeDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new ListResultDtoOfWageTypeDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        if (Array.isArray(this.items)) {
+            data["items"] = [];
+            for (let item of this.items)
+                data["items"].push(item ? item.toJSON() : undefined as any);
+        }
+        return data;
+    }
+}
+
+export interface IListResultDtoOfWageTypeDto {
+    items: WageTypeDto[] | undefined;
 }
 
 export class ListResultDtoOfWorkbenchAttendanceDayDto implements IListResultDtoOfWorkbenchAttendanceDayDto {
@@ -370486,6 +370802,14 @@ export interface IWageTypeLeaveDto {
     wageTypeName: string | undefined;
     absenceTypeId: number;
     absenceTypeName: string | undefined;
+}
+
+export enum WageTypeLookupPurpose {
+    None = 0,
+    SubGroupPayment = 1,
+    SubGroupAssetAllowance = 2,
+    SubGroupCommission = 3,
+    SubGroupWageType = 4,
 }
 
 export class WageTypeRegisterDto implements IWageTypeRegisterDto {

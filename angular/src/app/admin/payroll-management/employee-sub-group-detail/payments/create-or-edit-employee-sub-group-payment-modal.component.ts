@@ -4,7 +4,8 @@ import {
     CreateOrEditEmployeeSubGroupPaymentDto,
     CustomStartMonth,
     EmployeeSubGroupPaymentsServiceProxy,
-    GetAllWageTypesInput,
+    GetWageTypeLookupInput,
+    WageTypeLookupPurpose,
     PayInterval,
     WageTypeDto,
     WageTypesServiceProxy,
@@ -61,9 +62,7 @@ export class CreateOrEditEmployeeSubGroupPaymentModalComponent extends AppCompon
         this.active.set(true);
 
         this._wageTypesService
-            .getAll(
-                new GetAllWageTypesInput({ maxResultCount: 1000, skipCount: 0, sorting: undefined, filter: undefined })
-            )
+            .getLookup(new GetWageTypeLookupInput({ purpose: WageTypeLookupPurpose.SubGroupPayment }))
             .subscribe((result) => this.wageTypes.set(result.items));
 
         if (!id) {

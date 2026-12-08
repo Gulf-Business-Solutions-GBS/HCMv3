@@ -14,4 +14,9 @@ public interface IEmployeeSubGroupsAppService : IApplicationService
     Task CreateOrEdit(CreateOrEditEmployeeSubGroupDto input);
 
     Task Delete(EntityDto input);
+
+    /// <summary>
+    /// Legacy "Copy Grade": creates a new grade from an existing one and returns the new grade's id.
+    /// </summary>
+    Task<EntityDto> CopyGrade(CopyEmployeeSubGroupInput input);
 }

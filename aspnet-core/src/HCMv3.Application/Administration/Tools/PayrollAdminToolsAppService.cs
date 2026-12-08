@@ -9,6 +9,7 @@ using Abp.UI;
 using HCMv3.Administration.Tools.Dto;
 using HCMv3.Authorization;
 using HCMv3.PayrollManagement;
+using HCMv3.PayrollManagement.PayrollLock;
 using HCMv3.PayrollManagement.Services;
 using HCMv3.PersonnelAdministration;
 using HCMv3.SystemSettings;
@@ -74,6 +75,23 @@ public class PayrollAdminToolsAppService : HCMv3AppServiceBase, IPayrollAdminToo
         _accrualService = accrualService;
         _sysSettingsAccessor = sysSettingsAccessor;
     }
+
+    /// <summary>
+    /// Leaves, for the AdvanceLeavePaid reset on deleting an off-cycle register (see
+    /// <see cref="AdvanceLeavePaidReset"/>). Property-injected so callers that build this service by hand keep
+    /// compiling; without it no leave is reverted.
+    /// </summary>
+    public IRepository<EmployeeAbsence> EmployeeAbsenceRepository { get; set; }
+
+    /// <summary>Marks the reverted leaves StopRetroEffect. Property-injected; optional.</summary>
+    public IPayrollRetroTrigger RetroTrigger { get; set; }
+
+    /// <summary>
+    /// Employee payments, to delete the 2005 recovery rows of a deleted off-cycle register (see
+    /// <see cref="AdvanceLeavePaidReset.DeleteAdvanceRecoveryForDeletedRegisterAsync"/>). Property-injected;
+    /// without it none are deleted.
+    /// </summary>
+    public IRepository<EmployeePayment> EmployeePaymentRepository { get; set; }
 
     #region Generate Payroll Calendar (legacy line 98)
 
@@ -194,6 +212,38 @@ public class PayrollAdminToolsAppService : HCMv3AppServiceBase, IPayrollAdminToo
             foreach (var detail in details)
             {
                 await _salaryRegisterDetailRepository.DeleteAsync(detail.Id);
+            }
+
+            // Legacy uscSalaryRegisterDelete.ascx.cs lines 831-878: an off-cycle register (other than End Of
+            // Service) un-flags the Pay-In-Advance leaves it paid, so they are paid again on the next run.
+            if (input.PayrollRunType == PayrollRunType.OffCycle && EmployeeAbsenceRepository != null)
+            {
+                var reasonNames = _salaryRegisterRepository.GetAll()
+                    .Where(r => registerIds.Contains(r.Id))
+                    .Select(r => new { r.Id, ReasonNameEn = r.PayrollReasonType.NameEn })
+                    .ToList()
+                    .ToDictionary(r => r.Id, r => r.ReasonNameEn);
+
+                foreach (var register in registers)
+                {
+                    reasonNames.TryGetValue(register.Id, out var reasonNameEn);
+
+                    await AdvanceLeavePaidReset.ResetForDeletedRegisterAsync(
+                        EmployeeAbsenceRepository,
+                        RetroTrigger,
+                        employee.Id,
+                        register.PayrollRunType,
+                        reasonNameEn,
+                        register.OffCyclePaymentDate);
+
+                    // Legacy lines 837-851: and the 2005 recovery rows the run posted.
+                    await AdvanceLeavePaidReset.DeleteAdvanceRecoveryForDeletedRegisterAsync(
+                        EmployeePaymentRepository,
+                        employee.Id,
+                        register.PayrollRunType,
+                        reasonNameEn,
+                        register.OffCyclePaymentDate);
+                }
             }
 
             foreach (var register in registers)

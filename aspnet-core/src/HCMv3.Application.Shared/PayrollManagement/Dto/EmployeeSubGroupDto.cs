@@ -19,6 +19,8 @@ public class EmployeeSubGroupDto : EntityDto<int>
 
     public int? TicketClassId { get; set; }
 
+    public string TicketClassName { get; set; }
+
     public bool PayOvertime { get; set; }
 
     public AirTicketPayType AirTicketPayType { get; set; }

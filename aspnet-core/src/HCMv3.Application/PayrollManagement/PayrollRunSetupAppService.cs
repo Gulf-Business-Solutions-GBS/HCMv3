@@ -157,10 +157,15 @@ public class PayrollRunSetupAppService : HCMv3AppServiceBase, IPayrollRunSetupAp
     {
         var arabic = IsArabic();
 
-        var rows = await _payrollReasonTypeRepository.GetAll()
+        var allRows = await _payrollReasonTypeRepository.GetAll()
             .OrderBy(r => r.Id)
             .Select(r => new { r.Id, r.Code, r.NameEn, r.NameAr })
             .ToListAsync();
+
+        // Many tenants hold only the placeholder row a migration left behind (Id 0, Code "(none)"). It is not a
+        // reason anybody can run, so it neither counts as "the table is filled" nor is offered for selection --
+        // otherwise Advance Leave could never be chosen on such a tenant.
+        var rows = allRows.Where(r => !IsPlaceholderReason(r.Id, r.Code)).ToList();
 
         if (rows.Any())
         {
@@ -182,6 +187,14 @@ public class PayrollRunSetupAppService : HCMv3AppServiceBase, IPayrollRunSetupAp
             Fallback(PayrollOffCycleReasons.AdvanceLeave, "AdvanceLeave"),
             Fallback(PayrollOffCycleReasons.LeaveEncashment, "LeaveEncashment")
         };
+    }
+
+    /// <summary>The "(none)" placeholder PayrollReasonType row: Id 0 or Code "(none)".</summary>
+    private const string PlaceholderReasonCode = "(none)";
+
+    private static bool IsPlaceholderReason(int id, string code)
+    {
+        return id == 0 || string.Equals(code?.Trim(), PlaceholderReasonCode, StringComparison.OrdinalIgnoreCase);
     }
 
     #endregion

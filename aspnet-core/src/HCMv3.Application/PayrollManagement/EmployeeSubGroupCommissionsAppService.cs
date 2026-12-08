@@ -23,10 +23,14 @@ namespace HCMv3.PayrollManagement;
 public class EmployeeSubGroupCommissionsAppService : HCMv3AppServiceBase, IEmployeeSubGroupCommissionsAppService
 {
     private readonly IRepository<EmployeeSubGroupCommission> _employeeSubGroupCommissionRepository;
+    private readonly IRepository<WageType> _wageTypeRepository;
 
-    public EmployeeSubGroupCommissionsAppService(IRepository<EmployeeSubGroupCommission> employeeSubGroupCommissionRepository)
+    public EmployeeSubGroupCommissionsAppService(
+        IRepository<EmployeeSubGroupCommission> employeeSubGroupCommissionRepository,
+        IRepository<WageType> wageTypeRepository)
     {
         _employeeSubGroupCommissionRepository = employeeSubGroupCommissionRepository;
+        _wageTypeRepository = wageTypeRepository;
     }
 
     [HttpPost]
@@ -45,9 +49,16 @@ public class EmployeeSubGroupCommissionsAppService : HCMv3AppServiceBase, IEmplo
             .PageBy(input)
             .ToListAsync();
 
+        var wageTypeNames = await WageTypeNameLookup.GetNamesAsync(_wageTypeRepository, items.Select(x => x.WageTypeId));
+
         return new PagedResultDto<EmployeeSubGroupCommissionDto>(
             totalCount,
-            items.Select(ToDto).ToList());
+            items.Select(x =>
+            {
+                var dto = ToDto(x);
+                dto.WageTypeName = WageTypeNameLookup.NameOf(wageTypeNames, x.WageTypeId);
+                return dto;
+            }).ToList());
     }
 
     public async Task<GetEmployeeSubGroupCommissionForEditOutput> GetEmployeeSubGroupCommissionForEdit(EntityDto input)
@@ -114,6 +125,11 @@ public class EmployeeSubGroupCommissionsAppService : HCMv3AppServiceBase, IEmplo
     /// </summary>
     private async Task ValidateAsync(EmployeeSubGroupCommission entity)
     {
+        if (!entity.WageTypeId.HasValue)
+        {
+            throw new UserFriendlyException(L("RequiredField", L("WageType")));
+        }
+
         var duplicate = await _employeeSubGroupCommissionRepository.GetAll()
             .AnyAsync(c => c.Id != entity.Id &&
                            c.EmployeeSubGroupId == entity.EmployeeSubGroupId &&

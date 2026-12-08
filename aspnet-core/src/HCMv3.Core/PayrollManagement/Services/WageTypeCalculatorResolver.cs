@@ -22,14 +22,15 @@ namespace HCMv3.PayrollManagement.Services;
 /// throwing. What it DOES throw on is two calculators claiming the same code -- an ambiguity legacy could not
 /// even express.</para>
 ///
-/// <para><b>The four gates live here, not in the rules.</b> See <see cref="IWageTypeCalculatorResolver"/> for
-/// the enumerated list and legacy line references. Concentrating them here is the whole point: the legacy
-/// source had ~34 hand-copied instances of the same <c>if (!IsOnHold(...))</c> wrapper, and the copies had
-/// already begun to diverge (e.g. Air Ticket Pay tests <c>onHold_AirTicketPay</c> INSTEAD of calling
-/// <c>IsOnHold</c>, Indemnity Pay tests <c>onHold_IndemnityPay</c> instead, and the 3000/3003 Provision
-/// branches test NEITHER). Those specific per-hold divergences are NOT swept into the generic gate -- they
-/// remain the individual rule's business via <see cref="PayrollCalculationContext.OnHold"/>, exactly as
-/// legacy has them.</para>
+/// <para><b>Three gates live here.</b> Allow_CalcWageType, IsNotReturnFromLeave and the generic
+/// <c>IsOnHold</c>. The generic hold is applied per calculator, only where legacy calls it (Violation
+/// Deduction and Travel Per Diem included): Air Ticket Pay tests <c>onHold_AirTicketPay</c> INSTEAD, Loan
+/// Recovery tests <c>onHold_LoanDeduction</c> instead,
+/// Indemnity Pay tests <c>onHold_IndemnityPay</c> instead, and 27/29/31/9000 and the 3000-3005 provisions
+/// test nothing (see <see cref="IsSubjectToGenericHold"/>). Those specific holds remain the individual
+/// rule's business via <see cref="PayrollCalculationContext.OnHold"/>, exactly as legacy has them. Legacy
+/// <c>AllowToCalculate</c> is NOT a dispatcher gate: its only caller is the social security deduction (see
+/// <see cref="EmployeeServiceEndGate"/>).</para>
 /// </remarks>
 [UnitOfWork]
 public class WageTypeCalculatorResolver : HCMv3DomainServiceBase, IWageTypeCalculatorResolver
@@ -37,9 +38,13 @@ public class WageTypeCalculatorResolver : HCMv3DomainServiceBase, IWageTypeCalcu
     private readonly List<IWageTypeCalculator> _calculators;
     private readonly IRepository<WageTypeException> _wageTypeExceptionRepository;
     private readonly IRepository<SalaryRegisterDetail> _salaryRegisterDetailRepository;
-    private readonly IRepository<EmployeeSeparation> _employeeSeparationRepository;
-    private readonly IRepository<EmployeeRejoin> _employeeRejoinRepository;
 
+    /// <remarks>
+    /// <paramref name="employeeSeparationRepository"/> and <paramref name="employeeRejoinRepository"/> are no
+    /// longer used here (legacy AllowToCalculate moved to <see cref="EmployeeServiceEndGate"/>, applied only by
+    /// <see cref="SocialSecurityDeductionCalculatorBase"/>). They are kept so the existing hand-built resolvers
+    /// in the test suite keep compiling.
+    /// </remarks>
     public WageTypeCalculatorResolver(
         IEnumerable<IWageTypeCalculator> calculators,
         IRepository<WageTypeException> wageTypeExceptionRepository,
@@ -50,8 +55,6 @@ public class WageTypeCalculatorResolver : HCMv3DomainServiceBase, IWageTypeCalcu
         _calculators = calculators?.ToList() ?? new List<IWageTypeCalculator>();
         _wageTypeExceptionRepository = wageTypeExceptionRepository;
         _salaryRegisterDetailRepository = salaryRegisterDetailRepository;
-        _employeeSeparationRepository = employeeSeparationRepository;
-        _employeeRejoinRepository = employeeRejoinRepository;
     }
 
     /// <inheritdoc/>
@@ -124,17 +127,14 @@ public class WageTypeCalculatorResolver : HCMv3DomainServiceBase, IWageTypeCalcu
             return false;
         }
 
-        // Gate 3 -- legacy EmployeeCalculatedPayService.IsOnHold (line 1160).
-        if (IsOnHold(context.WageType, context.OnHold))
-        {
-            return false;
-        }
-
-        // Gate 4 -- legacy EmployeeCalculatedPayService.AllowToCalculate (line 1164).
-        if (!AllowToCalculate(context))
-        {
-            return false;
-        }
+        // Gate 3 -- legacy EmployeeCalculatedPayService.IsOnHold (line 1160). NOT a blanket gate: legacy calls
+        // it per branch, and several branches do not call it at all (see IsSubjectToGenericHold). It is
+        // therefore applied per calculator below.
+        //
+        // (There is deliberately no "Gate 4" any more. Legacy AllowToCalculate (lines 1164-1197) has exactly
+        // one live caller -- GetSocialSecurityDed, lines 3025-3030, End Of Service off-cycle only -- so it
+        // lives in SocialSecurityDeductionCalculatorBase via EmployeeServiceEndGate.)
+        var genericHold = IsOnHold(context.WageType, context.OnHold);
 
         var ranSomething = false;
 
@@ -144,18 +144,78 @@ public class WageTypeCalculatorResolver : HCMv3DomainServiceBase, IWageTypeCalcu
         // ToList() because a rule may write rows the claim predicate itself queries.
         foreach (var claimant in MasterDataClaimants(context.WageType.Id).ToList())
         {
+            if (genericHold && IsSubjectToGenericHold(claimant))
+            {
+                continue;
+            }
+
             await claimant.CalculateAsync(context);
             ranSomething = true;
         }
 
         var calculator = Resolve(context.WageType.Code);
-        if (calculator != null)
+        if (calculator != null && !(genericHold && IsSubjectToGenericHold(calculator)))
         {
             await calculator.CalculateAsync(context);
             ranSomething = true;
         }
 
         return ranSomething;
+    }
+
+    /// <summary>
+    /// By-code branches of legacy <c>EmployeeCalculatedPayService.Main</c> that do NOT call the generic
+    /// <c>IsOnHold</c>:
+    /// <list type="bullet">
+    /// <item><description>1010 Indemnity Pay -- tests <c>onHold_IndemnityPay</c> instead (legacy line 177);
+    /// <see cref="IndemnityPayWageTypeCalculator"/> applies that flag itself.</description></item>
+    /// <item><description>27 / 29 / 31 averages -- the call is commented out (legacy lines 853-856, 899-902,
+    /// 945-948).</description></item>
+    /// <item><description>9000 Net Pay -- no hold test (legacy lines 1058-1148).</description></item>
+    /// </list>
+    /// The 3000-3005 provisions have no hold test either, but they are <c>BillingType.Provision</c>, which
+    /// <see cref="IsOnHold"/> never holds anyway. Every other ported code (1, 3, 5, 7, 9, 11, 13, 23, 25, 33,
+    /// 35, 1006, 2000, 2007, 2010) does call <c>IsOnHold</c> in legacy and stays subject to it.
+    /// </summary>
+    private static readonly HashSet<string> CodesExemptFromGenericHold = new HashSet<string>(StringComparer.Ordinal)
+    {
+        "1010",
+        "27",
+        "29",
+        "31",
+        PayrollEngineWageCodes.NetPay
+    };
+
+    /// <summary>
+    /// Whether legacy wraps this calculator's branch in the generic <c>IsOnHold</c>.
+    ///
+    /// <para><b>Master-table rules</b> (legacy lines 44-129): Violation Deduction (line 48) and Travel Per Diem
+    /// (line 122) use the generic hold, and their ports rely on this dispatcher for it. Air Ticket Pay
+    /// (line 62, <c>onHold_AirTicketPay</c>) and Loan Recovery (line 76, <c>onHold_LoanDeduction</c>) test ONLY
+    /// their own flag, which <see cref="AirTicketPayWageTypeCalculator"/> and
+    /// <see cref="LoanRecoveryDeductionWageTypeCalculator"/> apply themselves -- so they are opted out here by
+    /// type.</para>
+    ///
+    /// <para><b>By-code rules</b>: every code except <see cref="CodesExemptFromGenericHold"/>.</para>
+    /// </summary>
+    public static bool IsSubjectToGenericHold(IWageTypeCalculator calculator)
+    {
+        if (calculator == null)
+        {
+            return false;
+        }
+
+        if (calculator is AirTicketPayWageTypeCalculator || calculator is LoanRecoveryDeductionWageTypeCalculator)
+        {
+            return false;
+        }
+
+        if (calculator is IMasterDataDispatchedWageTypeCalculator)
+        {
+            return true;
+        }
+
+        return calculator.WageCode != null && !CodesExemptFromGenericHold.Contains(calculator.WageCode);
     }
 
     /// <summary>
@@ -237,75 +297,4 @@ public class WageTypeCalculatorResolver : HCMv3DomainServiceBase, IWageTypeCalcu
 
     /// <summary>The simulation tables. Property-injected so the hand-built test resolvers keep compiling.</summary>
     public ISimulationRegisterRows SimulationRows { get; set; }
-
-    /// <summary>
-    /// Legacy <c>EmployeeCalculatedPayService.AllowToCalculate</c> (legacy lines 1164-1197).
-    ///
-    /// <para>Legacy semantics, preserved exactly: find the most recent <c>EmployeeRejoin</c> starting on or
-    /// before the pay date (ignoring rows whose <c>StartDate</c> is the SQL minimum sentinel, legacy line
-    /// 1172); if there is none, take any un-revoked <c>EmployeeSeparation</c>, otherwise take one whose
-    /// <c>LastDayInService</c> is on or after the rejoin's start date. If such a separation exists and the
-    /// MONTH END of its <c>LastDayInService</c> is before the pay date, the wage type is not calculated.</para>
-    ///
-    /// <para>Legacy's <c>payrollRunType</c>/<c>offCycleEndDate</c>/<c>offCycleReasons</c> parameters are
-    /// declared but never read in the legacy body -- not ported. Legacy also swallows any exception and
-    /// returns <c>true</c> (lines 1192-1195); preserved.</para>
-    ///
-    /// <para>Legacy passes <c>payEndDate</c> (its two call sites are at legacy lines 3022 and 6952), which is
-    /// the period end -- <see cref="PayrollCalculationContext.PayDate"/> here.</para>
-    ///
-    /// <para><b>PROPERTY RENAME:</b> legacy reads <c>EmployeeRejoin.StartDate</c>; this port's
-    /// <see cref="EmployeeRejoin"/> calls the same field <c>RejoinDate</c> (verified against the entity, not
-    /// assumed).</para>
-    /// </summary>
-    private bool AllowToCalculate(PayrollCalculationContext context)
-    {
-        try
-        {
-            var payDate = context.PayDate;
-
-            // Legacy line 1172 guards against SqlDateTime.MinValue (1753-01-01); this port stores unset dates
-            // as default(DateTime), so both sentinels are excluded.
-            var sqlMinDate = new DateTime(1753, 1, 1);
-
-            var rejoin = _employeeRejoinRepository.GetAll()
-                .Where(r => r.EmployeeId == context.EmployeeId
-                            && r.RejoinDate != default(DateTime)
-                            && r.RejoinDate != sqlMinDate
-                            && r.RejoinDate <= payDate)
-                .OrderByDescending(r => r.RejoinDate)
-                .FirstOrDefault();
-
-            EmployeeSeparation separation;
-            if (rejoin == null)
-            {
-                separation = _employeeSeparationRepository.GetAll()
-                    .FirstOrDefault(s => s.EmployeeId == context.EmployeeId && s.RevokeDate == null);
-            }
-            else
-            {
-                separation = _employeeSeparationRepository.GetAll()
-                    .FirstOrDefault(s => s.EmployeeId == context.EmployeeId
-                                         && s.RevokeDate == null
-                                         && s.LastDayInService >= rejoin.RejoinDate);
-            }
-
-            if (separation == null)
-            {
-                return true;
-            }
-
-            var allowUptoDate = new DateTime(
-                separation.LastDayInService.Year,
-                separation.LastDayInService.Month,
-                DateTime.DaysInMonth(separation.LastDayInService.Year, separation.LastDayInService.Month));
-
-            return allowUptoDate >= payDate;
-        }
-        catch (Exception)
-        {
-            // Legacy lines 1192-1195: exception swallowed, allowToCalculate stays true.
-            return true;
-        }
-    }
 }

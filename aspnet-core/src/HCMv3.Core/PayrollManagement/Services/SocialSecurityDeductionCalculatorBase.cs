@@ -17,14 +17,12 @@ namespace HCMv3.PayrollManagement.Services;
 /// <para>Abstract on purpose -- ABP/Castle conventional registration skips abstract classes, so only the two
 /// concrete subclasses appear in the injected <c>IEnumerable&lt;IWageTypeCalculator&gt;</c>.</para>
 ///
-/// <para><b>Deliberately NOT re-implemented here:</b> legacy lines 3020-3024 re-run
-/// <c>AllowToCalculate(..., payEndDate, ...)</c> for End-Of-Service off-cycle runs. That is gate 4, already
-/// applied once by <see cref="IWageTypeCalculatorResolver"/> using
-/// <see cref="PayrollCalculationContext.PayDate"/>. The legacy re-check uses <c>payEndDate</c>, which on an
-/// EoS off-cycle is <see cref="PayrollCalculationContext.OffCycleEndDate"/> and is never later than
-/// <c>PayDate</c>; since <c>AllowToCalculate</c> is monotonic in its date argument (it returns false only when
-/// <c>monthEnd(LastDayInService) &lt; date</c>), the dispatcher's check with the later date strictly subsumes
-/// it. Skipping the copy therefore cannot change the result. See wave P6 report.</para>
+/// <para><b>End Of Service stop (legacy lines 3025-3030; simulation copy 6966-6971).</b> On an End Of Service
+/// off-cycle legacy calls <c>AllowToCalculate(..., payEndDate, ...)</c> and posts nothing when the month end of
+/// the employee's <c>LastDayInService</c> is before <c>payEndDate</c>. This is the ONLY live caller of
+/// <c>AllowToCalculate</c> in legacy -- it is not a dispatcher gate, so no other wage code and no other run type
+/// is affected. <c>payEndDate</c> is the off-cycle end date when <c>InPeriod == ForPeriod</c>, otherwise the
+/// pay date (legacy lines 3020-3023). Implemented by <see cref="EmployeeServiceEndGate"/>.</para>
 /// </summary>
 public abstract class SocialSecurityDeductionCalculatorBase : HCMv3DomainServiceBase, IWageTypeCalculator
 {
@@ -69,6 +67,16 @@ public abstract class SocialSecurityDeductionCalculatorBase : HCMv3DomainService
         _maritalStatusRepository = maritalStatusRepository;
     }
 
+    /// <summary>
+    /// Separations, for the End Of Service stop. Property-injected (ABP/Castle) so the two concrete subclasses'
+    /// constructors -- and the hand-built calculators in the test suite -- are unchanged. When unset the stop
+    /// allows, like legacy's swallowed exception.
+    /// </summary>
+    public IRepository<EmployeeSeparation> EmployeeSeparationRepository { get; set; }
+
+    /// <summary>Rejoins, for the End Of Service stop. Property-injected; see <see cref="EmployeeSeparationRepository"/>.</summary>
+    public IRepository<EmployeeRejoin> EmployeeRejoinRepository { get; set; }
+
     /// <inheritdoc/>
     public abstract string WageCode { get; }
 
@@ -93,6 +101,15 @@ public abstract class SocialSecurityDeductionCalculatorBase : HCMv3DomainService
         if (context.PayrollRunType == PayrollRunType.OffCycle && isSameInAndForPeriod)
         {
             payEndDate = context.OffCycleEndDate;
+        }
+
+        // Legacy lines 3025-3030: stop after LastDayInService on an End Of Service off-cycle.
+        if (context.PayrollRunType == PayrollRunType.OffCycle
+            && context.IsEndOfService
+            && !EmployeeServiceEndGate.AllowToCalculate(
+                EmployeeRejoinRepository, EmployeeSeparationRepository, context.EmployeeId, payEndDate))
+        {
+            return;
         }
 
         double totalSocSecurityRate = 0;

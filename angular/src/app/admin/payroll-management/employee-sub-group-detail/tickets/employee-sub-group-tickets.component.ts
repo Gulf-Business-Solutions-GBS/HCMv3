@@ -4,6 +4,8 @@ import {
     EmployeeSubGroupTicketDto,
     EmployeeSubGroupTicketsServiceProxy,
     GetAllEmployeeSubGroupTicketsInput,
+    FareType,
+    AccrualPeriod,
 } from '@shared/service-proxies/service-proxies';
 import { LazyLoadEvent, MenuItem } from 'primeng/api';
 import { Paginator, PaginatorModule } from 'primeng/paginator';
@@ -33,6 +35,10 @@ import { CreateOrEditEmployeeSubGroupTicketModalComponent } from './create-or-ed
     ],
 })
 export class EmployeeSubGroupTicketsComponent extends AppComponentBase {
+    /** Enum names for the grid columns. */
+    readonly FareType = FareType;
+    readonly AccrualPeriod = AccrualPeriod;
+
     private _service = inject(EmployeeSubGroupTicketsServiceProxy);
 
     readonly employeeSubGroupId = input<number>();

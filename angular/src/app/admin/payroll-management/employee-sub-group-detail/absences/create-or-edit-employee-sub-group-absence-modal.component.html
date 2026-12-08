@@ -17,6 +17,7 @@
                     </div>
 
                     <div class="modal-body">
+                        <!-- Legacy field order: type, dates, change year, days, max limit, deduction rule, notification. -->
                         <div class="row">
                             <div class="col-md-6 mb-3">
                                 <label for="EmployeeSubGroupAbsence_AbsenceTypeId">{{ 'AbsenceType' | localize }}</label>
@@ -33,6 +34,61 @@
                                     }
                                 </select>
                             </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="EmployeeSubGroupAbsence_StartDate">{{ 'StartDate' | localize }}</label>
+                                <input
+                                    id="EmployeeSubGroupAbsence_StartDate"
+                                    type="date"
+                                    class="form-control"
+                                    name="StartDate"
+                                    required
+                                    [ngModel]="record().startDate?.toISODate()"
+                                    (ngModelChange)="updateStartDate($event)" />
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="EmployeeSubGroupAbsence_EndDate">{{ 'EndDate' | localize }}</label>
+                                <input
+                                    id="EmployeeSubGroupAbsence_EndDate"
+                                    type="date"
+                                    class="form-control"
+                                    name="EndDate"
+                                    [ngModel]="record().endDate?.toISODate()"
+                                    (ngModelChange)="updateEndDate($event)" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="EmployeeSubGroupAbsence_ChangeYear">{{ 'ChangeYear' | localize }}</label>
+                                <input
+                                    id="EmployeeSubGroupAbsence_ChangeYear"
+                                    class="form-control"
+                                    type="number"
+                                    name="ChangeYear"
+                                    [ngModel]="record().changeYear"
+                                    (ngModelChange)="updateField('changeYear', $event)" />
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="EmployeeSubGroupAbsence_TotalDays">{{ 'TotalDays' | localize }}</label>
+                                <input
+                                    id="EmployeeSubGroupAbsence_TotalDays"
+                                    class="form-control"
+                                    type="number"
+                                    name="TotalDays"
+                                    [ngModel]="record().totalDays"
+                                    (ngModelChange)="updateField('totalDays', $event)" />
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="EmployeeSubGroupAbsence_MaxLimit">{{ 'MaxLimit' | localize }}</label>
+                                <input
+                                    id="EmployeeSubGroupAbsence_MaxLimit"
+                                    class="form-control"
+                                    type="number"
+                                    name="MaxLimit"
+                                    [ngModel]="record().maxLimit"
+                                    (ngModelChange)="updateField('maxLimit', $event)" />
+                            </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-6 mb-3">
                                 <label for="EmployeeSubGroupAbsence_AbsenceDeductionRuleId">{{ 'AbsenceDeductionRule' | localize }}</label>
                                 <select
@@ -47,62 +103,7 @@
                                     }
                                 </select>
                             </div>
-                        </div>
-                        <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label for="EmployeeSubGroupAbsence_StartDate">{{ 'StartDate' | localize }}</label>
-                                <input
-                                    id="EmployeeSubGroupAbsence_StartDate"
-                                    type="date"
-                                    class="form-control"
-                                    name="StartDate"
-                                    required
-                                    [ngModel]="record().startDate?.toISODate()"
-                                    (ngModelChange)="updateStartDate($event)" />
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label for="EmployeeSubGroupAbsence_EndDate">{{ 'EndDate' | localize }}</label>
-                                <input
-                                    id="EmployeeSubGroupAbsence_EndDate"
-                                    type="date"
-                                    class="form-control"
-                                    name="EndDate"
-                                    [ngModel]="record().endDate?.toISODate()"
-                                    (ngModelChange)="updateEndDate($event)" />
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-3 mb-3">
-                                <label for="EmployeeSubGroupAbsence_ChangeYear">{{ 'ChangeYear' | localize }}</label>
-                                <input
-                                    id="EmployeeSubGroupAbsence_ChangeYear"
-                                    class="form-control"
-                                    type="number"
-                                    name="ChangeYear"
-                                    [ngModel]="record().changeYear"
-                                    (ngModelChange)="updateField('changeYear', $event)" />
-                            </div>
-                            <div class="col-md-3 mb-3">
-                                <label for="EmployeeSubGroupAbsence_TotalDays">{{ 'TotalDays' | localize }}</label>
-                                <input
-                                    id="EmployeeSubGroupAbsence_TotalDays"
-                                    class="form-control"
-                                    type="number"
-                                    name="TotalDays"
-                                    [ngModel]="record().totalDays"
-                                    (ngModelChange)="updateField('totalDays', $event)" />
-                            </div>
-                            <div class="col-md-3 mb-3">
-                                <label for="EmployeeSubGroupAbsence_MaxLimit">{{ 'MaxLimit' | localize }}</label>
-                                <input
-                                    id="EmployeeSubGroupAbsence_MaxLimit"
-                                    class="form-control"
-                                    type="number"
-                                    name="MaxLimit"
-                                    [ngModel]="record().maxLimit"
-                                    (ngModelChange)="updateField('maxLimit', $event)" />
-                            </div>
-                            <div class="col-md-3 mb-3">
                                 <label for="EmployeeSubGroupAbsence_MaxLimitReachNotificationInDays">{{ 'MaxLimitReachNotificationInDays' | localize }}</label>
                                 <input
                                     id="EmployeeSubGroupAbsence_MaxLimitReachNotificationInDays"

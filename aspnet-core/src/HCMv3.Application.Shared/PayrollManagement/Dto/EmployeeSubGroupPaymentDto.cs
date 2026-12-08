@@ -13,6 +13,8 @@ public class EmployeeSubGroupPaymentDto : EntityDto<int>
 
     public int? WageTypeId { get; set; }
 
+    public string WageTypeName { get; set; }
+
     public double Amount { get; set; }
 
     public PayInterval PayInterval { get; set; }

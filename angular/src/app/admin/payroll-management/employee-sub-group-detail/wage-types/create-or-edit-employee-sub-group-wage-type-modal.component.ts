@@ -3,7 +3,8 @@ import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     CreateOrEditEmployeeSubGroupWageTypeDto,
     EmployeeSubGroupWageTypesServiceProxy,
-    GetAllWageTypesInput,
+    GetWageTypeLookupInput,
+    WageTypeLookupPurpose,
     WageTypeDto,
     WageTypesServiceProxy,
 } from '@shared/service-proxies/service-proxies';
@@ -35,9 +36,7 @@ export class CreateOrEditEmployeeSubGroupWageTypeModalComponent extends AppCompo
         this.active.set(true);
 
         this._wageTypesService
-            .getAll(
-                new GetAllWageTypesInput({ maxResultCount: 1000, skipCount: 0, sorting: undefined, filter: undefined })
-            )
+            .getLookup(new GetWageTypeLookupInput({ purpose: WageTypeLookupPurpose.SubGroupWageType }))
             .subscribe((result) => this.wageTypes.set(result.items));
 
         if (!id) {

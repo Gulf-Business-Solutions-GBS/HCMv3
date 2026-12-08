@@ -1,13 +1,19 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal, viewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
+    AirTicketPayType,
     CreateOrEditEmployeeGroupDto,
     CreateOrEditEmployeeSubGroupDto,
+    CustomStartMonth,
     EmployeeGroupsServiceProxy,
     EmployeeSubGroupsServiceProxy,
+    GetAllSimpleLookupsInput,
+    TicketClassesServiceProxy,
 } from '@shared/service-proxies/service-proxies';
+import { CreateOrEditEmployeeSubGroupModalComponent } from '../employee-sub-groups/create-or-edit-employee-sub-group-modal.component';
+import { CopyEmployeeSubGroupModalComponent } from '../employee-sub-groups/copy-employee-sub-group-modal.component';
 import { SubHeaderComponent } from '@app/shared/common/sub-header/sub-header.component';
 import { BreadcrumbStep, RecordBreadcrumbComponent } from '@app/shared/common/breadcrumb/record-breadcrumb.component';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
@@ -30,19 +36,20 @@ interface SubGroupSection {
     labelKey: string;
 }
 
+/** Legacy Grade tab order and captions. */
 const SUB_GROUP_SECTIONS: SubGroupSection[] = [
-    { id: 'absence-types', labelKey: 'EmployeeSubGroupAbsenceTypes' },
-    { id: 'absences', labelKey: 'EmployeeSubGroupAbsences' },
-    { id: 'asset-allowances', labelKey: 'EmployeeSubGroupAssetAllowances' },
-    { id: 'benefits', labelKey: 'EmployeeSubGroupBenefits' },
-    { id: 'bonuses', labelKey: 'EmployeeSubGroupBonuses' },
-    { id: 'commissions', labelKey: 'EmployeeSubGroupCommissions' },
-    { id: 'funds', labelKey: 'EmployeeSubGroupFunds' },
-    { id: 'gratuities', labelKey: 'EmployeeSubGroupGratuities' },
-    { id: 'health-reimburses', labelKey: 'EmployeeSubGroupHealthReimburses' },
-    { id: 'payments', labelKey: 'EmployeeSubGroupPayments' },
-    { id: 'tickets', labelKey: 'EmployeeSubGroupTickets' },
-    { id: 'wage-types', labelKey: 'EmployeeSubGroupWageTypes' },
+    { id: 'absences', labelKey: 'Leave' },
+    { id: 'gratuities', labelKey: 'Indemnity' },
+    { id: 'tickets', labelKey: 'Ticket' },
+    { id: 'payments', labelKey: 'Payment' },
+    { id: 'funds', labelKey: 'Fund' },
+    { id: 'benefits', labelKey: 'Benefit' },
+    { id: 'health-reimburses', labelKey: 'HealthReimburse' },
+    { id: 'asset-allowances', labelKey: 'AssetAllowance' },
+    { id: 'commissions', labelKey: 'Commission' },
+    { id: 'absence-types', labelKey: 'LeaveType' },
+    { id: 'bonuses', labelKey: 'Bonus' },
+    { id: 'wage-types', labelKey: 'WageType' },
 ];
 
 /**
@@ -60,6 +67,8 @@ const SUB_GROUP_SECTIONS: SubGroupSection[] = [
         SubHeaderComponent,
         RecordBreadcrumbComponent,
         LocalizePipe,
+        CreateOrEditEmployeeSubGroupModalComponent,
+        CopyEmployeeSubGroupModalComponent,
         EmployeeSubGroupAbsenceTypesComponent,
         EmployeeSubGroupAbsencesComponent,
         EmployeeSubGroupAssetAllowancesComponent,
@@ -79,6 +88,14 @@ export class EmployeeSubGroupDetailComponent extends AppComponentBase implements
     private _router = inject(Router);
     private _employeeSubGroupsService = inject(EmployeeSubGroupsServiceProxy);
     private _employeeGroupsService = inject(EmployeeGroupsServiceProxy);
+    private _ticketClassesService = inject(TicketClassesServiceProxy);
+
+    readonly editModal = viewChild<CreateOrEditEmployeeSubGroupModalComponent>('editModal');
+    readonly copyModal = viewChild<CopyEmployeeSubGroupModalComponent>('copyModal');
+
+    readonly canEdit = this.permission.isGranted('Pages.PayrollManagement.EmployeeSubGroups.Edit');
+    readonly canCopy = this.permission.isGranted('Pages.PayrollManagement.EmployeeSubGroups.Create');
+    readonly ticketClassName = signal<string>('');
 
     readonly sections = SUB_GROUP_SECTIONS;
 
@@ -140,15 +157,58 @@ export class EmployeeSubGroupDetailComponent extends AppComponentBase implements
         this._router.navigate([], { relativeTo: this._route, fragment: section.id, replaceUrl: true });
     }
 
+    airTicketPayTypeName(value: AirTicketPayType | undefined): string {
+        return value === undefined ? '' : (AirTicketPayType[value] ?? '');
+    }
+
+    monthName(value: CustomStartMonth | undefined): string {
+        return value === undefined ? '' : (CustomStartMonth[value] ?? '');
+    }
+
+    edit(): void {
+        this.editModal().show(this.employeeSubGroupId());
+    }
+
+    /** Copy this grade into its own profile; opens the new grade afterwards. */
+    copy(): void {
+        const grade = this.employeeSubGroup();
+        if (grade) {
+            this.copyModal().show(grade.employeeGroupId, grade.employeeGroupId, grade.id);
+        }
+    }
+
+    openGrade(id: number): void {
+        this._router.navigate(['/app/admin/employee-sub-groups', id]);
+    }
+
+    reload(): void {
+        const id = this.employeeSubGroupId();
+        if (id) {
+            this.loadEmployeeSubGroup(id);
+        }
+    }
+
     /** Back to the group this sub group belongs to; the group list if that is not known yet. */
     goBack(): void {
         const groupId = this.employeeSubGroup()?.employeeGroupId;
         this._router.navigate(groupId ? ['/app/admin/employee-groups', groupId] : ['/app/admin/employee-groups']);
     }
 
+    private loadTicketClassName(ticketClassId: number | undefined): void {
+        this.ticketClassName.set('');
+        if (!ticketClassId) {
+            return;
+        }
+
+        this._ticketClassesService
+            .getAll(new GetAllSimpleLookupsInput({ maxResultCount: 1000, skipCount: 0, sorting: undefined, filter: undefined }))
+            .subscribe((result) => this.ticketClassName.set(result.items.find((t) => t.id === ticketClassId)?.nameEn ?? ''));
+    }
+
     private loadEmployeeSubGroup(id: number): void {
         this._employeeSubGroupsService.getEmployeeSubGroupForEdit(id).subscribe((result) => {
             this.employeeSubGroup.set(result.employeeSubGroup);
+            this.loadTicketClassName(result.employeeSubGroup?.ticketClassId);
 
             const groupId = result.employeeSubGroup?.employeeGroupId;
             if (groupId) {

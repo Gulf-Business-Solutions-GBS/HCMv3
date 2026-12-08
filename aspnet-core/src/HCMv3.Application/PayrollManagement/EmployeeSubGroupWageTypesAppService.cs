@@ -23,10 +23,14 @@ namespace HCMv3.PayrollManagement;
 public class EmployeeSubGroupWageTypesAppService : HCMv3AppServiceBase, IEmployeeSubGroupWageTypesAppService
 {
     private readonly IRepository<EmployeeSubGroupWageType> _employeeSubGroupWageTypeRepository;
+    private readonly IRepository<WageType> _wageTypeRepository;
 
-    public EmployeeSubGroupWageTypesAppService(IRepository<EmployeeSubGroupWageType> employeeSubGroupWageTypeRepository)
+    public EmployeeSubGroupWageTypesAppService(
+        IRepository<EmployeeSubGroupWageType> employeeSubGroupWageTypeRepository,
+        IRepository<WageType> wageTypeRepository)
     {
         _employeeSubGroupWageTypeRepository = employeeSubGroupWageTypeRepository;
+        _wageTypeRepository = wageTypeRepository;
     }
 
     [HttpPost]
@@ -45,9 +49,16 @@ public class EmployeeSubGroupWageTypesAppService : HCMv3AppServiceBase, IEmploye
             .PageBy(input)
             .ToListAsync();
 
+        var wageTypeNames = await WageTypeNameLookup.GetNamesAsync(_wageTypeRepository, items.Select(x => x.WageTypeId));
+
         return new PagedResultDto<EmployeeSubGroupWageTypeDto>(
             totalCount,
-            items.Select(ToDto).ToList());
+            items.Select(x =>
+            {
+                var dto = ToDto(x);
+                dto.WageTypeName = WageTypeNameLookup.NameOf(wageTypeNames, x.WageTypeId);
+                return dto;
+            }).ToList());
     }
 
     public async Task<GetEmployeeSubGroupWageTypeForEditOutput> GetEmployeeSubGroupWageTypeForEdit(EntityDto input)
@@ -114,6 +125,11 @@ public class EmployeeSubGroupWageTypesAppService : HCMv3AppServiceBase, IEmploye
     /// </summary>
     private async Task ValidateAsync(EmployeeSubGroupWageType entity)
     {
+        if (!entity.WageTypeId.HasValue)
+        {
+            throw new UserFriendlyException(L("RequiredField", L("WageType")));
+        }
+
         var duplicate = await _employeeSubGroupWageTypeRepository.GetAll()
             .AnyAsync(w => w.Id != entity.Id &&
                            w.EmployeeSubGroupId == entity.EmployeeSubGroupId &&

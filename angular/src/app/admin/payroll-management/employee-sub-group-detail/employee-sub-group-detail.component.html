@@ -5,15 +5,79 @@
                 <i class="fa fa-arrow-left btn-md-icon"></i>
                 <span class="d-none d-md-inline-block">{{ 'Back' | localize }}</span>
             </button>
+            @if (canEdit && employeeSubGroup()) {
+                <button type="button" class="btn btn-primary float-end me-2" (click)="edit()">
+                    <i class="fa fa-edit btn-md-icon"></i>
+                    <span class="d-none d-md-inline-block">{{ 'Edit' | localize }}</span>
+                </button>
+            }
+            @if (canCopy && employeeSubGroup()) {
+                <button type="button" class="btn btn-light-primary float-end me-2" (click)="copy()">
+                    <i class="fa fa-copy btn-md-icon"></i>
+                    <span class="d-none d-md-inline-block">{{ 'CopyGrade' | localize }}</span>
+                </button>
+            }
         </div>
     </sub-header>
 
     <div [class]="containerClass">
         <record-breadcrumb [steps]="breadcrumb()" />
 
+        <!-- The grade's own fields, in the legacy 3 x 4 grid. Edit opens the same dialog as the list. -->
         <div class="card card-custom mb-5">
             <div class="card-body py-5">
-                <h3 class="fw-bold text-gray-900 m-0">{{ title() }}</h3>
+                <h3 class="fw-bold text-gray-900 mb-5">{{ title() }}</h3>
+                @if (employeeSubGroup(); as grade) {
+                    <div class="row g-4">
+                        <div class="col-md-3">
+                            <div class="text-muted fs-7">{{ 'Code' | localize }}</div>
+                            <div class="fw-semibold">{{ grade.code }}</div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-muted fs-7">{{ 'PayOvertime' | localize }}</div>
+                            <div class="fw-semibold">{{ (grade.payOvertime ? 'Yes' : 'No') | localize }}</div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-muted fs-7">{{ 'AirTicketPayType' | localize }}</div>
+                            <div class="fw-semibold">{{ airTicketPayTypeName(grade.airTicketPayType) | localize }}</div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-muted fs-7">{{ 'HealthInsurancePeriod' | localize }}</div>
+                            <div class="fw-semibold">{{ monthName(grade.healthInsurancePeriod) | localize }}</div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="text-muted fs-7">{{ 'NameEn' | localize }}</div>
+                            <div class="fw-semibold">{{ grade.nameEn }}</div>
+                        </div>
+                        <div class="col-md-3"></div>
+                        <div class="col-md-3">
+                            <div class="text-muted fs-7">{{ 'MaxDependantAirTicketCount' | localize }}</div>
+                            <div class="fw-semibold">{{ grade.maxDependantAirTicketCount }}</div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-muted fs-7">{{ 'MaxHealthReimburseAmount' | localize }}</div>
+                            <div class="fw-semibold">{{ grade.maxHealthReimburseAmount }}</div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="text-muted fs-7">{{ 'NameAr' | localize }}</div>
+                            <div class="fw-semibold" dir="rtl">{{ grade.nameAr }}</div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-muted fs-7">{{ 'AutoPayAirTicket' | localize }}</div>
+                            <div class="fw-semibold">{{ (grade.autoPayAirTicket ? 'Yes' : 'No') | localize }}</div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-muted fs-7">{{ 'TicketClass' | localize }}</div>
+                            <div class="fw-semibold">{{ ticketClassName() }}</div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-muted fs-7">{{ 'MaxDependantHealthReimburseCount' | localize }}</div>
+                            <div class="fw-semibold">{{ grade.maxDependantHealthReimburseCount }}</div>
+                        </div>
+                    </div>
+                }
             </div>
         </div>
 
@@ -89,4 +153,7 @@
             </main>
         </div>
     </div>
+
+    <createOrEditEmployeeSubGroupModal #editModal (modalSave)="reload()" />
+    <copyEmployeeSubGroupModal #copyModal (modalSave)="openGrade($event)" />
 </div>

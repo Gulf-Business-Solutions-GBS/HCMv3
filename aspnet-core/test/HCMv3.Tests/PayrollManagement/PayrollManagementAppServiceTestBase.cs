@@ -2,6 +2,10 @@ using System;
 using Abp.Application.Services;
 using Abp.Domain.Uow;
 using Abp.Localization;
+using HCMv3.ManpowerPlanningManagement;
+using HCMv3.PayrollManagement;
+using HCMv3.PersonnelAdministration;
+using HCMv3.TravelManagement;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using NSubstitute;
@@ -55,6 +59,80 @@ public abstract class PayrollManagementAppServiceTestBase : AppTestBase
     /// <see cref="IUnitOfWorkManager"/> is wired here whose <c>Current.SaveChangesAsync()</c> simply flushes
     /// this test's own <see cref="Context"/> — not the real (unrelated) <c>HCMv3DbContext</c>.
     /// </summary>
+    /// <summary>
+    /// Adds a wage type with the flags the Grade tabs filter and validate on.
+    /// </summary>
+    protected WageType AddWageType(
+        string code,
+        BillingType billingType = BillingType.Earning,
+        bool includeInBasicPay = false,
+        bool includeInCalculatedPay = false,
+        bool includeInArrearPay = false,
+        bool status = true)
+    {
+        var wageType = new WageType
+        {
+            TenantId = AbpSession.TenantId ?? 1,
+            Code = code,
+            NameEn = "WT " + code,
+            NameAr = "WT " + code,
+            ShortNameEn = code,
+            ShortNameAr = code,
+            PayrollOrder = 1,
+            Status = status,
+            BillingType = billingType,
+            IncludeInBasicPay = includeInBasicPay,
+            IncludeInCalculatedPay = includeInCalculatedPay,
+            IncludeInArrearPay = includeInArrearPay
+        };
+        Context.WageTypes.Add(wageType);
+        Context.SaveChanges();
+        return wageType;
+    }
+
+    /// <summary>
+    /// Adds a Salary Profile with one Grade; returns the grade.
+    /// </summary>
+    protected EmployeeSubGroup AddGrade(string code)
+    {
+        var group = new EmployeeGroup { TenantId = AbpSession.TenantId ?? 1, Code = "G" + code, NameEn = "G " + code, NameAr = "G " + code };
+        Context.EmployeeGroups.Add(group);
+        Context.SaveChanges();
+
+        var grade = new EmployeeSubGroup { TenantId = AbpSession.TenantId ?? 1, EmployeeGroupId = group.Id, Code = code, NameEn = code, NameAr = code };
+        Context.EmployeeSubGroups.Add(grade);
+        Context.SaveChanges();
+        return grade;
+    }
+
+    /// <summary>
+    /// Grade domain service (copy grade, delete with setting tabs, in-use check) wired to this test's context.
+    /// </summary>
+    protected EmployeeSubGroupManager CreateEmployeeSubGroupManager()
+    {
+        return new EmployeeSubGroupManager(
+            FakeRepository.For<EmployeeSubGroup>(Context),
+            FakeRepository.For<EmployeeSubGroupAbsence>(Context),
+            FakeRepository.For<EmployeeSubGroupAbsenceType>(Context),
+            FakeRepository.For<EmployeeSubGroupAssetAllowance>(Context),
+            FakeRepository.For<EmployeeSubGroupBenefit>(Context),
+            FakeRepository.For<EmployeeSubGroupBenefitDetail>(Context),
+            FakeRepository.For<EmployeeSubGroupBonus>(Context),
+            FakeRepository.For<EmployeeSubGroupCommission>(Context),
+            FakeRepository.For<EmployeeSubGroupFund>(Context),
+            FakeRepository.For<EmployeeSubGroupGratuity>(Context),
+            FakeRepository.For<EmployeeSubGroupHealthReimburse>(Context),
+            FakeRepository.For<EmployeeSubGroupPayment>(Context),
+            FakeRepository.For<EmployeeSubGroupTicket>(Context),
+            FakeRepository.For<EmployeeSubGroupWageType>(Context),
+            FakeRepository.For<EmployeeOrgAssignment>(Context),
+            FakeRepository.For<Position>(Context),
+            FakeRepository.For<TravelPerDiem>(Context))
+        {
+            LocalizationManager = LocalIocManager.Resolve<ILocalizationManager>()
+        };
+    }
+
     private IUnitOfWorkManager CreateFakeUnitOfWorkManager()
     {
         var activeUnitOfWork = Substitute.For<IActiveUnitOfWork>();

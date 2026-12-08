@@ -28,5 +28,7 @@ public class EmployeeSubGroupAbsenceDto : EntityDto<int>
 
     public int? AbsenceDeductionRuleId { get; set; }
 
+    public string AbsenceDeductionRuleName { get; set; }
+
     public int MaxLimitReachNotificationInDays { get; set; }
 }

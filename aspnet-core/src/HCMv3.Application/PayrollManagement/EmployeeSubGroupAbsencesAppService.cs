@@ -42,6 +42,7 @@ public class EmployeeSubGroupAbsencesAppService : HCMv3AppServiceBase, IEmployee
         var query = _employeeSubGroupAbsenceRepository.GetAll()
             .Include(a => a.EmployeeSubGroup)
             .Include(a => a.AbsenceType)
+            .Include(a => a.AbsenceDeductionRule)
             .WhereIf(input.EmployeeSubGroupId.HasValue, a => a.EmployeeSubGroupId == input.EmployeeSubGroupId);
 
         var totalCount = await query.CountAsync();
@@ -193,6 +194,7 @@ public class EmployeeSubGroupAbsencesAppService : HCMv3AppServiceBase, IEmployee
             TotalDays = entity.TotalDays,
             MaxLimit = entity.MaxLimit,
             AbsenceDeductionRuleId = entity.AbsenceDeductionRuleId,
+            AbsenceDeductionRuleName = entity.AbsenceDeductionRule?.RuleName,
             MaxLimitReachNotificationInDays = entity.MaxLimitReachNotificationInDays
         };
     }

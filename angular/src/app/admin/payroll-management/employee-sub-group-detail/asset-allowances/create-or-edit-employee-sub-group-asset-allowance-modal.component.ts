@@ -3,7 +3,8 @@ import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     CreateOrEditEmployeeSubGroupAssetAllowanceDto,
     EmployeeSubGroupAssetAllowancesServiceProxy,
-    GetAllWageTypesInput,
+    GetWageTypeLookupInput,
+    WageTypeLookupPurpose,
     WageTypeDto,
     WageTypesServiceProxy,
 } from '@shared/service-proxies/service-proxies';
@@ -37,9 +38,7 @@ export class CreateOrEditEmployeeSubGroupAssetAllowanceModalComponent extends Ap
         this.active.set(true);
 
         this._wageTypesService
-            .getAll(
-                new GetAllWageTypesInput({ maxResultCount: 1000, skipCount: 0, sorting: undefined, filter: undefined })
-            )
+            .getLookup(new GetWageTypeLookupInput({ purpose: WageTypeLookupPurpose.SubGroupAssetAllowance }))
             .subscribe((result) => this.wageTypes.set(result.items));
 
         if (!id) {

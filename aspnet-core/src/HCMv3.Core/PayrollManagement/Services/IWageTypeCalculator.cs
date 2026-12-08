@@ -25,8 +25,8 @@ namespace HCMv3.PayrollManagement.Services;
 /// this interface actually resolves from the container. Keep it green.</para>
 ///
 /// <para><b>Gating is the dispatcher's job, not yours.</b> The two legacy helpers
-/// <c>EmployeeCalculatedPayService.IsOnHold</c> (legacy line 1160) and
-/// <c>EmployeeCalculatedPayService.AllowToCalculate</c> (legacy line 1164), plus legacy's
+/// <c>EmployeeCalculatedPayService.IsOnHold</c> (legacy line 1160) -- skipped for the codes and master-data
+/// rules legacy gates by their own hold flag only (see <c>WageTypeCalculatorResolver</c>), plus legacy's
 /// <c>Program.Allow_CalcWageType</c> wage-type-exception check (legacy <c>Program.cs</c> line 2752) and the
 /// <c>IsNotReturnFromLeave</c> gate (legacy line 35), are all applied ONCE by
 /// <see cref="IWageTypeCalculatorResolver"/> before <see cref="CalculateAsync"/> is called. Do not re-implement
@@ -86,9 +86,10 @@ public interface IWageTypeCalculator : IDomainService
 /// wage type except <c>BillingType.Provision</c> ones and 9000 Net Pay.</description></item>
 /// <item><description><c>EmployeeCalculatedPayService.IsOnHold</c> (legacy line 1160): skip Earning wage types
 /// when all earnings are on hold, and Deduction wage types when all deductions are on hold.</description></item>
-/// <item><description><c>EmployeeCalculatedPayService.AllowToCalculate</c> (legacy line 1164): skip when the
-/// employee has an un-revoked separation whose <c>LastDayInService</c> month-end is before the period being
-/// calculated.</description></item>
+/// <item><description>NOT a dispatcher gate: <c>EmployeeCalculatedPayService.AllowToCalculate</c> (legacy line
+/// 1164) has one live caller, social security on an End Of Service off-cycle (legacy lines 3025-3030), so it is
+/// applied there only -- see <c>SocialSecurityDeductionCalculatorBase</c> and
+/// <c>EmployeeServiceEndGate</c>.</description></item>
 /// </list>
 /// </summary>
 public interface IWageTypeCalculatorResolver : IDomainService

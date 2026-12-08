@@ -5,6 +5,7 @@ using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Domain.Repositories;
 using Abp.Linq.Extensions;
+using Abp.UI;
 using HCMv3.Authorization;
 using HCMv3.PayrollManagement.Dto;
 using Microsoft.AspNetCore.Mvc;
@@ -15,21 +16,22 @@ namespace HCMv3.PayrollManagement;
 /// <summary>
 /// Application service for the fixed pay-component wage type entry of an <see cref="EmployeeSubGroup"/>
 /// (ported from legacy XAF EmployeeSubGroupPayment business object), listed separately and linked back via
-/// <see cref="EmployeeSubGroupPayment.EmployeeSubGroupId"/>. <c>WageTypeId</c> is a nullable FK to the
-/// not-yet-ported <c>WageType</c> lookup (a later wave). DELIBERATE SIMPLIFICATION: the legacy duplicate
-/// WageType check and the cross-field rule validating
-/// <c>WageType.IncludeInCalculatedPay</c>/<c>IncludeInBasicPay</c> against <see cref="PayInterval"/> are not
-/// ported -- WageType does not exist yet this wave, so only basic required-field validation applies (per the
-/// design brief for this entity).
+/// <see cref="EmployeeSubGroupPayment.EmployeeSubGroupId"/>. Save applies the legacy <c>PerformValidation</c>
+/// rules: wage type required, amount not zero, one entry per wage type per grade, and End-of-Service/Yearly
+/// payments need an IncludeInCalculatedPay wage type while all other intervals need IncludeInBasicPay.
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_PayrollManagement_EmployeeSubGroupPayments)]
 public class EmployeeSubGroupPaymentsAppService : HCMv3AppServiceBase, IEmployeeSubGroupPaymentsAppService
 {
     private readonly IRepository<EmployeeSubGroupPayment> _employeeSubGroupPaymentRepository;
+    private readonly IRepository<WageType> _wageTypeRepository;
 
-    public EmployeeSubGroupPaymentsAppService(IRepository<EmployeeSubGroupPayment> employeeSubGroupPaymentRepository)
+    public EmployeeSubGroupPaymentsAppService(
+        IRepository<EmployeeSubGroupPayment> employeeSubGroupPaymentRepository,
+        IRepository<WageType> wageTypeRepository)
     {
         _employeeSubGroupPaymentRepository = employeeSubGroupPaymentRepository;
+        _wageTypeRepository = wageTypeRepository;
     }
 
     [HttpPost]
@@ -48,9 +50,16 @@ public class EmployeeSubGroupPaymentsAppService : HCMv3AppServiceBase, IEmployee
             .PageBy(input)
             .ToListAsync();
 
+        var wageTypeNames = await WageTypeNameLookup.GetNamesAsync(_wageTypeRepository, items.Select(p => p.WageTypeId));
+
         return new PagedResultDto<EmployeeSubGroupPaymentDto>(
             totalCount,
-            items.Select(ToDto).ToList());
+            items.Select(p =>
+            {
+                var dto = ToDto(p);
+                dto.WageTypeName = WageTypeNameLookup.NameOf(wageTypeNames, p.WageTypeId);
+                return dto;
+            }).ToList());
     }
 
     public async Task<GetEmployeeSubGroupPaymentForEditOutput> GetEmployeeSubGroupPaymentForEdit(EntityDto input)
@@ -87,6 +96,8 @@ public class EmployeeSubGroupPaymentsAppService : HCMv3AppServiceBase, IEmployee
         var entity = MapToEntity(input, new EmployeeSubGroupPayment());
         entity.TenantId = AbpSession.TenantId ?? 0;
 
+        await ValidateAsync(entity);
+
         await _employeeSubGroupPaymentRepository.InsertAsync(entity);
     }
 
@@ -96,7 +107,52 @@ public class EmployeeSubGroupPaymentsAppService : HCMv3AppServiceBase, IEmployee
         var entity = await _employeeSubGroupPaymentRepository.GetAsync(input.Id.Value);
         entity = MapToEntity(input, entity);
 
+        await ValidateAsync(entity);
+
         await _employeeSubGroupPaymentRepository.UpdateAsync(entity);
+    }
+
+    /// <summary>
+    /// Legacy <c>EmployeeSubGroupPayment.PerformValidation</c> parity.
+    /// </summary>
+    private async Task ValidateAsync(EmployeeSubGroupPayment entity)
+    {
+        if (!entity.WageTypeId.HasValue)
+        {
+            throw new UserFriendlyException(L("RequiredField", L("WageType")));
+        }
+
+        if (entity.Amount == 0)
+        {
+            throw new UserFriendlyException(L("AmountCannotBeZero"));
+        }
+
+        var duplicate = await _employeeSubGroupPaymentRepository.GetAll()
+            .AnyAsync(p => p.Id != entity.Id &&
+                           p.EmployeeSubGroupId == entity.EmployeeSubGroupId &&
+                           p.WageTypeId == entity.WageTypeId);
+        if (duplicate)
+        {
+            throw new UserFriendlyException(L("WageTypeAlreadyExists"));
+        }
+
+        var wageType = await _wageTypeRepository.FirstOrDefaultAsync(entity.WageTypeId.Value);
+        if (wageType == null)
+        {
+            throw new UserFriendlyException(L("RequiredField", L("WageType")));
+        }
+
+        var isCalculatedPayInterval = entity.PayInterval == PayInterval.EndOfService ||
+                                      entity.PayInterval == PayInterval.Yearly;
+        if (isCalculatedPayInterval && !wageType.IncludeInCalculatedPay)
+        {
+            throw new UserFriendlyException(L("SubGroupPaymentWageTypeMustBeIncludeInCalculatedPay"));
+        }
+
+        if (!isCalculatedPayInterval && !wageType.IncludeInBasicPay)
+        {
+            throw new UserFriendlyException(L("SubGroupPaymentWageTypeMustBeIncludeInBasicPay"));
+        }
     }
 
     private static EmployeeSubGroupPayment MapToEntity(CreateOrEditEmployeeSubGroupPaymentDto input, EmployeeSubGroupPayment entity)

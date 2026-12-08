@@ -23,10 +23,9 @@ namespace HCMv3.PayrollManagement.Services;
 /// <para><b>NO rounding</b> is applied by legacy here -- the raw <c>total / 12</c> lands on both Rate and
 /// Amount, and the register-wide <see cref="IPayrollRoundingService"/> pass handles precision later.</para>
 ///
-/// <para><b>GATE DIVERGENCE (report item).</b> Legacy's 27 branch does NOT call <c>IsOnHold</c> -- the call is
-/// commented out at legacy lines 853-856. This port's <see cref="IWageTypeCalculatorResolver"/> applies the
-/// IsOnHold gate to every wage type, so 27 is now skipped when all earnings are on hold. Same applies to 29
-/// and 31.</para>
+/// <para><b>Hold gate.</b> Legacy's 27 branch does NOT call <c>IsOnHold</c> -- the call is commented out at
+/// legacy lines 853-856 -- so <see cref="IWageTypeCalculatorResolver"/> exempts 27 (and 29, 31) from the
+/// all-earnings/all-deductions hold.</para>
 ///
 /// <para><b>PORT GAP.</b> Requires <see cref="IEmployeeSubGroupResolver"/>, which currently throws.</para>
 /// </summary>

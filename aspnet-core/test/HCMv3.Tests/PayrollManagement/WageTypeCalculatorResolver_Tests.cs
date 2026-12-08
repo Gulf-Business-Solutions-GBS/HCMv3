@@ -401,21 +401,13 @@ public class WageTypeCalculatorResolver_Tests
 
     #endregion
 
-    #region << Gate 4: AllowToCalculate -- separation / rejoin (legacy lines 1164-1197) >>
+    #region << No AllowToCalculate gate in the dispatcher (legacy's only caller is GetSocialSecurityDed) >>
 
     [Fact]
-    public async Task Gate_AllowToCalculate_Should_Allow_When_There_Is_No_Separation()
+    public async Task Should_Still_Dispatch_For_An_Employee_Separated_Before_The_Pay_Date()
     {
-        var calculator = new RecordingWageTypeCalculator("1006");
-        var resolver = BuildResolver(new IWageTypeCalculator[] { calculator });
-
-        (await resolver.TryCalculateAsync(Context(Wage(1, "1006")))).ShouldBeTrue();
-    }
-
-    [Fact]
-    public async Task Gate_AllowToCalculate_Should_Skip_When_The_Separation_Month_Ended_Before_The_Pay_Date()
-    {
-        // Separated in February; calculating March -> nothing to pay.
+        // Legacy AllowToCalculate (lines 1164-1197) has ONE live caller, GetSocialSecurityDed (lines 3025-3030),
+        // on End Of Service off-cycles only. It is not a dispatcher gate; see EmployeeServiceEndGate_Tests.
         var calculator = new RecordingWageTypeCalculator("1006");
         var resolver = BuildResolver(
             new IWageTypeCalculator[] { calculator },
@@ -426,163 +418,114 @@ public class WageTypeCalculatorResolver_Tests
                     Id = 1, TenantId = 1, EmployeeId = EmployeeId,
                     LastDayInService = new DateTime(2025, 2, 10)
                 }
-            });
-
-        (await resolver.TryCalculateAsync(Context(Wage(1, "1006")))).ShouldBeFalse();
-        calculator.CallCount.ShouldBe(0);
-    }
-
-    [Fact]
-    public async Task Gate_AllowToCalculate_Should_Allow_Within_The_Separation_Month()
-    {
-        // Legacy compares the MONTH END of LastDayInService, so a mid-March leaver is still paid for March.
-        var calculator = new RecordingWageTypeCalculator("1006");
-        var resolver = BuildResolver(
-            new IWageTypeCalculator[] { calculator },
-            separations: new[]
-            {
-                new EmployeeSeparation
-                {
-                    Id = 1, TenantId = 1, EmployeeId = EmployeeId,
-                    LastDayInService = new DateTime(2025, 3, 10)
-                }
-            });
-
-        (await resolver.TryCalculateAsync(Context(Wage(1, "1006")))).ShouldBeTrue();
-    }
-
-    [Fact]
-    public async Task Gate_AllowToCalculate_Should_Ignore_A_Revoked_Separation()
-    {
-        var calculator = new RecordingWageTypeCalculator("1006");
-        var resolver = BuildResolver(
-            new IWageTypeCalculator[] { calculator },
-            separations: new[]
-            {
-                new EmployeeSeparation
-                {
-                    Id = 1, TenantId = 1, EmployeeId = EmployeeId,
-                    LastDayInService = new DateTime(2025, 2, 10),
-                    RevokeDate = new DateTime(2025, 2, 20)
-                }
-            });
-
-        (await resolver.TryCalculateAsync(Context(Wage(1, "1006")))).ShouldBeTrue();
-    }
-
-    [Fact]
-    public async Task Gate_AllowToCalculate_Should_Ignore_Another_Employees_Separation()
-    {
-        var calculator = new RecordingWageTypeCalculator("1006");
-        var resolver = BuildResolver(
-            new IWageTypeCalculator[] { calculator },
-            separations: new[]
-            {
-                new EmployeeSeparation
-                {
-                    Id = 1, TenantId = 1, EmployeeId = EmployeeId + 1,
-                    LastDayInService = new DateTime(2025, 2, 10)
-                }
-            });
-
-        (await resolver.TryCalculateAsync(Context(Wage(1, "1006")))).ShouldBeTrue();
-    }
-
-    [Fact]
-    public async Task Gate_AllowToCalculate_Should_Allow_A_Rejoiner_Whose_Old_Separation_Predates_The_Rejoin()
-    {
-        // PROPERTY RENAME under test: legacy reads EmployeeRejoin.StartDate; this port's entity calls the
-        // same field RejoinDate. With a rejoin present, only separations on/after the rejoin date count --
-        // the pre-rejoin separation must be ignored, otherwise a rejoined employee is never paid again.
-        var calculator = new RecordingWageTypeCalculator("1006");
-        var resolver = BuildResolver(
-            new IWageTypeCalculator[] { calculator },
-            separations: new[]
-            {
-                new EmployeeSeparation
-                {
-                    Id = 1, TenantId = 1, EmployeeId = EmployeeId,
-                    LastDayInService = new DateTime(2024, 6, 30)
-                }
-            },
-            rejoins: new[]
-            {
-                new EmployeeRejoin { Id = 1, TenantId = 1, EmployeeId = EmployeeId, RejoinDate = new DateTime(2025, 1, 1) }
             });
 
         (await resolver.TryCalculateAsync(Context(Wage(1, "1006")))).ShouldBeTrue();
         calculator.CallCount.ShouldBe(1);
     }
 
-    [Fact]
-    public async Task Gate_AllowToCalculate_Should_Skip_A_Rejoiner_Who_Separated_Again_In_An_Earlier_Month()
-    {
-        var calculator = new RecordingWageTypeCalculator("1006");
-        var resolver = BuildResolver(
-            new IWageTypeCalculator[] { calculator },
-            separations: new[]
-            {
-                new EmployeeSeparation
-                {
-                    Id = 1, TenantId = 1, EmployeeId = EmployeeId,
-                    LastDayInService = new DateTime(2025, 2, 10)
-                }
-            },
-            rejoins: new[]
-            {
-                new EmployeeRejoin { Id = 1, TenantId = 1, EmployeeId = EmployeeId, RejoinDate = new DateTime(2025, 1, 1) }
-            });
+    #endregion
 
-        (await resolver.TryCalculateAsync(Context(Wage(1, "1006")))).ShouldBeFalse();
+    #region << Generic hold applies only where legacy calls IsOnHold (ECPS lines 44-1148) >>
+
+    private static IWageTypeCalculator Uninitialized<TCalculator>() where TCalculator : IWageTypeCalculator
+    {
+        // Only the TYPE matters to IsSubjectToGenericHold; constructing the real graph is not needed.
+        return (IWageTypeCalculator)System.Runtime.CompilerServices.RuntimeHelpers
+            .GetUninitializedObject(typeof(TCalculator));
+    }
+
+    [Theory]
+    [InlineData("1010")]
+    [InlineData("27")]
+    [InlineData("29")]
+    [InlineData("31")]
+    [InlineData("9000")]
+    public async Task Should_Not_Apply_The_All_Earnings_Hold_To_Codes_Legacy_Does_Not_Hold(string code)
+    {
+        // 1010 tests onHold_IndemnityPay instead (line 177); 27/29/31 have IsOnHold commented out
+        // (lines 853, 899, 945); 9000 has no hold test (lines 1058-1148).
+        var calculator = new RecordingWageTypeCalculator(code);
+        var resolver = BuildResolver(new IWageTypeCalculator[] { calculator });
+
+        var context = Context(Wage(1, code), onHold: new PayrollOnHoldFlags { AllEarnings = true });
+
+        (await resolver.TryCalculateAsync(context)).ShouldBeTrue();
+        calculator.CallCount.ShouldBe(1);
+    }
+
+    [Theory]
+    [InlineData("1")]
+    [InlineData("3")]
+    [InlineData("11")]
+    [InlineData("13")]
+    [InlineData("23")]
+    [InlineData("2000")]
+    [InlineData("2007")]
+    [InlineData("2010")]
+    public async Task Should_Apply_The_All_Deductions_Hold_To_Held_Deduction_Codes(string code)
+    {
+        var calculator = new RecordingWageTypeCalculator(code);
+        var resolver = BuildResolver(new IWageTypeCalculator[] { calculator });
+
+        var context = Context(Wage(1, code, BillingType.Deduction), onHold: new PayrollOnHoldFlags { AllDeductions = true });
+
+        (await resolver.TryCalculateAsync(context)).ShouldBeFalse();
+        calculator.CallCount.ShouldBe(0);
+    }
+
+    [Theory]
+    [InlineData("5")]
+    [InlineData("7")]
+    [InlineData("9")]
+    [InlineData("25")]
+    [InlineData("33")]
+    [InlineData("35")]
+    [InlineData("1006")]
+    public async Task Should_Apply_The_All_Earnings_Hold_To_Held_Earning_Codes(string code)
+    {
+        var calculator = new RecordingWageTypeCalculator(code);
+        var resolver = BuildResolver(new IWageTypeCalculator[] { calculator });
+
+        var context = Context(Wage(1, code), onHold: new PayrollOnHoldFlags { AllEarnings = true });
+
+        (await resolver.TryCalculateAsync(context)).ShouldBeFalse();
+        calculator.CallCount.ShouldBe(0);
     }
 
     [Fact]
-    public async Task Gate_AllowToCalculate_Should_Ignore_A_Rejoin_Dated_After_The_Pay_Date()
+    public void Should_Subject_Travel_Per_Diem_To_The_Generic_Hold()
     {
-        // A future rejoin must not rescue an employee separated before the period being calculated.
-        var calculator = new RecordingWageTypeCalculator("1006");
-        var resolver = BuildResolver(
-            new IWageTypeCalculator[] { calculator },
-            separations: new[]
-            {
-                new EmployeeSeparation
-                {
-                    Id = 1, TenantId = 1, EmployeeId = EmployeeId,
-                    LastDayInService = new DateTime(2025, 1, 15)
-                }
-            },
-            rejoins: new[]
-            {
-                new EmployeeRejoin { Id = 1, TenantId = 1, EmployeeId = EmployeeId, RejoinDate = new DateTime(2025, 6, 1) }
-            });
-
-        (await resolver.TryCalculateAsync(Context(Wage(1, "1006")))).ShouldBeFalse();
+        // Legacy line 122.
+        WageTypeCalculatorResolver.IsSubjectToGenericHold(Uninitialized<TravelPerDiemPayWageTypeCalculator>()).ShouldBeTrue();
     }
 
     [Fact]
-    public async Task Gate_AllowToCalculate_Should_Ignore_Sentinel_Rejoin_Dates()
+    public void Should_Subject_Violation_Deduction_To_The_Generic_Hold()
     {
-        // Legacy line 1172 guards against the SqlDateTime minimum (1753-01-01); this port also treats
-        // default(DateTime) as "unset". Neither may be treated as a real rejoin.
-        var calculator = new RecordingWageTypeCalculator("1006");
-        var resolver = BuildResolver(
-            new IWageTypeCalculator[] { calculator },
-            separations: new[]
-            {
-                new EmployeeSeparation
-                {
-                    Id = 1, TenantId = 1, EmployeeId = EmployeeId,
-                    LastDayInService = new DateTime(2025, 2, 10)
-                }
-            },
-            rejoins: new[]
-            {
-                new EmployeeRejoin { Id = 1, TenantId = 1, EmployeeId = EmployeeId, RejoinDate = new DateTime(1753, 1, 1) },
-                new EmployeeRejoin { Id = 2, TenantId = 1, EmployeeId = EmployeeId, RejoinDate = default(DateTime) }
-            });
+        // Legacy line 48.
+        WageTypeCalculatorResolver.IsSubjectToGenericHold(Uninitialized<ViolationDeductionWageTypeCalculator>()).ShouldBeTrue();
+    }
 
-        // The sentinels are discarded, so the "no rejoin" arm runs and the February separation blocks March.
-        (await resolver.TryCalculateAsync(Context(Wage(1, "1006")))).ShouldBeFalse();
+    [Fact]
+    public void Should_Not_Subject_Air_Ticket_Pay_To_The_Generic_Hold()
+    {
+        // Legacy line 62: onHold_AirTicketPay only, applied by the calculator itself.
+        WageTypeCalculatorResolver.IsSubjectToGenericHold(Uninitialized<AirTicketPayWageTypeCalculator>()).ShouldBeFalse();
+    }
+
+    [Fact]
+    public void Should_Not_Subject_Loan_Recovery_To_The_Generic_Hold()
+    {
+        // Legacy line 76: onHold_LoanDeduction only, applied by the calculator itself.
+        WageTypeCalculatorResolver.IsSubjectToGenericHold(Uninitialized<LoanRecoveryDeductionWageTypeCalculator>()).ShouldBeFalse();
+    }
+
+    [Fact]
+    public void Should_Not_Subject_Indemnity_Pay_1010_To_The_Generic_Hold()
+    {
+        // Legacy line 177: onHold_IndemnityPay only, applied by IndemnityPayWageTypeCalculator itself.
+        WageTypeCalculatorResolver.IsSubjectToGenericHold(Uninitialized<IndemnityPayWageTypeCalculator>()).ShouldBeFalse();
     }
 
     #endregion
@@ -689,7 +632,10 @@ public class WageTypeCalculatorResolver_Tests
         byCode.CallCount.ShouldBe(1);
     }
 
-    /// <summary>The four dispatcher gates apply to master-data claimants too, not just to by-code rules.</summary>
+    /// <summary>
+    /// The dispatcher gates apply to master-data claimants too, generic hold included (legacy lines 48 and 122:
+    /// Violation Deduction and Travel Per Diem call IsOnHold). Only Air Ticket Pay and Loan Recovery opt out.
+    /// </summary>
     [Fact]
     public async Task Gates_Should_Apply_To_MasterData_Claimants()
     {

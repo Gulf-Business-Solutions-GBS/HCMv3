@@ -51,12 +51,13 @@
                                     name="NameEn"
                                     [ngModel]="record().nameEn"
                                     (ngModelChange)="updateField('nameEn', $event)"
+                                    (blur)="mirrorNameAr()"
                                     required
                                     maxlength="200" />
                                 <validation-messages [formCtrl]="nameEnInput" />
                             </div>
                             <div class="col-md-4 mb-5">
-                                <label class="form-label required" for="EmployeeGroup_NameAr">{{ 'NameAr' | localize }}</label>
+                                <label class="form-label" for="EmployeeGroup_NameAr">{{ 'NameAr' | localize }}</label>
                                 <input
                                     id="EmployeeGroup_NameAr"
                                     #nameArInput="ngModel"
@@ -66,7 +67,6 @@
                                     dir="rtl"
                                     [ngModel]="record().nameAr"
                                     (ngModelChange)="updateField('nameAr', $event)"
-                                    required
                                     maxlength="200" />
                                 <validation-messages [formCtrl]="nameArInput" />
                             </div>

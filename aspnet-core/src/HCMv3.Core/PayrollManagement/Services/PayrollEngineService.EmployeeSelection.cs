@@ -25,7 +25,10 @@ public partial class PayrollEngineService
     {
         if (!settings.EnableTimeEngineAutorun)
         {
-            return await GetEmployeeListLegacyAsync(input.PayrollAreaName, input.EmployeeCodes, payInDate);
+            // A LIVE run: legacy Program.GetEmployeeList (lines 5456-5464) filters named employees to the
+            // active or still-separating ones. The simulation call site passes false -- see that method.
+            return await GetEmployeeListLegacyAsync(
+                input.PayrollAreaName, input.EmployeeCodes, payInDate, filterNamedEmployeesByStatus: true);
         }
 
         if (input.PayrollRunType == PayrollRunType.Regular)
@@ -42,14 +45,22 @@ public partial class PayrollEngineService
     /// <item><description>When the payroll area is BLANK legacy returns the seed list
     /// <c>Employee.Where(x =&gt; x.Code == "")</c> -- i.e. effectively EMPTY -- regardless of the employee
     /// codes. Preserved: a run with no payroll area processes nobody.</description></item>
-    /// <item><description>When an employee-code list IS supplied, legacy drops the payroll-area, the
-    /// date-window and the <c>Status == Active</c> filters entirely (line 5364) so that a named, exited
-    /// employee can still be run. Preserved.</description></item>
+    /// <item><description>When an employee-code list IS supplied, legacy drops the payroll-area and the
+    /// date-window filters (lines 5456-5464). On a LIVE run it keeps a status filter: the employee must be
+    /// <c>Active</c> OR have a non-revoked separation whose <c>LastDayInService</c> falls on or after the 1st of
+    /// the pay-in month (<c>payrollMonthStart</c>, line 5439) -- so an employee leaving this month can still be
+    /// run by name, but one who left earlier cannot. A SIMULATION run (<c>SimulationPayrollHelper.GetEmployeeList</c>
+    /// lines 4500-4505) has NO such filter on the named branch; <paramref name="filterNamedEmployeesByStatus"/>
+    /// selects which.</description></item>
     /// <item><description>The no-code branch orders by <c>Employee.Code</c> (line 5359), while the autorun
     /// branches order by <c>Employee.Oid</c> (lines 436/532). That inconsistency is legacy's.</description></item>
     /// </list>
     /// </summary>
-    private Task<List<Employee>> GetEmployeeListLegacyAsync(string payrollAreaName, string employeeCodes, DateTime dayDate)
+    private Task<List<Employee>> GetEmployeeListLegacyAsync(
+        string payrollAreaName,
+        string employeeCodes,
+        DateTime dayDate,
+        bool filterNamedEmployeesByStatus = false)
     {
         if (string.IsNullOrWhiteSpace(payrollAreaName))
         {
@@ -59,10 +70,22 @@ public partial class PayrollEngineService
         if (!string.IsNullOrWhiteSpace(employeeCodes))
         {
             var codes = SplitEmployeeCodes(employeeCodes);
-            return Task.FromResult(_employeeRepository.GetAll()
-                .Where(r => codes.Contains(r.Code))
-                .Distinct()
-                .ToList());
+            var named = _employeeRepository.GetAll().Where(r => codes.Contains(r.Code));
+
+            if (filterNamedEmployeesByStatus)
+            {
+                // Legacy Program.cs line 5439 and 5459-5462:
+                //   r.Status == Active || r.Separation.Any(s => s.RevokeDate == null && s.LastDayInService >= payrollMonthStart)
+                var payrollMonthStart = new DateTime(dayDate.Year, dayDate.Month, 1);
+                var separations = _employeeSeparationRepository.GetAll();
+
+                named = named.Where(r => r.Status == EmployeeStatus.Active
+                                         || separations.Any(s => s.EmployeeId == r.Id
+                                                                 && s.RevokeDate == null
+                                                                 && s.LastDayInService >= payrollMonthStart));
+            }
+
+            return Task.FromResult(named.Distinct().ToList());
         }
 
         return GetActiveEmployeesInPayrollAreaAsync(payrollAreaName, dayDate, orderByCode: true);
@@ -133,12 +156,18 @@ public partial class PayrollEngineService
         {
             // Legacy lines 494-504. NOTE legacy does NOT apply Status == Active here (an exiting employee is
             // typically already inactive). Preserved.
-            candidateIds.AddRange(_employeeFnFPaymentRepository.GetAll()
+            var fnfEmployeeIds = _employeeFnFPaymentRepository.GetAll()
                 .Where(r => r.CompensationDate >= payStartDate
                             && r.CompensationDate <= payEndDate
                             && employeeIdsInArea.Contains(r.EmployeeId))
                 .Select(r => r.EmployeeId)
-                .ToList());
+                .Distinct()
+                .ToList();
+
+            // Legacy lines 505-506: only employees whose separation is still CURRENT -- not revoked, and not
+            // superseded by a later rejoin (EmployeeSeparation.GetEmployeeOidsWithCurrentSeparation).
+            var eligibleIds = GetEmployeeIdsWithCurrentSeparation(fnfEmployeeIds);
+            candidateIds.AddRange(fnfEmployeeIds.Where(id => eligibleIds.Contains(id)));
         }
         else if (input.OffCycleReason == PayrollOffCycleReasons.LeaveEncashment)
         {
@@ -162,6 +191,56 @@ public partial class PayrollEngineService
         }
 
         return employees.OrderBy(r => r.Id).ToList();
+    }
+
+    /// <summary>
+    /// Rejoin records, for <see cref="GetEmployeeIdsWithCurrentSeparation"/>. PROPERTY-injected (ABP's container
+    /// fills public settable properties) rather than a constructor parameter, so the many tests that build this
+    /// service by hand keep compiling. When it is not set, no rejoin is seen and every non-revoked separation
+    /// counts as current.
+    /// </summary>
+    public Abp.Domain.Repositories.IRepository<EmployeeRejoin> EmployeeRejoinRepository { get; set; }
+
+    /// <summary>
+    /// Legacy <c>HCM10.Module EmployeeSeparation.GetEmployeeOidsWithCurrentSeparation</c> (lines 730-758): of
+    /// <paramref name="employeeIds"/>, those with a NON-REVOKED separation that is not superseded by a rejoin --
+    /// i.e. with no rejoin at all, or whose latest rejoin starts on or before that separation's
+    /// <c>SubmissionDate</c>. Legacy's <c>EmployeeRejoin.StartDate</c> is this port's
+    /// <see cref="EmployeeRejoin.RejoinDate"/>.
+    /// </summary>
+    private HashSet<int> GetEmployeeIdsWithCurrentSeparation(List<int> employeeIds)
+    {
+        if (employeeIds.Count == 0)
+        {
+            return new HashSet<int>();
+        }
+
+        var separations = _employeeSeparationRepository.GetAll()
+            .Where(r => employeeIds.Contains(r.EmployeeId) && r.RevokeDate == null)
+            .Select(r => new { r.EmployeeId, r.SubmissionDate })
+            .ToList();
+
+        if (separations.Count == 0)
+        {
+            return new HashSet<int>();
+        }
+
+        var separatedIds = separations.Select(r => r.EmployeeId).Distinct().ToList();
+
+        var latestRejoinByEmployee = EmployeeRejoinRepository == null
+            ? new Dictionary<int, DateTime>()
+            : EmployeeRejoinRepository.GetAll()
+                .Where(r => separatedIds.Contains(r.EmployeeId))
+                .Select(r => new { r.EmployeeId, r.RejoinDate })
+                .ToList()
+                .GroupBy(r => r.EmployeeId)
+                .ToDictionary(g => g.Key, g => g.Max(r => r.RejoinDate));
+
+        // Legacy lines 754-757.
+        return new HashSet<int>(separations
+            .Where(r => !latestRejoinByEmployee.TryGetValue(r.EmployeeId, out var rejoinDate)
+                        || rejoinDate <= r.SubmissionDate)
+            .Select(r => r.EmployeeId));
     }
 
     /// <summary>
@@ -207,6 +286,140 @@ public partial class PayrollEngineService
         return orderByCode
             ? query.OrderBy(r => r.Code).ToList()
             : query.OrderBy(r => r.Id).ToList();
+    }
+
+    /// <summary>
+    /// Legacy <c>CreateSalaryRegister</c>'s "Check if Employee Not in profile, Not in payroll area, not active"
+    /// region (Program.cs lines 1492-1576). For each requested code that is NOT in the selected list, one FAILED
+    /// <see cref="PayrollLog"/> row (<c>NoOfEmployee = 0</c>, legacy line 1567) explaining why -- written to the
+    /// same places as a per-employee failure (PayrollLog, the run's progress grid, the in-memory result) so it
+    /// shows on the run screen.
+    ///
+    /// <para>One deviation, for consistency with this port's selection: legacy splits the codes WITHOUT trimming
+    /// (line 1497) while its own selection used the same untrimmed codes; this port's selection trims
+    /// (<see cref="SplitEmployeeCodes"/>), so the codes are compared trimmed here too -- otherwise an employee who
+    /// WAS processed from "E1, E2" would be reported as not found.</para>
+    /// </summary>
+    private async Task LogUnprocessedEmployeeCodesAsync(
+        PayrollEngineRunInput input,
+        List<Employee> selectedEmployees,
+        EmployeeLoopState loop,
+        PayrollEngineRunResult result)
+    {
+        if (string.IsNullOrWhiteSpace(input.EmployeeCodes))
+        {
+            return;
+        }
+
+        // Legacy lines 1498-1499: compared against the SELECTED list, not the processed one.
+        var selectedCodes = selectedEmployees.Select(r => r.Code).ToList();
+        var notInList = SplitEmployeeCodes(input.EmployeeCodes).Where(code => !selectedCodes.Contains(code)).ToList();
+
+        if (!notInList.Any())
+        {
+            return;
+        }
+
+        // Not legacy (it had no progress grid): grow the run's total so its counters stay consistent with the
+        // extra failed rows recorded below.
+        await ProgressWriter.SetTotalEmployeesAsync(loop.EngineRunId, selectedEmployees.Count + notInList.Count);
+
+        foreach (var code in notInList)
+        {
+            var startedAt = Abp.Timing.Clock.Now;
+            var stopwatch = System.Diagnostics.Stopwatch.StartNew();
+
+            // Legacy line 1507.
+            var employee = _employeeRepository.GetAll().FirstOrDefault(r => r.Code == code);
+            var message = await DescribeUnprocessedEmployeeCodeAsync(input, code, employee, loop.PayInDate);
+
+            stopwatch.Stop();
+
+            // Legacy lines 1562-1570: failed status, NoOfEmployee = 0.
+            await AddPayrollLogAsync(employee?.Id, loop.PayInDate, message, 1, 0);
+
+            loop.SequenceNo = loop.SequenceNo + 1;
+            await ProgressWriter.RecordEmployeeAsync(new HCMv3.EngineRuns.Services.EngineRunEmployeeProgress
+            {
+                EngineRunId = loop.EngineRunId,
+                SequenceNo = loop.SequenceNo,
+                EmployeeId = employee?.Id,
+                EmployeeCode = code,
+                EmployeeName = employee?.FullNameEn,
+                Succeeded = false,
+                Message = message,
+                StartedAt = startedAt,
+                CompletedAt = Abp.Timing.Clock.Now,
+                ElapsedMilliseconds = (int)Math.Min(stopwatch.ElapsedMilliseconds, int.MaxValue)
+            });
+
+            result.EmployeeResults.Add(new PayrollEmployeeRunResult
+            {
+                EmployeeId = employee?.Id ?? 0,
+                EmployeeCode = code,
+                Succeeded = false,
+                Message = message
+            });
+        }
+    }
+
+    /// <summary>The message decision tree of legacy Program.cs lines 1505-1559, verbatim.</summary>
+    private async Task<string> DescribeUnprocessedEmployeeCodeAsync(
+        PayrollEngineRunInput input,
+        string code,
+        Employee employee,
+        DateTime payInDate)
+    {
+        // Legacy lines 1508-1511.
+        if (employee == null)
+        {
+            return "Employee code : '" + code + "' not found in employee profile.";
+        }
+
+        // Legacy lines 1515-1517: the org assignment covering payInDate that carries a payroll area. This port
+        // reads the payroll area through IEmployeePayrollAreaResolver (see GetActiveEmployeesInPayrollAreaAsync).
+        var payrollArea = await _payrollAreaResolver.GetEmployeePayrollAreaAsync(employee.Id, payInDate);
+
+        // Legacy lines 1519-1522.
+        if (payrollArea == null)
+        {
+            return "Employee is not in any payroll area. Check OrgAssignment in employee profile.";
+        }
+
+        // Legacy lines 1526-1529.
+        if (payrollArea.Name != input.PayrollAreaName)
+        {
+            return "Employee is in payroll area : " + payrollArea.Name + " .Please select correct payroll area.";
+        }
+
+        var isEndOfServiceOffCycle = input.PayrollRunType == PayrollRunType.OffCycle
+                                     && input.OffCycleReason == PayrollOffCycleReasons.EndOfService;
+
+        // Legacy lines 1533-1546: Regular, or OffCycle that is not End Of Service.
+        if (input.PayrollRunType == PayrollRunType.Regular
+            || (input.PayrollRunType == PayrollRunType.OffCycle && !isEndOfServiceOffCycle))
+        {
+            if (employee.Status == EmployeeStatus.Inactive)
+            {
+                return "Employee is inactive.";
+            }
+
+            if (employee.Status == EmployeeStatus.Active && input.PayrollRunType == PayrollRunType.OffCycle)
+            {
+                return "Off Cycle transaction not found for : '" + input.OffCycleReason + "' for selected period.";
+            }
+
+            return "Payroll process ended with some errors.";
+        }
+
+        // Legacy lines 1549-1552.
+        if (isEndOfServiceOffCycle)
+        {
+            return "Fnf transaction not found for : '" + input.OffCycleReason + "' for selected period.";
+        }
+
+        // Legacy lines 1553-1554.
+        return "Payroll process ended with some errors.";
     }
 
     /// <summary>Legacy <c>Program.GetEmpCodeList</c> (lines 5374-5383): split on ',' and Trim each entry.</summary>

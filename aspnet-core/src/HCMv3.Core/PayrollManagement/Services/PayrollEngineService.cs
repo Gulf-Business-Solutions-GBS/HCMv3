@@ -407,6 +407,14 @@ public partial class PayrollEngineService : HCMv3DomainServiceBase, IPayrollEngi
             {
                 await ProcessEmployeesInBatchesAsync(input, employees, loop, result);
             }
+
+            // Legacy lines 1492-1576: every requested employee code that was not in the selected list gets a
+            // failed PayrollLog row saying why. Live runs only -- SimulationPayrollHelper has no such block. Runs
+            // after a Stop as well, because legacy's Stop is a "break" out of the loop, not a return.
+            if (!IsSimulationRun(input))
+            {
+                await LogUnprocessedEmployeeCodesAsync(input, employees, loop, result);
+            }
         }
         catch (Exception ex)
         {

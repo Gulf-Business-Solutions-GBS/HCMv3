@@ -17,16 +17,25 @@ namespace HCMv3.PayrollManagement;
 /// <summary>
 /// Application service for the EmployeeSubGroup master, child of <see cref="EmployeeGroup"/> (ported from
 /// legacy XAF EmployeeSubGroup business object). See <see cref="EmployeeSubGroup"/> class remarks for the
-/// flat parent+child simplification of the 13 aggregated child collections.
+/// flat parent+child simplification of the 13 aggregated child collections. Delete removes the grade's setting
+/// tabs with it (legacy aggregation) and is refused while the grade is still in use; "Copy Grade" is
+/// <see cref="CopyGrade"/>.
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_PayrollManagement_EmployeeSubGroups)]
 public class EmployeeSubGroupsAppService : HCMv3AppServiceBase, IEmployeeSubGroupsAppService
 {
     private readonly IRepository<EmployeeSubGroup> _employeeSubGroupRepository;
+    private readonly IRepository<TicketClass> _ticketClassRepository;
+    private readonly EmployeeSubGroupManager _employeeSubGroupManager;
 
-    public EmployeeSubGroupsAppService(IRepository<EmployeeSubGroup> employeeSubGroupRepository)
+    public EmployeeSubGroupsAppService(
+        IRepository<EmployeeSubGroup> employeeSubGroupRepository,
+        IRepository<TicketClass> ticketClassRepository,
+        EmployeeSubGroupManager employeeSubGroupManager)
     {
         _employeeSubGroupRepository = employeeSubGroupRepository;
+        _ticketClassRepository = ticketClassRepository;
+        _employeeSubGroupManager = employeeSubGroupManager;
     }
 
     [HttpPost]
@@ -49,9 +58,19 @@ public class EmployeeSubGroupsAppService : HCMv3AppServiceBase, IEmployeeSubGrou
             .PageBy(input)
             .ToListAsync();
 
+        var ticketClassIds = items.Where(g => g.TicketClassId.HasValue).Select(g => g.TicketClassId.Value).Distinct().ToList();
+        var ticketClassNames = await _ticketClassRepository.GetAll()
+            .Where(t => ticketClassIds.Contains(t.Id))
+            .ToDictionaryAsync(t => t.Id, t => t.NameEn);
+
         return new PagedResultDto<EmployeeSubGroupDto>(
             totalCount,
-            items.Select(ToDto).ToList());
+            items.Select(g =>
+            {
+                var dto = ToDto(g);
+                dto.TicketClassName = g.TicketClassId.HasValue && ticketClassNames.TryGetValue(g.TicketClassId.Value, out var name) ? name : null;
+                return dto;
+            }).ToList());
     }
 
     public async Task<GetEmployeeSubGroupForEditOutput> GetEmployeeSubGroupForEdit(EntityDto input)
@@ -79,7 +98,54 @@ public class EmployeeSubGroupsAppService : HCMv3AppServiceBase, IEmployeeSubGrou
     [AbpAuthorize(AppPermissions.Pages_PayrollManagement_EmployeeSubGroups_Delete)]
     public async Task Delete(EntityDto input)
     {
-        await _employeeSubGroupRepository.DeleteAsync(input.Id);
+        var gradeIds = new[] { input.Id };
+        await _employeeSubGroupManager.EnsureNotInUseAsync(null, gradeIds);
+        await _employeeSubGroupManager.DeleteGradesAsync(gradeIds);
+    }
+
+    [AbpAuthorize(AppPermissions.Pages_PayrollManagement_EmployeeSubGroups_Create)]
+    public async Task<EntityDto> CopyGrade(CopyEmployeeSubGroupInput input)
+    {
+        var source = await _employeeSubGroupRepository.GetAsync(input.SourceEmployeeSubGroupId);
+
+        var target = new EmployeeSubGroup
+        {
+            TenantId = AbpSession.TenantId ?? 0,
+            EmployeeGroupId = input.TargetEmployeeGroupId,
+            NameEn = input.NameEn,
+            NameAr = input.NameAr.IsNullOrWhiteSpace() ? input.NameEn : input.NameAr,
+            TicketClassId = source.TicketClassId,
+            PayOvertime = source.PayOvertime,
+            AirTicketPayType = source.AirTicketPayType,
+            MaxHealthReimburseAmount = source.MaxHealthReimburseAmount,
+            HealthInsurancePeriod = source.HealthInsurancePeriod,
+            AutoPayAirTicket = source.AutoPayAirTicket,
+            MaxDependantAirTicketCount = source.MaxDependantAirTicketCount,
+            MaxDependantHealthReimburseCount = source.MaxDependantHealthReimburseCount
+        };
+
+        await AssignCodeIfEmptyAsync(target);
+        await ValidateAsync(target);
+
+        target.Id = await _employeeSubGroupRepository.InsertAndGetIdAsync(target);
+
+        await _employeeSubGroupManager.CopyAsync(source, target, new EmployeeSubGroupCopyOptions
+        {
+            CopyLeave = input.CopyLeave,
+            CopyIndemnity = input.CopyIndemnity,
+            CopyAirTicket = input.CopyAirTicket,
+            CopyHealthReimburse = input.CopyHealthReimburse,
+            CopyBenefit = input.CopyBenefit,
+            CopyFund = input.CopyFund,
+            CopyPayment = input.CopyPayment,
+            CopyAssetAllowance = input.CopyAssetAllowance,
+            CopyBonus = input.CopyBonus,
+            CopyCommission = input.CopyCommission,
+            CopyWageType = input.CopyWageType,
+            CopyLeaveTypes = input.CopyLeaveTypes
+        });
+
+        return new EntityDto(target.Id);
     }
 
     [AbpAuthorize(AppPermissions.Pages_PayrollManagement_EmployeeSubGroups_Create)]
@@ -111,7 +177,8 @@ public class EmployeeSubGroupsAppService : HCMv3AppServiceBase, IEmployeeSubGrou
         entity.EmployeeGroupId = input.EmployeeGroupId;
         entity.Code = input.Code;
         entity.NameEn = input.NameEn;
-        entity.NameAr = input.NameAr;
+        // Legacy NameEn setter parity: a blank Arabic name takes the English name.
+        entity.NameAr = input.NameAr.IsNullOrWhiteSpace() ? input.NameEn : input.NameAr;
         entity.TicketClassId = input.TicketClassId;
         entity.PayOvertime = input.PayOvertime;
         entity.AirTicketPayType = input.AirTicketPayType;

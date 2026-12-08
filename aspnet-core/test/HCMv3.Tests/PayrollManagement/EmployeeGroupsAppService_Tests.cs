@@ -12,7 +12,7 @@ public class EmployeeGroupsAppService_Tests : PayrollManagementAppServiceTestBas
 {
     private EmployeeGroupsAppService CreateAppService()
     {
-        return CreateService(() => new EmployeeGroupsAppService(FakeRepository.For<EmployeeGroup>(Context)));
+        return CreateService(() => new EmployeeGroupsAppService(FakeRepository.For<EmployeeGroup>(Context), FakeRepository.For<EmployeeSubGroup>(Context), CreateEmployeeSubGroupManager()));
     }
 
     [Fact]

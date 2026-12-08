@@ -4,6 +4,8 @@ import {
     EmployeeSubGroupPaymentDto,
     EmployeeSubGroupPaymentsServiceProxy,
     GetAllEmployeeSubGroupPaymentsInput,
+    PayInterval,
+    CustomStartMonth,
 } from '@shared/service-proxies/service-proxies';
 import { LazyLoadEvent, MenuItem } from 'primeng/api';
 import { Paginator, PaginatorModule } from 'primeng/paginator';
@@ -31,6 +33,10 @@ import { CreateOrEditEmployeeSubGroupPaymentModalComponent } from './create-or-e
     ],
 })
 export class EmployeeSubGroupPaymentsComponent extends AppComponentBase {
+    /** Enum names for the grid columns. */
+    readonly PayInterval = PayInterval;
+    readonly CustomStartMonth = CustomStartMonth;
+
     private _service = inject(EmployeeSubGroupPaymentsServiceProxy);
 
     readonly employeeSubGroupId = input<number>();

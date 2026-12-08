@@ -4,6 +4,7 @@ import {
     EmployeeSubGroupFundDto,
     EmployeeSubGroupFundsServiceProxy,
     GetAllEmployeeSubGroupFundsInput,
+    FundDedType,
 } from '@shared/service-proxies/service-proxies';
 import { LazyLoadEvent, MenuItem } from 'primeng/api';
 import { Paginator, PaginatorModule } from 'primeng/paginator';
@@ -31,6 +32,9 @@ import { CreateOrEditEmployeeSubGroupFundModalComponent } from './create-or-edit
     ],
 })
 export class EmployeeSubGroupFundsComponent extends AppComponentBase {
+    /** Enum names for the grid columns. */
+    readonly FundDedType = FundDedType;
+
     private _service = inject(EmployeeSubGroupFundsServiceProxy);
 
     readonly employeeSubGroupId = input<number>();

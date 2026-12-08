@@ -1,3 +1,4 @@
+using System.Linq;
 using System;
 using System.Threading.Tasks;
 using Abp.UI;
@@ -147,5 +148,29 @@ public class EmployeeSubGroupAbsencesAppService_Tests : PayrollManagementAppServ
 
         result.ShouldNotBeNull();
         result.TotalDays.ShouldBe(30);
+    }
+
+    [Fact]
+    public async Task Should_Return_AbsenceDeductionRule_Name_In_List()
+    {
+        var subGroupId = CreateEmployeeSubGroup("ADR1");
+        var absenceTypeId = CreateAbsenceType("ADR1");
+        var rule = new AbsenceDeductionRule { TenantId = AbpSession.TenantId ?? 1, Code = "R1", RuleName = "Half Pay Rule" };
+        Context.AbsenceDeductionRules.Add(rule);
+        Context.SaveChanges();
+        var service = CreateAppService();
+
+        await service.CreateOrEdit(new CreateOrEditEmployeeSubGroupAbsenceDto
+        {
+            EmployeeSubGroupId = subGroupId,
+            AbsenceTypeId = absenceTypeId,
+            AbsenceDeductionRuleId = rule.Id,
+            StartDate = new DateTime(2020, 1, 1),
+            EndDate = new DateTime(2020, 12, 31),
+            ChangeYear = 1
+        });
+
+        var result = await service.GetAll(new GetAllEmployeeSubGroupAbsencesInput { EmployeeSubGroupId = subGroupId });
+        result.Items.Single().AbsenceDeductionRuleName.ShouldBe("Half Pay Rule");
     }
 }

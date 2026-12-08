@@ -14,6 +14,8 @@ public class EmployeeSubGroupTicketDto : EntityDto<int>
 
     public int? TicketTypeId { get; set; }
 
+    public string TicketTypeName { get; set; }
+
     public DateTime StartDate { get; set; }
 
     public DateTime EndDate { get; set; }

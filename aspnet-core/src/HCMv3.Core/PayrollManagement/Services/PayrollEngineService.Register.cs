@@ -234,12 +234,15 @@ public partial class PayrollEngineService
 
             if (existing.Count == 1)
             {
-                // Legacy lines 1310-1328.
+                // Legacy lines 1328-1350.
                 salaryRegister = existing[0];
-                if (reasonTypeId != null)
-                {
-                    salaryRegister.PayrollReasonTypeId = reasonTypeId.Value;
-                }
+
+                // Legacy line 1331 assigns the lookup result UNCONDITIONALLY -- a reason with no matching
+                // PayrollReasonType clears the reason on the reused register. Matched.
+                salaryRegister.PayrollReasonTypeId = reasonTypeId;
+
+                // Legacy line 1349: the reused register takes THIS run's off-cycle payment date.
+                salaryRegister.OffCyclePaymentDate = input.OffCyclePaymentDate;
 
                 await _salaryRegisterRepository.UpdateAsync(salaryRegister);
                 await _registerStore.ClearLinesAsync(BuildRegisterRef(salaryRegister, input.RegisterTarget));
@@ -283,7 +286,8 @@ public partial class PayrollEngineService
                     notReturnAbsence?.AbsenceType?.NameEn,
                     notReturnAbsence?.StartDate.ToString("dd/MM/yyyy"),
                     notReturnAbsence?.EndDate.ToString("dd/MM/yyyy"),
-                    employee.Code));
+                    // Legacy line 1381: emp.CodeWithFullNameEn.
+                    CodeWithFullNameEn(employee)));
             }
 
             #endregion

@@ -230,6 +230,65 @@ public class SalaryRegistersAppService_Tests : PayrollManagementAppServiceTestBa
             await service.Delete(new Abp.Application.Services.Dto.EntityDto(registerId)));
     }
 
+    #region << Delete: AdvanceLeavePaid reset (legacy uscSalaryRegisterDelete.ascx.cs 831-878) >>
+
+    private static readonly DateTime OffCyclePaymentDate = new DateTime(2026, 1, 20);
+
+    private int CreateOffCycleRegister(int employeeId, string reasonNameEn)
+    {
+        var registerId = CreateSalaryRegister(employeeId, CreatePayrollReasonType(reasonNameEn), locked: false);
+        var register = Context.SalaryRegisters.Find(registerId);
+        register.PayrollRunType = PayrollRunType.OffCycle;
+        register.OffCyclePaymentDate = OffCyclePaymentDate;
+        Context.SaveChanges();
+        return registerId;
+    }
+
+    private static EmployeeAbsence AdvancePaidLeave(int employeeId)
+    {
+        return new EmployeeAbsence
+        {
+            Id = 1,
+            TenantId = 1,
+            EmployeeId = employeeId,
+            LeavePaymentType = LeavePaymentType.PayInAdvance,
+            PaymentDate = OffCyclePaymentDate,
+            AdvanceLeavePaid = true
+        };
+    }
+
+    [Fact]
+    public async Task Should_Reset_AdvanceLeavePaid_When_Deleting_An_Advance_Leave_OffCycle_Register()
+    {
+        var employeeId = CreateEmployee();
+        var registerId = CreateOffCycleRegister(employeeId, HCMv3.PayrollManagement.Services.PayrollOffCycleReasons.AdvanceLeave);
+        var leave = AdvancePaidLeave(employeeId);
+
+        var service = CreateAppService();
+        service.EmployeeAbsenceRepository = PayrollEngineFakes.Repo(leave);
+
+        await service.Delete(new Abp.Application.Services.Dto.EntityDto(registerId));
+
+        leave.AdvanceLeavePaid.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task Should_Not_Reset_AdvanceLeavePaid_When_Deleting_An_End_Of_Service_Register()
+    {
+        var employeeId = CreateEmployee();
+        var registerId = CreateOffCycleRegister(employeeId, HCMv3.PayrollManagement.Services.PayrollOffCycleReasons.EndOfService);
+        var leave = AdvancePaidLeave(employeeId);
+
+        var service = CreateAppService();
+        service.EmployeeAbsenceRepository = PayrollEngineFakes.Repo(leave);
+
+        await service.Delete(new Abp.Application.Services.Dto.EntityDto(registerId));
+
+        leave.AdvanceLeavePaid.ShouldBeTrue();
+    }
+
+    #endregion
+
     private int CreateNamedEmployee(string code, string fullNameEn)
     {
         var employeeId = CreateEmployee();

@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Threading.Tasks;
 using Abp.UI;
 using HCMv3.PayrollManagement;
@@ -12,7 +13,7 @@ public class EmployeeSubGroupAssetAllowancesAppService_Tests : PayrollManagement
 {
     private EmployeeSubGroupAssetAllowancesAppService CreateAppService()
     {
-        return CreateService(() => new EmployeeSubGroupAssetAllowancesAppService(FakeRepository.For<EmployeeSubGroupAssetAllowance>(Context)));
+        return CreateService(() => new EmployeeSubGroupAssetAllowancesAppService(FakeRepository.For<EmployeeSubGroupAssetAllowance>(Context), FakeRepository.For<WageType>(Context)));
     }
 
     private int CreateEmployeeSubGroup(string code)
@@ -72,5 +73,33 @@ public class EmployeeSubGroupAssetAllowancesAppService_Tests : PayrollManagement
                 WageTypeId = 200,
                 Amount = 20
             }));
+    }
+
+    [Fact]
+    public async Task Should_Throw_When_WageType_Missing()
+    {
+        var grade = AddGrade("REQAssetAllowance");
+
+        await Should.ThrowAsync<UserFriendlyException>(() => CreateAppService().CreateOrEdit(new CreateOrEditEmployeeSubGroupAssetAllowanceDto
+        {
+            EmployeeSubGroupId = grade.Id, Amount = 10
+        }));
+    }
+
+    [Fact]
+    public async Task Should_Return_WageType_Name_In_List()
+    {
+        var grade = AddGrade("NAMAssetAllowance");
+        var wageType = AddWageType("N14");
+        var service = CreateAppService();
+
+        await service.CreateOrEdit(new CreateOrEditEmployeeSubGroupAssetAllowanceDto
+        {
+            EmployeeSubGroupId = grade.Id,
+            WageTypeId = wageType.Id, Amount = 10
+        });
+
+        var result = await service.GetAll(new GetAllEmployeeSubGroupAssetAllowancesInput { EmployeeSubGroupId = grade.Id });
+        result.Items.Single().WageTypeName.ShouldBe(wageType.NameEn);
     }
 }

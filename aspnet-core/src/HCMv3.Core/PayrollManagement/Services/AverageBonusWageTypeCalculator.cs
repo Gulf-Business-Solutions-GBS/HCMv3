@@ -28,8 +28,8 @@ namespace HCMv3.PayrollManagement.Services;
 /// so a tenant with no wage type coded "1053" gets a NullReferenceException. This port returns 0 instead --
 /// the only deliberate behaviour change in this rule, and it can only turn a crash into a no-op.</para>
 ///
-/// <para><b>GATE DIVERGENCE (report item).</b> As with 27 and 29, legacy's 31 branch has its
-/// <c>IsOnHold</c> call commented out (legacy lines 945-948) while this port's resolver applies the gate.</para>
+/// <para><b>Hold gate.</b> As with 27 and 29, legacy's 31 branch has its <c>IsOnHold</c> call commented out
+/// (legacy lines 945-948), so the resolver exempts 31 from the all-earnings/all-deductions hold.</para>
 /// </summary>
 public class AverageBonusWageTypeCalculator : HCMv3DomainServiceBase, IWageTypeCalculator, ITransientDependency
 {

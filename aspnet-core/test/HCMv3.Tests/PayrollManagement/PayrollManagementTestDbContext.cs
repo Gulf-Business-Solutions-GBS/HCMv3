@@ -110,6 +110,8 @@ public class PayrollManagementTestDbContext : DbContext
     /// EmployeeOrgAssignment.
     /// </summary>
     public DbSet<HCMv3.PersonnelAdministration.EmployeeOrgAssignment> EmployeeOrgAssignments { get; set; }
+    public DbSet<HCMv3.ManpowerPlanningManagement.Position> Positions { get; set; }
+    public DbSet<HCMv3.TravelManagement.TravelPerDiem> TravelPerDiems { get; set; }
     public DbSet<HCMv3.GeneralMasterInfo.Nationality> Nationalities { get; set; }
     public DbSet<HCMv3.GeneralMasterInfo.BenefitType> BenefitTypes { get; set; }
     public DbSet<HCMv3.GeneralMasterInfo.DependantType> DependantTypes { get; set; }

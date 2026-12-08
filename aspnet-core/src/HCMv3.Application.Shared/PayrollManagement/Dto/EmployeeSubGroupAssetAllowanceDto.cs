@@ -13,5 +13,7 @@ public class EmployeeSubGroupAssetAllowanceDto : EntityDto<int>
 
     public int? WageTypeId { get; set; }
 
+    public string WageTypeName { get; set; }
+
     public double Amount { get; set; }
 }

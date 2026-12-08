@@ -22,10 +22,17 @@ namespace HCMv3.PayrollManagement;
 public class EmployeeGroupsAppService : HCMv3AppServiceBase, IEmployeeGroupsAppService
 {
     private readonly IRepository<EmployeeGroup> _employeeGroupRepository;
+    private readonly IRepository<EmployeeSubGroup> _employeeSubGroupRepository;
+    private readonly EmployeeSubGroupManager _employeeSubGroupManager;
 
-    public EmployeeGroupsAppService(IRepository<EmployeeGroup> employeeGroupRepository)
+    public EmployeeGroupsAppService(
+        IRepository<EmployeeGroup> employeeGroupRepository,
+        IRepository<EmployeeSubGroup> employeeSubGroupRepository,
+        EmployeeSubGroupManager employeeSubGroupManager)
     {
         _employeeGroupRepository = employeeGroupRepository;
+        _employeeSubGroupRepository = employeeSubGroupRepository;
+        _employeeSubGroupManager = employeeSubGroupManager;
     }
 
     [HttpPost]
@@ -76,6 +83,15 @@ public class EmployeeGroupsAppService : HCMv3AppServiceBase, IEmployeeGroupsAppS
     [AbpAuthorize(AppPermissions.Pages_PayrollManagement_EmployeeGroups_Delete)]
     public async Task Delete(EntityDto input)
     {
+        // Legacy aggregation: the profile's grades (and their setting tabs) go with it, unless the profile
+        // or any grade is still used by an org assignment, position or travel per diem.
+        var gradeIds = await _employeeSubGroupRepository.GetAll()
+            .Where(g => g.EmployeeGroupId == input.Id)
+            .Select(g => g.Id)
+            .ToListAsync();
+
+        await _employeeSubGroupManager.EnsureNotInUseAsync(input.Id, gradeIds);
+        await _employeeSubGroupManager.DeleteGradesAsync(gradeIds);
         await _employeeGroupRepository.DeleteAsync(input.Id);
     }
 
@@ -107,7 +123,8 @@ public class EmployeeGroupsAppService : HCMv3AppServiceBase, IEmployeeGroupsAppS
     {
         entity.Code = input.Code;
         entity.NameEn = input.NameEn;
-        entity.NameAr = input.NameAr;
+        // Legacy NameEn setter parity: a blank Arabic name takes the English name.
+        entity.NameAr = input.NameAr.IsNullOrWhiteSpace() ? input.NameEn : input.NameAr;
         entity.IndemnityMaxNumber = input.IndemnityMaxNumber;
         entity.IndemnityMaxUnit = input.IndemnityMaxUnit;
         entity.IndemnityMaxAccruePercentage = input.IndemnityMaxAccruePercentage;

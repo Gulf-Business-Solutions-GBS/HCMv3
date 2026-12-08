@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Threading.Tasks;
 using Abp.Domain.Entities;
 using Abp.Domain.Repositories;
@@ -43,6 +44,25 @@ public static class FakeRepository
             set.Add(entity);
             await context.SaveChangesAsync();
             return entity;
+        });
+
+        repository.InsertAndGetIdAsync(Arg.Any<TEntity>()).Returns(async call =>
+        {
+            var entity = call.Arg<TEntity>();
+            set.Add(entity);
+            await context.SaveChangesAsync();
+            return entity.Id;
+        });
+
+        repository.FirstOrDefaultAsync(Arg.Any<int>()).Returns(async call => await set.FindAsync(call.Arg<int>()));
+
+        repository.GetAllListAsync(Arg.Any<Expression<Func<TEntity, bool>>>()).Returns(async call =>
+            await set.Where(call.Arg<Expression<Func<TEntity, bool>>>()).ToListAsync());
+
+        repository.DeleteAsync(Arg.Any<Expression<Func<TEntity, bool>>>()).Returns(async call =>
+        {
+            set.RemoveRange(set.Where(call.Arg<Expression<Func<TEntity, bool>>>()));
+            await context.SaveChangesAsync();
         });
 
         repository.UpdateAsync(Arg.Any<TEntity>()).Returns(async call =>

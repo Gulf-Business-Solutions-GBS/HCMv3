@@ -38,7 +38,7 @@
                         <th>{{ 'FromPay' | localize }}</th>
                         <th>{{ 'ToPay' | localize }}</th>
                         <th>{{ 'FundDedType' | localize }}</th>
-                        <th>{{ 'Percentage' | localize }}</th>
+                        <th>{{ 'PercentageWithSign' | localize }}</th>
                         <th>{{ 'MinAmount' | localize }}</th>
                         <th>{{ 'MaxAmount' | localize }}</th>
                         <th>{{ 'FixAmount' | localize }}</th>
@@ -65,7 +65,7 @@
                         </td>
                         <td>{{ record.fromPay }}</td>
                         <td>{{ record.toPay }}</td>
-                        <td>{{ record.fundDedType }}</td>
+                        <td>{{ FundDedType[record.fundDedType] | localize }}</td>
                         <td>{{ record.percentage }}</td>
                         <td>{{ record.minAmount }}</td>
                         <td>{{ record.maxAmount }}</td>

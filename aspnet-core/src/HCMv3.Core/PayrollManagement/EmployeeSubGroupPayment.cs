@@ -6,10 +6,9 @@ namespace HCMv3.PayrollManagement;
 /// <summary>
 /// Fixed pay-component wage type entry for an <see cref="EmployeeSubGroup"/> (ported from legacy XAF
 /// <c>HCM10.Module.BusinessObjects.PayrollManagement.EmployeeSubGroupPayment</c>), listed separately and
-/// linked back via <see cref="EmployeeSubGroupId"/>. <see cref="WageTypeId"/> is a nullable FK to the
-/// not-yet-ported <c>WageType</c> lookup (a later wave). DELIBERATE SIMPLIFICATION: the legacy cross-field
-/// rule validating <c>WageType.IncludeInCalculatedPay</c>/<c>IncludeInBasicPay</c> against
-/// <see cref="PayInterval"/> is not ported -- WageType does not exist yet this wave.
+/// linked back via <see cref="EmployeeSubGroupId"/>. <see cref="WageTypeId"/> refers to <see cref="WageType"/>;
+/// the legacy save rules (including the IncludeInCalculatedPay/IncludeInBasicPay check against
+/// <see cref="PayInterval"/>) are enforced in <c>EmployeeSubGroupPaymentsAppService</c>.
 /// </summary>
 public class EmployeeSubGroupPayment : FullAuditedEntity, IMustHaveTenant
 {

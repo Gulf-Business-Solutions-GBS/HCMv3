@@ -23,9 +23,12 @@ namespace HCMv3.PayrollManagement.Services;
 /// <c>prevSalRegList</c> into <c>static</c> fields refreshed once per employee by <c>Main()</c>. Each method
 /// here re-queries via injected <c>IRepository&lt;T&gt;</c>. Collapsing the two TimeRegister caches into one
 /// query is behaviour-preserving for seven of the nine methods; <see cref="GetPresentDaysAsync"/> and
-/// <see cref="GetAbsentDaysAsync"/> are the exceptions -- see the interface remarks for the exact bounds and
-/// for the one KNOWN, UNRESOLVED divergence (cut-off absence days reaching into the previous
-/// month).</description></item>
+/// <see cref="GetAbsentDaysAsync"/> are the exceptions. <see cref="GetPresentDaysAsync"/> reads legacy's
+/// <c>empTimeRegister</c>, which legacy <c>GetEmployeeTimeRegister</c> (<c>Program.cs</c> lines 2772-2775)
+/// returns UNFILTERED, so the method's own month-start..(truncated) month-end predicate is the whole window --
+/// see the comment at the row read. (The interface remarks still describe an older, capped reading and are
+/// out of date on that point.) See the interface remarks for the one KNOWN, UNRESOLVED divergence in
+/// <see cref="GetAbsentDaysAsync"/> (cut-off absence days reaching into the previous month).</description></item>
 /// <item><description><b>Static setting mirrors removed.</b> Legacy's <c>GetSysSettings()</c> copied ~15
 /// settings into <c>static bool</c>/<c>static int</c> fields. Each method here reads
 /// <see cref="ISysSettingsAccessor"/> per call. When the tenant has no settings row yet the accessor returns
@@ -204,16 +207,6 @@ public class PayrollDayCountService : HCMv3DomainServiceBase, IPayrollDayCountSe
 
         double presentDays = 0;
 
-        // Legacy's TimeRegister cache bounds (Program.cs lines 1614-1617 for Regular, 1771-1773 for
-        // OffCycle). GetPresentDays reads that cache (line 4586) with its OWN month-start..month-END
-        // predicate, which -- unlike every other method in this class -- is NOT always a subset of the cache
-        // window: on an OffCycle run ending mid-month, the cache stops at offCycleEndDate while the method's
-        // predicate runs to the end of the month. The cap must therefore be applied explicitly here, before
-        // the "IsLeaveEnded" truncation below (legacy truncates monthEndDate only AFTER the rows are read).
-        // Without it the fixed-days/actual-days switch is fed a full month of rows and over-pays.
-        var cacheStartDate = payStartDate;
-        var cacheEndDate = payrollRunType == PayrollRunType.OffCycle ? offCycleEndDate : payEndDate;
-
         foreach (var rec in recoveryPeriods)
         {
             double workingDays = 0;
@@ -221,13 +214,7 @@ public class PayrollDayCountService : HCMv3DomainServiceBase, IPayrollDayCountSe
             var monthStartDate = rec;
             var monthEndDate = new DateTime(rec.Year, rec.Month, DateTime.DaysInMonth(rec.Year, rec.Month));
 
-            // Intersect the month with legacy's cache window (see cacheStartDate/cacheEndDate above).
-            var rowsStartDate = monthStartDate > cacheStartDate ? monthStartDate : cacheStartDate;
-            var rowsEndDate = monthEndDate < cacheEndDate ? monthEndDate : cacheEndDate;
-
-            var empTrList = GetPresentDayRows(employeeId, rowsStartDate, rowsEndDate, settings.EnableTimeRegisterApproval);
-
-            #region << Check If IsLeaveEnded (legacy line 4623) >>
+            #region << Check If IsLeaveEnded (legacy Program.cs lines 4644-4653) >>
 
             var isLeaveEnded = false;
             if (monthEndDate > offCycleEndDate && offCycleReason != PayrollDayCountOffCycleReasons.EndOfService)
@@ -235,6 +222,24 @@ public class PayrollDayCountService : HCMv3DomainServiceBase, IPayrollDayCountSe
                 monthEndDate = offCycleEndDate;
                 isLeaveEnded = true;
             }
+
+            #endregion
+
+            #region << Get TimeRegister for the period (legacy Program.cs lines 4655-4686, read at 4656) >>
+
+            // Legacy reads its empTimeRegister "cache" here, which is NOT a cache at all: GetEmployeeTimeRegister
+            // (legacy Program.cs lines 2772-2775) returns the UNFILTERED TimeRegister query for both run types
+            // (assigned at legacy lines 1638 and 1794), so the ONLY window is this method's own predicate:
+            // DayDate from the recovery month's 1st to monthEndDate AS ALREADY TRUNCATED ABOVE (the truncation at
+            // lines 4644-4653 runs before the read at 4656). Consequences, all legacy behaviour:
+            //  - Advance Leave / other off-cycles whose end date falls inside the month: rows stop at
+            //    offCycleEndDate (isLeaveEnded is true, actual-days branch);
+            //  - End-Of-Service off-cycles: no truncation, so the FULL month is read, including days after
+            //    offCycleEndDate;
+            //  - payStartDate / payEndDate do NOT bound the rows (they only seed the recovery periods above).
+            // An earlier version of this port intersected the window with payStartDate..offCycleEndDate (Regular:
+            // ..payEndDate) on the belief that the legacy cache was date-filtered; it is not, so that cap is gone.
+            var empTrList = GetPresentDayRows(employeeId, monthStartDate, monthEndDate, settings.EnableTimeRegisterApproval);
 
             #endregion
 

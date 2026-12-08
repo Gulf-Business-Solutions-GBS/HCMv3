@@ -9,6 +9,8 @@ public interface IWageTypesAppService : IApplicationService
 {
     Task<PagedResultDto<WageTypeDto>> GetAll(GetAllWageTypesInput input);
 
+    Task<ListResultDto<WageTypeDto>> GetLookup(GetWageTypeLookupInput input);
+
     Task<GetWageTypeForEditOutput> GetWageTypeForEdit(EntityDto input);
 
     Task CreateOrEdit(CreateOrEditWageTypeDto input);

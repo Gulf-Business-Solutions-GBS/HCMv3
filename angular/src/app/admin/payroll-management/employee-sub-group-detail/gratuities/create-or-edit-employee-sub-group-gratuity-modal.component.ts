@@ -51,6 +51,9 @@ export class CreateOrEditEmployeeSubGroupGratuityModalComponent extends AppCompo
         if (!id) {
             const record = new CreateOrEditEmployeeSubGroupGratuityDto();
             record.employeeSubGroupId = employeeSubGroupId;
+            // Legacy default: a new row starts and ends today.
+            record.startDate = DateTime.now().startOf('day');
+            record.endDate = DateTime.now().startOf('day');
             this.record.set(record);
             this.modal().show();
         } else {

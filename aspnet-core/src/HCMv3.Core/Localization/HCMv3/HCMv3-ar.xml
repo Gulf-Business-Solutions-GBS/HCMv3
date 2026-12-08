@@ -8033,5 +8033,23 @@
     <text name="DependantExceptionsMustFallWithinDependantPeriod">يجب أن تقع استثناءات العائل بين تاريخ البداية وتاريخ النهاية الخاصين به. عدّل الاستثناءات أولاً أو أبقِ التواريخ شاملة لها.</text>
     <text name="DependantExceptions">الاستثناءات</text>
     <text name="SaveDependantToAddExceptions">أكمل بيانات العائل أولاً؛ سيتم حفظه عند إضافة استثناء.</text>
+    <text name="SubGroupPaymentWageTypeMustBeIncludeInCalculatedPay">تحتاج دفعات نهاية الخدمة والدفعات السنوية إلى نوع أجر مضمّن في الأجر المحسوب. اختر نوع أجر آخر.</text>
+    <text name="SubGroupPaymentWageTypeMustBeIncludeInBasicPay">تحتاج الدفعات الشهرية واليومية وبالساعة إلى نوع أجر مضمّن في الراتب الأساسي. اختر نوع أجر آخر.</text>
+    <text name="CannotDeleteRecordLinkedWith">لا يمكن حذف {0} لأنه مستخدم في {1}.</text>
+    <text name="FundPayRangeOverlapFound">نطاق الراتب هذا يتداخل مع نطاق صندوق آخر لهذه الدرجة.</text>
+    <text name="CopyGrade">نسخ الدرجة</text>
+    <text name="CopyFromGrade">النسخ من الدرجة</text>
+    <text name="CopyTheseTabs">نسخ هذه التبويبات</text>
+    <text name="Benefit">الميزة</text>
+    <text name="HealthReimburse">التعويض الصحي</text>
+    <text name="AssetAllowance">بدل الأصول</text>
+    <text name="Bonus">المكافأة</text>
+    <text name="PercentageWithSign">النسبة (%)</text>
+    <text name="PayOvertimeTooltip">هل يُدفع العمل الإضافي لموظفي هذه الدرجة.</text>
+    <text name="AutoPayAirTicketTooltip">هل تُدفع تذكرة الطيران تلقائياً.</text>
+    <text name="MaxDependantAirTicketCountTooltip">الحد الأقصى لعدد المعالين الذين يحصلون على تذكرة طيران.</text>
+    <text name="MaxDependantHealthReimburseCountTooltip">الحد الأقصى لعدد المعالين الذين يحصلون على التعويض الصحي.</text>
+    <text name="FareAmount">قيمة الأجرة</text>
+    <text name="ActualAmountWithinMaxlimit">المبلغ الفعلي ضمن الحد الأقصى</text>
   </texts>
 </localizationDictionary>

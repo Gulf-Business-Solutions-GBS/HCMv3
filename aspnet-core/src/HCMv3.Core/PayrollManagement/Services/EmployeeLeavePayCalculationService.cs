@@ -34,13 +34,13 @@ namespace HCMv3.PayrollManagement.Services;
 /// <see cref="PayrollCalculationContext.OffCyclePaymentDate"/>), so BOTH sentinels are treated as unset --
 /// see <see cref="IsPaymentDateSet"/>.</description></item>
 /// <item><description><b>Legacy's raw SQL <c>Update EmployeeAbsence SET AdvanceLeavePaid = 1</c></b>
-/// (legacy line 235) becomes a normal repository update. Legacy used raw SQL specifically to avoid firing
-/// XAF's <c>NextTimeEvaluationFrom</c>/<c>EarliestMasterDataChange</c> side effects (see its 2024.10.05
-/// comment); this port's <see cref="EmployeeAbsence"/> entity has no such side effects, so a plain update is
-/// equivalent.</description></item>
-/// <item><description><b><c>Program.AdvancePaymentDed</c> (wage code 2005) is NOT ported and THROWS</b> --
-/// identical gap and reason as <see cref="EmployeeBasicPayCalculationService"/>; see
-/// <see cref="AdvancePaymentDedAsync"/>.</description></item>
+/// (legacy line 235) becomes a set-based write through <see cref="IAdvanceLeavePaidFlagWriter"/>, NOT a
+/// repository update. Legacy used raw SQL specifically so that only the flag changes and no business logic
+/// runs (its 2024.10.05 comment, lines 237-241). In this port a normal update fires ABP's
+/// <c>EntityUpdating</c> event and with it <c>EmployeeAbsenceBusinessRuleHook</c> and the tenant's leave
+/// rules, so it is not equivalent. See <see cref="MarkAdvanceLeavePaidAsync"/>.</description></item>
+/// <item><description><c>Program.AdvancePaymentDed</c> (wage code 2005) is ported through
+/// <see cref="IPayrollAdvancePaymentService"/>; see <see cref="AdvancePaymentDedAsync"/>.</description></item>
 /// <item><description><b><c>GetActualSickLeaveDays</c>' employee-&gt;sub-group lookup now resolves</b> via
 /// <see cref="IEmployeeSubGroupResolver"/> off <c>EmployeeOrgAssignment.EmployeeSubGroupId</c> -- see
 /// <see cref="ResolveEmployeeSubGroupIdAsync"/>. It still degrades onto legacy's own
@@ -112,6 +112,51 @@ public class EmployeeLeavePayCalculationService : HCMv3DomainServiceBase, IEmplo
         _dayCountService = dayCountService;
         _accrualService = accrualService;
         _rosterService = rosterService;
+    }
+
+    /// <summary>
+    /// Writes <see cref="EmployeeAbsence.AdvanceLeavePaid"/> without firing entity events (see
+    /// <see cref="IAdvanceLeavePaidFlagWriter"/>). Property-injected -- same pattern as
+    /// <see cref="PayrollDayCountService.SimulationRows"/> -- so the hand-built test services keep compiling;
+    /// Castle always fills it in a resolved service, because the EntityFrameworkCore layer registers the
+    /// implementation by convention.
+    /// </summary>
+    public IAdvanceLeavePaidFlagWriter AdvanceLeavePaidFlagWriter { get; set; }
+
+    /// <summary>
+    /// Legacy <c>EmployeeLeavePayService.cs</c> lines 219-243: for each advance-paid leave of this leave type,
+    /// <c>Session.ExecuteScalar("Update EmployeeAbsence SET AdvanceLeavePaid = 1 WHERE OID = ...")</c> (line 235)
+    /// -- raw SQL ON PURPOSE (comment at lines 237-241), so that only the flag changes and no business logic
+    /// runs. Ported as a set-based write through <see cref="IAdvanceLeavePaidFlagWriter"/>: the tracked
+    /// entities are deliberately NOT modified, because EF would then write them at <c>SaveChanges</c> and raise
+    /// <c>EntityUpdating</c>, which runs <c>EmployeeAbsenceBusinessRuleHook</c> and the tenant's leave rules.
+    /// Like legacy's XPO objects after its raw SQL, the in-memory entities keep the old value for the rest of
+    /// the run; nothing in the run reads it back.
+    ///
+    /// <para>Legacy writes every matching leave, already-flagged or not; this skips the already-flagged ones,
+    /// which leaves the database in the same state.</para>
+    /// </summary>
+    private async Task MarkAdvanceLeavePaidAsync(List<EmployeeAbsence> absences)
+    {
+        if (absences.Count == 0)
+        {
+            return;
+        }
+
+        if (AdvanceLeavePaidFlagWriter != null)
+        {
+            await AdvanceLeavePaidFlagWriter.MarkAdvanceLeavePaidAsync(absences.Select(r => r.Id).ToList());
+            return;
+        }
+
+        // Only reachable for a service built by hand with in-memory repositories (unit tests): there is no
+        // change tracker and no SaveChanges, so flipping the object is the whole write. Never call
+        // IRepository.UpdateAsync here -- that is exactly the hook-firing path legacy avoided.
+        Logger.Warn("IAdvanceLeavePaidFlagWriter was not injected; AdvanceLeavePaid set on the in-memory entity only.");
+        foreach (var absence in absences)
+        {
+            absence.AdvanceLeavePaid = true;
+        }
     }
 
     #region << Legacy Program.cs lines 2666/2675-2676 (AbsenceTypeList + wtLeavePayWageList) >>
@@ -293,13 +338,9 @@ public class EmployeeLeavePayCalculationService : HCMv3DomainServiceBase, IEmplo
 
                     // Legacy lines 219-243: flag them as advance-paid. Not on a SIMULATION run, which leaves the
                     // leave as it was (no write in legacy's simulation leave pay either).
-                    foreach (var empAdvanceLeave in advanceAbsences)
+                    if (!PayrollSimulationScope.IsActive)
                     {
-                        if (!empAdvanceLeave.AdvanceLeavePaid && !PayrollSimulationScope.IsActive)
-                        {
-                            empAdvanceLeave.AdvanceLeavePaid = true;
-                            await _employeeAbsenceRepository.UpdateAsync(empAdvanceLeave);
-                        }
+                        await MarkAdvanceLeavePaidAsync(advanceAbsences.Where(r => !r.AdvanceLeavePaid).ToList());
                     }
                 }
 

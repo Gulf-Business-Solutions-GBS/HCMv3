@@ -323,6 +323,112 @@ public class PayrollAdminToolsAppService_Tests : PayrollManagementAppServiceTest
 
     #endregion
 
+    #region DeleteSalaryRegisters -- AdvanceLeavePaid reset (legacy uscSalaryRegisterDelete.ascx.cs 831-878)
+
+    private static readonly DateTime OffCyclePayDate = new DateTime(2025, 1, 20);
+
+    private static EmployeeAbsence AdvancePaidLeave(int id, int employeeId, DateTime paymentDate)
+    {
+        return new EmployeeAbsence
+        {
+            Id = id,
+            TenantId = 1,
+            EmployeeId = employeeId,
+            LeavePaymentType = LeavePaymentType.PayInAdvance,
+            PaymentDate = paymentDate,
+            AdvanceLeavePaid = true
+        };
+    }
+
+    private SalaryRegister CreateOffCycleRegister(int employeeId, string reasonNameEn)
+    {
+        var register = CreateSalaryRegister(employeeId, new DateTime(2025, 1, 31), PayrollRunType.OffCycle);
+
+        var reasonType = new PayrollReasonType { TenantId = TenantId, Code = reasonNameEn, NameEn = reasonNameEn, NameAr = reasonNameEn };
+        Context.PayrollReasonTypes.Add(reasonType);
+        Context.SaveChanges();
+
+        register.PayrollReasonTypeId = reasonType.Id;
+        register.OffCyclePaymentDate = OffCyclePayDate;
+        Context.SaveChanges();
+        return register;
+    }
+
+    private async Task DeleteOffCycleAsync(string employeeCode, EmployeeAbsence leave)
+    {
+        var service = CreateAppService();
+        service.EmployeeAbsenceRepository = PayrollEngineFakes.Repo(leave);
+
+        await service.DeleteSalaryRegisters(new SalaryRegisterMaintenanceInput
+        {
+            Month = 1,
+            Year = 2025,
+            EmployeeCodes = new[] { employeeCode },
+            PayrollRunType = PayrollRunType.OffCycle
+        });
+    }
+
+    [Fact]
+    public async Task Should_Reset_AdvanceLeavePaid_When_Deleting_An_Advance_Leave_OffCycle_Register()
+    {
+        var employee = CreateEmployee("AL1");
+        CreateOffCycleRegister(employee.Id, PayrollOffCycleReasons.AdvanceLeave);
+        var leave = AdvancePaidLeave(1, employee.Id, OffCyclePayDate);
+
+        await DeleteOffCycleAsync("AL1", leave);
+
+        leave.AdvanceLeavePaid.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task Should_Not_Reset_AdvanceLeavePaid_When_Deleting_An_End_Of_Service_Register()
+    {
+        // Legacy line 833: End Of Service off-cycles are excluded.
+        var employee = CreateEmployee("AL2");
+        CreateOffCycleRegister(employee.Id, PayrollOffCycleReasons.EndOfService);
+        var leave = AdvancePaidLeave(1, employee.Id, OffCyclePayDate);
+
+        await DeleteOffCycleAsync("AL2", leave);
+
+        leave.AdvanceLeavePaid.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task Should_Not_Reset_AdvanceLeavePaid_For_A_Leave_Paid_On_Another_Date()
+    {
+        // Legacy line 859: only leaves whose PaymentDate equals the register's OffCyclePaymentDate.
+        var employee = CreateEmployee("AL3");
+        CreateOffCycleRegister(employee.Id, PayrollOffCycleReasons.AdvanceLeave);
+        var leave = AdvancePaidLeave(1, employee.Id, OffCyclePayDate.AddDays(1));
+
+        await DeleteOffCycleAsync("AL3", leave);
+
+        leave.AdvanceLeavePaid.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task Should_Not_Reset_AdvanceLeavePaid_When_Deleting_A_Regular_Register()
+    {
+        var employee = CreateEmployee("AL4");
+        CreateSalaryRegister(employee.Id, new DateTime(2025, 1, 31), PayrollRunType.Regular);
+        var leave = AdvancePaidLeave(1, employee.Id, default(DateTime));
+
+        var service = CreateAppService();
+        service.EmployeeAbsenceRepository = PayrollEngineFakes.Repo(leave);
+
+        await service.DeleteSalaryRegisters(new SalaryRegisterMaintenanceInput
+        {
+            Month = 1,
+            Year = 2025,
+            EmployeeCodes = new[] { "AL4" },
+            PayrollRunType = PayrollRunType.Regular
+        });
+
+        leave.AdvanceLeavePaid.ShouldBeTrue();
+    }
+
+    #endregion
+
     #region UnlockSalaryRegisters (legacy uscPayrollConfigPanel line 1397)
 
     [Fact]

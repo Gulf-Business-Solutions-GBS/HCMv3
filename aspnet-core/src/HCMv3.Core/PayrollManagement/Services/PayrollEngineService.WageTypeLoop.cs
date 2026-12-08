@@ -104,7 +104,7 @@ public partial class PayrollEngineService
 
                 if (!isSimulation)
                 {
-                    EnsureTimeRegisterApproved(settings, employee, payStartDate, offCycleEndDate);
+                    EnsureTimeRegisterApproved(settings, employee, payStartDate, offCycleEndDate, isOffCycle: true);
                 }
 
                 #region << Clear 2005 / 2011 before recalculating -- legacy lines 1787-1851 >>
@@ -488,7 +488,12 @@ public partial class PayrollEngineService
     /// <c>ManageTimeSettings.EnableTimeRegisterApproval</c> is on, ANY unapproved TimeRegister row in the pay
     /// window fails the employee.
     /// </summary>
-    private void EnsureTimeRegisterApproved(PayrollEngineSettings settings, Employee employee, DateTime startDate, DateTime endDate)
+    private void EnsureTimeRegisterApproved(
+        PayrollEngineSettings settings,
+        Employee employee,
+        DateTime startDate,
+        DateTime endDate,
+        bool isOffCycle = false)
     {
         if (!settings.EnableTimeRegisterApproval)
         {
@@ -503,8 +508,12 @@ public partial class PayrollEngineService
 
         if (hasUnapproved)
         {
+            // Legacy words the two arms differently: lines 1684/1689 (Regular) vs line 1804 (OffCycle, "...found
+            // for offcycle payment for Employee"). Both use plain emp.Code.
             throw new UserFriendlyException(string.Format(
-                "Time register records with status not approved found for Employee : {0} between '{1}' and '{2}'",
+                isOffCycle
+                    ? "Time register records with status not approved found for offcycle payment for Employee : {0} between '{1}' and '{2}'"
+                    : "Time register records with status not approved found for Employee : {0} between '{1}' and '{2}'",
                 employee.Code,
                 startDate.ToString("dd/MM/yyyy"),
                 endDate.ToString("dd/MM/yyyy")));
@@ -534,7 +543,7 @@ public partial class PayrollEngineService
             {
                 throw new UserFriendlyException(string.Format(
                     "Full and Final Payment Compensation Date entry not found for offcycle payment for Employee : {0} on offCycle Payment Date",
-                    employee.Code));
+                    CodeWithFullNameEn(employee)));   // legacy line 1715
             }
 
             var separation = _employeeSeparationRepository.GetAll()
@@ -546,7 +555,7 @@ public partial class PayrollEngineService
             {
                 throw new UserFriendlyException(string.Format(
                     "Separation entry not found for offcycle payment for Employee : {0} on offCycle Payment Date",
-                    employee.Code));
+                    CodeWithFullNameEn(employee)));   // legacy line 1707
             }
 
             return separation.LastDayInService < eos.CompensationDate
@@ -584,7 +593,7 @@ public partial class PayrollEngineService
             if (adjustment == null)
             {
                 throw new UserFriendlyException(string.Format(
-                    "Leaves not found for offcycle payment for Employee :{0}", employee.Code));
+                    "Leaves not found for offcycle payment for Employee :{0}", CodeWithFullNameEn(employee)));   // legacy line 1769
             }
 
             return adjustment.EffectiveDate.Date;
@@ -597,7 +606,7 @@ public partial class PayrollEngineService
             if (adjustment == null)
             {
                 throw new UserFriendlyException(string.Format(
-                    "Leave encashment not found for offcycle payment for Employee :{0}", employee.Code));
+                    "Leave encashment not found for offcycle payment for Employee :{0}", CodeWithFullNameEn(employee)));   // legacy line 1787
             }
 
             return adjustment.EffectiveDate.Date;

@@ -1211,13 +1211,11 @@ public class PayrollDayCountServiceTests : AppTestBase
     [Fact]
     public async Task GetPresentDaysAsync_Should_Switch_To_Actual_Working_Days_When_The_OffCycle_Leave_Ends_MidMonth()
     {
-        // "IsLeaveEnded" (legacy line 4623): monthEndDate > offCycleEndDate flips the fixed-days branch to
-        // the actual-days branch and truncates the window at offCycleEndDate.
-        //
-        // REGRESSION GUARD: this is the case where GetPresentDays' month-start..month-END row predicate
-        // exceeds legacy's TimeRegister cache upper bound (payStartDate..offCycleEndDate, Program.cs line
-        // 1773). Reading the full month here yields 25 instead of 13 -- i.e. paying an employee whose leave
-        // ended on Feb 15 for the whole month. See IPayrollDayCountService remarks.
+        // "IsLeaveEnded" (legacy Program.cs lines 4644-4653): monthEndDate > offCycleEndDate flips the
+        // fixed-days branch to the actual-days branch and truncates monthEndDate at offCycleEndDate BEFORE the
+        // TimeRegister rows are read (legacy line 4656). So the rows stop at Feb 15 -- not because of any cache
+        // bound (legacy GetEmployeeTimeRegister, lines 2772-2775, is unfiltered) but because of that truncation.
+        // Reading the full month here would yield 25 instead of 13.
         var employeeId = CreateEmployee(new DateTime(2020, 1, 1));
         CreateEmployeeContract(employeeId, new DateTime(2020, 1, 1), new DateTime(2030, 12, 31));
         CreateWageType("4014", BillingMethod.FixedDaysPerMonth, ProrateMethod.WorkingDays, fixedDays: 26);

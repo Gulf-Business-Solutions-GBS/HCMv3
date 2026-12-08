@@ -12,4 +12,6 @@ public class EmployeeSubGroupCommissionDto : EntityDto<int>
     public string EmployeeSubGroupName { get; set; }
 
     public int? WageTypeId { get; set; }
+
+    public string WageTypeName { get; set; }
 }

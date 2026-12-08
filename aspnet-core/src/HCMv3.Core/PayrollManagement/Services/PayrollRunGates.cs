@@ -4,8 +4,8 @@ namespace HCMv3.PayrollManagement.Services;
 
 /// <summary>
 /// The two run-type predicates the legacy calculated-pay branches repeat verbatim in front of nearly every
-/// wage rule of <c>HCM10.PayrollEngine/EmployeeCalculatedPayService.cs</c>. These are NOT the four dispatcher
-/// gates of <see cref="IWageTypeCalculatorResolver"/> (IsOnHold / AllowToCalculate / Allow_CalcWageType /
+/// wage rule of <c>HCM10.PayrollEngine/EmployeeCalculatedPayService.cs</c>. These are NOT the dispatcher
+/// gates of <see cref="IWageTypeCalculatorResolver"/> (IsOnHold / Allow_CalcWageType /
 /// IsNotReturnFromLeave) -- those are applied once, before a calculator runs. These two are per-rule
 /// behaviour: legacy applies <see cref="AllowIncludingAdvanceLeave"/> to some codes and
 /// <see cref="AllowEndOfServiceOnly"/> to others, and the difference is deliberate.

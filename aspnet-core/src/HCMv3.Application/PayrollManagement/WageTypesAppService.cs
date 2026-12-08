@@ -53,6 +53,20 @@ public class WageTypesAppService : HCMv3AppServiceBase, IWageTypesAppService
             items.Select(ToDto).ToList());
     }
 
+    /// <summary>
+    /// The wage types a Grade tab may pick (legacy lookup filters), ordered by code.
+    /// </summary>
+    [HttpPost]
+    public async Task<ListResultDto<WageTypeDto>> GetLookup(GetWageTypeLookupInput input)
+    {
+        var items = await _wageTypeRepository.GetAll()
+            .Where(WageTypeLookupFilters.For(input.Purpose))
+            .OrderBy(w => w.Code)
+            .ToListAsync();
+
+        return new ListResultDto<WageTypeDto>(items.Select(ToDto).ToList());
+    }
+
     public async Task<GetWageTypeForEditOutput> GetWageTypeForEdit(EntityDto input)
     {
         var entity = await _wageTypeRepository.GetAsync(input.Id);

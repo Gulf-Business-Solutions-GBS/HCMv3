@@ -16,17 +16,20 @@ namespace HCMv3.PayrollManagement;
 /// <summary>
 /// Application service for the fixed asset-allowance wage type entry of an <see cref="EmployeeSubGroup"/>
 /// (ported from legacy XAF EmployeeSubGroupAssetAllowance business object), listed separately and linked
-/// back via <see cref="EmployeeSubGroupAssetAllowance.EmployeeSubGroupId"/>. <c>WageTypeId</c> is a nullable
-/// FK to the not-yet-ported <c>WageType</c> lookup (a later wave).
+/// back via <see cref="EmployeeSubGroupAssetAllowance.EmployeeSubGroupId"/>.
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_PayrollManagement_EmployeeSubGroupAssetAllowances)]
 public class EmployeeSubGroupAssetAllowancesAppService : HCMv3AppServiceBase, IEmployeeSubGroupAssetAllowancesAppService
 {
     private readonly IRepository<EmployeeSubGroupAssetAllowance> _employeeSubGroupAssetAllowanceRepository;
+    private readonly IRepository<WageType> _wageTypeRepository;
 
-    public EmployeeSubGroupAssetAllowancesAppService(IRepository<EmployeeSubGroupAssetAllowance> employeeSubGroupAssetAllowanceRepository)
+    public EmployeeSubGroupAssetAllowancesAppService(
+        IRepository<EmployeeSubGroupAssetAllowance> employeeSubGroupAssetAllowanceRepository,
+        IRepository<WageType> wageTypeRepository)
     {
         _employeeSubGroupAssetAllowanceRepository = employeeSubGroupAssetAllowanceRepository;
+        _wageTypeRepository = wageTypeRepository;
     }
 
     [HttpPost]
@@ -45,9 +48,16 @@ public class EmployeeSubGroupAssetAllowancesAppService : HCMv3AppServiceBase, IE
             .PageBy(input)
             .ToListAsync();
 
+        var wageTypeNames = await WageTypeNameLookup.GetNamesAsync(_wageTypeRepository, items.Select(x => x.WageTypeId));
+
         return new PagedResultDto<EmployeeSubGroupAssetAllowanceDto>(
             totalCount,
-            items.Select(ToDto).ToList());
+            items.Select(x =>
+            {
+                var dto = ToDto(x);
+                dto.WageTypeName = WageTypeNameLookup.NameOf(wageTypeNames, x.WageTypeId);
+                return dto;
+            }).ToList());
     }
 
     public async Task<GetEmployeeSubGroupAssetAllowanceForEditOutput> GetEmployeeSubGroupAssetAllowanceForEdit(EntityDto input)
@@ -115,6 +125,11 @@ public class EmployeeSubGroupAssetAllowancesAppService : HCMv3AppServiceBase, IE
     /// </summary>
     private async Task ValidateAsync(EmployeeSubGroupAssetAllowance entity)
     {
+        if (!entity.WageTypeId.HasValue)
+        {
+            throw new UserFriendlyException(L("RequiredField", L("WageType")));
+        }
+
         var duplicate = await _employeeSubGroupAssetAllowanceRepository.GetAll()
             .AnyAsync(a => a.Id != entity.Id &&
                            a.EmployeeSubGroupId == entity.EmployeeSubGroupId &&
