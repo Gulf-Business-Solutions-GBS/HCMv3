@@ -440,6 +440,12 @@ public class WageTypeCalculatorResolver_Tests
     [InlineData("27")]
     [InlineData("29")]
     [InlineData("31")]
+    [InlineData("3000")]
+    [InlineData("3001")]
+    [InlineData("3002")]
+    [InlineData("3003")]
+    [InlineData("3004")]
+    [InlineData("3005")]
     [InlineData("9000")]
     public async Task Should_Not_Apply_The_All_Earnings_Hold_To_Codes_Legacy_Does_Not_Hold(string code)
     {

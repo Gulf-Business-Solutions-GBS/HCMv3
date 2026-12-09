@@ -39,7 +39,8 @@ public static class AdvanceLeavePaidReset
         int employeeId,
         PayrollRunType payrollRunType,
         string payrollReasonTypeNameEn,
-        DateTime offCyclePaymentDate)
+        DateTime offCyclePaymentDate,
+        IAdvanceLeavePaidFlagWriter flagWriter = null)
     {
         if (employeeAbsenceRepository == null)
         {
@@ -61,6 +62,13 @@ public static class AdvanceLeavePaidReset
                         && r.PaymentDate == offCyclePaymentDate
                         && r.AdvanceLeavePaid)
             .ToList();
+
+        // Legacy line 866 is raw SQL so nothing fires; the writer does the same (no business-rule hook, no
+        // payroll-lock guard). The tracked-entity path below is kept only for callers without a writer.
+        if (flagWriter != null)
+        {
+            return await flagWriter.ClearAdvanceLeavePaidAsync(advancePaidLeaves.Select(l => l.Id).ToList());
+        }
 
         // Legacy lines 864-871.
         foreach (var leave in advancePaidLeaves)

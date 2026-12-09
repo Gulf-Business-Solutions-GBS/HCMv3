@@ -27,7 +27,13 @@ public class AdvanceLeavePaidFlagWriter : IAdvanceLeavePaidFlagWriter, ITransien
         _employeeAbsenceRepository = employeeAbsenceRepository;
     }
 
-    public async Task<int> MarkAdvanceLeavePaidAsync(IReadOnlyCollection<int> employeeAbsenceIds)
+    public Task<int> MarkAdvanceLeavePaidAsync(IReadOnlyCollection<int> employeeAbsenceIds)
+        => SetAdvanceLeavePaidAsync(employeeAbsenceIds, true);
+
+    public Task<int> ClearAdvanceLeavePaidAsync(IReadOnlyCollection<int> employeeAbsenceIds)
+        => SetAdvanceLeavePaidAsync(employeeAbsenceIds, false);
+
+    private async Task<int> SetAdvanceLeavePaidAsync(IReadOnlyCollection<int> employeeAbsenceIds, bool value)
     {
         if (employeeAbsenceIds == null || employeeAbsenceIds.Count == 0)
         {
@@ -38,6 +44,6 @@ public class AdvanceLeavePaidFlagWriter : IAdvanceLeavePaidFlagWriter, ITransien
 
         return await _employeeAbsenceRepository.GetAll()
             .Where(a => ids.Contains(a.Id))
-            .ExecuteUpdateAsync(setters => setters.SetProperty(a => a.AdvanceLeavePaid, true));
+            .ExecuteUpdateAsync(setters => setters.SetProperty(a => a.AdvanceLeavePaid, value));
     }
 }

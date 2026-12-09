@@ -98,17 +98,18 @@ export class EmployeeGroupsComponent extends AppComponentBase implements OnInit 
     getMenuItems(record: EmployeeGroupDto): MenuItem[] {
         const items: MenuItem[] = [];
 
-        items.push({
-            label: this.l('Details'),
-            icon: 'pi pi-eye',
-            command: () => this.viewDetails(record),
-        });
-
+        // Legacy edited a profile in its detail view; that view is the profile's page, so Edit opens it too.
         if (this.permission.isGranted('Pages.PayrollManagement.EmployeeGroups.Edit')) {
             items.push({
                 label: this.l('Edit'),
                 icon: 'pi pi-pencil',
-                command: () => this.createOrEditModal().show(record.id),
+                command: () => this.viewDetails(record),
+            });
+        } else {
+            items.push({
+                label: this.l('Details'),
+                icon: 'pi pi-eye',
+                command: () => this.viewDetails(record),
             });
         }
 

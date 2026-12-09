@@ -59,6 +59,12 @@ public class SalaryRegistersAppService : HCMv3AppServiceBase, ISalaryRegistersAp
     /// </summary>
     public IRepository<EmployeePayment> EmployeePaymentRepository { get; set; }
 
+    /// <summary>
+    /// Clears AdvanceLeavePaid on delete without the leave business rules or payroll lock, as legacy's raw SQL
+    /// does. Property-injected; without it the reset falls back to a tracked update.
+    /// </summary>
+    public HCMv3.PayrollManagement.Services.IAdvanceLeavePaidFlagWriter AdvanceLeavePaidFlagWriter { get; set; }
+
     [HttpPost]
     public async Task<PagedResultDto<SalaryRegisterDto>> GetAll(GetAllSalaryRegistersInput input)
     {
@@ -183,7 +189,8 @@ public class SalaryRegistersAppService : HCMv3AppServiceBase, ISalaryRegistersAp
                 entity.EmployeeId,
                 entity.PayrollRunType,
                 reasonNameEn,
-                entity.OffCyclePaymentDate);
+                entity.OffCyclePaymentDate,
+                AdvanceLeavePaidFlagWriter);
 
             // Legacy lines 837-851: and the 2005 recovery rows the run posted.
             await AdvanceLeavePaidReset.DeleteAdvanceRecoveryForDeletedRegisterAsync(

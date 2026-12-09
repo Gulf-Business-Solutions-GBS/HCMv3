@@ -60,14 +60,18 @@ public static class EmployeeServiceEndGate
             if (rejoin == null)
             {
                 separation = separationRepository.GetAll()
-                    .FirstOrDefault(s => s.EmployeeId == employeeId && s.RevokeDate == null);
+                    .Where(s => s.EmployeeId == employeeId && s.RevokeDate == null)
+                    .OrderBy(s => s.Id)
+                    .FirstOrDefault();
             }
             else
             {
                 separation = separationRepository.GetAll()
-                    .FirstOrDefault(s => s.EmployeeId == employeeId
+                    .Where(s => s.EmployeeId == employeeId
                                          && s.RevokeDate == null
-                                         && s.LastDayInService >= rejoin.RejoinDate);
+                                         && s.LastDayInService >= rejoin.RejoinDate)
+                    .OrderBy(s => s.Id)
+                    .FirstOrDefault();
             }
 
             if (separation == null)

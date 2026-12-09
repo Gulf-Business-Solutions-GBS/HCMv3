@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 using HCMv3.PayrollManagement;
 using HCMv3.PayrollManagement.PayrollLock;
@@ -55,6 +56,34 @@ public class AdvanceLeavePaidReset_Tests
         (await Reset(leave)).ShouldBe(1);
 
         leave.AdvanceLeavePaid.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task Should_Clear_The_Flag_Through_The_Writer_When_One_Is_Given()
+    {
+        var leave = Leave();
+        var writer = Substitute.For<IAdvanceLeavePaidFlagWriter>();
+        writer.ClearAdvanceLeavePaidAsync(Arg.Any<System.Collections.Generic.IReadOnlyCollection<int>>()).Returns(1);
+
+        var count = await AdvanceLeavePaidReset.ResetForDeletedRegisterAsync(
+            Repo(leave), null, EmployeeId, PayrollRunType.OffCycle, PayrollOffCycleReasons.AdvanceLeave, PaymentDate, writer);
+
+        count.ShouldBe(1);
+        await writer.Received(1).ClearAdvanceLeavePaidAsync(
+            Arg.Is<System.Collections.Generic.IReadOnlyCollection<int>>(ids => ids.Count == 1 && ids.Contains(leave.Id)));
+        // The tracked entity is left alone, so no business-rule hook or payroll-lock guard fires.
+        leave.AdvanceLeavePaid.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task Should_Not_Call_The_Writer_For_An_End_Of_Service_Register()
+    {
+        var writer = Substitute.For<IAdvanceLeavePaidFlagWriter>();
+
+        await AdvanceLeavePaidReset.ResetForDeletedRegisterAsync(
+            Repo(Leave()), null, EmployeeId, PayrollRunType.OffCycle, PayrollOffCycleReasons.EndOfService, PaymentDate, writer);
+
+        await writer.DidNotReceive().ClearAdvanceLeavePaidAsync(Arg.Any<System.Collections.Generic.IReadOnlyCollection<int>>());
     }
 
     [Fact]

@@ -30,4 +30,11 @@ public interface IAdvanceLeavePaidFlagWriter
     /// of rows written.
     /// </summary>
     Task<int> MarkAdvanceLeavePaidAsync(IReadOnlyCollection<int> employeeAbsenceIds);
+
+    /// <summary>
+    /// Sets <c>AdvanceLeavePaid = false</c> on the given rows -- legacy <c>uscSalaryRegisterDelete.ascx.cs</c> line 866
+    /// (<c>Update EmployeeAbsence SET AdvanceLeavePaid = 0 WHERE OID = ...</c>), used when an off-cycle register is
+    /// deleted. Same contract: no business-rule hook, no payroll-lock guard, no audit columns. Returns rows written.
+    /// </summary>
+    Task<int> ClearAdvanceLeavePaidAsync(IReadOnlyCollection<int> employeeAbsenceIds);
 }

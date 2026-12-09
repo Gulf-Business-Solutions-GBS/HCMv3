@@ -183,6 +183,13 @@ public class WageTypeCalculatorResolver : HCMv3DomainServiceBase, IWageTypeCalcu
         "27",
         "29",
         "31",
+        // Provisions 3000-3005: legacy ECPS 188-395 never call IsOnHold for them, whatever their BillingType.
+        "3000",
+        "3001",
+        "3002",
+        "3003",
+        "3004",
+        "3005",
         PayrollEngineWageCodes.NetPay
     };
 

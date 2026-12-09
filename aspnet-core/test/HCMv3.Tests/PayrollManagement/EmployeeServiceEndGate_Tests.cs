@@ -32,11 +32,11 @@ public class EmployeeServiceEndGate_Tests
             date ?? Date);
     }
 
-    private static EmployeeSeparation Separation(DateTime lastDayInService, int employeeId = EmployeeId, DateTime? revokeDate = null)
+    private static EmployeeSeparation Separation(DateTime lastDayInService, int employeeId = EmployeeId, DateTime? revokeDate = null, int id = 1)
     {
         return new EmployeeSeparation
         {
-            Id = 1, TenantId = 1, EmployeeId = employeeId,
+            Id = id, TenantId = 1, EmployeeId = employeeId,
             LastDayInService = lastDayInService,
             RevokeDate = revokeDate
         };
@@ -107,6 +107,17 @@ public class EmployeeServiceEndGate_Tests
                 new[] { Separation(new DateTime(2025, 2, 10)) },
                 new[] { Rejoin(1, new DateTime(1753, 1, 1)), Rejoin(2, default(DateTime)) })
             .ShouldBeFalse();
+    }
+
+    [Fact]
+    public void Should_Use_The_Earliest_Unrevoked_Separation_Whatever_The_Row_Order()
+    {
+        // Legacy line 1181 takes the first un-revoked separation (Oid order). Listed newest first here.
+        Allow(new[]
+        {
+            Separation(new DateTime(2025, 3, 10), id: 2),
+            Separation(new DateTime(2025, 1, 10), id: 1)
+        }).ShouldBeFalse();
     }
 
     [Fact]

@@ -1,31 +1,33 @@
 import { Component, OnInit, computed, inject, signal, viewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { FormsModule, NgForm } from '@angular/forms';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { AppComponentBase } from '@shared/common/app-component-base';
-import { CreateOrEditEmployeeGroupDto, EmployeeGroupsServiceProxy } from '@shared/service-proxies/service-proxies';
+import { CreateOrEditEmployeeGroupDto, EmployeeGroupsServiceProxy, Unit } from '@shared/service-proxies/service-proxies';
 import { finalize } from 'rxjs/operators';
 import { SubHeaderComponent } from '@app/shared/common/sub-header/sub-header.component';
 import { BreadcrumbStep, RecordBreadcrumbComponent } from '@app/shared/common/breadcrumb/record-breadcrumb.component';
 import { BusyIfDirective } from '@shared/utils/busy-if.directive';
+import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
+import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
-import { CreateOrEditEmployeeGroupModalComponent } from '../create-or-edit-employee-group-modal.component';
 import { EmployeeSubGroupsComponent } from '../../employee-sub-groups/employee-sub-groups.component';
 
 /**
- * One employee group: its own settings, read-only, and its sub groups below.
- *
- * Sub groups live here rather than on a screen of their own because each belongs to exactly one group --
- * looking for "Default Grade" means first knowing it is a grade of "Default Normal Staff".
+ * One salary profile, laid out like the legacy EmployeeGroup detail view: its own fields edited in place
+ * (Code, names | indemnity maximum) and its grades below.
  */
 @Component({
     templateUrl: './employee-group-detail.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        FormsModule,
         SubHeaderComponent,
         RecordBreadcrumbComponent,
         BusyIfDirective,
+        ButtonBusyDirective,
+        ValidationMessagesComponent,
         LocalizePipe,
-        CreateOrEditEmployeeGroupModalComponent,
         EmployeeSubGroupsComponent,
     ],
 })
@@ -34,19 +36,22 @@ export class EmployeeGroupDetailComponent extends AppComponentBase implements On
     private _router = inject(Router);
     private _employeeGroupsService = inject(EmployeeGroupsServiceProxy);
 
-    readonly editModal = viewChild<CreateOrEditEmployeeGroupModalComponent>('editModal');
+    readonly profileForm = viewChild<NgForm>('profileForm');
 
     readonly employeeGroupId = signal<number | undefined>(undefined);
-    readonly employeeGroup = signal<CreateOrEditEmployeeGroupDto | undefined>(undefined);
+    readonly record = signal<CreateOrEditEmployeeGroupDto | undefined>(undefined);
+    /** The saved title, so the heading does not change while the name is being typed. */
+    readonly title = signal<string>('');
     readonly loading = signal<boolean>(false);
+    readonly saving = signal<boolean>(false);
 
     readonly canEdit = this.permission.isGranted('Pages.PayrollManagement.EmployeeGroups.Edit');
     readonly canSeeSubGroups = this.permission.isGranted('Pages.PayrollManagement.EmployeeSubGroups');
 
-    readonly title = computed(() => {
-        const group = this.employeeGroup();
-        return group ? `${group.code} - ${group.nameEn}` : '';
-    });
+    readonly units = [
+        { value: Unit.Day, name: 'Day' },
+        { value: Unit.Month, name: 'Month' },
+    ];
 
     readonly breadcrumb = computed<BreadcrumbStep[]>(() => {
         const steps: BreadcrumbStep[] = [{ label: 'EmployeeGroups', isKey: true, route: '/app/admin/employee-groups' }];
@@ -71,15 +76,51 @@ export class EmployeeGroupDetailComponent extends AppComponentBase implements On
         this._employeeGroupsService
             .getEmployeeGroupForEdit(id)
             .pipe(finalize(() => this.loading.set(false)))
-            .subscribe((result) => this.employeeGroup.set(result.employeeGroup));
+            .subscribe((result) => {
+                const group = result.employeeGroup;
+                this.record.set(group);
+                this.title.set(`${group.code} - ${group.nameEn}`);
+            });
     }
 
-    /** The group's settings are few, so they are changed in the same dialog the list uses. */
-    edit(): void {
-        const id = this.employeeGroupId();
-        if (id) {
-            this.editModal().show(id);
+    formValid(): boolean {
+        return !!this.profileForm()?.form.valid;
+    }
+
+    /** Save keeps the page open, as legacy Save did; Save & Close returns to the list. */
+    save(close: boolean): void {
+        const record = this.record();
+        if (!record || !this.formValid()) {
+            return;
         }
+
+        this.saving.set(true);
+        this._employeeGroupsService
+            .createOrEdit(record)
+            .pipe(finalize(() => this.saving.set(false)))
+            .subscribe(() => {
+                this.notify.info(this.l('SavedSuccessfully'));
+                if (close) {
+                    this.goBack();
+                } else {
+                    this.load(record.id);
+                }
+            });
+    }
+
+    /** Legacy NameEn setter: a blank Arabic name takes the English name once it is typed. */
+    mirrorNameAr(): void {
+        const current = this.record();
+        if (current?.nameEn && !current.nameAr) {
+            this.updateField('nameAr', current.nameEn);
+        }
+    }
+
+    updateField(field: keyof CreateOrEditEmployeeGroupDto, value: any): void {
+        const next = new CreateOrEditEmployeeGroupDto();
+        Object.assign(next, this.record());
+        (next as any)[field] = value;
+        this.record.set(next);
     }
 
     goBack(): void {
