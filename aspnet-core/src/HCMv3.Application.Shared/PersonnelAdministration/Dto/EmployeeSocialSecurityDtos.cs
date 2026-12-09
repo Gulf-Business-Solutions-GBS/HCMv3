@@ -26,6 +26,7 @@ public class CreateOrEditEmployeeSocialSecurityDto
 
     public DateTime StartDate { get; set; }
 
+    /// <summary>Read only: calculated from the employee's next Effective Date. A value sent on save is ignored.</summary>
     public DateTime EndDate { get; set; }
 
     public bool SocialSecurityContrib { get; set; }

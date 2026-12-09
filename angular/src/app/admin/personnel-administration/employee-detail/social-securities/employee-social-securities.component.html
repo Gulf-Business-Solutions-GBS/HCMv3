@@ -35,16 +35,12 @@
                             ">
                             {{ 'Actions' | localize }}
                         </th>
-                        <th>{{ 'SocialSecurityNum' | localize }}</th>
                         <th pSortableColumn="startDate">
-                            {{ 'StartDate' | localize }}
+                            {{ 'EffectiveDate' | localize }}
                             <p-sortIcon field="startDate" />
                         </th>
-                        <th pSortableColumn="endDate">
-                            {{ 'EndDate' | localize }}
-                            <p-sortIcon field="endDate" />
-                        </th>
                         <th>{{ 'SocialSecurityContrib' | localize }}</th>
+                        <th>{{ 'SocialSecurityNum' | localize }}</th>
                     </tr>
                 </ng-template>
                 <ng-template #body let-record="$implicit">
@@ -66,10 +62,9 @@
                                 {{ 'Actions' | localize }}
                             </button>
                         </td>
-                        <td>{{ record.socialSecurityNum }}</td>
                         <td>{{ record.startDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                        <td>{{ record.endDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                        <td>{{ record.socialSecurityContrib }}</td>
+                        <td>{{ (record.socialSecurityContrib ? 'Yes' : 'No') | localize }}</td>
+                        <td>{{ record.socialSecurityNum }}</td>
                     </tr>
                 </ng-template>
             </p-table>

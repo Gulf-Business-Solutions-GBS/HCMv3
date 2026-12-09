@@ -42,19 +42,29 @@ export class CreateOrEditSocialSecurityEducationAllowanceModalComponent extends 
     readonly educationBranches = signal<SimpleLookupDto[]>([]);
     readonly educations = signal<SimpleLookupDto[]>([]);
 
-    show(socialSecurityEducationAllowanceId?: number): void {
-        this.active.set(true);
+    /** True when opened from a Social Security record's own screen: the row belongs to that record, so it is not offered. */
+    readonly fixedSocialSecurity = signal<boolean>(false);
 
-        this._socialSecuritiesService
-            .getAll(
-                new GetAllSocialSecuritiesInput({
-                    maxResultCount: 1000,
-                    skipCount: 0,
-                    sorting: undefined,
-                    nationalityId: undefined,
-                })
-            )
-            .subscribe((result) => this.socialSecurities.set(result.items));
+    /**
+     * @param socialSecurityEducationAllowanceId the row to edit; omitted to add one.
+     * @param socialSecurityId the Social Security record the row belongs to, when opened from that record's screen.
+     */
+    show(socialSecurityEducationAllowanceId?: number, socialSecurityId?: number): void {
+        this.active.set(true);
+        this.fixedSocialSecurity.set(!!socialSecurityId);
+
+        if (!socialSecurityId) {
+            this._socialSecuritiesService
+                .getAll(
+                    new GetAllSocialSecuritiesInput({
+                        maxResultCount: 1000,
+                        skipCount: 0,
+                        sorting: undefined,
+                        nationalityId: undefined,
+                    })
+                )
+                .subscribe((result) => this.socialSecurities.set(result.items));
+        }
 
         this._educationBranchesService
             .getAll(
@@ -79,7 +89,9 @@ export class CreateOrEditSocialSecurityEducationAllowanceModalComponent extends 
             .subscribe((result) => this.educations.set(result.items));
 
         if (!socialSecurityEducationAllowanceId) {
-            this.socialSecurityEducationAllowance.set(new CreateOrEditSocialSecurityEducationAllowanceDto());
+            const row = new CreateOrEditSocialSecurityEducationAllowanceDto();
+            row.socialSecurityId = socialSecurityId;
+            this.socialSecurityEducationAllowance.set(row);
             this.modal().show();
         } else {
             this._socialSecurityEducationAllowancesService
@@ -92,7 +104,9 @@ export class CreateOrEditSocialSecurityEducationAllowanceModalComponent extends 
     }
 
     onShown(): void {
-        document.getElementById('SocialSecurityEducationAllowance_SocialSecurityId')?.focus();
+        document
+            .getElementById(this.fixedSocialSecurity() ? 'SocialSecurityEducationAllowance_EducationBranchId' : 'SocialSecurityEducationAllowance_SocialSecurityId')
+            ?.focus();
     }
 
     save(): void {

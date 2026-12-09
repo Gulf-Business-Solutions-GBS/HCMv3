@@ -8,7 +8,7 @@
     aria-labelledby="createOrEditModal"
     aria-hidden="true"
     [config]="{ backdrop: 'static', keyboard: !saving() }">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-xl">
         <div class="modal-content">
             @if (active()) {
                 <form #socialSecurityForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
@@ -28,8 +28,9 @@
                             [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
+                        <!-- Field order as on the legacy (LHRMS) Social Security form. -->
                         <div class="row">
-                            <div class="col-md-6 mb-5">
+                            <div class="col-md-4 mb-5">
                                 <label class="form-label required" for="SocialSecurity_NationalityId">{{ 'NationalityId' | localize }}</label>
                                 <select
                                     id="SocialSecurity_NationalityId"
@@ -46,19 +47,7 @@
                                 </select>
                                 <validation-messages [formCtrl]="nationalityIdInput" />
                             </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="SocialSecurity_EarningsCap">{{ 'EarningsCap' | localize }}</label>
-                                <input
-                                    id="SocialSecurity_EarningsCap"
-                                    class="form-control"
-                                    type="number"
-                                    name="EarningsCap"
-                                    [ngModel]="socialSecurity().earningsCap"
-                                    (ngModelChange)="updateField('earningsCap', $event)" />
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6 mb-5">
+                            <div class="col-md-4 mb-5">
                                 <label class="form-label required" for="SocialSecurity_StartDate">{{ 'StartDate' | localize }}</label>
                                 <input
                                     id="SocialSecurity_StartDate"
@@ -71,7 +60,7 @@
                                     required />
                                 <validation-messages [formCtrl]="startDateInput" />
                             </div>
-                            <div class="col-md-6 mb-5">
+                            <div class="col-md-4 mb-5">
                                 <label class="form-label required" for="SocialSecurity_EndDate">{{ 'EndDate' | localize }}</label>
                                 <input
                                     id="SocialSecurity_EndDate"
@@ -86,7 +75,17 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-6 mb-5">
+                            <div class="col-md-4 mb-5">
+                                <label class="form-label" for="SocialSecurity_EarningsCap">{{ 'EarningsCap' | localize }}</label>
+                                <input
+                                    id="SocialSecurity_EarningsCap"
+                                    class="form-control"
+                                    type="number"
+                                    name="EarningsCap"
+                                    [ngModel]="socialSecurity().earningsCap"
+                                    (ngModelChange)="updateField('earningsCap', $event)" />
+                            </div>
+                            <div class="col-md-4 mb-5">
                                 <label class="form-label" for="SocialSecurity_ChildAllowance">{{ 'ChildAllowance' | localize }}</label>
                                 <input
                                     id="SocialSecurity_ChildAllowance"
@@ -96,7 +95,7 @@
                                     [ngModel]="socialSecurity().childAllowance"
                                     (ngModelChange)="updateField('childAllowance', $event)" />
                             </div>
-                            <div class="col-md-6 mb-5">
+                            <div class="col-md-4 mb-5">
                                 <label class="form-label" for="SocialSecurity_SpecialNeedChildAllowance">{{ 'SpecialNeedChildAllowance' | localize }}</label>
                                 <input
                                     id="SocialSecurity_SpecialNeedChildAllowance"
@@ -108,21 +107,27 @@
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer">
-                        <button [disabled]="saving()" type="button" class="btn btn-light-primary fw-bold" (click)="close()">
-                            {{ 'Cancel' | localize }}
-                        </button>
-                        <button
-                            type="submit"
-                            class="btn btn-primary fw-bold"
-                            [disabled]="!socialSecurityForm.form.valid"
-                            [buttonBusy]="saving()"
-                            [busyText]="l('SavingWithThreeDot')">
-                            <i class="fa fa-save"></i>
-                            <span>{{ 'Save' | localize }}</span>
-                        </button>
-                    </div>
                 </form>
+                <!-- Outside the form on purpose: the tab dialogs carry forms of their own. Shown for a new record
+                     too: "Create new" saves the record first, then adds the row under it. -->
+                <div class="modal-body pt-0">
+                    <socialSecurityTabs [socialSecurityId]="socialSecurity().id" [ensureSocialSecurity]="saveForTabs" />
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving()" type="button" class="btn btn-light-primary fw-bold" (click)="close()">
+                        {{ 'Cancel' | localize }}
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-primary fw-bold"
+                        (click)="save()"
+                        [disabled]="!socialSecurityForm.form.valid"
+                        [buttonBusy]="saving()"
+                        [busyText]="l('SavingWithThreeDot')">
+                        <i class="fa fa-save"></i>
+                        <span>{{ 'Save' | localize }}</span>
+                    </button>
+                </div>
             }
         </div>
     </div>

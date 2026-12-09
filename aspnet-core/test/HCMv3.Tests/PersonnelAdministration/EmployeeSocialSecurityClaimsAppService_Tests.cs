@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 using Abp.UI;
 using HCMv3.GeneralMasterInfo;
@@ -75,6 +76,32 @@ public class EmployeeSocialSecurityClaimsAppService_Tests : AppTestBase
         var result = await _appService.GetAll(new GetAllEmployeeSocialSecurityClaimsInput { EmployeeId = employee.Id });
         result.TotalCount.ShouldBe(1);
         result.Items[0].EmployerContributionAmount.ShouldBe(200);
+    }
+
+    [Fact]
+    public async Task Should_List_Every_Employees_Claims_With_Employee_Code_When_No_Employee_Is_Given()
+    {
+        //Arrange
+        var first = CreateTestEmployee("SSC101");
+        var second = CreateTestEmployee("SSC102");
+        foreach (var employee in new[] { first, second })
+        {
+            await _appService.CreateOrEdit(new CreateOrEditEmployeeSocialSecurityClaimDto
+            {
+                EmployeeId = employee.Id,
+                ClaimDate = new DateTime(2024, 3, 1),
+                EmployeeContributionAmount = 100,
+                EmployerContributionAmount = 200
+            });
+        }
+
+        //Act
+        var result = await _appService.GetAll(new GetAllEmployeeSocialSecurityClaimsInput { MaxResultCount = 1000 });
+
+        //Assert
+        var codes = result.Items.Select(r => r.EmployeeCode).ToList();
+        codes.ShouldContain("SSC101");
+        codes.ShouldContain("SSC102");
     }
 
     [Fact]

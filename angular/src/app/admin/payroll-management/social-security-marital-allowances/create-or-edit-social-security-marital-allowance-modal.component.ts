@@ -42,19 +42,29 @@ export class CreateOrEditSocialSecurityMaritalAllowanceModalComponent extends Ap
     readonly educationBranches = signal<SimpleLookupDto[]>([]);
     readonly maritalStatuses = signal<SimpleLookupDto[]>([]);
 
-    show(socialSecurityMaritalAllowanceId?: number): void {
-        this.active.set(true);
+    /** True when opened from a Social Security record's own screen: the row belongs to that record, so it is not offered. */
+    readonly fixedSocialSecurity = signal<boolean>(false);
 
-        this._socialSecuritiesService
-            .getAll(
-                new GetAllSocialSecuritiesInput({
-                    maxResultCount: 1000,
-                    skipCount: 0,
-                    sorting: undefined,
-                    nationalityId: undefined,
-                })
-            )
-            .subscribe((result) => this.socialSecurities.set(result.items));
+    /**
+     * @param socialSecurityMaritalAllowanceId the row to edit; omitted to add one.
+     * @param socialSecurityId the Social Security record the row belongs to, when opened from that record's screen.
+     */
+    show(socialSecurityMaritalAllowanceId?: number, socialSecurityId?: number): void {
+        this.active.set(true);
+        this.fixedSocialSecurity.set(!!socialSecurityId);
+
+        if (!socialSecurityId) {
+            this._socialSecuritiesService
+                .getAll(
+                    new GetAllSocialSecuritiesInput({
+                        maxResultCount: 1000,
+                        skipCount: 0,
+                        sorting: undefined,
+                        nationalityId: undefined,
+                    })
+                )
+                .subscribe((result) => this.socialSecurities.set(result.items));
+        }
 
         this._educationBranchesService
             .getAll(
@@ -79,7 +89,9 @@ export class CreateOrEditSocialSecurityMaritalAllowanceModalComponent extends Ap
             .subscribe((result) => this.maritalStatuses.set(result.items));
 
         if (!socialSecurityMaritalAllowanceId) {
-            this.socialSecurityMaritalAllowance.set(new CreateOrEditSocialSecurityMaritalAllowanceDto());
+            const row = new CreateOrEditSocialSecurityMaritalAllowanceDto();
+            row.socialSecurityId = socialSecurityId;
+            this.socialSecurityMaritalAllowance.set(row);
             this.modal().show();
         } else {
             this._socialSecurityMaritalAllowancesService
@@ -92,7 +104,9 @@ export class CreateOrEditSocialSecurityMaritalAllowanceModalComponent extends Ap
     }
 
     onShown(): void {
-        document.getElementById('SocialSecurityMaritalAllowance_SocialSecurityId')?.focus();
+        document
+            .getElementById(this.fixedSocialSecurity() ? 'SocialSecurityMaritalAllowance_EducationBranchId' : 'SocialSecurityMaritalAllowance_SocialSecurityId')
+            ?.focus();
     }
 
     save(): void {

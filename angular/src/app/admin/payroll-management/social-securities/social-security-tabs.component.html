@@ -1,0 +1,165 @@
+<!-- As on the legacy (LHRMS) Social Security form: its Social Security Detail, Marital Allowance and Education
+     Allowance collections as tabs under the fields. -->
+@if (tabs().length > 0) {
+    <ul class="nav nav-tabs mb-3 fs-6">
+        @for (tab of tabs(); track tab.id) {
+            <li class="nav-item">
+                <a
+                    class="nav-link"
+                    [class.active]="activeTab() === tab.id"
+                    href="javascript:;"
+                    (click)="selectTab(tab.id)">
+                    {{ tab.labelKey | localize }}
+                </a>
+            </li>
+        }
+    </ul>
+
+    <div class="d-flex justify-content-end mb-3">
+        @if (createPermission() && (createPermission()! | permission)) {
+            <button type="button" class="btn btn-primary" (click)="create()">
+                <i class="fa fa-plus btn-md-icon"></i>
+                <span class="d-none d-md-inline-block">{{ 'CreateNew' | localize }}</span>
+            </button>
+        }
+    </div>
+
+    <div class="primeng-datatable-container" [busyIf]="loading()">
+        @switch (activeTab()) {
+            @case ('detail') {
+                <p-table [value]="details()" [paginator]="details().length > 10" [rows]="10">
+                    <ng-template #header>
+                        <tr>
+                            <th style="width: 100px">{{ 'Actions' | localize }}</th>
+                            <th>{{ 'MinEarnings' | localize }}</th>
+                            <th>{{ 'MaxEarnings' | localize }}</th>
+                            <th>{{ 'EmployeeContribution' | localize }}</th>
+                            <th>{{ 'EmployerContribution' | localize }}</th>
+                            <th>{{ 'MinEarningsEmployeeContribution' | localize }}</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template #body let-record="$implicit">
+                        <tr>
+                            <td class="text-nowrap">
+                                @if ('Pages.PayrollManagement.SocialSecurityDetails.Edit' | permission) {
+                                    <button
+                                        type="button"
+                                        class="btn btn-icon btn-sm btn-light-primary me-1"
+                                        [title]="'Edit' | localize"
+                                        (click)="editDetail(record)">
+                                        <i class="fa fa-pen"></i>
+                                    </button>
+                                }
+                                @if ('Pages.PayrollManagement.SocialSecurityDetails.Delete' | permission) {
+                                    <button
+                                        type="button"
+                                        class="btn btn-icon btn-sm btn-light-danger"
+                                        [title]="'Delete' | localize"
+                                        (click)="deleteDetail(record)">
+                                        <i class="fa fa-trash"></i>
+                                    </button>
+                                }
+                            </td>
+                            <td>{{ record.minEarnings }}</td>
+                            <td>{{ record.maxEarnings }}</td>
+                            <td>{{ record.employeeContribution }}</td>
+                            <td>{{ record.employerContribution }}</td>
+                            <td>{{ record.minEarningsEmployeeContribution }}</td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+                @if (!loading() && details().length === 0) {
+                    <div class="primeng-no-data">{{ 'NoData' | localize }}</div>
+                }
+            }
+            @case ('marital') {
+                <p-table [value]="maritalAllowances()" [paginator]="maritalAllowances().length > 10" [rows]="10">
+                    <ng-template #header>
+                        <tr>
+                            <th style="width: 100px">{{ 'Actions' | localize }}</th>
+                            <th>{{ 'EducationBranch' | localize }}</th>
+                            <th>{{ 'MaritalStatus' | localize }}</th>
+                            <th>{{ 'Amount' | localize }}</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template #body let-record="$implicit">
+                        <tr>
+                            <td class="text-nowrap">
+                                @if ('Pages.PayrollManagement.SocialSecurityMaritalAllowances.Edit' | permission) {
+                                    <button
+                                        type="button"
+                                        class="btn btn-icon btn-sm btn-light-primary me-1"
+                                        [title]="'Edit' | localize"
+                                        (click)="editMaritalAllowance(record)">
+                                        <i class="fa fa-pen"></i>
+                                    </button>
+                                }
+                                @if ('Pages.PayrollManagement.SocialSecurityMaritalAllowances.Delete' | permission) {
+                                    <button
+                                        type="button"
+                                        class="btn btn-icon btn-sm btn-light-danger"
+                                        [title]="'Delete' | localize"
+                                        (click)="deleteMaritalAllowance(record)">
+                                        <i class="fa fa-trash"></i>
+                                    </button>
+                                }
+                            </td>
+                            <td>{{ record.educationBranchName }}</td>
+                            <td>{{ record.maritalStatusName }}</td>
+                            <td>{{ record.amount }}</td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+                @if (maritalAllowances().length === 0) {
+                    <div class="primeng-no-data">{{ 'NoData' | localize }}</div>
+                }
+            }
+            @case ('education') {
+                <p-table [value]="educationAllowances()" [paginator]="educationAllowances().length > 10" [rows]="10">
+                    <ng-template #header>
+                        <tr>
+                            <th style="width: 100px">{{ 'Actions' | localize }}</th>
+                            <th>{{ 'EducationBranch' | localize }}</th>
+                            <th>{{ 'Education' | localize }}</th>
+                            <th>{{ 'Amount' | localize }}</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template #body let-record="$implicit">
+                        <tr>
+                            <td class="text-nowrap">
+                                @if ('Pages.PayrollManagement.SocialSecurityEducationAllowances.Edit' | permission) {
+                                    <button
+                                        type="button"
+                                        class="btn btn-icon btn-sm btn-light-primary me-1"
+                                        [title]="'Edit' | localize"
+                                        (click)="editEducationAllowance(record)">
+                                        <i class="fa fa-pen"></i>
+                                    </button>
+                                }
+                                @if ('Pages.PayrollManagement.SocialSecurityEducationAllowances.Delete' | permission) {
+                                    <button
+                                        type="button"
+                                        class="btn btn-icon btn-sm btn-light-danger"
+                                        [title]="'Delete' | localize"
+                                        (click)="deleteEducationAllowance(record)">
+                                        <i class="fa fa-trash"></i>
+                                    </button>
+                                }
+                            </td>
+                            <td>{{ record.educationBranchName }}</td>
+                            <td>{{ record.educationName }}</td>
+                            <td>{{ record.amount }}</td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+                @if (educationAllowances().length === 0) {
+                    <div class="primeng-no-data">{{ 'NoData' | localize }}</div>
+                }
+            }
+        }
+    </div>
+
+    <createOrEditSocialSecurityDetailModal #detailModal (modalSave)="loadDetails()" />
+    <createOrEditSocialSecurityMaritalAllowanceModal #maritalModal (modalSave)="loadMaritalAllowances()" />
+    <createOrEditSocialSecurityEducationAllowanceModal #educationModal (modalSave)="loadEducationAllowances()" />
+}

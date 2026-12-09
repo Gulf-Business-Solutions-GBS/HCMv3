@@ -23,8 +23,35 @@
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
+                        <!-- Fields and order as on the legacy (LHRMS) form: Employee, Claim Date, then the two amounts. -->
                         <div class="row">
-                            <div class="col-md-12 mb-5">
+                            <div class="col-md-6 mb-5">
+                                <label class="form-label required" for="EmployeeSocialSecurityClaim_EmployeeId">{{ 'Employee' | localize }}</label>
+                                @if (choosesEmployee()) {
+                                    <p-select
+                                        inputId="EmployeeSocialSecurityClaim_EmployeeId"
+                                        #employeeIdInput="ngModel"
+                                        name="EmployeeId"
+                                        styleClass="w-100"
+                                        [appendTo]="null"
+                                        [options]="employeeOptions()"
+                                        optionLabel="label"
+                                        optionValue="id"
+                                        [filter]="true"
+                                        filterBy="label"
+                                        [showClear]="true"
+                                        [virtualScroll]="true"
+                                        [virtualScrollItemSize]="38"
+                                        (onFilter)="onEmployeeFilter($event.filter)"
+                                        [ngModel]="record().employeeId"
+                                        (ngModelChange)="updateField('employeeId', $event)"
+                                        required />
+                                    <validation-messages [formCtrl]="employeeIdInput" />
+                                } @else {
+                                    <input id="EmployeeSocialSecurityClaim_EmployeeId" class="form-control" type="text" [value]="employeeLabel()" disabled />
+                                }
+                            </div>
+                            <div class="col-md-6 mb-5">
                                 <label class="form-label required" for="EmployeeSocialSecurityClaim_ClaimDate">{{ 'ClaimDate' | localize }}</label>
                                 <input
                                     id="EmployeeSocialSecurityClaim_ClaimDate"
@@ -70,7 +97,7 @@
                         <button
                             type="submit"
                             class="btn btn-primary fw-bold"
-                            [disabled]="!recordForm.form.valid"
+                            [disabled]="!recordForm.form.valid || !record().employeeId"
                             [buttonBusy]="saving()"
                             [busyText]="l('SavingWithThreeDot')">
                             <i class="fa fa-save"></i>

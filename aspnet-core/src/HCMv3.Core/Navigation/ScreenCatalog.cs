@@ -252,6 +252,8 @@ public static class ScreenCatalog
         new("app.admin.employee-absences", "SPA017", "PersonnelAdministration", "EmployeeLeaves", "/app/admin/employee-absences", "Pages.PersonnelAdministration.EmployeeAbsences"),
         new("app.admin.employee-abs-adjustments", "SPA023", "PersonnelAdministration", "LeaveAbsAdjustment", "/app/admin/employee-abs-adjustments", "Pages.PersonnelAdministration.EmployeeAbsAdjustments"),
         new("app.admin.employee-absence-quotas", "SPA028", "PersonnelAdministration", "EmployeeLeaveQuotas", "/app/admin/employee-absence-quotas", "Pages.PersonnelAdministration.EmployeeAbsenceQuotas"),
+        new("app.admin.employee-social-securities", "SPA029", "PersonnelAdministration", "EmployeeSocialSecurities", "/app/admin/employee-social-securities", "Pages.PersonnelAdministration.EmployeeSocialSecurities"),
+        new("app.admin.employee-social-security-claims", "SPA030", "PersonnelAdministration", "EmployeeSocialSecurityClaims", "/app/admin/employee-social-security-claims", "Pages.PersonnelAdministration.EmployeeSocialSecurityClaims"),
         new("app.admin.employee-payments", "SPA018", "PersonnelAdministration", "EmployeePayments", "/app/admin/employee-payments", "Pages.PersonnelAdministration.EmployeePayments"),
         new("app.admin.employee-recurring-payments", "SPA020", "PersonnelAdministration", "EmployeeRecurringPayments", "/app/admin/employee-recurring-payments", "Pages.PersonnelAdministration.EmployeeRecurringPayments"),
         new("app.admin.employee-overtimes", "SPA019","PersonnelAdministration", "EmployeeOvertimes", "/app/admin/employee-overtimes", "Pages.PersonnelAdministration.EmployeeOvertimes"),

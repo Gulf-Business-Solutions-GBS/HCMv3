@@ -28,25 +28,27 @@
                             [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
-                        <div class="row">
-                            <div class="col-md-12 mb-5">
-                                <label class="form-label required" for="SocialSecurityDetail_SocialSecurityId">{{ 'SocialSecurityId' | localize }}</label>
-                                <select
-                                    id="SocialSecurityDetail_SocialSecurityId"
-                                    #socialSecurityIdInput="ngModel"
-                                    class="form-select"
-                                    name="SocialSecurityId"
-                                    [ngModel]="socialSecurityDetail().socialSecurityId"
-                                    (ngModelChange)="updateField('socialSecurityId', $event)"
-                                    required>
-                                    <option [ngValue]="undefined"></option>
-                                    @for (ss of socialSecurities(); track ss.id) {
-                                        <option [ngValue]="ss.id">{{ ss.nationalityName }} ({{ ss.startDate?.toISODate() }})</option>
-                                    }
-                                </select>
-                                <validation-messages [formCtrl]="socialSecurityIdInput" />
+                        @if (!fixedSocialSecurity()) {
+                            <div class="row">
+                                <div class="col-md-12 mb-5">
+                                    <label class="form-label required" for="SocialSecurityDetail_SocialSecurityId">{{ 'SocialSecurityId' | localize }}</label>
+                                    <select
+                                        id="SocialSecurityDetail_SocialSecurityId"
+                                        #socialSecurityIdInput="ngModel"
+                                        class="form-select"
+                                        name="SocialSecurityId"
+                                        [ngModel]="socialSecurityDetail().socialSecurityId"
+                                        (ngModelChange)="updateField('socialSecurityId', $event)"
+                                        required>
+                                        <option [ngValue]="undefined"></option>
+                                        @for (ss of socialSecurities(); track ss.id) {
+                                            <option [ngValue]="ss.id">{{ ss.nationalityName }} ({{ ss.startDate?.toISODate() }})</option>
+                                        }
+                                    </select>
+                                    <validation-messages [formCtrl]="socialSecurityIdInput" />
+                                </div>
                             </div>
-                        </div>
+                        }
                         <div class="row">
                             <div class="col-md-6 mb-5">
                                 <label class="form-label" for="SocialSecurityDetail_MinEarnings">{{ 'MinEarnings' | localize }}</label>

@@ -11,7 +11,8 @@ public interface ISocialSecuritiesAppService : IApplicationService
 
     Task<GetSocialSecurityForEditOutput> GetSocialSecurityForEdit(EntityDto input);
 
-    Task CreateOrEdit(CreateOrEditSocialSecurityDto input);
+    /// <summary>Saves the record and returns its id, so the screen can add tab rows under a new record.</summary>
+    Task<int> CreateOrEdit(CreateOrEditSocialSecurityDto input);
 
     Task Delete(EntityDto input);
 }

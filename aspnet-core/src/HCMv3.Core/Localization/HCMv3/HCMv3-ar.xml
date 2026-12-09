@@ -2890,6 +2890,7 @@
     <text name="ExceptWageTypeAlreadyExists">نوع الأجر المستثنى مضاف مسبقاً لنوع الأجر هذا.</text>
     <text name="RoleAlreadyAssigned">يوجد سجل لهذا الدور مسبقاً.</text>
     <text name="SocialSecurities">التأمينات الاجتماعية</text>
+    <text name="SocialSecurityDetail">تفاصيل التأمينات الاجتماعية</text>
     <text name="SocialSecurityDetails">تفاصيل التأمينات الاجتماعية</text>
     <text name="SocialSecurityMaritalAllowances">علاوات الحالة الاجتماعية في التأمينات</text>
     <text name="SocialSecurityEducationAllowances">علاوات المؤهل الدراسي في التأمينات</text>

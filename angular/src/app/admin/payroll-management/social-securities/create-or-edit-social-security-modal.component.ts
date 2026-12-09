@@ -10,13 +10,14 @@ import {
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
 import { AppBsModalDirective } from '../../../../shared/common/appBsModal/app-bs-modal.directive';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { ValidationMessagesComponent } from '../../../../shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '../../../../shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
 import { attachEffectiveDatedPrefill } from '@app/shared/common/effective-dated/attach-effective-dated-prefill';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
+import { SocialSecurityTabsComponent } from './social-security-tabs.component';
 
 @Component({
     selector: 'createOrEditSocialSecurityModal',
@@ -28,6 +29,7 @@ import { DateInputDirective } from '@shared/common/dates/date-input.directive';
         ValidationMessagesComponent,
         ButtonBusyDirective,
         LocalizePipe,
+        SocialSecurityTabsComponent,
     ],
 })
 export class CreateOrEditSocialSecurityModalComponent extends AppComponentBase {
@@ -35,7 +37,11 @@ export class CreateOrEditSocialSecurityModalComponent extends AppComponentBase {
     private _nationalitiesService = inject(NationalitiesServiceProxy);
 
     readonly modal = viewChild<ModalDirective>('createOrEditModal');
+    readonly socialSecurityForm = viewChild<NgForm>('socialSecurityForm');
     readonly modalSave = output<void>();
+
+    /** Set once a new record was saved from one of its tabs, so the list behind refreshes even on Cancel. */
+    private savedFromTabs = false;
 
     readonly active = signal<boolean>(false);
     readonly saving = signal<boolean>(false);
@@ -60,6 +66,7 @@ export class CreateOrEditSocialSecurityModalComponent extends AppComponentBase {
     show(socialSecurityId?: number): void {
         this.isNew.set(!socialSecurityId);
         this.active.set(true);
+        this.savedFromTabs = false;
 
         this._nationalitiesService
             .getAll(
@@ -94,14 +101,52 @@ export class CreateOrEditSocialSecurityModalComponent extends AppComponentBase {
             .pipe(finalize(() => this.saving.set(false)))
             .subscribe(() => {
                 this.notify.info(this.l('SavedSuccessfully'));
+                this.savedFromTabs = false;
                 this.close();
                 this.modalSave.emit();
             });
     }
 
+    /**
+     * Saves a new record so one of its tabs can add a row under it, and keeps the dialog open on the saved record.
+     * Undefined when the form is incomplete (it says so) or the save fails (the server's message is shown).
+     */
+    readonly saveForTabs = (): Promise<number | undefined> => {
+        const form = this.socialSecurityForm();
+        if (form && !form.valid) {
+            form.control.markAllAsTouched();
+            this.notify.warn(this.l('InvalidFormMessage'));
+            return Promise.resolve(undefined);
+        }
+
+        this.saving.set(true);
+        return new Promise((resolve) => {
+            this._socialSecuritiesService
+                .createOrEdit(this.socialSecurity())
+                .pipe(finalize(() => this.saving.set(false)))
+                .subscribe({
+                    next: (id) => {
+                        this.notify.info(this.l('SavedSuccessfully'));
+                        // No longer a new record: typing a date must not refill it from the one in force.
+                        this.isNew.set(false);
+                        this.updateField('id', id);
+                        this.savedFromTabs = true;
+                        resolve(id);
+                    },
+                    error: () => resolve(undefined),
+                });
+        });
+    };
+
     close(): void {
         this.active.set(false);
         this.modal().hide();
+
+        // A record saved from one of its tabs is already stored even if the dialog is then cancelled.
+        if (this.savedFromTabs) {
+            this.savedFromTabs = false;
+            this.modalSave.emit();
+        }
     }
 
     updateField(field: keyof CreateOrEditSocialSecurityDto, value: any): void {

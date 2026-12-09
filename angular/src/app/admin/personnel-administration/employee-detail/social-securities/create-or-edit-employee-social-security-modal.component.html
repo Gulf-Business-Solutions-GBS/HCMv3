@@ -8,7 +8,7 @@
     aria-labelledby="createOrEditModal"
     aria-hidden="true"
     [config]="{ backdrop: 'static', keyboard: !saving() }">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog">
         <div class="modal-content">
             @if (active()) {
                 <form #recordForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
@@ -23,9 +23,37 @@
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
+                        <!-- Fields and order as on the legacy (LHRMS) form. There is no End Date to enter: it is
+                             calculated from the employee's next Effective Date. -->
                         <div class="row">
+                            <div class="col-md-12 mb-5">
+                                <label class="form-label required" for="EmployeeSocialSecurity_EmployeeId">{{ 'Employee' | localize }}</label>
+                                @if (choosesEmployee()) {
+                                    <p-select
+                                        inputId="EmployeeSocialSecurity_EmployeeId"
+                                        #employeeIdInput="ngModel"
+                                        name="EmployeeId"
+                                        styleClass="w-100"
+                                        [appendTo]="null"
+                                        [options]="employeeOptions()"
+                                        optionLabel="label"
+                                        optionValue="id"
+                                        [filter]="true"
+                                        filterBy="label"
+                                        [showClear]="true"
+                                        [virtualScroll]="true"
+                                        [virtualScrollItemSize]="38"
+                                        (onFilter)="onEmployeeFilter($event.filter)"
+                                        [ngModel]="record().employeeId"
+                                        (ngModelChange)="updateField('employeeId', $event)"
+                                        required />
+                                    <validation-messages [formCtrl]="employeeIdInput" />
+                                } @else {
+                                    <input id="EmployeeSocialSecurity_EmployeeId" class="form-control" type="text" [value]="employeeLabel()" disabled />
+                                }
+                            </div>
                             <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="EmployeeSocialSecurity_StartDate">{{ 'StartDate' | localize }}</label>
+                                <label class="form-label required" for="EmployeeSocialSecurity_StartDate">{{ 'EffectiveDate' | localize }}</label>
                                 <input
                                     id="EmployeeSocialSecurity_StartDate"
                                     #startDateInput="ngModel"
@@ -36,19 +64,6 @@
                                     (ngModelChange)="updateDateField('startDate', $event)"
                                     required />
                                 <validation-messages [formCtrl]="startDateInput" />
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="EmployeeSocialSecurity_EndDate">{{ 'EndDate' | localize }}</label>
-                                <input
-                                    id="EmployeeSocialSecurity_EndDate"
-                                    #endDateInput="ngModel"
-                                    type="date"
-                                    class="form-control"
-                                    name="EndDate"
-                                    [ngModel]="record().endDate?.toISODate()"
-                                    (ngModelChange)="updateDateField('endDate', $event)"
-                                    required />
-                                <validation-messages [formCtrl]="endDateInput" />
                             </div>
                             <div class="col-md-6 mb-5">
                                 <label class="form-label required" for="EmployeeSocialSecurity_SocialSecurityNum">{{ 'SocialSecurityNum' | localize }}</label>
@@ -63,8 +78,8 @@
                                     required />
                                 <validation-messages [formCtrl]="socialSecurityNumInput" />
                             </div>
-                            <div class="col-md-6 mb-5">
-                                <div class="form-check mt-8">
+                            <div class="col-md-12 mb-5">
+                                <div class="form-check">
                                     <input
                                         id="EmployeeSocialSecurity_SocialSecurityContrib"
                                         class="form-check-input"
@@ -76,8 +91,6 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
-                        </div>
                     </div>
                     <div class="modal-footer">
                         <button [disabled]="saving()" type="button" class="btn btn-light-primary fw-bold" (click)="close()">
@@ -86,7 +99,7 @@
                         <button
                             type="submit"
                             class="btn btn-primary fw-bold"
-                            [disabled]="!recordForm.form.valid"
+                            [disabled]="!recordForm.form.valid || !record().employeeId"
                             [buttonBusy]="saving()"
                             [busyText]="l('SavingWithThreeDot')">
                             <i class="fa fa-save"></i>

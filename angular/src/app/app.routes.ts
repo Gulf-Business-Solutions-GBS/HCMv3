@@ -3029,6 +3029,22 @@ export const appRoutes: Routes = [
                         data: { permission: 'Pages.PersonnelAdministration.EmployeeAbsenceQuotas' },
                     },
                     {
+                        path: 'employee-social-securities',
+                        loadComponent: () =>
+                            import('./admin/personnel-administration/employee-social-securities-list/employee-social-securities-list.component').then(
+                                (m) => m.EmployeeSocialSecuritiesListComponent
+                            ),
+                        data: { permission: 'Pages.PersonnelAdministration.EmployeeSocialSecurities' },
+                    },
+                    {
+                        path: 'employee-social-security-claims',
+                        loadComponent: () =>
+                            import('./admin/personnel-administration/employee-social-security-claims-list/employee-social-security-claims-list.component').then(
+                                (m) => m.EmployeeSocialSecurityClaimsListComponent
+                            ),
+                        data: { permission: 'Pages.PersonnelAdministration.EmployeeSocialSecurityClaims' },
+                    },
+                    {
                         path: 'employee-payments',
                         loadComponent: () =>
                             import('./admin/personnel-administration/employee-payments-list/employee-payments-list.component').then(

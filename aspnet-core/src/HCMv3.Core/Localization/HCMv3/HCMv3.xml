@@ -2219,8 +2219,8 @@
     <text name="TicketQuotaForEffectiveDate">Ticket quota on the effective date</text>
     <text name="NoTicketQuotaForEffectiveDate">No ticket quota covers this effective date. An adjustment other than 0 cannot be saved.</text>
     <text name="AvailableBalance">Available Balance</text>
-    <text name="EmployeeSocialSecurities">Employee Social Securities</text>
-    <text name="EmployeeSocialSecurityClaims">Employee Social Security Claims</text>
+    <text name="EmployeeSocialSecurities">Employee Social Security</text>
+    <text name="EmployeeSocialSecurityClaims">Employee Social Security Claim</text>
     <text name="EmployeeDependants">Employee Dependants</text>
     <text name="EmployeeDependantExceptions">Employee Dependant Exceptions</text>
     <text name="EmployeeSponsors">Employee Sponsors</text>
@@ -2931,7 +2931,8 @@
     <text name="PayrollOrderRequired">Payroll Order cannot be blank.</text>
     <text name="ExceptWageTypeAlreadyExists">This Except Wagetype is already added for this Wagetype.</text>
     <text name="RoleAlreadyAssigned">Entry already exists for this Role.</text>
-    <text name="SocialSecurities">Social Securities</text>
+    <text name="SocialSecurities">Social Security</text>
+    <text name="SocialSecurityDetail">Social Security Detail</text>
     <text name="SocialSecurityDetails">Social Security Details</text>
     <text name="SocialSecurityMaritalAllowances">Social Security Marital Allowances</text>
     <text name="SocialSecurityEducationAllowances">Social Security Education Allowances</text>
@@ -5999,8 +6000,8 @@
     <text name="EmpSection_Loans">Loans</text>
     <text name="EmpSection_Funds">Funds</text>
     <text name="EmpSection_Insurances">Insurances</text>
-    <text name="EmpSection_SocialSecurities">Social Securities</text>
-    <text name="EmpSection_SocialSecurityClaims">Social Security Claims</text>
+    <text name="EmpSection_SocialSecurities">Social Security Details</text>
+    <text name="EmpSection_SocialSecurityClaims">Social Security Claim</text>
     <text name="EmpSection_HealthReimbursements">Health Reimbursements</text>
     <text name="EmpSection_BenefitExceptions">Benefit Exceptions</text>
     <text name="EmpSection_Tickets">Tickets</text>

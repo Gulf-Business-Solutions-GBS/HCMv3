@@ -1943,24 +1943,8 @@ export class AppNavigationService {
                         'flaticon-list-3',
                         '/app/admin/social-securities'
                     ),
-                    new AppMenuItem(
-                        'SocialSecurityDetails',
-                        'Pages.PayrollManagement.SocialSecurityDetails',
-                        'flaticon-list-3',
-                        '/app/admin/social-security-details'
-                    ),
-                    new AppMenuItem(
-                        'SocialSecurityMaritalAllowances',
-                        'Pages.PayrollManagement.SocialSecurityMaritalAllowances',
-                        'flaticon-list-3',
-                        '/app/admin/social-security-marital-allowances'
-                    ),
-                    new AppMenuItem(
-                        'SocialSecurityEducationAllowances',
-                        'Pages.PayrollManagement.SocialSecurityEducationAllowances',
-                        'flaticon-list-3',
-                        '/app/admin/social-security-education-allowances'
-                    ),
+                    // Social Security Detail, Marital Allowance and Education Allowance are tabs of the Social
+                    // Security screen, as in legacy (LHRMS), not menu screens of their own.
                     new AppMenuItem(
                         'SocialSecurityRules',
                         'Pages.PayrollManagement.SocialSecurityRules',
@@ -2352,6 +2336,20 @@ export class AppNavigationService {
                         'Pages.PersonnelAdministration.EmployeeAbsAdjustments',
                         'flaticon-calendar-2',
                         '/app/admin/employee-abs-adjustments'
+                    ),
+                    // Every employee's Social Security record and claims (legacy Payroll Management > "Social Security
+                    // Details" and "Social Security Claim"); also on each employee's record.
+                    new AppMenuItem(
+                        'EmployeeSocialSecurities',
+                        'Pages.PersonnelAdministration.EmployeeSocialSecurities',
+                        'flaticon-security',
+                        '/app/admin/employee-social-securities'
+                    ),
+                    new AppMenuItem(
+                        'EmployeeSocialSecurityClaims',
+                        'Pages.PersonnelAdministration.EmployeeSocialSecurityClaims',
+                        'flaticon-coins',
+                        '/app/admin/employee-social-security-claims'
                     ),
                     // Every employee's violations in one list; also on each employee's Employee Violation tab.
                     new AppMenuItem(

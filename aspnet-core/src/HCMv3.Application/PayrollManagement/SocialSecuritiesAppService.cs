@@ -22,10 +22,23 @@ namespace HCMv3.PayrollManagement;
 public class SocialSecuritiesAppService : HCMv3AppServiceBase, ISocialSecuritiesAppService
 {
     private readonly IRepository<SocialSecurity> _repository;
+    private readonly IRepository<SocialSecurityDetail> _detailRepository;
+    private readonly IRepository<SocialSecurityMaritalAllowance> _maritalAllowanceRepository;
+    private readonly IRepository<SocialSecurityEducationAllowance> _educationAllowanceRepository;
+    private readonly IRepository<SocialSecurityRule> _ruleRepository;
 
-    public SocialSecuritiesAppService(IRepository<SocialSecurity> repository)
+    public SocialSecuritiesAppService(
+        IRepository<SocialSecurity> repository,
+        IRepository<SocialSecurityDetail> detailRepository,
+        IRepository<SocialSecurityMaritalAllowance> maritalAllowanceRepository,
+        IRepository<SocialSecurityEducationAllowance> educationAllowanceRepository,
+        IRepository<SocialSecurityRule> ruleRepository)
     {
         _repository = repository;
+        _detailRepository = detailRepository;
+        _maritalAllowanceRepository = maritalAllowanceRepository;
+        _educationAllowanceRepository = educationAllowanceRepository;
+        _ruleRepository = ruleRepository;
     }
 
     [HttpPost]
@@ -57,33 +70,39 @@ public class SocialSecuritiesAppService : HCMv3AppServiceBase, ISocialSecurities
         };
     }
 
-    public async Task CreateOrEdit(CreateOrEditSocialSecurityDto input)
+    public async Task<int> CreateOrEdit(CreateOrEditSocialSecurityDto input)
     {
         if (input.Id.HasValue)
         {
             await UpdateAsync(input);
+            return input.Id.Value;
         }
-        else
-        {
-            await CreateAsync(input);
-        }
+
+        return await CreateAsync(input);
     }
 
     [AbpAuthorize(AppPermissions.Pages_PayrollManagement_SocialSecurities_Delete)]
     public async Task Delete(EntityDto input)
     {
+        // Legacy held these four as Aggregated collections of the Social Security record, so deleting the
+        // record deleted its rows with it.
+        await _detailRepository.DeleteAsync(d => d.SocialSecurityId == input.Id);
+        await _maritalAllowanceRepository.DeleteAsync(a => a.SocialSecurityId == input.Id);
+        await _educationAllowanceRepository.DeleteAsync(a => a.SocialSecurityId == input.Id);
+        await _ruleRepository.DeleteAsync(r => r.SocialSecurityId == input.Id);
+
         await _repository.DeleteAsync(input.Id);
     }
 
     [AbpAuthorize(AppPermissions.Pages_PayrollManagement_SocialSecurities_Create)]
-    protected virtual async Task CreateAsync(CreateOrEditSocialSecurityDto input)
+    protected virtual async Task<int> CreateAsync(CreateOrEditSocialSecurityDto input)
     {
         var entity = MapToEntity(input, new SocialSecurity());
         entity.TenantId = AbpSession.TenantId ?? 0;
 
         ValidateAsync(entity);
 
-        await _repository.InsertAsync(entity);
+        return await _repository.InsertAndGetIdAsync(entity);
     }
 
     [AbpAuthorize(AppPermissions.Pages_PayrollManagement_SocialSecurities_Edit)]
