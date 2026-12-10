@@ -3077,6 +3077,14 @@ export const appRoutes: Routes = [
                         data: { permission: 'Pages.Workflow.EmployeeWorkflowRoles' },
                     },
                     {
+                        path: 'employee-on-holds',
+                        loadComponent: () =>
+                            import(
+                                './admin/personnel-administration/employee-on-holds-list/employee-on-holds-list.component'
+                            ).then((m) => m.EmployeeOnHoldsListComponent),
+                        data: { permission: 'Pages.PersonnelAdministration.EmployeeOnHolds' },
+                    },
+                    {
                         path: 'employee-absence-quotas',
                         loadComponent: () =>
                             import('./admin/personnel-administration/employee-absence-quotas-list/employee-absence-quotas-list.component').then(

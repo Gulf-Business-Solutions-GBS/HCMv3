@@ -256,6 +256,7 @@ public static class ScreenCatalog
         new("app.admin.employee-substitute-duties", "SPA035", "PersonnelAdministration", "EmployeeSubstituteDuties", "/app/admin/employee-substitute-duties", "Pages.TimeManagement.EmployeeSubstituteDuties"),
         new("app.admin.employee-educations", "SPA036", "PersonnelAdministration", "EducationDetails", "/app/admin/employee-educations", "Pages.PersonnelAdministration.EmployeeEducations"),
         new("app.admin.employee-workflow-roles", "SPA037", "PersonnelAdministration", "EmployeeWorkflowRoles", "/app/admin/employee-workflow-roles", "Pages.Workflow.EmployeeWorkflowRoles"),
+        new("app.admin.employee-on-holds", "SPA038", "PersonnelAdministration", "EmployeeOnHoldList", "/app/admin/employee-on-holds", "Pages.PersonnelAdministration.EmployeeOnHolds"),
         new("app.admin.employee-absence-quotas", "SPA028", "PersonnelAdministration", "EmployeeLeaveQuotas", "/app/admin/employee-absence-quotas", "Pages.PersonnelAdministration.EmployeeAbsenceQuotas"),
         new("app.admin.employee-assets", "SPA031", "PersonnelAdministration", "EmployeeAssets", "/app/admin/employee-assets", "Pages.PersonnelAdministration.EmployeeAssets"),
         new("app.admin.employee-asset-invoices", "SPA032", "PersonnelAdministration", "EmployeeAssetInvoices", "/app/admin/employee-asset-invoices", "Pages.PersonnelAdministration.EmployeeAssetInvoices"),

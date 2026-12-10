@@ -1,12 +1,11 @@
-import { Component, inject, output, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, output, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     CreateOrEditEmployeeOnHoldDto,
-    EmployeeActionDto,
-    EmployeeActionsServiceProxy,
     EmployeeOnHoldsServiceProxy,
-    GetAllEmployeeActionsInput,
+    GetEmployeeOnHoldEmployeesInput,
     OnHoldStatus,
+    SimpleLookupDto,
 } from '@shared/service-proxies/service-proxies';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
@@ -15,27 +14,35 @@ import { FormsModule } from '@angular/forms';
 import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
-import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { DateTime } from 'luxon';
 import { attachEffectiveDatedPrefill } from '@app/shared/common/effective-dated/attach-effective-dated-prefill';
-import { DateInputDirective } from '@shared/common/dates/date-input.directive';
+import { SelectModule } from 'primeng/select';
 
+/**
+ * One payroll hold, laid out as legacy (LHRMS) EmployeeOnHold: Employee, Start Date, End Date, Bank Transfer; then
+ * On Hold, Basic Pay, Leave Pay, Indemnity Pay / Air Ticket Pay, Loan Deduction, All Earnings, All Deductions;
+ * then Comments. The Employee Action link is kept but not shown, as in legacy.
+ *
+ * <p>Opened two ways: from inside an employee's record (employee given, shown read-only) or from the Personnel
+ * Administration "Employee On-Hold" list (no employee given, chosen here).</p>
+ *
+ * <p>Legacy calculation, shown as it happens rather than only on save: a hold covers whole months, so the Start
+ * Date moves to the 1st of its month and the End Date to the last day of its month. The server does the same.</p>
+ */
 @Component({
     selector: 'createOrEditEmployeeOnHoldModal',
     templateUrl: './create-or-edit-employee-on-hold-modal.component.html',
     imports: [
-        DateInputDirective,
         AppBsModalDirective,
         FormsModule,
         ValidationMessagesComponent,
         ButtonBusyDirective,
         LocalizePipe,
-        LuxonFormatPipe,
+        SelectModule,
     ],
 })
 export class CreateOrEditEmployeeOnHoldModalComponent extends AppComponentBase {
     private _service = inject(EmployeeOnHoldsServiceProxy);
-    private _employeeActionsService = inject(EmployeeActionsServiceProxy);
 
     readonly modal = viewChild<ModalDirective>('createOrEditModal');
     readonly modalSave = output<void>();
@@ -46,6 +53,30 @@ export class CreateOrEditEmployeeOnHoldModalComponent extends AppComponentBase {
 
     /** Adding, not editing: only a new record is filled in from the one in force on the date typed. */
     readonly isNew = signal<boolean>(false);
+
+    /** True when opened with no employee given, so the employee is chosen in the dialog. */
+    readonly choosesEmployee = signal<boolean>(false);
+
+    readonly employees = signal<SimpleLookupDto[]>([]);
+
+    readonly employeeOptions = computed(() =>
+        this.employees().map((e) => ({ id: e.id, label: this.employeeLabel(e.code, e.nameEn) }))
+    );
+
+    /** The employee's name, shown read-only when the dialog belongs to one person. */
+    readonly employeeName = signal<string>('');
+
+    /** Legacy: "EndDate cannot be earlier than Start Date." Blocks saving. */
+    readonly isEndBeforeStart = computed(() => {
+        const r = this.record();
+        return !!r.startDate && !!r.endDate && r.endDate < r.startDate;
+    });
+
+    readonly bankTransferOptions = [
+        { value: OnHoldStatus.NA, name: 'NA' },
+        { value: OnHoldStatus.Hold, name: 'Hold' },
+        { value: OnHoldStatus.Unhold, name: 'Unhold' },
+    ];
 
     constructor() {
         super();
@@ -59,40 +90,51 @@ export class CreateOrEditEmployeeOnHoldModalComponent extends AppComponentBase {
         });
     }
 
-    readonly employeeActions = signal<EmployeeActionDto[]>([]);
-
-    readonly bankTransferOptions = [
-        { value: OnHoldStatus.NA, name: 'NA' },
-        { value: OnHoldStatus.Hold, name: 'Hold' },
-        { value: OnHoldStatus.Unhold, name: 'Unhold' },
-    ];
-
-    show(employeeId: number, id?: number): void {
+    /**
+     * @param employeeId whose record this is, or undefined to choose the employee in the dialog.
+     * @param id the hold to edit, or omitted to add one.
+     */
+    show(employeeId: number | undefined, id?: number): void {
         this.isNew.set(!id);
+        this.choosesEmployee.set(!employeeId);
+        this.employeeName.set('');
         this.active.set(true);
 
-        this._employeeActionsService
-            .getAll(
-                new GetAllEmployeeActionsInput({ employeeId, maxResultCount: 1000, skipCount: 0, sorting: undefined })
-            )
-            .subscribe((result) => this.employeeActions.set(result.items));
+        this._service
+            .getEmployeesForLookup(new GetEmployeeOnHoldEmployeesInput({ filter: undefined }))
+            .subscribe((result) => {
+                this.employees.set(result.items);
+
+                if (!this.choosesEmployee() && !this.employeeName()) {
+                    const employee = result.items.find((e) => e.id === employeeId);
+                    this.employeeName.set(employee ? this.employeeLabel(employee.code, employee.nameEn) : '');
+                }
+            });
 
         if (!id) {
+            // Legacy EmployeeOnHold.AfterConstruction: Start Date and End Date both default to today, which the
+            // whole-month rule then turns into this month.
+            const today = DateTime.now().startOf('day');
             const record = new CreateOrEditEmployeeOnHoldDto();
             record.employeeId = employeeId;
+            record.startDate = this.monthStart(today);
+            record.endDate = this.monthEnd(today);
             record.bankTransfer = OnHoldStatus.NA;
             this.record.set(record);
             this.modal().show();
         } else {
             this._service.getEmployeeOnHoldForEdit(id).subscribe((result) => {
                 this.record.set(result.employeeOnHold);
+                this.employeeName.set(this.employeeLabel(result.employeeCode, result.employeeFullNameEn));
                 this.modal().show();
             });
         }
     }
 
     onShown(): void {
-        document.getElementById('EmployeeOnHold_StartDate')?.focus();
+        document
+            .getElementById(this.choosesEmployee() ? 'EmployeeOnHold_EmployeeId' : 'EmployeeOnHold_StartDate')
+            ?.focus();
     }
 
     save(): void {
@@ -120,7 +162,27 @@ export class CreateOrEditEmployeeOnHoldModalComponent extends AppComponentBase {
         this.record.set(next);
     }
 
-    updateDateField(field: keyof CreateOrEditEmployeeOnHoldDto, value: string): void {
-        this.updateField(field, value ? DateTime.fromISO(value) : (undefined as any));
+    /** Start Date moves to the 1st of its month (legacy PerformValidations). */
+    updateStartDate(value: string): void {
+        const date = value ? DateTime.fromISO(value) : undefined;
+        this.updateField('startDate', date?.isValid ? this.monthStart(date) : (undefined as any));
+    }
+
+    /** End Date moves to the last day of its month (legacy PerformValidations). */
+    updateEndDate(value: string): void {
+        const date = value ? DateTime.fromISO(value) : undefined;
+        this.updateField('endDate', date?.isValid ? this.monthEnd(date) : (undefined as any));
+    }
+
+    employeeLabel(code: string, name: string): string {
+        return [code, name].filter((part) => !!part).join(' - ');
+    }
+
+    private monthStart(date: DateTime): DateTime {
+        return date.startOf('month').startOf('day');
+    }
+
+    private monthEnd(date: DateTime): DateTime {
+        return date.endOf('month').startOf('day');
     }
 }

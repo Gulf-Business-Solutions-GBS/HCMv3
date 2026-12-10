@@ -4,6 +4,7 @@ import {
     EmployeeOnHoldDto,
     EmployeeOnHoldsServiceProxy,
     GetAllEmployeeOnHoldsInput,
+    OnHoldStatus,
 } from '@shared/service-proxies/service-proxies';
 import { LazyLoadEvent, MenuItem } from 'primeng/api';
 import { Paginator, PaginatorModule } from 'primeng/paginator';
@@ -68,6 +69,7 @@ export class EmployeeOnHoldsComponent extends AppComponentBase {
             .getAll(
                 new GetAllEmployeeOnHoldsInput({
                     employeeId: this.employeeId(),
+                    filter: undefined,
                     sorting: this.primengTableHelper.getSorting(this.dataTable()),
                     maxResultCount: this.primengTableHelper.getMaxResultCount(this.paginator(), event),
                     skipCount: this.primengTableHelper.getSkipCount(this.paginator(), event),
@@ -87,6 +89,11 @@ export class EmployeeOnHoldsComponent extends AppComponentBase {
             ? paginator.rows || this.primengTableHelper.defaultRecordsCountPerPage
             : this.primengTableHelper.defaultRecordsCountPerPage;
         this.getRecords({ first: (paginator ? paginator.getPage() : 0) * rows, rows } as LazyLoadEvent);
+    }
+
+    /** Localization key of a Bank Transfer value (NA, Hold, Unhold). */
+    bankTransferName(value: OnHoldStatus): string {
+        return OnHoldStatus[value] ?? '';
     }
 
     createRecord(): void {

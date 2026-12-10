@@ -15,9 +15,12 @@ namespace HCMv3.PersonnelAdministration.Services;
 public interface IEmployeeOnHoldService
 {
     /// <summary>
-    /// Throws <see cref="Abp.UI.UserFriendlyException"/> when the end date is before the start date, or when
-    /// another hold for the same employee overlaps this one (legacy <c>EmployeeOnHold.PerformValidations</c>,
-    /// "OnHold Conflict found for Employee").
+    /// Applies legacy <c>EmployeeOnHold.PerformValidations</c> to <paramref name="entity"/>, in legacy order:
+    /// employee, start date and end date required; end date not before start date; then the dates are
+    /// <b>rewritten</b> to whole months (start = 1st of its month, end = last day of its month); then no other
+    /// hold for the same employee may overlap ("OnHold Conflict found for Employee"); and the hold may not end
+    /// before the <c>CalendarMonthStart</c> of the payroll control record of the employee's current payroll
+    /// area. Throws <see cref="Abp.UI.UserFriendlyException"/> on the first rule broken.
     ///
     /// <para>
     /// The overlap query reads the database, so a hold deleted earlier in the same unit of work must have been

@@ -140,4 +140,86 @@ public class EmployeeOnHoldsAppService_Tests : AppTestBase
         var result = await _appService.GetAll(new GetAllEmployeeOnHoldsInput { EmployeeId = employee.Id });
         result.TotalCount.ShouldBe(0);
     }
+
+    [Fact]
+    public async Task Should_Save_The_Dates_As_Whole_Months()
+    {
+        //Arrange
+        var employee = CreateTestEmployee("OH500");
+
+        //Act
+        await _appService.CreateOrEdit(new CreateOrEditEmployeeOnHoldDto
+        {
+            EmployeeId = employee.Id,
+            StartDate = new DateTime(2024, 3, 12),
+            EndDate = new DateTime(2024, 5, 2)
+        });
+
+        //Assert
+        var saved = (await _appService.GetAll(new GetAllEmployeeOnHoldsInput { EmployeeId = employee.Id })).Items[0];
+        saved.StartDate.ShouldBe(new DateTime(2024, 3, 1));
+        saved.EndDate.ShouldBe(new DateTime(2024, 5, 31));
+    }
+
+    [Fact]
+    public async Task Should_Filter_All_Employees_Holds_By_Employee_Code()
+    {
+        //Arrange
+        var wanted = CreateTestEmployee("OH600X");
+        var other = CreateTestEmployee("OH601Y");
+        foreach (var e in new[] { wanted, other })
+        {
+            await _appService.CreateOrEdit(new CreateOrEditEmployeeOnHoldDto
+            {
+                EmployeeId = e.Id,
+                StartDate = new DateTime(2024, 1, 1),
+                EndDate = new DateTime(2024, 1, 31)
+            });
+        }
+
+        //Act
+        var result = await _appService.GetAll(new GetAllEmployeeOnHoldsInput { Filter = "OH600X" });
+
+        //Assert
+        result.TotalCount.ShouldBe(1);
+        result.Items[0].EmployeeCode.ShouldBe("OH600X");
+    }
+
+    [Fact]
+    public async Task Should_Return_The_Employee_With_The_Hold_For_Edit()
+    {
+        //Arrange
+        var employee = CreateTestEmployee("OH700");
+        await _appService.CreateOrEdit(new CreateOrEditEmployeeOnHoldDto
+        {
+            EmployeeId = employee.Id,
+            StartDate = new DateTime(2024, 1, 1),
+            EndDate = new DateTime(2024, 1, 31),
+            OnHoldLeavePay = true
+        });
+        var id = (await _appService.GetAll(new GetAllEmployeeOnHoldsInput { EmployeeId = employee.Id })).Items[0].Id;
+
+        //Act
+        var result = await _appService.GetEmployeeOnHoldForEdit(new EntityDto(id));
+
+        //Assert
+        result.EmployeeCode.ShouldBe("OH700");
+        result.EmployeeFullNameEn.ShouldBe("F L");
+        result.EmployeeOnHold.OnHoldLeavePay.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task Should_List_Employees_For_The_Dropdown_Filtered_By_Code()
+    {
+        //Arrange
+        CreateTestEmployee("OH800Q");
+
+        //Act
+        var result = await _appService.GetEmployeesForLookup(new GetEmployeeOnHoldEmployeesInput { Filter = "OH800Q" });
+
+        //Assert
+        result.Items.Count.ShouldBe(1);
+        result.Items[0].Code.ShouldBe("OH800Q");
+        result.Items[0].NameEn.ShouldBe("F L");
+    }
 }

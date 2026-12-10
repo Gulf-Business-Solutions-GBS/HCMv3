@@ -2355,6 +2355,14 @@ export class AppNavigationService {
                         'flaticon-network',
                         '/app/admin/employee-workflow-roles'
                     ),
+                    // Every employee's payroll holds (legacy Personnel Administration > "Employee On-Hold"); also on
+                    // each employee's On Holds section.
+                    new AppMenuItem(
+                        'EmployeeOnHoldList',
+                        'Pages.PersonnelAdministration.EmployeeOnHolds',
+                        'flaticon-lock',
+                        '/app/admin/employee-on-holds'
+                    ),
                     // Every employee's leave quotas (legacy Transactions > Payroll Management > "Leave Quota"); also
                     // on each employee's Leave Quota tab.
                     new AppMenuItem(

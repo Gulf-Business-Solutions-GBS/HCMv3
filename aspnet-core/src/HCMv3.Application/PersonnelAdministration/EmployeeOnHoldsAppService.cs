@@ -3,10 +3,12 @@ using System.Linq.Dynamic.Core;
 using System.Threading.Tasks;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
+using Abp.Domain.Entities;
 using Abp.Domain.Repositories;
+using Abp.Extensions;
 using Abp.Linq.Extensions;
-using Abp.UI;
 using HCMv3.Authorization;
+using HCMv3.GeneralMasterInfo.Dto;
 using HCMv3.PersonnelAdministration.Dto;
 using HCMv3.PersonnelAdministration.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -16,20 +18,24 @@ namespace HCMv3.PersonnelAdministration;
 
 /// <summary>
 /// Application service for <see cref="EmployeeOnHold"/> (ported from legacy XAF EmployeeOnHold business
-/// object, Wave 2 deferred bucket). Ports the essential active validations only (required fields, EndDate
-/// not earlier than StartDate, no-overlapping-hold-period for the same employee). The legacy
-/// PayrollControlRecord lock-date check and StartDate/EndDate month-normalization are NOT ported -- see
-/// class remarks on <see cref="EmployeeOnHold"/>.
+/// object). Serves both the On Hold section of an employee's record and the Personnel Administration
+/// "Employee On-Hold" list. All legacy save rules, the month normalization of the dates included, run in
+/// <see cref="IEmployeeOnHoldService.ValidateAsync"/>.
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_PersonnelAdministration_EmployeeOnHolds)]
 public class EmployeeOnHoldsAppService : HCMv3AppServiceBase, IEmployeeOnHoldsAppService
 {
     private readonly IRepository<EmployeeOnHold> _repository;
+    private readonly IRepository<Employee> _employeeRepository;
     private readonly IEmployeeOnHoldService _onHoldService;
 
-    public EmployeeOnHoldsAppService(IRepository<EmployeeOnHold> repository, IEmployeeOnHoldService onHoldService)
+    public EmployeeOnHoldsAppService(
+        IRepository<EmployeeOnHold> repository,
+        IRepository<Employee> employeeRepository,
+        IEmployeeOnHoldService onHoldService)
     {
         _repository = repository;
+        _employeeRepository = employeeRepository;
         _onHoldService = onHoldService;
     }
 
@@ -38,9 +44,16 @@ public class EmployeeOnHoldsAppService : HCMv3AppServiceBase, IEmployeeOnHoldsAp
     {
         input.Normalize();
 
+        var filter = input.Filter?.Trim();
+
         var query = _repository.GetAll()
             .Include(o => o.Employee)
-            .WhereIf(input.EmployeeId.HasValue, o => o.EmployeeId == input.EmployeeId.Value);
+            .WhereIf(input.EmployeeId.HasValue, o => o.EmployeeId == input.EmployeeId.Value)
+            .WhereIf(!filter.IsNullOrWhiteSpace(), o =>
+                o.Employee.Code.Contains(filter) ||
+                o.Employee.FullNameEn.Contains(filter) ||
+                o.Employee.FullNameAr.Contains(filter) ||
+                o.Comments.Contains(filter));
 
         var totalCount = await query.CountAsync();
 
@@ -54,10 +67,15 @@ public class EmployeeOnHoldsAppService : HCMv3AppServiceBase, IEmployeeOnHoldsAp
 
     public async Task<GetEmployeeOnHoldForEditOutput> GetEmployeeOnHoldForEdit(EntityDto input)
     {
-        var entity = await _repository.GetAsync(input.Id);
+        var entity = await _repository.GetAll()
+            .Include(o => o.Employee)
+            .FirstOrDefaultAsync(o => o.Id == input.Id)
+            ?? throw new EntityNotFoundException(typeof(EmployeeOnHold), input.Id);
 
         return new GetEmployeeOnHoldForEditOutput
         {
+            EmployeeCode = entity.Employee?.Code,
+            EmployeeFullNameEn = entity.Employee?.FullNameEn,
             EmployeeOnHold = new CreateOrEditEmployeeOnHoldDto
             {
                 Id = entity.Id,
@@ -115,6 +133,34 @@ public class EmployeeOnHoldsAppService : HCMv3AppServiceBase, IEmployeeOnHoldsAp
     public async Task Delete(EntityDto input)
     {
         await _repository.DeleteAsync(input.Id);
+    }
+
+    /// <summary>
+    /// Employees for the dropdown of the Personnel Administration "Employee On-Hold" list, where the employee is
+    /// chosen in the dialog rather than given by the employee record.
+    /// </summary>
+    [HttpPost]
+    public async Task<ListResultDto<SimpleLookupDto>> GetEmployeesForLookup(GetEmployeeOnHoldEmployeesInput input)
+    {
+        var filter = input?.Filter?.Trim();
+
+        var items = await _employeeRepository.GetAll()
+            .WhereIf(!filter.IsNullOrWhiteSpace(), e =>
+                e.Code.Contains(filter) ||
+                e.FullNameEn.Contains(filter) ||
+                e.FullNameAr.Contains(filter))
+            .OrderBy(e => e.Code.Length)
+            .ThenBy(e => e.Code)
+            .Select(e => new SimpleLookupDto
+            {
+                Id = e.Id,
+                Code = e.Code,
+                NameEn = e.FullNameEn,
+                NameAr = e.FullNameAr
+            })
+            .ToListAsync();
+
+        return new ListResultDto<SimpleLookupDto>(items);
     }
 
     /// <summary>

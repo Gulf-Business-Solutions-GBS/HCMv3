@@ -6990,6 +6990,12 @@
     <text name="AssignmentNotActiveTodayWarning">هذه التواريخ لا تشمل اليوم، لذلك سيُحفظ الإسناد لكنه لن يُعثر عليه عند توجيه الاعتمادات.</text>
     <text name="StartDateCannotBeNull">لا يمكن ترك تاريخ البداية فارغاً.</text>
     <text name="EndDateCannotBeNull">لا يمكن ترك تاريخ النهاية فارغاً.</text>
+    <text name="EmployeeOnHoldList">الموظف المعلَّق</text>
+    <text name="HoldStartDateCannotBeNull">لا يمكن ترك تاريخ بداية الإيقاف فارغاً.</text>
+    <text name="HoldEndDateCannotBeNull">لا يمكن ترك تاريخ نهاية الإيقاف فارغاً.</text>
+    <text name="OnHoldConflictFoundForEmployee">يوجد تعارض في فترات الإيقاف للموظف : {0}</text>
+    <text name="HoldDatesCannotBeBeforePayrollControlRecordDate">لا يمكن أن يكون تاريخ بداية ونهاية الإيقاف قبل تاريخ سجل التحكم بالرواتب : '{0}' لمنطقة الرواتب : '{1}'</text>
+    <text name="OnHoldWholeMonthsHint">يغطي الإيقاف دائماً أشهراً كاملة: ينتقل تاريخ البداية إلى أول الشهر وتاريخ النهاية إلى آخر يوم في الشهر.</text>
     <text name="ApprovalSteps">خطوات الاعتماد</text>
     <text name="CreatorStep">خطوة مُنشئ الطلب</text>
     <text name="ApprovalStep">خطوة اعتماد</text>

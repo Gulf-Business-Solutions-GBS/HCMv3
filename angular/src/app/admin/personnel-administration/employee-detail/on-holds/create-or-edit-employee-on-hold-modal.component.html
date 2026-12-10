@@ -23,7 +23,37 @@
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
+                        <!-- Fields and order as legacy (LHRMS) EmployeeOnHold: Employee, Start Date, End Date,
+                             Bank Transfer; the eight hold flags in two rows of four; Comments. -->
                         <div class="row">
+                            <div class="col-md-4 mb-5">
+                                @if (choosesEmployee()) {
+                                    <!-- Opened from the Employee On-Hold list, so the employee is chosen here. -->
+                                    <label class="form-label required" for="EmployeeOnHold_EmployeeId">{{ 'Employee' | localize }}</label>
+                                    <!-- The list renders inside the dialog: appended to <body> it would sit beneath it. -->
+                                    <p-select
+                                        inputId="EmployeeOnHold_EmployeeId"
+                                        #employeeIdInput="ngModel"
+                                        name="EmployeeId"
+                                        styleClass="w-100"
+                                        [appendTo]="null"
+                                        [options]="employeeOptions()"
+                                        optionLabel="label"
+                                        optionValue="id"
+                                        [filter]="true"
+                                        filterBy="label"
+                                        [showClear]="true"
+                                        [virtualScroll]="true"
+                                        [virtualScrollItemSize]="38"
+                                        [ngModel]="record().employeeId"
+                                        (ngModelChange)="updateField('employeeId', $event)"
+                                        required />
+                                    <validation-messages [formCtrl]="employeeIdInput" />
+                                } @else {
+                                    <label class="form-label" for="EmployeeOnHold_EmployeeName">{{ 'Employee' | localize }}</label>
+                                    <input id="EmployeeOnHold_EmployeeName" type="text" class="form-control" [value]="employeeName()" readonly />
+                                }
+                            </div>
                             <div class="col-md-3 mb-5">
                                 <label class="form-label required" for="EmployeeOnHold_StartDate">{{ 'StartDate' | localize }}</label>
                                 <input
@@ -33,7 +63,7 @@
                                     class="form-control"
                                     name="StartDate"
                                     [ngModel]="record().startDate?.toISODate()"
-                                    (ngModelChange)="updateDateField('startDate', $event)"
+                                    (ngModelChange)="updateStartDate($event)"
                                     required />
                                 <validation-messages [formCtrl]="startDateInput" />
                             </div>
@@ -46,11 +76,11 @@
                                     class="form-control"
                                     name="EndDate"
                                     [ngModel]="record().endDate?.toISODate()"
-                                    (ngModelChange)="updateDateField('endDate', $event)"
+                                    (ngModelChange)="updateEndDate($event)"
                                     required />
                                 <validation-messages [formCtrl]="endDateInput" />
                             </div>
-                            <div class="col-md-3 mb-5">
+                            <div class="col-md-2 mb-5">
                                 <label class="form-label" for="EmployeeOnHold_BankTransfer">{{ 'BankTransfer' | localize }}</label>
                                 <select
                                     id="EmployeeOnHold_BankTransfer"
@@ -63,20 +93,15 @@
                                     }
                                 </select>
                             </div>
-                            <div class="col-md-3 mb-5">
-                                <label class="form-label" for="EmployeeOnHold_EmployeeActionId">{{ 'EmployeeActionId' | localize }}</label>
-                                <select
-                                    id="EmployeeOnHold_EmployeeActionId"
-                                    class="form-select"
-                                    name="EmployeeActionId"
-                                    [ngModel]="record().employeeActionId"
-                                    (ngModelChange)="updateField('employeeActionId', $event)">
-                                    <option [ngValue]="undefined"></option>
-                                    @for (action of employeeActions(); track action.id) {
-                                        <option [ngValue]="action.id">{{ action.personalActionName }} - {{ action.startDate | luxonFormat: 'yyyy-MM-dd' }}</option>
-                                    }
-                                </select>
+                            <div class="col-md-12 mb-3">
+                                <div class="form-text"><i class="fa fa-info-circle me-1"></i>{{ 'OnHoldWholeMonthsHint' | localize }}</div>
                             </div>
+                            @if (isEndBeforeStart()) {
+                                <!-- Legacy: "EndDate cannot be earlier than Start Date." The server refuses it too. -->
+                                <div class="col-md-12 mb-3">
+                                    <div class="alert alert-danger mb-0">{{ 'EndDateCannotBeEarlierThanStartDate' | localize }}</div>
+                                </div>
+                            }
                         </div>
                         <div class="row">
                             <div class="col-md-3 mb-5 d-flex align-items-end">
@@ -196,7 +221,7 @@
                         <button
                             type="submit"
                             class="btn btn-primary fw-bold"
-                            [disabled]="!recordForm.form.valid"
+                            [disabled]="!recordForm.form.valid || isEndBeforeStart()"
                             [buttonBusy]="saving()"
                             [busyText]="l('SavingWithThreeDot')">
                             <i class="fa fa-save"></i>

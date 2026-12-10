@@ -7155,6 +7155,12 @@
     <text name="AssignmentNotActiveTodayWarning">These dates do not include today, so this assignment will save but will not be found while approvals are being routed.</text>
     <text name="StartDateCannotBeNull">Start Date cannot be null.</text>
     <text name="EndDateCannotBeNull">End Date cannot be null.</text>
+    <text name="EmployeeOnHoldList">Employee On-Hold</text>
+    <text name="HoldStartDateCannotBeNull">Hold Start Date cannot be null.</text>
+    <text name="HoldEndDateCannotBeNull">Hold End Date cannot be null.</text>
+    <text name="OnHoldConflictFoundForEmployee">OnHold Conflict found for Employee : {0}</text>
+    <text name="HoldDatesCannotBeBeforePayrollControlRecordDate">Hold StartDate and EndDate cannot be less than PayrollControlRecord Date : '{0}' for Payroll area : '{1}'</text>
+    <text name="OnHoldWholeMonthsHint">A hold always covers whole months: the Start Date moves to the 1st of its month and the End Date to the last day of its month.</text>
     <text name="ApprovalSteps">Approval Steps</text>
     <text name="CreatorStep">Creator step</text>
     <text name="ApprovalStep">Approval Step</text>

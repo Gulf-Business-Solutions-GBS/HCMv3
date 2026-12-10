@@ -7,16 +7,11 @@ namespace HCMv3.PersonnelAdministration;
 
 /// <summary>
 /// Employee payroll-hold record (ported from legacy XAF
-/// <c>HCM10.Module.BusinessObjects.PersonnelAdministration.EmployeeOnHold</c>, Wave 2 deferred bucket).
+/// <c>HCM10.Module.BusinessObjects.PersonnelAdministration.EmployeeOnHold</c>).
 ///
-/// DELIBERATE SIMPLIFICATIONS / DROPPED FIELDS:
-/// <list type="bullet">
-/// <item><description>The legacy <c>PayrollControlRecord.CalendarMonthStart</c> lock-date validation (Payroll
-/// module concern) is not ported as an entity concern; the no-overlap validation for the same employee IS
-/// ported in <c>EmployeeOnHoldsAppService</c>.</description></item>
-/// <item><description>Legacy auto-normalizes StartDate/EndDate to first/last day of month on save; ported as
-/// an AppService-level concern.</description></item>
-/// </list>
+/// <para>Every rule of the legacy <c>OnSaving</c>/<c>PerformValidations</c> (required fields, month
+/// normalization of StartDate/EndDate, no overlap for the same employee, payroll-control-record date) runs in
+/// <c>Services.EmployeeOnHoldService.ValidateAsync</c>, which every writer of this table calls.</para>
 /// </summary>
 public class EmployeeOnHold : FullAuditedEntity, IMustHaveTenant
 {
