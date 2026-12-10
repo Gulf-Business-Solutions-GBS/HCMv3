@@ -5,10 +5,13 @@ using System.Threading.Tasks;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Domain.Repositories;
+using Abp.Linq;
 using Abp.Linq.Extensions;
 using Abp.UI;
+using HCMv3.PayrollManagement;
 using HCMv3.PayrollManagement.PayrollLock;
 using HCMv3.Authorization;
+using HCMv3.SystemSettings.Services;
 using HCMv3.TimeManagement.Dto;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -19,9 +22,9 @@ namespace HCMv3.TimeManagement;
 /// Application service for <see cref="EmployeeDutyPeriod"/> (ported from legacy XAF EmployeeDutyPeriod
 /// business object, Wave 3). Ports the legacy EndDate auto-chaining (<c>SetEndDate</c>) and the
 /// no-duplicate-StartDate-per-employee validation, following the exact pattern already established by
-/// <c>EmployeeOrgAssignmentsAppService</c> (PersonnelAdministration Wave B). See the entity class remarks
-/// for the full list of dropped legacy behaviors (StartPoint/Weekoff dead code, SalaryRegister/TimeRegister
-/// delete-guard, the static GetDuty roster-lookup helper).
+/// <c>EmployeeOrgAssignmentsAppService</c> (PersonnelAdministration Wave B), the legacy <c>OnDeleting</c>
+/// guard (no delete once a time register or salary register exists inside the record's dates) and
+/// <c>StartPoint</c>, which the roster rotation reads.
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_TimeManagement_EmployeeDutyPeriods)]
 public class EmployeeDutyPeriodsAppService : HCMv3AppServiceBase, IEmployeeDutyPeriodsAppService
@@ -29,10 +32,35 @@ public class EmployeeDutyPeriodsAppService : HCMv3AppServiceBase, IEmployeeDutyP
     private static readonly DateTime InfiniteEndDate = new DateTime(9999, 12, 31);
 
     private readonly IRepository<EmployeeDutyPeriod> _repository;
+    private readonly IRepository<TimeRegister> _timeRegisterRepository;
+    private readonly IRepository<SalaryRegister> _salaryRegisterRepository;
+    private readonly ISysSettingsAccessor _sysSettingsAccessor;
 
-    public EmployeeDutyPeriodsAppService(IRepository<EmployeeDutyPeriod> repository)
+    /// <summary>
+    /// Property-injected (EF Core implementation at runtime) so the delete guard's existence checks run
+    /// against whatever query provider the repositories expose.
+    /// </summary>
+    public IAsyncQueryableExecuter AsyncQueryableExecuter { get; set; } = NullAsyncQueryableExecuter.Instance;
+
+    public EmployeeDutyPeriodsAppService(
+        IRepository<EmployeeDutyPeriod> repository,
+        IRepository<TimeRegister> timeRegisterRepository,
+        IRepository<SalaryRegister> salaryRegisterRepository,
+        ISysSettingsAccessor sysSettingsAccessor)
     {
         _repository = repository;
+        _timeRegisterRepository = timeRegisterRepository;
+        _salaryRegisterRepository = salaryRegisterRepository;
+        _sysSettingsAccessor = sysSettingsAccessor;
+    }
+
+    /// <summary>
+    /// Whether roster duty is enabled: legacy showed Start Point (form and list) only in that mode.
+    /// </summary>
+    public async Task<DutyPeriodSettingsDto> GetSettings()
+    {
+        var timeSettings = await _sysSettingsAccessor.GetTimeSettingsAsync();
+        return new DutyPeriodSettingsDto { EnableRosterDuty = timeSettings != null && timeSettings.EnableRosterDuty };
     }
 
     [HttpPost]
@@ -43,7 +71,13 @@ public class EmployeeDutyPeriodsAppService : HCMv3AppServiceBase, IEmployeeDutyP
         var query = _repository.GetAll()
             .Include(e => e.Employee)
             .Include(e => e.DutyPeriod)
-            .WhereIf(input.EmployeeId.HasValue, e => e.EmployeeId == input.EmployeeId.Value);
+            .WhereIf(input.EmployeeId.HasValue, e => e.EmployeeId == input.EmployeeId.Value)
+            .WhereIf(!string.IsNullOrWhiteSpace(input.Filter), e =>
+                e.Employee.Code.Contains(input.Filter) ||
+                e.Employee.FullNameEn.Contains(input.Filter) ||
+                e.Employee.FullNameAr.Contains(input.Filter) ||
+                e.DutyPeriod.NameEn.Contains(input.Filter) ||
+                e.DutyPeriod.NameAr.Contains(input.Filter));
 
         var totalCount = await query.CountAsync();
 
@@ -66,7 +100,8 @@ public class EmployeeDutyPeriodsAppService : HCMv3AppServiceBase, IEmployeeDutyP
                 Id = entity.Id,
                 EmployeeId = entity.EmployeeId,
                 DutyPeriodId = entity.DutyPeriodId,
-                StartDate = entity.StartDate
+                StartDate = entity.StartDate,
+                StartPoint = entity.StartPoint
             }
         };
     }
@@ -92,7 +127,8 @@ public class EmployeeDutyPeriodsAppService : HCMv3AppServiceBase, IEmployeeDutyP
             EmployeeId = input.EmployeeId,
             DutyPeriodId = input.DutyPeriodId,
             StartDate = input.StartDate.Date,
-            EndDate = InfiniteEndDate
+            EndDate = InfiniteEndDate,
+            StartPoint = input.StartPoint
         };
 
         await ValidateAsync(entity);
@@ -110,6 +146,7 @@ public class EmployeeDutyPeriodsAppService : HCMv3AppServiceBase, IEmployeeDutyP
         entity.EmployeeId = input.EmployeeId;
         entity.DutyPeriodId = input.DutyPeriodId;
         entity.StartDate = input.StartDate.Date;
+        entity.StartPoint = input.StartPoint;
 
         await ValidateAsync(entity);
         await _repository.UpdateAsync(entity);
@@ -124,10 +161,34 @@ public class EmployeeDutyPeriodsAppService : HCMv3AppServiceBase, IEmployeeDutyP
         var entity = await _repository.GetAsync(input.Id);
         var employeeId = entity.EmployeeId;
 
+        await EnsureNotUsedAsync(entity);
+
         await _repository.DeleteAsync(entity.Id);
         await FlushAsync();
 
         await SetEndDatesAsync(employeeId);
+    }
+
+    /// <summary>
+    /// Legacy <c>OnDeleting</c> parity: a record cannot be deleted once a salary register (by ForPeriod) or
+    /// a time register (by DayDate) exists for the employee inside the record's StartDate..EndDate window.
+    /// </summary>
+    private async Task EnsureNotUsedAsync(EmployeeDutyPeriod entity)
+    {
+        var hasTimeRegister = await AsyncQueryableExecuter.AnyAsync(
+            _timeRegisterRepository.GetAll().Where(r => r.EmployeeId == entity.EmployeeId
+                                                        && r.DayDate >= entity.StartDate
+                                                        && r.DayDate <= entity.EndDate));
+
+        var hasSalaryRegister = hasTimeRegister || await AsyncQueryableExecuter.AnyAsync(
+            _salaryRegisterRepository.GetAll().Where(r => r.EmployeeId == entity.EmployeeId
+                                                          && r.ForPeriod >= entity.StartDate
+                                                          && r.ForPeriod <= entity.EndDate));
+
+        if (hasSalaryRegister)
+        {
+            throw new UserFriendlyException(L("EmployeeDutyPeriodInUseCannotDelete"));
+        }
     }
 
     /// <summary>
@@ -221,7 +282,8 @@ public class EmployeeDutyPeriodsAppService : HCMv3AppServiceBase, IEmployeeDutyP
             DutyPeriodId = entity.DutyPeriodId,
             DutyPeriodName = entity.DutyPeriod?.NameEn,
             StartDate = entity.StartDate,
-            EndDate = entity.EndDate
+            EndDate = entity.EndDate,
+            StartPoint = entity.StartPoint
         };
     }
 }

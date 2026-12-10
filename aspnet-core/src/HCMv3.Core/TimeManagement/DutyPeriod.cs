@@ -9,15 +9,12 @@ namespace HCMv3.TimeManagement;
 /// <summary>
 /// Weekly Duty Period template (ported from legacy XAF <c>HCM10.Module.BusinessObjects.TimeManagement.DutyPeriod</c>).
 ///
-/// DELIBERATE SIMPLIFICATION: the legacy entity has a dual-mode design — when the (not-yet-ported)
-/// <c>SysService.GetTimeSettings().EnableRosterDuty</c> global setting is off, the 7 day-of-week Duty FKs
-/// (SundayDuty..SaturdayDuty) are required; when it's on, the <see cref="DutyPeriodDetail"/> multi-week
-/// child collection is used instead (with a "weeks must be contiguous" check). Both the 7 day-FKs AND the
-/// <see cref="DutyPeriodDetail"/> child are ported here, but BOTH are left optional — no
-/// EnableRosterDuty-driven conditional validation branching is ported (no global-settings infrastructure
-/// exists in this port yet) and the "weeks must be contiguous" check is not ported. The legacy
-/// <c>IExcelImport</c> marker and the <c>DutyPeriodCopy</c> "copy wizard" DTO are XAF UI concepts and are
-/// not ported.
+/// The legacy entity has a dual-mode design, switched by <c>ManageTimeSettings.EnableRosterDuty</c>: with it
+/// off, the 7 day-of-week Duty FKs (SundayDuty..SaturdayDuty) are required; with it on, the
+/// <see cref="DutyPeriodDetail"/> multi-week child collection is used instead, and its weeks must be
+/// numbered 1..N. The columns stay nullable because which set is required depends on that setting; the rule
+/// itself is applied in <c>DutyPeriodsAppService</c>, which also ports the legacy "Copy DutyPeriod" action.
+/// The legacy <c>IExcelImport</c> marker is an XAF UI concept and is not ported.
 /// </summary>
 public class DutyPeriod : FullAuditedEntity, IMustHaveTenant
 {

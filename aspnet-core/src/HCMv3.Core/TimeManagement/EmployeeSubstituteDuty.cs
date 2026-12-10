@@ -10,15 +10,12 @@ namespace HCMv3.TimeManagement;
 /// Per-date Duty override for an Employee (ported from legacy XAF
 /// <c>HCM10.Module.BusinessObjects.TimeManagement.EmployeeSubstituteDuty</c>, Wave 3).
 ///
-/// DELIBERATE, SIGNIFICANT SIMPLIFICATION: the legacy <c>OnSaving</c>/<c>OnDeleting</c> contain a large
-/// <c>RecalculateTotalLeaveDays()</c>/<c>CheckQuotaBalance()</c> cascade into <c>EmployeeAbsence</c>/
-/// <c>EmployeeAbsenceQuota</c>/<c>EmployeeSubGroupAbsence</c>/<c>TimeTransfer</c> sick-leave-opening-balance
-/// logic. None of those leave-quota entities exist in this port yet (<c>EmployeeAbsence</c>/
-/// <c>EmployeeAbsenceQuota</c> were never ported -- deferred as TimeManagement-adjacent when
-/// PersonnelAdministration was scoped). Only the entity shape and a basic duplicate
-/// (Employee, SubstituteDate) validation are ported here (in
-/// <c>EmployeeSubstituteDutiesAppService</c>) -- none of the quota-recalculation cascade is ported. This
-/// is the same category of deferral as the <c>HolidayPeriod</c> cascade from Wave 1.
+/// The legacy <c>OnSaving</c>/<c>OnDeleting</c> <c>RecalculateTotalLeaveDays()</c>/<c>CheckQuotaBalance()</c>
+/// cascade -- an override changes whether its date is a working day, so the leaves covering that date are
+/// charged a different number of days -- is ported as
+/// <c>HCMv3.TimeManagement.Services.SubstituteDutyLeaveRecalculator</c>, called when an override in effect
+/// is created, changed, deleted or approved. The duplicate (Employee, SubstituteDate) validation is in
+/// <c>EmployeeSubstituteDutiesAppService</c>.
 ///
 /// The legacy <c>IExcelImport</c> marker is an XAF UI concept and is not ported.
 ///

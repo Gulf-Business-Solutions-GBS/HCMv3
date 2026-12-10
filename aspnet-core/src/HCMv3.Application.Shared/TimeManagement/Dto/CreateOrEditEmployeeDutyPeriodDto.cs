@@ -20,4 +20,11 @@ public class CreateOrEditEmployeeDutyPeriodDto
 
     [Required]
     public DateTime StartDate { get; set; }
+
+    /// <summary>
+    /// Legacy <c>StartPoint</c>: the day position (1-based) in the duty period week rotation that falls on
+    /// <see cref="StartDate"/>. Only used when roster duty is enabled; 0 means no rotation.
+    /// </summary>
+    [Range(0, int.MaxValue)]
+    public int StartPoint { get; set; }
 }

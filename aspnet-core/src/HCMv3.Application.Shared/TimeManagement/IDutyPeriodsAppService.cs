@@ -14,4 +14,8 @@ public interface IDutyPeriodsAppService : IApplicationService
     Task CreateOrEdit(CreateOrEditDutyPeriodDto input);
 
     Task Delete(EntityDto input);
+
+    Task Copy(CopyDutyPeriodInput input);
+
+    Task<DutyPeriodSettingsDto> GetSettings();
 }

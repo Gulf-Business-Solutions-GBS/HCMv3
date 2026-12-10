@@ -8,7 +8,7 @@
     aria-labelledby="createOrEditModal"
     aria-hidden="true"
     [config]="{ backdrop: 'static', keyboard: !saving() }">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog">
         <div class="modal-content">
             @if (active()) {
                 <form #dutyPeriodDetailForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
@@ -28,8 +28,10 @@
                             [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body" style="max-height: 70vh; overflow-y: auto">
-                        <div class="row">
-                            <div class="col-md-6 mb-5">
+                        <!-- As the legacy (LHRMS) Duty Period Detail row: Week, then Day 1 Duty .. Day 7 Duty, all required. The duty
+                             period is only asked for when not opened from a duty period's own form. -->
+                        @if (!fixedDutyPeriod()) {
+                            <div class="mb-5">
                                 <label class="form-label required" for="DutyPeriodDetail_DutyPeriodId">{{ 'DutyPeriod' | localize }}</label>
                                 <select
                                     id="DutyPeriodDetail_DutyPeriodId"
@@ -46,122 +48,140 @@
                                 </select>
                                 <validation-messages [formCtrl]="dutyPeriodIdInput" />
                             </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="DutyPeriodDetail_Week">{{ 'Week' | localize }}</label>
-                                <input
-                                    id="DutyPeriodDetail_Week"
-                                    #weekInput="ngModel"
-                                    class="form-control"
-                                    type="number"
-                                    name="Week"
-                                    [ngModel]="dutyPeriodDetail().week"
-                                    (ngModelChange)="updateField('week', $event)"
-                                    required />
-                                <validation-messages [formCtrl]="weekInput" />
-                            </div>
+                        }
+                        <div class="mb-5">
+                            <label class="form-label required" for="DutyPeriodDetail_Week">{{ 'Week' | localize }}</label>
+                            <input
+                                id="DutyPeriodDetail_Week"
+                                #weekInput="ngModel"
+                                class="form-control"
+                                type="number"
+                                name="Week"
+                                min="1"
+                                step="1"
+                                [ngModel]="dutyPeriodDetail().week"
+                                (ngModelChange)="updateField('week', $event)"
+                                required />
+                            <validation-messages [formCtrl]="weekInput" />
                         </div>
-
-                        <h6>{{ 'WeeklyDutyAssignment' | localize }}</h6>
-                        <hr />
-                        <div class="row">
-                            <div class="col-md-3 mb-5">
-                                <label class="form-label" for="DutyPeriodDetail_Day1DutyId">{{ 'Day1' | localize }}</label>
-                                <select
-                                    id="DutyPeriodDetail_Day1DutyId"
-                                    class="form-select"
-                                    name="Day1DutyId"
-                                    [ngModel]="dutyPeriodDetail().day1DutyId"
-                                    (ngModelChange)="updateField('day1DutyId', $event)">
-                                    <option [ngValue]="undefined"></option>
-                                    @for (duty of duties(); track duty.id) {
-                                        <option [ngValue]="duty.id">{{ duty.nameEn }}</option>
-                                    }
-                                </select>
-                            </div>
-                            <div class="col-md-3 mb-5">
-                                <label class="form-label" for="DutyPeriodDetail_Day2DutyId">{{ 'Day2' | localize }}</label>
-                                <select
-                                    id="DutyPeriodDetail_Day2DutyId"
-                                    class="form-select"
-                                    name="Day2DutyId"
-                                    [ngModel]="dutyPeriodDetail().day2DutyId"
-                                    (ngModelChange)="updateField('day2DutyId', $event)">
-                                    <option [ngValue]="undefined"></option>
-                                    @for (duty of duties(); track duty.id) {
-                                        <option [ngValue]="duty.id">{{ duty.nameEn }}</option>
-                                    }
-                                </select>
-                            </div>
-                            <div class="col-md-3 mb-5">
-                                <label class="form-label" for="DutyPeriodDetail_Day3DutyId">{{ 'Day3' | localize }}</label>
-                                <select
-                                    id="DutyPeriodDetail_Day3DutyId"
-                                    class="form-select"
-                                    name="Day3DutyId"
-                                    [ngModel]="dutyPeriodDetail().day3DutyId"
-                                    (ngModelChange)="updateField('day3DutyId', $event)">
-                                    <option [ngValue]="undefined"></option>
-                                    @for (duty of duties(); track duty.id) {
-                                        <option [ngValue]="duty.id">{{ duty.nameEn }}</option>
-                                    }
-                                </select>
-                            </div>
-                            <div class="col-md-3 mb-5">
-                                <label class="form-label" for="DutyPeriodDetail_Day4DutyId">{{ 'Day4' | localize }}</label>
-                                <select
-                                    id="DutyPeriodDetail_Day4DutyId"
-                                    class="form-select"
-                                    name="Day4DutyId"
-                                    [ngModel]="dutyPeriodDetail().day4DutyId"
-                                    (ngModelChange)="updateField('day4DutyId', $event)">
-                                    <option [ngValue]="undefined"></option>
-                                    @for (duty of duties(); track duty.id) {
-                                        <option [ngValue]="duty.id">{{ duty.nameEn }}</option>
-                                    }
-                                </select>
-                            </div>
-                            <div class="col-md-3 mb-5">
-                                <label class="form-label" for="DutyPeriodDetail_Day5DutyId">{{ 'Day5' | localize }}</label>
-                                <select
-                                    id="DutyPeriodDetail_Day5DutyId"
-                                    class="form-select"
-                                    name="Day5DutyId"
-                                    [ngModel]="dutyPeriodDetail().day5DutyId"
-                                    (ngModelChange)="updateField('day5DutyId', $event)">
-                                    <option [ngValue]="undefined"></option>
-                                    @for (duty of duties(); track duty.id) {
-                                        <option [ngValue]="duty.id">{{ duty.nameEn }}</option>
-                                    }
-                                </select>
-                            </div>
-                            <div class="col-md-3 mb-5">
-                                <label class="form-label" for="DutyPeriodDetail_Day6DutyId">{{ 'Day6' | localize }}</label>
-                                <select
-                                    id="DutyPeriodDetail_Day6DutyId"
-                                    class="form-select"
-                                    name="Day6DutyId"
-                                    [ngModel]="dutyPeriodDetail().day6DutyId"
-                                    (ngModelChange)="updateField('day6DutyId', $event)">
-                                    <option [ngValue]="undefined"></option>
-                                    @for (duty of duties(); track duty.id) {
-                                        <option [ngValue]="duty.id">{{ duty.nameEn }}</option>
-                                    }
-                                </select>
-                            </div>
-                            <div class="col-md-3 mb-5">
-                                <label class="form-label" for="DutyPeriodDetail_Day7DutyId">{{ 'Day7' | localize }}</label>
-                                <select
-                                    id="DutyPeriodDetail_Day7DutyId"
-                                    class="form-select"
-                                    name="Day7DutyId"
-                                    [ngModel]="dutyPeriodDetail().day7DutyId"
-                                    (ngModelChange)="updateField('day7DutyId', $event)">
-                                    <option [ngValue]="undefined"></option>
-                                    @for (duty of duties(); track duty.id) {
-                                        <option [ngValue]="duty.id">{{ duty.nameEn }}</option>
-                                    }
-                                </select>
-                            </div>
+                        <div class="mb-5">
+                            <label class="form-label required" for="DutyPeriodDetail_Day1DutyId">{{ 'Day1Duty' | localize }}</label>
+                            <select
+                                id="DutyPeriodDetail_Day1DutyId"
+                                #day1DutyIdInput="ngModel"
+                                class="form-select"
+                                name="Day1DutyId"
+                                [ngModel]="dutyPeriodDetail().day1DutyId"
+                                (ngModelChange)="updateField('day1DutyId', $event)"
+                                required>
+                                <option [ngValue]="undefined"></option>
+                                @for (duty of duties(); track duty.id) {
+                                    <option [ngValue]="duty.id">{{ duty.nameEn }}</option>
+                                }
+                            </select>
+                            <validation-messages [formCtrl]="day1DutyIdInput" />
+                        </div>
+                        <div class="mb-5">
+                            <label class="form-label required" for="DutyPeriodDetail_Day2DutyId">{{ 'Day2Duty' | localize }}</label>
+                            <select
+                                id="DutyPeriodDetail_Day2DutyId"
+                                #day2DutyIdInput="ngModel"
+                                class="form-select"
+                                name="Day2DutyId"
+                                [ngModel]="dutyPeriodDetail().day2DutyId"
+                                (ngModelChange)="updateField('day2DutyId', $event)"
+                                required>
+                                <option [ngValue]="undefined"></option>
+                                @for (duty of duties(); track duty.id) {
+                                    <option [ngValue]="duty.id">{{ duty.nameEn }}</option>
+                                }
+                            </select>
+                            <validation-messages [formCtrl]="day2DutyIdInput" />
+                        </div>
+                        <div class="mb-5">
+                            <label class="form-label required" for="DutyPeriodDetail_Day3DutyId">{{ 'Day3Duty' | localize }}</label>
+                            <select
+                                id="DutyPeriodDetail_Day3DutyId"
+                                #day3DutyIdInput="ngModel"
+                                class="form-select"
+                                name="Day3DutyId"
+                                [ngModel]="dutyPeriodDetail().day3DutyId"
+                                (ngModelChange)="updateField('day3DutyId', $event)"
+                                required>
+                                <option [ngValue]="undefined"></option>
+                                @for (duty of duties(); track duty.id) {
+                                    <option [ngValue]="duty.id">{{ duty.nameEn }}</option>
+                                }
+                            </select>
+                            <validation-messages [formCtrl]="day3DutyIdInput" />
+                        </div>
+                        <div class="mb-5">
+                            <label class="form-label required" for="DutyPeriodDetail_Day4DutyId">{{ 'Day4Duty' | localize }}</label>
+                            <select
+                                id="DutyPeriodDetail_Day4DutyId"
+                                #day4DutyIdInput="ngModel"
+                                class="form-select"
+                                name="Day4DutyId"
+                                [ngModel]="dutyPeriodDetail().day4DutyId"
+                                (ngModelChange)="updateField('day4DutyId', $event)"
+                                required>
+                                <option [ngValue]="undefined"></option>
+                                @for (duty of duties(); track duty.id) {
+                                    <option [ngValue]="duty.id">{{ duty.nameEn }}</option>
+                                }
+                            </select>
+                            <validation-messages [formCtrl]="day4DutyIdInput" />
+                        </div>
+                        <div class="mb-5">
+                            <label class="form-label required" for="DutyPeriodDetail_Day5DutyId">{{ 'Day5Duty' | localize }}</label>
+                            <select
+                                id="DutyPeriodDetail_Day5DutyId"
+                                #day5DutyIdInput="ngModel"
+                                class="form-select"
+                                name="Day5DutyId"
+                                [ngModel]="dutyPeriodDetail().day5DutyId"
+                                (ngModelChange)="updateField('day5DutyId', $event)"
+                                required>
+                                <option [ngValue]="undefined"></option>
+                                @for (duty of duties(); track duty.id) {
+                                    <option [ngValue]="duty.id">{{ duty.nameEn }}</option>
+                                }
+                            </select>
+                            <validation-messages [formCtrl]="day5DutyIdInput" />
+                        </div>
+                        <div class="mb-5">
+                            <label class="form-label required" for="DutyPeriodDetail_Day6DutyId">{{ 'Day6Duty' | localize }}</label>
+                            <select
+                                id="DutyPeriodDetail_Day6DutyId"
+                                #day6DutyIdInput="ngModel"
+                                class="form-select"
+                                name="Day6DutyId"
+                                [ngModel]="dutyPeriodDetail().day6DutyId"
+                                (ngModelChange)="updateField('day6DutyId', $event)"
+                                required>
+                                <option [ngValue]="undefined"></option>
+                                @for (duty of duties(); track duty.id) {
+                                    <option [ngValue]="duty.id">{{ duty.nameEn }}</option>
+                                }
+                            </select>
+                            <validation-messages [formCtrl]="day6DutyIdInput" />
+                        </div>
+                        <div class="mb-5">
+                            <label class="form-label required" for="DutyPeriodDetail_Day7DutyId">{{ 'Day7Duty' | localize }}</label>
+                            <select
+                                id="DutyPeriodDetail_Day7DutyId"
+                                #day7DutyIdInput="ngModel"
+                                class="form-select"
+                                name="Day7DutyId"
+                                [ngModel]="dutyPeriodDetail().day7DutyId"
+                                (ngModelChange)="updateField('day7DutyId', $event)"
+                                required>
+                                <option [ngValue]="undefined"></option>
+                                @for (duty of duties(); track duty.id) {
+                                    <option [ngValue]="duty.id">{{ duty.nameEn }}</option>
+                                }
+                            </select>
+                            <validation-messages [formCtrl]="day7DutyIdInput" />
                         </div>
                     </div>
                     <div class="modal-footer">

@@ -3,6 +3,7 @@ import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     BreakShiftDto,
     BreakShiftsServiceProxy,
+    CopyDutyInput,
     CreateOrEditDutyDto,
     DutiesServiceProxy,
     GetAllBreakShiftsInput,
@@ -11,6 +12,7 @@ import {
     OvertimeTypesServiceProxy,
 } from '@shared/service-proxies/service-proxies';
 import { ModalDirective } from 'ngx-bootstrap/modal';
+import { Observable } from 'rxjs';
 import { finalize } from 'rxjs/operators';
 import { AppBsModalDirective } from '../../../../shared/common/appBsModal/app-bs-modal.directive';
 import { FormsModule } from '@angular/forms';
@@ -46,7 +48,12 @@ export class CreateOrEditDutyModalComponent extends AppComponentBase {
     readonly breakShifts = signal<BreakShiftDto[]>([]);
     readonly overtimeTypes = signal<OvertimeTypeDto[]>([]);
 
+    /** Set while the modal is the legacy "Copy Duty" popup: only the new names are asked for. */
+    readonly copySourceId = signal<number | undefined>(undefined);
+    readonly copySourceName = signal<string>('');
+
     show(dutyId?: number): void {
+        this.copySourceId.set(undefined);
         this.active.set(true);
 
         this._breakShiftsService
@@ -77,8 +84,10 @@ export class CreateOrEditDutyModalComponent extends AppComponentBase {
 
         if (!dutyId) {
             const duty = new CreateOrEditDutyDto();
-            // Legacy AfterConstruction: a new duty is active.
+            // Legacy AfterConstruction: a new duty is active and starts and ends today.
             duty.isActive = true;
+            duty.startDate = DateTime.now().startOf('day');
+            duty.endDate = DateTime.now().startOf('day');
             this.duty.set(duty);
             this.modal().show();
         } else {
@@ -89,20 +98,44 @@ export class CreateOrEditDutyModalComponent extends AppComponentBase {
         }
     }
 
+    showCopy(sourceId: number, sourceName: string): void {
+        this.copySourceId.set(sourceId);
+        this.copySourceName.set(sourceName);
+        this.duty.set(new CreateOrEditDutyDto());
+        this.active.set(true);
+        this.modal().show();
+    }
+
     onShown(): void {
         document.getElementById('Duty_NameEn')?.focus();
     }
 
+    /** Legacy NameEn setter: an empty Name Ar takes the Name En. */
+    fillNameArFromNameEn(): void {
+        const current = this.duty();
+        if (current.nameEn && !current.nameAr) {
+            this.updateField('nameAr', current.nameEn);
+        }
+    }
+
     save(): void {
+        const current = this.duty();
+        const request: Observable<void> = this.copySourceId()
+            ? this._dutiesService.copy(
+                  new CopyDutyInput({
+                      dutyId: this.copySourceId(),
+                      nameEn: current.nameEn,
+                      nameAr: current.nameAr,
+                  })
+              )
+            : this._dutiesService.createOrEdit(current);
+
         this.saving.set(true);
-        this._dutiesService
-            .createOrEdit(this.duty())
-            .pipe(finalize(() => this.saving.set(false)))
-            .subscribe(() => {
-                this.notify.info(this.l('SavedSuccessfully'));
-                this.close();
-                this.modalSave.emit();
-            });
+        request.pipe(finalize(() => this.saving.set(false))).subscribe(() => {
+            this.notify.info(this.l('SavedSuccessfully'));
+            this.close();
+            this.modalSave.emit();
+        });
     }
 
     close(): void {

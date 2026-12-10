@@ -37,24 +37,37 @@ export class CreateOrEditDutyPeriodDetailModalComponent extends AppComponentBase
     readonly dutyPeriods = signal<DutyPeriodDto[]>([]);
     readonly duties = signal<DutyDto[]>([]);
 
-    show(dutyPeriodDetailId?: number): void {
+    /** Opened from a duty period's own form: the duty period is that one and is not asked for. */
+    readonly fixedDutyPeriod = signal<boolean>(false);
+
+    /**
+     * @param dutyPeriodId fixed duty period (the week grid on the Duty Period form); undefined to choose one.
+     * @param defaultWeek Week of a new row.
+     */
+    show(dutyPeriodDetailId?: number, dutyPeriodId?: number, defaultWeek?: number): void {
+        this.fixedDutyPeriod.set(!!dutyPeriodId);
         this.active.set(true);
 
-        this._dutyPeriodsService
-            .getAll(
-                new GetAllDutyPeriodsInput({
-                    maxResultCount: 1000,
-                    skipCount: 0,
-                    sorting: undefined,
-                    filter: undefined,
-                })
-            )
-            .subscribe((result) => {
-                this.dutyPeriods.set(result.items);
-            });
+        if (!dutyPeriodId) {
+            this._dutyPeriodsService
+                .getAll(
+                    new GetAllDutyPeriodsInput({
+                        maxResultCount: 1000,
+                        skipCount: 0,
+                        sorting: undefined,
+                        filter: undefined,
+                    })
+                )
+                .subscribe((result) => {
+                    this.dutyPeriods.set(result.items);
+                });
+        }
 
         if (!dutyPeriodDetailId) {
-            this.dutyPeriodDetail.set(new CreateOrEditDutyPeriodDetailDto());
+            const detail = new CreateOrEditDutyPeriodDetailDto();
+            detail.dutyPeriodId = dutyPeriodId;
+            detail.week = defaultWeek;
+            this.dutyPeriodDetail.set(detail);
             this.loadDuties([]);
             this.modal().show();
         } else {
@@ -94,7 +107,9 @@ export class CreateOrEditDutyPeriodDetailModalComponent extends AppComponentBase
     }
 
     onShown(): void {
-        document.getElementById('DutyPeriodDetail_DutyPeriodId')?.focus();
+        document
+            .getElementById(this.fixedDutyPeriod() ? 'DutyPeriodDetail_Week' : 'DutyPeriodDetail_DutyPeriodId')
+            ?.focus();
     }
 
     save(): void {

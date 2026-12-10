@@ -13,15 +13,10 @@ namespace HCMv3.TimeManagement;
 /// validation are ported in <c>EmployeeDutyPeriodsAppService</c>, following the same pattern already
 /// established by <c>EmployeeOrgAssignmentsAppService</c> (PersonnelAdministration Wave B).
 ///
-/// DEFERRED (not ported): the commented-out <c>Weekoff</c>
-/// calculated property (dead code in the legacy source); the delete-guard that blocked deletion
-/// when a <c>SalaryRegister</c>/<c>TimeRegister</c> exists in the record's date window
-/// (<c>SalaryRegister</c> doesn't exist in this port; the <c>TimeRegister</c> cross-check is deferred as
-/// not worth the coupling this wave); the static <c>GetDuty(session, dayDate, empOid, throwException)</c>
-/// lookup helper (a calculation-engine integration point depending on the not-yet-ported
-/// <c>EnableRosterDuty</c> global settings + <c>RosterService</c> + <see cref="EmployeeSubstituteDuty"/>
-/// resolution -- not appropriate to port as a side-effect-free static helper without the engine it feeds).
-/// The legacy <c>IExcelImport</c> marker is an XAF UI concept and is not ported.
+/// The legacy delete guard (no delete once a <c>SalaryRegister</c>/<c>TimeRegister</c> exists in the
+/// record's date window) is ported there too. The legacy static <c>GetDuty</c> lookup lives in
+/// <c>RosterService</c> / <c>TimeDataService</c>. Not ported: the commented-out <c>Weekoff</c> property
+/// (dead code in the legacy source) and the <c>IExcelImport</c> marker (an XAF UI concept).
 /// </summary>
 public class EmployeeDutyPeriod : FullAuditedEntity, IMustHaveTenant, HCMv3.PersonnelAdministration.IEmployeeDatedRecord
 {

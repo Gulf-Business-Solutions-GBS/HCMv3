@@ -105,6 +105,14 @@ export class DutiesComponent extends AppComponentBase implements OnInit {
             });
         }
 
+        if (this.permission.isGranted('Pages.TimeManagement.Duties.Create')) {
+            items.push({
+                label: this.l('CopyDuty'),
+                icon: 'pi pi-copy',
+                command: () => this.createOrEditModal().showCopy(record.id, record.nameEn),
+            });
+        }
+
         if (this.permission.isGranted('Pages.TimeManagement.Duties.Delete')) {
             items.push({
                 label: this.l('Delete'),

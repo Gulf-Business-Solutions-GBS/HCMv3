@@ -63,6 +63,29 @@ public static class FakeRepository
             }
         });
 
+        repository.DeleteAsync(Arg.Any<TEntity>()).Returns(async call =>
+        {
+            set.Remove(call.Arg<TEntity>());
+            await context.SaveChangesAsync();
+        });
+
+        repository.DeleteAsync(Arg.Any<System.Linq.Expressions.Expression<Func<TEntity, bool>>>()).Returns(async call =>
+        {
+            var predicate = call.Arg<System.Linq.Expressions.Expression<Func<TEntity, bool>>>();
+            set.RemoveRange(set.Where(predicate).ToList());
+            await context.SaveChangesAsync();
+        });
+
+        repository.InsertAndGetIdAsync(Arg.Any<TEntity>()).Returns(async call =>
+        {
+            var entity = call.Arg<TEntity>();
+            set.Add(entity);
+            await context.SaveChangesAsync();
+            return entity.Id;
+        });
+
+        repository.FirstOrDefaultAsync(Arg.Any<int>()).Returns(async call => await set.FindAsync(call.Arg<int>()));
+
         return repository;
     }
 }

@@ -3045,6 +3045,22 @@ export const appRoutes: Routes = [
                         data: { permission: 'Pages.TimeManagement.EmployeeTimePolicies' },
                     },
                     {
+                        path: 'employee-duty-periods',
+                        loadComponent: () =>
+                            import('./admin/personnel-administration/employee-duty-periods-list/employee-duty-periods-list.component').then(
+                                (m) => m.EmployeeDutyPeriodsListComponent
+                            ),
+                        data: { permission: 'Pages.TimeManagement.EmployeeDutyPeriods' },
+                    },
+                    {
+                        path: 'employee-substitute-duties',
+                        loadComponent: () =>
+                            import(
+                                './admin/personnel-administration/employee-substitute-duties-list/employee-substitute-duties-list.component'
+                            ).then((m) => m.EmployeeSubstituteDutiesListComponent),
+                        data: { permission: 'Pages.TimeManagement.EmployeeSubstituteDuties' },
+                    },
+                    {
                         path: 'employee-absence-quotas',
                         loadComponent: () =>
                             import('./admin/personnel-administration/employee-absence-quotas-list/employee-absence-quotas-list.component').then(

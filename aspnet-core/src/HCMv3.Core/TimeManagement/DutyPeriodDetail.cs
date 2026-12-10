@@ -5,14 +5,12 @@ namespace HCMv3.TimeManagement;
 
 /// <summary>
 /// Per-week child of <see cref="DutyPeriod"/> (ported from legacy XAF
-/// <c>HCM10.Module.BusinessObjects.TimeManagement.DutyPeriodDetail</c>), listed separately and linked back
-/// via <see cref="DutyPeriodId"/>, following the flat parent+child pattern already used elsewhere in this
-/// codebase (e.g. HolidayCalendar/Holiday).
+/// <c>HCM10.Module.BusinessObjects.TimeManagement.DutyPeriodDetail</c>): one week of a rotating roster,
+/// edited inside the Duty Period form and linked back via <see cref="DutyPeriodId"/>.
 ///
-/// DELIBERATE SIMPLIFICATION: the legacy <c>PerformValidation</c> requires all 7 Day1Duty..Day7Duty FKs to
-/// be non-null. That requirement is NOT ported — all 7 day FKs are optional here (same simplification
-/// rationale as <see cref="DutyPeriod"/>'s day FKs). Only the "Week not duplicated within the same
-/// DutyPeriod" check is ported.
+/// The legacy <c>PerformValidation</c> (Week &gt; 0, all 7 Day1Duty..Day7Duty filled, Week not repeated
+/// within the DutyPeriod) is applied in <c>DutyPeriodDetailsAppService</c>; the day columns stay nullable
+/// in the database.
 /// </summary>
 public class DutyPeriodDetail : FullAuditedEntity, IMustHaveTenant
 {

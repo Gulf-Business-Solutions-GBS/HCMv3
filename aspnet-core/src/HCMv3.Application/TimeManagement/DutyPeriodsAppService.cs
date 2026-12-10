@@ -8,6 +8,7 @@ using Abp.Extensions;
 using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
+using HCMv3.SystemSettings.Services;
 using HCMv3.TimeManagement.Dto;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -16,18 +17,43 @@ namespace HCMv3.TimeManagement;
 
 /// <summary>
 /// Application service for the weekly Duty Period template (ported from legacy XAF DutyPeriod business
-/// object). Only Code/Name uniqueness and StartDate &lt; EndDate are validated — the legacy
-/// EnableRosterDuty-driven conditional requirements ("all 7 days required" / "weeks must be contiguous")
-/// are NOT ported. See <see cref="TimeManagement.DutyPeriod"/> remarks for details.
+/// object). Validates Code/Name uniqueness and StartDate &lt;= EndDate, plus the legacy mode switch on
+/// <c>ManageTimeSettings.EnableRosterDuty</c>: with it off all seven weekday duties are required; with it on
+/// the week rows (<see cref="DutyPeriodDetail"/>) must be numbered 1..N without a gap.
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_TimeManagement_DutyPeriods)]
 public class DutyPeriodsAppService : HCMv3AppServiceBase, IDutyPeriodsAppService
 {
     private readonly IRepository<DutyPeriod> _dutyPeriodRepository;
+    private readonly IRepository<DutyPeriodDetail> _dutyPeriodDetailRepository;
+    private readonly IRepository<EmployeeDutyPeriod> _employeeDutyPeriodRepository;
+    private readonly ISysSettingsAccessor _sysSettingsAccessor;
 
-    public DutyPeriodsAppService(IRepository<DutyPeriod> dutyPeriodRepository)
+    public DutyPeriodsAppService(
+        IRepository<DutyPeriod> dutyPeriodRepository,
+        IRepository<DutyPeriodDetail> dutyPeriodDetailRepository,
+        IRepository<EmployeeDutyPeriod> employeeDutyPeriodRepository,
+        ISysSettingsAccessor sysSettingsAccessor)
     {
         _dutyPeriodRepository = dutyPeriodRepository;
+        _dutyPeriodDetailRepository = dutyPeriodDetailRepository;
+        _employeeDutyPeriodRepository = employeeDutyPeriodRepository;
+        _sysSettingsAccessor = sysSettingsAccessor;
+    }
+
+    /// <summary>
+    /// Whether roster duty is enabled, so the form can show the week grid or the seven weekday duties as
+    /// legacy did.
+    /// </summary>
+    public async Task<DutyPeriodSettingsDto> GetSettings()
+    {
+        return new DutyPeriodSettingsDto { EnableRosterDuty = await IsRosterDutyEnabledAsync() };
+    }
+
+    private async Task<bool> IsRosterDutyEnabledAsync()
+    {
+        var timeSettings = await _sysSettingsAccessor.GetTimeSettingsAsync();
+        return timeSettings != null && timeSettings.EnableRosterDuty;
     }
 
     [HttpPost]
@@ -79,7 +105,63 @@ public class DutyPeriodsAppService : HCMv3AppServiceBase, IDutyPeriodsAppService
     [AbpAuthorize(AppPermissions.Pages_TimeManagement_DutyPeriods_Delete)]
     public async Task Delete(EntityDto input)
     {
+        // Legacy GetValidationMessage: a duty period an employee is assigned to cannot be deleted.
+        var assigned = await _employeeDutyPeriodRepository.GetAll().AnyAsync(e => e.DutyPeriodId == input.Id);
+        if (assigned)
+        {
+            throw new UserFriendlyException(L("CannotDeleteRecordLinkedWith", L("DutyPeriod"), L("EmployeeDutyPeriods")));
+        }
+
+        // The week rows are part of the duty period (legacy [Aggregated]) and go with it.
+        await _dutyPeriodDetailRepository.DeleteAsync(d => d.DutyPeriodId == input.Id);
         await _dutyPeriodRepository.DeleteAsync(input.Id);
+    }
+
+    /// <summary>
+    /// Legacy <c>ObjectCopyController</c> "Copy DutyPeriod" parity: a new duty period with the given names,
+    /// the header fields of the source and all of its week rows. The code is generated; the names must be
+    /// unused. Unlike legacy, the week number is copied with each row -- legacy left it at 0, which its own
+    /// "Week must be greater than zero" rule then refused.
+    /// </summary>
+    [AbpAuthorize(AppPermissions.Pages_TimeManagement_DutyPeriods_Create)]
+    public async Task Copy(CopyDutyPeriodInput input)
+    {
+        var source = await _dutyPeriodRepository.GetAsync(input.DutyPeriodId);
+        var sourceDetails = await _dutyPeriodDetailRepository.GetAll()
+            .Where(d => d.DutyPeriodId == source.Id)
+            .OrderBy(d => d.Week)
+            .ToListAsync();
+
+        var copy = ToCreateOrEditDto(source);
+        copy.Id = null;
+        copy.Code = null;
+        copy.NameEn = input.NameEn.Trim();
+        copy.NameAr = input.NameAr.IsNullOrWhiteSpace() ? copy.NameEn : input.NameAr.Trim();
+
+        var entity = MapToEntity(copy, new DutyPeriod());
+        entity.TenantId = AbpSession.TenantId ?? 0;
+
+        await AssignCodeIfEmptyAsync(entity);
+        await ValidateAsync(entity, sourceDetails.Select(d => d.Week).ToList());
+
+        var newId = await _dutyPeriodRepository.InsertAndGetIdAsync(entity);
+
+        foreach (var detail in sourceDetails)
+        {
+            await _dutyPeriodDetailRepository.InsertAsync(new DutyPeriodDetail
+            {
+                TenantId = entity.TenantId,
+                DutyPeriodId = newId,
+                Week = detail.Week,
+                Day1DutyId = detail.Day1DutyId,
+                Day2DutyId = detail.Day2DutyId,
+                Day3DutyId = detail.Day3DutyId,
+                Day4DutyId = detail.Day4DutyId,
+                Day5DutyId = detail.Day5DutyId,
+                Day6DutyId = detail.Day6DutyId,
+                Day7DutyId = detail.Day7DutyId
+            });
+        }
     }
 
     [AbpAuthorize(AppPermissions.Pages_TimeManagement_DutyPeriods_Create)]
@@ -149,11 +231,12 @@ public class DutyPeriodsAppService : HCMv3AppServiceBase, IDutyPeriodsAppService
     }
 
     /// <summary>
-    /// Legacy <c>PerformValidation</c> parity (simplified — see class remarks): unique Code, unique
-    /// NameEn/NameAr and StartDate &lt;= EndDate. The "all 7 days required" / roster-week-contiguity
-    /// branches are NOT ported.
+    /// Legacy <c>PerformValidation</c> parity: unique Code, unique NameEn/NameAr, then by mode -- weeks
+    /// numbered 1..N when roster duty is enabled, otherwise every weekday duty filled -- and
+    /// StartDate &lt;= EndDate. <paramref name="weeks"/> overrides the stored week rows (a copy validates the
+    /// rows it is about to create).
     /// </summary>
-    private async Task ValidateAsync(DutyPeriod entity)
+    private async Task ValidateAsync(DutyPeriod entity, System.Collections.Generic.List<int> weeks = null)
     {
         var duplicateCode = await _dutyPeriodRepository.GetAll()
             .AnyAsync(d => d.Id != entity.Id && d.Code == entity.Code);
@@ -170,9 +253,42 @@ public class DutyPeriodsAppService : HCMv3AppServiceBase, IDutyPeriodsAppService
             throw new UserFriendlyException(L("NameAlreadyInUse"));
         }
 
+        if (await IsRosterDutyEnabledAsync())
+        {
+            weeks ??= await _dutyPeriodDetailRepository.GetAll()
+                .Where(d => d.DutyPeriodId == entity.Id && entity.Id != 0)
+                .Select(d => d.Week)
+                .ToListAsync();
+
+            var invalidWeek = DutyPeriodWeekRules.FindInvalidWeek(weeks, out var totalWeeks);
+            if (invalidWeek.HasValue)
+            {
+                throw new UserFriendlyException(L("DutyPeriodWeekIsNotValid", totalWeeks, invalidWeek.Value));
+            }
+        }
+        else
+        {
+            EnsureWeekdayDuty(entity.SundayDutyId, "Sunday");
+            EnsureWeekdayDuty(entity.MondayDutyId, "Monday");
+            EnsureWeekdayDuty(entity.TuesdayDutyId, "Tuesday");
+            EnsureWeekdayDuty(entity.WednesdayDutyId, "Wednesday");
+            EnsureWeekdayDuty(entity.ThursdayDutyId, "Thursday");
+            EnsureWeekdayDuty(entity.FridayDutyId, "Friday");
+            EnsureWeekdayDuty(entity.SaturdayDutyId, "Saturday");
+        }
+
         if (entity.EndDate < entity.StartDate)
         {
             throw new UserFriendlyException(L("EndDateCannotBeEarlierThanStartDate"));
+        }
+    }
+
+    /// <summary>Legacy "SundayDuty cannot be blank" .. "SaturdayDuty cannot be blank".</summary>
+    private void EnsureWeekdayDuty(int? dutyId, string dayKey)
+    {
+        if (!dutyId.HasValue || dutyId.Value <= 0)
+        {
+            throw new UserFriendlyException(L("WeekdayDutyCannotBeBlank", L(dayKey)));
         }
     }
 

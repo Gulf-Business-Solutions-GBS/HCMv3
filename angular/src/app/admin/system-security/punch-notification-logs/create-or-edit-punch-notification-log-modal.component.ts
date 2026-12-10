@@ -56,6 +56,7 @@ export class CreateOrEditPunchNotificationLogModalComponent extends AppComponent
                     skipCount: 0,
                     sorting: undefined,
                     employeeId: undefined,
+                    filter: undefined,
                 })
             )
             .subscribe((result) => this.employeeDutyPeriods.set(result.items));

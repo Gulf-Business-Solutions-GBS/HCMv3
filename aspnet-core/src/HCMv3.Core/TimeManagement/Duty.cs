@@ -10,8 +10,8 @@ namespace HCMv3.TimeManagement;
 /// Duty master (ported from legacy XAF <c>HCM10.Module.BusinessObjects.TimeManagement.Duty</c>).
 /// Classic DutyPeriod building block (as opposed to <see cref="DailyDuty"/>, the Roster subsystem's
 /// equivalent building block — kept as a separate entity, not merged).
-/// The legacy <c>IExcelImport</c> marker and the <c>DutyCopy</c> "copy wizard" DTO are XAF UI concepts
-/// and are not ported. Legacy sentinel FlexiStartTime/FlexiEndTime values (1800-01-01 00:00/23:59, meaning
+/// The legacy <c>IExcelImport</c> marker is an XAF UI concept and is not ported; the "Copy Duty" action is
+/// <c>DutiesAppService.Copy</c>. Legacy sentinel FlexiStartTime/FlexiEndTime values (1800-01-01 00:00/23:59, meaning
 /// "not set") are replaced here with nullable <see cref="TimeSpan"/>. <see cref="IsActive"/> defaults to
 /// true for a new duty, as legacy <c>AfterConstruction</c> set it; an inactive duty stays on the records that
 /// already use it but is no longer offered when choosing a duty.

@@ -59,6 +59,7 @@
                                         [hidden]="
                                             !(
                                                 [
+                                                    'Pages.TimeManagement.Duties.Create',
                                                     'Pages.TimeManagement.Duties.Edit',
                                                     'Pages.TimeManagement.Duties.Delete',
                                                 ] | permissionAny
@@ -78,6 +79,14 @@
                                         {{ 'NameAr' | localize }}
                                         <p-sortIcon field="nameAr" />
                                     </th>
+                                    <th style="min-width: 130px" pSortableColumn="startDate">
+                                        {{ 'StartDate' | localize }}
+                                        <p-sortIcon field="startDate" />
+                                    </th>
+                                    <th style="min-width: 130px" pSortableColumn="endDate">
+                                        {{ 'EndDate' | localize }}
+                                        <p-sortIcon field="endDate" />
+                                    </th>
                                     <th style="min-width: 110px">
                                         {{ 'StartTime' | localize }}
                                     </th>
@@ -86,6 +95,12 @@
                                     </th>
                                     <th style="min-width: 160px">
                                         {{ 'BreakShift' | localize }}
+                                    </th>
+                                    <th style="min-width: 100px">
+                                        {{ 'AllowTransStart' | localize }}
+                                    </th>
+                                    <th style="min-width: 100px">
+                                        {{ 'AllowTransEnd' | localize }}
                                     </th>
                                     <th style="min-width: 160px">
                                         {{ 'OvertimeType' | localize }}
@@ -114,6 +129,7 @@
                                         [hidden]="
                                             !(
                                                 [
+                                                    'Pages.TimeManagement.Duties.Create',
                                                     'Pages.TimeManagement.Duties.Edit',
                                                     'Pages.TimeManagement.Duties.Delete',
                                                 ] | permissionAny
@@ -136,6 +152,12 @@
                                     <td style="min-width: 200px">
                                         <span pTooltip="{{ record.nameAr }}" class="hide-overflown">{{ record.nameAr }}</span>
                                     </td>
+                                    <td style="min-width: 130px">
+                                        {{ record.startDate | luxonFormat: 'yyyy-MM-dd' }}
+                                    </td>
+                                    <td style="min-width: 130px">
+                                        {{ record.endDate | luxonFormat: 'yyyy-MM-dd' }}
+                                    </td>
                                     <td style="min-width: 110px">
                                         {{ record.startTime }}
                                     </td>
@@ -144,6 +166,12 @@
                                     </td>
                                     <td style="min-width: 160px">
                                         <span pTooltip="{{ record.breakShiftName }}" class="hide-overflown">{{ record.breakShiftName }}</span>
+                                    </td>
+                                    <td style="min-width: 100px">
+                                        <i class="fa" [ngClass]="record.allowTransStart ? 'fa-check text-success' : 'fa-times text-danger'"></i>
+                                    </td>
+                                    <td style="min-width: 100px">
+                                        <i class="fa" [ngClass]="record.allowTransEnd ? 'fa-check text-success' : 'fa-times text-danger'"></i>
                                     </td>
                                     <td style="min-width: 160px">
                                         <span pTooltip="{{ record.overtimeTypeName }}" class="hide-overflown">{{ record.overtimeTypeName }}</span>

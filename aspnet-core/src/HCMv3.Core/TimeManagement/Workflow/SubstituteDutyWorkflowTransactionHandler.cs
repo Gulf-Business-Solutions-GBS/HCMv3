@@ -60,6 +60,34 @@ public class SubstituteDutyWorkflowTransactionHandler : WorkflowTransactionHandl
     public override string RequestType => SubstituteDutyRequestType;
 
     /// <summary>
+    /// Property-injected. An override that takes effect changes whether its date is a working day, so the
+    /// leaves covering that date are counted again (legacy <c>RecalculateTotalLeaveDays</c>).
+    /// </summary>
+    public HCMv3.TimeManagement.Services.ISubstituteDutyLeaveRecalculator LeaveRecalculator { get; set; }
+
+    /// <summary>
+    /// Approval is the moment a routed override takes effect, and therefore the moment the leaves on its date
+    /// are worked out again -- on the date it leaves as well, when an amendment moved it. A leave that no
+    /// longer fits its quota refuses the approval, as it refused the save in legacy.
+    /// </summary>
+    public override async Task OnApprovedAsync(WorkflowTransactionContext context)
+    {
+        var before = await GetTargetAsync(context);
+        var previousDate = before?.SubstituteDate ?? default;
+
+        await base.OnApprovedAsync(context);
+
+        var after = await GetTargetAsync(context);
+        if (after == null || LeaveRecalculator == null)
+        {
+            return;
+        }
+
+        await _unitOfWorkManager.Current.SaveChangesAsync();
+        await LeaveRecalculator.RecalculateAsync(after.EmployeeId, previousDate, after.SubstituteDate);
+    }
+
+    /// <summary>
     /// Refuses a second override for the same employee on the same date.
     ///
     /// <para>

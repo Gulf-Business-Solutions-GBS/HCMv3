@@ -3,8 +3,10 @@ import { NgClass } from '@angular/common';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
+    DutiesServiceProxy,
     DutyPeriodDto,
     DutyPeriodsServiceProxy,
+    GetAllDutiesInput,
     GetAllDutyPeriodsInput,
 } from '@shared/service-proxies/service-proxies';
 import { Table, TableModule } from 'primeng/table';
@@ -44,6 +46,7 @@ import { LuxonFormatPipe } from '../../../../shared/utils/luxon-format.pipe';
 })
 export class DutyPeriodsComponent extends AppComponentBase implements OnInit {
     private _dutyPeriodsService = inject(DutyPeriodsServiceProxy);
+    private _dutiesService = inject(DutiesServiceProxy);
 
     readonly createOrEditModal = viewChild<CreateOrEditDutyPeriodModalComponent>('createOrEditModal');
     readonly dataTable = viewChild<Table>('dataTable');
@@ -52,8 +55,48 @@ export class DutyPeriodsComponent extends AppComponentBase implements OnInit {
     readonly filterText = signal<string>('');
     readonly activeMenuItems = signal<MenuItem[]>([]);
 
+    /** ManageTimeSettings.EnableRosterDuty: on, a duty period has week rows instead of seven weekday duties. */
+    readonly enableRosterDuty = signal<boolean>(false);
+
+    /** Duty id -> name, for the weekday columns (the list rows only carry the duty ids). */
+    readonly dutyNames = signal<Map<number, string>>(new Map<number, string>());
+
+    /** The weekday duty columns, in legacy order: localization key and the row field holding the duty id. */
+    readonly weekdayColumns: { labelKey: string; field: keyof DutyPeriodDto }[] = [
+        { labelKey: 'SundayDuty', field: 'sundayDutyId' },
+        { labelKey: 'MondayDuty', field: 'mondayDutyId' },
+        { labelKey: 'TuesdayDuty', field: 'tuesdayDutyId' },
+        { labelKey: 'WednesdayDuty', field: 'wednesdayDutyId' },
+        { labelKey: 'ThursdayDuty', field: 'thursdayDutyId' },
+        { labelKey: 'FridayDuty', field: 'fridayDutyId' },
+        { labelKey: 'SaturdayDuty', field: 'saturdayDutyId' },
+    ];
+
     ngOnInit(): void {
-        // Intentionally empty: the PrimeNG table's (onLazyLoad) triggers the first getDutyPeriods().
+        // The list itself is not loaded here: the PrimeNG table's (onLazyLoad) triggers the first getDutyPeriods().
+        this._dutyPeriodsService.getSettings().subscribe((settings) => {
+            this.enableRosterDuty.set(settings.enableRosterDuty);
+        });
+
+        this._dutiesService
+            .getAll(
+                new GetAllDutiesInput({
+                    filter: undefined,
+                    isActive: undefined,
+                    includeIds: undefined,
+                    sorting: undefined,
+                    maxResultCount: 1000,
+                    skipCount: 0,
+                })
+            )
+            .subscribe((result) => {
+                this.dutyNames.set(new Map(result.items.map((duty) => [duty.id, duty.nameEn ?? ''])));
+            });
+    }
+
+    dutyName(record: DutyPeriodDto, field: keyof DutyPeriodDto): string {
+        const dutyId = record[field] as number | undefined;
+        return dutyId ? (this.dutyNames().get(dutyId) ?? '') : '';
     }
 
     getDutyPeriods(event?: LazyLoadEvent): void {
@@ -103,6 +146,14 @@ export class DutyPeriodsComponent extends AppComponentBase implements OnInit {
                 label: this.l('Edit'),
                 icon: 'pi pi-pencil',
                 command: () => this.createOrEditModal().show(record.id),
+            });
+        }
+
+        if (this.permission.isGranted('Pages.TimeManagement.DutyPeriods.Create')) {
+            items.push({
+                label: this.l('CopyDutyPeriod'),
+                icon: 'pi pi-copy',
+                command: () => this.createOrEditModal().showCopy(record.id, record.nameEn),
             });
         }
 

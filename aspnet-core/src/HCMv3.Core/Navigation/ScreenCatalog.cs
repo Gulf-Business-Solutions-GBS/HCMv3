@@ -252,6 +252,8 @@ public static class ScreenCatalog
         new("app.admin.employee-absences", "SPA017", "PersonnelAdministration", "EmployeeLeaves", "/app/admin/employee-absences", "Pages.PersonnelAdministration.EmployeeAbsences"),
         new("app.admin.employee-abs-adjustments", "SPA023", "PersonnelAdministration", "LeaveAbsAdjustment", "/app/admin/employee-abs-adjustments", "Pages.PersonnelAdministration.EmployeeAbsAdjustments"),
         new("app.admin.employee-time-policies", "SPA033", "PersonnelAdministration", "EmployeeTimePolicies", "/app/admin/employee-time-policies", "Pages.TimeManagement.EmployeeTimePolicies"),
+        new("app.admin.employee-duty-periods", "SPA034", "PersonnelAdministration", "EmployeeDutyPeriods", "/app/admin/employee-duty-periods", "Pages.TimeManagement.EmployeeDutyPeriods"),
+        new("app.admin.employee-substitute-duties", "SPA035", "PersonnelAdministration", "EmployeeSubstituteDuties", "/app/admin/employee-substitute-duties", "Pages.TimeManagement.EmployeeSubstituteDuties"),
         new("app.admin.employee-absence-quotas", "SPA028", "PersonnelAdministration", "EmployeeLeaveQuotas", "/app/admin/employee-absence-quotas", "Pages.PersonnelAdministration.EmployeeAbsenceQuotas"),
         new("app.admin.employee-assets", "SPA031", "PersonnelAdministration", "EmployeeAssets", "/app/admin/employee-assets", "Pages.PersonnelAdministration.EmployeeAssets"),
         new("app.admin.employee-asset-invoices", "SPA032", "PersonnelAdministration", "EmployeeAssetInvoices", "/app/admin/employee-asset-invoices", "Pages.PersonnelAdministration.EmployeeAssetInvoices"),

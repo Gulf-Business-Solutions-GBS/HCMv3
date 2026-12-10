@@ -14,6 +14,11 @@ public class GetAllEmployeeSubstituteDutiesInput : PagedAndSortedResultRequestDt
     /// </summary>
     public int? EmployeeId { get; set; }
 
+    /// <summary>
+    /// Optional free-text filter on employee code / name and duty name (all-employees list).
+    /// </summary>
+    public string Filter { get; set; }
+
     public void Normalize()
     {
         if (Sorting.IsNullOrWhiteSpace())

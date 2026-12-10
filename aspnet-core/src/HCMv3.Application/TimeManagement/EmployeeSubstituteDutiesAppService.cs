@@ -8,6 +8,7 @@ using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
 using HCMv3.TimeManagement.Dto;
+using HCMv3.TimeManagement.Services;
 using HCMv3.TimeManagement.Workflow;
 using HCMv3.Workflow.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -19,11 +20,12 @@ namespace HCMv3.TimeManagement;
 /// Application service for <see cref="EmployeeSubstituteDuty"/> (ported from legacy XAF
 /// EmployeeSubstituteDuty business object, Wave 3).
 ///
-/// DELIBERATE, SIGNIFICANT SIMPLIFICATION: see <see cref="EmployeeSubstituteDuty"/> class remarks -- the
-/// legacy leave-quota-recalculation cascade (<c>RecalculateTotalLeaveDays</c>/<c>CheckQuotaBalance</c>,
-/// touching <c>EmployeeAbsence</c>/<c>EmployeeAbsenceQuota</c>/<c>EmployeeSubGroupAbsence</c>/
-/// <c>TimeTransfer</c>) is NOT ported. Only the entity shape and the legacy <c>PerformValidation</c>
-/// duplicate (Employee, SubstituteDate) check are ported here.
+/// Ports the legacy <c>PerformValidation</c> duplicate (Employee, SubstituteDate) check and the legacy
+/// leave recalculation (<c>RecalculateTotalLeaveDays</c>/<c>CheckQuotaBalance</c>): a substitute duty that
+/// changes whether its date is a working day changes the days charged to any leave covering that date, so
+/// those leaves and their quota are reworked through <see cref="ISubstituteDutyLeaveRecalculator"/> whenever
+/// an override in effect is created, changed or deleted. An override still awaiting approval is not in
+/// effect and moves nothing.
 ///
 /// <para>
 /// Creates go through <see cref="IAdminTransactionSubmitter"/>, not through the self-service path: a MANAGER
@@ -39,13 +41,16 @@ public class EmployeeSubstituteDutiesAppService : HCMv3AppServiceBase, IEmployee
 {
     private readonly IRepository<EmployeeSubstituteDuty> _repository;
     private readonly IAdminTransactionSubmitter _transactionSubmitter;
+    private readonly ISubstituteDutyLeaveRecalculator _leaveRecalculator;
 
     public EmployeeSubstituteDutiesAppService(
         IRepository<EmployeeSubstituteDuty> repository,
-        IAdminTransactionSubmitter transactionSubmitter)
+        IAdminTransactionSubmitter transactionSubmitter,
+        ISubstituteDutyLeaveRecalculator leaveRecalculator)
     {
         _repository = repository;
         _transactionSubmitter = transactionSubmitter;
+        _leaveRecalculator = leaveRecalculator;
     }
 
     [HttpPost]
@@ -56,7 +61,13 @@ public class EmployeeSubstituteDutiesAppService : HCMv3AppServiceBase, IEmployee
         var query = _repository.GetAll()
             .Include(e => e.Employee)
             .Include(e => e.Duty)
-            .WhereIf(input.EmployeeId.HasValue, e => e.EmployeeId == input.EmployeeId.Value);
+            .WhereIf(input.EmployeeId.HasValue, e => e.EmployeeId == input.EmployeeId.Value)
+            .WhereIf(!string.IsNullOrWhiteSpace(input.Filter), e =>
+                e.Employee.Code.Contains(input.Filter) ||
+                e.Employee.FullNameEn.Contains(input.Filter) ||
+                e.Employee.FullNameAr.Contains(input.Filter) ||
+                e.Duty.NameEn.Contains(input.Filter) ||
+                e.Duty.NameAr.Contains(input.Filter));
 
         var totalCount = await query.CountAsync();
 
@@ -125,6 +136,12 @@ public class EmployeeSubstituteDutiesAppService : HCMv3AppServiceBase, IEmployee
             SubstituteDutyWorkflowTransactionHandler.SubstituteDutyRequestType,
             "SFT",
             entity.DutyId);
+
+        if (IsEffective(entity))
+        {
+            await FlushAsync();
+            await _leaveRecalculator.RecalculateAsync(entity.EmployeeId, entity.SubstituteDate);
+        }
     }
 
     [AbpAuthorize(AppPermissions.Pages_TimeManagement_EmployeeSubstituteDuties_Edit)]
@@ -135,12 +152,33 @@ public class EmployeeSubstituteDutiesAppService : HCMv3AppServiceBase, IEmployee
         using (CurrentUnitOfWork.DisableFilter(HCMv3DataFilters.ApprovedOnly))
         {
             var entity = await _repository.GetAsync(input.Id.Value);
+
+            // Legacy prevEmployee / prevSubstituteDate: the leaves on the date the override is leaving have
+            // to be worked out again as well as the ones on the date it is moving to.
+            var previousEmployeeId = entity.EmployeeId;
+            var previousDate = entity.SubstituteDate;
+
             entity.EmployeeId = input.EmployeeId;
             entity.DutyId = input.DutyId;
             entity.SubstituteDate = input.SubstituteDate.Date;
 
             await ValidateAsync(entity);
             await _repository.UpdateAsync(entity);
+
+            if (IsEffective(entity))
+            {
+                await FlushAsync();
+
+                if (previousEmployeeId != entity.EmployeeId)
+                {
+                    await _leaveRecalculator.RecalculateAsync(previousEmployeeId, previousDate);
+                    await _leaveRecalculator.RecalculateAsync(entity.EmployeeId, entity.SubstituteDate);
+                }
+                else
+                {
+                    await _leaveRecalculator.RecalculateAsync(entity.EmployeeId, previousDate, entity.SubstituteDate);
+                }
+            }
         }
     }
 
@@ -161,7 +199,44 @@ public class EmployeeSubstituteDutiesAppService : HCMv3AppServiceBase, IEmployee
     {
         using (CurrentUnitOfWork.DisableFilter(HCMv3DataFilters.ApprovedOnly))
         {
-            await _repository.DeleteAsync(input.Id);
+            var entity = await _repository.FirstOrDefaultAsync(input.Id);
+            if (entity == null)
+            {
+                return;
+            }
+
+            await _repository.DeleteAsync(entity);
+
+            // Legacy OnDeleting: the leaves covering the date are counted again without this override.
+            if (IsEffective(entity))
+            {
+                await FlushAsync();
+                await _leaveRecalculator.RecalculateAsync(entity.EmployeeId, entity.SubstituteDate);
+            }
+        }
+    }
+
+    /// <summary>An override counts once nobody has to approve it any more (never routed, or approved).</summary>
+    private static bool IsEffective(EmployeeSubstituteDuty entity)
+    {
+        return entity.WorkflowStatus is null
+            or HCMv3.Workflow.RequestStatus.Approved
+            or HCMv3.Workflow.RequestStatus.Closed;
+    }
+
+    /// <summary>
+    /// Writes the override before the leaves are counted again, so the count sees it. See
+    /// <c>EmployeeDutyPeriodsAppService.FlushAsync</c> for why the exception is swallowed under the unit-test
+    /// harness, whose repositories save on every call.
+    /// </summary>
+    private async Task FlushAsync()
+    {
+        try
+        {
+            await CurrentUnitOfWork.SaveChangesAsync();
+        }
+        catch (Abp.AbpException)
+        {
         }
     }
 

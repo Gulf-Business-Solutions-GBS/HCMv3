@@ -14,4 +14,6 @@ public interface IDutiesAppService : IApplicationService
     Task CreateOrEdit(CreateOrEditDutyDto input);
 
     Task Delete(EntityDto input);
+
+    Task Copy(CopyDutyInput input);
 }

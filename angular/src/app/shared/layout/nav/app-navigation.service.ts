@@ -1618,12 +1618,6 @@ export class AppNavigationService {
                         '/app/admin/duty-periods'
                     ),
                     new AppMenuItem(
-                        'DutyPeriodDetails',
-                        'Pages.TimeManagement.DutyPeriodDetails',
-                        'flaticon-list-3',
-                        '/app/admin/duty-period-details'
-                    ),
-                    new AppMenuItem(
                         'RosterDutyPeriods',
                         'Pages.TimeManagement.RosterDutyPeriods',
                         'flaticon-list-3',
@@ -2328,6 +2322,22 @@ export class AppNavigationService {
                         'Pages.TimeManagement.EmployeeTimePolicies',
                         'flaticon-clock-2',
                         '/app/admin/employee-time-policies'
+                    ),
+                    // Every employee's duty period assignments (legacy Personnel Administration > "Duty Period"); also
+                    // on each employee's Duty Period tab.
+                    new AppMenuItem(
+                        'EmployeeDutyPeriods',
+                        'Pages.TimeManagement.EmployeeDutyPeriods',
+                        'flaticon-clock-2',
+                        '/app/admin/employee-duty-periods'
+                    ),
+                    // Every employee's substitute duties (legacy Personnel Administration > "Substitute Duty"); also
+                    // on each employee's Substitute Duty tab.
+                    new AppMenuItem(
+                        'EmployeeSubstituteDuties',
+                        'Pages.TimeManagement.EmployeeSubstituteDuties',
+                        'flaticon-clock-2',
+                        '/app/admin/employee-substitute-duties'
                     ),
                     // Every employee's leave quotas (legacy Transactions > Payroll Management > "Leave Quota"); also
                     // on each employee's Leave Quota tab.

@@ -43,8 +43,12 @@ export class EmployeeDutyPeriodsComponent extends AppComponentBase {
 
     readonly activeMenuItems = signal<MenuItem[]>([]);
 
+    /** ManageTimeSettings.EnableRosterDuty: only then is the Start Point shown. */
+    readonly enableRosterDuty = signal<boolean>(false);
+
     constructor() {
         super();
+        this._service.getSettings().subscribe((settings) => this.enableRosterDuty.set(settings.enableRosterDuty));
         effect(() => {
             if (this.employeeId()) {
                 this.reloadPage();
@@ -68,6 +72,7 @@ export class EmployeeDutyPeriodsComponent extends AppComponentBase {
             .getAll(
                 new GetAllEmployeeDutyPeriodsInput({
                     employeeId: this.employeeId(),
+                    filter: undefined,
                     sorting: this.primengTableHelper.getSorting(this.dataTable()),
                     maxResultCount: this.primengTableHelper.getMaxResultCount(this.paginator(), event),
                     skipCount: this.primengTableHelper.getSkipCount(this.paginator(), event),

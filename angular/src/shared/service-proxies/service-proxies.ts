@@ -26574,6 +26574,58 @@ export class DutiesServiceProxy {
         }
         return _observableOf(null as any);
     }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    copy(body?: CopyDutyInput | undefined): Observable<void> {
+        let url_ = this.baseUrl + "/api/services/app/Duties/Copy";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processCopy(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processCopy(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<void>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<void>;
+        }));
+    }
+
+    protected processCopy(response: HttpResponseBase): Observable<void> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return _observableOf(null as any);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
 }
 
 @Injectable()
@@ -26816,6 +26868,57 @@ export class DutyPeriodsServiceProxy {
     }
 
     /**
+     * @return OK
+     */
+    getSettings(): Observable<DutyPeriodSettingsDto> {
+        let url_ = this.baseUrl + "/api/services/app/DutyPeriods/GetSettings";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetSettings(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetSettings(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<DutyPeriodSettingsDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<DutyPeriodSettingsDto>;
+        }));
+    }
+
+    protected processGetSettings(response: HttpResponseBase): Observable<DutyPeriodSettingsDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = DutyPeriodSettingsDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
      * @param body (optional) 
      * @return OK
      */
@@ -27013,6 +27116,58 @@ export class DutyPeriodsServiceProxy {
     }
 
     protected processDelete(response: HttpResponseBase): Observable<void> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return _observableOf(null as any);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    copy(body?: CopyDutyPeriodInput | undefined): Observable<void> {
+        let url_ = this.baseUrl + "/api/services/app/DutyPeriods/Copy";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processCopy(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processCopy(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<void>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<void>;
+        }));
+    }
+
+    protected processCopy(response: HttpResponseBase): Observable<void> {
         const status = response.status;
         const responseBlob =
             response instanceof HttpResponse ? response.body :
@@ -39954,6 +40109,57 @@ export class EmployeeDutyPeriodsServiceProxy {
     constructor(@Inject(HttpClient) http: HttpClient, @Optional() @Inject(API_BASE_URL) baseUrl?: string) {
         this.http = http;
         this.baseUrl = baseUrl ?? "";
+    }
+
+    /**
+     * @return OK
+     */
+    getSettings(): Observable<DutyPeriodSettingsDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeDutyPeriods/GetSettings";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetSettings(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetSettings(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<DutyPeriodSettingsDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<DutyPeriodSettingsDto>;
+        }));
+    }
+
+    protected processGetSettings(response: HttpResponseBase): Observable<DutyPeriodSettingsDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = DutyPeriodSettingsDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
     }
 
     /**
@@ -157667,6 +157873,58 @@ export class TimePoliciesServiceProxy {
         }
         return _observableOf(null as any);
     }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    copy(body?: CopyTimePolicyInput | undefined): Observable<void> {
+        let url_ = this.baseUrl + "/api/services/app/TimePolicies/Copy";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processCopy(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processCopy(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<void>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<void>;
+        }));
+    }
+
+    protected processCopy(response: HttpResponseBase): Observable<void> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return _observableOf(null as any);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
 }
 
 @Injectable()
@@ -186111,6 +186369,94 @@ export interface ICompetencyTypeDto {
     foreColor: string | undefined;
 }
 
+export class CopyDutyInput implements ICopyDutyInput {
+    dutyId!: number;
+    nameEn!: string;
+    nameAr!: string | undefined;
+
+    constructor(data?: ICopyDutyInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.dutyId = _data["dutyId"];
+            this.nameEn = _data["nameEn"];
+            this.nameAr = _data["nameAr"];
+        }
+    }
+
+    static fromJS(data: any): CopyDutyInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new CopyDutyInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["dutyId"] = this.dutyId;
+        data["nameEn"] = this.nameEn;
+        data["nameAr"] = this.nameAr;
+        return data;
+    }
+}
+
+export interface ICopyDutyInput {
+    dutyId: number;
+    nameEn: string;
+    nameAr: string | undefined;
+}
+
+export class CopyDutyPeriodInput implements ICopyDutyPeriodInput {
+    dutyPeriodId!: number;
+    nameEn!: string;
+    nameAr!: string | undefined;
+
+    constructor(data?: ICopyDutyPeriodInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.dutyPeriodId = _data["dutyPeriodId"];
+            this.nameEn = _data["nameEn"];
+            this.nameAr = _data["nameAr"];
+        }
+    }
+
+    static fromJS(data: any): CopyDutyPeriodInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new CopyDutyPeriodInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["dutyPeriodId"] = this.dutyPeriodId;
+        data["nameEn"] = this.nameEn;
+        data["nameAr"] = this.nameAr;
+        return data;
+    }
+}
+
+export interface ICopyDutyPeriodInput {
+    dutyPeriodId: number;
+    nameEn: string;
+    nameAr: string | undefined;
+}
+
 export class CopyEmployeeSubGroupInput implements ICopyEmployeeSubGroupInput {
     sourceEmployeeSubGroupId!: number;
     targetEmployeeGroupId!: number;
@@ -186309,6 +186655,50 @@ export interface ICopyMyAppraisalKpiInput {
     kpiByJobTitleId: number | undefined;
     kpiByOrgUnitId: number | undefined;
     sourceEmployeeId: number | undefined;
+}
+
+export class CopyTimePolicyInput implements ICopyTimePolicyInput {
+    timePolicyId!: number;
+    nameEn!: string;
+    nameAr!: string | undefined;
+
+    constructor(data?: ICopyTimePolicyInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.timePolicyId = _data["timePolicyId"];
+            this.nameEn = _data["nameEn"];
+            this.nameAr = _data["nameAr"];
+        }
+    }
+
+    static fromJS(data: any): CopyTimePolicyInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new CopyTimePolicyInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["timePolicyId"] = this.timePolicyId;
+        data["nameEn"] = this.nameEn;
+        data["nameAr"] = this.nameAr;
+        return data;
+    }
+}
+
+export interface ICopyTimePolicyInput {
+    timePolicyId: number;
+    nameEn: string;
+    nameAr: string | undefined;
 }
 
 export class CopyWorkflowSetupInput implements ICopyWorkflowSetupInput {
@@ -194224,6 +194614,7 @@ export class CreateOrEditEmployeeDutyPeriodDto implements ICreateOrEditEmployeeD
     employeeId!: number;
     dutyPeriodId!: number;
     startDate!: DateTime;
+    startPoint!: number;
 
     constructor(data?: ICreateOrEditEmployeeDutyPeriodDto) {
         if (data) {
@@ -194240,6 +194631,7 @@ export class CreateOrEditEmployeeDutyPeriodDto implements ICreateOrEditEmployeeD
             this.employeeId = _data["employeeId"];
             this.dutyPeriodId = _data["dutyPeriodId"];
             this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
+            this.startPoint = _data["startPoint"];
         }
     }
 
@@ -194256,6 +194648,7 @@ export class CreateOrEditEmployeeDutyPeriodDto implements ICreateOrEditEmployeeD
         data["employeeId"] = this.employeeId;
         data["dutyPeriodId"] = this.dutyPeriodId;
         data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
+        data["startPoint"] = this.startPoint;
         return data;
     }
 }
@@ -194265,6 +194658,7 @@ export interface ICreateOrEditEmployeeDutyPeriodDto {
     employeeId: number;
     dutyPeriodId: number;
     startDate: DateTime;
+    startPoint: number;
 }
 
 export class CreateOrEditEmployeeDutyScheduleDto implements ICreateOrEditEmployeeDutyScheduleDto {
@@ -215145,12 +215539,19 @@ export class DutyPeriodDetailDto implements IDutyPeriodDetailDto {
     dutyPeriodName!: string | undefined;
     week!: number;
     day1DutyId!: number | undefined;
+    day1DutyName!: string | undefined;
     day2DutyId!: number | undefined;
+    day2DutyName!: string | undefined;
     day3DutyId!: number | undefined;
+    day3DutyName!: string | undefined;
     day4DutyId!: number | undefined;
+    day4DutyName!: string | undefined;
     day5DutyId!: number | undefined;
+    day5DutyName!: string | undefined;
     day6DutyId!: number | undefined;
+    day6DutyName!: string | undefined;
     day7DutyId!: number | undefined;
+    day7DutyName!: string | undefined;
 
     constructor(data?: IDutyPeriodDetailDto) {
         if (data) {
@@ -215168,12 +215569,19 @@ export class DutyPeriodDetailDto implements IDutyPeriodDetailDto {
             this.dutyPeriodName = _data["dutyPeriodName"];
             this.week = _data["week"];
             this.day1DutyId = _data["day1DutyId"];
+            this.day1DutyName = _data["day1DutyName"];
             this.day2DutyId = _data["day2DutyId"];
+            this.day2DutyName = _data["day2DutyName"];
             this.day3DutyId = _data["day3DutyId"];
+            this.day3DutyName = _data["day3DutyName"];
             this.day4DutyId = _data["day4DutyId"];
+            this.day4DutyName = _data["day4DutyName"];
             this.day5DutyId = _data["day5DutyId"];
+            this.day5DutyName = _data["day5DutyName"];
             this.day6DutyId = _data["day6DutyId"];
+            this.day6DutyName = _data["day6DutyName"];
             this.day7DutyId = _data["day7DutyId"];
+            this.day7DutyName = _data["day7DutyName"];
         }
     }
 
@@ -215191,12 +215599,19 @@ export class DutyPeriodDetailDto implements IDutyPeriodDetailDto {
         data["dutyPeriodName"] = this.dutyPeriodName;
         data["week"] = this.week;
         data["day1DutyId"] = this.day1DutyId;
+        data["day1DutyName"] = this.day1DutyName;
         data["day2DutyId"] = this.day2DutyId;
+        data["day2DutyName"] = this.day2DutyName;
         data["day3DutyId"] = this.day3DutyId;
+        data["day3DutyName"] = this.day3DutyName;
         data["day4DutyId"] = this.day4DutyId;
+        data["day4DutyName"] = this.day4DutyName;
         data["day5DutyId"] = this.day5DutyId;
+        data["day5DutyName"] = this.day5DutyName;
         data["day6DutyId"] = this.day6DutyId;
+        data["day6DutyName"] = this.day6DutyName;
         data["day7DutyId"] = this.day7DutyId;
+        data["day7DutyName"] = this.day7DutyName;
         return data;
     }
 }
@@ -215207,12 +215622,19 @@ export interface IDutyPeriodDetailDto {
     dutyPeriodName: string | undefined;
     week: number;
     day1DutyId: number | undefined;
+    day1DutyName: string | undefined;
     day2DutyId: number | undefined;
+    day2DutyName: string | undefined;
     day3DutyId: number | undefined;
+    day3DutyName: string | undefined;
     day4DutyId: number | undefined;
+    day4DutyName: string | undefined;
     day5DutyId: number | undefined;
+    day5DutyName: string | undefined;
     day6DutyId: number | undefined;
+    day6DutyName: string | undefined;
     day7DutyId: number | undefined;
+    day7DutyName: string | undefined;
 }
 
 export class DutyPeriodDto implements IDutyPeriodDto {
@@ -215305,6 +215727,42 @@ export interface IDutyPeriodDto {
     thursdayDutyId: number | undefined;
     fridayDutyId: number | undefined;
     saturdayDutyId: number | undefined;
+}
+
+export class DutyPeriodSettingsDto implements IDutyPeriodSettingsDto {
+    enableRosterDuty!: boolean;
+
+    constructor(data?: IDutyPeriodSettingsDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.enableRosterDuty = _data["enableRosterDuty"];
+        }
+    }
+
+    static fromJS(data: any): DutyPeriodSettingsDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new DutyPeriodSettingsDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["enableRosterDuty"] = this.enableRosterDuty;
+        return data;
+    }
+}
+
+export interface IDutyPeriodSettingsDto {
+    enableRosterDuty: boolean;
 }
 
 export class DynamicEntityPropertyDto implements IDynamicEntityPropertyDto {
@@ -221989,6 +222447,7 @@ export class EmployeeDutyPeriodDto implements IEmployeeDutyPeriodDto {
     dutyPeriodName!: string | undefined;
     startDate!: DateTime;
     endDate!: DateTime;
+    startPoint!: number;
 
     constructor(data?: IEmployeeDutyPeriodDto) {
         if (data) {
@@ -222009,6 +222468,7 @@ export class EmployeeDutyPeriodDto implements IEmployeeDutyPeriodDto {
             this.dutyPeriodName = _data["dutyPeriodName"];
             this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
             this.endDate = _data["endDate"] ? DateTime.fromISO(_data["endDate"].toString()) : undefined as any;
+            this.startPoint = _data["startPoint"];
         }
     }
 
@@ -222029,6 +222489,7 @@ export class EmployeeDutyPeriodDto implements IEmployeeDutyPeriodDto {
         data["dutyPeriodName"] = this.dutyPeriodName;
         data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
         data["endDate"] = this.endDate ? this.endDate.toString() : undefined as any;
+        data["startPoint"] = this.startPoint;
         return data;
     }
 }
@@ -222042,6 +222503,7 @@ export interface IEmployeeDutyPeriodDto {
     dutyPeriodName: string | undefined;
     startDate: DateTime;
     endDate: DateTime;
+    startPoint: number;
 }
 
 export class EmployeeDutyPeriodReportRowDto implements IEmployeeDutyPeriodReportRowDto {
@@ -242887,6 +243349,7 @@ export class GetAllEmployeeDutyPeriodsInput implements IGetAllEmployeeDutyPeriod
     skipCount!: number;
     sorting!: string | undefined;
     employeeId!: number | undefined;
+    filter!: string | undefined;
 
     constructor(data?: IGetAllEmployeeDutyPeriodsInput) {
         if (data) {
@@ -242903,6 +243366,7 @@ export class GetAllEmployeeDutyPeriodsInput implements IGetAllEmployeeDutyPeriod
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
             this.employeeId = _data["employeeId"];
+            this.filter = _data["filter"];
         }
     }
 
@@ -242919,6 +243383,7 @@ export class GetAllEmployeeDutyPeriodsInput implements IGetAllEmployeeDutyPeriod
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
         data["employeeId"] = this.employeeId;
+        data["filter"] = this.filter;
         return data;
     }
 }
@@ -242928,6 +243393,7 @@ export interface IGetAllEmployeeDutyPeriodsInput {
     skipCount: number;
     sorting: string | undefined;
     employeeId: number | undefined;
+    filter: string | undefined;
 }
 
 export class GetAllEmployeeDutySchedulesInput implements IGetAllEmployeeDutySchedulesInput {
@@ -245755,6 +246221,7 @@ export class GetAllEmployeeSubstituteDutiesInput implements IGetAllEmployeeSubst
     skipCount!: number;
     sorting!: string | undefined;
     employeeId!: number | undefined;
+    filter!: string | undefined;
 
     constructor(data?: IGetAllEmployeeSubstituteDutiesInput) {
         if (data) {
@@ -245771,6 +246238,7 @@ export class GetAllEmployeeSubstituteDutiesInput implements IGetAllEmployeeSubst
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
             this.employeeId = _data["employeeId"];
+            this.filter = _data["filter"];
         }
     }
 
@@ -245787,6 +246255,7 @@ export class GetAllEmployeeSubstituteDutiesInput implements IGetAllEmployeeSubst
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
         data["employeeId"] = this.employeeId;
+        data["filter"] = this.filter;
         return data;
     }
 }
@@ -245796,6 +246265,7 @@ export interface IGetAllEmployeeSubstituteDutiesInput {
     skipCount: number;
     sorting: string | undefined;
     employeeId: number | undefined;
+    filter: string | undefined;
 }
 
 export class GetAllEmployeeSurveyDetailsInput implements IGetAllEmployeeSurveyDetailsInput {
@@ -246147,6 +246617,7 @@ export class GetAllEmployeeTimePoliciesInput implements IGetAllEmployeeTimePolic
     skipCount!: number;
     sorting!: string | undefined;
     employeeId!: number | undefined;
+    filter!: string | undefined;
 
     constructor(data?: IGetAllEmployeeTimePoliciesInput) {
         if (data) {
@@ -246163,6 +246634,7 @@ export class GetAllEmployeeTimePoliciesInput implements IGetAllEmployeeTimePolic
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
             this.employeeId = _data["employeeId"];
+            this.filter = _data["filter"];
         }
     }
 
@@ -246179,6 +246651,7 @@ export class GetAllEmployeeTimePoliciesInput implements IGetAllEmployeeTimePolic
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
         data["employeeId"] = this.employeeId;
+        data["filter"] = this.filter;
         return data;
     }
 }
@@ -246188,6 +246661,7 @@ export interface IGetAllEmployeeTimePoliciesInput {
     skipCount: number;
     sorting: string | undefined;
     employeeId: number | undefined;
+    filter: string | undefined;
 }
 
 export class GetAllEmployeeTimesheetsInput implements IGetAllEmployeeTimesheetsInput {
