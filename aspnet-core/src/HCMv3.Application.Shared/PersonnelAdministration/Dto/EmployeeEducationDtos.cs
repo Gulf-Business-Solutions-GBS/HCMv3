@@ -39,8 +39,6 @@ public class CreateOrEditEmployeeEducationDto
     [Required]
     public DateTime StartDate { get; set; }
 
-    public DateTime? EndDate { get; set; }
-
     [Required]
     public int EducationId { get; set; }
 
@@ -66,11 +64,25 @@ public class CreateOrEditEmployeeEducationDto
 public class GetEmployeeEducationForEditOutput
 {
     public CreateOrEditEmployeeEducationDto EmployeeEducation { get; set; }
+
+    /// <summary>The record's employee, shown on the form when it is opened from the all-employees list.</summary>
+    public string EmployeeCode { get; set; }
+
+    public string EmployeeFullNameEn { get; set; }
+}
+
+public class GetEmployeeEducationEmployeesInput
+{
+    /// <summary>Optional text matched against the employee's code and English and Arabic names.</summary>
+    public string Filter { get; set; }
 }
 
 public class GetAllEmployeeEducationsInput : PagedAndSortedResultRequestDto, IShouldNormalize
 {
     public int? EmployeeId { get; set; }
+
+    /// <summary>Optional text matched against the employee's code and names, the education and its branch.</summary>
+    public string Filter { get; set; }
 
     public void Normalize()
     {

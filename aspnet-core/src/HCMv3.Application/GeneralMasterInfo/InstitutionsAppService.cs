@@ -9,6 +9,8 @@ using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
 using HCMv3.GeneralMasterInfo.Dto;
+using HCMv3.PersonnelAdministration;
+using HCMv3.TrainingManagement;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -24,10 +26,20 @@ namespace HCMv3.GeneralMasterInfo;
 public class InstitutionsAppService : HCMv3AppServiceBase, IInstitutionsAppService
 {
     private readonly IRepository<Institution> _institutionRepository;
+    private readonly IRepository<EmployeeEducation> _employeeEducationRepository;
+    private readonly IRepository<EmployeeCertification> _employeeCertificationRepository;
+    private readonly IRepository<TrainingCourse> _trainingCourseRepository;
 
-    public InstitutionsAppService(IRepository<Institution> institutionRepository)
+    public InstitutionsAppService(
+        IRepository<Institution> institutionRepository,
+        IRepository<EmployeeEducation> employeeEducationRepository,
+        IRepository<EmployeeCertification> employeeCertificationRepository,
+        IRepository<TrainingCourse> trainingCourseRepository)
     {
         _institutionRepository = institutionRepository;
+        _employeeEducationRepository = employeeEducationRepository;
+        _employeeCertificationRepository = employeeCertificationRepository;
+        _trainingCourseRepository = trainingCourseRepository;
     }
 
     [HttpPost]
@@ -116,6 +128,22 @@ public class InstitutionsAppService : HCMv3AppServiceBase, IInstitutionsAppServi
     [AbpAuthorize(AppPermissions.Pages_GeneralMasterInfo_Institutions_Delete)]
     public async Task Delete(EntityDto input)
     {
+        // Legacy MyBaseObject.GetValidationMessage: an institution still in use cannot be deleted.
+        if (await _employeeEducationRepository.CountAsync(e => e.InstitutionId == input.Id) > 0)
+        {
+            throw new UserFriendlyException(L("CannotDeleteRecordLinkedWith", L("Institution"), L("EmployeeEducations")));
+        }
+
+        if (await _employeeCertificationRepository.CountAsync(e => e.InstitutionId == input.Id) > 0)
+        {
+            throw new UserFriendlyException(L("CannotDeleteRecordLinkedWith", L("Institution"), L("EmployeeCertifications")));
+        }
+
+        if (await _trainingCourseRepository.CountAsync(e => e.InstitutionId == input.Id) > 0)
+        {
+            throw new UserFriendlyException(L("CannotDeleteRecordLinkedWith", L("Institution"), L("TrainingCourses")));
+        }
+
         await _institutionRepository.DeleteAsync(input.Id);
     }
 

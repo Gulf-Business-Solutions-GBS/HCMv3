@@ -20,7 +20,7 @@
                 [lazy]="true"
                 [scrollable]="true"
                 scrollDirection="horizontal"
-                [tableStyle]="{ 'min-width': '60rem' }">
+                [tableStyle]="{ 'min-width': '85rem' }">
                 <ng-template #header>
                     <tr>
                         <th
@@ -35,13 +35,20 @@
                             ">
                             {{ 'Actions' | localize }}
                         </th>
-                        <th>{{ 'Education' | localize }}</th>
-                        <th>{{ 'EducationBranch' | localize }}</th>
-                        <th>{{ 'University' | localize }}</th>
-                        <th>{{ 'Institution' | localize }}</th>
-                        <th>{{ 'Grade' | localize }}</th>
-                        <th>{{ 'StartDate' | localize }}</th>
-                        <th>{{ 'EndDate' | localize }}</th>
+                        <!-- Columns and order as legacy (LHRMS) EmployeeEducation list, less the employee. -->
+                        <th style="min-width: 120px" pSortableColumn="startDate">
+                            {{ 'EffectiveDate' | localize }}
+                            <p-sortIcon field="startDate" />
+                        </th>
+                        <th style="min-width: 150px">{{ 'Education' | localize }}</th>
+                        <th style="min-width: 150px">{{ 'EducationBranch' | localize }}</th>
+                        <th style="min-width: 150px">{{ 'University' | localize }}</th>
+                        <th style="min-width: 150px">{{ 'Institution' | localize }}</th>
+                        <th style="min-width: 130px">{{ 'Country' | localize }}</th>
+                        <th style="min-width: 130px">{{ 'Location' | localize }}</th>
+                        <th style="min-width: 130px">{{ 'DurationOfCourse' | localize }}</th>
+                        <th style="min-width: 100px">{{ 'Grade' | localize }}</th>
+                        <th style="min-width: 120px">{{ 'YearOfPassing' | localize }}</th>
                     </tr>
                 </ng-template>
                 <ng-template #body let-record="$implicit">
@@ -63,13 +70,16 @@
                                 {{ 'Actions' | localize }}
                             </button>
                         </td>
+                        <td>{{ record.startDate | luxonFormat: 'yyyy-MM-dd' }}</td>
                         <td>{{ record.educationName }}</td>
                         <td>{{ record.educationBranchName }}</td>
                         <td>{{ record.universityName }}</td>
                         <td>{{ record.institutionName }}</td>
+                        <td>{{ record.countryName }}</td>
+                        <td>{{ record.location }}</td>
+                        <td>{{ record.durationOfCourse }}</td>
                         <td>{{ record.grade }}</td>
-                        <td>{{ record.startDate | luxonFormat: 'DD' }}</td>
-                        <td>{{ record.endDate | luxonFormat: 'DD' }}</td>
+                        <td>{{ record.yearOfPassing }}</td>
                     </tr>
                 </ng-template>
             </p-table>

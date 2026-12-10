@@ -1,4 +1,4 @@
-import { Component, inject, output, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, output, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     CountriesServiceProxy,
@@ -23,7 +23,13 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 import { AttachmentsComponent } from '@app/shared/common/attachments/attachments.component';
+import { SelectModule } from 'primeng/select';
 
+/**
+ * One education record of an employee, laid out as legacy (LHRMS) EmployeeEducation: Employee, Effective Date,
+ * Education, Education Branch, Institution and University on the left; Location, Country, Duration Of Course, Grade
+ * and Year Of Passing on the right; attachments below. The End Date is worked out by the server and is not entered.
+ */
 @Component({
     selector: 'createOrEditEmployeeEducationModal',
     templateUrl: './create-or-edit-employee-education-modal.component.html',
@@ -35,6 +41,7 @@ import { AttachmentsComponent } from '@app/shared/common/attachments/attachments
         ButtonBusyDirective,
         LocalizePipe,
         AttachmentsComponent,
+        SelectModule,
     ],
 })
 export class CreateOrEditEmployeeEducationModalComponent extends AppComponentBase {
@@ -58,21 +65,69 @@ export class CreateOrEditEmployeeEducationModalComponent extends AppComponentBas
     readonly institutions = signal<InstitutionDto[]>([]);
     readonly countries = signal<SimpleLookupDto[]>([]);
 
-    show(employeeId: number, id?: number): void {
+    /**
+     * True when the dialog was opened with no employee given -- from the Education Details list rather than from
+     * inside an employee's record -- so the employee is chosen here.
+     */
+    readonly choosesEmployee = signal<boolean>(false);
+
+    readonly employees = signal<SimpleLookupDto[]>([]);
+
+    /** The record's employee as loaded for edit; always offered in the dropdown. */
+    readonly currentEmployee = signal<SimpleLookupDto | undefined>(undefined);
+
+    readonly employeeOptions = computed(() =>
+        this.employees().map((e) => ({ id: e.id, label: `${e.code} - ${e.nameEn}` }))
+    );
+
+    show(employeeId: number | undefined, id?: number): void {
+        this.choosesEmployee.set(!employeeId);
+        this.currentEmployee.set(undefined);
         this.active.set(true);
         this.loadLookups();
+
+        if (this.choosesEmployee()) {
+            this.loadEmployees();
+        }
 
         if (!id) {
             const record = new CreateOrEditEmployeeEducationDto();
             record.employeeId = employeeId;
+            // Legacy EmployeeEducation.AfterConstruction: effective from today.
+            record.startDate = DateTime.now().startOf('day');
             this.record.set(record);
             this.modal().show();
         } else {
             this._service.getEmployeeEducationForEdit(id).subscribe((result) => {
                 this.record.set(result.employeeEducation);
+                this.currentEmployee.set(
+                    new SimpleLookupDto({
+                        id: result.employeeEducation.employeeId,
+                        code: result.employeeCode,
+                        nameEn: result.employeeFullNameEn,
+                        nameAr: undefined,
+                    })
+                );
+                this.employees.set(this.withCurrentEmployee(this.employees()));
                 this.modal().show();
             });
         }
+    }
+
+    /** The record's own employee stays selectable even if the lookup has not come back yet. */
+    private withCurrentEmployee(items: SimpleLookupDto[]): SimpleLookupDto[] {
+        const current = this.currentEmployee();
+        if (!current || items.some((e) => e.id === current.id)) {
+            return items;
+        }
+
+        return [current, ...items];
+    }
+
+    private loadEmployees(): void {
+        this._service
+            .getEmployeesForLookup(undefined)
+            .subscribe((result) => this.employees.set(this.withCurrentEmployee(result.items)));
     }
 
     private loadLookups(): void {
@@ -133,7 +188,9 @@ export class CreateOrEditEmployeeEducationModalComponent extends AppComponentBas
     }
 
     onShown(): void {
-        document.getElementById('EmployeeEducation_EducationId')?.focus();
+        document
+            .getElementById(this.choosesEmployee() ? 'EmployeeEducation_EmployeeId' : 'EmployeeEducation_EducationId')
+            ?.focus();
     }
 
     save(): void {
@@ -161,7 +218,7 @@ export class CreateOrEditEmployeeEducationModalComponent extends AppComponentBas
         this.record.set(next);
     }
 
-    updateDateField(field: 'startDate' | 'endDate', value: string): void {
+    updateDateField(field: 'startDate', value: string): void {
         this.updateField(field, value ? DateTime.fromISO(value) : (undefined as any));
     }
 }

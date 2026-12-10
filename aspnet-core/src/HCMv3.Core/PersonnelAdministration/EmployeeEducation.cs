@@ -8,11 +8,10 @@ namespace HCMv3.PersonnelAdministration;
 
 /// <summary>
 /// Employee education record (ported from legacy XAF
-/// <c>HCM10.Module.BusinessObjects.PersonnelAdministration.EmployeeEducation</c>). The legacy file has
-/// EndDate auto-chaining copy-pasted onto this entity even though education records are not really
-/// "current period" data (multiple concurrent entries make sense) -- per Wave A scope, that chaining and
-/// any overlap validation are NOT ported; this is plain CRUD with blank-field validation only. The
-/// <c>DocAttachment</c> child is skipped entirely (see Wave A deferral notes).
+/// <c>HCM10.Module.BusinessObjects.PersonnelAdministration.EmployeeEducation</c>). <see cref="EndDate"/> is
+/// system-maintained by <c>EmployeeEducationEndDateChain</c> (next Effective Date minus one day, latest record
+/// open-ended), exactly as legacy <c>SetEndDate</c> did. Legacy <c>DocAttachment</c> is the generic attachment
+/// facility with owner type "EmployeeEducation".
 /// </summary>
 public class EmployeeEducation : FullAuditedEntity, IMustHaveTenant
 {

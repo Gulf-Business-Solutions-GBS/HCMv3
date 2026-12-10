@@ -1798,6 +1798,7 @@
     <text name="EmployeeRelationships">صلات قرابة الموظف</text>
     <text name="EmployeeSignatures">توقيعات الموظف</text>
     <text name="EmployeeEducations">مؤهلات الموظف الدراسية</text>
+    <text name="EducationDetails">تفاصيل الدراسة</text>
     <text name="EmployeeCertifications">شهادات الموظف</text>
     <text name="EmployeeWorkExperiences">خبرات الموظف العملية</text>
     <text name="EmployeeDocuments">وثائق الموظف</text>

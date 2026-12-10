@@ -1813,6 +1813,7 @@
     <text name="EmployeeRelationships">Employee Relationships</text>
     <text name="EmployeeSignatures">Employee Signatures</text>
     <text name="EmployeeEducations">Employee Educations</text>
+    <text name="EducationDetails">Education Details</text>
     <text name="EmployeeCertifications">Employee Certifications</text>
     <text name="EmployeeWorkExperiences">Employee Work Experiences</text>
     <text name="EmployeeDocuments">Employee Documents</text>

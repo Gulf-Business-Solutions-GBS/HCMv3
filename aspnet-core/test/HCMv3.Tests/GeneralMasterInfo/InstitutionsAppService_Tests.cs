@@ -1,8 +1,10 @@
 using System;
 using System.Threading.Tasks;
 using Abp.Application.Services.Dto;
+using Abp.UI;
 using HCMv3.GeneralMasterInfo;
 using HCMv3.GeneralMasterInfo.Dto;
+using HCMv3.TrainingManagement;
 using Shouldly;
 using Xunit;
 
@@ -120,5 +122,42 @@ public class InstitutionsAppService_Tests : AppTestBase
 
         //Assert
         (await GetByNameAsync("Institution Update")).CountryId.ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task Should_Delete_Unused_Institution()
+    {
+        //Arrange
+        await _appService.CreateOrEdit(new CreateOrEditInstitutionDto { NameEn = "Institution Unused", NameAr = "Institution Unused" });
+        var id = (await GetByNameAsync("Institution Unused")).Id;
+
+        //Act
+        await _appService.Delete(new EntityDto(id));
+
+        //Assert
+        var result = await _appService.GetAll(new GetAllInstitutionsInput { Filter = "Institution Unused", MaxResultCount = 10 });
+        result.Items.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task Should_Not_Delete_Institution_Used_By_A_Training_Course()
+    {
+        //Arrange
+        await _appService.CreateOrEdit(new CreateOrEditInstitutionDto { NameEn = "Institution In Use", NameAr = "Institution In Use" });
+        var id = (await GetByNameAsync("Institution In Use")).Id;
+        UsingDbContext(context =>
+        {
+            context.Set<TrainingCourse>().Add(new TrainingCourse
+            {
+                TenantId = AbpSession.TenantId ?? 1,
+                Code = "TCINS1",
+                NameEn = "Course At Institution",
+                NameAr = "Course At Institution",
+                InstitutionId = id
+            });
+        });
+
+        //Act + Assert
+        await Should.ThrowAsync<UserFriendlyException>(() => _appService.Delete(new EntityDto(id)));
     }
 }

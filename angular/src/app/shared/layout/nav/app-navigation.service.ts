@@ -2339,6 +2339,14 @@ export class AppNavigationService {
                         'flaticon-clock-2',
                         '/app/admin/employee-substitute-duties'
                     ),
+                    // Every employee's education records (legacy Personnel Administration > "Education Details"); also
+                    // on each employee's Education section.
+                    new AppMenuItem(
+                        'EducationDetails',
+                        'Pages.PersonnelAdministration.EmployeeEducations',
+                        'flaticon-list-3',
+                        '/app/admin/employee-educations'
+                    ),
                     // Every employee's leave quotas (legacy Transactions > Payroll Management > "Leave Quota"); also
                     // on each employee's Leave Quota tab.
                     new AppMenuItem(
