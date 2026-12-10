@@ -16,7 +16,90 @@ public class EmployeeWorkflowRolesAppService_Tests : WorkflowAppServiceTestBase
 {
     private EmployeeWorkflowRolesAppService CreateAppService()
     {
-        return CreateService(() => new EmployeeWorkflowRolesAppService(FakeRepository.For<EmployeeWorkflowRole>(Context)));
+        return CreateService(() => new EmployeeWorkflowRolesAppService(
+            FakeRepository.For<EmployeeWorkflowRole>(Context),
+            FakeRepository.For<HCMv3.PersonnelAdministration.Employee>(Context)));
+    }
+
+    [Fact]
+    public async Task Should_Return_Employee_Code_And_Name_For_Edit()
+    {
+        var service = CreateAppService();
+        var employeeId = CreateEmployee("E100", "Sara Ahmed");
+        var workflowRoleId = CreateWorkflowRole();
+        await AssignAsync(service, employeeId, workflowRoleId, new DateTime(2026, 1, 1), new DateTime(2026, 12, 31));
+        var id = (await service.GetAll(new GetAllEmployeeWorkflowRolesInput())).Items.Single().Id;
+
+        var result = await service.GetEmployeeWorkflowRoleForEdit(new EntityDto(id));
+
+        result.EmployeeWorkflowRole.EmployeeId.ShouldBe(employeeId);
+        result.EmployeeWorkflowRole.WorkflowRoleId.ShouldBe(workflowRoleId);
+        result.EmployeeCode.ShouldBe("E100");
+        result.EmployeeFullNameEn.ShouldBe("Sara Ahmed");
+    }
+
+    [Fact]
+    public async Task Should_List_Employees_For_Lookup_Filtered_By_Code_Or_Name()
+    {
+        var service = CreateAppService();
+        CreateEmployee("E200", "Omar Khalid");
+        CreateEmployee("E201", "Laila Hassan");
+
+        var all = await service.GetEmployeesForLookup(new GetEmployeeWorkflowRoleEmployeesInput());
+        var byName = await service.GetEmployeesForLookup(new GetEmployeeWorkflowRoleEmployeesInput { Filter = "Laila" });
+        var byCode = await service.GetEmployeesForLookup(new GetEmployeeWorkflowRoleEmployeesInput { Filter = "E200" });
+
+        all.Items.Count.ShouldBeGreaterThanOrEqualTo(2);
+        byName.Items.Single().Code.ShouldBe("E201");
+        byCode.Items.Single().NameEn.ShouldBe("Omar Khalid");
+    }
+
+    [Fact]
+    public async Task Should_Throw_When_Employee_Is_Blank()
+    {
+        var service = CreateAppService();
+        var workflowRoleId = CreateWorkflowRole();
+
+        await Should.ThrowAsync<UserFriendlyException>(() =>
+            AssignAsync(service, 0, workflowRoleId, new DateTime(2026, 1, 1), new DateTime(2026, 12, 31)));
+    }
+
+    [Fact]
+    public async Task Should_Throw_When_WorkflowRole_Is_Blank()
+    {
+        var service = CreateAppService();
+        var employeeId = CreateEmployee();
+
+        await Should.ThrowAsync<UserFriendlyException>(() =>
+            AssignAsync(service, employeeId, 0, new DateTime(2026, 1, 1), new DateTime(2026, 12, 31)));
+    }
+
+    [Fact]
+    public async Task Should_Throw_When_StartDate_Is_Missing()
+    {
+        var service = CreateAppService();
+
+        await Should.ThrowAsync<UserFriendlyException>(() =>
+            AssignAsync(service, CreateEmployee(), CreateWorkflowRole(), default, new DateTime(2026, 12, 31)));
+    }
+
+    [Fact]
+    public async Task Should_Throw_When_EndDate_Is_Missing()
+    {
+        var service = CreateAppService();
+
+        await Should.ThrowAsync<UserFriendlyException>(() =>
+            AssignAsync(service, CreateEmployee(), CreateWorkflowRole(), new DateTime(2026, 1, 1), default));
+    }
+
+    [Fact]
+    public async Task Should_Allow_EndDate_Equal_To_StartDate()
+    {
+        var service = CreateAppService();
+
+        await AssignAsync(service, CreateEmployee(), CreateWorkflowRole(), new DateTime(2026, 5, 1), new DateTime(2026, 5, 1));
+
+        (await service.GetAll(new GetAllEmployeeWorkflowRolesInput())).TotalCount.ShouldBe(1);
     }
 
     private int CreateWorkflowRole()

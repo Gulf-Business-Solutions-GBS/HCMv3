@@ -111,4 +111,26 @@ public class WorkflowRolesAppService_Tests : WorkflowAppServiceTestBase
 
         result.Items.Single().EmployeeCount.ShouldBe(0);
     }
+
+    [Fact]
+    public async Task Should_Default_NameAr_To_NameEn_When_Empty()
+    {
+        var service = CreateAppService();
+
+        await service.CreateOrEdit(new CreateOrEditWorkflowRoleDto { NameEn = "Payroll Approver", NameAr = " " });
+
+        var result = await service.GetAll(new GetAllWorkflowRolesInput());
+        result.Items.Single().NameAr.ShouldBe("Payroll Approver");
+    }
+
+    [Fact]
+    public async Task Should_Keep_NameAr_When_Given()
+    {
+        var service = CreateAppService();
+
+        await service.CreateOrEdit(new CreateOrEditWorkflowRoleDto { NameEn = "Payroll Approver", NameAr = "معتمد الرواتب" });
+
+        var result = await service.GetAll(new GetAllWorkflowRolesInput());
+        result.Items.Single().NameAr.ShouldBe("معتمد الرواتب");
+    }
 }

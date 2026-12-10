@@ -163,7 +163,8 @@ public class WorkflowRolesAppService : HCMv3AppServiceBase, IWorkflowRolesAppSer
     {
         entity.Code = input.Code;
         entity.NameEn = input.NameEn;
-        entity.NameAr = input.NameAr;
+        // Legacy WorkflowRole.NameEn setter: an empty Arabic name takes the English one.
+        entity.NameAr = input.NameAr.IsNullOrWhiteSpace() ? input.NameEn : input.NameAr;
         entity.WorkflowRoleGroup = input.WorkflowRoleGroup;
         entity.WorkflowRoleOrgId = input.WorkflowRoleOrgId;
         return entity;

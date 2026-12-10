@@ -14,7 +14,7 @@ public class CreateOrEditWorkflowRoleDto
     [StringLength(GeneralMasterInfo.SimpleLookupConsts.MaxNameLength)]
     public string NameEn { get; set; }
 
-    [Required]
+    /// <summary>Left empty, takes the English name (legacy WorkflowRole.NameEn setter).</summary>
     [StringLength(GeneralMasterInfo.SimpleLookupConsts.MaxNameLength)]
     public string NameAr { get; set; }
 

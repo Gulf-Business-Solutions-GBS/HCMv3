@@ -9,7 +9,10 @@ using Abp.Extensions;
 using Abp.Linq.Extensions;
 using Abp.Timing;
 using Abp.UI;
+using Abp.Domain.Entities;
 using HCMv3.Authorization;
+using HCMv3.GeneralMasterInfo.Dto;
+using HCMv3.PersonnelAdministration;
 using HCMv3.Workflow.Dto;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -26,10 +29,14 @@ namespace HCMv3.Workflow;
 public class EmployeeWorkflowRolesAppService : HCMv3AppServiceBase, IEmployeeWorkflowRolesAppService
 {
     private readonly IRepository<EmployeeWorkflowRole> _repository;
+    private readonly IRepository<Employee> _employeeRepository;
 
-    public EmployeeWorkflowRolesAppService(IRepository<EmployeeWorkflowRole> repository)
+    public EmployeeWorkflowRolesAppService(
+        IRepository<EmployeeWorkflowRole> repository,
+        IRepository<Employee> employeeRepository)
     {
         _repository = repository;
+        _employeeRepository = employeeRepository;
     }
 
     [HttpPost]
@@ -64,11 +71,16 @@ public class EmployeeWorkflowRolesAppService : HCMv3AppServiceBase, IEmployeeWor
 
     public async Task<GetEmployeeWorkflowRoleForEditOutput> GetEmployeeWorkflowRoleForEdit(EntityDto input)
     {
-        var entity = await _repository.GetAsync(input.Id);
+        var entity = await _repository.GetAll()
+            .Include(r => r.Employee)
+            .FirstOrDefaultAsync(r => r.Id == input.Id)
+            ?? throw new EntityNotFoundException(typeof(EmployeeWorkflowRole), input.Id);
 
         return new GetEmployeeWorkflowRoleForEditOutput
         {
-            EmployeeWorkflowRole = ToCreateOrEditDto(entity)
+            EmployeeWorkflowRole = ToCreateOrEditDto(entity),
+            EmployeeCode = entity.Employee?.Code,
+            EmployeeFullNameEn = entity.Employee?.FullNameEn
         };
     }
 
@@ -112,8 +124,57 @@ public class EmployeeWorkflowRolesAppService : HCMv3AppServiceBase, IEmployeeWor
         await _repository.UpdateAsync(entity);
     }
 
+    /// <summary>
+    /// Employees for the dropdown of the Personnel Administration "Workflow Role" list, where the employee is
+    /// chosen in the dialog rather than given by the employee record.
+    /// </summary>
+    [HttpPost]
+    public async Task<ListResultDto<SimpleLookupDto>> GetEmployeesForLookup(GetEmployeeWorkflowRoleEmployeesInput input)
+    {
+        var filter = input?.Filter?.Trim();
+
+        var items = await _employeeRepository.GetAll()
+            .WhereIf(!filter.IsNullOrWhiteSpace(), e =>
+                e.Code.Contains(filter) ||
+                e.FullNameEn.Contains(filter) ||
+                e.FullNameAr.Contains(filter))
+            .OrderBy(e => e.Code.Length)
+            .ThenBy(e => e.Code)
+            .Select(e => new SimpleLookupDto
+            {
+                Id = e.Id,
+                Code = e.Code,
+                NameEn = e.FullNameEn,
+                NameAr = e.FullNameAr
+            })
+            .ToListAsync();
+
+        return new ListResultDto<SimpleLookupDto>(items);
+    }
+
+    // Legacy EmployeeWorkflowRole.PerformValidation, check for check and in the same order.
     private void ValidateDates(EmployeeWorkflowRole entity)
     {
+        if (entity.EmployeeId <= 0)
+        {
+            throw new UserFriendlyException(L("EmployeeCannotBeBlank"));
+        }
+
+        if (entity.WorkflowRoleId <= 0)
+        {
+            throw new UserFriendlyException(L("WorkflowRoleCannotBeBlank"));
+        }
+
+        if (entity.StartDate == default)
+        {
+            throw new UserFriendlyException(L("StartDateCannotBeNull"));
+        }
+
+        if (entity.EndDate == default)
+        {
+            throw new UserFriendlyException(L("EndDateCannotBeNull"));
+        }
+
         if (entity.EndDate < entity.StartDate)
         {
             throw new UserFriendlyException(L("EndDateCannotBeEarlierThanStartDate"));

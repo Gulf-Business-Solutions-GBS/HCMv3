@@ -87,6 +87,17 @@ export class CreateOrEditWorkflowRoleModalComponent extends AppComponentBase {
         this.modal().hide();
     }
 
+    /**
+     * Legacy WorkflowRole.NameEn setter (ImmediatePostData): once the English name is entered, an empty Arabic
+     * name takes it. Run on leaving the field, not per keystroke, or only the first letter would be copied.
+     */
+    onNameEnCommitted(): void {
+        const record = this.record();
+        if (record.nameEn?.trim() && !record.nameAr?.trim()) {
+            this.updateField('nameAr', record.nameEn);
+        }
+    }
+
     updateField(field: keyof CreateOrEditWorkflowRoleDto, value: any): void {
         const current = this.record();
         (current as any)[field] = value;

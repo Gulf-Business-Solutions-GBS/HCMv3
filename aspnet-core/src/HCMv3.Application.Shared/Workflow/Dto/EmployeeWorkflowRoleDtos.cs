@@ -39,10 +39,10 @@ public class CreateOrEditEmployeeWorkflowRoleDto
 {
     public int? Id { get; set; }
 
-    [Required]
+    [Range(1, int.MaxValue)]
     public int EmployeeId { get; set; }
 
-    [Required]
+    [Range(1, int.MaxValue)]
     public int WorkflowRoleId { get; set; }
 
     [Required]
@@ -55,6 +55,18 @@ public class CreateOrEditEmployeeWorkflowRoleDto
 public class GetEmployeeWorkflowRoleForEditOutput
 {
     public CreateOrEditEmployeeWorkflowRoleDto EmployeeWorkflowRole { get; set; }
+
+    /// <summary>The employee's code, so the dialog can show whose record this is without a second call.</summary>
+    public string EmployeeCode { get; set; }
+
+    public string EmployeeFullNameEn { get; set; }
+}
+
+/// <summary>Input for the employee dropdown of the Personnel Administration "Workflow Role" list.</summary>
+public class GetEmployeeWorkflowRoleEmployeesInput
+{
+    /// <summary>Optional text matched against the employee's code and English and Arabic names.</summary>
+    public string Filter { get; set; }
 }
 
 public class GetAllEmployeeWorkflowRolesInput : PagedAndSortedResultRequestDto, IShouldNormalize

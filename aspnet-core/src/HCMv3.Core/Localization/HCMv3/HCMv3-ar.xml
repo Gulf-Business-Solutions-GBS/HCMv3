@@ -6988,6 +6988,8 @@
     <text name="OnlyActiveToday">السارية اليوم فقط</text>
     <text name="ActiveToday">سارية اليوم</text>
     <text name="AssignmentNotActiveTodayWarning">هذه التواريخ لا تشمل اليوم، لذلك سيُحفظ الإسناد لكنه لن يُعثر عليه عند توجيه الاعتمادات.</text>
+    <text name="StartDateCannotBeNull">لا يمكن ترك تاريخ البداية فارغاً.</text>
+    <text name="EndDateCannotBeNull">لا يمكن ترك تاريخ النهاية فارغاً.</text>
     <text name="ApprovalSteps">خطوات الاعتماد</text>
     <text name="CreatorStep">خطوة مُنشئ الطلب</text>
     <text name="ApprovalStep">خطوة اعتماد</text>

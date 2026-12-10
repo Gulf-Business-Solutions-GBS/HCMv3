@@ -23,11 +23,72 @@
                     </div>
 
                     <div class="modal-body">
+                        <!-- Fields and order as legacy (LHRMS) EmployeeWorkflowRole: Employee, Workflow Role,
+                             Start Date, End Date. -->
                         <div class="row">
-                            <!-- Effective date first, as on every dated record. -->
+                            <div class="col-md-6 mb-5">
+                                @if (choosesEmployee()) {
+                                    <!-- Opened from the Workflow Role list, so the employee is chosen here. -->
+                                    <label class="form-label required" for="EmployeeWorkflowRole_EmployeeId">
+                                        {{ 'Employee' | localize }}
+                                    </label>
+                                    <!-- The list renders inside the dialog: appended to <body> it would sit beneath it. -->
+                                    <p-select
+                                        inputId="EmployeeWorkflowRole_EmployeeId"
+                                        #employeeIdInput="ngModel"
+                                        name="EmployeeId"
+                                        styleClass="w-100"
+                                        [appendTo]="null"
+                                        [options]="employeeOptions()"
+                                        optionLabel="label"
+                                        optionValue="id"
+                                        [filter]="true"
+                                        filterBy="label"
+                                        [showClear]="true"
+                                        [virtualScroll]="true"
+                                        [virtualScrollItemSize]="38"
+                                        [ngModel]="record().employeeId"
+                                        (ngModelChange)="updateField('employeeId', $event)"
+                                        required />
+                                    <validation-messages [formCtrl]="employeeIdInput" />
+                                } @else {
+                                    <!-- Shown, not chosen. Inside an employee's record a dropdown here would invite
+                                         filing the assignment against somebody else. -->
+                                    <label class="form-label" for="EmployeeWorkflowRole_EmployeeName">
+                                        {{ 'Employee' | localize }}
+                                    </label>
+                                    <input
+                                        id="EmployeeWorkflowRole_EmployeeName"
+                                        type="text"
+                                        class="form-control"
+                                        [value]="employeeName()"
+                                        readonly />
+                                }
+                            </div>
+
+                            <div class="col-md-6 mb-5">
+                                <label class="form-label required" for="EmployeeWorkflowRole_WorkflowRoleId">
+                                    {{ 'WorkflowRole' | localize }}
+                                </label>
+                                <select
+                                    id="EmployeeWorkflowRole_WorkflowRoleId"
+                                    #workflowRoleIdInput="ngModel"
+                                    class="form-select"
+                                    name="WorkflowRoleId"
+                                    [ngModel]="record().workflowRoleId"
+                                    (ngModelChange)="updateField('workflowRoleId', $event)"
+                                    required>
+                                    <option [ngValue]="undefined"></option>
+                                    @for (role of workflowRoles(); track role.id) {
+                                        <option [ngValue]="role.id">{{ role.nameEn }}</option>
+                                    }
+                                </select>
+                                <validation-messages [formCtrl]="workflowRoleIdInput" />
+                            </div>
+
                             <div class="col-md-6 mb-5">
                                 <label class="form-label required" for="EmployeeWorkflowRole_StartDate">
-                                    {{ 'EffectiveDate' | localize }}
+                                    {{ 'StartDate' | localize }}
                                 </label>
                                 <input
                                     id="EmployeeWorkflowRole_StartDate"
@@ -57,41 +118,14 @@
                                 <validation-messages [formCtrl]="endDateInput" />
                             </div>
 
-                            <!-- Shown, not chosen. The section belongs to one employee, and a dropdown
-                                 here would invite filing the assignment against somebody else. -->
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="EmployeeWorkflowRole_EmployeeName">
-                                    {{ 'Employee' | localize }}
-                                </label>
-                                <input
-                                    id="EmployeeWorkflowRole_EmployeeName"
-                                    type="text"
-                                    class="form-control"
-                                    [value]="employeeName()"
-                                    readonly />
-                            </div>
-
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="EmployeeWorkflowRole_WorkflowRoleId">
-                                    {{ 'WorkflowRole' | localize }}
-                                </label>
-                                <select
-                                    id="EmployeeWorkflowRole_WorkflowRoleId"
-                                    #workflowRoleIdInput="ngModel"
-                                    class="form-select"
-                                    name="WorkflowRoleId"
-                                    [ngModel]="record().workflowRoleId"
-                                    (ngModelChange)="updateField('workflowRoleId', $event)"
-                                    required>
-                                    <option [ngValue]="undefined"></option>
-                                    @for (role of workflowRoles(); track role.id) {
-                                        <option [ngValue]="role.id">{{ role.nameEn }}</option>
-                                    }
-                                </select>
-                                <validation-messages [formCtrl]="workflowRoleIdInput" />
-                            </div>
-
-                            @if (isNotActiveToday()) {
+                            @if (isEndBeforeStart()) {
+                                <!-- Legacy: "EndDate cannot be earlier than Start Date." The server refuses it too. -->
+                                <div class="col-md-12 mb-3">
+                                    <div class="alert alert-danger mb-0">
+                                        {{ 'EndDateCannotBeEarlierThanStartDate' | localize }}
+                                    </div>
+                                </div>
+                            } @else if (isNotActiveToday()) {
                                 <!-- Warned, not blocked: dating an assignment ahead of a transfer is
                                      legitimate, and so is recording one that has ended. What is not
                                      obvious is that the row saves perfectly and still resolves to nobody. -->
@@ -108,7 +142,11 @@
                         <button type="button" class="btn btn-light-primary fw-bold" (click)="close()" [disabled]="saving()">
                             {{ 'Cancel' | localize }}
                         </button>
-                        <button type="submit" class="btn btn-primary fw-bold" [buttonBusy]="saving()" [disabled]="!recordForm.form.valid">
+                        <button
+                            type="submit"
+                            class="btn btn-primary fw-bold"
+                            [buttonBusy]="saving()"
+                            [disabled]="!recordForm.form.valid || isEndBeforeStart()">
                             <i class="fa fa-save"></i>
                             <span>{{ 'Save' | localize }}</span>
                         </button>

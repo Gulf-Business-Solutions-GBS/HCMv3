@@ -31,11 +31,15 @@
                         [hidden]="!(['Pages.Workflow.EmployeeWorkflowRoles.Edit', 'Pages.Workflow.EmployeeWorkflowRoles.Delete'] | permissionAny)">
                         {{ 'Actions' | localize }}
                     </th>
+                    <!-- Legacy (LHRMS) Employee > Workflow Role tab order: Workflow Role, Start Date, End Date. -->
+                    <th style="min-width: 200px" pSortableColumn="workflowRole.nameEn">
+                        {{ 'WorkflowRole' | localize }}
+                        <p-sortIcon field="workflowRole.nameEn" />
+                    </th>
                     <th style="min-width: 130px" pSortableColumn="startDate">
-                        {{ 'EffectiveDate' | localize }}
+                        {{ 'StartDate' | localize }}
                         <p-sortIcon field="startDate" />
                     </th>
-                    <th style="min-width: 200px">{{ 'WorkflowRole' | localize }}</th>
                     <th style="min-width: 130px" pSortableColumn="endDate">
                         {{ 'EndDate' | localize }}
                         <p-sortIcon field="endDate" />
@@ -55,8 +59,8 @@
                             {{ 'Actions' | localize }}
                         </button>
                     </td>
-                    <td style="min-width: 130px">{{ record.startDate | luxonFormat: 'dd/MM/yyyy' }}</td>
                     <td style="min-width: 200px">{{ record.workflowRoleNameEn }}</td>
+                    <td style="min-width: 130px">{{ record.startDate | luxonFormat: 'dd/MM/yyyy' }}</td>
                     <td style="min-width: 130px">{{ record.endDate | luxonFormat: 'dd/MM/yyyy' }}</td>
                 </tr>
             </ng-template>

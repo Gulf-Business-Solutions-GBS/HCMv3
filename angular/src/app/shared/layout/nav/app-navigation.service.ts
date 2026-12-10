@@ -2347,6 +2347,14 @@ export class AppNavigationService {
                         'flaticon-list-3',
                         '/app/admin/employee-educations'
                     ),
+                    // Every employee's workflow role assignments (legacy Personnel Administration > "Workflow Role");
+                    // also on each employee's Workflow Roles section.
+                    new AppMenuItem(
+                        'EmployeeWorkflowRoles',
+                        'Pages.Workflow.EmployeeWorkflowRoles',
+                        'flaticon-network',
+                        '/app/admin/employee-workflow-roles'
+                    ),
                     // Every employee's leave quotas (legacy Transactions > Payroll Management > "Leave Quota"); also
                     // on each employee's Leave Quota tab.
                     new AppMenuItem(

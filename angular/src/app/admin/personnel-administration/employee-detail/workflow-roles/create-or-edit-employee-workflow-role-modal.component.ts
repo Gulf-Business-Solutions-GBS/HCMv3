@@ -1,12 +1,11 @@
-import { Component, inject, output, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, output, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     CreateOrEditEmployeeWorkflowRoleDto,
-    EmployeeDto,
-    EmployeesServiceProxy,
     EmployeeWorkflowRolesServiceProxy,
-    GetAllEmployeesInput,
     GetAllWorkflowRolesInput,
+    GetEmployeeWorkflowRoleEmployeesInput,
+    SimpleLookupDto,
     WorkflowRoleDto,
     WorkflowRolesServiceProxy,
 } from '@shared/service-proxies/service-proxies';
@@ -18,22 +17,26 @@ import { FormsModule } from '@angular/forms';
 import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { SelectModule } from 'primeng/select';
 
 /**
- * Assigns one employee to one workflow role for a date range.
+ * Assigns one employee to one workflow role for a date range, laid out as legacy (LHRMS) EmployeeWorkflowRole:
+ * Employee, Workflow Role, Start Date, End Date.
  *
- * <p>The dates are the whole point and the easiest thing to get wrong: approver resolution only sees an
- * assignment while today falls inside the range, so a row dated in the past is a chain that reaches nobody.
- * A new assignment therefore starts today by default rather than empty.</p>
+ * <p>Opened two ways: from inside an employee's record (employee given, shown read-only) or from the Personnel
+ * Administration "Workflow Role" list (no employee given, chosen here).</p>
+ *
+ * <p>The dates are the easiest thing to get wrong: approver resolution only sees an assignment while today falls
+ * inside the range, so a row dated in the past is a chain that reaches nobody. A new assignment therefore starts
+ * today by default rather than empty.</p>
  */
 @Component({
     selector: 'createOrEditEmployeeWorkflowRoleModal',
     templateUrl: './create-or-edit-employee-workflow-role-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe, SelectModule],
 })
 export class CreateOrEditEmployeeWorkflowRoleModalComponent extends AppComponentBase {
     private _service = inject(EmployeeWorkflowRolesServiceProxy);
-    private _employeesService = inject(EmployeesServiceProxy);
     private _workflowRolesService = inject(WorkflowRolesServiceProxy);
 
     readonly modal = viewChild<ModalDirective>('createOrEditModal');
@@ -42,11 +45,19 @@ export class CreateOrEditEmployeeWorkflowRoleModalComponent extends AppComponent
     readonly active = signal<boolean>(false);
     readonly saving = signal<boolean>(false);
     readonly record = signal<CreateOrEditEmployeeWorkflowRoleDto>(new CreateOrEditEmployeeWorkflowRoleDto());
-    readonly employees = signal<EmployeeDto[]>([]);
-
-    /** The employee's name, shown read-only: the section already belongs to one person. */
-    readonly employeeName = signal<string>('');
     readonly workflowRoles = signal<WorkflowRoleDto[]>([]);
+
+    /** True when opened with no employee given, so the employee is chosen in the dialog. */
+    readonly choosesEmployee = signal<boolean>(false);
+
+    readonly employees = signal<SimpleLookupDto[]>([]);
+
+    readonly employeeOptions = computed(() =>
+        this.employees().map((e) => ({ id: e.id, label: this.employeeLabel(e.code, e.nameEn) }))
+    );
+
+    /** The employee's name, shown read-only when the dialog belongs to one person. */
+    readonly employeeName = signal<string>('');
 
     /**
      * True when the range being entered does not include today, so the assignment will save correctly and
@@ -55,22 +66,27 @@ export class CreateOrEditEmployeeWorkflowRoleModalComponent extends AppComponent
      */
     readonly isNotActiveToday = signal<boolean>(false);
 
+    /** Legacy: "EndDate cannot be earlier than Start Date." Blocks saving. */
+    readonly isEndBeforeStart = signal<boolean>(false);
+
     /**
-     * @param employeeId whose record this is. Always known, because the section lives inside one employee.
+     * @param employeeId whose record this is, or undefined to choose the employee in the dialog.
      * @param id the assignment to edit, or omitted to add one.
      */
-    show(employeeId: number, id?: number): void {
+    show(employeeId: number | undefined, id?: number): void {
+        this.choosesEmployee.set(!employeeId);
+        this.employeeName.set('');
         this.active.set(true);
 
-        this._employeesService
-            .getAll(
-                new GetAllEmployeesInput({ maxResultCount: 1000, skipCount: 0, sorting: undefined, filter: undefined })
-            )
+        this._service
+            .getEmployeesForLookup(new GetEmployeeWorkflowRoleEmployeesInput({ filter: undefined }))
             .subscribe((result) => {
                 this.employees.set(result.items);
 
-                const employee = result.items.find((e) => e.id === employeeId);
-                this.employeeName.set(employee ? this.employeeLabel(employee) : '');
+                if (!this.choosesEmployee() && !this.employeeName()) {
+                    const employee = result.items.find((e) => e.id === employeeId);
+                    this.employeeName.set(employee ? this.employeeLabel(employee.code, employee.nameEn) : '');
+                }
             });
 
         this._workflowRolesService
@@ -85,19 +101,18 @@ export class CreateOrEditEmployeeWorkflowRoleModalComponent extends AppComponent
             .subscribe((result) => this.workflowRoles.set(result.items));
 
         if (!id) {
-            // Starts today and runs to 31-Dec-9999 (open-ended, as legacy dates are) rather than opening empty. An assignment is almost
-            // always "from now until somebody says otherwise", and an open-ended default is what makes the
-            // common case one field instead of three.
+            // Legacy EmployeeWorkflowRole.AfterConstruction: Start Date and End Date both default to today.
             const record = new CreateOrEditEmployeeWorkflowRoleDto();
             record.employeeId = employeeId;
             record.startDate = DateTime.now().startOf('day');
-            record.endDate = DateTime.fromISO('9999-12-31');
+            record.endDate = DateTime.now().startOf('day');
             this.record.set(record);
             this.refreshWarning();
             this.modal().show();
         } else {
             this._service.getEmployeeWorkflowRoleForEdit(id).subscribe((result) => {
                 this.record.set(result.employeeWorkflowRole);
+                this.employeeName.set(this.employeeLabel(result.employeeCode, result.employeeFullNameEn));
                 this.refreshWarning();
                 this.modal().show();
             });
@@ -105,8 +120,9 @@ export class CreateOrEditEmployeeWorkflowRoleModalComponent extends AppComponent
     }
 
     onShown(): void {
-        // The employee field is read-only here, so focus goes to the first thing worth choosing.
-        document.getElementById('EmployeeWorkflowRole_WorkflowRoleId')?.focus();
+        document
+            .getElementById(this.choosesEmployee() ? 'EmployeeWorkflowRole_EmployeeId' : 'EmployeeWorkflowRole_WorkflowRoleId')
+            ?.focus();
     }
 
     save(): void {
@@ -126,8 +142,8 @@ export class CreateOrEditEmployeeWorkflowRoleModalComponent extends AppComponent
         this.modal().hide();
     }
 
-    employeeLabel(employee: EmployeeDto): string {
-        return `${employee.code} - ${employee.fullNameEn}`;
+    employeeLabel(code: string | undefined, name: string | undefined): string {
+        return [code, name].filter((part) => !!part).join(' - ');
     }
 
     updateField(field: keyof CreateOrEditEmployeeWorkflowRoleDto, value: any): void {
@@ -135,7 +151,7 @@ export class CreateOrEditEmployeeWorkflowRoleModalComponent extends AppComponent
         (current as any)[field] = value;
 
         // A new instance, not a mutation: the signal compares by reference, so editing in place leaves the
-        // template and the warning below reading stale values.
+        // template and the warnings below reading stale values.
         const next = new CreateOrEditEmployeeWorkflowRoleDto();
         Object.assign(next, current);
         this.record.set(next);
@@ -152,11 +168,15 @@ export class CreateOrEditEmployeeWorkflowRoleModalComponent extends AppComponent
 
         if (!record.startDate || !record.endDate) {
             this.isNotActiveToday.set(false);
+            this.isEndBeforeStart.set(false);
             return;
         }
 
+        const start = record.startDate.startOf('day');
+        const end = record.endDate.startOf('day');
         const today = DateTime.now().startOf('day');
 
-        this.isNotActiveToday.set(record.startDate.startOf('day') > today || record.endDate.startOf('day') < today);
+        this.isEndBeforeStart.set(end < start);
+        this.isNotActiveToday.set(start > today || end < today);
     }
 }

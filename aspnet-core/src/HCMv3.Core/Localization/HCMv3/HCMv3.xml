@@ -7153,6 +7153,8 @@
     <text name="OnlyActiveToday">In force today only</text>
     <text name="ActiveToday">In Force Today</text>
     <text name="AssignmentNotActiveTodayWarning">These dates do not include today, so this assignment will save but will not be found while approvals are being routed.</text>
+    <text name="StartDateCannotBeNull">Start Date cannot be null.</text>
+    <text name="EndDateCannotBeNull">End Date cannot be null.</text>
     <text name="ApprovalSteps">Approval Steps</text>
     <text name="CreatorStep">Creator step</text>
     <text name="ApprovalStep">Approval Step</text>
