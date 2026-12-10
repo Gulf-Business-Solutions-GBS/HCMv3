@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Linq.Dynamic.Core;
 using System.Threading.Tasks;
@@ -6,9 +8,11 @@ using Abp.Authorization;
 using Abp.Domain.Repositories;
 using Abp.Extensions;
 using Abp.Linq.Extensions;
+using Abp.Timing;
 using Abp.UI;
 using HCMv3.Authorization;
 using HCMv3.GeneralMasterInfo.Dto;
+using HCMv3.PersonnelAdministration;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,15 +24,25 @@ namespace HCMv3.GeneralMasterInfo;
 /// out of the persistence lifecycle. Entity/DTO mapping is done manually (not via Mapperly) since
 /// the list DTO also needs the FK's display name (AssetTypeName) resolved -- same bespoke pattern
 /// as <see cref="CitiesAppService"/>.
+///
+/// <para>
+/// <c>AssetAllocationStatus</c> is calculated, exactly as legacy's non-persistent property: Occupied when an
+/// <see cref="EmployeeAsset"/> row covers today, otherwise Unoccupied. The stored column is no longer written
+/// or read here; whatever the client sends for it is ignored.
+/// </para>
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_GeneralMasterInfo_Assets)]
 public class AssetsAppService : HCMv3AppServiceBase, IAssetsAppService
 {
     private readonly IRepository<Asset> _assetRepository;
+    private readonly IRepository<EmployeeAsset> _employeeAssetRepository;
 
-    public AssetsAppService(IRepository<Asset> assetRepository)
+    public AssetsAppService(
+        IRepository<Asset> assetRepository,
+        IRepository<EmployeeAsset> employeeAssetRepository)
     {
         _assetRepository = assetRepository;
+        _employeeAssetRepository = employeeAssetRepository;
     }
 
     [HttpPost]
@@ -52,18 +66,22 @@ public class AssetsAppService : HCMv3AppServiceBase, IAssetsAppService
             .PageBy(input)
             .ToListAsync();
 
+        var occupiedAssetIds = await GetOccupiedAssetIdsAsync(items.Select(a => a.Id).ToList());
+
         return new PagedResultDto<AssetDto>(
             totalCount,
-            items.Select(ToDto).ToList());
+            items.Select(a => ToDto(a, occupiedAssetIds.Contains(a.Id))).ToList());
     }
 
     public async Task<GetAssetForEditOutput> GetAssetForEdit(EntityDto input)
     {
         var asset = await _assetRepository.GetAsync(input.Id);
 
+        var occupiedAssetIds = await GetOccupiedAssetIdsAsync(new List<int> { asset.Id });
+
         return new GetAssetForEditOutput
         {
-            Asset = ToCreateOrEditDto(asset)
+            Asset = ToCreateOrEditDto(asset, occupiedAssetIds.Contains(asset.Id))
         };
     }
 
@@ -99,7 +117,6 @@ public class AssetsAppService : HCMv3AppServiceBase, IAssetsAppService
             Value = input.Value,
             AssetTypeId = input.AssetTypeId,
             Status = input.Status,
-            AssetAllocationStatus = input.AssetAllocationStatus,
             EarningWageTypeId = input.EarningWageTypeId,
             DeductionWageTypeId = input.DeductionWageTypeId,
             TenantId = AbpSession.TenantId ?? 0
@@ -131,12 +148,12 @@ public class AssetsAppService : HCMv3AppServiceBase, IAssetsAppService
         asset.Value = input.Value;
         asset.AssetTypeId = input.AssetTypeId;
         asset.Status = input.Status;
-        asset.AssetAllocationStatus = input.AssetAllocationStatus;
         asset.EarningWageTypeId = input.EarningWageTypeId;
         asset.DeductionWageTypeId = input.DeductionWageTypeId;
 
         await AssignCodeIfEmptyAsync(asset);
         await ValidateUniquenessAsync(asset);
+        await ValidateNotInUseWhenInactiveAsync(asset);
 
         await _assetRepository.UpdateAsync(asset);
     }
@@ -191,7 +208,61 @@ public class AssetsAppService : HCMv3AppServiceBase, IAssetsAppService
         }
     }
 
-    private static AssetDto ToDto(Asset asset)
+    /// <summary>
+    /// Legacy <c>PerformValidation</c> parity: an asset an employee is holding today cannot be made Inactive.
+    /// The message names the holder and the period, as legacy did.
+    /// </summary>
+    private async Task ValidateNotInUseWhenInactiveAsync(Asset asset)
+    {
+        if (asset.Status != AssetStatus.Inactive)
+        {
+            return;
+        }
+
+        var today = Clock.Now.Date;
+        var holding = await _employeeAssetRepository.GetAll()
+            .Include(e => e.Employee)
+            .Where(e => e.AssetId == asset.Id && e.StartDate <= today && e.EndDate >= today)
+            .OrderBy(e => e.Id)
+            .FirstOrDefaultAsync();
+
+        if (holding != null)
+        {
+            throw new UserFriendlyException(L(
+                "AssetCannotBeInactivatedInUse",
+                asset.NameEn,
+                (holding.Employee?.Code + " " + holding.Employee?.FullNameEn).Trim(),
+                holding.StartDate.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture),
+                holding.EndDate.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)));
+        }
+    }
+
+    /// <summary>
+    /// Legacy <c>Asset.AssetAllocationStatus</c>: of the given assets, those an employee holds today.
+    /// </summary>
+    private async Task<HashSet<int>> GetOccupiedAssetIdsAsync(List<int> assetIds)
+    {
+        if (assetIds.Count == 0)
+        {
+            return new HashSet<int>();
+        }
+
+        var today = Clock.Now.Date;
+        var ids = await _employeeAssetRepository.GetAll()
+            .Where(e => assetIds.Contains(e.AssetId) && e.StartDate <= today && e.EndDate >= today)
+            .Select(e => e.AssetId)
+            .Distinct()
+            .ToListAsync();
+
+        return new HashSet<int>(ids);
+    }
+
+    private static AssetAllocationStatus ToAllocationStatus(bool occupied)
+    {
+        return occupied ? AssetAllocationStatus.Occupied : AssetAllocationStatus.Unoccupied;
+    }
+
+    private static AssetDto ToDto(Asset asset, bool occupied)
     {
         return new AssetDto
         {
@@ -212,7 +283,7 @@ public class AssetsAppService : HCMv3AppServiceBase, IAssetsAppService
             AssetTypeId = asset.AssetTypeId,
             AssetTypeName = asset.AssetType?.NameEn,
             Status = asset.Status,
-            AssetAllocationStatus = asset.AssetAllocationStatus,
+            AssetAllocationStatus = ToAllocationStatus(occupied),
             EarningWageTypeId = asset.EarningWageTypeId,
             EarningWageTypeName = asset.EarningWageType?.NameEn,
             DeductionWageTypeId = asset.DeductionWageTypeId,
@@ -220,7 +291,7 @@ public class AssetsAppService : HCMv3AppServiceBase, IAssetsAppService
         };
     }
 
-    private static CreateOrEditAssetDto ToCreateOrEditDto(Asset asset)
+    private static CreateOrEditAssetDto ToCreateOrEditDto(Asset asset, bool occupied)
     {
         return new CreateOrEditAssetDto
         {
@@ -240,7 +311,7 @@ public class AssetsAppService : HCMv3AppServiceBase, IAssetsAppService
             Value = asset.Value,
             AssetTypeId = asset.AssetTypeId,
             Status = asset.Status,
-            AssetAllocationStatus = asset.AssetAllocationStatus,
+            AssetAllocationStatus = ToAllocationStatus(occupied),
             EarningWageTypeId = asset.EarningWageTypeId,
             DeductionWageTypeId = asset.DeductionWageTypeId
         };

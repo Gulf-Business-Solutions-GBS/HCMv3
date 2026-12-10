@@ -36,13 +36,34 @@ public class CreateOrEditEmployeeAssetInvoiceDto
 
     public double InvoiceAmount { get; set; }
 
+    /// <summary>Calculated by the server. Returned for display; ignored on save.</summary>
     public double EmployeePlanAmount { get; set; }
 
+    /// <summary>Calculated by the server. Returned for display; ignored on save.</summary>
     public double DeductionAmount { get; set; }
 
     public bool DeductFromEmployee { get; set; }
 
     public string Comments { get; set; }
+}
+
+/// <summary>What is on the invoice form right now, to have its two calculated amounts worked out.</summary>
+public class CalculateEmployeeAssetInvoiceAmountsInput
+{
+    public int EmployeeId { get; set; }
+
+    public int AssetId { get; set; }
+
+    public DateTime InvoiceDate { get; set; }
+
+    public double InvoiceAmount { get; set; }
+}
+
+public class EmployeeAssetInvoiceAmountsDto
+{
+    public double EmployeePlanAmount { get; set; }
+
+    public double DeductionAmount { get; set; }
 }
 
 public class GetEmployeeAssetInvoiceForEditOutput
@@ -53,6 +74,9 @@ public class GetEmployeeAssetInvoiceForEditOutput
 public class GetAllEmployeeAssetInvoicesInput : PagedAndSortedResultRequestDto, IShouldNormalize
 {
     public int? EmployeeId { get; set; }
+
+    /// <summary>Free text: employee code or name, asset code or name (the all-employees list).</summary>
+    public string Filter { get; set; }
 
     public void Normalize()
     {

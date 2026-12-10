@@ -68,7 +68,7 @@
                         <td>{{ record.assetNameEn }}</td>
                         <td>{{ record.startDate | luxonFormat: 'yyyy-MM-dd' }}</td>
                         <td>{{ record.endDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                        <td>{{ record.assetDeductionMode }}</td>
+                        <td>{{ deductionModeLabel(record.assetDeductionMode) }}</td>
                     </tr>
                 </ng-template>
             </p-table>

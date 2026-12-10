@@ -3021,6 +3021,22 @@ export const appRoutes: Routes = [
                         data: { permission: 'Pages.PersonnelAdministration.EmployeeAbsAdjustments' },
                     },
                     {
+                        path: 'employee-assets',
+                        loadComponent: () =>
+                            import('./admin/personnel-administration/employee-assets-list/employee-assets-list.component').then(
+                                (m) => m.EmployeeAssetsListComponent
+                            ),
+                        data: { permission: 'Pages.PersonnelAdministration.EmployeeAssets' },
+                    },
+                    {
+                        path: 'employee-asset-invoices',
+                        loadComponent: () =>
+                            import(
+                                './admin/personnel-administration/employee-asset-invoices-list/employee-asset-invoices-list.component'
+                            ).then((m) => m.EmployeeAssetInvoicesListComponent),
+                        data: { permission: 'Pages.PersonnelAdministration.EmployeeAssetInvoices' },
+                    },
+                    {
                         path: 'employee-absence-quotas',
                         loadComponent: () =>
                             import('./admin/personnel-administration/employee-absence-quotas-list/employee-absence-quotas-list.component').then(

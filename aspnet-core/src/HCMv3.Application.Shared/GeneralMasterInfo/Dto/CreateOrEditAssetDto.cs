@@ -55,6 +55,10 @@ public class CreateOrEditAssetDto
 
     public AssetStatus Status { get; set; }
 
+    /// <summary>
+    /// Calculated by the server (Occupied when an employee holds the asset today). Returned for display on the
+    /// edit form; ignored on save.
+    /// </summary>
     public AssetAllocationStatus AssetAllocationStatus { get; set; }
 
     /// <summary>Legacy <c>Asset.Earning</c> wage type. Optional.</summary>

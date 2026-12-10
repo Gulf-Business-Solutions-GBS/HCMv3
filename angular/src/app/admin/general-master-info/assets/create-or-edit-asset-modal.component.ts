@@ -1,4 +1,4 @@
-import { Component, inject, output, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, output, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     AssetsServiceProxy,
@@ -56,10 +56,15 @@ export class CreateOrEditAssetModalComponent extends AppComponentBase {
         { value: AssetStatus.Inactive, label: 'Inactive' },
     ];
 
-    readonly allocationStatuses = [
-        { value: AssetAllocationStatus.Occupied, label: 'Occupied' },
-        { value: AssetAllocationStatus.Unoccupied, label: 'Unoccupied' },
-    ];
+    /**
+     * Read-only, as legacy's non-persistent AssetAllocationStatus: the server works it out from who holds the
+     * asset today. A new asset is held by nobody.
+     */
+    readonly allocationStatusLabel = computed(() =>
+        this.asset().id && this.asset().assetAllocationStatus === AssetAllocationStatus.Occupied
+            ? this.l('Occupied')
+            : this.l('Unoccupied')
+    );
 
     show(assetId?: number): void {
         this.active.set(true);
@@ -79,7 +84,10 @@ export class CreateOrEditAssetModalComponent extends AppComponentBase {
             .subscribe((result) => this.wageTypes.set(result.items));
 
         if (!assetId) {
-            this.asset.set(new CreateOrEditAssetDto());
+            // Legacy (LHRMS) starts a new asset as Active.
+            const asset = new CreateOrEditAssetDto();
+            asset.status = AssetStatus.Active;
+            this.asset.set(asset);
             this.modal().show();
         } else {
             this._assetsService.getAssetForEdit(assetId).subscribe((result) => {

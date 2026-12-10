@@ -2351,6 +2351,21 @@ export class AppNavigationService {
                         'flaticon-coins',
                         '/app/admin/employee-social-security-claims'
                     ),
+                    // Every employee's assets in one list (legacy Transactions > Personnel Administration > "Asset");
+                    // also on each employee's Assets tab.
+                    new AppMenuItem(
+                        'EmployeeAssets',
+                        'Pages.PersonnelAdministration.EmployeeAssets',
+                        'flaticon-laptop',
+                        '/app/admin/employee-assets'
+                    ),
+                    // Every employee's asset invoices in one list; also on each employee's Asset Invoices tab.
+                    new AppMenuItem(
+                        'EmployeeAssetInvoices',
+                        'Pages.PersonnelAdministration.EmployeeAssetInvoices',
+                        'flaticon-list',
+                        '/app/admin/employee-asset-invoices'
+                    ),
                     // Every employee's violations in one list; also on each employee's Employee Violation tab.
                     new AppMenuItem(
                         'EmployeeDisciplinaries',

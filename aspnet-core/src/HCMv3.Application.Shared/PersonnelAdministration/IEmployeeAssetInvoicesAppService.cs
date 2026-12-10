@@ -11,6 +11,8 @@ public interface IEmployeeAssetInvoicesAppService : IApplicationService
 
     Task<GetEmployeeAssetInvoiceForEditOutput> GetEmployeeAssetInvoiceForEdit(EntityDto input);
 
+    Task<EmployeeAssetInvoiceAmountsDto> CalculateAmounts(CalculateEmployeeAssetInvoiceAmountsInput input);
+
     Task CreateOrEdit(CreateOrEditEmployeeAssetInvoiceDto input);
 
     Task Delete(EntityDto input);

@@ -23,6 +23,58 @@
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
+                        <!-- Field order follows the legacy (LHRMS) EmployeeAsset detail view: Employee, Asset, Start Date,
+                             End Date, Asset Deduction Mode, Comments. -->
+                        <div class="row">
+                            <div class="col-md-6 mb-5">
+                                <label class="form-label required" for="EmployeeAsset_EmployeeId">{{ 'Employee' | localize }}</label>
+                                @if (choosesEmployee()) {
+                                    <p-select
+                                        inputId="EmployeeAsset_EmployeeId"
+                                        #employeeIdInput="ngModel"
+                                        name="EmployeeId"
+                                        styleClass="w-100"
+                                        [appendTo]="null"
+                                        [options]="employeeOptions()"
+                                        optionLabel="label"
+                                        optionValue="id"
+                                        [filter]="true"
+                                        filterBy="label"
+                                        [showClear]="true"
+                                        [virtualScroll]="true"
+                                        [virtualScrollItemSize]="38"
+                                        (onFilter)="onEmployeeFilter($event.filter)"
+                                        [ngModel]="record().employeeId"
+                                        (ngModelChange)="updateField('employeeId', $event)"
+                                        required />
+                                    <validation-messages [formCtrl]="employeeIdInput" />
+                                } @else {
+                                    <input
+                                        id="EmployeeAsset_EmployeeId"
+                                        class="form-control"
+                                        type="text"
+                                        [value]="employeeLabel()"
+                                        disabled />
+                                }
+                            </div>
+                            <div class="col-md-6 mb-5">
+                                <label class="form-label required" for="EmployeeAsset_AssetId">{{ 'AssetId' | localize }}</label>
+                                <select
+                                    id="EmployeeAsset_AssetId"
+                                    #assetIdInput="ngModel"
+                                    class="form-select"
+                                    name="AssetId"
+                                    [ngModel]="record().assetId"
+                                    (ngModelChange)="updateField('assetId', $event)"
+                                    required>
+                                    <option [ngValue]="undefined"></option>
+                                    @for (asset of assets(); track asset.id) {
+                                        <option [ngValue]="asset.id">{{ asset.nameEn }}</option>
+                                    }
+                                </select>
+                                <validation-messages [formCtrl]="assetIdInput" />
+                            </div>
+                        </div>
                         <div class="row">
                             <div class="col-md-3 mb-5">
                                 <label class="form-label required" for="EmployeeAsset_StartDate">{{ 'StartDate' | localize }}</label>
@@ -50,25 +102,6 @@
                                     required />
                                 <validation-messages [formCtrl]="endDateInput" />
                             </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="EmployeeAsset_AssetId">{{ 'AssetId' | localize }}</label>
-                                <select
-                                    id="EmployeeAsset_AssetId"
-                                    #assetIdInput="ngModel"
-                                    class="form-select"
-                                    name="AssetId"
-                                    [ngModel]="record().assetId"
-                                    (ngModelChange)="updateField('assetId', $event)"
-                                    required>
-                                    <option [ngValue]="undefined"></option>
-                                    @for (asset of assets(); track asset.id) {
-                                        <option [ngValue]="asset.id">{{ asset.nameEn }}</option>
-                                    }
-                                </select>
-                                <validation-messages [formCtrl]="assetIdInput" />
-                            </div>
-                        </div>
-                        <div class="row">
                             <div class="col-md-6 mb-5">
                                 <label class="form-label" for="EmployeeAsset_AssetDeductionMode">{{ 'AssetDeductionMode' | localize }}</label>
                                 <select

@@ -1,9 +1,11 @@
+using System.Globalization;
 using System.Linq;
 using System.Linq.Dynamic.Core;
 using System.Threading.Tasks;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Domain.Repositories;
+using Abp.Extensions;
 using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
@@ -43,7 +45,14 @@ public class EmployeeAssetsAppService : HCMv3AppServiceBase, IEmployeeAssetsAppS
         var query = _repository.GetAll()
             .Include(e => e.Employee)
             .Include(e => e.Asset)
-            .WhereIf(input.EmployeeId.HasValue, e => e.EmployeeId == input.EmployeeId.Value);
+            .WhereIf(input.EmployeeId.HasValue, e => e.EmployeeId == input.EmployeeId.Value)
+            .WhereIf(!input.Filter.IsNullOrWhiteSpace(), e =>
+                e.Employee.Code.Contains(input.Filter) ||
+                e.Employee.FullNameEn.Contains(input.Filter) ||
+                e.Employee.FullNameAr.Contains(input.Filter) ||
+                e.Asset.Code.Contains(input.Filter) ||
+                e.Asset.NameEn.Contains(input.Filter) ||
+                e.Asset.NameAr.Contains(input.Filter));
 
         var totalCount = await query.CountAsync();
 
@@ -128,12 +137,23 @@ public class EmployeeAssetsAppService : HCMv3AppServiceBase, IEmployeeAssetsAppS
             throw new UserFriendlyException(L("EndDateCannotBeEarlierThanStartDate"));
         }
 
-        var hasOverlap = await _repository.GetAll()
-            .AnyAsync(e => e.Id != entity.Id && e.AssetId == entity.AssetId
-                && e.StartDate.Date <= entity.EndDate.Date && e.EndDate.Date >= entity.StartDate.Date);
-        if (hasOverlap)
+        // Legacy names the record that is in the way (employee, asset and its period), so the user can see who
+        // holds the asset rather than being told only that something overlaps.
+        var overlapping = await _repository.GetAll()
+            .Include(e => e.Employee)
+            .Include(e => e.Asset)
+            .Where(e => e.Id != entity.Id && e.AssetId == entity.AssetId
+                && e.StartDate.Date <= entity.EndDate.Date && e.EndDate.Date >= entity.StartDate.Date)
+            .OrderBy(e => e.Id)
+            .FirstOrDefaultAsync();
+        if (overlapping != null)
         {
-            throw new UserFriendlyException(L("DuplicateRecordFound"));
+            throw new UserFriendlyException(L(
+                "EmployeeAssetPeriodOverlaps",
+                (overlapping.Employee?.Code + " " + overlapping.Employee?.FullNameEn).Trim(),
+                overlapping.Asset?.NameEn,
+                overlapping.StartDate.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture),
+                overlapping.EndDate.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)));
         }
     }
 
@@ -158,6 +178,7 @@ public class EmployeeAssetsAppService : HCMv3AppServiceBase, IEmployeeAssetsAppS
             EmployeeFullNameEn = entity.Employee?.FullNameEn,
             AssetId = entity.AssetId,
             AssetNameEn = entity.Asset?.NameEn,
+            AssetCode = entity.Asset?.Code,
             StartDate = entity.StartDate,
             EndDate = entity.EndDate,
             AssetDeductionMode = entity.AssetDeductionMode,

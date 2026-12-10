@@ -23,6 +23,44 @@
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
+                        @if (showsEmployee()) {
+                            <!-- All-employees list only: the employee's own Asset Invoices tab already says whose it is. -->
+                            <div class="row">
+                                <div class="col-md-12 mb-5">
+                                    <label class="form-label required" for="EmployeeAssetInvoice_EmployeeId">
+                                        {{ 'Employee' | localize }}
+                                    </label>
+                                    @if (choosesEmployee()) {
+                                        <p-select
+                                            inputId="EmployeeAssetInvoice_EmployeeId"
+                                            #employeeIdInput="ngModel"
+                                            name="EmployeeId"
+                                            styleClass="w-100"
+                                            [appendTo]="null"
+                                            [options]="employees()"
+                                            optionLabel="label"
+                                            optionValue="id"
+                                            [filter]="true"
+                                            filterBy="label"
+                                            [showClear]="true"
+                                            [virtualScroll]="true"
+                                            [virtualScrollItemSize]="38"
+                                            (onFilter)="onEmployeeFilter($event.filter)"
+                                            [ngModel]="record().employeeId"
+                                            (ngModelChange)="updateField('employeeId', $event)"
+                                            required />
+                                        <validation-messages [formCtrl]="employeeIdInput" />
+                                    } @else {
+                                        <input
+                                            id="EmployeeAssetInvoice_EmployeeId"
+                                            class="form-control"
+                                            type="text"
+                                            [value]="employeeLabel()"
+                                            disabled />
+                                    }
+                                </div>
+                            </div>
+                        }
                         <div class="row">
                             <div class="col-md-6 mb-5">
                                 <label class="form-label required" for="EmployeeAssetInvoice_AssetId">{{ 'AssetId' | localize }}</label>
@@ -76,7 +114,8 @@
                                     step="0.001"
                                     name="EmployeePlanAmount"
                                     [ngModel]="record().employeePlanAmount"
-                                    (ngModelChange)="updateNumberField('employeePlanAmount', $event)" />
+                                    [title]="l('CalculatedAutomatically')"
+                                    disabled />
                             </div>
                             <div class="col-md-4 mb-5">
                                 <label class="form-label" for="EmployeeAssetInvoice_DeductionAmount">{{ 'DeductionAmount' | localize }}</label>
@@ -87,7 +126,8 @@
                                     step="0.001"
                                     name="DeductionAmount"
                                     [ngModel]="record().deductionAmount"
-                                    (ngModelChange)="updateNumberField('deductionAmount', $event)" />
+                                    [title]="l('CalculatedAutomatically')"
+                                    disabled />
                             </div>
                         </div>
                         <div class="mb-5">

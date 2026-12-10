@@ -80,9 +80,9 @@
                                         {{ 'Status' | localize }}
                                         <p-sortIcon field="status" />
                                     </th>
-                                    <th style="min-width: 160px" pSortableColumn="assetAllocationStatus">
+                                    <!-- Calculated (who holds the asset today), so it cannot be sorted on the server. -->
+                                    <th style="min-width: 160px">
                                         {{ 'AssetAllocationStatus' | localize }}
-                                        <p-sortIcon field="assetAllocationStatus" />
                                     </th>
                                 </tr>
                             </ng-template>

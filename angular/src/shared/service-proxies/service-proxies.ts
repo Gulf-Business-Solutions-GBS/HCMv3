@@ -33330,6 +33330,62 @@ export class EmployeeAssetInvoicesServiceProxy {
      * @param body (optional) 
      * @return OK
      */
+    calculateAmounts(body?: CalculateEmployeeAssetInvoiceAmountsInput | undefined): Observable<EmployeeAssetInvoiceAmountsDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeAssetInvoices/CalculateAmounts";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processCalculateAmounts(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processCalculateAmounts(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<EmployeeAssetInvoiceAmountsDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<EmployeeAssetInvoiceAmountsDto>;
+        }));
+    }
+
+    protected processCalculateAmounts(response: HttpResponseBase): Observable<EmployeeAssetInvoiceAmountsDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = EmployeeAssetInvoiceAmountsDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
     createOrEdit(body?: CreateOrEditEmployeeAssetInvoiceDto | undefined): Observable<void> {
         let url_ = this.baseUrl + "/api/services/app/EmployeeAssetInvoices/CreateOrEdit";
         url_ = url_.replace(/[?&]$/, "");
@@ -183613,6 +183669,54 @@ export interface ICacheDto {
     name: string | undefined;
 }
 
+export class CalculateEmployeeAssetInvoiceAmountsInput implements ICalculateEmployeeAssetInvoiceAmountsInput {
+    employeeId!: number;
+    assetId!: number;
+    invoiceDate!: DateTime;
+    invoiceAmount!: number;
+
+    constructor(data?: ICalculateEmployeeAssetInvoiceAmountsInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.employeeId = _data["employeeId"];
+            this.assetId = _data["assetId"];
+            this.invoiceDate = _data["invoiceDate"] ? DateTime.fromISO(_data["invoiceDate"].toString()) : undefined as any;
+            this.invoiceAmount = _data["invoiceAmount"];
+        }
+    }
+
+    static fromJS(data: any): CalculateEmployeeAssetInvoiceAmountsInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new CalculateEmployeeAssetInvoiceAmountsInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["employeeId"] = this.employeeId;
+        data["assetId"] = this.assetId;
+        data["invoiceDate"] = this.invoiceDate ? this.invoiceDate.toString() : undefined as any;
+        data["invoiceAmount"] = this.invoiceAmount;
+        return data;
+    }
+}
+
+export interface ICalculateEmployeeAssetInvoiceAmountsInput {
+    employeeId: number;
+    assetId: number;
+    invoiceDate: DateTime;
+    invoiceAmount: number;
+}
+
 export class CalculateEmployeeTicketAmountInput implements ICalculateEmployeeTicketAmountInput {
     employeeId!: number;
     ticketTypeId!: number;
@@ -218183,6 +218287,7 @@ export class EmployeeAssetDto implements IEmployeeAssetDto {
     employeeFullNameEn!: string | undefined;
     assetId!: number;
     assetNameEn!: string | undefined;
+    assetCode!: string | undefined;
     startDate!: DateTime;
     endDate!: DateTime;
     assetDeductionMode!: AssetDeductionMode;
@@ -218205,6 +218310,7 @@ export class EmployeeAssetDto implements IEmployeeAssetDto {
             this.employeeFullNameEn = _data["employeeFullNameEn"];
             this.assetId = _data["assetId"];
             this.assetNameEn = _data["assetNameEn"];
+            this.assetCode = _data["assetCode"];
             this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
             this.endDate = _data["endDate"] ? DateTime.fromISO(_data["endDate"].toString()) : undefined as any;
             this.assetDeductionMode = _data["assetDeductionMode"];
@@ -218227,6 +218333,7 @@ export class EmployeeAssetDto implements IEmployeeAssetDto {
         data["employeeFullNameEn"] = this.employeeFullNameEn;
         data["assetId"] = this.assetId;
         data["assetNameEn"] = this.assetNameEn;
+        data["assetCode"] = this.assetCode;
         data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
         data["endDate"] = this.endDate ? this.endDate.toString() : undefined as any;
         data["assetDeductionMode"] = this.assetDeductionMode;
@@ -218242,10 +218349,51 @@ export interface IEmployeeAssetDto {
     employeeFullNameEn: string | undefined;
     assetId: number;
     assetNameEn: string | undefined;
+    assetCode: string | undefined;
     startDate: DateTime;
     endDate: DateTime;
     assetDeductionMode: AssetDeductionMode;
     comments: string | undefined;
+}
+
+export class EmployeeAssetInvoiceAmountsDto implements IEmployeeAssetInvoiceAmountsDto {
+    employeePlanAmount!: number;
+    deductionAmount!: number;
+
+    constructor(data?: IEmployeeAssetInvoiceAmountsDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.employeePlanAmount = _data["employeePlanAmount"];
+            this.deductionAmount = _data["deductionAmount"];
+        }
+    }
+
+    static fromJS(data: any): EmployeeAssetInvoiceAmountsDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new EmployeeAssetInvoiceAmountsDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["employeePlanAmount"] = this.employeePlanAmount;
+        data["deductionAmount"] = this.deductionAmount;
+        return data;
+    }
+}
+
+export interface IEmployeeAssetInvoiceAmountsDto {
+    employeePlanAmount: number;
+    deductionAmount: number;
 }
 
 export class EmployeeAssetInvoiceDto implements IEmployeeAssetInvoiceDto {
@@ -241747,6 +241895,7 @@ export class GetAllEmployeeAssetInvoicesInput implements IGetAllEmployeeAssetInv
     skipCount!: number;
     sorting!: string | undefined;
     employeeId!: number | undefined;
+    filter!: string | undefined;
 
     constructor(data?: IGetAllEmployeeAssetInvoicesInput) {
         if (data) {
@@ -241763,6 +241912,7 @@ export class GetAllEmployeeAssetInvoicesInput implements IGetAllEmployeeAssetInv
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
             this.employeeId = _data["employeeId"];
+            this.filter = _data["filter"];
         }
     }
 
@@ -241779,6 +241929,7 @@ export class GetAllEmployeeAssetInvoicesInput implements IGetAllEmployeeAssetInv
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
         data["employeeId"] = this.employeeId;
+        data["filter"] = this.filter;
         return data;
     }
 }
@@ -241788,6 +241939,7 @@ export interface IGetAllEmployeeAssetInvoicesInput {
     skipCount: number;
     sorting: string | undefined;
     employeeId: number | undefined;
+    filter: string | undefined;
 }
 
 export class GetAllEmployeeAssetsInput implements IGetAllEmployeeAssetsInput {
@@ -241795,6 +241947,7 @@ export class GetAllEmployeeAssetsInput implements IGetAllEmployeeAssetsInput {
     skipCount!: number;
     sorting!: string | undefined;
     employeeId!: number | undefined;
+    filter!: string | undefined;
 
     constructor(data?: IGetAllEmployeeAssetsInput) {
         if (data) {
@@ -241811,6 +241964,7 @@ export class GetAllEmployeeAssetsInput implements IGetAllEmployeeAssetsInput {
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
             this.employeeId = _data["employeeId"];
+            this.filter = _data["filter"];
         }
     }
 
@@ -241827,6 +241981,7 @@ export class GetAllEmployeeAssetsInput implements IGetAllEmployeeAssetsInput {
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
         data["employeeId"] = this.employeeId;
+        data["filter"] = this.filter;
         return data;
     }
 }
@@ -241836,6 +241991,7 @@ export interface IGetAllEmployeeAssetsInput {
     skipCount: number;
     sorting: string | undefined;
     employeeId: number | undefined;
+    filter: string | undefined;
 }
 
 export class GetAllEmployeeAssignedTasksInput implements IGetAllEmployeeAssignedTasksInput {

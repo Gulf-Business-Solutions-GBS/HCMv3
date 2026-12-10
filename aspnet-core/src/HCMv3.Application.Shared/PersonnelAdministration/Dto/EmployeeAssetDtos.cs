@@ -13,6 +13,7 @@ public class EmployeeAssetDto : EntityDto<int>
     public string EmployeeFullNameEn { get; set; }
     public int AssetId { get; set; }
     public string AssetNameEn { get; set; }
+    public string AssetCode { get; set; }
     public DateTime StartDate { get; set; }
     public DateTime EndDate { get; set; }
     public AssetDeductionMode AssetDeductionMode { get; set; }
@@ -59,6 +60,11 @@ public class GetEmployeeAssetForEditOutput
 public class GetAllEmployeeAssetsInput : PagedAndSortedResultRequestDto, IShouldNormalize
 {
     public int? EmployeeId { get; set; }
+
+    /// <summary>
+    /// Free text for the all-employees list: matches employee code or name, or the asset's code or name.
+    /// </summary>
+    public string Filter { get; set; }
 
     public void Normalize()
     {

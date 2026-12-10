@@ -3,7 +3,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using HCMv3.GeneralMasterInfo;
 using HCMv3.GridReports.MasterReport;
+using Abp.Timing;
 using HCMv3.GridReports.MasterReport.Dto;
+using HCMv3.PersonnelAdministration;
 using Shouldly;
 using Xunit;
 
@@ -102,5 +104,55 @@ public class AssetReportAppService_Tests : AppTestBase
         var result = await _appService.GetAssetReport(Input());
 
         result.Items.Single(i => i.NameEn == "AST-YEAR").Year.ShouldBe("2024");
+    }
+
+    [Fact]
+    public async Task Should_Calculate_Allocation_Status_From_Who_Holds_The_Asset_Today()
+    {
+        var held = CreateAsset("AST-HELD");
+        CreateAsset("AST-FREE");
+        UsingDbContext(context =>
+        {
+            var nationality = context.Nationalities.Add(new Nationality
+            {
+                TenantId = TenantId,
+                Code = Guid.NewGuid().ToString("N").Substring(0, 8),
+                NameEn = "N",
+                NameAr = "N"
+            }).Entity;
+            context.SaveChanges();
+
+            var employee = context.Set<Employee>().Add(new Employee
+            {
+                TenantId = TenantId,
+                Code = "ASTRPT1",
+                FirstNameEn = "F",
+                LastNameEn = "L",
+                FirstNameAr = "ف",
+                LastNameAr = "ل",
+                FullNameEn = "F L",
+                FullNameAr = "ف ل",
+                BirthDate = new DateTime(1990, 1, 1),
+                JoiningDate = new DateTime(2020, 1, 1),
+                ProbationEndDate = new DateTime(2020, 4, 1),
+                NationalityId = nationality.Id
+            }).Entity;
+            context.SaveChanges();
+
+            context.EmployeeAssets.Add(new EmployeeAsset
+            {
+                TenantId = TenantId,
+                EmployeeId = employee.Id,
+                AssetId = held.Id,
+                StartDate = Clock.Now.Date.AddDays(-10),
+                EndDate = Clock.Now.Date.AddDays(10)
+            });
+            context.SaveChanges();
+        });
+
+        var result = await _appService.GetAssetReport(Input());
+
+        result.Items.Single(i => i.NameEn == "AST-HELD").AssetAllocationStatus.ShouldBe("Occupied");
+        result.Items.Single(i => i.NameEn == "AST-FREE").AssetAllocationStatus.ShouldBe("Unoccupied");
     }
 }

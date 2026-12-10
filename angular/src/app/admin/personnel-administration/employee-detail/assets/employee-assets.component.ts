@@ -1,6 +1,7 @@
 import { Component, effect, inject, input, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
+    AssetDeductionMode,
     EmployeeAssetDto,
     EmployeeAssetsServiceProxy,
     GetAllEmployeeAssetsInput,
@@ -68,6 +69,7 @@ export class EmployeeAssetsComponent extends AppComponentBase {
             .getAll(
                 new GetAllEmployeeAssetsInput({
                     employeeId: this.employeeId(),
+                    filter: undefined,
                     sorting: this.primengTableHelper.getSorting(this.dataTable()),
                     maxResultCount: this.primengTableHelper.getMaxResultCount(this.paginator(), event),
                     skipCount: this.primengTableHelper.getSkipCount(this.paginator(), event),
@@ -91,6 +93,11 @@ export class EmployeeAssetsComponent extends AppComponentBase {
 
     createRecord(): void {
         this.createOrEditModal()?.show(this.employeeId());
+    }
+
+    /** The deduction mode's name, as the form's dropdown shows it. */
+    deductionModeLabel(mode: AssetDeductionMode): string {
+        return this.l(AssetDeductionMode[mode] ?? '');
     }
 
     showMenu(event: Event, record: EmployeeAssetDto, menu: any): void {

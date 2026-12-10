@@ -11,7 +11,9 @@ using HCMv3.Authorization;
 using HCMv3.Dto;
 using HCMv3.GeneralMasterInfo;
 using HCMv3.GridReports.Exporting;
+using Abp.Timing;
 using HCMv3.GridReports.MasterReport.Dto;
+using HCMv3.PersonnelAdministration;
 using HCMv3.SystemSecurity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -30,10 +32,14 @@ namespace HCMv3.GridReports.MasterReport;
 public class AssetReportAppService : GridReportAppServiceBase, IAssetReportAppService
 {
     private readonly IRepository<Asset> _assetRepository;
+    private readonly IRepository<EmployeeAsset> _employeeAssetRepository;
 
-    public AssetReportAppService(IRepository<Asset> assetRepository)
+    public AssetReportAppService(
+        IRepository<Asset> assetRepository,
+        IRepository<EmployeeAsset> employeeAssetRepository)
     {
         _assetRepository = assetRepository;
+        _employeeAssetRepository = employeeAssetRepository;
     }
 
     protected override string LegacyScreenName => "uscRptAsset";
@@ -84,6 +90,13 @@ public class AssetReportAppService : GridReportAppServiceBase, IAssetReportAppSe
         var assetTypeCode = input.AssetTypeCode;
         var assetStatus = input.AssetStatus;
 
+        // Legacy Asset.AssetAllocationStatus is calculated, not stored: Occupied when an employee holds the
+        // asset today.
+        var today = Clock.Now.Date;
+        var employeeAssets = _employeeAssetRepository.GetAll();
+        var occupied = AssetAllocationStatus.Occupied.ToString();
+        var unoccupied = AssetAllocationStatus.Unoccupied.ToString();
+
         var query = _assetRepository.GetAll()
             .WhereIf(assetStatus.HasValue, a => a.Status == assetStatus.Value)
             .WhereIf(!assetTypeCode.IsNullOrWhiteSpace(), a => a.AssetType.Code == assetTypeCode);
@@ -96,7 +109,8 @@ public class AssetReportAppService : GridReportAppServiceBase, IAssetReportAppSe
             NameAr = a.NameAr,
             AssetType = a.AssetType == null ? "" : (useArabicNames ? a.AssetType.NameAr : a.AssetType.NameEn),
             Status = a.Status.ToString(),
-            AssetAllocationStatus = a.AssetAllocationStatus.ToString(),
+            AssetAllocationStatus = employeeAssets.Any(e =>
+                e.AssetId == a.Id && e.StartDate <= today && e.EndDate >= today) ? occupied : unoccupied,
             Brand = a.Brand,
             Model = a.Model,
             Year = a.Year.ToString(),

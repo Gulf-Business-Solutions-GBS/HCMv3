@@ -72,6 +72,7 @@ export class EmployeeAssetInvoicesComponent extends AppComponentBase {
             .getAll(
                 new GetAllEmployeeAssetInvoicesInput({
                     employeeId: this.employeeId(),
+                    filter: undefined,
                     sorting: this.primengTableHelper.getSorting(this.dataTable()),
                     maxResultCount: this.primengTableHelper.getMaxResultCount(this.paginator(), event),
                     skipCount: this.primengTableHelper.getSkipCount(this.paginator(), event),
