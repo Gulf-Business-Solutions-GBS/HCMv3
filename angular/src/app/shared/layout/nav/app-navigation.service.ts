@@ -2321,6 +2321,14 @@ export class AppNavigationService {
                         'flaticon-calendar',
                         '/app/admin/employee-absences'
                     ),
+                    // Every employee's time policy assignments (legacy Personnel Administration > "Time Policy"); also
+                    // on each employee's Time Policy tab.
+                    new AppMenuItem(
+                        'EmployeeTimePolicies',
+                        'Pages.TimeManagement.EmployeeTimePolicies',
+                        'flaticon-clock-2',
+                        '/app/admin/employee-time-policies'
+                    ),
                     // Every employee's leave quotas (legacy Transactions > Payroll Management > "Leave Quota"); also
                     // on each employee's Leave Quota tab.
                     new AppMenuItem(

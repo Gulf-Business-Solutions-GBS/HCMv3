@@ -233,6 +233,37 @@ public class TimeEngineService_MonthlyAdjustments_Tests
     }
 
     [Fact]
+    public async Task Tolerance_Should_Use_The_First_Assigned_Policy_When_The_Policy_Changes_Mid_Month()
+    {
+        // Legacy takes the first qualifying policy in ASSIGNMENT order. The earlier assignment (policy 207,
+        // allowance 60) must win over the later one (policy 203, allowance 30) even though 203 has the
+        // lower id and so comes first in policy-table order.
+        _harness.Add(new TimePolicy
+        {
+            TenantId = 1, NameEn = "Later", NameAr = "Later",
+            MonthlyToleranceType = MonthlyToleranceType.CalcMonthlyTolearnceOnDed, MonthlyAfterTolerance = 30
+        }, 203);
+        _harness.Add(new TimePolicy
+        {
+            TenantId = 1, NameEn = "Earlier", NameAr = "Earlier",
+            MonthlyToleranceType = MonthlyToleranceType.CalcMonthlyTolearnceOnDed, MonthlyAfterTolerance = 60
+        }, 207);
+
+        Register(3, deductionLateIn: 50);
+        Register(20, deductionLateIn: 30);
+
+        var earlier = EmployeePolicy(MonthStart, new DateTime(2024, 6, 15));
+        earlier.TimePolicyId = 207;
+        var later = EmployeePolicy(new DateTime(2024, 6, 16), MonthEnd);
+        later.TimePolicyId = 203;
+
+        await RunToleranceAsync(EmployeeContext(new[] { earlier, later }));
+
+        // 80 - 60 = 20 (the later policy would have given 80 - 30 = 50).
+        _harness.Store<TimeRegister>().Sum(r => r.DedAfterMonthlyTol).ShouldBe(20);
+    }
+
+    [Fact]
     public async Task Tolerance_Should_Reuse_The_Row_That_Already_Carries_The_Largest_Deduction()
     {
         // Legacy picks OrderByDescending(DedAfterMonthlyTol).FirstOrDefault(), which on a re-run means the

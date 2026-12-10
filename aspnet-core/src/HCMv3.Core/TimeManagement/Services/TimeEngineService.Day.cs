@@ -312,9 +312,19 @@ public partial class TimeEngineService
             .Select(r => r.TimePolicyId)
             .ToList();
 
-        return policyIds.Any()
-            ? _timePolicyRepository.GetAll().Where(r => policyIds.Contains(r.Id)).ToList()
-            : new List<TimePolicy>();
+        if (!policyIds.Any())
+        {
+            return new List<TimePolicy>();
+        }
+
+        // Returned in ASSIGNMENT order, as legacy's empTimePolicyList did, so that "first" means the same
+        // assignment on both sides should two ever cover the same day.
+        var policies = _timePolicyRepository.GetAll().Where(r => policyIds.Contains(r.Id)).ToList();
+
+        return policyIds
+            .Select(id => policies.FirstOrDefault(p => p.Id == id))
+            .Where(p => p != null)
+            .ToList();
     }
 
     #endregion

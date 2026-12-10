@@ -2512,6 +2512,8 @@
     <text name="Holiday">Holiday</text>
     <text name="HolidayPeriod">Holiday Period</text>
     <text name="TimePolicy">Time Policy</text>
+    <text name="CopyTimePolicy">Copy Time Policy</text>
+    <text name="EmployeeTimePolicyInUseCannotDelete">This time policy assignment cannot be deleted because a time register or salary register already exists for the employee within its dates.</text>
     <text name="HolidayPeriodDeleteWarningMessage">Are you sure you want to delete this holiday period?</text>
     <text name="AllHolidays">All Holidays</text>
     <text name="Timing">Timing</text>
@@ -7949,6 +7951,12 @@
     <text name="NotificationDefinition_Separation">Employee separation</text>
     <text name="NotificationDefinition_AnnualLeaveMaxLimit">Annual leave balance over the limit</text>
     <text name="NotificationDefinition_News">News and announcements</text>
+    <text name="NotificationDefinition_MissedPunchIn">Missed punch in</text>
+    <text name="NotificationDefinition_MissedPunchOut">Missed punch out</text>
+    <text name="MissedPunchNotDone">Not Done</text>
+    <text name="MissedPunchInNotificationMessage">{0} {1} has not punched in. Shift {2} - {3}.</text>
+    <text name="MissedPunchOutNotificationMessage">{0} {1} has not punched out. Shift {2} - {3}, punch in: {4}.</text>
+    <text name="BackgroundTask_MissedPunchNotificationWorker">Missed punch in / punch out notifications</text>
     <text name="NotificationDefinition_Rule_EmployeeDocument">Notification rules: employee documents</text>
     <text name="NotificationDefinition_Rule_CompanyDocument">Notification rules: company documents</text>
     <text name="NotificationDefinition_Rule_Leave">Notification rules: leave</text>

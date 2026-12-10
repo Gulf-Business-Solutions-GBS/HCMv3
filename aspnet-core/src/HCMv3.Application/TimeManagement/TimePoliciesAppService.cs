@@ -80,6 +80,30 @@ public class TimePoliciesAppService : HCMv3AppServiceBase, ITimePoliciesAppServi
         await _timePolicyRepository.DeleteAsync(input.Id);
     }
 
+    /// <summary>
+    /// Legacy <c>ObjectCopyController.pwsaCopyTimePolicy_Execute</c> parity: a new policy with the given
+    /// names and every setting of the source. The code is generated; the names must be unused.
+    /// </summary>
+    [AbpAuthorize(AppPermissions.Pages_TimeManagement_TimePolicies_Create)]
+    public async Task Copy(CopyTimePolicyInput input)
+    {
+        var source = await _timePolicyRepository.GetAsync(input.TimePolicyId);
+
+        var copy = ToCreateOrEditDto(source);
+        copy.Id = null;
+        copy.Code = null;
+        copy.NameEn = input.NameEn.Trim();
+        copy.NameAr = input.NameAr.IsNullOrWhiteSpace() ? copy.NameEn : input.NameAr.Trim();
+
+        var entity = MapToEntity(copy, new TimePolicy());
+        entity.TenantId = AbpSession.TenantId ?? 0;
+
+        await AssignCodeIfEmptyAsync(entity);
+        await ValidateUniquenessAsync(entity);
+
+        await _timePolicyRepository.InsertAsync(entity);
+    }
+
     [AbpAuthorize(AppPermissions.Pages_TimeManagement_TimePolicies_Create)]
     protected virtual async Task CreateAsync(CreateOrEditTimePolicyDto input)
     {

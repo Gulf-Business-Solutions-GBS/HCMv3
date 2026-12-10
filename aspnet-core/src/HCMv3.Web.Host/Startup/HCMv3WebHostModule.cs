@@ -134,6 +134,11 @@ public class HCMv3WebHostModule : AbpModule
         // tenant unless ManageTimeSettings.EnableTimeAttIntegrationAPI is on.
         workManager.Add(IocManager.Resolve<TimeAttendanceApiSyncBackgroundWorker>());
 
+        // The 5-minute missed punch-in / punch-out notices of the Time Policy "Notification" settings (legacy
+        // Hangfire jobs SendMissedPunchInEmail / SendMissedPunchOutEmail); a no-op per tenant unless a Time
+        // Policy has a notification switched on and the matching Notification Config exists.
+        workManager.Add(IocManager.Resolve<MissedPunchNotificationWorker>());
+
         // The access-control database transfer, middle-tier dump and MySQL import (legacy Hangfire jobs); each is
         // a no-op per tenant unless its ManageTimeSettings flag is on and the Integration Center holds the
         // connection string.

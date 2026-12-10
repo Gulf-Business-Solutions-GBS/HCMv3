@@ -206,6 +206,13 @@ public abstract class PunchResolutionStrategyBase : HCMv3DomainServiceBase, IPun
         var policy = Policy(context);
         var limit = policy?.BreakOutLimit ?? 0;
 
+        // A duty with no break shift leaves BreakStartTime unset. Legacy's unset value (1800-01-01) gave a
+        // window that matched no punch; default(DateTime) cannot go below itself and would throw instead.
+        if (timeRegister.BreakStartTime == NoPunch)
+        {
+            return NoPunch;
+        }
+
         var windowStart = timeRegister.BreakStartTime.AddMinutes(-limit);
         var windowEnd = timeRegister.BreakStartTime.AddMinutes(limit);
 
@@ -224,6 +231,12 @@ public abstract class PunchResolutionStrategyBase : HCMv3DomainServiceBase, IPun
         var timeRegister = context.TimeRegister;
         var policy = Policy(context);
         var limit = policy?.BreakInLimit ?? 0;
+
+        // See ResolveBreakOutFromPolicyWindow: no break shift means no break punch, as in legacy.
+        if (timeRegister.BreakEndTime == NoPunch)
+        {
+            return NoPunch;
+        }
 
         var windowStart = timeRegister.BreakEndTime.AddMinutes(-limit);
         var windowEnd = timeRegister.BreakEndTime.AddMinutes(limit);

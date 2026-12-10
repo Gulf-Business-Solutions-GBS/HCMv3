@@ -1,8 +1,12 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Abp.Application.Services.Dto;
+using Abp.Domain.Repositories;
 using Abp.UI;
+using HCMv3.PayrollManagement;
+using NSubstitute;
 using HCMv3.PersonnelAdministration;
 using HCMv3.TimeManagement;
 using HCMv3.TimeManagement.Dto;
@@ -16,8 +20,18 @@ public class EmployeeTimePoliciesAppService_Tests : TimeManagementAppServiceTest
 {
     private EmployeeTimePoliciesAppService CreateAppService()
     {
-        return CreateService(() => new EmployeeTimePoliciesAppService(FakeRepository.For<EmployeeTimePolicy>(Context)));
+        // SalaryRegister has no table in the standalone test context, so its repository is list-backed; the
+        // service's default NullAsyncQueryableExecuter runs both kinds of query.
+        var salaryRegisterRepository = Substitute.For<IRepository<SalaryRegister>>();
+        salaryRegisterRepository.GetAll().Returns(_ => _salaryRegisters.AsQueryable());
+
+        return CreateService(() => new EmployeeTimePoliciesAppService(
+            FakeRepository.For<EmployeeTimePolicy>(Context),
+            FakeRepository.For<TimeRegister>(Context),
+            salaryRegisterRepository));
     }
+
+    private readonly List<SalaryRegister> _salaryRegisters = new();
 
     private int CreateNationality()
     {
@@ -166,5 +180,87 @@ public class EmployeeTimePoliciesAppService_Tests : TimeManagementAppServiceTest
 
         var remaining = Context.EmployeeTimePolicies.Single(e => e.EmployeeId == employeeId);
         remaining.EndDate.ShouldBe(new DateTime(9999, 12, 31));
+    }
+
+    private async Task<int> CreateAssignmentAsync(EmployeeTimePoliciesAppService service, int employeeId, DateTime startDate)
+    {
+        await service.CreateOrEdit(new CreateOrEditEmployeeTimePolicyDto
+        {
+            EmployeeId = employeeId,
+            TimePolicyId = CreateTimePolicy("TP" + Guid.NewGuid().ToString("N").Substring(0, 6)),
+            StartDate = startDate
+        });
+
+        return Context.EmployeeTimePolicies.Single(e => e.EmployeeId == employeeId && e.StartDate == startDate).Id;
+    }
+
+    [Fact]
+    public async Task Should_Not_Delete_When_TimeRegister_Exists_In_Window()
+    {
+        var employeeId = CreateEmployee("Tim");
+        var service = CreateAppService();
+        var id = await CreateAssignmentAsync(service, employeeId, new DateTime(2026, 1, 1));
+
+        Context.TimeRegisters.Add(new TimeRegister
+        {
+            TenantId = AbpSession.TenantId ?? 1,
+            EmployeeId = employeeId,
+            DayDate = new DateTime(2026, 3, 10)
+        });
+        Context.SaveChanges();
+
+        await Should.ThrowAsync<UserFriendlyException>(async () => await service.Delete(new EntityDto(id)));
+
+        Context.EmployeeTimePolicies.Count(e => e.Id == id).ShouldBe(1);
+    }
+
+    [Fact]
+    public async Task Should_Not_Delete_When_SalaryRegister_Exists_In_Window()
+    {
+        var employeeId = CreateEmployee("Sal");
+        var service = CreateAppService();
+        var id = await CreateAssignmentAsync(service, employeeId, new DateTime(2026, 1, 1));
+
+        _salaryRegisters.Add(new SalaryRegister { EmployeeId = employeeId, ForPeriod = new DateTime(2026, 2, 1) });
+
+        await Should.ThrowAsync<UserFriendlyException>(async () => await service.Delete(new EntityDto(id)));
+    }
+
+    [Fact]
+    public async Task Should_Delete_When_Registers_Are_Outside_Window_Or_For_Another_Employee()
+    {
+        var employeeId = CreateEmployee("Out");
+        var otherEmployeeId = CreateEmployee("Other");
+        var service = CreateAppService();
+        var id = await CreateAssignmentAsync(service, employeeId, new DateTime(2026, 1, 1));
+
+        Context.TimeRegisters.Add(new TimeRegister
+        {
+            TenantId = AbpSession.TenantId ?? 1,
+            EmployeeId = employeeId,
+            DayDate = new DateTime(2025, 12, 31)
+        });
+        Context.SaveChanges();
+        _salaryRegisters.Add(new SalaryRegister { EmployeeId = otherEmployeeId, ForPeriod = new DateTime(2026, 2, 1) });
+
+        await service.Delete(new EntityDto(id));
+
+        Context.EmployeeTimePolicies.Count(e => e.Id == id).ShouldBe(0);
+    }
+
+    [Fact]
+    public async Task Should_Filter_All_Employees_List_By_Employee_Name()
+    {
+        var john = CreateEmployee("Johnathan");
+        var mary = CreateEmployee("Mary");
+        var service = CreateAppService();
+        await CreateAssignmentAsync(service, john, new DateTime(2026, 1, 1));
+        await CreateAssignmentAsync(service, mary, new DateTime(2026, 1, 1));
+
+        var result = await service.GetAll(new GetAllEmployeeTimePoliciesInput { Filter = "Johna" });
+
+        result.TotalCount.ShouldBe(1);
+        result.Items[0].EmployeeId.ShouldBe(john);
+        result.Items[0].EmployeeFullNameEn.ShouldBe("Johnathan");
     }
 }

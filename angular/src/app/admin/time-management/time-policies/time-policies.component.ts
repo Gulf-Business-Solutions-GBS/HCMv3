@@ -104,6 +104,14 @@ export class TimePoliciesComponent extends AppComponentBase implements OnInit {
             });
         }
 
+        if (this.permission.isGranted('Pages.TimeManagement.TimePolicies.Create')) {
+            items.push({
+                label: this.l('CopyTimePolicy'),
+                icon: 'pi pi-copy',
+                command: () => this.createOrEditModal().showCopy(record.id, record.nameEn),
+            });
+        }
+
         if (this.permission.isGranted('Pages.TimeManagement.TimePolicies.Delete')) {
             items.push({
                 label: this.l('Delete'),

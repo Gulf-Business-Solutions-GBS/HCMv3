@@ -217,6 +217,14 @@ public partial class TimeEngineService
 
         #region << MonthlyToleranceDeduction && AnnualLeaveAdjust Logic >>
 
+        // Legacy commits the day loop before this pass (Program.cs: CommitChanges on the last day). The monthly
+        // tolerance total is read back from the database, so days that were UPDATED (a re-run) must be saved
+        // first or the pass would total the previous run's deductions.
+        if (UnitOfWorkManager?.Current != null)
+        {
+            await UnitOfWorkManager.Current.SaveChangesAsync();
+        }
+
         // Legacy walks the ORIGINAL run window (f_timeStartDate/f_timeEndDate) month by month, not the
         // employee-narrowed one. Preserved.
         var monthCursor = runStartDate;

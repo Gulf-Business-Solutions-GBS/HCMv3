@@ -942,4 +942,36 @@ public class PunchResolutionStrategies_Tests : TimeManagementAppServiceTestBase
     }
 
     #endregion
+
+    #region << Break limits on a duty with no break shift >>
+
+    /// <summary>
+    /// A duty with no break shift leaves BreakStartTime / BreakEndTime unset. With a non-zero break limit the
+    /// window arithmetic used to throw (below DateTime.MinValue) and fail the whole day; legacy returns
+    /// "no punch".
+    /// </summary>
+    [Theory]
+    [InlineData(TimeMgmtStatus.ActualTime)]
+    [InlineData(TimeMgmtStatus.FlexiTime)]
+    public async Task Break_Punches_Should_Be_Empty_When_The_Duty_Has_No_Break_Shift(TimeMgmtStatus status)
+    {
+        IPunchResolutionStrategy strategy = status == TimeMgmtStatus.FlexiTime
+            ? new FlexiTimePunchResolutionStrategy()
+            : new ActualTimePunchResolutionStrategy();
+
+        var context = BuildContext(
+            policy: BuildPolicy(status: status),
+            punches: new List<TimePunchEvent>
+            {
+                Punch(ClockInId, Day.AddHours(8)),
+                Punch(ClockOutId, Day.AddHours(16))
+            });
+        context.TimeRegister.BreakStartTime = default;
+        context.TimeRegister.BreakEndTime = default;
+
+        (await strategy.GetBreakOutAsync(context)).ShouldBe(default(DateTime));
+        (await strategy.GetBreakInAsync(context)).ShouldBe(default(DateTime));
+    }
+
+    #endregion
 }

@@ -27,6 +27,10 @@ public static class HcmNotificationNames
     public const string AnnualLeaveMaxLimit = Prefix + "AnnualLeaveMaxLimit";
     public const string News = Prefix + "News";
 
+    // The Time Policy "Notification" settings (legacy SendMissedPunchInEmail / SendMissedPunchOutEmail).
+    public const string MissedPunchIn = Prefix + "MissedPunchIn";
+    public const string MissedPunchOut = Prefix + "MissedPunchOut";
+
     /// <summary>
     /// The definition a Notification Master rule on <paramref name="sourceCode"/> publishes under. One per
     /// SOURCE rather than per rule: rules are tenant data and come and go, while a definition is code, and a
@@ -46,7 +50,9 @@ public static class HcmNotificationNames
         ProbationEnd,
         Separation,
         AnnualLeaveMaxLimit,
-        News
+        News,
+        MissedPunchIn,
+        MissedPunchOut
     };
 
     /// <summary>Every HCM definition: the fixed ones followed by one per rule source.</summary>

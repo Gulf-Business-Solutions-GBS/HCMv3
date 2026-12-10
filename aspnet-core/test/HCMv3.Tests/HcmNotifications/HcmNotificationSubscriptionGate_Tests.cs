@@ -49,8 +49,8 @@ public class HcmNotificationSubscriptionGate_Tests : HcmNotificationTestBase
     [Fact]
     public void Should_Name_Twelve_Definitions_Six_Fixed_And_One_Per_Source()
     {
-        HcmNotificationNames.All.Count.ShouldBe(12);
-        HcmNotificationNames.All.Distinct().Count().ShouldBe(12);
+        HcmNotificationNames.All.Count.ShouldBe(14);
+        HcmNotificationNames.All.Distinct().Count().ShouldBe(14);
         HcmNotificationNames.DisplayNameKey(HcmNotificationNames.ForRuleSource(NotificationRuleSourceCodes.Loan))
             .ShouldBe("NotificationDefinition_Rule_Loan");
     }

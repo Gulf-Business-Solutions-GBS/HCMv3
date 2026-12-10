@@ -2483,6 +2483,8 @@
     <text name="Holiday">العطلة</text>
     <text name="HolidayPeriod">فترة العطلة</text>
     <text name="TimePolicy">سياسة الوقت</text>
+    <text name="CopyTimePolicy">نسخ سياسة الوقت</text>
+    <text name="EmployeeTimePolicyInUseCannotDelete">لا يمكن حذف تعيين سياسة الوقت لوجود سجل وقت أو سجل رواتب للموظف ضمن تواريخه.</text>
     <text name="HolidayPeriodDeleteWarningMessage">هل أنت متأكد من حذف فترة العطلة هذه؟</text>
     <text name="AllHolidays">جميع العطلات</text>
     <text name="Timing">التوقيت</text>
@@ -7784,6 +7786,12 @@
     <text name="NotificationDefinition_Separation">إنهاء خدمة الموظف</text>
     <text name="NotificationDefinition_AnnualLeaveMaxLimit">تجاوز رصيد الإجازة السنوية الحد المسموح</text>
     <text name="NotificationDefinition_News">الأخبار والإعلانات</text>
+    <text name="NotificationDefinition_MissedPunchIn">عدم تسجيل الحضور</text>
+    <text name="NotificationDefinition_MissedPunchOut">عدم تسجيل الانصراف</text>
+    <text name="MissedPunchNotDone">لم يتم</text>
+    <text name="MissedPunchInNotificationMessage">{0} {1} لم يسجل الحضور. الوردية {2} - {3}.</text>
+    <text name="MissedPunchOutNotificationMessage">{0} {1} لم يسجل الانصراف. الوردية {2} - {3}، تسجيل الحضور: {4}.</text>
+    <text name="BackgroundTask_MissedPunchNotificationWorker">إشعارات عدم تسجيل الحضور / الانصراف</text>
     <text name="NotificationDefinition_Rule_EmployeeDocument">قواعد الإشعارات: مستندات الموظفين</text>
     <text name="NotificationDefinition_Rule_CompanyDocument">قواعد الإشعارات: مستندات الشركة</text>
     <text name="NotificationDefinition_Rule_Leave">قواعد الإشعارات: الإجازات</text>

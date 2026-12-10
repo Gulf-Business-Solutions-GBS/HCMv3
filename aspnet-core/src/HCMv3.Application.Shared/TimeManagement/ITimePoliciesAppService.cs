@@ -14,4 +14,6 @@ public interface ITimePoliciesAppService : IApplicationService
     Task CreateOrEdit(CreateOrEditTimePolicyDto input);
 
     Task Delete(EntityDto input);
+
+    Task Copy(CopyTimePolicyInput input);
 }

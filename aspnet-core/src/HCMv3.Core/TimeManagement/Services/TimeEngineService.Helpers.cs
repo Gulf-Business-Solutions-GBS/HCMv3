@@ -946,10 +946,16 @@ public partial class TimeEngineService
             return;
         }
 
-        var timePolicy = _timePolicyRepository.GetAll()
+        // Legacy takes the first qualifying policy in ASSIGNMENT order (empTimePolicyList), not in policy
+        // table order: when the employee changes policy mid-month, the earlier-loaded assignment wins.
+        var qualifyingPolicies = _timePolicyRepository.GetAll()
             .Where(r => candidatePolicyIds.Contains(r.Id)
                         && r.MonthlyToleranceType != MonthlyToleranceType.NotSelected)
-            .FirstOrDefault();
+            .ToList();
+
+        var timePolicy = candidatePolicyIds
+            .Select(id => qualifyingPolicies.FirstOrDefault(p => p.Id == id))
+            .FirstOrDefault(p => p != null);
 
         if (timePolicy == null)
         {

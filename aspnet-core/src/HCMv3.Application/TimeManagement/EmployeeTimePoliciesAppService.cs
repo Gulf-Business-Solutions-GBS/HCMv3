@@ -5,8 +5,10 @@ using System.Threading.Tasks;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Domain.Repositories;
+using Abp.Linq;
 using Abp.Linq.Extensions;
 using Abp.UI;
+using HCMv3.PayrollManagement;
 using HCMv3.PayrollManagement.PayrollLock;
 using HCMv3.Authorization;
 using HCMv3.TimeManagement.Dto;
@@ -29,10 +31,23 @@ public class EmployeeTimePoliciesAppService : HCMv3AppServiceBase, IEmployeeTime
     private static readonly DateTime InfiniteEndDate = new DateTime(9999, 12, 31);
 
     private readonly IRepository<EmployeeTimePolicy> _repository;
+    private readonly IRepository<TimeRegister> _timeRegisterRepository;
+    private readonly IRepository<SalaryRegister> _salaryRegisterRepository;
 
-    public EmployeeTimePoliciesAppService(IRepository<EmployeeTimePolicy> repository)
+    /// <summary>
+    /// Property-injected (EF Core implementation at runtime) so the delete guard's existence checks run
+    /// against whatever query provider the repositories expose.
+    /// </summary>
+    public IAsyncQueryableExecuter AsyncQueryableExecuter { get; set; } = NullAsyncQueryableExecuter.Instance;
+
+    public EmployeeTimePoliciesAppService(
+        IRepository<EmployeeTimePolicy> repository,
+        IRepository<TimeRegister> timeRegisterRepository,
+        IRepository<SalaryRegister> salaryRegisterRepository)
     {
         _repository = repository;
+        _timeRegisterRepository = timeRegisterRepository;
+        _salaryRegisterRepository = salaryRegisterRepository;
     }
 
     [HttpPost]
@@ -43,7 +58,13 @@ public class EmployeeTimePoliciesAppService : HCMv3AppServiceBase, IEmployeeTime
         var query = _repository.GetAll()
             .Include(e => e.Employee)
             .Include(e => e.TimePolicy)
-            .WhereIf(input.EmployeeId.HasValue, e => e.EmployeeId == input.EmployeeId.Value);
+            .WhereIf(input.EmployeeId.HasValue, e => e.EmployeeId == input.EmployeeId.Value)
+            .WhereIf(!string.IsNullOrWhiteSpace(input.Filter), e =>
+                e.Employee.Code.Contains(input.Filter) ||
+                e.Employee.FullNameEn.Contains(input.Filter) ||
+                e.Employee.FullNameAr.Contains(input.Filter) ||
+                e.TimePolicy.NameEn.Contains(input.Filter) ||
+                e.TimePolicy.NameAr.Contains(input.Filter));
 
         var totalCount = await query.CountAsync();
 
@@ -124,10 +145,34 @@ public class EmployeeTimePoliciesAppService : HCMv3AppServiceBase, IEmployeeTime
         var entity = await _repository.GetAsync(input.Id);
         var employeeId = entity.EmployeeId;
 
+        await EnsureNotUsedAsync(entity);
+
         await _repository.DeleteAsync(entity.Id);
         await FlushAsync();
 
         await SetEndDatesAsync(employeeId);
+    }
+
+    /// <summary>
+    /// Legacy <c>OnDeleting</c> parity: a record cannot be deleted once a salary register (by ForPeriod) or
+    /// a time register (by DayDate) exists for the employee inside the record's StartDate..EndDate window.
+    /// </summary>
+    private async Task EnsureNotUsedAsync(EmployeeTimePolicy entity)
+    {
+        var hasTimeRegister = await AsyncQueryableExecuter.AnyAsync(
+            _timeRegisterRepository.GetAll().Where(r => r.EmployeeId == entity.EmployeeId
+                                                        && r.DayDate >= entity.StartDate
+                                                        && r.DayDate <= entity.EndDate));
+
+        var hasSalaryRegister = hasTimeRegister || await AsyncQueryableExecuter.AnyAsync(
+            _salaryRegisterRepository.GetAll().Where(r => r.EmployeeId == entity.EmployeeId
+                                                          && r.ForPeriod >= entity.StartDate
+                                                          && r.ForPeriod <= entity.EndDate));
+
+        if (hasSalaryRegister)
+        {
+            throw new UserFriendlyException(L("EmployeeTimePolicyInUseCannotDelete"));
+        }
     }
 
     /// <summary>

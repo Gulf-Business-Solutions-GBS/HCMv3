@@ -22,8 +22,34 @@
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
+                        <!-- Field order follows the legacy (LHRMS) EmployeeTimePolicy detail view: Employee, Time Policy's
+                             Effective Date. The employee is only shown when opened from the all-employees list. -->
+                        @if (showsEmployee()) {
+                            <div class="mb-5">
+                                <label class="form-label required" for="EmployeeTimePolicy_EmployeeId">{{ 'Employee' | localize }}</label>
+                                <p-select
+                                    inputId="EmployeeTimePolicy_EmployeeId"
+                                    #employeeIdInput="ngModel"
+                                    name="EmployeeId"
+                                    styleClass="w-100"
+                                    [appendTo]="null"
+                                    [options]="employeeOptions()"
+                                    optionLabel="label"
+                                    optionValue="id"
+                                    [filter]="true"
+                                    filterBy="label"
+                                    [virtualScroll]="true"
+                                    [virtualScrollItemSize]="38"
+                                    [disabled]="!isNew()"
+                                    (onFilter)="onEmployeeFilter($event.filter)"
+                                    [ngModel]="record().employeeId"
+                                    (ngModelChange)="updateField('employeeId', $event)"
+                                    required />
+                                <validation-messages [formCtrl]="employeeIdInput" />
+                            </div>
+                        }
                         <div class="mb-5">
-                            <label class="form-label required" for="EmployeeTimePolicy_StartDate">{{ 'StartDate' | localize }}</label>
+                            <label class="form-label required" for="EmployeeTimePolicy_StartDate">{{ 'EffectiveDate' | localize }}</label>
                             <input
                                 id="EmployeeTimePolicy_StartDate"
                                 #startDateInput="ngModel"
