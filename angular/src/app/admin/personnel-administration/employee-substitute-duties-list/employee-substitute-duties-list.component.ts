@@ -58,7 +58,10 @@ export class EmployeeSubstituteDutiesListComponent extends AppComponentBase impl
     getRecords(event?: LazyLoadEvent): void {
         if (this.primengTableHelper.shouldResetPaging(event)) {
             this.paginator().changePage(0);
-            return;
+            // With no rows the paginator has no page to change to and fires nothing: load here instead.
+            if (this.primengTableHelper.records() && this.primengTableHelper.records().length > 0) {
+                return;
+            }
         }
 
         this.primengTableHelper.showLoadingIndicator();
