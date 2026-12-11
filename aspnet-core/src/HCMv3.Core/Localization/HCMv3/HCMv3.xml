@@ -7156,6 +7156,10 @@
     <text name="StartDateCannotBeNull">Start Date cannot be null.</text>
     <text name="EndDateCannotBeNull">End Date cannot be null.</text>
     <text name="EmployeeOnHoldList">Employee On-Hold</text>
+    <text name="NonPayrollTransactionList">NonPayroll Transaction</text>
+    <text name="Lock">Lock</text>
+    <text name="NonPayrollSelectAtLeastOne">Select at least one transaction.</text>
+    <text name="NonPayrollLockNotAllowed">You are not allowed to lock or unlock non-payroll transactions. Show Unlocked must be ticked on one of your roles under Row Level Security.</text>
     <text name="EmployeeAttendanceList">Attendance</text>
     <text name="EmployeeAttendanceQuotaList">Attendance Quota</text>
     <text name="AttendanceTypeCannotBeBlank">Attendance Type cannot be blank.</text>

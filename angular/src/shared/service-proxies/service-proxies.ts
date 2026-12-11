@@ -47718,6 +47718,57 @@ export class EmployeeNonPayrollTransServiceProxy {
     }
 
     /**
+     * @return OK
+     */
+    getDefaults(): Observable<EmployeeNonPayrollTransDefaultsDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeNonPayrollTrans/GetDefaults";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetDefaults(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetDefaults(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<EmployeeNonPayrollTransDefaultsDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<EmployeeNonPayrollTransDefaultsDto>;
+        }));
+    }
+
+    protected processGetDefaults(response: HttpResponseBase): Observable<EmployeeNonPayrollTransDefaultsDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = EmployeeNonPayrollTransDefaultsDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
      * @param body (optional) 
      * @return OK
      */
@@ -47812,6 +47863,114 @@ export class EmployeeNonPayrollTransServiceProxy {
         if (status === 200) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
             return _observableOf(null as any);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    setLocked(body?: SetEmployeeNonPayrollTransLockedInput | undefined): Observable<void> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeNonPayrollTrans/SetLocked";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processSetLocked(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processSetLocked(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<void>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<void>;
+        }));
+    }
+
+    protected processSetLocked(response: HttpResponseBase): Observable<void> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return _observableOf(null as any);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    getEmployeesForLookup(body?: GetEmployeeNonPayrollTransEmployeesInput | undefined): Observable<ListResultDtoOfSimpleLookupDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeNonPayrollTrans/GetEmployeesForLookup";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetEmployeesForLookup(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetEmployeesForLookup(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+        }));
+    }
+
+    protected processGetEmployeesForLookup(response: HttpResponseBase): Observable<ListResultDtoOfSimpleLookupDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ListResultDtoOfSimpleLookupDto.fromJS(resultData200);
+            return _observableOf(result200);
             }));
         } else if (status !== 200 && status !== 204) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
@@ -196520,7 +196679,7 @@ export class CreateOrEditEmployeeNonPayrollTransDto implements ICreateOrEditEmpl
     employeeId!: number;
     wageTypeId!: number;
     amount!: number;
-    currencyId!: number | undefined;
+    currencyId!: number;
     paymentDate!: DateTime;
     isLocked!: boolean;
     comments!: string | undefined;
@@ -196582,7 +196741,7 @@ export interface ICreateOrEditEmployeeNonPayrollTransDto {
     employeeId: number;
     wageTypeId: number;
     amount: number;
-    currencyId: number | undefined;
+    currencyId: number;
     paymentDate: DateTime;
     isLocked: boolean;
     comments: string | undefined;
@@ -226392,6 +226551,50 @@ export interface IEmployeeNonPayrollReportRowDto {
     paymentMethod: string | undefined;
 }
 
+export class EmployeeNonPayrollTransDefaultsDto implements IEmployeeNonPayrollTransDefaultsDto {
+    currencyId!: number | undefined;
+    paymentDate!: DateTime;
+    canLockUnlock!: boolean;
+
+    constructor(data?: IEmployeeNonPayrollTransDefaultsDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.currencyId = _data["currencyId"];
+            this.paymentDate = _data["paymentDate"] ? DateTime.fromISO(_data["paymentDate"].toString()) : undefined as any;
+            this.canLockUnlock = _data["canLockUnlock"];
+        }
+    }
+
+    static fromJS(data: any): EmployeeNonPayrollTransDefaultsDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new EmployeeNonPayrollTransDefaultsDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["currencyId"] = this.currencyId;
+        data["paymentDate"] = this.paymentDate ? this.paymentDate.toString() : undefined as any;
+        data["canLockUnlock"] = this.canLockUnlock;
+        return data;
+    }
+}
+
+export interface IEmployeeNonPayrollTransDefaultsDto {
+    currencyId: number | undefined;
+    paymentDate: DateTime;
+    canLockUnlock: boolean;
+}
+
 export class EmployeeNonPayrollTransDto implements IEmployeeNonPayrollTransDto {
     id!: number;
     employeeId!: number;
@@ -245155,6 +245358,7 @@ export class GetAllEmployeeNonPayrollTransInput implements IGetAllEmployeeNonPay
     skipCount!: number;
     sorting!: string | undefined;
     employeeId!: number | undefined;
+    filter!: string | undefined;
 
     constructor(data?: IGetAllEmployeeNonPayrollTransInput) {
         if (data) {
@@ -245171,6 +245375,7 @@ export class GetAllEmployeeNonPayrollTransInput implements IGetAllEmployeeNonPay
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
             this.employeeId = _data["employeeId"];
+            this.filter = _data["filter"];
         }
     }
 
@@ -245187,6 +245392,7 @@ export class GetAllEmployeeNonPayrollTransInput implements IGetAllEmployeeNonPay
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
         data["employeeId"] = this.employeeId;
+        data["filter"] = this.filter;
         return data;
     }
 }
@@ -245196,6 +245402,7 @@ export interface IGetAllEmployeeNonPayrollTransInput {
     skipCount: number;
     sorting: string | undefined;
     employeeId: number | undefined;
+    filter: string | undefined;
 }
 
 export class GetAllEmployeeOnHoldsInput implements IGetAllEmployeeOnHoldsInput {
@@ -266186,8 +266393,46 @@ export interface IGetEmployeeNonPayrollReportInput {
     wageTypeCode: string | undefined;
 }
 
+export class GetEmployeeNonPayrollTransEmployeesInput implements IGetEmployeeNonPayrollTransEmployeesInput {
+    filter!: string | undefined;
+
+    constructor(data?: IGetEmployeeNonPayrollTransEmployeesInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.filter = _data["filter"];
+        }
+    }
+
+    static fromJS(data: any): GetEmployeeNonPayrollTransEmployeesInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetEmployeeNonPayrollTransEmployeesInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["filter"] = this.filter;
+        return data;
+    }
+}
+
+export interface IGetEmployeeNonPayrollTransEmployeesInput {
+    filter: string | undefined;
+}
+
 export class GetEmployeeNonPayrollTransForEditOutput implements IGetEmployeeNonPayrollTransForEditOutput {
     employeeNonPayrollTrans!: CreateOrEditEmployeeNonPayrollTransDto;
+    employeeCode!: string | undefined;
+    employeeFullNameEn!: string | undefined;
 
     constructor(data?: IGetEmployeeNonPayrollTransForEditOutput) {
         if (data) {
@@ -266201,6 +266446,8 @@ export class GetEmployeeNonPayrollTransForEditOutput implements IGetEmployeeNonP
     init(_data?: any) {
         if (_data) {
             this.employeeNonPayrollTrans = _data["employeeNonPayrollTrans"] ? CreateOrEditEmployeeNonPayrollTransDto.fromJS(_data["employeeNonPayrollTrans"]) : undefined as any;
+            this.employeeCode = _data["employeeCode"];
+            this.employeeFullNameEn = _data["employeeFullNameEn"];
         }
     }
 
@@ -266214,12 +266461,16 @@ export class GetEmployeeNonPayrollTransForEditOutput implements IGetEmployeeNonP
     toJSON(data?: any) {
         data = typeof data === 'object' ? data : {};
         data["employeeNonPayrollTrans"] = this.employeeNonPayrollTrans ? this.employeeNonPayrollTrans.toJSON() : undefined as any;
+        data["employeeCode"] = this.employeeCode;
+        data["employeeFullNameEn"] = this.employeeFullNameEn;
         return data;
     }
 }
 
 export interface IGetEmployeeNonPayrollTransForEditOutput {
     employeeNonPayrollTrans: CreateOrEditEmployeeNonPayrollTransDto;
+    employeeCode: string | undefined;
+    employeeFullNameEn: string | undefined;
 }
 
 export class GetEmployeeOnHoldEmployeesInput implements IGetEmployeeOnHoldEmployeesInput {
@@ -360533,6 +360784,57 @@ export class SetDefaultLanguageInput implements ISetDefaultLanguageInput {
 
 export interface ISetDefaultLanguageInput {
     name: string;
+}
+
+export class SetEmployeeNonPayrollTransLockedInput implements ISetEmployeeNonPayrollTransLockedInput {
+    ids!: number[];
+    isLocked!: boolean;
+
+    constructor(data?: ISetEmployeeNonPayrollTransLockedInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+        if (!data) {
+            this.ids = [];
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            if (Array.isArray(_data["ids"])) {
+                this.ids = [] as any;
+                for (let item of _data["ids"])
+                    this.ids!.push(item);
+            }
+            this.isLocked = _data["isLocked"];
+        }
+    }
+
+    static fromJS(data: any): SetEmployeeNonPayrollTransLockedInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new SetEmployeeNonPayrollTransLockedInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        if (Array.isArray(this.ids)) {
+            data["ids"] = [];
+            for (let item of this.ids)
+                data["ids"].push(item);
+        }
+        data["isLocked"] = this.isLocked;
+        return data;
+    }
+}
+
+export interface ISetEmployeeNonPayrollTransLockedInput {
+    ids: number[];
+    isLocked: boolean;
 }
 
 export class SetIntegrationEnabledInput implements ISetIntegrationEnabledInput {

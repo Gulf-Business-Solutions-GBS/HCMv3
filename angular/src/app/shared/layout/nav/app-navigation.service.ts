@@ -2431,6 +2431,15 @@ export class AppNavigationService {
                         'flaticon-warning',
                         '/app/admin/employee-disciplinaries'
                     ),
+                    // Every employee's non-payroll transactions (legacy Transactions > Personnel Management >
+                    // "NonPayroll Transaction", right after Violation); also on each employee's Non-Payroll
+                    // Transactions section.
+                    new AppMenuItem(
+                        'NonPayrollTransactionList',
+                        'Pages.PersonnelAdministration.EmployeeNonPayrollTrans',
+                        'flaticon-coins',
+                        '/app/admin/employee-non-payroll-trans'
+                    ),
                     new AppMenuItem(
                         'EmployeeLetterRequests',
                         'Pages.PersonnelAdministration.EmployeeLetterRequests',

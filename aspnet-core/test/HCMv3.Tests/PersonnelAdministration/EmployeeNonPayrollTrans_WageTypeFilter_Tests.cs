@@ -41,7 +41,7 @@ public class EmployeeNonPayrollTrans_WageTypeFilter_Tests : AppTestBase
         var id = 0;
         UsingDbContext(context =>
         {
-            id = context.Set<WageType>().Add(new WageType
+            var added = context.Set<WageType>().Add(new WageType
             {
                 TenantId = TenantId,
                 Code = code,
@@ -54,8 +54,9 @@ public class EmployeeNonPayrollTrans_WageTypeFilter_Tests : AppTestBase
                 IncludeInBasicPay = basicPay,
                 IncludeInArrearPay = arrearPay,
                 IsSecured = secured
-            }).Entity.Id;
+            }).Entity;
             context.SaveChanges();
+            id = added.Id;
         });
         return id;
     }
@@ -162,6 +163,7 @@ public class EmployeeNonPayrollTrans_WageTypeFilter_Tests : AppTestBase
         {
             EmployeeId = employeeId,
             WageTypeId = notAllowed,
+            CurrencyId = CreateCurrency("NPC1"),
             Amount = 10,
             PaymentDate = new DateTime(2026, 1, 15)
         }));
@@ -177,15 +179,16 @@ public class EmployeeNonPayrollTrans_WageTypeFilter_Tests : AppTestBase
         var id = 0;
         UsingDbContext(context =>
         {
-            id = context.Set<EmployeeNonPayrollTrans>().Add(new EmployeeNonPayrollTrans
+            var added = context.Set<EmployeeNonPayrollTrans>().Add(new EmployeeNonPayrollTrans
             {
                 TenantId = TenantId,
                 EmployeeId = employeeId,
                 WageTypeId = wageTypeId,
                 Amount = 10,
                 PaymentDate = new DateTime(2026, 1, 15)
-            }).Entity.Id;
+            }).Entity;
             context.SaveChanges();
+            id = added.Id;
             context.Set<WageType>().Single(w => w.Id == wageTypeId).Status = false;
         });
 
@@ -194,11 +197,24 @@ public class EmployeeNonPayrollTrans_WageTypeFilter_Tests : AppTestBase
             Id = id,
             EmployeeId = employeeId,
             WageTypeId = wageTypeId,
+            CurrencyId = CreateCurrency("NPC2"),
             Amount = 20,
             PaymentDate = new DateTime(2026, 1, 15)
         });
 
         UsingDbContext(context => context.Set<EmployeeNonPayrollTrans>().Single(t => t.Id == id).Amount.ShouldBe(20));
+    }
+
+    private int CreateCurrency(string code)
+    {
+        var id = 0;
+        UsingDbContext(context =>
+        {
+            var added = context.Set<Currency>().Add(new Currency { TenantId = TenantId, Code = code, NameEn = code, NameAr = code }).Entity;
+            context.SaveChanges();
+            id = added.Id;
+        });
+        return id;
     }
 
     private int CreateEmployee(string code)
@@ -215,7 +231,7 @@ public class EmployeeNonPayrollTrans_WageTypeFilter_Tests : AppTestBase
             }).Entity;
             context.SaveChanges();
 
-            id = context.Set<Employee>().Add(new Employee
+            var added = context.Set<Employee>().Add(new Employee
             {
                 TenantId = TenantId,
                 Code = code,
@@ -229,8 +245,9 @@ public class EmployeeNonPayrollTrans_WageTypeFilter_Tests : AppTestBase
                 JoiningDate = new DateTime(2020, 1, 1),
                 ProbationEndDate = new DateTime(2020, 4, 1),
                 NationalityId = nationality.Id
-            }).Entity.Id;
+            }).Entity;
             context.SaveChanges();
+            id = added.Id;
         });
         return id;
     }

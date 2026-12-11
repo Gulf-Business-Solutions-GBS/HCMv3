@@ -6991,6 +6991,10 @@
     <text name="StartDateCannotBeNull">لا يمكن ترك تاريخ البداية فارغاً.</text>
     <text name="EndDateCannotBeNull">لا يمكن ترك تاريخ النهاية فارغاً.</text>
     <text name="EmployeeOnHoldList">الموظف المعلَّق</text>
+    <text name="NonPayrollTransactionList">المعاملات خارج الرواتب</text>
+    <text name="Lock">قفل</text>
+    <text name="NonPayrollSelectAtLeastOne">اختر معاملة واحدة على الأقل.</text>
+    <text name="NonPayrollLockNotAllowed">غير مسموح لك بقفل أو فتح المعاملات خارج الرواتب. يجب تفعيل &quot;إظهار غير المقفل&quot; لأحد أدوارك ضمن أمان مستوى الصفوف.</text>
     <text name="EmployeeAttendanceList">الحضور</text>
     <text name="EmployeeAttendanceQuotaList">رصيد الحضور</text>
     <text name="AttendanceTypeCannotBeBlank">لا يمكن ترك نوع الحضور فارغاً.</text>

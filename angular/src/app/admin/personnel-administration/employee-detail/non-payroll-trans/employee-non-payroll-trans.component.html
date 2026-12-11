@@ -35,18 +35,17 @@
                             ">
                             {{ 'Actions' | localize }}
                         </th>
-                        <th>{{ 'WageTypeId' | localize }}</th>
+                        <th>{{ 'WageType' | localize }}</th>
                         <th>{{ 'Amount' | localize }}</th>
-                        <th>{{ 'CurrencyId' | localize }}</th>
+                        <th>{{ 'Currency' | localize }}</th>
                         <th pSortableColumn="paymentDate">
                             {{ 'PaymentDate' | localize }}
                             <p-sortIcon field="paymentDate" />
                         </th>
                         <th>{{ 'IsLocked' | localize }}</th>
-                        <th>{{ 'NotificationSent' | localize }}</th>
+                        <th>{{ 'Comments' | localize }}</th>
                         <th>{{ 'PayableBy' | localize }}</th>
                         <th>{{ 'PaymentMethod' | localize }}</th>
-                        <th>{{ 'Comments' | localize }}</th>
                     </tr>
                 </ng-template>
                 <ng-template #body let-record="$implicit">
@@ -71,12 +70,11 @@
                         <td>{{ record.wageTypeNameEn }}</td>
                         <td>{{ record.amount }}</td>
                         <td>{{ record.currencyNameEn }}</td>
-                        <td>{{ record.paymentDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                        <td>{{ record.isLocked }}</td>
-                        <td>{{ record.notificationSent }}</td>
+                        <td>{{ record.paymentDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                        <td><i class="fa" [class.fa-check]="record.isLocked" [class.fa-times]="!record.isLocked"></i></td>
+                        <td>{{ record.comments }}</td>
                         <td>{{ record.payableBy }}</td>
                         <td>{{ record.paymentMethod }}</td>
-                        <td>{{ record.comments }}</td>
                     </tr>
                 </ng-template>
             </p-table>

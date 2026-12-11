@@ -3077,6 +3077,14 @@ export const appRoutes: Routes = [
                         data: { permission: 'Pages.Workflow.EmployeeWorkflowRoles' },
                     },
                     {
+                        path: 'employee-non-payroll-trans',
+                        loadComponent: () =>
+                            import(
+                                './admin/personnel-administration/employee-non-payroll-trans-list/employee-non-payroll-trans-list.component'
+                            ).then((m) => m.EmployeeNonPayrollTransListComponent),
+                        data: { permission: 'Pages.PersonnelAdministration.EmployeeNonPayrollTrans' },
+                    },
+                    {
                         path: 'employee-on-holds',
                         loadComponent: () =>
                             import(

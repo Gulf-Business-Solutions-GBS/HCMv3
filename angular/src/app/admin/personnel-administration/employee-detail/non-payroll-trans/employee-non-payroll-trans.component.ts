@@ -68,6 +68,7 @@ export class EmployeeNonPayrollTransComponent extends AppComponentBase {
             .getAll(
                 new GetAllEmployeeNonPayrollTransInput({
                     employeeId: this.employeeId(),
+                    filter: undefined,
                     sorting: this.primengTableHelper.getSorting(this.dataTable()),
                     maxResultCount: this.primengTableHelper.getMaxResultCount(this.paginator(), event),
                     skipCount: this.primengTableHelper.getSkipCount(this.paginator(), event),
