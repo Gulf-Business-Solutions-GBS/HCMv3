@@ -263,6 +263,7 @@ public static class ScreenCatalog
         new("app.admin.employee-rejoins", "SPA044", "PersonnelAdministration", "EmployeeRejoinList", "/app/admin/employee-rejoins", "Pages.PersonnelAdministration.EmployeeRejoins"),
         new("app.admin.employee-separations", "SPA042", "PersonnelAdministration", "EmployeeExitList", "/app/admin/employee-separations", "Pages.PersonnelAdministration.EmployeeSeparations"),
         new("app.admin.employee-fnf-payments", "SPA043", "PersonnelAdministration", "EmployeeFnFPaymentList", "/app/admin/employee-fnf-payments", "Pages.PersonnelAdministration.EmployeeFnFPayments"),
+        new("app.admin.employee-visa-infos", "SPA045", "PersonnelAdministration", "EmployeeVisaInfoList", "/app/admin/employee-visa-infos", "Pages.PersonnelAdministration.EmployeeVisaInfos"),
         new("app.admin.employee-non-payroll-trans", "SPA041", "PersonnelAdministration", "NonPayrollTransactionList", "/app/admin/employee-non-payroll-trans", "Pages.PersonnelAdministration.EmployeeNonPayrollTrans"),
         new("app.admin.employee-absence-quotas", "SPA028", "PersonnelAdministration", "EmployeeLeaveQuotas", "/app/admin/employee-absence-quotas", "Pages.PersonnelAdministration.EmployeeAbsenceQuotas"),
         new("app.admin.employee-assets", "SPA031", "PersonnelAdministration", "EmployeeAssets", "/app/admin/employee-assets", "Pages.PersonnelAdministration.EmployeeAssets"),

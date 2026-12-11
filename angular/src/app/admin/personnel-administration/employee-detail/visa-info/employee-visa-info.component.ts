@@ -76,6 +76,7 @@ export class EmployeeVisaInfoComponent extends AppComponentBase {
             .getAll(
                 new GetAllEmployeeVisaInfosInput({
                     employeeId: this.employeeId(),
+                    filter: undefined,
                     sorting:
                         this.primengTableHelper.getSorting(this.dataTable()) ||
                         EmployeeVisaInfoComponent.DefaultSorting,

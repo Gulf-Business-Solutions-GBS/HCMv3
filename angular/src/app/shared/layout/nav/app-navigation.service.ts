@@ -2387,6 +2387,14 @@ export class AppNavigationService {
                         'flaticon-coins',
                         '/app/admin/employee-fnf-payments'
                     ),
+                    // Every employee's visa records (legacy Masters > Personnel Administration > "Visa Info", after End of
+                    // Service and Phone Directory); also on each employee's Visa Info section.
+                    new AppMenuItem(
+                        'EmployeeVisaInfoList',
+                        'Pages.PersonnelAdministration.EmployeeVisaInfos',
+                        'flaticon-doc',
+                        '/app/admin/employee-visa-infos'
+                    ),
                     // Every employee's leave quotas (legacy Transactions > Payroll Management > "Leave Quota"); also
                     // on each employee's Leave Quota tab.
                     new AppMenuItem(

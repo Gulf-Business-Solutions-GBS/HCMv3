@@ -435,7 +435,7 @@
         "loc:StartDate",
         "dom:VisaInfo_StartDate"
       ],
-      "rules": "اختياري. تاريخ.",
+      "rules": "إلزامي. تاريخ. يبدأ بتاريخ اليوم.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> أول يوم يسري فيه هذا السجل.</p>",
       "adminHtml": "",
@@ -449,7 +449,7 @@
         "loc:EndDate",
         "dom:VisaInfo_EndDate"
       ],
-      "rules": "اختياري. تاريخ. لا يجوز أن يسبق تاريخ البداية.",
+      "rules": "إلزامي. تاريخ. يبدأ بتاريخ اليوم. لا يجوز أن يسبق تاريخ البداية.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> آخر يوم يسري فيه هذا السجل.</p>",
       "adminHtml": "",

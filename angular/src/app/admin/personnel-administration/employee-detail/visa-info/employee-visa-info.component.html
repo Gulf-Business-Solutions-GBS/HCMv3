@@ -79,8 +79,8 @@
                         <td>{{ record.residencyNum || '' }}</td>
                         <td>{{ record.currentFileNo }}</td>
                         <td>{{ record.passportTypeName }}</td>
-                        <td>{{ record.passportIssueDate | luxonFormat: 'DD' }}</td>
-                        <td>{{ record.passportExpiryDate | luxonFormat: 'DD' }}</td>
+                        <td>{{ record.passportIssueDate?.year > 1 ? (record.passportIssueDate | luxonFormat: 'DD') : '' }}</td>
+                        <td>{{ record.passportExpiryDate?.year > 1 ? (record.passportExpiryDate | luxonFormat: 'DD') : '' }}</td>
                     </tr>
                 </ng-template>
             </p-table>

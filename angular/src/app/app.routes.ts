@@ -3109,6 +3109,14 @@ export const appRoutes: Routes = [
                         data: { permission: 'Pages.PersonnelAdministration.EmployeeFnFPayments' },
                     },
                     {
+                        path: 'employee-visa-infos',
+                        loadComponent: () =>
+                            import(
+                                './admin/personnel-administration/employee-visa-infos-list/employee-visa-infos-list.component'
+                            ).then((m) => m.EmployeeVisaInfosListComponent),
+                        data: { permission: 'Pages.PersonnelAdministration.EmployeeVisaInfos' },
+                    },
+                    {
                         path: 'employee-on-holds',
                         loadComponent: () =>
                             import(

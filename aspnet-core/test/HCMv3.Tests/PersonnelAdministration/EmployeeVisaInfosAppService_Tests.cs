@@ -244,4 +244,165 @@ public class EmployeeVisaInfosAppService_Tests : AppTestBase
         result.TotalCount.ShouldBe(1);
         result.Items[0].EmployeeId.ShouldBe(employee1.Id);
     }
+
+    private async Task CreateVisaInfo(int employeeId, long visaNum, string authorizedSign = null)
+    {
+        await _appService.CreateOrEdit(new CreateOrEditEmployeeVisaInfoDto
+        {
+            EmployeeId = employeeId,
+            StartDate = new DateTime(2020, 1, 1),
+            EndDate = new DateTime(2022, 1, 1),
+            VisaNum = visaNum,
+            ResidencyNum = visaNum + 1,
+            AuthorizedSign = authorizedSign
+        });
+    }
+
+    [Fact]
+    public async Task Should_Return_Employee_Code_And_Name_For_Edit()
+    {
+        //Arrange
+        var employee = CreateTestEmployee("V700");
+        await CreateVisaInfo(employee.Id, 70001);
+        var id = (await _appService.GetAll(new GetAllEmployeeVisaInfosInput { EmployeeId = employee.Id })).Items[0].Id;
+
+        //Act
+        var result = await _appService.GetEmployeeVisaInfoForEdit(new EntityDto(id));
+
+        //Assert
+        result.EmployeeCode.ShouldBe("V700");
+        result.EmployeeFullNameEn.ShouldBe("F L");
+    }
+
+    [Fact]
+    public async Task Should_Filter_EmployeeVisaInfos_By_Employee_Code()
+    {
+        //Arrange
+        var employee1 = CreateTestEmployee("VF801");
+        var employee2 = CreateTestEmployee("VF802");
+        await CreateVisaInfo(employee1.Id, 80001);
+        await CreateVisaInfo(employee2.Id, 80002);
+
+        //Act
+        var result = await _appService.GetAll(new GetAllEmployeeVisaInfosInput { Filter = "VF801" });
+
+        //Assert
+        result.TotalCount.ShouldBe(1);
+        result.Items[0].EmployeeId.ShouldBe(employee1.Id);
+    }
+
+    [Fact]
+    public async Task Should_Filter_EmployeeVisaInfos_By_Visa_Or_Residency_Number()
+    {
+        //Arrange
+        var employee = CreateTestEmployee("V810");
+        await CreateVisaInfo(employee.Id, 81000111);
+        await CreateVisaInfo(employee.Id, 81000222);
+
+        //Act
+        var byVisa = await _appService.GetAll(new GetAllEmployeeVisaInfosInput { Filter = "81000111" });
+        var byResidency = await _appService.GetAll(new GetAllEmployeeVisaInfosInput { Filter = "81000223" });
+
+        //Assert
+        byVisa.TotalCount.ShouldBe(1);
+        byVisa.Items[0].VisaNum.ShouldBe(81000111);
+        byResidency.TotalCount.ShouldBe(1);
+        byResidency.Items[0].VisaNum.ShouldBe(81000222);
+    }
+
+    [Fact]
+    public async Task Should_Filter_EmployeeVisaInfos_By_Authorized_Sign()
+    {
+        //Arrange
+        var employee = CreateTestEmployee("V820");
+        await CreateVisaInfo(employee.Id, 82001, "Signatory Zebra");
+        await CreateVisaInfo(employee.Id, 82002, "Someone Else");
+
+        //Act
+        var result = await _appService.GetAll(new GetAllEmployeeVisaInfosInput { Filter = "Zebra" });
+
+        //Assert
+        result.TotalCount.ShouldBe(1);
+        result.Items[0].AuthorizedSign.ShouldBe("Signatory Zebra");
+    }
+
+    [Fact]
+    public async Task Should_Throw_When_Employee_Is_Blank()
+    {
+        //Act & Assert
+        var ex = await Assert.ThrowsAsync<UserFriendlyException>(async () =>
+            await _appService.CreateOrEdit(new CreateOrEditEmployeeVisaInfoDto
+            {
+                EmployeeId = 0,
+                StartDate = new DateTime(2020, 1, 1),
+                EndDate = new DateTime(2022, 1, 1)
+            }));
+        ex.Message.ShouldBe("Employee cannot be blank.");
+    }
+
+    [Fact]
+    public async Task Should_Throw_When_StartDate_Is_Blank()
+    {
+        //Arrange
+        var employee = CreateTestEmployee("V830");
+
+        //Act & Assert
+        var ex = await Assert.ThrowsAsync<UserFriendlyException>(async () =>
+            await _appService.CreateOrEdit(new CreateOrEditEmployeeVisaInfoDto
+            {
+                EmployeeId = employee.Id,
+                EndDate = new DateTime(2022, 1, 1)
+            }));
+        ex.Message.ShouldBe("Start Date cannot be null.");
+    }
+
+    [Fact]
+    public async Task Should_Throw_When_EndDate_Is_Blank()
+    {
+        //Arrange
+        var employee = CreateTestEmployee("V840");
+
+        //Act & Assert
+        var ex = await Assert.ThrowsAsync<UserFriendlyException>(async () =>
+            await _appService.CreateOrEdit(new CreateOrEditEmployeeVisaInfoDto
+            {
+                EmployeeId = employee.Id,
+                StartDate = new DateTime(2020, 1, 1)
+            }));
+        ex.Message.ShouldBe("End Date cannot be null.");
+    }
+
+    [Fact]
+    public async Task Should_Return_Employees_For_Lookup_Filtered()
+    {
+        //Arrange
+        var employee = CreateTestEmployee("VLK850");
+        CreateTestEmployee("VLK851");
+
+        //Act
+        var all = await _appService.GetEmployeesForLookup(new GetEmployeeVisaInfoEmployeesInput());
+        var filtered = await _appService.GetEmployeesForLookup(new GetEmployeeVisaInfoEmployeesInput { Filter = "VLK850" });
+
+        //Assert
+        all.Items.ShouldContain(e => e.Code == "VLK850");
+        all.Items.ShouldContain(e => e.Code == "VLK851");
+        filtered.Items.Count.ShouldBe(1);
+        filtered.Items[0].Id.ShouldBe(employee.Id);
+        filtered.Items[0].NameEn.ShouldBe("F L");
+    }
+
+    [Fact]
+    public void Should_Register_The_Visa_Info_Screen_With_A_Unique_Code_And_Permission()
+    {
+        //Act
+        var screen = System.Linq.Enumerable.Single(HCMv3.Navigation.ScreenCatalog.All,
+            s => s.Route == "/app/admin/employee-visa-infos");
+
+        //Assert
+        screen.Code.ShouldBe("SPA045");
+        System.Linq.Enumerable.Count(HCMv3.Navigation.ScreenCatalog.All, s => s.Code == screen.Code).ShouldBe(1);
+        Resolve<Abp.Authorization.IPermissionManager>()
+            .GetPermissionOrNull(HCMv3.Authorization.AppPermissions.Pages_PersonnelAdministration_EmployeeVisaInfos)
+            .ShouldNotBeNull();
+    }
 }

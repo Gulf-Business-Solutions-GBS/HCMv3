@@ -435,7 +435,7 @@
         "loc:StartDate",
         "dom:VisaInfo_StartDate"
       ],
-      "rules": "Optional. Date value.",
+      "rules": "Required. Date value. Starts as today.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The first day this record applies.</p>",
       "adminHtml": "",
@@ -449,7 +449,7 @@
         "loc:EndDate",
         "dom:VisaInfo_EndDate"
       ],
-      "rules": "Optional. Date value. Cannot be before the start date.",
+      "rules": "Required. Date value. Starts as today. Cannot be before the start date.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The last day this record applies.</p>",
       "adminHtml": "",

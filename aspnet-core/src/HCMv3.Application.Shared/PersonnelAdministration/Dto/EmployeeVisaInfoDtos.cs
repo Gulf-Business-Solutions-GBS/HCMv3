@@ -87,11 +87,28 @@ public class CreateOrEditEmployeeVisaInfoDto
 public class GetEmployeeVisaInfoForEditOutput
 {
     public CreateOrEditEmployeeVisaInfoDto EmployeeVisaInfo { get; set; }
+
+    /// <summary>The employee the record belongs to, shown read-only in the dialog.</summary>
+    public string EmployeeCode { get; set; }
+    public string EmployeeFullNameEn { get; set; }
+}
+
+/// <summary>The employees the dialog's Employee lookup offers (legacy: every employee).</summary>
+public class GetEmployeeVisaInfoEmployeesInput
+{
+    /// <summary>Optional text matched against the employee's code and English and Arabic names.</summary>
+    public string Filter { get; set; }
 }
 
 public class GetAllEmployeeVisaInfosInput : PagedAndSortedResultRequestDto, IShouldNormalize
 {
     public int? EmployeeId { get; set; }
+
+    /// <summary>
+    /// Optional text matched against the list columns: employee code and names, visa number, authorized sign and
+    /// residency number.
+    /// </summary>
+    public string Filter { get; set; }
 
     public void Normalize()
     {
