@@ -78,8 +78,8 @@
                                         {{ 'NameAr' | localize }}
                                         <p-sortIcon field="nameAr" />
                                     </th>
-                                    <th style="min-width: 100px">
-                                        {{ 'IsPaid' | localize }}
+                                    <th style="min-width: 140px">
+                                        {{ 'IncludePublicHoliday' | localize }}
                                     </th>
                                     <th style="min-width: 130px">
                                         {{ 'HaveQuotaAccrual' | localize }}
@@ -118,8 +118,8 @@
                                     <td style="min-width: 200px">
                                         <span pTooltip="{{ record.nameAr }}" class="hide-overflown">{{ record.nameAr }}</span>
                                     </td>
-                                    <td style="min-width: 100px">
-                                        <i class="fa" [ngClass]="record.isPaid ? 'fa-check text-success' : 'fa-times text-danger'"></i>
+                                    <td style="min-width: 140px">
+                                        <i class="fa" [ngClass]="record.includePublicHoliday ? 'fa-check text-success' : 'fa-times text-danger'"></i>
                                     </td>
                                     <td style="min-width: 130px">
                                         <i class="fa" [ngClass]="record.haveQuotaAccrual ? 'fa-check text-success' : 'fa-times text-danger'"></i>

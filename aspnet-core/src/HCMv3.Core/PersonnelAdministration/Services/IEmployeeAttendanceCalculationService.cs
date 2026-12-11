@@ -21,6 +21,29 @@ namespace HCMv3.PersonnelAdministration.Services;
 public interface IEmployeeAttendanceCalculationService : IDomainService
 {
     /// <summary>
+    /// Legacy <c>PerformValidation</c> (lines 201-266), run before <see cref="ApplyTotalAttendDaysAsync"/> exactly
+    /// as legacy <c>OnSaving</c> did. Refuses what legacy refused and normalizes the row per unit:
+    /// <list type="bullet">
+    /// <item><description>Period: End Date not before Start Date, End Time not before Start Time, and with a
+    /// time entered Start Date must equal End Date (lines 211-228).</description></item>
+    /// <item><description>Day: End Date not before Start Date, then End Date = Start Date, times cleared,
+    /// hours 0; the typed Total Attend Days is kept (lines 230-244).</description></item>
+    /// <item><description>Hours: End Date = Start Date, times cleared, hours must not be 0
+    /// (lines 245-260).</description></item>
+    /// </list>
+    /// Then the duplicate check, <see cref="EnsureNoDuplicateAsync"/>.
+    /// </summary>
+    Task ValidateAndNormalizeAsync(EmployeeAttendance attendance);
+
+    /// <summary>
+    /// Legacy <c>ValidatePeriodOrHoursDuplicate</c> / <c>ValidateDayDuplicate</c> (lines 267-308): same employee
+    /// and attendance type; a Period or Hours row may not overlap another non-Day row, and a Day row may not share
+    /// its Start Date with another Day row. Rows awaiting approval count too, so the same entry cannot be
+    /// requested twice; rejected, cancelled and draft rows do not.
+    /// </summary>
+    Task EnsureNoDuplicateAsync(EmployeeAttendance attendance);
+
+    /// <summary>
     /// Legacy <c>UpdateAttendanceQuota</c> "Calculate TotalAttendDays" region (lines 348-381). Sets
     /// <see cref="EmployeeAttendance.TotalAttendDays"/> (and, for a Period with both times, also
     /// <see cref="EmployeeAttendance.AttendanceHours"/>) on the row:

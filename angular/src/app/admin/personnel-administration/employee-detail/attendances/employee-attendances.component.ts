@@ -16,6 +16,7 @@ import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { CreateOrEditEmployeeAttendanceModalComponent } from './create-or-edit-employee-attendance-modal.component';
+import { DateTime } from 'luxon';
 
 @Component({
     selector: 'employee-attendances',
@@ -68,6 +69,7 @@ export class EmployeeAttendancesComponent extends AppComponentBase {
             .getAll(
                 new GetAllEmployeeAttendancesInput({
                     employeeId: this.employeeId(),
+                    filter: undefined,
                     sorting: this.primengTableHelper.getSorting(this.dataTable()),
                     maxResultCount: this.primengTableHelper.getMaxResultCount(this.paginator(), event),
                     skipCount: this.primengTableHelper.getSkipCount(this.paginator(), event),
@@ -87,6 +89,11 @@ export class EmployeeAttendancesComponent extends AppComponentBase {
             ? paginator.rows || this.primengTableHelper.defaultRecordsCountPerPage
             : this.primengTableHelper.defaultRecordsCountPerPage;
         this.getRecords({ first: (paginator ? paginator.getPage() : 0) * rows, rows } as LazyLoadEvent);
+    }
+
+    /** A stored time as HH:mm, blank when none was entered (stored as the year-1 default or legacy's 1800-01-01). */
+    timeText(value: DateTime | undefined): string {
+        return value && value.isValid && value.year > 1900 ? value.toFormat('HH:mm') : '';
     }
 
     createRecord(): void {

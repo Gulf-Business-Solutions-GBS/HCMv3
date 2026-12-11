@@ -3085,6 +3085,14 @@ export const appRoutes: Routes = [
                         data: { permission: 'Pages.PersonnelAdministration.EmployeeOnHolds' },
                     },
                     {
+                        path: 'employee-attendances',
+                        loadComponent: () =>
+                            import(
+                                './admin/personnel-administration/employee-attendances-list/employee-attendances-list.component'
+                            ).then((m) => m.EmployeeAttendancesListComponent),
+                        data: { permission: 'Pages.PersonnelAdministration.EmployeeAttendances' },
+                    },
+                    {
                         path: 'employee-absence-quotas',
                         loadComponent: () =>
                             import('./admin/personnel-administration/employee-absence-quotas-list/employee-absence-quotas-list.component').then(

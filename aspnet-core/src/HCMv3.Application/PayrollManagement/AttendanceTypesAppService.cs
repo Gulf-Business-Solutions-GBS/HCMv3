@@ -108,7 +108,8 @@ public class AttendanceTypesAppService : HCMv3AppServiceBase, IAttendanceTypesAp
     {
         entity.Code = input.Code;
         entity.NameEn = input.NameEn;
-        entity.NameAr = input.NameAr;
+        // Legacy NameEn setter: a blank Arabic name takes the English one.
+        entity.NameAr = input.NameAr.IsNullOrWhiteSpace() ? input.NameEn : input.NameAr;
         entity.IsPaid = input.IsPaid;
         entity.HaveQuotaAccrual = input.HaveQuotaAccrual;
         entity.IncludeWeekend = input.IncludeWeekend;

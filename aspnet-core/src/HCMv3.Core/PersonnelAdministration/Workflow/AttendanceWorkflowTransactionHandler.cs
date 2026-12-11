@@ -99,26 +99,9 @@ public class AttendanceWorkflowTransactionHandler : WorkflowTransactionHandlerBa
             throw new UserFriendlyException(L("EndTimeCannotBeEarlierThanStartTime"));
         }
 
-        // In-flight rows must be visible for this to mean anything: without the opt-out an employee could
-        // file the same correction repeatedly, each passing its own check.
-        using (_unitOfWorkManager.Current.DisableFilter(HCMv3DataFilters.ApprovedOnly))
-        {
-            var overlapping = Repository.GetAll()
-                .Any(a => a.Id != attendance.Id
-                          && a.EmployeeId == attendance.EmployeeId
-                          && a.AttendanceTypeId == attendance.AttendanceTypeId
-                          && a.StartDate <= attendance.EndDate
-                          && a.EndDate >= attendance.StartDate
-                          && (a.WorkflowStatus == null
-                              || a.WorkflowStatus == RequestStatus.Approved
-                              || a.WorkflowStatus == RequestStatus.Closed
-                              || a.WorkflowStatus == RequestStatus.Open));
-
-            if (overlapping)
-            {
-                throw new UserFriendlyException(L("OverlappingAttendanceRequestExists"));
-            }
-        }
+        // Legacy duplicate rule (Day against Day on the date, Period/Hours against overlapping Period/Hours), with
+        // in-flight rows counted so the same correction cannot be filed repeatedly.
+        await _attendanceCalculation.EnsureNoDuplicateAsync(attendance);
     }
 
     public override async Task<WorkflowSummary> BuildSummaryAsync(WorkflowTransactionContext context)

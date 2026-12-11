@@ -7156,6 +7156,13 @@
     <text name="StartDateCannotBeNull">Start Date cannot be null.</text>
     <text name="EndDateCannotBeNull">End Date cannot be null.</text>
     <text name="EmployeeOnHoldList">Employee On-Hold</text>
+    <text name="EmployeeAttendanceList">Attendance</text>
+    <text name="AttendanceTypeCannotBeBlank">Attendance Type cannot be blank.</text>
+    <text name="AttendanceEndTimeCannotBeEarlierThanStartTime">Attendance End Time cannot be earlier than Start Time.</text>
+    <text name="AttendanceTimesRequireSameStartAndEndDate">Start Time and End Time entered (hourly based attendance), so Start Date should be the same as End Date.</text>
+    <text name="AttendanceHoursRequiredForHoursUnit">Attendance Hours cannot be blank or zero for Attendance Unit = Hours.</text>
+    <text name="EmployeeAttendanceEntryAlreadyPresent">Employee Attendance entry already present.</text>
+    <text name="AttendanceUnitHint">Period: Start and End Date, or Start and End Time on one day. Day: the days are typed on the Start Date. Hours: the hours are typed on the Start Date.</text>
     <text name="HoldStartDateCannotBeNull">Hold Start Date cannot be null.</text>
     <text name="HoldEndDateCannotBeNull">Hold End Date cannot be null.</text>
     <text name="OnHoldConflictFoundForEmployee">OnHold Conflict found for Employee : {0}</text>

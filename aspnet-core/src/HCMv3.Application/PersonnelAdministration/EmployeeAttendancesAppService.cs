@@ -3,14 +3,15 @@ using System.Linq.Dynamic.Core;
 using System.Threading.Tasks;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
+using Abp.Domain.Entities;
 using Abp.Domain.Repositories;
+using Abp.Extensions;
 using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
+using HCMv3.GeneralMasterInfo.Dto;
 using HCMv3.PersonnelAdministration.Dto;
 using HCMv3.PersonnelAdministration.Services;
-using HCMv3.SystemSettings.Services;
-using HCMv3.TimeManagement;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using HCMv3.Workflow.Services;
@@ -19,39 +20,36 @@ using HCMv3.PersonnelAdministration.Workflow;
 namespace HCMv3.PersonnelAdministration;
 
 /// <summary>
-/// Application service for <see cref="EmployeeAttendance"/> (ported from legacy XAF EmployeeAttendance
-/// business object, Wave 1 deferred bucket). Ports the essential active validations only (required fields,
-/// EndDate not earlier than StartDate, EndTime not earlier than StartTime, no-duplicate-attendance-period
-/// for the same employee for <see cref="AttendanceUnit.Period"/> entries).
+/// Application service for <see cref="EmployeeAttendance"/> (ported from legacy XAF EmployeeAttendance business
+/// object). Serves both the Attendance tab of an employee's record and the Personnel Administration "Attendance"
+/// list.
 ///
 /// <para>
-/// <c>TotalAttendDays</c> for the Period and Hours units (derived from hours through the employee's duty /
-/// roster) and the accrual into the attendance type's linked <see cref="EmployeeAbsenceQuota"/> are legacy
-/// <c>EmployeeAttendance.UpdateAttendanceQuota</c> / <c>OnDeleting</c>, ported in
-/// <see cref="IEmployeeAttendanceCalculationService"/>. As with leave, only an EFFECTIVE row (entered by HR, or
-/// approved) moves the quota; a row awaiting approval is accrued by the workflow handler when it is approved.
+/// Every legacy save rule lives in <see cref="IEmployeeAttendanceCalculationService"/>: the per-unit validation and
+/// normalization and the duplicate check (<c>PerformValidation</c>), <c>TotalAttendDays</c> for the Period and
+/// Hours units (derived from hours through the employee's duty / roster), and the accrual into the attendance
+/// type's linked <see cref="EmployeeAbsenceQuota"/> (<c>UpdateAttendanceQuota</c> / <c>OnDeleting</c>). As with
+/// leave, only an EFFECTIVE row (entered by HR, or approved) moves the quota; a row awaiting approval is accrued by
+/// the workflow handler when it is approved.
 /// </para>
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_PersonnelAdministration_EmployeeAttendances)]
 public class EmployeeAttendancesAppService : HCMv3AppServiceBase, IEmployeeAttendancesAppService
 {
     private readonly IRepository<EmployeeAttendance> _repository;
+    private readonly IRepository<Employee> _employeeRepository;
     private readonly IAdminTransactionSubmitter _transactionSubmitter;
-    private readonly ISysSettingsAccessor _sysSettingsAccessor;
-    private readonly IEmployeeAbsenceCalculationService _absenceCalculationService;
     private readonly IEmployeeAttendanceCalculationService _attendanceCalculationService;
 
     public EmployeeAttendancesAppService(
         IRepository<EmployeeAttendance> repository,
-        ISysSettingsAccessor sysSettingsAccessor,
-        IEmployeeAbsenceCalculationService absenceCalculationService,
+        IRepository<Employee> employeeRepository,
         IEmployeeAttendanceCalculationService attendanceCalculationService,
         IAdminTransactionSubmitter transactionSubmitter)
     {
-        _transactionSubmitter = transactionSubmitter;
         _repository = repository;
-        _sysSettingsAccessor = sysSettingsAccessor;
-        _absenceCalculationService = absenceCalculationService;
+        _employeeRepository = employeeRepository;
+        _transactionSubmitter = transactionSubmitter;
         _attendanceCalculationService = attendanceCalculationService;
     }
 
@@ -60,10 +58,19 @@ public class EmployeeAttendancesAppService : HCMv3AppServiceBase, IEmployeeAtten
     {
         input.Normalize();
 
+        var filter = input.Filter?.Trim();
+
         var query = _repository.GetAll()
             .Include(a => a.Employee)
             .Include(a => a.AttendanceType)
-            .WhereIf(input.EmployeeId.HasValue, a => a.EmployeeId == input.EmployeeId.Value);
+            .WhereIf(input.EmployeeId.HasValue, a => a.EmployeeId == input.EmployeeId.Value)
+            .WhereIf(!filter.IsNullOrWhiteSpace(), a =>
+                a.Employee.Code.Contains(filter) ||
+                a.Employee.FullNameEn.Contains(filter) ||
+                a.Employee.FullNameAr.Contains(filter) ||
+                a.AttendanceType.NameEn.Contains(filter) ||
+                a.AttendanceType.NameAr.Contains(filter) ||
+                a.Comments.Contains(filter));
 
         var totalCount = await query.CountAsync();
 
@@ -77,10 +84,15 @@ public class EmployeeAttendancesAppService : HCMv3AppServiceBase, IEmployeeAtten
 
     public async Task<GetEmployeeAttendanceForEditOutput> GetEmployeeAttendanceForEdit(EntityDto input)
     {
-        var entity = await _repository.GetAsync(input.Id);
+        var entity = await _repository.GetAll()
+            .Include(a => a.Employee)
+            .FirstOrDefaultAsync(a => a.Id == input.Id)
+            ?? throw new EntityNotFoundException(typeof(EmployeeAttendance), input.Id);
 
         return new GetEmployeeAttendanceForEditOutput
         {
+            EmployeeCode = entity.Employee?.Code,
+            EmployeeFullNameEn = entity.Employee?.FullNameEn,
             EmployeeAttendance = new CreateOrEditEmployeeAttendanceDto
             {
                 Id = entity.Id,
@@ -110,6 +122,43 @@ public class EmployeeAttendancesAppService : HCMv3AppServiceBase, IEmployeeAtten
         }
     }
 
+    /// <summary>
+    /// The attendance as it would be saved, worked out without saving: the legacy per-unit rules (Day and Hours
+    /// put End Date on Start Date) and the Hours / Total Attend Days calculation. Lets the form show the
+    /// calculated fields as they are typed, as the legacy screen did after each change. A rule the entry breaks
+    /// comes back in <see cref="EmployeeAttendanceCalculationDto.Error"/> rather than as an error dialog.
+    /// </summary>
+    [HttpPost]
+    public async Task<EmployeeAttendanceCalculationDto> CalculateEmployeeAttendance(CreateOrEditEmployeeAttendanceDto input)
+    {
+        var entity = MapToEntity(input, new EmployeeAttendance());
+        entity.Id = input.Id ?? 0;
+        entity.TenantId = AbpSession.TenantId ?? 0;
+
+        string error = null;
+        if (entity.EmployeeId > 0 && entity.AttendanceTypeId > 0 && entity.StartDate != default)
+        {
+            try
+            {
+                await _attendanceCalculationService.ValidateAndNormalizeAsync(entity);
+                await _attendanceCalculationService.ApplyTotalAttendDaysAsync(entity);
+            }
+            catch (UserFriendlyException ex)
+            {
+                error = ex.Details.IsNullOrWhiteSpace() ? ex.Message : ex.Message + "\n" + ex.Details;
+            }
+        }
+
+        return new EmployeeAttendanceCalculationDto
+        {
+            StartDate = entity.StartDate,
+            EndDate = entity.EndDate,
+            AttendanceHours = entity.AttendanceHours,
+            TotalAttendDays = entity.TotalAttendDays,
+            Error = error
+        };
+    }
+
     [AbpAuthorize(AppPermissions.Pages_PersonnelAdministration_EmployeeAttendances_Create)]
     protected virtual async Task CreateAsync(CreateOrEditEmployeeAttendanceDto input)
     {
@@ -117,8 +166,8 @@ public class EmployeeAttendancesAppService : HCMv3AppServiceBase, IEmployeeAtten
         entity.TenantId = AbpSession.TenantId ?? 0;
 
         // Legacy OnSaving order (lines 177-178): PerformValidation, then UpdateAttendanceQuota.
-        await ValidateAsync(entity);
-        await CalculateTotalAttendDaysAsync(entity);
+        await _attendanceCalculationService.ValidateAndNormalizeAsync(entity);
+        await _attendanceCalculationService.ApplyTotalAttendDaysAsync(entity);
 
         // Routed for approval when the catalog says so, and simply filed when it does not -- the same
         // question the self-service form asks, so the answer no longer depends on which screen was used.
@@ -149,8 +198,8 @@ public class EmployeeAttendancesAppService : HCMv3AppServiceBase, IEmployeeAtten
 
         MapToEntity(input, entity);
 
-        await ValidateAsync(entity);
-        await CalculateTotalAttendDaysAsync(entity);
+        await _attendanceCalculationService.ValidateAndNormalizeAsync(entity);
+        await _attendanceCalculationService.ApplyTotalAttendDaysAsync(entity);
         await _repository.UpdateAsync(entity);
 
         // Legacy lines 383-436: give back what the row accrued before, then accrue what it accrues now.
@@ -184,6 +233,34 @@ public class EmployeeAttendancesAppService : HCMv3AppServiceBase, IEmployeeAtten
     }
 
     /// <summary>
+    /// Employees for the dropdown of the Personnel Administration "Attendance" list, where the employee is chosen
+    /// in the dialog rather than given by the employee record.
+    /// </summary>
+    [HttpPost]
+    public async Task<ListResultDto<SimpleLookupDto>> GetEmployeesForLookup(GetEmployeeAttendanceEmployeesInput input)
+    {
+        var filter = input?.Filter?.Trim();
+
+        var items = await _employeeRepository.GetAll()
+            .WhereIf(!filter.IsNullOrWhiteSpace(), e =>
+                e.Code.Contains(filter) ||
+                e.FullNameEn.Contains(filter) ||
+                e.FullNameAr.Contains(filter))
+            .OrderBy(e => e.Code.Length)
+            .ThenBy(e => e.Code)
+            .Select(e => new SimpleLookupDto
+            {
+                Id = e.Id,
+                Code = e.Code,
+                NameEn = e.FullNameEn,
+                NameAr = e.FullNameAr
+            })
+            .ToListAsync();
+
+        return new ListResultDto<SimpleLookupDto>(items);
+    }
+
+    /// <summary>
     /// Whether the row counts today: entered by HR (no workflow status) or approved -- the same test the leave
     /// screen uses. A Draft, Open or Rejected row has accrued nothing.
     /// </summary>
@@ -192,91 +269,6 @@ public class EmployeeAttendancesAppService : HCMv3AppServiceBase, IEmployeeAtten
         return entity.WorkflowStatus is null
                or HCMv3.Workflow.RequestStatus.Approved
                or HCMv3.Workflow.RequestStatus.Closed;
-    }
-
-    private async Task ValidateAsync(EmployeeAttendance entity)
-    {
-        if (entity.EndDate < entity.StartDate)
-        {
-            throw new UserFriendlyException(L("EndDateCannotBeEarlierThanStartDate"));
-        }
-
-        if (entity.AttendanceUnit == AttendanceUnit.Period && entity.EndTime < entity.StartTime)
-        {
-            throw new UserFriendlyException(L("EndDateCannotBeEarlierThanStartDate"));
-        }
-
-        await EnsureStartDayAllowsAttendanceAsync(entity);
-
-        if (entity.AttendanceUnit == AttendanceUnit.Period)
-        {
-            var overlaps = await _repository.GetAll()
-                .AnyAsync(a => a.Id != entity.Id
-                               && a.EmployeeId == entity.EmployeeId
-                               && a.AttendanceUnit == AttendanceUnit.Period
-                               && a.StartDate.Date <= entity.EndDate.Date
-                               && a.EndDate.Date >= entity.StartDate.Date);
-            if (overlaps)
-            {
-                throw new UserFriendlyException(L("OverlapConflictFound"));
-            }
-        }
-    }
-
-    /// <summary>
-    /// Legacy <c>EmployeeAttendance.GetPlannedminutes</c> (AMK ticket #2267): attendance may not start on a
-    /// day whose duty is a weekly off unless <c>ManageTimeSettings.EnableAttendanceOnWeekOff</c> is on, nor on
-    /// a rest day unless <c>EnableAttendanceOnRestDay</c> is on. A day with no resolvable duty is left to the
-    /// rest of the validation, as legacy's throw-on-missing-duty belonged to the minutes calculation.
-    /// </summary>
-    private async Task EnsureStartDayAllowsAttendanceAsync(EmployeeAttendance entity)
-    {
-        var timeSettings = await _sysSettingsAccessor.GetTimeSettingsAsync();
-        if (timeSettings == null || (timeSettings.EnableAttendanceOnWeekOff && timeSettings.EnableAttendanceOnRestDay))
-        {
-            return;
-        }
-
-        Duty duty;
-        try
-        {
-            duty = await _absenceCalculationService.GetEmployeeDutyAsync(entity.EmployeeId, entity.StartDate.Date);
-        }
-        catch (System.InvalidOperationException)
-        {
-            return;
-        }
-
-        if (duty == null)
-        {
-            return;
-        }
-
-        if (duty.IsWeeklyOff && !timeSettings.EnableAttendanceOnWeekOff)
-        {
-            throw new UserFriendlyException(L("AttendanceCannotStartOnWeekOff",
-                entity.StartDate.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture), duty.NameEn));
-        }
-
-        if (duty.IsRestDay && !timeSettings.EnableAttendanceOnRestDay)
-        {
-            throw new UserFriendlyException(L("AttendanceCannotStartOnRestDay",
-                entity.StartDate.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture), duty.NameEn));
-        }
-    }
-
-    private async Task CalculateTotalAttendDaysAsync(EmployeeAttendance entity)
-    {
-        if (entity.AttendanceUnit == AttendanceUnit.Day)
-        {
-            // HCMv3's existing rule for the Day unit, left unchanged by this port. (Legacy kept the TotalAttendDays
-            // the user typed for Day and forced EndDate = StartDate, lines 239-242 / 368-371.)
-            entity.TotalAttendDays = entity.EndDate.Subtract(entity.StartDate).TotalDays + 1;
-            return;
-        }
-
-        // Period and Hours: legacy UpdateAttendanceQuota lines 348-381.
-        await _attendanceCalculationService.ApplyTotalAttendDaysAsync(entity);
     }
 
     private static EmployeeAttendance MapToEntity(CreateOrEditEmployeeAttendanceDto input, EmployeeAttendance entity)
@@ -289,6 +281,11 @@ public class EmployeeAttendancesAppService : HCMv3AppServiceBase, IEmployeeAtten
         entity.StartTime = input.StartTime;
         entity.EndTime = input.EndTime;
         entity.AttendanceHours = input.AttendanceHours;
+
+        // Legacy lines 368-371: for the Day unit the days are typed in and kept. Period and Hours are recalculated
+        // from the dates / hours by ApplyTotalAttendDaysAsync, overwriting this.
+        entity.TotalAttendDays = input.TotalAttendDays;
+
         entity.Comments = input.Comments;
         return entity;
     }

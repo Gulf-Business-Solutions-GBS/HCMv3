@@ -101,4 +101,21 @@ public class AttendanceTypesAppService_Tests : PayrollManagementAppServiceTestBa
         var result = await service.GetAll(new GetAllAttendanceTypesInput());
         result.TotalCount.ShouldBe(1);
     }
+
+    /// <summary>Legacy <c>AttendanceType.NameEn</c> setter: a blank Arabic name takes the English one.</summary>
+    [Fact]
+    public async Task Should_Default_NameAr_To_NameEn_When_Blank()
+    {
+        var service = CreateAppService();
+
+        await service.CreateOrEdit(new CreateOrEditAttendanceTypeDto
+        {
+            Code = "ATT9",
+            NameEn = "Field Work",
+            NameAr = " "
+        });
+
+        var result = await service.GetAll(new GetAllAttendanceTypesInput());
+        result.Items[0].NameAr.ShouldBe("Field Work");
+    }
 }

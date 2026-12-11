@@ -1,0 +1,157 @@
+<div [@routerTransition]>
+    <sub-header [title]="'EmployeeAttendanceList' | localize" [description]="'PersonnelAdministration' | localize">
+        <div role="actions">
+            @if ('Pages.PersonnelAdministration.EmployeeAttendances.Create' | permission) {
+                <button (click)="createRecord()" class="btn btn-primary float-end">
+                    <i class="fa fa-plus btn-md-icon"></i>
+                    <span class="d-none d-md-inline-block">
+                        {{ 'CreateNew' | localize }}
+                    </span>
+                </button>
+            }
+        </div>
+    </sub-header>
+
+    <div [class]="containerClass">
+        <div class="card card-custom">
+            <div class="card-body">
+                <div class="form">
+                    <div class="row align-items-center mb-4">
+                        <div class="col-xl-8 col-md-8">
+                            <div class="input-group">
+                                <input
+                                    [ngModel]="filterText()"
+                                    (ngModelChange)="filterText.set($event)"
+                                    name="filterText"
+                                    autoFocus
+                                    class="form-control"
+                                    [placeholder]="l('SearchWithThreeDot')"
+                                    type="text"
+                                    (keydown.enter)="getRecords()" />
+                                <button class="btn btn-primary" (click)="getRecords()">
+                                    <i class="flaticon-search-1" aria-label="Search"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row align-items-center">
+                    <p-tieredMenu #actionsMenu [model]="activeMenuItems()" [popup]="true" appendTo="body" />
+                    <div class="primeng-datatable-container" [busyIf]="primengTableHelper.isLoading()">
+                        <p-table
+                            #dataTable
+                            sortMode="multiple"
+                            (onLazyLoad)="getRecords($event)"
+                            [value]="primengTableHelper.records()"
+                            rows="{{ primengTableHelper.defaultRecordsCountPerPage }}"
+                            [paginator]="false"
+                            [lazy]="true"
+                            [scrollable]="true"
+                            scrollDirection="horizontal"
+                            [tableStyle]="{ 'min-width': '80rem' }"
+                            [resizableColumns]="primengTableHelper.resizableColumns">
+                            <ng-template #header>
+                                <!-- Columns and order as legacy (LHRMS) Employee_Attendance_ListView: Emp Code, Emp
+                                     Name, Attendance Type, Start Date, End Date, Start Time, End Time, Attendance
+                                     Hours, Total Attend Days, Comments. -->
+                                <tr>
+                                    <th
+                                        style="width: 130px"
+                                        [hidden]="
+                                            !(
+                                                [
+                                                    'Pages.PersonnelAdministration.EmployeeAttendances.Edit',
+                                                    'Pages.PersonnelAdministration.EmployeeAttendances.Delete'
+                                                ] | permissionAny
+                                            )
+                                        ">
+                                        {{ 'Actions' | localize }}
+                                    </th>
+                                    <th style="min-width: 110px" pSortableColumn="employee.code">
+                                        {{ 'EmpCode' | localize }}
+                                        <p-sortIcon field="employee.code" />
+                                    </th>
+                                    <th style="min-width: 200px" pSortableColumn="employee.fullNameEn">
+                                        {{ 'Employee' | localize }}
+                                        <p-sortIcon field="employee.fullNameEn" />
+                                    </th>
+                                    <th style="min-width: 160px" pSortableColumn="attendanceType.nameEn">
+                                        {{ 'AttendanceType' | localize }}
+                                        <p-sortIcon field="attendanceType.nameEn" />
+                                    </th>
+                                    <th style="min-width: 120px" pSortableColumn="startDate">
+                                        {{ 'StartDate' | localize }}
+                                        <p-sortIcon field="startDate" />
+                                    </th>
+                                    <th style="min-width: 120px" pSortableColumn="endDate">
+                                        {{ 'EndDate' | localize }}
+                                        <p-sortIcon field="endDate" />
+                                    </th>
+                                    <th style="min-width: 90px">{{ 'StartTime' | localize }}</th>
+                                    <th style="min-width: 90px">{{ 'EndTime' | localize }}</th>
+                                    <th style="min-width: 100px" pSortableColumn="attendanceHours">
+                                        {{ 'AttendanceHours' | localize }}
+                                        <p-sortIcon field="attendanceHours" />
+                                    </th>
+                                    <th style="min-width: 110px" pSortableColumn="totalAttendDays">
+                                        {{ 'TotalAttendDays' | localize }}
+                                        <p-sortIcon field="totalAttendDays" />
+                                    </th>
+                                    <th style="min-width: 200px">{{ 'Comments' | localize }}</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template #body let-record="$implicit">
+                                <tr>
+                                    <td
+                                        style="width: 130px"
+                                        [hidden]="
+                                            !(
+                                                [
+                                                    'Pages.PersonnelAdministration.EmployeeAttendances.Edit',
+                                                    'Pages.PersonnelAdministration.EmployeeAttendances.Delete'
+                                                ] | permissionAny
+                                            )
+                                        ">
+                                        <button
+                                            type="button"
+                                            class="btn btn-primary btn-sm dropdown-toggle"
+                                            (click)="showMenu($event, record, actionsMenu)">
+                                            <i class="fa fa-cog"></i>
+                                            {{ 'Actions' | localize }}
+                                        </button>
+                                    </td>
+                                    <td>{{ record.employeeCode }}</td>
+                                    <td>{{ record.employeeFullNameEn }}</td>
+                                    <td>{{ record.attendanceTypeName }}</td>
+                                    <td>{{ record.startDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                    <td>{{ record.endDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                    <td>{{ timeText(record.startTime) }}</td>
+                                    <td>{{ timeText(record.endTime) }}</td>
+                                    <td>{{ record.attendanceHours }}</td>
+                                    <td>{{ record.totalAttendDays }}</td>
+                                    <td>{{ record.comments }}</td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
+                        @if (primengTableHelper.totalRecordsCount() == 0) {
+                            <div class="primeng-no-data">{{ 'NoData' | localize }}</div>
+                        }
+                        <div class="primeng-paging-container">
+                            <p-paginator
+                                [rows]="primengTableHelper.defaultRecordsCountPerPage"
+                                #paginator
+                                (onPageChange)="getRecords($event)"
+                                [totalRecords]="primengTableHelper.totalRecordsCount()"
+                                [rowsPerPageOptions]="primengTableHelper.predefinedRecordsCountPerPage"
+                                [showCurrentPageReport]="true"
+                                [currentPageReportTemplate]="'TotalRecordsCount' | localize: primengTableHelper.totalRecordsCount()" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <createOrEditEmployeeAttendanceModal #createOrEditModal (modalSave)="reloadPage()" />
+</div>

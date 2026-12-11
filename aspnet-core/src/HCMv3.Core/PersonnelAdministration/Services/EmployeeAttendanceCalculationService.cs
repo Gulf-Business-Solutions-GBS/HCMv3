@@ -7,6 +7,7 @@ using Abp.UI;
 using HCMv3.PayrollManagement;
 using HCMv3.SystemSettings.Services;
 using HCMv3.TimeManagement;
+using HCMv3.Workflow;
 
 namespace HCMv3.PersonnelAdministration.Services;
 
@@ -50,6 +51,7 @@ public class EmployeeAttendanceCalculationService : HCMv3DomainServiceBase, IEmp
     /// <summary>Legacy <c>DateTimeExtension.DBDtNull</c> -- still found on rows migrated from legacy.</summary>
     private static readonly DateTime LegacyDbDateNull = new(1800, 1, 1);
 
+    private readonly IRepository<EmployeeAttendance> _attendanceRepository;
     private readonly IRepository<Employee> _employeeRepository;
     private readonly IRepository<AttendanceType> _attendanceTypeRepository;
     private readonly IRepository<AbsenceType> _absenceTypeRepository;
@@ -59,6 +61,7 @@ public class EmployeeAttendanceCalculationService : HCMv3DomainServiceBase, IEmp
     private readonly IEmployeeAbsenceCalculationService _absenceCalculation;
 
     public EmployeeAttendanceCalculationService(
+        IRepository<EmployeeAttendance> attendanceRepository,
         IRepository<Employee> employeeRepository,
         IRepository<AttendanceType> attendanceTypeRepository,
         IRepository<AbsenceType> absenceTypeRepository,
@@ -67,6 +70,7 @@ public class EmployeeAttendanceCalculationService : HCMv3DomainServiceBase, IEmp
         ISysSettingsAccessor settings,
         IEmployeeAbsenceCalculationService absenceCalculation)
     {
+        _attendanceRepository = attendanceRepository;
         _employeeRepository = employeeRepository;
         _attendanceTypeRepository = attendanceTypeRepository;
         _absenceTypeRepository = absenceTypeRepository;
@@ -75,6 +79,156 @@ public class EmployeeAttendanceCalculationService : HCMv3DomainServiceBase, IEmp
         _settings = settings;
         _absenceCalculation = absenceCalculation;
     }
+
+    #region << Validation >>
+
+    public async Task ValidateAndNormalizeAsync(EmployeeAttendance attendance)
+    {
+        if (attendance == null)
+        {
+            throw new ArgumentNullException(nameof(attendance));
+        }
+
+        // Lines 205-209.
+        if (attendance.EmployeeId <= 0)
+        {
+            throw new UserFriendlyException(L("EmployeeCannotBeBlank"));
+        }
+
+        if (attendance.AttendanceTypeId <= 0)
+        {
+            throw new UserFriendlyException(L("AttendanceTypeCannotBeBlank"));
+        }
+
+        // Lines 213, 232, 247.
+        if (attendance.StartDate == default)
+        {
+            throw new UserFriendlyException(L("StartDateCannotBeNull"));
+        }
+
+        if (attendance.AttendanceUnit == AttendanceUnit.Period)
+        {
+            // Lines 215-218.
+            if (attendance.EndDate == default)
+            {
+                throw new UserFriendlyException(L("EndDateCannotBeNull"));
+            }
+
+            if (attendance.EndDate.Date < attendance.StartDate.Date)
+            {
+                throw new UserFriendlyException(L("EndDateCannotBeEarlierThanStartDate"));
+            }
+
+            // Line 219 compares the stored values, an unset time being legacy's 1800-01-01: an End Time with no
+            // Start Time passes, a Start Time with no End Time does not. Here an unset time is default.
+            if (NormalizeUnsetTime(attendance.EndTime) < NormalizeUnsetTime(attendance.StartTime))
+            {
+                throw new UserFriendlyException(L("AttendanceEndTimeCannotBeEarlierThanStartTime"));
+            }
+
+            // Lines 222-226: either time entered makes it hourly-based attendance on a single day.
+            if ((!IsUnsetTime(attendance.StartTime) || !IsUnsetTime(attendance.EndTime))
+                && attendance.StartDate.Date != attendance.EndDate.Date)
+            {
+                throw new UserFriendlyException(L("AttendanceTimesRequireSameStartAndEndDate"));
+            }
+        }
+        else if (attendance.AttendanceUnit == AttendanceUnit.Day)
+        {
+            // Lines 234-237: checked before End Date is forced to Start Date.
+            if (attendance.EndDate != default && attendance.EndDate.Date < attendance.StartDate.Date)
+            {
+                throw new UserFriendlyException(L("EndDateCannotBeEarlierThanStartDate"));
+            }
+
+            // Lines 239-242. Total Attend Days stays as typed (lines 368-371).
+            attendance.StartTime = default;
+            attendance.EndTime = default;
+            attendance.AttendanceHours = 0;
+            attendance.EndDate = attendance.StartDate;
+        }
+        else if (attendance.AttendanceUnit == AttendanceUnit.Hours)
+        {
+            // Lines 252-257.
+            attendance.EndDate = attendance.StartDate;
+            attendance.StartTime = default;
+            attendance.EndTime = default;
+
+            if (attendance.AttendanceHours == 0)
+            {
+                throw new UserFriendlyException(L("AttendanceHoursRequiredForHoursUnit"));
+            }
+        }
+
+        // Lines 228, 243, 259.
+        await EnsureNoDuplicateAsync(attendance);
+    }
+
+    public Task EnsureNoDuplicateAsync(EmployeeAttendance attendance)
+    {
+        if (attendance == null)
+        {
+            throw new ArgumentNullException(nameof(attendance));
+        }
+
+        var start = attendance.StartDate.Date;
+        var end = attendance.EndDate.Date;
+
+        EmployeeAttendance duplicate;
+
+        // A row awaiting approval is hidden by the ApprovedOnly filter, yet must still block a second identical
+        // entry, as the approval handler always required.
+        using (CurrentUnitOfWork.DisableFilter(HCMv3DataFilters.ApprovedOnly))
+        {
+            var candidates = _attendanceRepository.GetAll()
+                .Where(a => a.Id != attendance.Id
+                            && a.EmployeeId == attendance.EmployeeId
+                            && a.AttendanceTypeId == attendance.AttendanceTypeId
+                            && (a.WorkflowStatus == null
+                                || a.WorkflowStatus == RequestStatus.Approved
+                                || a.WorkflowStatus == RequestStatus.Closed
+                                || a.WorkflowStatus == RequestStatus.Open));
+
+            duplicate = attendance.AttendanceUnit == AttendanceUnit.Day
+                // Lines 281-287: Day against Day on the same Start Date.
+                ? candidates
+                    .Where(a => a.AttendanceUnit == AttendanceUnit.Day && a.StartDate.Date == start)
+                    .OrderBy(a => a.Id)
+                    .FirstOrDefault()
+                // Lines 269-275: Period/Hours against any overlapping Period/Hours.
+                : candidates
+                    .Where(a => a.AttendanceUnit != AttendanceUnit.Day
+                                && !(a.StartDate.Date > end || a.EndDate.Date < start))
+                    .OrderBy(a => a.Id)
+                    .FirstOrDefault();
+        }
+
+        if (duplicate == null)
+        {
+            return Task.CompletedTask;
+        }
+
+        // Lines 291-307: the message names the entry already there.
+        var employee = _employeeRepository.GetAll().FirstOrDefault(e => e.Id == attendance.EmployeeId);
+        var attendanceType = _attendanceTypeRepository.GetAll().FirstOrDefault(t => t.Id == attendance.AttendanceTypeId);
+
+        var details = new System.Text.StringBuilder()
+            .AppendLine(L("Employee") + " : " + CodeWithFullNameEn(employee))
+            .AppendLine(L("AttendanceType") + " : " + attendanceType?.NameEn)
+            .AppendLine(L("AttendanceUnit") + " : " + L(duplicate.AttendanceUnit.ToString()))
+            .AppendLine(L("StartDate") + " : " + FormatDate(duplicate.StartDate))
+            .AppendLine(L("EndDate") + " : " + FormatDate(duplicate.EndDate));
+
+        if (duplicate.AttendanceUnit == AttendanceUnit.Hours)
+        {
+            details.AppendLine(L("AttendanceHours") + " : "
+                + duplicate.AttendanceHours.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        }
+
+        throw new UserFriendlyException(L("EmployeeAttendanceEntryAlreadyPresent"), details.ToString().TrimEnd());
+    }
+
+    #endregion
 
     #region << TotalAttendDays >>
 
@@ -408,6 +562,8 @@ public class EmployeeAttendanceCalculationService : HCMv3DomainServiceBase, IEmp
     /// rows migrated from legacy still carry the 1800-01-01 sentinel.
     /// </summary>
     private static bool IsUnsetTime(DateTime value) => value == default || value == LegacyDbDateNull;
+
+    private static DateTime NormalizeUnsetTime(DateTime value) => IsUnsetTime(value) ? default : value;
 
     private static string FormatDate(DateTime date) =>
         date.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture);

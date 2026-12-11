@@ -2,13 +2,9 @@ import { Component, inject, output, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     AbsenceTypeDto,
-    AccrualPeriod,
     AttendanceTypesServiceProxy,
     CreateOrEditAttendanceTypeDto,
     GetAllAbsenceTypesInput,
-    GetAllWageTypesInput,
-    WageTypeDto,
-    WageTypesServiceProxy,
     AbsenceTypesServiceProxy,
 } from '@shared/service-proxies/service-proxies';
 import { ModalDirective } from 'ngx-bootstrap/modal';
@@ -26,7 +22,6 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 })
 export class CreateOrEditAttendanceTypeModalComponent extends AppComponentBase {
     private _attendanceTypesService = inject(AttendanceTypesServiceProxy);
-    private _wageTypesService = inject(WageTypesServiceProxy);
     private _absenceTypesService = inject(AbsenceTypesServiceProxy);
 
     readonly modal = viewChild<ModalDirective>('createOrEditModal');
@@ -35,27 +30,10 @@ export class CreateOrEditAttendanceTypeModalComponent extends AppComponentBase {
     readonly active = signal<boolean>(false);
     readonly saving = signal<boolean>(false);
     readonly attendanceType = signal<CreateOrEditAttendanceTypeDto>(new CreateOrEditAttendanceTypeDto());
-    readonly wageTypes = signal<WageTypeDto[]>([]);
     readonly absenceTypes = signal<AbsenceTypeDto[]>([]);
-
-    readonly accrualPeriods = [
-        { value: AccrualPeriod.NoAccrual, name: 'NoAccrual' },
-        { value: AccrualPeriod.CalendarYear, name: 'CalendarYear' },
-        { value: AccrualPeriod.FiscalYear, name: 'FiscalYear' },
-        { value: AccrualPeriod.WorkYear, name: 'WorkYear' },
-        { value: AccrualPeriod.BiAnnual, name: 'BiAnnual' },
-        { value: AccrualPeriod.PerEmployment, name: 'PerEmployment' },
-        { value: AccrualPeriod.Custom, name: 'Custom' },
-    ];
 
     show(attendanceTypeId?: number): void {
         this.active.set(true);
-
-        this._wageTypesService
-            .getAll(
-                new GetAllWageTypesInput({ maxResultCount: 1000, skipCount: 0, sorting: undefined, filter: undefined })
-            )
-            .subscribe((result) => this.wageTypes.set(result.items));
 
         this._absenceTypesService
             .getAll(
@@ -98,6 +76,15 @@ export class CreateOrEditAttendanceTypeModalComponent extends AppComponentBase {
     close(): void {
         this.active.set(false);
         this.modal().hide();
+    }
+
+    /** Legacy NameEn setter: while Name Ar is blank it follows Name En. The server does the same on save. */
+    updateNameEn(value: string): void {
+        const current = this.attendanceType();
+        if (!current.nameAr || current.nameAr === current.nameEn) {
+            this.updateField('nameAr', value);
+        }
+        this.updateField('nameEn', value);
     }
 
     updateField(field: keyof CreateOrEditAttendanceTypeDto, value: any): void {

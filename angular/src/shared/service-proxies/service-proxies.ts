@@ -34750,6 +34750,62 @@ export class EmployeeAttendancesServiceProxy {
     }
 
     /**
+     * @param body (optional) 
+     * @return OK
+     */
+    calculateEmployeeAttendance(body?: CreateOrEditEmployeeAttendanceDto | undefined): Observable<EmployeeAttendanceCalculationDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeAttendances/CalculateEmployeeAttendance";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processCalculateEmployeeAttendance(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processCalculateEmployeeAttendance(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<EmployeeAttendanceCalculationDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<EmployeeAttendanceCalculationDto>;
+        }));
+    }
+
+    protected processCalculateEmployeeAttendance(response: HttpResponseBase): Observable<EmployeeAttendanceCalculationDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = EmployeeAttendanceCalculationDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
      * @param id (optional) 
      * @return OK
      */
@@ -34792,6 +34848,62 @@ export class EmployeeAttendancesServiceProxy {
         if (status === 200) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
             return _observableOf(null as any);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    getEmployeesForLookup(body?: GetEmployeeAttendanceEmployeesInput | undefined): Observable<ListResultDtoOfSimpleLookupDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeAttendances/GetEmployeesForLookup";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetEmployeesForLookup(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetEmployeesForLookup(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+        }));
+    }
+
+    protected processGetEmployeesForLookup(response: HttpResponseBase): Observable<ListResultDtoOfSimpleLookupDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ListResultDtoOfSimpleLookupDto.fromJS(resultData200);
+            return _observableOf(result200);
             }));
         } else if (status !== 200 && status !== 204) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
@@ -189663,7 +189775,7 @@ export class CreateOrEditAttendanceTypeDto implements ICreateOrEditAttendanceTyp
     id!: number | undefined;
     code!: string | undefined;
     nameEn!: string;
-    nameAr!: string;
+    nameAr!: string | undefined;
     isPaid!: boolean;
     haveQuotaAccrual!: boolean;
     includeWeekend!: boolean;
@@ -189734,7 +189846,7 @@ export interface ICreateOrEditAttendanceTypeDto {
     id: number | undefined;
     code: string | undefined;
     nameEn: string;
-    nameAr: string;
+    nameAr: string | undefined;
     isPaid: boolean;
     haveQuotaAccrual: boolean;
     includeWeekend: boolean;
@@ -219544,6 +219656,58 @@ export interface IEmployeeAssignedTaskDto {
     workflowRequestId: number | undefined;
 }
 
+export class EmployeeAttendanceCalculationDto implements IEmployeeAttendanceCalculationDto {
+    startDate!: DateTime;
+    endDate!: DateTime;
+    attendanceHours!: number;
+    totalAttendDays!: number;
+    error!: string | undefined;
+
+    constructor(data?: IEmployeeAttendanceCalculationDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
+            this.endDate = _data["endDate"] ? DateTime.fromISO(_data["endDate"].toString()) : undefined as any;
+            this.attendanceHours = _data["attendanceHours"];
+            this.totalAttendDays = _data["totalAttendDays"];
+            this.error = _data["error"];
+        }
+    }
+
+    static fromJS(data: any): EmployeeAttendanceCalculationDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new EmployeeAttendanceCalculationDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
+        data["endDate"] = this.endDate ? this.endDate.toString() : undefined as any;
+        data["attendanceHours"] = this.attendanceHours;
+        data["totalAttendDays"] = this.totalAttendDays;
+        data["error"] = this.error;
+        return data;
+    }
+}
+
+export interface IEmployeeAttendanceCalculationDto {
+    startDate: DateTime;
+    endDate: DateTime;
+    attendanceHours: number;
+    totalAttendDays: number;
+    error: string | undefined;
+}
+
 export class EmployeeAttendanceDto implements IEmployeeAttendanceDto {
     id!: number;
     employeeId!: number;
@@ -242935,6 +243099,7 @@ export class GetAllEmployeeAttendancesInput implements IGetAllEmployeeAttendance
     skipCount!: number;
     sorting!: string | undefined;
     employeeId!: number | undefined;
+    filter!: string | undefined;
 
     constructor(data?: IGetAllEmployeeAttendancesInput) {
         if (data) {
@@ -242951,6 +243116,7 @@ export class GetAllEmployeeAttendancesInput implements IGetAllEmployeeAttendance
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
             this.employeeId = _data["employeeId"];
+            this.filter = _data["filter"];
         }
     }
 
@@ -242967,6 +243133,7 @@ export class GetAllEmployeeAttendancesInput implements IGetAllEmployeeAttendance
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
         data["employeeId"] = this.employeeId;
+        data["filter"] = this.filter;
         return data;
     }
 }
@@ -242976,6 +243143,7 @@ export interface IGetAllEmployeeAttendancesInput {
     skipCount: number;
     sorting: string | undefined;
     employeeId: number | undefined;
+    filter: string | undefined;
 }
 
 export class GetAllEmployeeBanksInput implements IGetAllEmployeeBanksInput {
@@ -262654,8 +262822,46 @@ export interface IGetEmployeeAssignedTaskForEditOutput {
     canEditTaskDetails: boolean;
 }
 
+export class GetEmployeeAttendanceEmployeesInput implements IGetEmployeeAttendanceEmployeesInput {
+    filter!: string | undefined;
+
+    constructor(data?: IGetEmployeeAttendanceEmployeesInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.filter = _data["filter"];
+        }
+    }
+
+    static fromJS(data: any): GetEmployeeAttendanceEmployeesInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetEmployeeAttendanceEmployeesInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["filter"] = this.filter;
+        return data;
+    }
+}
+
+export interface IGetEmployeeAttendanceEmployeesInput {
+    filter: string | undefined;
+}
+
 export class GetEmployeeAttendanceForEditOutput implements IGetEmployeeAttendanceForEditOutput {
     employeeAttendance!: CreateOrEditEmployeeAttendanceDto;
+    employeeCode!: string | undefined;
+    employeeFullNameEn!: string | undefined;
 
     constructor(data?: IGetEmployeeAttendanceForEditOutput) {
         if (data) {
@@ -262669,6 +262875,8 @@ export class GetEmployeeAttendanceForEditOutput implements IGetEmployeeAttendanc
     init(_data?: any) {
         if (_data) {
             this.employeeAttendance = _data["employeeAttendance"] ? CreateOrEditEmployeeAttendanceDto.fromJS(_data["employeeAttendance"]) : undefined as any;
+            this.employeeCode = _data["employeeCode"];
+            this.employeeFullNameEn = _data["employeeFullNameEn"];
         }
     }
 
@@ -262682,12 +262890,16 @@ export class GetEmployeeAttendanceForEditOutput implements IGetEmployeeAttendanc
     toJSON(data?: any) {
         data = typeof data === 'object' ? data : {};
         data["employeeAttendance"] = this.employeeAttendance ? this.employeeAttendance.toJSON() : undefined as any;
+        data["employeeCode"] = this.employeeCode;
+        data["employeeFullNameEn"] = this.employeeFullNameEn;
         return data;
     }
 }
 
 export interface IGetEmployeeAttendanceForEditOutput {
     employeeAttendance: CreateOrEditEmployeeAttendanceDto;
+    employeeCode: string | undefined;
+    employeeFullNameEn: string | undefined;
 }
 
 export class GetEmployeeAttendanceQuotaForEditOutput implements IGetEmployeeAttendanceQuotaForEditOutput {

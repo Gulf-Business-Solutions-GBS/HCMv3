@@ -2371,6 +2371,14 @@ export class AppNavigationService {
                         'flaticon-calendar-1',
                         '/app/admin/employee-absence-quotas'
                     ),
+                    // Every employee's attendance (legacy Transactions > Payroll Management > "Attendance"); also on
+                    // each employee's Attendance tab.
+                    new AppMenuItem(
+                        'EmployeeAttendanceList',
+                        'Pages.PersonnelAdministration.EmployeeAttendances',
+                        'flaticon-time-3',
+                        '/app/admin/employee-attendances'
+                    ),
                     // Every employee's leave adjustments (legacy Payroll Transaction > "Leave Abs Adjustment"); also
                     // on each employee's Abs Adjustment tab.
                     new AppMenuItem(

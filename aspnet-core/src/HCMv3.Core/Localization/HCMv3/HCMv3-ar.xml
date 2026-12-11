@@ -6991,6 +6991,13 @@
     <text name="StartDateCannotBeNull">لا يمكن ترك تاريخ البداية فارغاً.</text>
     <text name="EndDateCannotBeNull">لا يمكن ترك تاريخ النهاية فارغاً.</text>
     <text name="EmployeeOnHoldList">الموظف المعلَّق</text>
+    <text name="EmployeeAttendanceList">الحضور</text>
+    <text name="AttendanceTypeCannotBeBlank">لا يمكن ترك نوع الحضور فارغاً.</text>
+    <text name="AttendanceEndTimeCannotBeEarlierThanStartTime">لا يمكن أن يكون وقت نهاية الحضور قبل وقت البدء.</text>
+    <text name="AttendanceTimesRequireSameStartAndEndDate">تم إدخال وقت البدء ووقت النهاية (حضور بالساعة)، لذا يجب أن يكون تاريخ البداية مطابقاً لتاريخ الانتهاء.</text>
+    <text name="AttendanceHoursRequiredForHoursUnit">لا يمكن أن تكون ساعات الحضور فارغة أو صفراً عندما تكون وحدة الحضور = ساعات.</text>
+    <text name="EmployeeAttendanceEntryAlreadyPresent">يوجد بالفعل قيد حضور للموظف.</text>
+    <text name="AttendanceUnitHint">فترة: تاريخ البداية والانتهاء، أو وقت البدء والنهاية في يوم واحد. يوم: تُدخل الأيام في تاريخ البداية. ساعات: تُدخل الساعات في تاريخ البداية.</text>
     <text name="HoldStartDateCannotBeNull">لا يمكن ترك تاريخ بداية الإيقاف فارغاً.</text>
     <text name="HoldEndDateCannotBeNull">لا يمكن ترك تاريخ نهاية الإيقاف فارغاً.</text>
     <text name="OnHoldConflictFoundForEmployee">يوجد تعارض في فترات الإيقاف للموظف : {0}</text>

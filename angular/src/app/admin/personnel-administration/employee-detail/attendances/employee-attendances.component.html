@@ -35,8 +35,8 @@
                             ">
                             {{ 'Actions' | localize }}
                         </th>
-                        <th>{{ 'AttendanceTypeId' | localize }}</th>
-                        <th>{{ 'AttendanceUnit' | localize }}</th>
+                        <!-- Columns and order as legacy (LHRMS) Employee_Attendance_ListView, less the employee. -->
+                        <th>{{ 'AttendanceType' | localize }}</th>
                         <th pSortableColumn="startDate">
                             {{ 'StartDate' | localize }}
                             <p-sortIcon field="startDate" />
@@ -45,8 +45,11 @@
                             {{ 'EndDate' | localize }}
                             <p-sortIcon field="endDate" />
                         </th>
+                        <th>{{ 'StartTime' | localize }}</th>
+                        <th>{{ 'EndTime' | localize }}</th>
                         <th>{{ 'AttendanceHours' | localize }}</th>
                         <th>{{ 'TotalAttendDays' | localize }}</th>
+                        <th>{{ 'Comments' | localize }}</th>
                     </tr>
                 </ng-template>
                 <ng-template #body let-record="$implicit">
@@ -69,11 +72,13 @@
                             </button>
                         </td>
                         <td>{{ record.attendanceTypeName }}</td>
-                        <td>{{ record.attendanceUnit }}</td>
-                        <td>{{ record.startDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                        <td>{{ record.endDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                        <td>{{ record.startDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                        <td>{{ record.endDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                        <td>{{ timeText(record.startTime) }}</td>
+                        <td>{{ timeText(record.endTime) }}</td>
                         <td>{{ record.attendanceHours }}</td>
                         <td>{{ record.totalAttendDays }}</td>
+                        <td>{{ record.comments }}</td>
                     </tr>
                 </ng-template>
             </p-table>

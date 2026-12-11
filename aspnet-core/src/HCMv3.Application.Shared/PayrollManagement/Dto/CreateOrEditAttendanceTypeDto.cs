@@ -21,7 +21,7 @@ public class CreateOrEditAttendanceTypeDto
     [StringLength(SimpleLookupConsts.MaxNameLength)]
     public string NameEn { get; set; }
 
-    [Required]
+    /// <summary>Optional. Left blank it takes Name En, as legacy's NameEn setter did.</summary>
     [StringLength(SimpleLookupConsts.MaxNameLength)]
     public string NameAr { get; set; }
 
