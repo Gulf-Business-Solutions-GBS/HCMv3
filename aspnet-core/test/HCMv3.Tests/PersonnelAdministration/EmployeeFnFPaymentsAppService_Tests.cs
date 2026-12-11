@@ -53,7 +53,8 @@ public class EmployeeFnFPaymentsAppService_Tests : FullAndFinalTestBase
         //Assert
         var result = await _appService.GetAll(new GetAllEmployeeFnFPaymentsInput { EmployeeId = employeeId });
         result.TotalCount.ShouldBe(1);
-        result.Items[0].IndemnityCompensateAmount.ShouldBe(2000);
+        // Legacy's IndemnityCompensateAmount is read-only: the typed 2000 is replaced by 45 days x 260 / 26.
+        result.Items[0].IndemnityCompensateAmount.ShouldBe(450);
 
         UsingDbContext(context =>
             context.Set<EmployeeGratuity>().Single(g => g.EmployeeId == employeeId && !g.IsDeleted).GratuityPaidDays.ShouldBe(45));

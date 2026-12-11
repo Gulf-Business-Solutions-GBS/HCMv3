@@ -64,6 +64,9 @@ public interface IFullAndFinalExitService
     /// <summary>Σ live balance due over the employee's open loans.</summary>
     Task<double> GetLoanBalanceDueAmountAsync(int employeeId);
 
+    /// <summary>Legacy <c>CheckPendingLoans</c>' list: each open loan's type and live balance due.</summary>
+    Task<List<FullAndFinalPendingLoan>> GetPendingLoansAsync(int employeeId);
+
     /// <summary>Legacy bonus and pending-loan checks (791-797), run after the quota balance checks.</summary>
     Task ValidateBonusAndLoansAsync(FullAndFinalValues current);
 
@@ -109,6 +112,7 @@ public class FullAndFinalExitService : HCMv3DomainServiceBase, IFullAndFinalExit
     private readonly IRepository<User, long> _userRepository;
     private readonly ISysSettingsAccessor _settings;
     private readonly ICurrencyService _currencyService;
+    private readonly IRepository<LoanType> _loanTypeRepository;
 
     public FullAndFinalExitService(
         IRepository<Employee> employeeRepository,
@@ -126,7 +130,8 @@ public class FullAndFinalExitService : HCMv3DomainServiceBase, IFullAndFinalExit
         IRepository<Nationality> nationalityRepository,
         IRepository<User, long> userRepository,
         ISysSettingsAccessor settings,
-        ICurrencyService currencyService)
+        ICurrencyService currencyService,
+        IRepository<LoanType> loanTypeRepository)
     {
         _employeeRepository = employeeRepository;
         _assetRepository = assetRepository;
@@ -144,6 +149,7 @@ public class FullAndFinalExitService : HCMv3DomainServiceBase, IFullAndFinalExit
         _userRepository = userRepository;
         _settings = settings;
         _currencyService = currencyService;
+        _loanTypeRepository = loanTypeRepository;
     }
 
     #region << Assets >>
@@ -291,6 +297,24 @@ public class FullAndFinalExitService : HCMv3DomainServiceBase, IFullAndFinalExit
         }
 
         return total;
+    }
+
+    /// <inheritdoc/>
+    public async Task<List<FullAndFinalPendingLoan>> GetPendingLoansAsync(int employeeId)
+    {
+        var pending = new List<FullAndFinalPendingLoan>();
+
+        foreach (var loan in _loanRepository.GetAll().Where(r => r.EmployeeId == employeeId).OrderBy(r => r.Id).ToList())
+        {
+            var balance = await LiveBalanceDueAsync(loan);
+            if (balance > 0)
+            {
+                var loanTypeName = _loanTypeRepository.GetAll().Where(t => t.Id == loan.LoanTypeId).Select(t => t.NameEn).FirstOrDefault();
+                pending.Add(new FullAndFinalPendingLoan { LoanTypeName = loanTypeName, BalanceDueAmount = balance });
+            }
+        }
+
+        return pending;
     }
 
     /// <inheritdoc/>

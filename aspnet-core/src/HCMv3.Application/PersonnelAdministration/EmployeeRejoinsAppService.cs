@@ -5,8 +5,11 @@ using System.Threading.Tasks;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Domain.Repositories;
+using Abp.Extensions;
 using Abp.Linq.Extensions;
+using Abp.UI;
 using HCMv3.Authorization;
+using HCMv3.GeneralMasterInfo.Dto;
 using HCMv3.PersonnelAdministration.Dto;
 using HCMv3.PersonnelAdministration.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -25,15 +28,18 @@ public class EmployeeRejoinsAppService : HCMv3AppServiceBase, IEmployeeRejoinsAp
 {
     private readonly IRepository<EmployeeRejoin> _repository;
     private readonly IRepository<Employee> _employeeRepository;
+    private readonly IRepository<EmployeeFnFPayment> _fnfPaymentRepository;
     private readonly IEmployeeRejoinService _rejoinService;
 
     public EmployeeRejoinsAppService(
         IRepository<EmployeeRejoin> repository,
         IRepository<Employee> employeeRepository,
+        IRepository<EmployeeFnFPayment> fnfPaymentRepository,
         IEmployeeRejoinService rejoinService)
     {
         _repository = repository;
         _employeeRepository = employeeRepository;
+        _fnfPaymentRepository = fnfPaymentRepository;
         _rejoinService = rejoinService;
     }
 
@@ -41,10 +47,16 @@ public class EmployeeRejoinsAppService : HCMv3AppServiceBase, IEmployeeRejoinsAp
     public async Task<PagedResultDto<EmployeeRejoinDto>> GetAll(GetAllEmployeeRejoinsInput input)
     {
         input.Normalize();
+        var filter = input.Filter?.Trim();
 
         var query = _repository.GetAll()
             .Include(r => r.Employee)
-            .WhereIf(input.EmployeeId.HasValue, r => r.EmployeeId == input.EmployeeId.Value);
+            .WhereIf(input.EmployeeId.HasValue, r => r.EmployeeId == input.EmployeeId.Value)
+            .WhereIf(!filter.IsNullOrWhiteSpace(), r =>
+                r.Employee.Code.Contains(filter) ||
+                r.Employee.FullNameEn.Contains(filter) ||
+                r.Employee.FullNameAr.Contains(filter) ||
+                r.Comments.Contains(filter));
 
         var totalCount = await query.CountAsync();
 
@@ -62,9 +74,18 @@ public class EmployeeRejoinsAppService : HCMv3AppServiceBase, IEmployeeRejoinsAp
     public async Task<GetEmployeeRejoinForEditOutput> GetEmployeeRejoinForEdit(EntityDto input)
     {
         var entity = await _repository.GetAsync(input.Id);
+        var employee = await _employeeRepository.GetAll()
+            .Where(e => e.Id == entity.EmployeeId)
+            .Select(e => new { e.Code, e.FullNameEn })
+            .FirstOrDefaultAsync();
+
+        var balances = await _rejoinService.GetBalancesBeforeAsync(EmployeeRejoinValues.From(entity));
 
         return new GetEmployeeRejoinForEditOutput
         {
+            EmployeeCode = employee?.Code,
+            EmployeeFullNameEn = employee?.FullNameEn,
+            Balances = balances == null ? null : ToBalancesDto(balances),
             EmployeeRejoin = new CreateOrEditEmployeeRejoinDto
             {
                 Id = entity.Id,
@@ -130,6 +151,67 @@ public class EmployeeRejoinsAppService : HCMv3AppServiceBase, IEmployeeRejoinsAp
         await _rejoinService.UndoAsync(previous);
 
         await _repository.DeleteAsync(entity);
+    }
+
+    /// <summary>
+    /// Legacy <c>EmployeeRejoin.AllowedEmployeeList</c>: every employee with a Full &amp; Final payment, whatever
+    /// their status (legacy did not filter further; the save's own checks refuse a rejoin that clashes).
+    /// </summary>
+    [HttpPost]
+    public async Task<ListResultDto<SimpleLookupDto>> GetEmployeesForLookup(GetEmployeeRejoinEmployeesInput input)
+    {
+        var filter = input?.Filter?.Trim();
+
+        var settledIds = _fnfPaymentRepository.GetAll().Select(f => f.EmployeeId).Distinct();
+
+        var items = await _employeeRepository.GetAll()
+            .Where(e => settledIds.Contains(e.Id))
+            .WhereIf(!filter.IsNullOrWhiteSpace(), e =>
+                e.Code.Contains(filter) ||
+                e.FullNameEn.Contains(filter) ||
+                e.FullNameAr.Contains(filter))
+            .OrderBy(e => e.Code.Length)
+            .ThenBy(e => e.Code)
+            .Select(e => new SimpleLookupDto
+            {
+                Id = e.Id,
+                Code = e.Code,
+                NameEn = e.FullNameEn,
+                NameAr = e.FullNameAr
+            })
+            .ToListAsync();
+
+        return new ListResultDto<SimpleLookupDto>(items);
+    }
+
+    /// <summary>
+    /// The balances a rejoin of the employee would carry forward or set to zero, read as the save reads them, so
+    /// the dialog can show what each tick does.
+    /// </summary>
+    public async Task<EmployeeRejoinBalancesDto> GetRejoinBalances(EntityDto input)
+    {
+        var balances = await _rejoinService.GetBalancesAsync(input.Id)
+                       ?? throw new UserFriendlyException(L("EmployeeNotFound"));
+
+        return ToBalancesDto(balances);
+    }
+
+    private static EmployeeRejoinBalancesDto ToBalancesDto(EmployeeRejoinBalances balances)
+    {
+        return new EmployeeRejoinBalancesDto
+        {
+            EmployeeId = balances.EmployeeId,
+            EmployeeCode = balances.EmployeeCode,
+            EmployeeFullNameEn = balances.EmployeeFullNameEn,
+            JoiningDate = balances.JoiningDate,
+            Status = balances.Status,
+            LeaveBalance = balances.LeaveBalance,
+            TicketBalance = balances.TicketBalance,
+            IndemnityBalance = balances.IndemnityBalance,
+            OpenLoanCount = balances.OpenLoanCount,
+            OpenLoanBalance = balances.OpenLoanBalance,
+            OpenLoanInstallment = balances.OpenLoanInstallment
+        };
     }
 
     /// <summary>

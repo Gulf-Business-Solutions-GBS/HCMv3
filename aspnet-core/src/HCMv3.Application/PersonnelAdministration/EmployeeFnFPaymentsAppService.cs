@@ -1,46 +1,79 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Dynamic.Core;
 using System.Threading.Tasks;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Domain.Repositories;
+using Abp.Extensions;
 using Abp.Linq.Extensions;
+using Abp.Timing;
 using HCMv3.Authorization;
+using HCMv3.GeneralMasterInfo.Dto;
 using HCMv3.PersonnelAdministration.Dto;
 using HCMv3.PersonnelAdministration.Services;
+using HCMv3.SystemSettings.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace HCMv3.PersonnelAdministration;
 
 /// <summary>
-/// Application service for <see cref="EmployeeFnFPayment"/> (ported from legacy XAF EmployeeFnFPayment).
+/// Application service for <see cref="EmployeeFnFPayment"/> (ported from legacy XAF EmployeeFnFPayment, the
+/// "End of Service" screen).
 ///
 /// <para>Saving and deleting run legacy's F&amp;F side effects through <see cref="IFullAndFinalSettlementService"/>:
 /// the validations, the indemnity (<c>EmployeeGratuity</c>) row the end-of-service off-cycle pays from, leave
 /// encashment, ticket compensation, the indemnity pay adjustment, and the employee going inactive.
 /// The asset check, bonus pay, loans, the position and the login go through
 /// <see cref="IFullAndFinalExitService"/>, called from the settlement service at legacy's own points.</para>
+///
+/// <para>The screen's calculated read-outs (legacy's non-persisted getters) come from
+/// <see cref="GetFullAndFinalBalances"/> (per employee) and <see cref="GetFullAndFinalAmounts"/> (per entered
+/// date and days). <c>IndemnityCompensateAmount</c> is read-only in legacy and is worked out again on save.</para>
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_PersonnelAdministration_EmployeeFnFPayments)]
 public class EmployeeFnFPaymentsAppService : HCMv3AppServiceBase, IEmployeeFnFPaymentsAppService
 {
     private readonly IRepository<EmployeeFnFPayment> _repository;
+    private readonly IRepository<Employee> _employeeRepository;
+    private readonly IRepository<EmployeeSeparation> _separationRepository;
+    private readonly IRepository<EmployeeBasicPay> _basicPayRepository;
+    private readonly IRepository<EmployeeBasicPayDetail> _basicPayDetailRepository;
+    private readonly IRepository<EmployeeSponsor> _sponsorRepository;
     private readonly IFullAndFinalSettlementService _settlementService;
+    private readonly IFullAndFinalExitService _exitService;
+    private readonly ISysSettingsAccessor _settings;
 
     public EmployeeFnFPaymentsAppService(
         IRepository<EmployeeFnFPayment> repository,
-        IFullAndFinalSettlementService settlementService)
+        IRepository<Employee> employeeRepository,
+        IRepository<EmployeeSeparation> separationRepository,
+        IRepository<EmployeeBasicPay> basicPayRepository,
+        IRepository<EmployeeBasicPayDetail> basicPayDetailRepository,
+        IRepository<EmployeeSponsor> sponsorRepository,
+        IFullAndFinalSettlementService settlementService,
+        IFullAndFinalExitService exitService,
+        ISysSettingsAccessor settings)
     {
         _repository = repository;
+        _employeeRepository = employeeRepository;
+        _separationRepository = separationRepository;
+        _basicPayRepository = basicPayRepository;
+        _basicPayDetailRepository = basicPayDetailRepository;
+        _sponsorRepository = sponsorRepository;
         _settlementService = settlementService;
+        _exitService = exitService;
+        _settings = settings;
     }
 
     public async Task<FullAndFinalBalancesDto> GetFullAndFinalBalances(EntityDto input)
     {
-        var balances = await _settlementService.GetBalancesAsync(input.Id);
+        var employeeId = input.Id;
+        var balances = await _settlementService.GetBalancesAsync(employeeId);
 
-        return new FullAndFinalBalancesDto
+        var dto = new FullAndFinalBalancesDto
         {
             LeaveAccrualDays = balances.LeaveAccrualDays,
             LeaveRemainingDays = balances.LeaveRemainingDays,
@@ -61,6 +94,141 @@ public class EmployeeFnFPaymentsAppService : HCMv3AppServiceBase, IEmployeeFnFPa
             LoanBalanceDueAmount = balances.LoanBalanceDueAmount,
             SuggestedBonusPay = balances.SuggestedBonusPay
         };
+
+        // Legacy EmployeeFnfPaymentController.OnViewControlsCreated: with auto-fill on, the two compensate-day
+        // fields are editable only when EditableAutoFillFnFCompensation is on too.
+        var payrollSettings = await _settings.GetPayrollSettingsAsync();
+        var autoFill = payrollSettings?.AutoFillFnFCompensation ?? false;
+        dto.CompensateDaysEditable = !autoFill || (payrollSettings?.EditableAutoFillFnFCompensation ?? false);
+
+        // Legacy "Basic Info" tab.
+        dto.JoiningDate = await _employeeRepository.GetAll()
+            .Where(e => e.Id == employeeId)
+            .Select(e => (DateTime?)e.JoiningDate)
+            .FirstOrDefaultAsync();
+        dto.LastDayInService = await LastDayInServiceAsync(employeeId);
+        dto.TotalUnpaidDays = await _settlementService.GetTotalUnpaidDaysAsync(employeeId);
+
+        // Legacy BasicPayStart/End/Total and the BasicPay grid: the basic pay current TODAY (not the compensation date).
+        var today = Clock.Now.Date;
+        var basicPay = await _basicPayRepository.GetAll()
+            .Where(r => r.EmployeeId == employeeId && r.StartDate <= today && r.EndDate >= today)
+            .OrderBy(r => r.Id)
+            .FirstOrDefaultAsync();
+        if (basicPay != null)
+        {
+            dto.BasicPayStart = basicPay.StartDate;
+            dto.BasicPayEnd = basicPay.EndDate;
+            dto.BasicTotal = basicPay.Amount;
+            dto.BasicPayDetails = await _basicPayDetailRepository.GetAll()
+                .Where(r => r.EmployeeBasicPayId == basicPay.Id)
+                .OrderBy(r => r.Id)
+                .Select(r => new FullAndFinalBasicPayDetailDto
+                {
+                    WageTypeName = r.WageType.NameEn,
+                    Amount = r.Amount,
+                    CurrencyName = r.Currency.NameEn
+                })
+                .ToListAsync();
+        }
+
+        // Legacy "Sponsor Info" tab: sponsor assignments current today.
+        dto.Sponsors = await _sponsorRepository.GetAll()
+            .Where(r => r.EmployeeId == employeeId && r.StartDate <= today && r.EndDate >= today)
+            .OrderBy(r => r.StartDate)
+            .Select(r => new FullAndFinalSponsorDto
+            {
+                SponsorName = r.Sponsor.NameEn,
+                StartDate = r.StartDate,
+                EndDate = r.EndDate,
+                GovtJobTitleName = r.GovtJobTitle.NameEn,
+                EmpSponsorRelation = r.EmpSponsorRelation,
+                ContractSalary = r.ContractSalary,
+                SalaryCurrencyName = r.SalaryCurrency.NameEn,
+                ResidencyType = r.ResidencyType,
+                WorkVisaTypeName = r.WorkVisaType.NameEn
+            })
+            .ToListAsync();
+
+        dto.PendingLoans = (await _exitService.GetPendingLoansAsync(employeeId))
+            .Select(l => new FullAndFinalPendingLoanDto { LoanTypeName = l.LoanTypeName, BalanceDueAmount = l.BalanceDueAmount })
+            .ToList();
+
+        return dto;
+    }
+
+    [HttpPost]
+    public async Task<FullAndFinalAmountsDto> GetFullAndFinalAmounts(GetFullAndFinalAmountsInput input)
+    {
+        var amounts = await _settlementService.GetAmountsAsync(
+            input.EmployeeId,
+            input.CompensationDate?.Date ?? default,
+            input.LeaveCompensateDays,
+            input.GratuityCompensateDays,
+            input.IndemnityPayAdjustment);
+
+        return new FullAndFinalAmountsDto
+        {
+            ExpectedLeaveAmount = amounts.ExpectedLeaveAmount,
+            SuggestedCompensateDays = amounts.SuggestedCompensateDays,
+            SuggestedCompensateAmount = amounts.SuggestedCompensateAmount,
+            IndemnityCompensateAmount = amounts.IndemnityCompensateAmount,
+            TotalIndemnityPay = amounts.TotalIndemnityPay
+        };
+    }
+
+    /// <summary>
+    /// Legacy <c>EmpEmployee</c> (EmployeeFnFPayment.cs line 42): employees with an un-revoked exit whose latest
+    /// exit (by submission date) has no F&amp;F on or after its submission date.
+    /// </summary>
+    [HttpPost]
+    public async Task<ListResultDto<SimpleLookupDto>> GetEmployeesForLookup(GetEmployeeFnFPaymentEmployeesInput input)
+    {
+        var filter = input?.Filter?.Trim();
+
+        var latestSubmissionByEmployee = (await _separationRepository.GetAll()
+                .Where(s => s.RevokeDate == null)
+                .Select(s => new { s.EmployeeId, s.SubmissionDate })
+                .ToListAsync())
+            .GroupBy(s => s.EmployeeId)
+            .ToDictionary(g => g.Key, g => g.Max(s => s.SubmissionDate));
+
+        if (latestSubmissionByEmployee.Count == 0)
+        {
+            return new ListResultDto<SimpleLookupDto>(new List<SimpleLookupDto>());
+        }
+
+        var separatedIds = latestSubmissionByEmployee.Keys.ToList();
+        var latestFnFByEmployee = (await _repository.GetAll()
+                .Where(f => separatedIds.Contains(f.EmployeeId))
+                .Select(f => new { f.EmployeeId, f.CompensationDate })
+                .ToListAsync())
+            .GroupBy(f => f.EmployeeId)
+            .ToDictionary(g => g.Key, g => g.Max(f => f.CompensationDate));
+
+        var validIds = latestSubmissionByEmployee
+            .Where(e => !latestFnFByEmployee.TryGetValue(e.Key, out var compensationDate) || compensationDate < e.Value)
+            .Select(e => e.Key)
+            .ToList();
+
+        var items = await _employeeRepository.GetAll()
+            .Where(e => validIds.Contains(e.Id))
+            .WhereIf(!filter.IsNullOrWhiteSpace(), e =>
+                e.Code.Contains(filter) ||
+                e.FullNameEn.Contains(filter) ||
+                e.FullNameAr.Contains(filter))
+            .OrderBy(e => e.Code.Length)
+            .ThenBy(e => e.Code)
+            .Select(e => new SimpleLookupDto
+            {
+                Id = e.Id,
+                Code = e.Code,
+                NameEn = e.FullNameEn,
+                NameAr = e.FullNameAr
+            })
+            .ToListAsync();
+
+        return new ListResultDto<SimpleLookupDto>(items);
     }
 
     [HttpPost]
@@ -68,9 +236,15 @@ public class EmployeeFnFPaymentsAppService : HCMv3AppServiceBase, IEmployeeFnFPa
     {
         input.Normalize();
 
+        var filter = input.Filter?.Trim();
+
         var query = _repository.GetAll()
             .Include(f => f.Employee)
-            .WhereIf(input.EmployeeId.HasValue, f => f.EmployeeId == input.EmployeeId.Value);
+            .WhereIf(input.EmployeeId.HasValue, f => f.EmployeeId == input.EmployeeId.Value)
+            .WhereIf(!filter.IsNullOrWhiteSpace(), f =>
+                f.Employee.Code.Contains(filter) ||
+                f.Employee.FullNameEn.Contains(filter) ||
+                f.Employee.FullNameAr.Contains(filter));
 
         var totalCount = await query.CountAsync();
 
@@ -79,16 +253,37 @@ public class EmployeeFnFPaymentsAppService : HCMv3AppServiceBase, IEmployeeFnFPa
             .PageBy(input)
             .ToListAsync();
 
-        return new PagedResultDto<EmployeeFnFPaymentDto>(totalCount, items.Select(ToDto).ToList());
+        // Legacy list column "Last Day In Service" is the employee's latest un-revoked exit.
+        var employeeIds = items.Select(f => f.EmployeeId).Distinct().ToList();
+        var lastDayByEmployee = (await _separationRepository.GetAll()
+                .Where(s => employeeIds.Contains(s.EmployeeId) && s.RevokeDate == null)
+                .Select(s => new { s.EmployeeId, s.LastDayInService })
+                .ToListAsync())
+            .GroupBy(s => s.EmployeeId)
+            .ToDictionary(g => g.Key, g => g.Max(s => s.LastDayInService));
+
+        var dtos = items.Select(entity =>
+        {
+            var dto = ToDto(entity);
+            dto.LastDayInService = lastDayByEmployee.TryGetValue(entity.EmployeeId, out var lastDay) ? lastDay : null;
+            return dto;
+        }).ToList();
+
+        return new PagedResultDto<EmployeeFnFPaymentDto>(totalCount, dtos);
     }
 
     public async Task<GetEmployeeFnFPaymentForEditOutput> GetEmployeeFnFPaymentForEdit(EntityDto input)
     {
-        var entity = await _repository.GetAsync(input.Id);
+        var entity = await _repository.GetAll()
+            .Include(f => f.Employee)
+            .FirstOrDefaultAsync(f => f.Id == input.Id)
+            ?? await _repository.GetAsync(input.Id);
 
         return new GetEmployeeFnFPaymentForEditOutput
         {
-            EmployeeFnFPayment = ToCreateOrEditDto(entity)
+            EmployeeFnFPayment = ToCreateOrEditDto(entity),
+            EmployeeCode = entity.Employee?.Code,
+            EmployeeFullNameEn = entity.Employee?.FullNameEn
         };
     }
 
@@ -121,6 +316,7 @@ public class EmployeeFnFPaymentsAppService : HCMv3AppServiceBase, IEmployeeFnFPa
     {
         var entity = MapToEntity(input, new EmployeeFnFPayment());
         entity.TenantId = AbpSession.TenantId ?? 0;
+        await RecalculateIndemnityCompensateAmountAsync(entity);
 
         var current = ToSettlementValues(entity, input.SettleLoanInEndOfService);
         await _settlementService.ValidateSaveAsync(current, previous: null, currentFnFPaymentId: null);
@@ -138,12 +334,44 @@ public class EmployeeFnFPaymentsAppService : HCMv3AppServiceBase, IEmployeeFnFPa
         var previous = ToSettlementValues(entity);
 
         MapToEntity(input, entity);
+        await RecalculateIndemnityCompensateAmountAsync(entity);
         var current = ToSettlementValues(entity, input.SettleLoanInEndOfService);
 
         await _settlementService.ValidateSaveAsync(current, previous, entity.Id);
 
         await _repository.UpdateAsync(entity);
         await _settlementService.ApplyAsync(current, previous);
+    }
+
+    /// <summary>
+    /// Legacy <c>IndemnityCompensateAmount</c> is a disabled field its getter keeps recomputing from the indemnity
+    /// compensate days while an un-revoked exit exists. Without one, the stored figure is kept, as legacy.
+    /// </summary>
+    private async Task RecalculateIndemnityCompensateAmountAsync(EmployeeFnFPayment entity)
+    {
+        if (entity.EmployeeId == 0 || entity.CompensationDate == default)
+        {
+            return;
+        }
+
+        var hasActiveExit = await _separationRepository.GetAll()
+            .AnyAsync(s => s.EmployeeId == entity.EmployeeId && s.RevokeDate == null);
+        if (!hasActiveExit)
+        {
+            return;
+        }
+
+        var amounts = await _settlementService.GetAmountsAsync(
+            entity.EmployeeId, entity.CompensationDate, entity.LeaveCompensateDays, entity.GratuityCompensateDays, entity.IndemnityPayAdjustment);
+        entity.IndemnityCompensateAmount = amounts.IndemnityCompensateAmount;
+    }
+
+    private async Task<DateTime?> LastDayInServiceAsync(int employeeId)
+    {
+        return await _separationRepository.GetAll()
+            .Where(s => s.EmployeeId == employeeId && s.RevokeDate == null)
+            .Select(s => (DateTime?)s.LastDayInService)
+            .MaxAsync();
     }
 
     /// <summary>
@@ -196,6 +424,7 @@ public class EmployeeFnFPaymentsAppService : HCMv3AppServiceBase, IEmployeeFnFPa
             EmployeeId = entity.EmployeeId,
             EmployeeCode = entity.Employee?.Code,
             EmployeeFullNameEn = entity.Employee?.FullNameEn,
+            JoiningDate = entity.Employee?.JoiningDate,
             EmployeeActionId = entity.EmployeeActionId,
             EmployeeBasicPayDetailId = entity.EmployeeBasicPayDetailId,
             CompensationDate = entity.CompensationDate,

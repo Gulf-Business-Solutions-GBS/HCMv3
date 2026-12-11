@@ -27,9 +27,10 @@ namespace HCMv3.PersonnelAdministration.Services;
 /// loans, the position, the login and the sponsor visa quota live in <see cref="IFullAndFinalExitService"/>
 /// and are called from here at the points legacy calls them.</para>
 ///
-/// <para><b>NOT ported:</b> the display-only amounts <c>SuggestedCompensateAmount</c> and
-/// <c>ExpectedLeaveAmount</c>. The amount actually PAID is computed by the payroll engine's wage code 1010,
-/// not here.</para>
+/// <para><b>Amounts</b> (<see cref="GetAmountsAsync"/>): legacy's <c>GetExpectedLeaveAmount</c> (1241) and
+/// <c>GetIndemnityAmount</c> (1875) price the entered days for the screen and for the stored
+/// <c>IndemnityCompensateAmount</c>. The amount actually PAID is still computed by the payroll engine's wage
+/// code 1010.</para>
 ///
 /// <para><b>Deviations, each deliberate:</b></para>
 /// <list type="bullet">
@@ -70,6 +71,9 @@ public class FullAndFinalSettlementService : HCMv3DomainServiceBase, IFullAndFin
     private const string UnpaidLeaveWageCode = "4001";
     private const string AbsentDayWageCode = "4029";
     private const string EndOfServiceReason = "End Of Service";
+
+    /// <summary>Legacy "Indemnity Days" wage type (line 1883): its FixedDays is the indemnity amount's day divisor.</summary>
+    private const string IndemnityDaysWageCode = "1010";
 
     /// <summary>
     /// Legacy looks this wage type up by NAME, not code (legacy line 1877). Preserved -- a tenant that renamed
@@ -113,6 +117,9 @@ public class FullAndFinalSettlementService : HCMv3DomainServiceBase, IFullAndFin
     private readonly IFullAndFinalExitService _exitService;
     private readonly IEmployeeGratuityQuotaService _gratuityQuotaService;
     private readonly IEmployeeTktAdjustmentQuotaService _tktAdjustmentQuotaService;
+    private readonly IRepository<WageTypeLeave> _wageTypeLeaveRepository;
+    private readonly IRepository<EmployeeBasicPay> _basicPayRepository;
+    private readonly IRepository<EmployeeBasicPayDetail> _basicPayDetailRepository;
 
     public FullAndFinalSettlementService(
         IRepository<Employee> employeeRepository,
@@ -144,7 +151,10 @@ public class FullAndFinalSettlementService : HCMv3DomainServiceBase, IFullAndFin
         IEmployeePayrollAreaResolver payrollAreaResolver,
         IFullAndFinalExitService exitService,
         IEmployeeGratuityQuotaService gratuityQuotaService,
-        IEmployeeTktAdjustmentQuotaService tktAdjustmentQuotaService)
+        IEmployeeTktAdjustmentQuotaService tktAdjustmentQuotaService,
+        IRepository<WageTypeLeave> wageTypeLeaveRepository,
+        IRepository<EmployeeBasicPay> basicPayRepository,
+        IRepository<EmployeeBasicPayDetail> basicPayDetailRepository)
     {
         _employeeRepository = employeeRepository;
         _separationRepository = separationRepository;
@@ -176,6 +186,9 @@ public class FullAndFinalSettlementService : HCMv3DomainServiceBase, IFullAndFin
         _exitService = exitService;
         _gratuityQuotaService = gratuityQuotaService;
         _tktAdjustmentQuotaService = tktAdjustmentQuotaService;
+        _wageTypeLeaveRepository = wageTypeLeaveRepository;
+        _basicPayRepository = basicPayRepository;
+        _basicPayDetailRepository = basicPayDetailRepository;
     }
 
     #region << Balances and the indemnity suggestion >>
@@ -301,13 +314,21 @@ public class FullAndFinalSettlementService : HCMv3DomainServiceBase, IFullAndFin
     /// wins. Configure bands with that in mind.</para>
     /// </summary>
     public async Task<double> GetSuggestedIndemnityDaysAsync(int employeeId)
+        => (await ComputeSuggestedIndemnityAsync(employeeId)).Days;
+
+    /// <summary>
+    /// The suggestion together with the slab list it built -- legacy's static <c>IndemnitySlabList</c>, which
+    /// <c>GetIndemnityAmount</c> then reads to price the days slab by slab when <c>EnableUnpaidDedSlabWise</c> is on.
+    /// </summary>
+    private async Task<(double Days, List<IndemnitySlab> Slabs)> ComputeSuggestedIndemnityAsync(int employeeId)
     {
         double suggestedDays = 0;
+        var noSlabs = new List<IndemnitySlab>();
 
         var separation = GetActiveSeparation(employeeId);
         if (separation == null)
         {
-            return 0;
+            return (0, noSlabs);
         }
 
         var payDate = separation.LastDayInService;
@@ -320,7 +341,7 @@ public class FullAndFinalSettlementService : HCMv3DomainServiceBase, IFullAndFin
 
         if (contract == null || orgAssignment == null || orgAssignment.EmployeeSubGroupId == null)
         {
-            return 0;
+            return (0, noSlabs);
         }
 
         double totalYears = 0;
@@ -417,7 +438,211 @@ public class FullAndFinalSettlementService : HCMv3DomainServiceBase, IFullAndFin
             suggestedDays = indemnityDays * (payPercentage / 100);
         }
 
-        return Math.Round(suggestedDays < 0 ? 0 : suggestedDays, 3);
+        return (Math.Round(suggestedDays < 0 ? 0 : suggestedDays, 3), slabs);
+    }
+
+    /// <inheritdoc/>
+    public async Task<FullAndFinalAmounts> GetAmountsAsync(
+        int employeeId, DateTime compensationDate, double leaveCompensateDays, double gratuityCompensateDays, double indemnityPayAdjustment)
+    {
+        var amounts = new FullAndFinalAmounts();
+        if (employeeId == 0)
+        {
+            return amounts;
+        }
+
+        // Legacy ExpectedLeaveAmount (line 143): needs a compensation date and leave days.
+        if (compensationDate != default && leaveCompensateDays != 0)
+        {
+            amounts.ExpectedLeaveAmount = await GetExpectedLeaveAmountAsync(employeeId, compensationDate, leaveCompensateDays);
+        }
+
+        // Legacy SuggestedCompensateDays/Amount and IndemnityCompensateAmount (lines 177-251): only once an
+        // un-revoked exit exists. The amounts are priced on the COMPENSATION date's basic pay.
+        if (GetActiveSeparation(employeeId) != null)
+        {
+            var (suggestedDays, slabs) = await ComputeSuggestedIndemnityAsync(employeeId);
+            amounts.SuggestedCompensateDays = suggestedDays;
+            amounts.SuggestedCompensateAmount = await GetIndemnityAmountAsync(employeeId, compensationDate, suggestedDays, slabs);
+            amounts.IndemnityCompensateAmount = await GetIndemnityAmountAsync(employeeId, compensationDate, gratuityCompensateDays, slabs);
+        }
+
+        // Legacy TotalIndemnityPay (line 261).
+        amounts.TotalIndemnityPay = Math.Round(amounts.IndemnityCompensateAmount + indemnityPayAdjustment, 3);
+
+        return amounts;
+    }
+
+    /// <summary>
+    /// Legacy <c>GetExpectedLeaveAmount</c> (line 1241): the annual-leave wage type's daily rate times the days.
+    /// <code>
+    /// rate base = Σ basic pay details (on the pay date) whose wage type is paid during annual leave (WageTypeLeave)
+    /// FixedDaysPerMonth    : base / leave wage type FixedDays
+    /// CalendarDaysPerMonth : base / days in the pay month
+    /// WorkingDaysPerMonth  : base / (days in the pay month - actual week-offs)
+    /// </code>
+    /// Any other billing method yields 0, as legacy. A zero divisor yields 0 here, where legacy produced NaN.
+    /// </summary>
+    public async Task<double> GetExpectedLeaveAmountAsync(int employeeId, DateTime payDate, double leaveDays)
+    {
+        double amount = 0;
+        if (leaveDays <= 0)
+        {
+            return 0;
+        }
+
+        var leaveType = _absenceTypeRepository.GetAll().FirstOrDefault(r => r.Code == AnnualLeaveCode);
+        if (leaveType?.WageTypeId == null)
+        {
+            return 0;
+        }
+
+        var leavePayWageType = _wageTypeRepository.GetAll().FirstOrDefault(r => r.Id == leaveType.WageTypeId);
+        if (leavePayWageType == null)
+        {
+            return 0;
+        }
+
+        var paidInLeaveWageTypeIds = _wageTypeLeaveRepository.GetAll()
+            .Where(r => r.AbsenceTypeId == leaveType.Id)
+            .Select(r => r.WageTypeId)
+            .Distinct()
+            .ToList();
+
+        var totalBasicPay = BasicPayOn(employeeId, payDate, detail => paidInLeaveWageTypeIds.Contains(detail.WageTypeId));
+
+        double divisor = 0;
+        switch (leavePayWageType.BillingMethod)
+        {
+            case BillingMethod.FixedDaysPerMonth:
+                divisor = leavePayWageType.FixedDays;
+                break;
+            case BillingMethod.CalendarDaysPerMonth:
+                divisor = DateTime.DaysInMonth(payDate.Year, payDate.Month);
+                break;
+            case BillingMethod.WorkingDaysPerMonth:
+                divisor = DateTime.DaysInMonth(payDate.Year, payDate.Month)
+                          - await _accrualService.GetActualWeekOffsAsync(employeeId, payDate);
+                break;
+        }
+
+        if (divisor > 0)
+        {
+            amount = (totalBasicPay / divisor) * leaveDays;
+        }
+
+        return Math.Round(amount < 0 ? 0 : amount, 3);
+    }
+
+    /// <summary>
+    /// Legacy <c>GetIndemnityAmount</c> (line 1875): price indemnity days on the pay date's basic pay (details
+    /// whose wage type is included in indemnity).
+    /// <code>
+    /// slab-wise off : base / FixedDays(1010) x days
+    /// slab-wise on  : walk the suggestion's slabs: base / (slab BasisDays, else FixedDays) x min(days left, slab days)
+    /// </code>
+    /// A missing wage type 1010 or a zero divisor yields 0 here, where legacy failed or produced NaN.
+    /// </summary>
+    public async Task<double> GetIndemnityAmountAsync(int employeeId, DateTime payDate, double indemnityDays, List<IndemnitySlab> slabs)
+    {
+        double amount = 0;
+        if (indemnityDays <= 0)
+        {
+            return 0;
+        }
+
+        var indemnityWageType = _wageTypeRepository.GetAll().FirstOrDefault(r => r.Code == IndemnityDaysWageCode);
+        var fixedDays = indemnityWageType?.FixedDays ?? 0;
+
+        var includedWageTypeIds = _wageTypeRepository.GetAll()
+            .Where(r => r.IncludeInIndemnity)
+            .Select(r => r.Id)
+            .ToList();
+        var totalBasicPay = BasicPayOn(employeeId, payDate, detail => includedWageTypeIds.Contains(detail.WageTypeId));
+
+        var payrollSettings = await _settings.GetPayrollSettingsAsync();
+        var enableUnpaidDedSlabWise = payrollSettings?.EnableUnpaidDedSlabWise ?? false;
+
+        if (!enableUnpaidDedSlabWise)
+        {
+            if (fixedDays > 0)
+            {
+                amount = (totalBasicPay / fixedDays) * indemnityDays;
+            }
+        }
+        else if (slabs != null)
+        {
+            foreach (var slab in slabs.OrderBy(r => r.SrNo))
+            {
+                var basisDays = slab.BasisDays == 0 ? fixedDays : slab.BasisDays;
+                var actualIndemnity = indemnityDays > slab.IndemnityDays ? slab.IndemnityDays : indemnityDays;
+                if (basisDays > 0)
+                {
+                    amount += (totalBasicPay / basisDays) * actualIndemnity;
+                }
+
+                indemnityDays -= actualIndemnity;
+                if (indemnityDays < 0)
+                {
+                    break;
+                }
+            }
+        }
+
+        return Math.Round(amount < 0 ? 0 : amount, 3);
+    }
+
+    /// <inheritdoc/>
+    public async Task<double> GetTotalUnpaidDaysAsync(int employeeId)
+    {
+        // Legacy GetTotalUnpaidDaysOfEmployee (line 1755): from the FIRST contract's start (no reset) to the last
+        // day in service (or the contract's end), every unpaid day the indemnity count deducts.
+        var separation = GetActiveSeparation(employeeId);
+        if (separation == null)
+        {
+            return 0;
+        }
+
+        var payDate = separation.LastDayInService;
+        var payStartDate = new DateTime(payDate.Year, payDate.Month, 1);
+
+        var contract = _contractRepository.GetAll()
+            .Where(r => r.EmployeeId == employeeId && r.EndDate >= payStartDate)
+            .OrderBy(r => r.Id)
+            .FirstOrDefault();
+        if (contract == null)
+        {
+            return 0;
+        }
+
+        var contractStartDate = _contractRepository.GetAll()
+            .Where(r => r.EmployeeId == employeeId)
+            .OrderBy(r => r.StartDate)
+            .Select(r => r.StartDate)
+            .FirstOrDefault();
+        var endDate = contract.EndDate >= payDate ? payDate : contract.EndDate;
+
+        return await CountUnpaidDaysAsync(employeeId, contractStartDate, endDate, excludeNoImpactAdjustments: true);
+    }
+
+    /// <summary>Σ the basic pay details (of the basic pay covering <paramref name="payDate"/>) that pass <paramref name="include"/>.</summary>
+    private double BasicPayOn(int employeeId, DateTime payDate, Func<EmployeeBasicPayDetail, bool> include)
+    {
+        var basicPayId = _basicPayRepository.GetAll()
+            .Where(r => r.EmployeeId == employeeId && r.StartDate <= payDate && r.EndDate >= payDate)
+            .OrderBy(r => r.Id)
+            .Select(r => (int?)r.Id)
+            .FirstOrDefault();
+        if (basicPayId == null)
+        {
+            return 0;
+        }
+
+        return _basicPayDetailRepository.GetAll()
+            .Where(r => r.EmployeeBasicPayId == basicPayId)
+            .ToList()
+            .Where(include)
+            .Sum(r => r.Amount);
     }
 
     /// <summary>
@@ -1102,7 +1327,8 @@ public class FullAndFinalSettlementService : HCMv3DomainServiceBase, IFullAndFin
     /// unapproved-absence leave and unpaid-leave adjustments (only when wage code 4001 counts towards
     /// indemnity), then absent days (only when 4029 does).
     /// </summary>
-    private async Task<double> CountUnpaidDaysAsync(int employeeId, DateTime startDate, DateTime endDate)
+    /// <param name="excludeNoImpactAdjustments">Legacy <c>GetTotalUnpaidDaysOfEmployee</c> skips "no impact on quota" adjustments; the indemnity counts do not.</param>
+    private async Task<double> CountUnpaidDaysAsync(int employeeId, DateTime startDate, DateTime endDate, bool excludeNoImpactAdjustments = false)
     {
         var openingTransferTypeIds = _timeTransferRepository.GetAll()
             .Where(r => r.TransferType.Code == AbsentOpeningBalanceTransferCode)
@@ -1136,7 +1362,8 @@ public class FullAndFinalSettlementService : HCMv3DomainServiceBase, IFullAndFin
                             && unpaidLeaveId != null
                             && r.AbsenceTypeId == unpaidLeaveId
                             && r.EffectiveDate >= startDate
-                            && r.EffectiveDate <= endDate)
+                            && r.EffectiveDate <= endDate
+                            && (!excludeNoImpactAdjustments || r.AdjustmentType != AdjustmentType.NoImpactOnQuota))
                 .ToList()
                 .Sum(r => r.QuotaAdjusted);
         }

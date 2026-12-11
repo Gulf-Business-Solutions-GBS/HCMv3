@@ -54,11 +54,49 @@ public class CreateOrEditEmployeeRejoinDto
 public class GetEmployeeRejoinForEditOutput
 {
     public CreateOrEditEmployeeRejoinDto EmployeeRejoin { get; set; }
+
+    /// <summary>The rejoining employee, shown read-only in the dialog.</summary>
+    public string EmployeeCode { get; set; }
+    public string EmployeeFullNameEn { get; set; }
+
+    /// <summary>
+    /// The balances as they were before this rejoin set any to zero, so the dialog shows what a re-save zeroes.
+    /// </summary>
+    public EmployeeRejoinBalancesDto Balances { get; set; }
+}
+
+/// <summary>Legacy <c>EmployeeRejoin.AllowedEmployeeList</c>: the employees the Employee lookup offers.</summary>
+public class GetEmployeeRejoinEmployeesInput
+{
+    /// <summary>Optional text matched against the employee's code and English and Arabic names.</summary>
+    public string Filter { get; set; }
+}
+
+/// <summary>
+/// The old employee's balances the rejoin carries forward or sets to zero, as the save reads them. A null balance
+/// means the employee has no such quota, so the save does nothing for it.
+/// </summary>
+public class EmployeeRejoinBalancesDto
+{
+    public int EmployeeId { get; set; }
+    public string EmployeeCode { get; set; }
+    public string EmployeeFullNameEn { get; set; }
+    public DateTime JoiningDate { get; set; }
+    public EmployeeStatus Status { get; set; }
+    public double? LeaveBalance { get; set; }
+    public double? TicketBalance { get; set; }
+    public double? IndemnityBalance { get; set; }
+    public int OpenLoanCount { get; set; }
+    public double OpenLoanBalance { get; set; }
+    public double OpenLoanInstallment { get; set; }
 }
 
 public class GetAllEmployeeRejoinsInput : PagedAndSortedResultRequestDto, IShouldNormalize
 {
     public int? EmployeeId { get; set; }
+
+    /// <summary>Optional text matched against the employee's code and English and Arabic names.</summary>
+    public string Filter { get; set; }
 
     public void Normalize()
     {

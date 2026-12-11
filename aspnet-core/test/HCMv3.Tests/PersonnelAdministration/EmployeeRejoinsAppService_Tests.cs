@@ -109,6 +109,89 @@ public class EmployeeRejoinsAppService_Tests : AppTestBase
     }
 
     [Fact]
+    public async Task Should_Return_The_Employee_Code_And_Name_For_Edit()
+    {
+        //Arrange
+        var employee = CreateTestEmployee("R102");
+        var rejoinId = UsingDbContext(context =>
+        {
+            var rejoin = context.Set<EmployeeRejoin>().Add(new EmployeeRejoin
+            {
+                TenantId = AbpSession.TenantId ?? 1,
+                EmployeeId = employee.Id,
+                RejoinDate = new DateTime(2023, 1, 1)
+            }).Entity;
+            context.SaveChanges();
+            return rejoin.Id;
+        });
+
+        //Act
+        var result = await _appService.GetEmployeeRejoinForEdit(new EntityDto(rejoinId));
+
+        //Assert
+        result.EmployeeCode.ShouldBe("R102");
+        result.EmployeeFullNameEn.ShouldBe("F L");
+    }
+
+    [Fact]
+    public async Task Should_Filter_The_List_By_Employee_Code()
+    {
+        //Arrange
+        var match = CreateTestEmployee("RJF1");
+        var other = CreateTestEmployee("XYZ9");
+        UsingDbContext(context =>
+        {
+            foreach (var id in new[] { match.Id, other.Id })
+            {
+                context.Set<EmployeeRejoin>().Add(new EmployeeRejoin
+                {
+                    TenantId = AbpSession.TenantId ?? 1,
+                    EmployeeId = id,
+                    RejoinDate = new DateTime(2023, 1, 1)
+                });
+            }
+        });
+
+        //Act
+        var result = await _appService.GetAll(new GetAllEmployeeRejoinsInput { Filter = "RJF1" });
+
+        //Assert
+        result.Items.ShouldHaveSingleItem().EmployeeId.ShouldBe(match.Id);
+    }
+
+    [Fact]
+    public async Task Should_Offer_Only_Employees_With_A_Full_And_Final_Payment_In_The_Lookup()
+    {
+        //Arrange
+        var settled = CreateTestEmployee("RJL1");
+        var notSettled = CreateTestEmployee("RJL2");
+        UsingDbContext(context =>
+        {
+            context.Set<EmployeeFnFPayment>().Add(new EmployeeFnFPayment
+            {
+                TenantId = AbpSession.TenantId ?? 1,
+                EmployeeId = settled.Id,
+                CompensationDate = new DateTime(2022, 12, 31)
+            });
+        });
+
+        //Act
+        var result = await _appService.GetEmployeesForLookup(new GetEmployeeRejoinEmployeesInput());
+
+        //Assert
+        result.Items.ShouldContain(e => e.Id == settled.Id);
+        result.Items.ShouldNotContain(e => e.Id == notSettled.Id);
+    }
+
+    [Fact]
+    public async Task Should_Throw_When_Balances_Are_Asked_For_An_Unknown_Employee()
+    {
+        //Act & Assert
+        await Assert.ThrowsAsync<Abp.UI.UserFriendlyException>(async () =>
+            await _appService.GetRejoinBalances(new EntityDto(99999)));
+    }
+
+    [Fact]
     public async Task Should_Throw_When_Rejoin_Not_Found_For_Edit()
     {
         //Act & Assert

@@ -39,13 +39,11 @@
                             {{ 'CompensationDate' | localize }}
                             <p-sortIcon field="compensationDate" />
                         </th>
+                        <!-- As legacy (LHRMS) Employee_FnFPayment_ListView "End of Service". -->
+                        <th>{{ 'JoiningDate' | localize }}</th>
+                        <th>{{ 'LastDayInService' | localize }}</th>
                         <th>{{ 'LeaveCompensateDays' | localize }}</th>
                         <th>{{ 'GratuityCompensateDays' | localize }}</th>
-                        <th>{{ 'IndemnityCompensateAmount' | localize }}</th>
-                        <th>{{ 'IndemnityPayAdjustment' | localize }}</th>
-                        <th>{{ 'TicketCompensateCount' | localize }}</th>
-                        <th>{{ 'CompensateLoanAmount' | localize }}</th>
-                        <th>{{ 'CompensateBonusPay' | localize }}</th>
                     </tr>
                 </ng-template>
                 <ng-template #body let-record="$implicit">
@@ -67,14 +65,11 @@
                                 {{ 'Actions' | localize }}
                             </button>
                         </td>
-                        <td>{{ record.compensationDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                        <td>{{ record.compensationDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                        <td>{{ record.joiningDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                        <td>{{ record.lastDayInService | luxonFormat: 'dd/MM/yyyy' }}</td>
                         <td>{{ record.leaveCompensateDays }}</td>
                         <td>{{ record.gratuityCompensateDays }}</td>
-                        <td>{{ record.indemnityCompensateAmount }}</td>
-                        <td>{{ record.indemnityPayAdjustment }}</td>
-                        <td>{{ record.ticketCompensateCount }}</td>
-                        <td>{{ record.compensateLoanAmount }}</td>
-                        <td>{{ record.compensateBonusPay }}</td>
                     </tr>
                 </ng-template>
             </p-table>

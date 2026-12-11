@@ -122,3 +122,34 @@ public class FullAndFinalBalances
     /// </summary>
     public double SuggestedBonusPay { get; set; }
 }
+
+/// <summary>
+/// The money an F&amp;F entry works out (legacy's non-persisted amount getters): what the leave days and the
+/// indemnity days are worth on the compensation date. They follow the entered days, so the screen asks again
+/// whenever the date or a day count changes; the save recomputes <see cref="IndemnityCompensateAmount"/> itself.
+/// </summary>
+public class FullAndFinalAmounts
+{
+    /// <summary>Legacy <c>ExpectedLeaveAmount</c>: the leave compensate days at the annual-leave pay rate.</summary>
+    public double ExpectedLeaveAmount { get; set; }
+
+    /// <summary>Legacy <c>SuggestedCompensateDays</c>.</summary>
+    public double SuggestedCompensateDays { get; set; }
+
+    /// <summary>Legacy <c>SuggestedCompensateAmount</c>: the suggested indemnity days priced.</summary>
+    public double SuggestedCompensateAmount { get; set; }
+
+    /// <summary>Legacy <c>IndemnityCompensateAmount</c>: the indemnity compensate days priced.</summary>
+    public double IndemnityCompensateAmount { get; set; }
+
+    /// <summary>Legacy <c>TotalIndemnityPay</c>: the indemnity compensate amount plus the indemnity pay adjustment.</summary>
+    public double TotalIndemnityPay { get; set; }
+}
+
+/// <summary>One open loan, as legacy's pending-loan confirmation lists it ("Loan type : balance due").</summary>
+public class FullAndFinalPendingLoan
+{
+    public string LoanTypeName { get; set; }
+
+    public double BalanceDueAmount { get; set; }
+}

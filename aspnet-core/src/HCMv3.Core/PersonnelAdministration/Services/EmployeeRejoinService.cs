@@ -762,32 +762,17 @@ public class EmployeeRejoinService : HCMv3DomainServiceBase, IEmployeeRejoinServ
         // Legacy 782-806.
         if (!previous.CarryForwardLeaveBalance)
         {
-            var annualLeave = _absenceTypeRepository.GetAll().FirstOrDefault(r => r.Code == CodeOne);
-            if (annualLeave != null
-                && _absenceQuotaRepository.GetAll().Any(r => r.EmployeeId == employee.Id && r.AbsenceTypeId == annualLeave.Id))
+            var adjustment = NilLeaveAdjustment(employee.Id, dayBefore);
+            if (adjustment != null)
             {
-                var adjustment = _absAdjustmentRepository.GetAll()
-                    .Where(r => r.EmployeeId == employee.Id
-                                && r.AbsenceTypeId == annualLeave.Id
-                                && r.AdjustmentType == AdjustmentType.Adjust
-                                && r.EffectiveDate == dayBefore)
-                    .OrderBy(r => r.Id)
-                    .FirstOrDefault();
-                if (adjustment != null)
-                {
-                    await _absAdjustmentRepository.DeleteAsync(adjustment);
-                }
+                await _absAdjustmentRepository.DeleteAsync(adjustment);
             }
         }
 
         // Legacy 808-823.
-        if (!previous.CarryForwardIndemnityBalance
-            && _gratuityQuotaRepository.GetAll().Any(r => r.EmployeeId == employee.Id))
+        if (!previous.CarryForwardIndemnityBalance)
         {
-            var gratuity = _gratuityRepository.GetAll()
-                .Where(r => r.EmployeeId == employee.Id && r.GratuityPaidDate == dayBefore)
-                .OrderBy(r => r.Id)
-                .FirstOrDefault();
+            var gratuity = NilGratuity(employee.Id, dayBefore);
             if (gratuity != null)
             {
                 // Legacy empIndemnity.Delete() -> EmployeeGratuity.OnDeleting gives the days back.
@@ -799,36 +784,19 @@ public class EmployeeRejoinService : HCMv3DomainServiceBase, IEmployeeRejoinServ
         // Legacy 825-850.
         if (!previous.CarryForwardTicketBalance)
         {
-            var ticketType = _ticketTypeRepository.GetAll().FirstOrDefault(r => r.Code == CodeOne);
-            if (ticketType != null
-                && _ticketQuotaRepository.GetAll().Any(r => r.EmployeeId == employee.Id && r.TicketTypeId == ticketType.Id))
+            var adjustment = NilTicketAdjustment(employee.Id, dayBefore);
+            if (adjustment != null)
             {
-                var adjustment = _tktAdjustmentRepository.GetAll()
-                    .Where(r => r.EmployeeId == employee.Id
-                                && r.TicketTypeId == ticketType.Id
-                                && r.AdjustmentType == AdjustmentType.Adjust
-                                && r.EffectiveDate == dayBefore
-                                && r.TicketPaymentType == TicketPaymentType.PayInAdvance)
-                    .OrderBy(r => r.Id)
-                    .FirstOrDefault();
-                if (adjustment != null)
-                {
-                    // Legacy EmployeeTktAdjustment.OnDeleting: the nil-balance count goes back to the quota.
-                    await _tktAdjustmentQuotaService.ReverseAsync(TktAdjustmentQuotaSnapshot.Of(adjustment));
-                    await _tktAdjustmentRepository.DeleteAsync(adjustment);
-                }
+                // Legacy EmployeeTktAdjustment.OnDeleting: the nil-balance count goes back to the quota.
+                await _tktAdjustmentQuotaService.ReverseAsync(TktAdjustmentQuotaSnapshot.Of(adjustment));
+                await _tktAdjustmentRepository.DeleteAsync(adjustment);
             }
         }
 
         // Legacy 852-867.
         if (!previous.CarryForwardLoanBalance)
         {
-            var recoveries = _loanRecoveryRepository.GetAll()
-                .Where(r => r.EmployeeLoan.EmployeeId == employee.Id
-                            && r.LoanRecoveryMethod == LoanRecoveryMethod.RecoveryExternal
-                            && r.RecoveryDate == r.EmployeeLoan.EndDate
-                            && r.Comments == NilLoanComment)
-                .ToList();
+            var recoveries = NilLoanRecoveries(employee.Id);
 
             if (recoveries.Count > 0)
             {
@@ -841,6 +809,187 @@ public class EmployeeRejoinService : HCMv3DomainServiceBase, IEmployeeRejoinServ
                 await RefreshStoredBalancesAsync(recoveries.Select(r => r.EmployeeLoanId).Distinct());
             }
         }
+    }
+
+    #endregion
+
+    #region << Balances >>
+
+    /// <inheritdoc/>
+    public Task<EmployeeRejoinBalances> GetBalancesAsync(int employeeId)
+    {
+        var employee = FindEmployee(employeeId);
+        if (employee == null)
+        {
+            return Task.FromResult<EmployeeRejoinBalances>(null);
+        }
+
+        // Each read is the one SaveEmployeeInformationAsync makes, so what is shown is what the save carries or zeroes.
+        var leaveQuota = OldLeaveQuota(employee, out _);
+
+        var gratuityQuota = _gratuityQuotaRepository.GetAll()
+            .Where(r => r.EmployeeId == employee.Id)
+            .OrderBy(r => r.Id)
+            .FirstOrDefault();
+
+        EmployeeTicketQuota ticketQuota = null;
+        var ticketType = _ticketTypeRepository.GetAll().FirstOrDefault(r => r.Code == CodeOne);
+        if (ticketType != null)
+        {
+            ticketQuota = _ticketQuotaRepository.GetAll()
+                .Where(r => r.EmployeeId == employee.Id && r.TicketTypeId == ticketType.Id)
+                .OrderBy(r => r.Id)
+                .FirstOrDefault();
+        }
+
+        var openLoans = _loanRepository.GetAll()
+            .Where(r => r.EmployeeId == employee.Id && r.BalanceDueAmount > 0)
+            .Select(r => new { r.BalanceDueAmount, r.FixedAmount })
+            .ToList();
+
+        return Task.FromResult(new EmployeeRejoinBalances
+        {
+            EmployeeId = employee.Id,
+            EmployeeCode = employee.Code,
+            EmployeeFullNameEn = employee.FullNameEn,
+            JoiningDate = employee.JoiningDate,
+            Status = employee.Status,
+            LeaveBalance = leaveQuota == null ? null : AbsenceQuotaBalance(leaveQuota),
+            IndemnityBalance = gratuityQuota == null ? null : GratuityQuotaBalance(gratuityQuota),
+            TicketBalance = ticketQuota == null ? null : TicketQuotaBalance(ticketQuota),
+            OpenLoanCount = openLoans.Count,
+            OpenLoanBalance = Math.Round(openLoans.Sum(l => l.BalanceDueAmount), 3),
+            OpenLoanInstallment = Math.Round(openLoans.Sum(l => l.FixedAmount), 3)
+        });
+    }
+
+    /// <inheritdoc/>
+    public async Task<EmployeeRejoinBalances> GetBalancesBeforeAsync(EmployeeRejoinValues saved)
+    {
+        var balances = await GetBalancesAsync(saved.EmployeeId);
+
+        // A new-code rejoin zeroes nothing on the old employee: its balances are as they are.
+        if (balances == null || saved.CreateNewEmployeeCode)
+        {
+            return balances;
+        }
+
+        var dayBefore = saved.RejoinDate.Date.AddDays(-1);
+
+        // The rejoin made the employee Active; before it (and after its undo) they are Inactive.
+        balances.Status = EmployeeStatus.Inactive;
+
+        if (!saved.CarryForwardLeaveBalance)
+        {
+            var adjustment = NilLeaveAdjustment(saved.EmployeeId, dayBefore);
+            if (adjustment != null)
+            {
+                balances.LeaveBalance = adjustment.QuotaAdjusted;
+            }
+        }
+
+        if (!saved.CarryForwardIndemnityBalance)
+        {
+            var gratuity = NilGratuity(saved.EmployeeId, dayBefore);
+            if (gratuity != null)
+            {
+                balances.IndemnityBalance = gratuity.GratuityPaidDays;
+            }
+        }
+
+        if (!saved.CarryForwardTicketBalance)
+        {
+            var adjustment = NilTicketAdjustment(saved.EmployeeId, dayBefore);
+            if (adjustment != null)
+            {
+                balances.TicketBalance = adjustment.QuotaAdjusted;
+            }
+        }
+
+        if (!saved.CarryForwardLoanBalance)
+        {
+            // The recovered loans are no longer open; add them back with what was recovered from each.
+            var recoveries = NilLoanRecoveries(saved.EmployeeId);
+            var recoveredLoanIds = recoveries.Select(r => r.EmployeeLoanId).Distinct().ToList();
+            var recoveredLoans = _loanRepository.GetAll()
+                .Where(l => recoveredLoanIds.Contains(l.Id) && l.BalanceDueAmount <= 0)
+                .Select(l => new { l.Id, l.FixedAmount })
+                .ToList();
+
+            balances.OpenLoanCount += recoveredLoans.Count;
+            balances.OpenLoanBalance = Math.Round(balances.OpenLoanBalance + recoveries.Sum(r => r.RecoveryAmount), 3);
+            balances.OpenLoanInstallment = Math.Round(balances.OpenLoanInstallment + recoveredLoans.Sum(l => l.FixedAmount), 3);
+        }
+
+        return balances;
+    }
+
+    #endregion
+
+    #region << Zeroing records >>
+
+    /// <summary>Legacy 788-800: the leave adjustment a keep-code rejoin wrote, matched by date and type.</summary>
+    private EmployeeAbsAdjustment NilLeaveAdjustment(int employeeId, DateTime dayBefore)
+    {
+        var annualLeave = _absenceTypeRepository.GetAll().FirstOrDefault(r => r.Code == CodeOne);
+        if (annualLeave == null
+            || !_absenceQuotaRepository.GetAll().Any(r => r.EmployeeId == employeeId && r.AbsenceTypeId == annualLeave.Id))
+        {
+            return null;
+        }
+
+        return _absAdjustmentRepository.GetAll()
+            .Where(r => r.EmployeeId == employeeId
+                        && r.AbsenceTypeId == annualLeave.Id
+                        && r.AdjustmentType == AdjustmentType.Adjust
+                        && r.EffectiveDate == dayBefore)
+            .OrderBy(r => r.Id)
+            .FirstOrDefault();
+    }
+
+    /// <summary>Legacy 811-818: the reset gratuity record a keep-code rejoin wrote, matched by date.</summary>
+    private EmployeeGratuity NilGratuity(int employeeId, DateTime dayBefore)
+    {
+        if (!_gratuityQuotaRepository.GetAll().Any(r => r.EmployeeId == employeeId))
+        {
+            return null;
+        }
+
+        return _gratuityRepository.GetAll()
+            .Where(r => r.EmployeeId == employeeId && r.GratuityPaidDate == dayBefore)
+            .OrderBy(r => r.Id)
+            .FirstOrDefault();
+    }
+
+    /// <summary>Legacy 828-844: the ticket adjustment a keep-code rejoin wrote, matched by date, type and payment.</summary>
+    private EmployeeTktAdjustment NilTicketAdjustment(int employeeId, DateTime dayBefore)
+    {
+        var ticketType = _ticketTypeRepository.GetAll().FirstOrDefault(r => r.Code == CodeOne);
+        if (ticketType == null
+            || !_ticketQuotaRepository.GetAll().Any(r => r.EmployeeId == employeeId && r.TicketTypeId == ticketType.Id))
+        {
+            return null;
+        }
+
+        return _tktAdjustmentRepository.GetAll()
+            .Where(r => r.EmployeeId == employeeId
+                        && r.TicketTypeId == ticketType.Id
+                        && r.AdjustmentType == AdjustmentType.Adjust
+                        && r.EffectiveDate == dayBefore
+                        && r.TicketPaymentType == TicketPaymentType.PayInAdvance)
+            .OrderBy(r => r.Id)
+            .FirstOrDefault();
+    }
+
+    /// <summary>Legacy 855-860: the external recoveries a keep-code rejoin wrote, matched by comment.</summary>
+    private List<EmployeeLoanRecovery> NilLoanRecoveries(int employeeId)
+    {
+        return _loanRecoveryRepository.GetAll()
+            .Where(r => r.EmployeeLoan.EmployeeId == employeeId
+                        && r.LoanRecoveryMethod == LoanRecoveryMethod.RecoveryExternal
+                        && r.RecoveryDate == r.EmployeeLoan.EndDate
+                        && r.Comments == NilLoanComment)
+            .ToList();
     }
 
     #endregion

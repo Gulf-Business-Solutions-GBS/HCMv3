@@ -537,7 +537,7 @@ export const WORKBENCH_TILES: WorkbenchTile[] = [
                 load: (injector, employeeId) =>
                     injector
                         .get(EmployeeFnFPaymentsServiceProxy)
-                        .getAll(new GetAllEmployeeFnFPaymentsInput({ employeeId, ...lastRows }))
+                        .getAll(new GetAllEmployeeFnFPaymentsInput({ employeeId, filter: undefined, ...lastRows }))
                         .pipe(map((r) => r.items)),
                 columns: [
                     { labelKey: 'CompensationDate', field: 'compensationDate', type: 'date' },

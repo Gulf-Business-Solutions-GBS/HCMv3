@@ -8,7 +8,7 @@
     aria-labelledby="createOrEditModal"
     aria-hidden="true"
     [config]="{ backdrop: 'static', keyboard: !saving() }">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-xl">
         <div class="modal-content">
             @if (active()) {
                 <form #recordForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
@@ -19,12 +19,41 @@
                             } @else {
                                 <span>{{ 'CreateNew' | localize }}</span>
                             }
+                            <span>: {{ 'EmployeeFullAndFinalPayment' | localize }}</span>
                         </h4>
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
+                        <!-- Legacy layout row 1: Employee, Compensation Date. -->
                         <div class="row">
-                            <div class="col-md-4 mb-5">
+                            <div class="col-md-6 mb-5">
+                                @if (choosesEmployee() && !record().id) {
+                                    <!-- Opened from the End of Service list: only employees with an open exit and no F&F since. -->
+                                    <label class="form-label required" for="EmployeeFnFPayment_EmployeeId">{{ 'Employee' | localize }}</label>
+                                    <p-select
+                                        inputId="EmployeeFnFPayment_EmployeeId"
+                                        #employeeIdInput="ngModel"
+                                        name="EmployeeId"
+                                        styleClass="w-100"
+                                        [appendTo]="null"
+                                        [options]="employeeOptions()"
+                                        optionLabel="label"
+                                        optionValue="id"
+                                        [filter]="true"
+                                        filterBy="label"
+                                        [showClear]="true"
+                                        [virtualScroll]="true"
+                                        [virtualScrollItemSize]="38"
+                                        [ngModel]="record().employeeId"
+                                        (ngModelChange)="onEmployeeChanged($event)"
+                                        required />
+                                    <validation-messages [formCtrl]="employeeIdInput" />
+                                } @else {
+                                    <label class="form-label" for="EmployeeFnFPayment_EmployeeName">{{ 'Employee' | localize }}</label>
+                                    <input id="EmployeeFnFPayment_EmployeeName" type="text" class="form-control" [value]="employeeName()" readonly />
+                                }
+                            </div>
+                            <div class="col-md-3 mb-5">
                                 <label class="form-label required" for="EmployeeFnFPayment_CompensationDate">{{ 'CompensationDate' | localize }}</label>
                                 <input
                                     id="EmployeeFnFPayment_CompensationDate"
@@ -33,242 +62,249 @@
                                     class="form-control"
                                     name="CompensationDate"
                                     [ngModel]="record().compensationDate?.toISODate()"
-                                    (ngModelChange)="updateDateField('compensationDate', $event)"
+                                    (ngModelChange)="updateCompensationDate($event)"
                                     required />
                                 <validation-messages [formCtrl]="compensationDateInput" />
                             </div>
-                            <div class="col-md-4 mb-5">
-                                <label class="form-label" for="EmployeeFnFPayment_EmployeeActionId">{{ 'EmployeeActionId' | localize }}</label>
-                                <select
-                                    id="EmployeeFnFPayment_EmployeeActionId"
-                                    class="form-select"
-                                    name="EmployeeActionId"
-                                    [ngModel]="record().employeeActionId"
-                                    (ngModelChange)="updateField('employeeActionId', $event)">
-                                    <option [ngValue]="undefined"></option>
-                                    @for (action of employeeActions(); track action.id) {
-                                        <option [ngValue]="action.id">
-                                            {{ action.personalActionName }} - {{ action.startDate | luxonFormat: 'yyyy-MM-dd' }}
-                                        </option>
-                                    }
-                                </select>
-                            </div>
-                            <div class="col-md-4 mb-5">
-                                <label class="form-label" for="EmployeeFnFPayment_EmployeeBasicPayDetailId">{{ 'EmployeeBasicPayDetailId' | localize }}</label>
-                                <select
-                                    id="EmployeeFnFPayment_EmployeeBasicPayDetailId"
-                                    class="form-select"
-                                    name="EmployeeBasicPayDetailId"
-                                    [ngModel]="record().employeeBasicPayDetailId"
-                                    (ngModelChange)="updateField('employeeBasicPayDetailId', $event)">
-                                    <option [ngValue]="undefined"></option>
-                                    @for (detail of employeeBasicPayDetails(); track detail.id) {
-                                        <option [ngValue]="detail.id">{{ detail.wageTypeName }} - {{ detail.amount }}</option>
-                                    }
-                                </select>
-                            </div>
                         </div>
-                        @if (balances(); as b) {
-                            <div class="bg-light rounded p-4 mb-5" id="EmployeeFnFPayment_Balances">
-                                <div class="fw-bold mb-3">{{ 'FullAndFinalBalances' | localize }}</div>
-                                <div class="row g-3">
-                                    <div class="col-6 col-md-2">
-                                        <div class="text-muted fs-7">{{ 'LeaveAccrualDays' | localize }}</div>
-                                        <div class="fw-semibold">{{ b.leaveAccrualDays | number: '1.0-2' }}</div>
-                                    </div>
-                                    <div class="col-6 col-md-2">
-                                        <div class="text-muted fs-7">{{ 'LeaveRemainingDays' | localize }}</div>
-                                        <div class="fw-semibold">{{ b.leaveRemainingDays | number: '1.0-2' }}</div>
-                                    </div>
-                                    <div class="col-6 col-md-2">
-                                        <div class="text-muted fs-7">{{ 'IndemnityAccrualDays' | localize }}</div>
-                                        <div class="fw-semibold">{{ b.gratuityAccrualDays | number: '1.0-3' }}</div>
-                                    </div>
-                                    <div class="col-6 col-md-2">
-                                        <div class="text-muted fs-7">{{ 'IndemnityRemainingDays' | localize }}</div>
-                                        <div class="fw-semibold">{{ b.gratuityRemainingDays | number: '1.0-3' }}</div>
-                                    </div>
-                                    <div class="col-6 col-md-2">
-                                        <div class="text-muted fs-7">{{ 'SuggestedIndemnityDays' | localize }}</div>
-                                        <div class="fw-bold text-primary">{{ b.suggestedIndemnityDays | number: '1.0-3' }}</div>
-                                    </div>
-                                    <div class="col-6 col-md-2">
-                                        <div class="text-muted fs-7">{{ 'TicketAccrualCount' | localize }}</div>
-                                        <div class="fw-semibold">{{ b.ticketAccrualCount | number: '1.0-3' }}</div>
-                                    </div>
-                                    <div class="col-6 col-md-2">
-                                        <div class="text-muted fs-7">{{ 'TicketRemainingCount' | localize }}</div>
-                                        <div class="fw-semibold">{{ b.ticketRemainingCount | number: '1.0-3' }}</div>
-                                    </div>
-                                    <div class="col-6 col-md-2">
-                                        <div class="text-muted fs-7">{{ 'LoanBalanceDueAmount' | localize }}</div>
-                                        <div class="fw-semibold" [class.text-danger]="b.loanBalanceDueAmount > 0">
-                                            {{ b.loanBalanceDueAmount | number: '1.0-3' }}
+
+                        <!-- Legacy tabs: Leave Detail, Indemnity Detail, Basic Info, Sponsor Info, Bonus Pay. -->
+                        <ul class="nav nav-tabs nav-line-tabs mb-5 fs-6" role="tablist">
+                            @for (tab of tabs; track tab.id) {
+                                <li class="nav-item" role="presentation">
+                                    <a
+                                        class="nav-link"
+                                        href="javascript:;"
+                                        role="tab"
+                                        [id]="'EmployeeFnFPayment_Tab_' + tab.id"
+                                        [class.active]="activeTab() === tab.id"
+                                        (click)="activeTab.set(tab.id)">
+                                        {{ tab.label | localize }}
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+
+                        <div class="tab-content mb-5">
+                            @switch (activeTab()) {
+                                @case ('leave') {
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="mb-5">
+                                                <label class="form-label" for="EmployeeFnFPayment_LeaveAccrualDays">{{ 'LeaveAccrualDays' | localize }}</label>
+                                                <input id="EmployeeFnFPayment_LeaveAccrualDays" class="form-control" [value]="balances()?.leaveAccrualDays ?? 0 | number: '1.2-2'" readonly />
+                                            </div>
+                                            <div class="mb-5">
+                                                <label class="form-label" for="EmployeeFnFPayment_LeaveRemainingDays">{{ 'LeaveRemainingDays' | localize }}</label>
+                                                <input id="EmployeeFnFPayment_LeaveRemainingDays" class="form-control" [value]="balances()?.leaveRemainingDays ?? 0 | number: '1.2-2'" readonly />
+                                            </div>
+                                            <div class="mb-5">
+                                                <label class="form-label" for="EmployeeFnFPayment_LeaveCompensateDays">{{ 'LeaveCompensateDays' | localize }}</label>
+                                                <input
+                                                    id="EmployeeFnFPayment_LeaveCompensateDays"
+                                                    class="form-control"
+                                                    type="number"
+                                                    step="0.01"
+                                                    min="0"
+                                                    name="LeaveCompensateDays"
+                                                    [disabled]="!compensateDaysEditable()"
+                                                    [ngModel]="record().leaveCompensateDays"
+                                                    (ngModelChange)="updateCalculatedNumber('leaveCompensateDays', $event)" />
+                                            </div>
+                                            <div class="mb-5">
+                                                <label class="form-label" for="EmployeeFnFPayment_ExpectedLeaveAmount">{{ 'ExpectedLeaveAmount' | localize }}</label>
+                                                <input id="EmployeeFnFPayment_ExpectedLeaveAmount" class="form-control" [value]="amounts()?.expectedLeaveAmount ?? 0 | number: '1.3-3'" readonly />
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="col-6 col-md-2">
-                                        <div class="text-muted fs-7">{{ 'SuggestedBonusPay' | localize }}</div>
-                                        <div class="fw-semibold">{{ b.suggestedBonusPay | number: '1.0-3' }}</div>
+                                }
+                                @case ('indemnity') {
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <div class="row">
+                                                <div class="col-md-6 mb-5">
+                                                    <label class="form-label" for="EmployeeFnFPayment_GratuityAccrualDays">{{ 'IndemnityAccrualDays' | localize }}</label>
+                                                    <input id="EmployeeFnFPayment_GratuityAccrualDays" class="form-control" [value]="balances()?.gratuityAccrualDays ?? 0 | number: '1.3-3'" readonly />
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6 mb-5">
+                                                    <label class="form-label" for="EmployeeFnFPayment_GratuityRemDays">{{ 'IndemnityRemainingDays' | localize }}</label>
+                                                    <input id="EmployeeFnFPayment_GratuityRemDays" class="form-control" [value]="balances()?.gratuityRemainingDays ?? 0 | number: '1.3-3'" readonly />
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6 mb-5">
+                                                    <label class="form-label" for="EmployeeFnFPayment_GratuityCompensateDays">{{ 'GratuityCompensateDays' | localize }}</label>
+                                                    <input
+                                                        id="EmployeeFnFPayment_GratuityCompensateDays"
+                                                        class="form-control"
+                                                        type="number"
+                                                        step="0.001"
+                                                        min="0"
+                                                        name="GratuityCompensateDays"
+                                                        [disabled]="!compensateDaysEditable()"
+                                                        [ngModel]="record().gratuityCompensateDays"
+                                                        (ngModelChange)="updateCalculatedNumber('gratuityCompensateDays', $event)" />
+                                                </div>
+                                                <div class="col-md-6 mb-5">
+                                                    <label class="form-label" for="EmployeeFnFPayment_SuggestedCompensateDays">{{ 'SuggestedCompensateDays' | localize }}</label>
+                                                    <input id="EmployeeFnFPayment_SuggestedCompensateDays" class="form-control fw-bold text-primary" [value]="amounts()?.suggestedCompensateDays ?? balances()?.suggestedIndemnityDays ?? 0 | number: '1.3-3'" readonly />
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6 mb-5">
+                                                    <label class="form-label" for="EmployeeFnFPayment_IndemnityCompensateAmount">{{ 'IndemnityCompensateAmount' | localize }}</label>
+                                                    <!-- Legacy: disabled, always the indemnity compensate days priced. -->
+                                                    <input id="EmployeeFnFPayment_IndemnityCompensateAmount" class="form-control" [value]="record().indemnityCompensateAmount ?? 0 | number: '1.3-3'" readonly />
+                                                </div>
+                                                <div class="col-md-6 mb-5">
+                                                    <label class="form-label" for="EmployeeFnFPayment_SuggestedCompensateAmount">{{ 'SuggestedCompensateAmount' | localize }}</label>
+                                                    <input id="EmployeeFnFPayment_SuggestedCompensateAmount" class="form-control" [value]="amounts()?.suggestedCompensateAmount ?? 0 | number: '1.3-3'" readonly />
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6 mb-5">
+                                                    <label class="form-label" for="EmployeeFnFPayment_IndemnityPayAdjustment">{{ 'IndemnityPayAdjustment' | localize }}</label>
+                                                    <input
+                                                        id="EmployeeFnFPayment_IndemnityPayAdjustment"
+                                                        class="form-control"
+                                                        type="number"
+                                                        step="0.001"
+                                                        name="IndemnityPayAdjustment"
+                                                        [ngModel]="record().indemnityPayAdjustment"
+                                                        (ngModelChange)="updateCalculatedNumber('indemnityPayAdjustment', $event)" />
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6 mb-5">
+                                                    <label class="form-label" for="EmployeeFnFPayment_TotalIndemnityPay">{{ 'TotalIndemnityPay' | localize }}</label>
+                                                    <input id="EmployeeFnFPayment_TotalIndemnityPay" class="form-control fw-bold" [value]="amounts()?.totalIndemnityPay ?? 0 | number: '1.3-3'" readonly />
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="text-muted fs-7 mt-3">{{ 'FullAndFinalBalancesHint' | localize }}</div>
-                            </div>
-                        }
-                        <div class="row">
-                            <div class="col-md-3 mb-5">
-                                <label class="form-label" for="EmployeeFnFPayment_LeaveCompensateDays">{{ 'LeaveCompensateDays' | localize }}</label>
-                                <input
-                                    id="EmployeeFnFPayment_LeaveCompensateDays"
-                                    class="form-control"
-                                    type="number"
-                                    step="0.01"
-                                    name="LeaveCompensateDays"
-                                    [ngModel]="record().leaveCompensateDays"
-                                    (ngModelChange)="updateNumberField('leaveCompensateDays', $event)" />
-                            </div>
-                            <div class="col-md-3 mb-5">
-                                <label class="form-label" for="EmployeeFnFPayment_GratuityCompensateDays">{{ 'GratuityCompensateDays' | localize }}</label>
-                                <input
-                                    id="EmployeeFnFPayment_GratuityCompensateDays"
-                                    class="form-control"
-                                    type="number"
-                                    step="0.01"
-                                    name="GratuityCompensateDays"
-                                    [ngModel]="record().gratuityCompensateDays"
-                                    (ngModelChange)="updateNumberField('gratuityCompensateDays', $event)" />
-                            </div>
-                            <div class="col-md-3 mb-5">
-                                <label class="form-label" for="EmployeeFnFPayment_IndemnityCompensateAmount">{{ 'IndemnityCompensateAmount' | localize }}</label>
-                                <input
-                                    id="EmployeeFnFPayment_IndemnityCompensateAmount"
-                                    class="form-control"
-                                    type="number"
-                                    step="0.01"
-                                    name="IndemnityCompensateAmount"
-                                    [ngModel]="record().indemnityCompensateAmount"
-                                    (ngModelChange)="updateNumberField('indemnityCompensateAmount', $event)" />
-                            </div>
-                            <div class="col-md-3 mb-5">
-                                <label class="form-label" for="EmployeeFnFPayment_IndemnityPayAdjustment">{{ 'IndemnityPayAdjustment' | localize }}</label>
-                                <input
-                                    id="EmployeeFnFPayment_IndemnityPayAdjustment"
-                                    class="form-control"
-                                    type="number"
-                                    step="0.01"
-                                    name="IndemnityPayAdjustment"
-                                    [ngModel]="record().indemnityPayAdjustment"
-                                    (ngModelChange)="updateNumberField('indemnityPayAdjustment', $event)" />
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-3 mb-5">
-                                <label class="form-label" for="EmployeeFnFPayment_TicketCompensateCount">{{ 'TicketCompensateCount' | localize }}</label>
-                                <input
-                                    id="EmployeeFnFPayment_TicketCompensateCount"
-                                    class="form-control"
-                                    type="number"
-                                    step="0.01"
-                                    name="TicketCompensateCount"
-                                    [ngModel]="record().ticketCompensateCount"
-                                    (ngModelChange)="updateNumberField('ticketCompensateCount', $event)" />
-                            </div>
-                            <!-- Legacy showed a dependant's ticket only when the employee had that entitlement. -->
-                            @if (showDependantTicket(1)) {
-                            <div class="col-md-3 mb-5">
-                                <label class="form-label" for="EmployeeFnFPayment_Dependant1TicketCompensateCount">{{ 'Dependant1TicketCompensateCount' | localize }}</label>
-                                <input
-                                    id="EmployeeFnFPayment_Dependant1TicketCompensateCount"
-                                    class="form-control"
-                                    type="number"
-                                    step="0.01"
-                                    name="Dependant1TicketCompensateCount"
-                                    [ngModel]="record().dependant1TicketCompensateCount"
-                                    (ngModelChange)="updateNumberField('dependant1TicketCompensateCount', $event)" />
-                                @if (balances(); as b) {
-                                    <span class="form-text text-muted">
-                                        {{ 'TicketRemainingCount' | localize }}: {{ b.dependant1TicketRemainingCount | number: '1.0-3' }}
-                                    </span>
                                 }
-                            </div>
-                            }
-                            <!-- Legacy showed a dependant's ticket only when the employee had that entitlement. -->
-                            @if (showDependantTicket(2)) {
-                            <div class="col-md-3 mb-5">
-                                <label class="form-label" for="EmployeeFnFPayment_Dependant2TicketCompensateCount">{{ 'Dependant2TicketCompensateCount' | localize }}</label>
-                                <input
-                                    id="EmployeeFnFPayment_Dependant2TicketCompensateCount"
-                                    class="form-control"
-                                    type="number"
-                                    step="0.01"
-                                    name="Dependant2TicketCompensateCount"
-                                    [ngModel]="record().dependant2TicketCompensateCount"
-                                    (ngModelChange)="updateNumberField('dependant2TicketCompensateCount', $event)" />
-                                @if (balances(); as b) {
-                                    <span class="form-text text-muted">
-                                        {{ 'TicketRemainingCount' | localize }}: {{ b.dependant2TicketRemainingCount | number: '1.0-3' }}
-                                    </span>
+                                @case ('basic') {
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="mb-5">
+                                                <label class="form-label" for="EmployeeFnFPayment_JoiningDate">{{ 'JoiningDate' | localize }}</label>
+                                                <input id="EmployeeFnFPayment_JoiningDate" class="form-control" [value]="balances()?.joiningDate | luxonFormat: 'dd/MM/yyyy'" readonly />
+                                            </div>
+                                            <div class="mb-5">
+                                                <label class="form-label" for="EmployeeFnFPayment_LastDayInService">{{ 'LastDayInService' | localize }}</label>
+                                                <input id="EmployeeFnFPayment_LastDayInService" class="form-control" [value]="balances()?.lastDayInService | luxonFormat: 'dd/MM/yyyy'" readonly />
+                                            </div>
+                                            <div class="mb-5">
+                                                <label class="form-label" for="EmployeeFnFPayment_TotalUnpaidDays">{{ 'TotalUnpaidDays' | localize }}</label>
+                                                <input id="EmployeeFnFPayment_TotalUnpaidDays" class="form-control" [value]="balances()?.totalUnpaidDays ?? 0 | number: '1.0-3'" readonly />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="mb-5">
+                                                <label class="form-label" for="EmployeeFnFPayment_BasicPayStart">{{ 'BasicPayStart' | localize }}</label>
+                                                <input id="EmployeeFnFPayment_BasicPayStart" class="form-control" [value]="balances()?.basicPayStart | luxonFormat: 'dd/MM/yyyy'" readonly />
+                                            </div>
+                                            <div class="mb-5">
+                                                <label class="form-label" for="EmployeeFnFPayment_BasicPayEnd">{{ 'BasicPayEnd' | localize }}</label>
+                                                <input id="EmployeeFnFPayment_BasicPayEnd" class="form-control" [value]="balances()?.basicPayEnd | luxonFormat: 'dd/MM/yyyy'" readonly />
+                                            </div>
+                                            <div class="mb-5">
+                                                <label class="form-label" for="EmployeeFnFPayment_BasicTotal">{{ 'BasicTotal' | localize }}</label>
+                                                <input id="EmployeeFnFPayment_BasicTotal" class="form-control" [value]="balances()?.basicTotal ?? 0 | number: '1.3-3'" readonly />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">{{ 'BasicPay' | localize }}</label>
+                                            <table class="table table-row-bordered table-sm align-middle" id="EmployeeFnFPayment_BasicPayGrid">
+                                                <thead>
+                                                    <tr class="fw-bold text-muted">
+                                                        <th>{{ 'WageType' | localize }}</th>
+                                                        <th class="text-end">{{ 'Amount' | localize }}</th>
+                                                        <th>{{ 'Currency' | localize }}</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @for (detail of balances()?.basicPayDetails ?? []; track $index) {
+                                                        <tr>
+                                                            <td>{{ detail.wageTypeName }}</td>
+                                                            <td class="text-end">{{ detail.amount | number: '1.3-3' }}</td>
+                                                            <td>{{ detail.currencyName }}</td>
+                                                        </tr>
+                                                    } @empty {
+                                                        <tr>
+                                                            <td colspan="3" class="text-muted text-center">{{ 'NoData' | localize }}</td>
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
                                 }
-                            </div>
-                            }
-                            <!-- Legacy showed a dependant's ticket only when the employee had that entitlement. -->
-                            @if (showDependantTicket(3)) {
-                            <div class="col-md-3 mb-5">
-                                <label class="form-label" for="EmployeeFnFPayment_Dependant3TicketCompensateCount">{{ 'Dependant3TicketCompensateCount' | localize }}</label>
-                                <input
-                                    id="EmployeeFnFPayment_Dependant3TicketCompensateCount"
-                                    class="form-control"
-                                    type="number"
-                                    step="0.01"
-                                    name="Dependant3TicketCompensateCount"
-                                    [ngModel]="record().dependant3TicketCompensateCount"
-                                    (ngModelChange)="updateNumberField('dependant3TicketCompensateCount', $event)" />
-                                @if (balances(); as b) {
-                                    <span class="form-text text-muted">
-                                        {{ 'TicketRemainingCount' | localize }}: {{ b.dependant3TicketRemainingCount | number: '1.0-3' }}
-                                    </span>
+                                @case ('sponsor') {
+                                    <div class="table-responsive">
+                                        <table class="table table-row-bordered table-sm align-middle" id="EmployeeFnFPayment_SponsorGrid">
+                                            <thead>
+                                                <tr class="fw-bold text-muted">
+                                                    <th>{{ 'Sponsor' | localize }}</th>
+                                                    <th>{{ 'StartDate' | localize }}</th>
+                                                    <th>{{ 'EndDate' | localize }}</th>
+                                                    <th>{{ 'GovtJobTitle' | localize }}</th>
+                                                    <th>{{ 'EmpSponsorRelation' | localize }}</th>
+                                                    <th class="text-end">{{ 'ContractSalary' | localize }}</th>
+                                                    <th>{{ 'SalaryCurrency' | localize }}</th>
+                                                    <th>{{ 'ResidencyType' | localize }}</th>
+                                                    <th>{{ 'WorkVisaType' | localize }}</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @for (sponsor of balances()?.sponsors ?? []; track $index) {
+                                                    <tr>
+                                                        <td>{{ sponsor.sponsorName }}</td>
+                                                        <td>{{ sponsor.startDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                                        <td>{{ sponsor.endDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                                        <td>{{ sponsor.govtJobTitleName }}</td>
+                                                        <td>{{ sponsor.empSponsorRelation }}</td>
+                                                        <td class="text-end">{{ sponsor.contractSalary | number: '1.3-3' }}</td>
+                                                        <td>{{ sponsor.salaryCurrencyName }}</td>
+                                                        <td>{{ residencyTypeLabel(sponsor.residencyType) }}</td>
+                                                        <td>{{ sponsor.workVisaTypeName }}</td>
+                                                    </tr>
+                                                } @empty {
+                                                    <tr>
+                                                        <td colspan="9" class="text-muted text-center">{{ 'NoData' | localize }}</td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 }
-                            </div>
+                                @case ('bonus') {
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="mb-5">
+                                                <label class="form-label" for="EmployeeFnFPayment_SuggestedBonusPay">{{ 'SuggestedBonusPay' | localize }}</label>
+                                                <input id="EmployeeFnFPayment_SuggestedBonusPay" class="form-control" [value]="balances()?.suggestedBonusPay ?? 0 | number: '1.3-3'" readonly />
+                                            </div>
+                                            <div class="mb-5">
+                                                <label class="form-label" for="EmployeeFnFPayment_CompensateBonusPay">{{ 'CompensateBonusPay' | localize }}</label>
+                                                <input
+                                                    id="EmployeeFnFPayment_CompensateBonusPay"
+                                                    class="form-control"
+                                                    type="number"
+                                                    step="0.001"
+                                                    min="0"
+                                                    name="CompensateBonusPay"
+                                                    [ngModel]="record().compensateBonusPay"
+                                                    (ngModelChange)="updateNumberField('compensateBonusPay', $event)" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
                             }
                         </div>
-                        <div class="row">
-                            <div class="col-md-4 mb-5">
-                                <label class="form-label" for="EmployeeFnFPayment_CompensateLoanAmount">{{ 'CompensateLoanAmount' | localize }}</label>
-                                <input
-                                    id="EmployeeFnFPayment_CompensateLoanAmount"
-                                    class="form-control"
-                                    type="number"
-                                    step="0.01"
-                                    name="CompensateLoanAmount"
-                                    [ngModel]="record().compensateLoanAmount"
-                                    (ngModelChange)="updateNumberField('compensateLoanAmount', $event)" />
-                            </div>
-                            <div class="col-md-4 mb-5">
-                                <label class="form-label" for="EmployeeFnFPayment_CompensateBonusPay">{{ 'CompensateBonusPay' | localize }}</label>
-                                <input
-                                    id="EmployeeFnFPayment_CompensateBonusPay"
-                                    class="form-control"
-                                    type="number"
-                                    step="0.01"
-                                    name="CompensateBonusPay"
-                                    [ngModel]="record().compensateBonusPay"
-                                    (ngModelChange)="updateNumberField('compensateBonusPay', $event)" />
-                            </div>
-                        </div>
-                        @if (balances()?.loanBalanceDueAmount > 0) {
-                            <div class="form-check mb-5">
-                                <input
-                                    id="EmployeeFnFPayment_SettleLoanInEndOfService"
-                                    class="form-check-input"
-                                    type="checkbox"
-                                    name="SettleLoanInEndOfService"
-                                    [ngModel]="record().settleLoanInEndOfService"
-                                    (ngModelChange)="updateField('settleLoanInEndOfService', $event)" />
-                                <label class="form-check-label fw-semibold" for="EmployeeFnFPayment_SettleLoanInEndOfService">
-                                    {{ 'SettleLoanInEndOfService' | localize }}
-                                </label>
-                                <div class="text-muted fs-7">{{ 'SettleLoanInEndOfServiceHint' | localize }}</div>
-                            </div>
-                        }
+
                         <div class="mb-5">
                             <label class="form-label" for="EmployeeFnFPayment_Comments">{{ 'Comments' | localize }}</label>
                             <textarea
@@ -276,6 +312,7 @@
                                 class="form-control"
                                 rows="3"
                                 name="Comments"
+                                maxlength="4000"
                                 [ngModel]="record().comments"
                                 (ngModelChange)="updateField('comments', $event)"></textarea>
                         </div>
@@ -287,7 +324,7 @@
                         <button
                             type="submit"
                             class="btn btn-primary fw-bold"
-                            [disabled]="!recordForm.form.valid"
+                            [disabled]="!recordForm.form.valid || !record().employeeId"
                             [buttonBusy]="saving()"
                             [busyText]="l('SavingWithThreeDot')">
                             <i class="fa fa-save"></i>

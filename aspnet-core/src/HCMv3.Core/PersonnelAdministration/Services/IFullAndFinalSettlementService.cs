@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 
 namespace HCMv3.PersonnelAdministration.Services;
@@ -26,6 +27,16 @@ public interface IFullAndFinalSettlementService
     /// auto-fill on a NEW entry.
     /// </summary>
     Task<FullAndFinalBalances> GetBalancesAsync(int employeeId);
+
+    /// <summary>
+    /// Legacy's amount getters: <c>ExpectedLeaveAmount</c>, <c>SuggestedCompensateDays</c>/<c>Amount</c>,
+    /// <c>IndemnityCompensateAmount</c> and <c>TotalIndemnityPay</c>, for the entered compensation date and days.
+    /// </summary>
+    Task<FullAndFinalAmounts> GetAmountsAsync(
+        int employeeId, DateTime compensationDate, double leaveCompensateDays, double gratuityCompensateDays, double indemnityPayAdjustment);
+
+    /// <summary>Legacy <c>TotalUnpaidDays</c> (<c>GetTotalUnpaidDaysOfEmployee</c>): unpaid days over the whole service.</summary>
+    Task<double> GetTotalUnpaidDaysAsync(int employeeId);
 
     /// <summary>
     /// Legacy <c>PerformValidations</c> + <c>ValidatePreviousEntry</c>, run before a save. Throws a

@@ -3085,12 +3085,28 @@ export const appRoutes: Routes = [
                         data: { permission: 'Pages.PersonnelAdministration.EmployeeNonPayrollTrans' },
                     },
                     {
+                        path: 'employee-rejoins',
+                        loadComponent: () =>
+                            import(
+                                './admin/personnel-administration/employee-rejoins-list/employee-rejoins-list.component'
+                            ).then((m) => m.EmployeeRejoinsListComponent),
+                        data: { permission: 'Pages.PersonnelAdministration.EmployeeRejoins' },
+                    },
+                    {
                         path: 'employee-separations',
                         loadComponent: () =>
                             import(
                                 './admin/personnel-administration/employee-separations-list/employee-separations-list.component'
                             ).then((m) => m.EmployeeSeparationsListComponent),
                         data: { permission: 'Pages.PersonnelAdministration.EmployeeSeparations' },
+                    },
+                    {
+                        path: 'employee-fnf-payments',
+                        loadComponent: () =>
+                            import(
+                                './admin/personnel-administration/employee-fnf-payments-list/employee-fnf-payments-list.component'
+                            ).then((m) => m.EmployeeFnFPaymentsListComponent),
+                        data: { permission: 'Pages.PersonnelAdministration.EmployeeFnFPayments' },
                     },
                     {
                         path: 'employee-on-holds',

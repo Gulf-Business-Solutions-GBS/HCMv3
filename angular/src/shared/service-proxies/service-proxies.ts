@@ -41708,6 +41708,118 @@ export class EmployeeFnFPaymentsServiceProxy {
      * @param body (optional) 
      * @return OK
      */
+    getFullAndFinalAmounts(body?: GetFullAndFinalAmountsInput | undefined): Observable<FullAndFinalAmountsDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeFnFPayments/GetFullAndFinalAmounts";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetFullAndFinalAmounts(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetFullAndFinalAmounts(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<FullAndFinalAmountsDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<FullAndFinalAmountsDto>;
+        }));
+    }
+
+    protected processGetFullAndFinalAmounts(response: HttpResponseBase): Observable<FullAndFinalAmountsDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = FullAndFinalAmountsDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    getEmployeesForLookup(body?: GetEmployeeFnFPaymentEmployeesInput | undefined): Observable<ListResultDtoOfSimpleLookupDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeFnFPayments/GetEmployeesForLookup";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetEmployeesForLookup(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetEmployeesForLookup(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+        }));
+    }
+
+    protected processGetEmployeesForLookup(response: HttpResponseBase): Observable<ListResultDtoOfSimpleLookupDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ListResultDtoOfSimpleLookupDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
     getAll(body?: GetAllEmployeeFnFPaymentsInput | undefined): Observable<PagedResultDtoOfEmployeeFnFPaymentDto> {
         let url_ = this.baseUrl + "/api/services/app/EmployeeFnFPayments/GetAll";
         url_ = url_.replace(/[?&]$/, "");
@@ -52193,6 +52305,118 @@ export class EmployeeRejoinsServiceProxy {
         if (status === 200) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
             return _observableOf(null as any);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    getEmployeesForLookup(body?: GetEmployeeRejoinEmployeesInput | undefined): Observable<ListResultDtoOfSimpleLookupDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeRejoins/GetEmployeesForLookup";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetEmployeesForLookup(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetEmployeesForLookup(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+        }));
+    }
+
+    protected processGetEmployeesForLookup(response: HttpResponseBase): Observable<ListResultDtoOfSimpleLookupDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ListResultDtoOfSimpleLookupDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param id (optional) 
+     * @return OK
+     */
+    getRejoinBalances(id?: number | undefined): Observable<EmployeeRejoinBalancesDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeRejoins/GetRejoinBalances?";
+        if (id === null)
+            throw new globalThis.Error("The parameter 'id' cannot be null.");
+        else if (id !== undefined)
+            url_ += "Id=" + encodeURIComponent("" + id) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetRejoinBalances(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetRejoinBalances(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<EmployeeRejoinBalancesDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<EmployeeRejoinBalancesDto>;
+        }));
+    }
+
+    protected processGetRejoinBalances(response: HttpResponseBase): Observable<EmployeeRejoinBalancesDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = EmployeeRejoinBalancesDto.fromJS(resultData200);
+            return _observableOf(result200);
             }));
         } else if (status !== 200 && status !== 204) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
@@ -223697,6 +223921,8 @@ export class EmployeeFnFPaymentDto implements IEmployeeFnFPaymentDto {
     employeeId!: number;
     employeeCode!: string | undefined;
     employeeFullNameEn!: string | undefined;
+    joiningDate!: DateTime | undefined;
+    lastDayInService!: DateTime | undefined;
     employeeActionId!: number | undefined;
     employeeBasicPayDetailId!: number | undefined;
     compensationDate!: DateTime;
@@ -223727,6 +223953,8 @@ export class EmployeeFnFPaymentDto implements IEmployeeFnFPaymentDto {
             this.employeeId = _data["employeeId"];
             this.employeeCode = _data["employeeCode"];
             this.employeeFullNameEn = _data["employeeFullNameEn"];
+            this.joiningDate = _data["joiningDate"] ? DateTime.fromISO(_data["joiningDate"].toString()) : undefined as any;
+            this.lastDayInService = _data["lastDayInService"] ? DateTime.fromISO(_data["lastDayInService"].toString()) : undefined as any;
             this.employeeActionId = _data["employeeActionId"];
             this.employeeBasicPayDetailId = _data["employeeBasicPayDetailId"];
             this.compensationDate = _data["compensationDate"] ? DateTime.fromISO(_data["compensationDate"].toString()) : undefined as any;
@@ -223757,6 +223985,8 @@ export class EmployeeFnFPaymentDto implements IEmployeeFnFPaymentDto {
         data["employeeId"] = this.employeeId;
         data["employeeCode"] = this.employeeCode;
         data["employeeFullNameEn"] = this.employeeFullNameEn;
+        data["joiningDate"] = this.joiningDate ? this.joiningDate.toString() : undefined as any;
+        data["lastDayInService"] = this.lastDayInService ? this.lastDayInService.toString() : undefined as any;
         data["employeeActionId"] = this.employeeActionId;
         data["employeeBasicPayDetailId"] = this.employeeBasicPayDetailId;
         data["compensationDate"] = this.compensationDate ? this.compensationDate.toString() : undefined as any;
@@ -223780,6 +224010,8 @@ export interface IEmployeeFnFPaymentDto {
     employeeId: number;
     employeeCode: string | undefined;
     employeeFullNameEn: string | undefined;
+    joiningDate: DateTime | undefined;
+    lastDayInService: DateTime | undefined;
     employeeActionId: number | undefined;
     employeeBasicPayDetailId: number | undefined;
     compensationDate: DateTime;
@@ -228818,6 +229050,82 @@ export interface IEmployeeRecurringPaymentDto {
     amount: number;
     comments: string | undefined;
     payInterval: PayInterval;
+}
+
+export class EmployeeRejoinBalancesDto implements IEmployeeRejoinBalancesDto {
+    employeeId!: number;
+    employeeCode!: string | undefined;
+    employeeFullNameEn!: string | undefined;
+    joiningDate!: DateTime;
+    status!: EmployeeStatus;
+    leaveBalance!: number | undefined;
+    ticketBalance!: number | undefined;
+    indemnityBalance!: number | undefined;
+    openLoanCount!: number;
+    openLoanBalance!: number;
+    openLoanInstallment!: number;
+
+    constructor(data?: IEmployeeRejoinBalancesDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.employeeId = _data["employeeId"];
+            this.employeeCode = _data["employeeCode"];
+            this.employeeFullNameEn = _data["employeeFullNameEn"];
+            this.joiningDate = _data["joiningDate"] ? DateTime.fromISO(_data["joiningDate"].toString()) : undefined as any;
+            this.status = _data["status"];
+            this.leaveBalance = _data["leaveBalance"];
+            this.ticketBalance = _data["ticketBalance"];
+            this.indemnityBalance = _data["indemnityBalance"];
+            this.openLoanCount = _data["openLoanCount"];
+            this.openLoanBalance = _data["openLoanBalance"];
+            this.openLoanInstallment = _data["openLoanInstallment"];
+        }
+    }
+
+    static fromJS(data: any): EmployeeRejoinBalancesDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new EmployeeRejoinBalancesDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["employeeId"] = this.employeeId;
+        data["employeeCode"] = this.employeeCode;
+        data["employeeFullNameEn"] = this.employeeFullNameEn;
+        data["joiningDate"] = this.joiningDate ? this.joiningDate.toString() : undefined as any;
+        data["status"] = this.status;
+        data["leaveBalance"] = this.leaveBalance;
+        data["ticketBalance"] = this.ticketBalance;
+        data["indemnityBalance"] = this.indemnityBalance;
+        data["openLoanCount"] = this.openLoanCount;
+        data["openLoanBalance"] = this.openLoanBalance;
+        data["openLoanInstallment"] = this.openLoanInstallment;
+        return data;
+    }
+}
+
+export interface IEmployeeRejoinBalancesDto {
+    employeeId: number;
+    employeeCode: string | undefined;
+    employeeFullNameEn: string | undefined;
+    joiningDate: DateTime;
+    status: EmployeeStatus;
+    leaveBalance: number | undefined;
+    ticketBalance: number | undefined;
+    indemnityBalance: number | undefined;
+    openLoanCount: number;
+    openLoanBalance: number;
+    openLoanInstallment: number;
 }
 
 export class EmployeeRejoinDto implements IEmployeeRejoinDto {
@@ -237901,6 +238209,58 @@ export enum FriendshipState {
     Blocked = 2,
 }
 
+export class FullAndFinalAmountsDto implements IFullAndFinalAmountsDto {
+    expectedLeaveAmount!: number;
+    suggestedCompensateDays!: number;
+    suggestedCompensateAmount!: number;
+    indemnityCompensateAmount!: number;
+    totalIndemnityPay!: number;
+
+    constructor(data?: IFullAndFinalAmountsDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.expectedLeaveAmount = _data["expectedLeaveAmount"];
+            this.suggestedCompensateDays = _data["suggestedCompensateDays"];
+            this.suggestedCompensateAmount = _data["suggestedCompensateAmount"];
+            this.indemnityCompensateAmount = _data["indemnityCompensateAmount"];
+            this.totalIndemnityPay = _data["totalIndemnityPay"];
+        }
+    }
+
+    static fromJS(data: any): FullAndFinalAmountsDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new FullAndFinalAmountsDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["expectedLeaveAmount"] = this.expectedLeaveAmount;
+        data["suggestedCompensateDays"] = this.suggestedCompensateDays;
+        data["suggestedCompensateAmount"] = this.suggestedCompensateAmount;
+        data["indemnityCompensateAmount"] = this.indemnityCompensateAmount;
+        data["totalIndemnityPay"] = this.totalIndemnityPay;
+        return data;
+    }
+}
+
+export interface IFullAndFinalAmountsDto {
+    expectedLeaveAmount: number;
+    suggestedCompensateDays: number;
+    suggestedCompensateAmount: number;
+    indemnityCompensateAmount: number;
+    totalIndemnityPay: number;
+}
+
 export class FullAndFinalBalancesDto implements IFullAndFinalBalancesDto {
     leaveAccrualDays!: number;
     leaveRemainingDays!: number;
@@ -237920,6 +238280,16 @@ export class FullAndFinalBalancesDto implements IFullAndFinalBalancesDto {
     loanDueAmount!: number;
     loanBalanceDueAmount!: number;
     suggestedBonusPay!: number;
+    compensateDaysEditable!: boolean;
+    joiningDate!: DateTime | undefined;
+    lastDayInService!: DateTime | undefined;
+    totalUnpaidDays!: number;
+    basicPayStart!: DateTime | undefined;
+    basicPayEnd!: DateTime | undefined;
+    basicTotal!: number;
+    basicPayDetails!: FullAndFinalBasicPayDetailDto[] | undefined;
+    sponsors!: FullAndFinalSponsorDto[] | undefined;
+    pendingLoans!: FullAndFinalPendingLoanDto[] | undefined;
 
     constructor(data?: IFullAndFinalBalancesDto) {
         if (data) {
@@ -237950,6 +238320,28 @@ export class FullAndFinalBalancesDto implements IFullAndFinalBalancesDto {
             this.loanDueAmount = _data["loanDueAmount"];
             this.loanBalanceDueAmount = _data["loanBalanceDueAmount"];
             this.suggestedBonusPay = _data["suggestedBonusPay"];
+            this.compensateDaysEditable = _data["compensateDaysEditable"];
+            this.joiningDate = _data["joiningDate"] ? DateTime.fromISO(_data["joiningDate"].toString()) : undefined as any;
+            this.lastDayInService = _data["lastDayInService"] ? DateTime.fromISO(_data["lastDayInService"].toString()) : undefined as any;
+            this.totalUnpaidDays = _data["totalUnpaidDays"];
+            this.basicPayStart = _data["basicPayStart"] ? DateTime.fromISO(_data["basicPayStart"].toString()) : undefined as any;
+            this.basicPayEnd = _data["basicPayEnd"] ? DateTime.fromISO(_data["basicPayEnd"].toString()) : undefined as any;
+            this.basicTotal = _data["basicTotal"];
+            if (Array.isArray(_data["basicPayDetails"])) {
+                this.basicPayDetails = [] as any;
+                for (let item of _data["basicPayDetails"])
+                    this.basicPayDetails!.push(FullAndFinalBasicPayDetailDto.fromJS(item));
+            }
+            if (Array.isArray(_data["sponsors"])) {
+                this.sponsors = [] as any;
+                for (let item of _data["sponsors"])
+                    this.sponsors!.push(FullAndFinalSponsorDto.fromJS(item));
+            }
+            if (Array.isArray(_data["pendingLoans"])) {
+                this.pendingLoans = [] as any;
+                for (let item of _data["pendingLoans"])
+                    this.pendingLoans!.push(FullAndFinalPendingLoanDto.fromJS(item));
+            }
         }
     }
 
@@ -237980,6 +238372,28 @@ export class FullAndFinalBalancesDto implements IFullAndFinalBalancesDto {
         data["loanDueAmount"] = this.loanDueAmount;
         data["loanBalanceDueAmount"] = this.loanBalanceDueAmount;
         data["suggestedBonusPay"] = this.suggestedBonusPay;
+        data["compensateDaysEditable"] = this.compensateDaysEditable;
+        data["joiningDate"] = this.joiningDate ? this.joiningDate.toString() : undefined as any;
+        data["lastDayInService"] = this.lastDayInService ? this.lastDayInService.toString() : undefined as any;
+        data["totalUnpaidDays"] = this.totalUnpaidDays;
+        data["basicPayStart"] = this.basicPayStart ? this.basicPayStart.toString() : undefined as any;
+        data["basicPayEnd"] = this.basicPayEnd ? this.basicPayEnd.toString() : undefined as any;
+        data["basicTotal"] = this.basicTotal;
+        if (Array.isArray(this.basicPayDetails)) {
+            data["basicPayDetails"] = [];
+            for (let item of this.basicPayDetails)
+                data["basicPayDetails"].push(item ? item.toJSON() : undefined as any);
+        }
+        if (Array.isArray(this.sponsors)) {
+            data["sponsors"] = [];
+            for (let item of this.sponsors)
+                data["sponsors"].push(item ? item.toJSON() : undefined as any);
+        }
+        if (Array.isArray(this.pendingLoans)) {
+            data["pendingLoans"] = [];
+            for (let item of this.pendingLoans)
+                data["pendingLoans"].push(item ? item.toJSON() : undefined as any);
+        }
         return data;
     }
 }
@@ -238003,6 +238417,168 @@ export interface IFullAndFinalBalancesDto {
     loanDueAmount: number;
     loanBalanceDueAmount: number;
     suggestedBonusPay: number;
+    compensateDaysEditable: boolean;
+    joiningDate: DateTime | undefined;
+    lastDayInService: DateTime | undefined;
+    totalUnpaidDays: number;
+    basicPayStart: DateTime | undefined;
+    basicPayEnd: DateTime | undefined;
+    basicTotal: number;
+    basicPayDetails: FullAndFinalBasicPayDetailDto[] | undefined;
+    sponsors: FullAndFinalSponsorDto[] | undefined;
+    pendingLoans: FullAndFinalPendingLoanDto[] | undefined;
+}
+
+export class FullAndFinalBasicPayDetailDto implements IFullAndFinalBasicPayDetailDto {
+    wageTypeName!: string | undefined;
+    amount!: number;
+    currencyName!: string | undefined;
+
+    constructor(data?: IFullAndFinalBasicPayDetailDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.wageTypeName = _data["wageTypeName"];
+            this.amount = _data["amount"];
+            this.currencyName = _data["currencyName"];
+        }
+    }
+
+    static fromJS(data: any): FullAndFinalBasicPayDetailDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new FullAndFinalBasicPayDetailDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["wageTypeName"] = this.wageTypeName;
+        data["amount"] = this.amount;
+        data["currencyName"] = this.currencyName;
+        return data;
+    }
+}
+
+export interface IFullAndFinalBasicPayDetailDto {
+    wageTypeName: string | undefined;
+    amount: number;
+    currencyName: string | undefined;
+}
+
+export class FullAndFinalPendingLoanDto implements IFullAndFinalPendingLoanDto {
+    loanTypeName!: string | undefined;
+    balanceDueAmount!: number;
+
+    constructor(data?: IFullAndFinalPendingLoanDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.loanTypeName = _data["loanTypeName"];
+            this.balanceDueAmount = _data["balanceDueAmount"];
+        }
+    }
+
+    static fromJS(data: any): FullAndFinalPendingLoanDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new FullAndFinalPendingLoanDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["loanTypeName"] = this.loanTypeName;
+        data["balanceDueAmount"] = this.balanceDueAmount;
+        return data;
+    }
+}
+
+export interface IFullAndFinalPendingLoanDto {
+    loanTypeName: string | undefined;
+    balanceDueAmount: number;
+}
+
+export class FullAndFinalSponsorDto implements IFullAndFinalSponsorDto {
+    sponsorName!: string | undefined;
+    startDate!: DateTime;
+    endDate!: DateTime;
+    govtJobTitleName!: string | undefined;
+    empSponsorRelation!: string | undefined;
+    contractSalary!: number;
+    salaryCurrencyName!: string | undefined;
+    residencyType!: ResidencyType;
+    workVisaTypeName!: string | undefined;
+
+    constructor(data?: IFullAndFinalSponsorDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.sponsorName = _data["sponsorName"];
+            this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
+            this.endDate = _data["endDate"] ? DateTime.fromISO(_data["endDate"].toString()) : undefined as any;
+            this.govtJobTitleName = _data["govtJobTitleName"];
+            this.empSponsorRelation = _data["empSponsorRelation"];
+            this.contractSalary = _data["contractSalary"];
+            this.salaryCurrencyName = _data["salaryCurrencyName"];
+            this.residencyType = _data["residencyType"];
+            this.workVisaTypeName = _data["workVisaTypeName"];
+        }
+    }
+
+    static fromJS(data: any): FullAndFinalSponsorDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new FullAndFinalSponsorDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["sponsorName"] = this.sponsorName;
+        data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
+        data["endDate"] = this.endDate ? this.endDate.toString() : undefined as any;
+        data["govtJobTitleName"] = this.govtJobTitleName;
+        data["empSponsorRelation"] = this.empSponsorRelation;
+        data["contractSalary"] = this.contractSalary;
+        data["salaryCurrencyName"] = this.salaryCurrencyName;
+        data["residencyType"] = this.residencyType;
+        data["workVisaTypeName"] = this.workVisaTypeName;
+        return data;
+    }
+}
+
+export interface IFullAndFinalSponsorDto {
+    sponsorName: string | undefined;
+    startDate: DateTime;
+    endDate: DateTime;
+    govtJobTitleName: string | undefined;
+    empSponsorRelation: string | undefined;
+    contractSalary: number;
+    salaryCurrencyName: string | undefined;
+    residencyType: ResidencyType;
+    workVisaTypeName: string | undefined;
 }
 
 export enum FundDedType {
@@ -244531,6 +245107,7 @@ export class GetAllEmployeeFnFPaymentsInput implements IGetAllEmployeeFnFPayment
     skipCount!: number;
     sorting!: string | undefined;
     employeeId!: number | undefined;
+    filter!: string | undefined;
 
     constructor(data?: IGetAllEmployeeFnFPaymentsInput) {
         if (data) {
@@ -244547,6 +245124,7 @@ export class GetAllEmployeeFnFPaymentsInput implements IGetAllEmployeeFnFPayment
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
             this.employeeId = _data["employeeId"];
+            this.filter = _data["filter"];
         }
     }
 
@@ -244563,6 +245141,7 @@ export class GetAllEmployeeFnFPaymentsInput implements IGetAllEmployeeFnFPayment
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
         data["employeeId"] = this.employeeId;
+        data["filter"] = this.filter;
         return data;
     }
 }
@@ -244572,6 +245151,7 @@ export interface IGetAllEmployeeFnFPaymentsInput {
     skipCount: number;
     sorting: string | undefined;
     employeeId: number | undefined;
+    filter: string | undefined;
 }
 
 export class GetAllEmployeeFundDetailsInput implements IGetAllEmployeeFundDetailsInput {
@@ -246039,6 +246619,7 @@ export class GetAllEmployeeRejoinsInput implements IGetAllEmployeeRejoinsInput {
     skipCount!: number;
     sorting!: string | undefined;
     employeeId!: number | undefined;
+    filter!: string | undefined;
 
     constructor(data?: IGetAllEmployeeRejoinsInput) {
         if (data) {
@@ -246055,6 +246636,7 @@ export class GetAllEmployeeRejoinsInput implements IGetAllEmployeeRejoinsInput {
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
             this.employeeId = _data["employeeId"];
+            this.filter = _data["filter"];
         }
     }
 
@@ -246071,6 +246653,7 @@ export class GetAllEmployeeRejoinsInput implements IGetAllEmployeeRejoinsInput {
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
         data["employeeId"] = this.employeeId;
+        data["filter"] = this.filter;
         return data;
     }
 }
@@ -246080,6 +246663,7 @@ export interface IGetAllEmployeeRejoinsInput {
     skipCount: number;
     sorting: string | undefined;
     employeeId: number | undefined;
+    filter: string | undefined;
 }
 
 export class GetAllEmployeeRelationshipsInput implements IGetAllEmployeeRelationshipsInput {
@@ -264918,8 +265502,46 @@ export interface IGetEmployeeExtdWorkLocationForEditOutput {
     employeeExtdWorkLocation: CreateOrEditEmployeeExtdWorkLocationDto;
 }
 
+export class GetEmployeeFnFPaymentEmployeesInput implements IGetEmployeeFnFPaymentEmployeesInput {
+    filter!: string | undefined;
+
+    constructor(data?: IGetEmployeeFnFPaymentEmployeesInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.filter = _data["filter"];
+        }
+    }
+
+    static fromJS(data: any): GetEmployeeFnFPaymentEmployeesInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetEmployeeFnFPaymentEmployeesInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["filter"] = this.filter;
+        return data;
+    }
+}
+
+export interface IGetEmployeeFnFPaymentEmployeesInput {
+    filter: string | undefined;
+}
+
 export class GetEmployeeFnFPaymentForEditOutput implements IGetEmployeeFnFPaymentForEditOutput {
     employeeFnFPayment!: CreateOrEditEmployeeFnFPaymentDto;
+    employeeCode!: string | undefined;
+    employeeFullNameEn!: string | undefined;
 
     constructor(data?: IGetEmployeeFnFPaymentForEditOutput) {
         if (data) {
@@ -264933,6 +265555,8 @@ export class GetEmployeeFnFPaymentForEditOutput implements IGetEmployeeFnFPaymen
     init(_data?: any) {
         if (_data) {
             this.employeeFnFPayment = _data["employeeFnFPayment"] ? CreateOrEditEmployeeFnFPaymentDto.fromJS(_data["employeeFnFPayment"]) : undefined as any;
+            this.employeeCode = _data["employeeCode"];
+            this.employeeFullNameEn = _data["employeeFullNameEn"];
         }
     }
 
@@ -264946,12 +265570,16 @@ export class GetEmployeeFnFPaymentForEditOutput implements IGetEmployeeFnFPaymen
     toJSON(data?: any) {
         data = typeof data === 'object' ? data : {};
         data["employeeFnFPayment"] = this.employeeFnFPayment ? this.employeeFnFPayment.toJSON() : undefined as any;
+        data["employeeCode"] = this.employeeCode;
+        data["employeeFullNameEn"] = this.employeeFullNameEn;
         return data;
     }
 }
 
 export interface IGetEmployeeFnFPaymentForEditOutput {
     employeeFnFPayment: CreateOrEditEmployeeFnFPaymentDto;
+    employeeCode: string | undefined;
+    employeeFullNameEn: string | undefined;
 }
 
 export class GetEmployeeFnFPaymentReportInput implements IGetEmployeeFnFPaymentReportInput {
@@ -267494,8 +268122,47 @@ export interface IGetEmployeeRecurringPaymentForEditOutput {
     employeeRecurringPayment: CreateOrEditEmployeeRecurringPaymentDto;
 }
 
+export class GetEmployeeRejoinEmployeesInput implements IGetEmployeeRejoinEmployeesInput {
+    filter!: string | undefined;
+
+    constructor(data?: IGetEmployeeRejoinEmployeesInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.filter = _data["filter"];
+        }
+    }
+
+    static fromJS(data: any): GetEmployeeRejoinEmployeesInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetEmployeeRejoinEmployeesInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["filter"] = this.filter;
+        return data;
+    }
+}
+
+export interface IGetEmployeeRejoinEmployeesInput {
+    filter: string | undefined;
+}
+
 export class GetEmployeeRejoinForEditOutput implements IGetEmployeeRejoinForEditOutput {
     employeeRejoin!: CreateOrEditEmployeeRejoinDto;
+    employeeCode!: string | undefined;
+    employeeFullNameEn!: string | undefined;
+    balances!: EmployeeRejoinBalancesDto;
 
     constructor(data?: IGetEmployeeRejoinForEditOutput) {
         if (data) {
@@ -267509,6 +268176,9 @@ export class GetEmployeeRejoinForEditOutput implements IGetEmployeeRejoinForEdit
     init(_data?: any) {
         if (_data) {
             this.employeeRejoin = _data["employeeRejoin"] ? CreateOrEditEmployeeRejoinDto.fromJS(_data["employeeRejoin"]) : undefined as any;
+            this.employeeCode = _data["employeeCode"];
+            this.employeeFullNameEn = _data["employeeFullNameEn"];
+            this.balances = _data["balances"] ? EmployeeRejoinBalancesDto.fromJS(_data["balances"]) : undefined as any;
         }
     }
 
@@ -267522,12 +268192,18 @@ export class GetEmployeeRejoinForEditOutput implements IGetEmployeeRejoinForEdit
     toJSON(data?: any) {
         data = typeof data === 'object' ? data : {};
         data["employeeRejoin"] = this.employeeRejoin ? this.employeeRejoin.toJSON() : undefined as any;
+        data["employeeCode"] = this.employeeCode;
+        data["employeeFullNameEn"] = this.employeeFullNameEn;
+        data["balances"] = this.balances ? this.balances.toJSON() : undefined as any;
         return data;
     }
 }
 
 export interface IGetEmployeeRejoinForEditOutput {
     employeeRejoin: CreateOrEditEmployeeRejoinDto;
+    employeeCode: string | undefined;
+    employeeFullNameEn: string | undefined;
+    balances: EmployeeRejoinBalancesDto;
 }
 
 export class GetEmployeeRejoinReportInput implements IGetEmployeeRejoinReportInput {
@@ -270920,6 +271596,58 @@ export class GetFormTypeForEditOutput implements IGetFormTypeForEditOutput {
 
 export interface IGetFormTypeForEditOutput {
     formType: CreateOrEditFormTypeDto;
+}
+
+export class GetFullAndFinalAmountsInput implements IGetFullAndFinalAmountsInput {
+    employeeId!: number;
+    compensationDate!: DateTime | undefined;
+    leaveCompensateDays!: number;
+    gratuityCompensateDays!: number;
+    indemnityPayAdjustment!: number;
+
+    constructor(data?: IGetFullAndFinalAmountsInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.employeeId = _data["employeeId"];
+            this.compensationDate = _data["compensationDate"] ? DateTime.fromISO(_data["compensationDate"].toString()) : undefined as any;
+            this.leaveCompensateDays = _data["leaveCompensateDays"];
+            this.gratuityCompensateDays = _data["gratuityCompensateDays"];
+            this.indemnityPayAdjustment = _data["indemnityPayAdjustment"];
+        }
+    }
+
+    static fromJS(data: any): GetFullAndFinalAmountsInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetFullAndFinalAmountsInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["employeeId"] = this.employeeId;
+        data["compensationDate"] = this.compensationDate ? this.compensationDate.toString() : undefined as any;
+        data["leaveCompensateDays"] = this.leaveCompensateDays;
+        data["gratuityCompensateDays"] = this.gratuityCompensateDays;
+        data["indemnityPayAdjustment"] = this.indemnityPayAdjustment;
+        return data;
+    }
+}
+
+export interface IGetFullAndFinalAmountsInput {
+    employeeId: number;
+    compensationDate: DateTime | undefined;
+    leaveCompensateDays: number;
+    gratuityCompensateDays: number;
+    indemnityPayAdjustment: number;
 }
 
 export class GetGatePassForEditOutput implements IGetGatePassForEditOutput {

@@ -2363,6 +2363,14 @@ export class AppNavigationService {
                         'flaticon-lock',
                         '/app/admin/employee-on-holds'
                     ),
+                    // Every employee's rejoins (legacy Masters > Personnel Administration > "Employee Rejoin", right
+                    // before Employee Exit); also on each employee's Rejoin section.
+                    new AppMenuItem(
+                        'EmployeeRejoinList',
+                        'Pages.PersonnelAdministration.EmployeeRejoins',
+                        'flaticon-user-add',
+                        '/app/admin/employee-rejoins'
+                    ),
                     // Every employee's exits (legacy Masters > Personnel Administration > "Employee Exit", right after
                     // Employee On-Hold and Re-Join); also on each employee's Separation section.
                     new AppMenuItem(
@@ -2370,6 +2378,14 @@ export class AppNavigationService {
                         'Pages.PersonnelAdministration.EmployeeSeparations',
                         'flaticon-logout',
                         '/app/admin/employee-separations'
+                    ),
+                    // Every employee's Full & Final payments (legacy Masters > Personnel Administration > "End of
+                    // Service", right after Employee Exit); also on each employee's F&F section.
+                    new AppMenuItem(
+                        'EmployeeFnFPaymentList',
+                        'Pages.PersonnelAdministration.EmployeeFnFPayments',
+                        'flaticon-coins',
+                        '/app/admin/employee-fnf-payments'
                     ),
                     // Every employee's leave quotas (legacy Transactions > Payroll Management > "Leave Quota"); also
                     // on each employee's Leave Quota tab.

@@ -637,6 +637,128 @@ public class EmployeeRejoinService_Tests : FullAndFinalTestBase
 
     #endregion
 
+    #region << Balances shown in the dialog >>
+
+    [Fact]
+    public async Task Should_Show_The_Balances_The_Save_Carries_Forward_Or_Zeroes()
+    {
+        //Arrange
+        var oldId = SeedFormerEmployee();
+        SeedLeaveBalance(oldId, accrued: 30, used: 5);
+        SeedGratuityBalance(oldId, 50);
+        SeedTicketBalance(oldId, 2);
+        var typeA = SeedLoanType("A");
+        SeedLoan(oldId, typeA, balance: 120, fixedAmount: 10, endDate: new DateTime(2025, 6, 30));
+        SeedLoan(oldId, typeA, balance: 80.5, fixedAmount: 5, endDate: new DateTime(2025, 6, 30));
+        SeedLoan(oldId, typeA, balance: 0, fixedAmount: 7, endDate: new DateTime(2023, 6, 30));
+
+        //Act
+        var balances = await _appService.GetRejoinBalances(new EntityDto(oldId));
+
+        //Assert
+        balances.EmployeeId.ShouldBe(oldId);
+        balances.EmployeeCode.ShouldBe(EmployeeById(oldId).Code);
+        balances.JoiningDate.ShouldBe(Joined);
+        balances.Status.ShouldBe(EmployeeStatus.Inactive);
+        balances.LeaveBalance.ShouldBe(25);
+        balances.IndemnityBalance.ShouldBe(50);
+        balances.TicketBalance.ShouldBe(2);
+        balances.OpenLoanCount.ShouldBe(2);
+        balances.OpenLoanBalance.ShouldBe(200.5);
+        balances.OpenLoanInstallment.ShouldBe(15);
+    }
+
+    [Fact]
+    public async Task Should_Show_No_Balance_When_The_Employee_Has_No_Quota()
+    {
+        //Arrange
+        var oldId = SeedFormerEmployee();
+
+        //Act
+        var balances = await _appService.GetRejoinBalances(new EntityDto(oldId));
+
+        //Assert
+        balances.LeaveBalance.ShouldBeNull();
+        balances.IndemnityBalance.ShouldBeNull();
+        balances.TicketBalance.ShouldBeNull();
+        balances.OpenLoanCount.ShouldBe(0);
+        balances.OpenLoanBalance.ShouldBe(0);
+    }
+
+    [Fact]
+    public async Task Should_Show_The_Same_Leave_Balance_The_Save_Then_Zeroes()
+    {
+        //Arrange
+        var oldId = SeedFormerEmployee();
+        SeedLeaveBalance(oldId, accrued: 30, used: 5);
+        var shown = await _appService.GetRejoinBalances(new EntityDto(oldId));
+
+        //Act
+        await _appService.CreateOrEdit(Rejoin(oldId));
+
+        //Assert
+        LiveAbsAdjustments(oldId).ShouldHaveSingleItem().QuotaAdjusted.ShouldBe(shown.LeaveBalance.Value);
+    }
+
+    [Fact]
+    public async Task Should_Show_The_Balances_From_Before_The_Rejoin_Zeroed_Them_On_Edit()
+    {
+        //Arrange
+        var oldId = SeedFormerEmployee();
+        SeedLeaveBalance(oldId, accrued: 30, used: 5);
+        SeedGratuityBalance(oldId, 50);
+        SeedTicketBalance(oldId, 2);
+        SeedLoan(oldId, SeedLoanType("A"), balance: 120, fixedAmount: 10, endDate: new DateTime(2025, 6, 30));
+        await _appService.CreateOrEdit(Rejoin(oldId));
+
+        //Act
+        var edit = await _appService.GetEmployeeRejoinForEdit(new EntityDto(RejoinIdOf(oldId)));
+
+        //Assert
+        edit.Balances.LeaveBalance.ShouldBe(25);
+        edit.Balances.IndemnityBalance.ShouldBe(50);
+        edit.Balances.TicketBalance.ShouldBe(2);
+        edit.Balances.OpenLoanCount.ShouldBe(1);
+        edit.Balances.OpenLoanBalance.ShouldBe(120);
+        edit.Balances.OpenLoanInstallment.ShouldBe(10);
+        edit.Balances.Status.ShouldBe(EmployeeStatus.Inactive);
+    }
+
+    [Fact]
+    public async Task Should_Show_The_Current_Balance_On_Edit_For_A_Balance_That_Was_Carried_Forward()
+    {
+        //Arrange
+        var oldId = SeedFormerEmployee();
+        SeedLeaveBalance(oldId, accrued: 30, used: 5);
+        SeedGratuityBalance(oldId, 50);
+        await _appService.CreateOrEdit(Rejoin(oldId, leave: true));
+
+        //Act
+        var edit = await _appService.GetEmployeeRejoinForEdit(new EntityDto(RejoinIdOf(oldId)));
+
+        //Assert
+        edit.Balances.LeaveBalance.ShouldBe(25);
+        edit.Balances.IndemnityBalance.ShouldBe(50);
+    }
+
+    [Fact]
+    public async Task Should_Show_The_Old_Employees_Balances_On_Edit_Of_A_New_Code_Rejoin()
+    {
+        //Arrange
+        var oldId = SeedFormerEmployee();
+        SeedGratuityBalance(oldId, 50);
+        await _appService.CreateOrEdit(Rejoin(oldId, newCode: true, indemnity: true));
+
+        //Act
+        var edit = await _appService.GetEmployeeRejoinForEdit(new EntityDto(RejoinIdOf(oldId)));
+
+        //Assert
+        edit.Balances.EmployeeId.ShouldBe(oldId);
+        edit.Balances.IndemnityBalance.ShouldBe(50);
+    }
+
+    #endregion
+
     #region << Seed and read helpers >>
 
     /// <summary>The leaver of the scenario, made Inactive (as the F&amp;F leaves them) with the fields the copy reads.</summary>
