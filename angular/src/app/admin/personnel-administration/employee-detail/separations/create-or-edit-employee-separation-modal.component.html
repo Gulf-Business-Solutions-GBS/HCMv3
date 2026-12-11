@@ -7,7 +7,7 @@
     role="dialog"
     aria-hidden="true"
     [config]="{ backdrop: 'static', keyboard: !saving() }">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-xl">
         <div class="modal-content">
             @if (active()) {
                 <form #recordForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
@@ -18,170 +18,186 @@
                             } @else {
                                 <span>{{ 'CreateNew' | localize }}</span>
                             }
+                            <span>: {{ 'EmployeeExitList' | localize }}</span>
                         </h4>
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
-                        <div class="mb-5">
-                            <label class="form-label required" for="EmployeeSeparation_SubmissionDate">{{ 'SubmissionDate' | localize }}</label>
-                            <input
-                                id="EmployeeSeparation_SubmissionDate"
-                                #submissionDateInput="ngModel"
-                                class="form-control"
-                                type="date"
-                                name="SubmissionDate"
-                                [ngModel]="record().submissionDate?.toISODate()"
-                                (ngModelChange)="updateSubmissionDate($event)"
-                                required />
-                            <validation-messages [formCtrl]="submissionDateInput" />
-                        </div>
-                        <div class="mb-5">
-                            <label class="form-label required" for="EmployeeSeparation_LastDayInService">{{ 'LastDayInService' | localize }}</label>
-                            <input
-                                id="EmployeeSeparation_LastDayInService"
-                                #lastDayInServiceInput="ngModel"
-                                class="form-control"
-                                type="date"
-                                name="LastDayInService"
-                                [ngModel]="record().lastDayInService?.toISODate()"
-                                (ngModelChange)="updateLastDayInService($event)"
-                                required />
-                            <validation-messages [formCtrl]="lastDayInServiceInput" />
-                        </div>
-                        <div class="mb-5">
-                            <label class="form-label required" for="EmployeeSeparation_NoticePeriodDays">{{ 'NoticePeriodDays' | localize }}</label>
-                            <input
-                                id="EmployeeSeparation_NoticePeriodDays"
-                                #noticePeriodDaysInput="ngModel"
-                                class="form-control"
-                                type="number"
-                                name="NoticePeriodDays"
-                                [ngModel]="record().noticePeriodDays"
-                                (ngModelChange)="updateField('noticePeriodDays', $event)"
-                                required />
-                            <validation-messages [formCtrl]="noticePeriodDaysInput" />
-                        </div>
-                        <div class="mb-5">
-                            <label class="form-label required" for="EmployeeSeparation_PlannedLastDayInService">{{ 'PlannedLastDayInService' | localize }}</label>
-                            <input
-                                id="EmployeeSeparation_PlannedLastDayInService"
-                                #plannedLastDayInServiceInput="ngModel"
-                                class="form-control"
-                                type="date"
-                                name="PlannedLastDayInService"
-                                [ngModel]="record().plannedLastDayInService?.toISODate()"
-                                (ngModelChange)="updatePlannedLastDayInService($event)"
-                                required />
-                            <validation-messages [formCtrl]="plannedLastDayInServiceInput" />
-                        </div>
-                        <div class="mb-5">
-                            <label class="form-label required" for="EmployeeSeparation_SeparationType">{{ 'SeparationType' | localize }}</label>
-                            <select
-                                id="EmployeeSeparation_SeparationType"
-                                #separationTypeInput="ngModel"
-                                class="form-select"
-                                name="SeparationType"
-                                [ngModel]="record().separationType"
-                                (ngModelChange)="updateField('separationType', $event)"
-                                required>
-                                <option [ngValue]="undefined"></option>
-                                @for (item of separationTypes; track item.value) {
-                                    <option [ngValue]="item.value">{{ item.name }}</option>
-                                }
-                            </select>
-                            <validation-messages [formCtrl]="separationTypeInput" />
-                        </div>
-                        <div class="mb-5">
-                            <label class="form-label required" for="EmployeeSeparation_SeparationReasonId">{{ 'SeparationReason' | localize }}</label>
-                            <select
-                                id="EmployeeSeparation_SeparationReasonId"
-                                #separationReasonInput="ngModel"
-                                class="form-select"
-                                name="SeparationReasonId"
-                                [ngModel]="record().separationReasonId"
-                                (ngModelChange)="updateField('separationReasonId', $event)"
-                                required>
-                                <option [ngValue]="undefined"></option>
-                                @for (item of separationReasons(); track item.id) {
-                                    <option [ngValue]="item.id">{{ item.nameEn }}</option>
-                                }
-                            </select>
-                            <validation-messages [formCtrl]="separationReasonInput" />
-                        </div>
-                        <div class="mb-5">
-                            <label class="form-label" for="EmployeeSeparation_RevokeDate">{{ 'RevokeDate' | localize }}</label>
-                            <input
-                                id="EmployeeSeparation_RevokeDate"
-                                class="form-control"
-                                type="date"
-                                name="RevokeDate"
-                                [ngModel]="record().revokeDate?.toISODate()"
-                                (ngModelChange)="updateRevokeDate($event)" />
-                        </div>
-                        <div class="mb-5">
-                            <label class="form-label" for="EmployeeSeparation_RevokeComments">{{ 'RevokeComments' | localize }}</label>
-                            <textarea
-                                id="EmployeeSeparation_RevokeComments"
-                                class="form-control"
-                                rows="2"
-                                maxlength="500"
-                                name="RevokeComments"
-                                [ngModel]="record().revokeComments"
-                                (ngModelChange)="updateField('revokeComments', $event)"></textarea>
-                        </div>
-
-                        <!-- Legacy "OnHold Information". Saving with a from-date and a ticked flag writes the On Hold record payroll reads. -->
-                        <h5 class="mb-4">{{ 'OnHoldInformation' | localize }}</h5>
+                        <!-- Legacy layout row 1: Employee, then two columns of three. -->
                         <div class="row">
-                            <div class="col-md-4 mb-5">
-                                <label class="form-label" for="EmployeeSeparation_OnHoldFromDate">{{ 'OnHoldFromDate' | localize }}</label>
+                            <div class="col-md-6 mb-5">
+                                @if (choosesEmployee() && !record().id) {
+                                    <!-- Opened from the Employee Exit list, so the employee is chosen here. -->
+                                    <label class="form-label required" for="EmployeeSeparation_EmployeeId">{{ 'Employee' | localize }}</label>
+                                    <!-- The list renders inside the dialog: appended to <body> it would sit beneath it. -->
+                                    <p-select
+                                        inputId="EmployeeSeparation_EmployeeId"
+                                        #employeeIdInput="ngModel"
+                                        name="EmployeeId"
+                                        styleClass="w-100"
+                                        [appendTo]="null"
+                                        [options]="employeeOptions()"
+                                        optionLabel="label"
+                                        optionValue="id"
+                                        [filter]="true"
+                                        filterBy="label"
+                                        [showClear]="true"
+                                        [virtualScroll]="true"
+                                        [virtualScrollItemSize]="38"
+                                        [ngModel]="record().employeeId"
+                                        (ngModelChange)="updateField('employeeId', $event)"
+                                        required />
+                                    <validation-messages [formCtrl]="employeeIdInput" />
+                                } @else {
+                                    <label class="form-label" for="EmployeeSeparation_EmployeeName">{{ 'Employee' | localize }}</label>
+                                    <input id="EmployeeSeparation_EmployeeName" type="text" class="form-control" [value]="employeeName()" readonly />
+                                }
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3 mb-5">
+                                <label class="form-label required" for="EmployeeSeparation_SubmissionDate">{{ 'SubmissionDate' | localize }}</label>
                                 <input
-                                    id="EmployeeSeparation_OnHoldFromDate"
+                                    id="EmployeeSeparation_SubmissionDate"
+                                    #submissionDateInput="ngModel"
                                     class="form-control"
                                     type="date"
-                                    name="OnHoldFromDate"
-                                    [ngModel]="record().onHoldFromDate?.toISODate()"
-                                    (ngModelChange)="updateOnHoldFromDate($event)" />
+                                    name="SubmissionDate"
+                                    [ngModel]="record().submissionDate?.toISODate()"
+                                    (ngModelChange)="updateSubmissionDate($event)"
+                                    required />
+                                <validation-messages [formCtrl]="submissionDateInput" />
                             </div>
-                            <div class="col-md-4 mb-5">
-                                <label class="form-label" for="EmployeeSeparation_OnHoldTillDate">{{ 'OnHoldTillDate' | localize }}</label>
+                            <div class="col-md-3 mb-5">
+                                <label class="form-label" for="EmployeeSeparation_PlannedLastDayInService">{{ 'PlannedLastDayInService' | localize }}</label>
+                                <!-- Calculated (legacy: disabled): the last day in service as first entered. -->
                                 <input
-                                    id="EmployeeSeparation_OnHoldTillDate"
+                                    id="EmployeeSeparation_PlannedLastDayInService"
                                     class="form-control"
                                     type="date"
-                                    name="OnHoldTillDate"
-                                    [ngModel]="record().onHoldTillDate?.toISODate()"
-                                    (ngModelChange)="updateOnHoldTillDate($event)" />
+                                    name="PlannedLastDayInService"
+                                    [ngModel]="record().plannedLastDayInService?.toISODate()"
+                                    disabled />
                             </div>
-                            <div class="col-md-4 mb-5">
-                                <label class="form-label" for="EmployeeSeparation_BankTransfer">{{ 'BankTransfer' | localize }}</label>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3 mb-5">
+                                <label class="form-label required" for="EmployeeSeparation_LastDayInService">{{ 'LastDayInService' | localize }}</label>
+                                <input
+                                    id="EmployeeSeparation_LastDayInService"
+                                    #lastDayInServiceInput="ngModel"
+                                    class="form-control"
+                                    type="date"
+                                    name="LastDayInService"
+                                    [ngModel]="record().lastDayInService?.toISODate()"
+                                    (ngModelChange)="updateLastDayInService($event)"
+                                    required />
+                                <validation-messages [formCtrl]="lastDayInServiceInput" />
+                            </div>
+                            <div class="col-md-3 mb-5">
+                                <label class="form-label required" for="EmployeeSeparation_SeparationType">{{ 'SeparationType' | localize }}</label>
                                 <select
-                                    id="EmployeeSeparation_BankTransfer"
+                                    id="EmployeeSeparation_SeparationType"
+                                    #separationTypeInput="ngModel"
                                     class="form-select"
-                                    name="BankTransfer"
-                                    [ngModel]="record().bankTransfer"
-                                    (ngModelChange)="updateField('bankTransfer', $event)">
-                                    @for (option of bankTransferOptions; track option.value) {
-                                        <option [ngValue]="option.value">{{ option.name | localize }}</option>
+                                    name="SeparationType"
+                                    [ngModel]="record().separationType"
+                                    (ngModelChange)="updateField('separationType', $event)"
+                                    required>
+                                    @for (item of separationTypes; track item.value) {
+                                        <option [ngValue]="item.value">{{ item.name }}</option>
                                     }
                                 </select>
+                                <validation-messages [formCtrl]="separationTypeInput" />
                             </div>
                         </div>
                         <div class="row">
-                            @for (flag of holdFlags; track flag.field) {
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check">
+                            <div class="col-md-3 mb-5">
+                                <label class="form-label" for="EmployeeSeparation_NoticePeriodDays">{{ 'NoticePeriodDays' | localize }}</label>
+                                <!-- Calculated (legacy: disabled) from Submission Date and Last Day In Service. -->
+                                <input
+                                    id="EmployeeSeparation_NoticePeriodDays"
+                                    class="form-control"
+                                    type="number"
+                                    name="NoticePeriodDays"
+                                    [ngModel]="record().noticePeriodDays"
+                                    disabled />
+                            </div>
+                            <div class="col-md-3 mb-5">
+                                <label class="form-label required" for="EmployeeSeparation_SeparationReasonId">{{ 'SeparationReason' | localize }}</label>
+                                <select
+                                    id="EmployeeSeparation_SeparationReasonId"
+                                    #separationReasonInput="ngModel"
+                                    class="form-select"
+                                    name="SeparationReasonId"
+                                    [ngModel]="record().separationReasonId"
+                                    (ngModelChange)="updateField('separationReasonId', $event)"
+                                    required>
+                                    <option [ngValue]="undefined"></option>
+                                    @for (item of separationReasons(); track item.id) {
+                                        <option [ngValue]="item.id">{{ item.nameEn }}</option>
+                                    }
+                                </select>
+                                <validation-messages [formCtrl]="separationReasonInput" />
+                            </div>
+                        </div>
+
+                        <!-- Legacy "Hold information". Saving with a from-date and a ticked flag writes the On Hold record payroll reads. -->
+                        <div class="border rounded p-5 mb-5">
+                            <h5 class="mb-4">{{ 'OnHoldInformation' | localize }}</h5>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="mb-5">
+                                        <label class="form-label" for="EmployeeSeparation_OnHoldFromDate">{{ 'OnHoldFromDate' | localize }}</label>
                                         <input
-                                            [id]="'EmployeeSeparation_' + flag.field"
-                                            class="form-check-input"
-                                            type="checkbox"
-                                            [name]="flag.field"
-                                            [ngModel]="flagValue(flag.field)"
-                                            (ngModelChange)="updateField(flag.field, $event)" />
-                                        <label class="form-check-label" [attr.for]="'EmployeeSeparation_' + flag.field">{{ flag.label | localize }}</label>
+                                            id="EmployeeSeparation_OnHoldFromDate"
+                                            class="form-control"
+                                            type="date"
+                                            name="OnHoldFromDate"
+                                            [ngModel]="record().onHoldFromDate?.toISODate()"
+                                            (ngModelChange)="updateOnHoldFromDate($event)" />
+                                    </div>
+                                    <div class="mb-5">
+                                        <label class="form-label" for="EmployeeSeparation_OnHoldTillDate">{{ 'OnHoldTillDate' | localize }}</label>
+                                        <input
+                                            id="EmployeeSeparation_OnHoldTillDate"
+                                            class="form-control"
+                                            type="date"
+                                            name="OnHoldTillDate"
+                                            [ngModel]="record().onHoldTillDate?.toISODate()"
+                                            (ngModelChange)="updateOnHoldTillDate($event)" />
+                                    </div>
+                                    <div class="mb-5">
+                                        <label class="form-label" for="EmployeeSeparation_BankTransfer">{{ 'BankTransfer' | localize }}</label>
+                                        <select
+                                            id="EmployeeSeparation_BankTransfer"
+                                            class="form-select"
+                                            name="BankTransfer"
+                                            [ngModel]="record().bankTransfer"
+                                            (ngModelChange)="updateField('bankTransfer', $event)">
+                                            @for (option of bankTransferOptions; track option.value) {
+                                                <option [ngValue]="option.value">{{ option.name | localize }}</option>
+                                            }
+                                        </select>
                                     </div>
                                 </div>
-                            }
+                                @for (column of holdFlagColumns; track $index) {
+                                    <div class="col-md-4">
+                                        @for (flag of column; track flag.field) {
+                                            <div class="form-check mb-5 mt-md-2">
+                                                <input
+                                                    [id]="'EmployeeSeparation_' + flag.field"
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    [name]="flag.field"
+                                                    [ngModel]="flagValue(flag.field)"
+                                                    (ngModelChange)="updateField(flag.field, $event)" />
+                                                <label class="form-check-label" [attr.for]="'EmployeeSeparation_' + flag.field">{{ flag.label | localize }}</label>
+                                            </div>
+                                        }
+                                    </div>
+                                }
+                            </div>
                         </div>
 
                         <div class="mb-5">
@@ -200,6 +216,34 @@
                                 <app-attachments entityType="EmployeeSeparation" [entityId]="record().id" />
                             </div>
                         }
+
+                        <!-- Legacy "Revoke Information". Revoking reopens the contract and reactivates the employee. -->
+                        <div class="border rounded p-5">
+                            <h5 class="mb-4">{{ 'RevokeInformation' | localize }}</h5>
+                            <div class="row">
+                                <div class="col-md-3 mb-5">
+                                    <label class="form-label" for="EmployeeSeparation_RevokeDate">{{ 'RevokeDate' | localize }}</label>
+                                    <input
+                                        id="EmployeeSeparation_RevokeDate"
+                                        class="form-control"
+                                        type="date"
+                                        name="RevokeDate"
+                                        [ngModel]="record().revokeDate?.toISODate()"
+                                        (ngModelChange)="updateRevokeDate($event)" />
+                                </div>
+                                <div class="col-md-9 mb-5">
+                                    <label class="form-label" for="EmployeeSeparation_RevokeComments">{{ 'RevokeComments' | localize }}</label>
+                                    <textarea
+                                        id="EmployeeSeparation_RevokeComments"
+                                        class="form-control"
+                                        rows="2"
+                                        maxlength="500"
+                                        name="RevokeComments"
+                                        [ngModel]="record().revokeComments"
+                                        (ngModelChange)="updateField('revokeComments', $event)"></textarea>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div class="modal-footer">
                         <button [disabled]="saving()" type="button" class="btn btn-light-primary fw-bold" (click)="close()">

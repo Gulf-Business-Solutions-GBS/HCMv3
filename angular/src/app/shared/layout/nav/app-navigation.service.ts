@@ -2363,6 +2363,14 @@ export class AppNavigationService {
                         'flaticon-lock',
                         '/app/admin/employee-on-holds'
                     ),
+                    // Every employee's exits (legacy Masters > Personnel Administration > "Employee Exit", right after
+                    // Employee On-Hold and Re-Join); also on each employee's Separation section.
+                    new AppMenuItem(
+                        'EmployeeExitList',
+                        'Pages.PersonnelAdministration.EmployeeSeparations',
+                        'flaticon-logout',
+                        '/app/admin/employee-separations'
+                    ),
                     // Every employee's leave quotas (legacy Transactions > Payroll Management > "Leave Quota"); also
                     // on each employee's Leave Quota tab.
                     new AppMenuItem(

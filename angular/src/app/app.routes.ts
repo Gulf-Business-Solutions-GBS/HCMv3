@@ -3085,6 +3085,14 @@ export const appRoutes: Routes = [
                         data: { permission: 'Pages.PersonnelAdministration.EmployeeNonPayrollTrans' },
                     },
                     {
+                        path: 'employee-separations',
+                        loadComponent: () =>
+                            import(
+                                './admin/personnel-administration/employee-separations-list/employee-separations-list.component'
+                            ).then((m) => m.EmployeeSeparationsListComponent),
+                        data: { permission: 'Pages.PersonnelAdministration.EmployeeSeparations' },
+                    },
+                    {
                         path: 'employee-on-holds',
                         loadComponent: () =>
                             import(

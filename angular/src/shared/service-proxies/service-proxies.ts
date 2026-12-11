@@ -53949,6 +53949,119 @@ export class EmployeeSeparationsServiceProxy {
         }
         return _observableOf(null as any);
     }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    getEmployeesForLookup(body?: GetEmployeeSeparationEmployeesInput | undefined): Observable<ListResultDtoOfSimpleLookupDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeSeparations/GetEmployeesForLookup";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetEmployeesForLookup(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetEmployeesForLookup(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+        }));
+    }
+
+    protected processGetEmployeesForLookup(response: HttpResponseBase): Observable<ListResultDtoOfSimpleLookupDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ListResultDtoOfSimpleLookupDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    getNoticePeriodDays(body?: GetEmployeeSeparationNoticePeriodInput | undefined): Observable<number> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeSeparations/GetNoticePeriodDays";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetNoticePeriodDays(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetNoticePeriodDays(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<number>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<number>;
+        }));
+    }
+
+    protected processGetNoticePeriodDays(response: HttpResponseBase): Observable<number> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+                result200 = resultData200 !== undefined ? resultData200 : null as any;
+    
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
 }
 
 @Injectable()
@@ -246122,6 +246235,7 @@ export class GetAllEmployeeSeparationsInput implements IGetAllEmployeeSeparation
     skipCount!: number;
     sorting!: string | undefined;
     employeeId!: number | undefined;
+    filter!: string | undefined;
 
     constructor(data?: IGetAllEmployeeSeparationsInput) {
         if (data) {
@@ -246138,6 +246252,7 @@ export class GetAllEmployeeSeparationsInput implements IGetAllEmployeeSeparation
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
             this.employeeId = _data["employeeId"];
+            this.filter = _data["filter"];
         }
     }
 
@@ -246154,6 +246269,7 @@ export class GetAllEmployeeSeparationsInput implements IGetAllEmployeeSeparation
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
         data["employeeId"] = this.employeeId;
+        data["filter"] = this.filter;
         return data;
     }
 }
@@ -246163,6 +246279,7 @@ export interface IGetAllEmployeeSeparationsInput {
     skipCount: number;
     sorting: string | undefined;
     employeeId: number | undefined;
+    filter: string | undefined;
 }
 
 export class GetAllEmployeeSignaturesInput implements IGetAllEmployeeSignaturesInput {
@@ -267817,8 +267934,46 @@ export interface IGetEmployeeSalaryChangeReportInput {
     employeeStatus: EmployeeStatus;
 }
 
+export class GetEmployeeSeparationEmployeesInput implements IGetEmployeeSeparationEmployeesInput {
+    filter!: string | undefined;
+
+    constructor(data?: IGetEmployeeSeparationEmployeesInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.filter = _data["filter"];
+        }
+    }
+
+    static fromJS(data: any): GetEmployeeSeparationEmployeesInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetEmployeeSeparationEmployeesInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["filter"] = this.filter;
+        return data;
+    }
+}
+
+export interface IGetEmployeeSeparationEmployeesInput {
+    filter: string | undefined;
+}
+
 export class GetEmployeeSeparationForEditOutput implements IGetEmployeeSeparationForEditOutput {
     employeeSeparation!: CreateOrEditEmployeeSeparationDto;
+    employeeCode!: string | undefined;
+    employeeFullNameEn!: string | undefined;
 
     constructor(data?: IGetEmployeeSeparationForEditOutput) {
         if (data) {
@@ -267832,6 +267987,8 @@ export class GetEmployeeSeparationForEditOutput implements IGetEmployeeSeparatio
     init(_data?: any) {
         if (_data) {
             this.employeeSeparation = _data["employeeSeparation"] ? CreateOrEditEmployeeSeparationDto.fromJS(_data["employeeSeparation"]) : undefined as any;
+            this.employeeCode = _data["employeeCode"];
+            this.employeeFullNameEn = _data["employeeFullNameEn"];
         }
     }
 
@@ -267845,12 +268002,56 @@ export class GetEmployeeSeparationForEditOutput implements IGetEmployeeSeparatio
     toJSON(data?: any) {
         data = typeof data === 'object' ? data : {};
         data["employeeSeparation"] = this.employeeSeparation ? this.employeeSeparation.toJSON() : undefined as any;
+        data["employeeCode"] = this.employeeCode;
+        data["employeeFullNameEn"] = this.employeeFullNameEn;
         return data;
     }
 }
 
 export interface IGetEmployeeSeparationForEditOutput {
     employeeSeparation: CreateOrEditEmployeeSeparationDto;
+    employeeCode: string | undefined;
+    employeeFullNameEn: string | undefined;
+}
+
+export class GetEmployeeSeparationNoticePeriodInput implements IGetEmployeeSeparationNoticePeriodInput {
+    submissionDate!: DateTime;
+    lastDayInService!: DateTime | undefined;
+
+    constructor(data?: IGetEmployeeSeparationNoticePeriodInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.submissionDate = _data["submissionDate"] ? DateTime.fromISO(_data["submissionDate"].toString()) : undefined as any;
+            this.lastDayInService = _data["lastDayInService"] ? DateTime.fromISO(_data["lastDayInService"].toString()) : undefined as any;
+        }
+    }
+
+    static fromJS(data: any): GetEmployeeSeparationNoticePeriodInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetEmployeeSeparationNoticePeriodInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["submissionDate"] = this.submissionDate ? this.submissionDate.toString() : undefined as any;
+        data["lastDayInService"] = this.lastDayInService ? this.lastDayInService.toString() : undefined as any;
+        return data;
+    }
+}
+
+export interface IGetEmployeeSeparationNoticePeriodInput {
+    submissionDate: DateTime;
+    lastDayInService: DateTime | undefined;
 }
 
 export class GetEmployeeSeparationReportInput implements IGetEmployeeSeparationReportInput {

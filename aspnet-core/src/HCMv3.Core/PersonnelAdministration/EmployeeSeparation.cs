@@ -7,29 +7,21 @@ using HCMv3.GeneralMasterInfo;
 namespace HCMv3.PersonnelAdministration;
 
 /// <summary>
-/// Employee separation (exit) record -- DELIBERATELY MINIMAL "record-keeping only" port of legacy XAF
-/// <c>HCM10.Module.BusinessObjects.PersonnelAdministration.EmployeeSeparation</c> (Wave B). This is the
-/// biggest simplification in Wave B: the legacy entity is deeply coupled to Payroll/Loan/Gratuity/
-/// Ticket/TimeManagement modules that are not ported.
+/// Employee separation (exit) record, ported from legacy XAF
+/// <c>HCM10.Module.BusinessObjects.PersonnelAdministration.EmployeeSeparation</c> ("Employee Exit").
 ///
-/// PORTED SINCE: the on-hold block. The <c>OnHold*</c> fields below are legacy's, and saving them creates,
-/// replaces or removes the matching <see cref="EmployeeOnHold"/> row exactly as legacy <c>SaveOtherInfo</c>
-/// and <c>OnDeleting</c> did -- see <see cref="Services.ISeparationOnHoldService"/>. Payroll reads that row,
-/// never these flags. Legacy's two "an on-hold was entered after this one" refusals are ported with it.
+/// Legacy's save/delete logic is ported in full, split across:
+/// - <c>EmployeeSeparationsAppService</c>: the order of steps, notice period / planned last day / last day
+///   defaulting (<c>RecomputeNoticePeriod</c>, <c>RecomputePlannedLastDate</c>, <c>RecomputeLastDayInService</c>);
+/// - <see cref="Services.IEmployeeSeparationExitService"/>: the Full &amp; Final and duplicate-exit refusals,
+///   contract end date, TimeRegister deletion after LastDayInService, <c>SetRetroDate</c>, and
+///   <c>ReactivateAfterExitRemoval</c>;
+/// - <see cref="Services.ISeparationOnHoldService"/>: the on-hold row and its two refusals. Payroll reads that
+///   row, never these flags;
+/// - <c>IEmployeeIndemnityQuotaSyncService</c>: advance end of service.
 ///
-/// DEFERRED / DROPPED (not ported):
-/// - TimeRegister deletion after LastDayInService -- TimeManagement not ported this wave.
-/// - <c>SetRetroDate</c> payroll-retro logic -- Payroll not ported.
-/// - Indemnity pre-accrual ("advance EoS") -- Gratuity/Indemnity not ported.
-/// - <c>ValidatePreviousEntry</c> chain-blocking against FnF/Rejoin/SalaryRegister state (the OnHold part of
-///   it IS ported, see above).
-/// - Any interdependent auto-recompute between SubmissionDate/LastDayInService/NoticePeriodDays/
-///   PlannedLastDayInService beyond simple validation (legacy <c>RecomputeLastDayInService</c>/
-///   <c>RecomputePlannedLastDate</c>/<c>RecomputeNoticePeriod</c> UI-binding side effects).
-/// - <c>DocAttachment</c> auto-creation (attachment/document module not in scope this wave).
-///
-/// Only required-field and <c>LastDayInService &gt;= SubmissionDate</c> validation is ported -- see
-/// <c>EmployeeSeparationsAppService</c>.
+/// Legacy's salary-register refusal was commented out there and is not ported. Attachments use the shared
+/// attachment store (owner type "EmployeeSeparation") instead of legacy's <c>DocAttachment</c>.
 /// </summary>
 public class EmployeeSeparation : FullAuditedEntity, IMustHaveTenant
 {

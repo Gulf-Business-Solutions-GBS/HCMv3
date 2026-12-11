@@ -513,7 +513,7 @@ export const WORKBENCH_TILES: WorkbenchTile[] = [
                 load: (injector, employeeId) =>
                     injector
                         .get(EmployeeSeparationsServiceProxy)
-                        .getAll(new GetAllEmployeeSeparationsInput({ employeeId, ...lastRows }))
+                        .getAll(new GetAllEmployeeSeparationsInput({ employeeId, filter: undefined, ...lastRows }))
                         .pipe(map((r) => r.items)),
                 columns: [
                     { labelKey: 'SubmissionDate', field: 'submissionDate', type: 'date' },

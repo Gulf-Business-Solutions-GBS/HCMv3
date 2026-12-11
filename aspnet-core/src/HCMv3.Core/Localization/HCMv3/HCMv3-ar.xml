@@ -7722,6 +7722,12 @@
     <text name="OnHoldAll">إيقاف الكل</text>
     <text name="RevokeComments">ملاحظات الإلغاء</text>
     <text name="SeparationBlockedByLaterOnHold">تم إدخال إيقاف صرف لهذا الموظف مسبقاً (من {0} إلى {1}). لا يمكن إضافة سجل إنهاء الخدمة أو تعديله أو حذفه.</text>
+    <text name="SeparationBlockedByFullAndFinalPayment">تمت معالجة دفعة نهاية الخدمة النهائية لهذا الموظف ({0}، تاريخ التعويض {1}). لا يمكنك إضافة أو تعديل أو حذف قيد الخروج.</text>
+    <text name="SeparationAlreadyEntered">تم إدخال قيد خروج لهذا الموظف مسبقاً ({0}، تاريخ التقديم {1}).</text>
+    <text name="SubmissionDateCannotBeBlank">لا يمكن ترك تاريخ التقديم فارغاً.</text>
+    <text name="LastDayInServiceCannotBeBlank">لا يمكن ترك آخر يوم في الخدمة فارغاً.</text>
+    <text name="EmployeeExitList">خروج الموظف</text>
+    <text name="RevokeInformation">بيانات الإلغاء</text>
     <text name="OvertimeBatches">دفعات العمل الإضافي</text>
     <text name="OnlyOvertimeDays">أيام العمل الإضافي فقط</text>
     <text name="OvertimeAlreadyRecorded">تم تسجيل عمل إضافي لهذا اليوم مسبقاً</text>

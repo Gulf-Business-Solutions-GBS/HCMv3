@@ -29,7 +29,7 @@ public class CreateOrEditEmployeeSeparationDto
 {
     public int? Id { get; set; }
 
-    [Required]
+    [Range(1, int.MaxValue)]
     public int EmployeeId { get; set; }
 
     [Required]
@@ -45,7 +45,7 @@ public class CreateOrEditEmployeeSeparationDto
     [Required]
     public SeparationType SeparationType { get; set; }
 
-    [Required]
+    [Range(1, int.MaxValue)]
     public int SeparationReasonId { get; set; }
 
     public DateTime? RevokeDate { get; set; }
@@ -86,11 +86,35 @@ public class CreateOrEditEmployeeSeparationDto
 public class GetEmployeeSeparationForEditOutput
 {
     public CreateOrEditEmployeeSeparationDto EmployeeSeparation { get; set; }
+
+    /// <summary>The employee's code, so the dialog can show whose record this is without a second call.</summary>
+    public string EmployeeCode { get; set; }
+
+    public string EmployeeFullNameEn { get; set; }
+}
+
+/// <summary>Input for the employee dropdown of the Personnel Administration "Employee Exit" list.</summary>
+public class GetEmployeeSeparationEmployeesInput
+{
+    /// <summary>Optional text matched against the employee's code and English and Arabic names.</summary>
+    public string Filter { get; set; }
+}
+
+/// <summary>Input for the live notice-period calculation of the exit dialog (legacy <c>RecomputeNoticePeriod</c>).</summary>
+public class GetEmployeeSeparationNoticePeriodInput
+{
+    [Required]
+    public DateTime SubmissionDate { get; set; }
+
+    public DateTime? LastDayInService { get; set; }
 }
 
 public class GetAllEmployeeSeparationsInput : PagedAndSortedResultRequestDto, IShouldNormalize
 {
     public int? EmployeeId { get; set; }
+
+    /// <summary>Optional text matched against the employee's code and English and Arabic names.</summary>
+    public string Filter { get; set; }
 
     public void Normalize()
     {

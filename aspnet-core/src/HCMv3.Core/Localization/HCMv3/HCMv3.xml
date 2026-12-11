@@ -7887,6 +7887,12 @@
     <text name="OnHoldAll">On Hold All</text>
     <text name="RevokeComments">Revoke Comments</text>
     <text name="SeparationBlockedByLaterOnHold">An on-hold has already been entered for this employee (from {0} to {1}). You cannot add, edit, or delete the exit entry.</text>
+    <text name="SeparationBlockedByFullAndFinalPayment">The Full &amp; Final payment has already been processed for this employee ({0}, compensation date {1}). You cannot add, edit, or delete the exit entry.</text>
+    <text name="SeparationAlreadyEntered">An exit entry has already been made for this employee ({0}, submission date {1}).</text>
+    <text name="SubmissionDateCannotBeBlank">Submission Date cannot be blank.</text>
+    <text name="LastDayInServiceCannotBeBlank">Last Day In Service cannot be blank.</text>
+    <text name="EmployeeExitList">Employee Exit</text>
+    <text name="RevokeInformation">Revoke Information</text>
     <text name="OvertimeBatches">Overtime Batches</text>
     <text name="OnlyOvertimeDays">Overtime days only</text>
     <text name="OvertimeAlreadyRecorded">Overtime is already recorded for this day</text>

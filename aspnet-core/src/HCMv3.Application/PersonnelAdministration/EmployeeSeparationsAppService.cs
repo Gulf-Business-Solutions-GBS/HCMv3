@@ -1,12 +1,16 @@
+using System;
 using System.Linq;
 using System.Linq.Dynamic.Core;
 using System.Threading.Tasks;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
+using Abp.Domain.Entities;
 using Abp.Domain.Repositories;
+using Abp.Extensions;
 using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
+using HCMv3.GeneralMasterInfo.Dto;
 using HCMv3.PersonnelAdministration.Dto;
 using HCMv3.PersonnelAdministration.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -15,65 +19,43 @@ using Microsoft.EntityFrameworkCore;
 namespace HCMv3.PersonnelAdministration;
 
 /// <summary>
-/// Application service for <see cref="EmployeeSeparation"/> -- DELIBERATELY MINIMAL "record-keeping only"
-/// port of the legacy XAF EmployeeSeparation business object (Wave B). See the entity class remarks for
-/// the full list of dropped legacy behaviors (TimeRegister deletion, payroll-retro, FnF/Rejoin chain-blocking, interdependent date recompute). Required-field and
-/// LastDayInService &gt;= SubmissionDate validation is ported, and so is the on-hold block: saving the
-/// separation's on-hold flags creates/replaces/removes the matching <see cref="EmployeeOnHold"/> row through
-/// <see cref="ISeparationOnHoldService"/>, as legacy <c>SaveOtherInfo</c>/<c>OnDeleting</c> did.
+/// Application service for <see cref="EmployeeSeparation"/> (legacy LHRMS "Employee Exit"), used by the employee
+/// record's Separation tab and the Personnel Administration "Employee Exit" list.
+///
+/// <para>Save follows legacy <c>OnSaving</c> step for step:</para>
+/// <list type="number">
+/// <item><description><b>Calculations</b> (legacy <c>RecomputeNoticePeriod</c>/<c>RecomputePlannedLastDate</c>): the
+/// notice period is worked out from the dates; the planned last day is the last day in service as first entered
+/// and does not move on later edits.</description></item>
+/// <item><description><b>PerformValidations</b>: last day not before submission; the stored record's employee must not
+/// be settled or have a later on-hold (<c>ValidatePreviousEntry</c>); the employee being saved must not be settled,
+/// must not already have an un-revoked exit, and must not have a later on-hold.</description></item>
+/// <item><description><b>SaveOtherInfo</b>: contract end date, on-hold row, time register days after the last day,
+/// payroll retro date, and advance end of service.</description></item>
+/// <item><description>A newly revoked exit reactivates the employee (<c>ReactivateAfterExitRemoval</c>).</description></item>
+/// </list>
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_PersonnelAdministration_EmployeeSeparations)]
 public class EmployeeSeparationsAppService : HCMv3AppServiceBase, IEmployeeSeparationsAppService
 {
     private readonly IRepository<EmployeeSeparation> _repository;
-
-    private readonly HCMv3.SystemSettings.Services.ISysSettingsAccessor _sysSettingsAccessor;
-
+    private readonly IRepository<Employee> _employeeRepository;
     private readonly ISeparationOnHoldService _separationOnHoldService;
-
     private readonly IEmployeeIndemnityQuotaSyncService _indemnityQuotaSyncService;
-
-    /// <summary>
-    /// Legacy <c>SaveOtherInfo</c> "Advance EndOfService": a reason that allows advance end of service accrues the
-    /// employee's Indemnity Quota up to the last day in service, so indemnity can be paid before that day.
-    /// </summary>
-    private Task ApplyAdvanceEndOfServiceAsync(EmployeeSeparation entity)
-    {
-        return _indemnityQuotaSyncService.ApplyAdvanceEndOfServiceAsync(
-            entity.EmployeeId, entity.SeparationReasonId, entity.LastDayInService);
-    }
+    private readonly IEmployeeSeparationExitService _exitService;
 
     public EmployeeSeparationsAppService(
         IRepository<EmployeeSeparation> repository,
-        HCMv3.SystemSettings.Services.ISysSettingsAccessor sysSettingsAccessor,
+        IRepository<Employee> employeeRepository,
         ISeparationOnHoldService separationOnHoldService,
-        IEmployeeIndemnityQuotaSyncService indemnityQuotaSyncService)
+        IEmployeeIndemnityQuotaSyncService indemnityQuotaSyncService,
+        IEmployeeSeparationExitService exitService)
     {
-        _indemnityQuotaSyncService = indemnityQuotaSyncService;
         _repository = repository;
-        _sysSettingsAccessor = sysSettingsAccessor;
+        _employeeRepository = employeeRepository;
         _separationOnHoldService = separationOnHoldService;
-    }
-
-    /// <summary>
-    /// Legacy <c>EmployeeSeparation.RecomputeNoticePeriod</c>: the notice period is the days from the
-    /// submission date to the last day in service, counting the submission day unless
-    /// <c>ManageGeneralSettings.NoticePeriodDaysExcludingSubmissionDate</c> is on; a separation ending the day
-    /// it was submitted has a notice period of one day.
-    /// </summary>
-    private async Task ApplyNoticePeriodAsync(EmployeeSeparation entity)
-    {
-        if (entity.LastDayInService == default || entity.LastDayInService.Date == entity.SubmissionDate.Date)
-        {
-            entity.NoticePeriodDays = 1;
-            return;
-        }
-
-        var generalSettings = await _sysSettingsAccessor.GetGeneralSettingsAsync();
-        var excludeSubmissionDate = generalSettings != null && generalSettings.NoticePeriodDaysExcludingSubmissionDate;
-        var days = (int)entity.LastDayInService.Date.Subtract(entity.SubmissionDate.Date).TotalDays;
-
-        entity.NoticePeriodDays = excludeSubmissionDate ? days : days + 1;
+        _indemnityQuotaSyncService = indemnityQuotaSyncService;
+        _exitService = exitService;
     }
 
     [HttpPost]
@@ -81,10 +63,16 @@ public class EmployeeSeparationsAppService : HCMv3AppServiceBase, IEmployeeSepar
     {
         input.Normalize();
 
+        var filter = input.Filter?.Trim();
+
         var query = _repository.GetAll()
             .Include(s => s.Employee)
             .Include(s => s.SeparationReason)
-            .WhereIf(input.EmployeeId.HasValue, s => s.EmployeeId == input.EmployeeId.Value);
+            .WhereIf(input.EmployeeId.HasValue, s => s.EmployeeId == input.EmployeeId.Value)
+            .WhereIf(!filter.IsNullOrWhiteSpace(), s =>
+                s.Employee.Code.Contains(filter) ||
+                s.Employee.FullNameEn.Contains(filter) ||
+                s.Employee.FullNameAr.Contains(filter));
 
         var totalCount = await query.CountAsync();
 
@@ -98,10 +86,15 @@ public class EmployeeSeparationsAppService : HCMv3AppServiceBase, IEmployeeSepar
 
     public async Task<GetEmployeeSeparationForEditOutput> GetEmployeeSeparationForEdit(EntityDto input)
     {
-        var entity = await _repository.GetAsync(input.Id);
+        var entity = await _repository.GetAll()
+            .Include(s => s.Employee)
+            .FirstOrDefaultAsync(s => s.Id == input.Id)
+            ?? throw new EntityNotFoundException(typeof(EmployeeSeparation), input.Id);
 
         return new GetEmployeeSeparationForEditOutput
         {
+            EmployeeCode = entity.Employee?.Code,
+            EmployeeFullNameEn = entity.Employee?.FullNameEn,
             EmployeeSeparation = new CreateOrEditEmployeeSeparationDto
             {
                 Id = entity.Id,
@@ -148,15 +141,21 @@ public class EmployeeSeparationsAppService : HCMv3AppServiceBase, IEmployeeSepar
         var entity = MapToEntity(input, new EmployeeSeparation());
         entity.TenantId = AbpSession.TenantId ?? 0;
 
-        await ApplyNoticePeriodAsync(entity);
-        Validate(entity);
+        // Legacy RecomputePlannedLastDate: a new exit plans to end on the last day in service.
+        entity.PlannedLastDayInService = entity.LastDayInService;
+        entity.NoticePeriodDays = await _exitService.CalculateNoticePeriodDaysAsync(entity.SubmissionDate, entity.LastDayInService);
 
-        // Legacy order: PerformValidations, then SaveOtherInfo. A new separation has no previous values.
+        // PerformValidations. A new exit has no previous values, so ValidatePreviousEntry has nothing to check.
+        Validate(entity);
+        await _exitService.EnsureNotSettledAsync(entity.EmployeeId, entity.SubmissionDate);
+        await _exitService.EnsureNoOtherActiveExitAsync(entity.EmployeeId, entity.SubmissionDate, null);
         await _separationOnHoldService.EnsureNoLaterOnHoldAsync(entity, null, null);
+
+        // SaveOtherInfo. The exit is saved first so the retro-reason line can name it.
+        entity.Id = await _repository.InsertAndGetIdAsync(entity);
+        await _exitService.ApplyAsync(entity);
         await _separationOnHoldService.ApplyAsync(entity, null, null);
         await ApplyAdvanceEndOfServiceAsync(entity);
-
-        await _repository.InsertAsync(entity);
     }
 
     [AbpAuthorize(AppPermissions.Pages_PersonnelAdministration_EmployeeSeparations_Edit)]
@@ -164,18 +163,39 @@ public class EmployeeSeparationsAppService : HCMv3AppServiceBase, IEmployeeSepar
     {
         var entity = await _repository.GetAsync(input.Id.Value);
 
-        // Legacy prevEmployee/prevOnHoldFromDate (OnLoaded): the values as stored, before this edit.
+        // Legacy prev* values (OnLoaded): the record as stored, before this edit.
         var previousEmployeeId = entity.EmployeeId;
+        var previousSubmissionDate = entity.SubmissionDate;
+        var previousLastDayInService = entity.LastDayInService;
         var previousOnHoldFromDate = entity.OnHoldFromDate;
+        var previousRevokeDate = entity.RevokeDate;
+        var previousPlannedLastDayInService = entity.PlannedLastDayInService;
 
         MapToEntity(input, entity);
 
-        await ApplyNoticePeriodAsync(entity);
-        Validate(entity);
+        // Legacy RecomputePlannedLastDate: once set, the planned last day stays as first planned.
+        entity.PlannedLastDayInService = previousPlannedLastDayInService == default
+            ? entity.LastDayInService
+            : previousPlannedLastDayInService;
+        entity.NoticePeriodDays = await _exitService.CalculateNoticePeriodDaysAsync(entity.SubmissionDate, entity.LastDayInService);
 
+        // PerformValidations: ValidatePreviousEntry (the record as stored), then the values being saved.
+        Validate(entity);
+        await _exitService.EnsureNotSettledAsync(previousEmployeeId, previousSubmissionDate);
+        await _exitService.EnsureNotSettledAsync(entity.EmployeeId, entity.SubmissionDate);
+        await _exitService.EnsureNoOtherActiveExitAsync(entity.EmployeeId, entity.SubmissionDate, entity.Id);
         await _separationOnHoldService.EnsureNoLaterOnHoldAsync(entity, previousEmployeeId, previousOnHoldFromDate);
+
+        // SaveOtherInfo.
+        await _exitService.ApplyAsync(entity);
         await _separationOnHoldService.ApplyAsync(entity, previousEmployeeId, previousOnHoldFromDate);
         await ApplyAdvanceEndOfServiceAsync(entity);
+
+        // Legacy: revoking an exit whose last day has passed makes the employee active again.
+        if (!previousRevokeDate.HasValue && entity.RevokeDate.HasValue)
+        {
+            await _exitService.ReactivateAfterExitRemovalAsync(previousEmployeeId, entity.Id, previousLastDayInService);
+        }
 
         await _repository.UpdateAsync(entity);
     }
@@ -185,19 +205,76 @@ public class EmployeeSeparationsAppService : HCMv3AppServiceBase, IEmployeeSepar
     {
         var entity = await _repository.GetAsync(input.Id);
 
-        // Legacy OnDeleting: ValidatePreviousEntry, then delete the hold this separation created.
+        // Legacy OnDeleting: ValidatePreviousEntry, delete the hold this exit created, reactivate the employee.
+        await _exitService.EnsureNotSettledAsync(entity.EmployeeId, entity.SubmissionDate);
         await _separationOnHoldService.EnsureNoLaterOnHoldAsync(null, entity.EmployeeId, entity.OnHoldFromDate);
         await _separationOnHoldService.RemoveAsync(entity.EmployeeId, entity.OnHoldFromDate);
+        await _exitService.ReactivateAfterExitRemovalAsync(entity.EmployeeId, entity.Id, entity.LastDayInService);
 
         await _repository.DeleteAsync(entity);
     }
 
     /// <summary>
-    /// Legacy <c>PerformValidations</c> parity (minimal): required fields already enforced by DTO Data
-    /// Annotations; ports the LastDayInService &gt;= SubmissionDate check.
+    /// Employees for the dropdown of the Personnel Administration "Employee Exit" list, where the employee is chosen
+    /// in the dialog rather than given by the employee record.
     /// </summary>
+    [HttpPost]
+    public async Task<ListResultDto<SimpleLookupDto>> GetEmployeesForLookup(GetEmployeeSeparationEmployeesInput input)
+    {
+        var filter = input?.Filter?.Trim();
+
+        var items = await _employeeRepository.GetAll()
+            .WhereIf(!filter.IsNullOrWhiteSpace(), e =>
+                e.Code.Contains(filter) ||
+                e.FullNameEn.Contains(filter) ||
+                e.FullNameAr.Contains(filter))
+            .OrderBy(e => e.Code.Length)
+            .ThenBy(e => e.Code)
+            .Select(e => new SimpleLookupDto
+            {
+                Id = e.Id,
+                Code = e.Code,
+                NameEn = e.FullNameEn,
+                NameAr = e.FullNameAr
+            })
+            .ToListAsync();
+
+        return new ListResultDto<SimpleLookupDto>(items);
+    }
+
+    /// <summary>
+    /// The notice period the dialog shows as the dates are typed (legacy <c>RecomputeNoticePeriod</c>). Save works
+    /// it out again, so this is display only.
+    /// </summary>
+    [HttpPost]
+    public Task<int> GetNoticePeriodDays(GetEmployeeSeparationNoticePeriodInput input)
+    {
+        return _exitService.CalculateNoticePeriodDaysAsync(input.SubmissionDate, input.LastDayInService);
+    }
+
+    /// <summary>
+    /// Legacy <c>SaveOtherInfo</c> "Advance EndOfService": a reason that allows advance end of service accrues the
+    /// employee's Indemnity Quota up to the last day in service, so indemnity can be paid before that day.
+    /// </summary>
+    private Task ApplyAdvanceEndOfServiceAsync(EmployeeSeparation entity)
+    {
+        return _indemnityQuotaSyncService.ApplyAdvanceEndOfServiceAsync(
+            entity.EmployeeId, entity.SeparationReasonId, entity.LastDayInService);
+    }
+
+    /// <summary>Legacy <c>PerformValidations</c> required-field checks the DTO cannot express.</summary>
     private void Validate(EmployeeSeparation entity)
     {
+        if (entity.SubmissionDate == default)
+        {
+            throw new UserFriendlyException(L("SubmissionDateCannotBeBlank"));
+        }
+
+        if (entity.LastDayInService == default)
+        {
+            throw new UserFriendlyException(L("LastDayInServiceCannotBeBlank"));
+        }
+
         if (entity.LastDayInService.Date < entity.SubmissionDate.Date)
         {
             throw new UserFriendlyException(L("LastDayInServiceCannotBeEarlierThanSubmissionDate"));
@@ -208,11 +285,10 @@ public class EmployeeSeparationsAppService : HCMv3AppServiceBase, IEmployeeSepar
     {
         entity.EmployeeId = input.EmployeeId;
         entity.SubmissionDate = input.SubmissionDate.Date;
-        entity.LastDayInService = input.LastDayInService.Date;
-        entity.NoticePeriodDays = input.NoticePeriodDays;
-        entity.PlannedLastDayInService = input.PlannedLastDayInService == default
-            ? input.LastDayInService.Date
-            : input.PlannedLastDayInService.Date;
+        // Legacy RecomputeLastDayInService: left blank, the last day in service is the submission date.
+        entity.LastDayInService = input.LastDayInService == default
+            ? input.SubmissionDate.Date
+            : input.LastDayInService.Date;
         entity.SeparationType = input.SeparationType;
         entity.SeparationReasonId = input.SeparationReasonId;
         entity.RevokeDate = input.RevokeDate?.Date;
