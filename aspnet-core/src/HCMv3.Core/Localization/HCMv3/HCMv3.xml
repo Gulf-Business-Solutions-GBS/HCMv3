@@ -7157,6 +7157,7 @@
     <text name="EndDateCannotBeNull">End Date cannot be null.</text>
     <text name="EmployeeOnHoldList">Employee On-Hold</text>
     <text name="EmployeeAttendanceList">Attendance</text>
+    <text name="EmployeeAttendanceQuotaList">Attendance Quota</text>
     <text name="AttendanceTypeCannotBeBlank">Attendance Type cannot be blank.</text>
     <text name="AttendanceEndTimeCannotBeEarlierThanStartTime">Attendance End Time cannot be earlier than Start Time.</text>
     <text name="AttendanceTimesRequireSameStartAndEndDate">Start Time and End Time entered (hourly based attendance), so Start Date should be the same as End Date.</text>

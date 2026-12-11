@@ -3,10 +3,13 @@ using System.Linq.Dynamic.Core;
 using System.Threading.Tasks;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
+using Abp.Domain.Entities;
 using Abp.Domain.Repositories;
+using Abp.Extensions;
 using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
+using HCMv3.GeneralMasterInfo.Dto;
 using HCMv3.PersonnelAdministration.Dto;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -23,10 +26,14 @@ namespace HCMv3.PersonnelAdministration;
 public class EmployeeAttendanceQuotasAppService : HCMv3AppServiceBase, IEmployeeAttendanceQuotasAppService
 {
     private readonly IRepository<EmployeeAttendanceQuota> _repository;
+    private readonly IRepository<Employee> _employeeRepository;
 
-    public EmployeeAttendanceQuotasAppService(IRepository<EmployeeAttendanceQuota> repository)
+    public EmployeeAttendanceQuotasAppService(
+        IRepository<EmployeeAttendanceQuota> repository,
+        IRepository<Employee> employeeRepository)
     {
         _repository = repository;
+        _employeeRepository = employeeRepository;
     }
 
     [HttpPost]
@@ -34,9 +41,15 @@ public class EmployeeAttendanceQuotasAppService : HCMv3AppServiceBase, IEmployee
     {
         input.Normalize();
 
+        var filter = input.Filter?.Trim();
+
         var query = _repository.GetAll()
             .Include(q => q.Employee)
-            .WhereIf(input.EmployeeId.HasValue, q => q.EmployeeId == input.EmployeeId.Value);
+            .WhereIf(input.EmployeeId.HasValue, q => q.EmployeeId == input.EmployeeId.Value)
+            .WhereIf(!filter.IsNullOrWhiteSpace(), q =>
+                q.Employee.Code.Contains(filter) ||
+                q.Employee.FullNameEn.Contains(filter) ||
+                q.Employee.FullNameAr.Contains(filter));
 
         var totalCount = await query.CountAsync();
 
@@ -50,10 +63,15 @@ public class EmployeeAttendanceQuotasAppService : HCMv3AppServiceBase, IEmployee
 
     public async Task<GetEmployeeAttendanceQuotaForEditOutput> GetEmployeeAttendanceQuotaForEdit(EntityDto input)
     {
-        var entity = await _repository.GetAsync(input.Id);
+        var entity = await _repository.GetAll()
+            .Include(q => q.Employee)
+            .FirstOrDefaultAsync(q => q.Id == input.Id)
+            ?? throw new EntityNotFoundException(typeof(EmployeeAttendanceQuota), input.Id);
 
         return new GetEmployeeAttendanceQuotaForEditOutput
         {
+            EmployeeCode = entity.Employee?.Code,
+            EmployeeFullNameEn = entity.Employee?.FullNameEn,
             EmployeeAttendanceQuota = new CreateOrEditEmployeeAttendanceQuotaDto
             {
                 Id = entity.Id,
@@ -104,6 +122,34 @@ public class EmployeeAttendanceQuotasAppService : HCMv3AppServiceBase, IEmployee
     public async Task Delete(EntityDto input)
     {
         await _repository.DeleteAsync(input.Id);
+    }
+
+    /// <summary>
+    /// Employees for the dropdown of the Personnel Administration "Attendance Quota" list, where the employee is
+    /// chosen in the dialog rather than given by the employee record.
+    /// </summary>
+    [HttpPost]
+    public async Task<ListResultDto<SimpleLookupDto>> GetEmployeesForLookup(GetEmployeeAttendanceQuotaEmployeesInput input)
+    {
+        var filter = input?.Filter?.Trim();
+
+        var items = await _employeeRepository.GetAll()
+            .WhereIf(!filter.IsNullOrWhiteSpace(), e =>
+                e.Code.Contains(filter) ||
+                e.FullNameEn.Contains(filter) ||
+                e.FullNameAr.Contains(filter))
+            .OrderBy(e => e.Code.Length)
+            .ThenBy(e => e.Code)
+            .Select(e => new SimpleLookupDto
+            {
+                Id = e.Id,
+                Code = e.Code,
+                NameEn = e.FullNameEn,
+                NameAr = e.FullNameAr
+            })
+            .ToListAsync();
+
+        return new ListResultDto<SimpleLookupDto>(items);
     }
 
     private void ValidateEntity(EmployeeAttendanceQuota entity)

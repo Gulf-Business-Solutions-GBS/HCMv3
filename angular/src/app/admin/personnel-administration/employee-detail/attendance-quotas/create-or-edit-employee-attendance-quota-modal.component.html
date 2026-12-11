@@ -24,6 +24,36 @@
                     </div>
                     <div class="modal-body">
                         <div class="row">
+                            <div class="col-md-12 mb-5">
+                                @if (choosesEmployee() && !record().id) {
+                                    <!-- Opened from the Attendance Quota list, so the employee is chosen here. -->
+                                    <label class="form-label required" for="EmployeeAttendanceQuota_EmployeeId">{{ 'Employee' | localize }}</label>
+                                    <!-- The list renders inside the dialog: appended to <body> it would sit beneath it. -->
+                                    <p-select
+                                        inputId="EmployeeAttendanceQuota_EmployeeId"
+                                        #employeeIdInput="ngModel"
+                                        name="EmployeeId"
+                                        styleClass="w-100"
+                                        [appendTo]="null"
+                                        [options]="employeeOptions()"
+                                        optionLabel="label"
+                                        optionValue="id"
+                                        [filter]="true"
+                                        filterBy="label"
+                                        [showClear]="true"
+                                        [virtualScroll]="true"
+                                        [virtualScrollItemSize]="38"
+                                        [ngModel]="record().employeeId"
+                                        (ngModelChange)="updateField('employeeId', $event)"
+                                        required />
+                                    <validation-messages [formCtrl]="employeeIdInput" />
+                                } @else {
+                                    <label class="form-label" for="EmployeeAttendanceQuota_EmployeeName">{{ 'Employee' | localize }}</label>
+                                    <input id="EmployeeAttendanceQuota_EmployeeName" type="text" class="form-control" [value]="employeeName()" readonly />
+                                }
+                            </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-6 mb-5">
                                 <label class="form-label required" for="EmployeeAttendanceQuota_EntitlementFrom">{{ 'EntitlementFrom' | localize }}</label>
                                 <input

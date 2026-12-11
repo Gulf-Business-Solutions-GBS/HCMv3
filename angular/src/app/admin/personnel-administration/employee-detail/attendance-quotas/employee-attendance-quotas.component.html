@@ -67,8 +67,8 @@
                                 {{ 'Actions' | localize }}
                             </button>
                         </td>
-                        <td>{{ record.entitlementFrom | luxonFormat: 'yyyy-MM-dd' }}</td>
-                        <td>{{ record.entitlementTo | luxonFormat: 'yyyy-MM-dd' }}</td>
+                        <td>{{ record.entitlementFrom | luxonFormat: 'dd/MM/yyyy' }}</td>
+                        <td>{{ record.entitlementTo | luxonFormat: 'dd/MM/yyyy' }}</td>
                         <td>{{ record.quotaAccrued }}</td>
                         <td>{{ record.quotaUsed }}</td>
                         <td>{{ record.quotaBalance }}</td>

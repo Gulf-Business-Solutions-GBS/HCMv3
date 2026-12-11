@@ -6992,6 +6992,7 @@
     <text name="EndDateCannotBeNull">لا يمكن ترك تاريخ النهاية فارغاً.</text>
     <text name="EmployeeOnHoldList">الموظف المعلَّق</text>
     <text name="EmployeeAttendanceList">الحضور</text>
+    <text name="EmployeeAttendanceQuotaList">رصيد الحضور</text>
     <text name="AttendanceTypeCannotBeBlank">لا يمكن ترك نوع الحضور فارغاً.</text>
     <text name="AttendanceEndTimeCannotBeEarlierThanStartTime">لا يمكن أن يكون وقت نهاية الحضور قبل وقت البدء.</text>
     <text name="AttendanceTimesRequireSameStartAndEndDate">تم إدخال وقت البدء ووقت النهاية (حضور بالساعة)، لذا يجب أن يكون تاريخ البداية مطابقاً لتاريخ الانتهاء.</text>

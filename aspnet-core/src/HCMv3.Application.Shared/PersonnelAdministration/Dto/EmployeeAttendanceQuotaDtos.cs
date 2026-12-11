@@ -26,7 +26,7 @@ public class CreateOrEditEmployeeAttendanceQuotaDto
 {
     public int? Id { get; set; }
 
-    [Required]
+    [Range(1, int.MaxValue)]
     public int EmployeeId { get; set; }
 
     [Required]
@@ -49,11 +49,26 @@ public class CreateOrEditEmployeeAttendanceQuotaDto
 public class GetEmployeeAttendanceQuotaForEditOutput
 {
     public CreateOrEditEmployeeAttendanceQuotaDto EmployeeAttendanceQuota { get; set; }
+
+    /// <summary>The employee's code, so the dialog can show whose record this is without a second call.</summary>
+    public string EmployeeCode { get; set; }
+
+    public string EmployeeFullNameEn { get; set; }
+}
+
+/// <summary>Input for the employee dropdown of the Personnel Administration "Attendance Quota" list.</summary>
+public class GetEmployeeAttendanceQuotaEmployeesInput
+{
+    /// <summary>Optional text matched against the employee's code and English and Arabic names.</summary>
+    public string Filter { get; set; }
 }
 
 public class GetAllEmployeeAttendanceQuotasInput : PagedAndSortedResultRequestDto, IShouldNormalize
 {
     public int? EmployeeId { get; set; }
+
+    /// <summary>Optional text matched against the employee's code and English and Arabic names.</summary>
+    public string Filter { get; set; }
 
     public void Normalize()
     {
