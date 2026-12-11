@@ -3276,6 +3276,14 @@ export const appRoutes: Routes = [
                         data: { permission: 'Pages.BenefitsManagement.EmployeeInsuranceDetails' },
                     },
                     {
+                        path: 'employee-health-reimburses',
+                        loadComponent: () =>
+                            import(
+                                './admin/benefits-management/employee-health-reimburses-list/employee-health-reimburses-list.component'
+                            ).then((m) => m.EmployeeHealthReimbursesListComponent),
+                        data: { permission: 'Pages.PersonnelAdministration.EmployeeHealthReimburses' },
+                    },
+                    {
                         path: 'company-insurance-details',
                         loadComponent: () =>
                             import('./admin/benefits-management/company-insurance-details/company-insurance-details.component').then(

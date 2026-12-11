@@ -65,6 +65,29 @@ public interface IHealthReimburseQuotaService
     Task EnsureClaimIsAllowedAsync(int employeeId, DateTime paymentDate, double amount, int? excludeClaimId = null);
 
     /// <summary>
+    /// The HR screen's calculation: port of legacy <c>EmployeeHealthReimburse.CheckQuotaBalance</c>, which is
+    /// what the legacy Benefits Management "Health Reimburse" screen ran on every save.
+    ///
+    /// <para>
+    /// When the employee's sub-group carries health-reimbursement tiers on the date, the allowance is
+    /// <see cref="GetEligibleHealthReimburseAmountAsync"/> (own tier, eligible dependants, exceptions), plus
+    /// carry-forward when payroll settings allow it, capped at <c>MaxHealthReimburseAmount</c>, less what was
+    /// used in the deduction window. When it carries none, the allowance is the sum of the employee's and
+    /// dependants' Health Reimbursement benefit exceptions on the date -- no carry-forward, no cap -- and used
+    /// claims are deducted only inside the employee exception's own window (none when only dependant
+    /// exceptions exist), exactly as legacy.
+    /// </para>
+    /// </summary>
+    Task<HealthReimburseBalance> GetHrClaimBalanceAsync(int employeeId, DateTime paymentDate, int? excludeClaimId = null);
+
+    /// <summary>
+    /// Refuses an HR-entered claim the legacy HR screen would have refused, with legacy's figures in the
+    /// message. Unlike <see cref="EnsureClaimIsAllowedAsync"/> there is no same-date duplicate rule: legacy
+    /// HR could record two receipts paid on the same day.
+    /// </summary>
+    Task EnsureHrClaimIsAllowedAsync(int employeeId, DateTime paymentDate, double amount, int? excludeClaimId = null);
+
+    /// <summary>
     /// Port of legacy <c>EmployeeHealthReimburse.GetEligibleHealthReimburseAmount</c>: the employee's own
     /// tier plus each eligible dependant's, honouring benefit exceptions, per-dependant exceptions, the
     /// dependant age limit and <c>EmployeeSubGroup.MaxDependantHealthReimburseCount</c>.

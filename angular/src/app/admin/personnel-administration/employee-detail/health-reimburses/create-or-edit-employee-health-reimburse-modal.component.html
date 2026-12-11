@@ -23,8 +23,38 @@
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
+                        <!-- Fields and order as legacy (LHRMS) EmployeeHealthReimburse: Employee, Payment Date, Amount;
+                             Attachment; Comments. -->
                         <div class="row">
                             <div class="col-md-6 mb-5">
+                                @if (choosesEmployee()) {
+                                    <!-- Opened from the Health Reimburse list, so the employee is chosen here. -->
+                                    <label class="form-label required" for="EmployeeHealthReimburse_EmployeeId">{{ 'Employee' | localize }}</label>
+                                    <!-- The list renders inside the dialog: appended to <body> it would sit beneath it. -->
+                                    <p-select
+                                        inputId="EmployeeHealthReimburse_EmployeeId"
+                                        #employeeIdInput="ngModel"
+                                        name="EmployeeId"
+                                        styleClass="w-100"
+                                        [appendTo]="null"
+                                        [options]="employeeOptions()"
+                                        optionLabel="label"
+                                        optionValue="id"
+                                        [filter]="true"
+                                        filterBy="label"
+                                        [showClear]="true"
+                                        [virtualScroll]="true"
+                                        [virtualScrollItemSize]="38"
+                                        [ngModel]="record().employeeId"
+                                        (ngModelChange)="updateEmployee($event)"
+                                        required />
+                                    <validation-messages [formCtrl]="employeeIdInput" />
+                                } @else {
+                                    <label class="form-label" for="EmployeeHealthReimburse_EmployeeName">{{ 'Employee' | localize }}</label>
+                                    <input id="EmployeeHealthReimburse_EmployeeName" type="text" class="form-control" [value]="employeeName()" readonly />
+                                }
+                            </div>
+                            <div class="col-md-3 mb-5">
                                 <label class="form-label required" for="EmployeeHealthReimburse_PaymentDate">{{ 'PaymentDate' | localize }}</label>
                                 <input
                                     id="EmployeeHealthReimburse_PaymentDate"
@@ -33,18 +63,19 @@
                                     class="form-control"
                                     name="PaymentDate"
                                     [ngModel]="record().paymentDate?.toISODate()"
-                                    (ngModelChange)="updateDateField('paymentDate', $event)"
+                                    (ngModelChange)="updatePaymentDate($event)"
                                     required />
                                 <validation-messages [formCtrl]="paymentDateInput" />
                             </div>
-                            <div class="col-md-6 mb-5">
+                            <div class="col-md-3 mb-5">
                                 <label class="form-label required" for="EmployeeHealthReimburse_Amount">{{ 'Amount' | localize }}</label>
                                 <input
                                     id="EmployeeHealthReimburse_Amount"
                                     #amountInput="ngModel"
                                     class="form-control"
                                     type="number"
-                                    step="0.01"
+                                    step="0.001"
+                                    min="0.001"
                                     name="Amount"
                                     [ngModel]="record().amount"
                                     (ngModelChange)="updateNumberField('amount', $event)"
@@ -52,21 +83,120 @@
                                 <validation-messages [formCtrl]="amountInput" />
                             </div>
                         </div>
+
+                        <!-- Legacy EmployeeHealthReimburse.CheckQuotaBalance, worked out as the claim is typed. -->
+                        <div class="card card-bordered mb-5" [busyIf]="balanceLoading()">
+                            <div class="card-header min-h-45px">
+                                <h3 class="card-title fs-6 fw-bold">{{ 'HealthReimburseBalance' | localize }}</h3>
+                            </div>
+                            <div class="card-body py-4">
+                                @if (!balance()) {
+                                    <div class="text-muted">{{ 'SelectEmployeeAndPaymentDate' | localize }}</div>
+                                } @else if (noEntitlement()) {
+                                    <div class="alert alert-danger mb-0">
+                                        {{
+                                            (balance().fromSalaryProfile
+                                                ? 'HealthReimburseAmountCannotBeZero'
+                                                : 'NoHealthReimburseEntitlementAssigned'
+                                            ) | localize
+                                        }}
+                                    </div>
+                                } @else {
+                                    @if (!balance().fromSalaryProfile) {
+                                        <div class="form-text mb-3">
+                                            <i class="fa fa-info-circle me-1"></i>{{ 'HealthReimburseFromExceptions' | localize }}
+                                        </div>
+                                    }
+                                    <div class="row g-3">
+                                        @if (balance().fromSalaryProfile) {
+                                            <div class="col-md-4">
+                                                <div class="text-muted fs-7">{{ 'EmployeeSubGroup' | localize }}</div>
+                                                <div class="fw-semibold">{{ balance().employeeSubGroupNameEn }}</div>
+                                            </div>
+                                        }
+                                        <div class="col-md-4">
+                                            <div class="text-muted fs-7">{{ 'Period' | localize }}</div>
+                                            <div class="fw-semibold">
+                                                @if (balance().periodFrom) {
+                                                    {{ balance().periodFrom | luxonFormat: 'dd/MM/yyyy' }} -
+                                                    {{ balance().periodTo | luxonFormat: 'dd/MM/yyyy' }}
+                                                } @else {
+                                                    -
+                                                }
+                                            </div>
+                                        </div>
+                                        @if (!balance().fromSalaryProfile) {
+                                            <div class="col-md-4">
+                                                <div class="text-muted fs-7">{{ 'EmployeeExceptionAmount' | localize }}</div>
+                                                <div class="fw-semibold">{{ balance().employeeExceptionAmount | number: '1.0-3' }}</div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="text-muted fs-7">{{ 'DependantExceptionAmount' | localize }}</div>
+                                                <div class="fw-semibold">{{ balance().dependantExceptionAmount | number: '1.0-3' }}</div>
+                                            </div>
+                                        }
+                                        <div class="col-md-4">
+                                            <div class="text-muted fs-7">{{ 'HealthReimburseAmount' | localize }}</div>
+                                            <div class="fw-semibold">{{ balance().healthReimburseAmount | number: '1.0-3' }}</div>
+                                        </div>
+                                        @if (balance().fromSalaryProfile) {
+                                            <div class="col-md-4">
+                                                <div class="text-muted fs-7">{{ 'CarriedForward' | localize }}</div>
+                                                <div class="fw-semibold">{{ balance().carriedForward | number: '1.0-3' }}</div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="text-muted fs-7">{{ 'MaxHealthReimburseAmount' | localize }}</div>
+                                                <div class="fw-semibold">
+                                                    {{ balance().maxHealthReimburseAmount ? (balance().maxHealthReimburseAmount | number: '1.0-3') : '-' }}
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="text-muted fs-7">{{ 'Allowance' | localize }}</div>
+                                                <div class="fw-semibold">{{ balance().allowance | number: '1.0-3' }}</div>
+                                            </div>
+                                        }
+                                        <div class="col-md-4">
+                                            <div class="text-muted fs-7">{{ 'Used' | localize }}</div>
+                                            <div class="fw-semibold">{{ balance().used | number: '1.0-3' }}</div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="text-muted fs-7">{{ 'Pending' | localize }}</div>
+                                            <div class="fw-semibold">{{ balance().pending | number: '1.0-3' }}</div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="text-muted fs-7">{{ 'Remaining' | localize }}</div>
+                                            <div class="fw-semibold">{{ balance().remaining | number: '1.0-3' }}</div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="text-muted fs-7">{{ 'Claimable' | localize }}</div>
+                                            <div class="fw-bold text-primary">{{ balance().claimable | number: '1.0-3' }}</div>
+                                        </div>
+                                    </div>
+                                    @if (exceedsBalance()) {
+                                        <div class="alert alert-danger mt-4 mb-0">
+                                            {{ 'ClaimExceedsRemainingHealthReimburseBalance' | localize: (balance().claimable | number: '1.0-3') }}
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        </div>
+
+                        @if (record().id) {
+                            <div class="mb-5">
+                                <app-attachments entityType="EmployeeHealthReimburse" [entityId]="record().id" />
+                            </div>
+                        }
                         <div class="mb-5">
                             <label class="form-label" for="EmployeeHealthReimburse_Comments">{{ 'Comments' | localize }}</label>
                             <textarea
                                 id="EmployeeHealthReimburse_Comments"
                                 class="form-control"
                                 rows="3"
+                                maxlength="500"
                                 name="Comments"
                                 [ngModel]="record().comments"
                                 (ngModelChange)="updateField('comments', $event)"></textarea>
                         </div>
-                        @if (record().id) {
-                            <div class="mb-5">
-                                <app-attachments entityType="EmployeeHealthReimburse" [entityId]="record().id" />
-                            </div>
-                        }
                     </div>
                     <div class="modal-footer">
                         <button [disabled]="saving()" type="button" class="btn btn-light-primary fw-bold" (click)="close()">
@@ -75,7 +205,7 @@
                         <button
                             type="submit"
                             class="btn btn-primary fw-bold"
-                            [disabled]="!recordForm.form.valid"
+                            [disabled]="!recordForm.form.valid || !record().amount || exceedsBalance() || noEntitlement()"
                             [buttonBusy]="saving()"
                             [busyText]="l('SavingWithThreeDot')">
                             <i class="fa fa-save"></i>

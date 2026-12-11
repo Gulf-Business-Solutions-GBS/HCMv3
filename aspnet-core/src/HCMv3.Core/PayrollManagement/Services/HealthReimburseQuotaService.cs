@@ -209,6 +209,180 @@ public class HealthReimburseQuotaService : HCMv3DomainServiceBase, IHealthReimbu
         }
     }
 
+    public async Task<HealthReimburseBalance> GetHrClaimBalanceAsync(int employeeId, DateTime paymentDate, int? excludeClaimId = null)
+    {
+        var date = paymentDate.Date;
+        var balance = new HealthReimburseBalance();
+
+        var subGroupId = _orgAssignmentRepository.GetAll()
+            .Where(a => a.EmployeeId == employeeId
+                        && a.StartDate <= date
+                        && a.EndDate >= date
+                        && a.EmployeeSubGroupId.HasValue)
+            .OrderByDescending(a => a.StartDate)
+            .Select(a => a.EmployeeSubGroupId)
+            .FirstOrDefault();
+
+        var subGroup = subGroupId.HasValue
+            ? _subGroupRepository.GetAll()
+                .Where(g => g.Id == subGroupId.Value)
+                .Select(g => new { g.Id, g.NameEn, g.NameAr, g.MaxHealthReimburseAmount, g.HealthInsurancePeriod })
+                .FirstOrDefault()
+            : null;
+
+        if (subGroup != null)
+        {
+            balance.EmployeeSubGroupId = subGroup.Id;
+            balance.EmployeeSubGroupNameEn = subGroup.NameEn;
+            balance.EmployeeSubGroupNameAr = subGroup.NameAr;
+        }
+
+        // Legacy: "hasSalaryProfile" is ANY tier row effective on the date, whatever its amount.
+        var hasSalaryProfile = subGroup != null && _subGroupHealthReimburseRepository.GetAll()
+            .Any(t => t.EmployeeSubGroupId == subGroup.Id && t.StartDate <= date && t.EndDate >= date);
+
+        if (hasSalaryProfile)
+        {
+            balance.FromSalaryProfile = true;
+            balance.Cap = subGroup.MaxHealthReimburseAmount;
+            balance.Entitlement = await GetEligibleHealthReimburseAmountAsync(subGroup.Id, employeeId, date);
+
+            if (balance.Entitlement == 0)
+            {
+                return balance;
+            }
+
+            balance.HasEntitlement = true;
+
+            var joiningDate = _employeeRepository.GetAll()
+                .Where(e => e.Id == employeeId)
+                .Select(e => e.JoiningDate)
+                .FirstOrDefault();
+
+            var (periodFrom, periodTo) = _accrualService.GetHealthReimbAccrualStartEnd(
+                joiningDate, subGroup.HealthInsurancePeriod, date);
+            balance.PeriodFrom = periodFrom;
+            balance.PeriodTo = periodTo;
+
+            var quota = balance.Entitlement;
+
+            var payrollSettings = await _sysSettingsAccessor.GetPayrollSettingsAsync();
+            if (payrollSettings != null && payrollSettings.AllowHealthReimburseBalCarryFwd)
+            {
+                balance.CarriedForward = await GetCarryForwardAmountAsync(employeeId, joiningDate, periodFrom.AddDays(-1));
+                quota += balance.CarriedForward;
+            }
+
+            if (subGroup.MaxHealthReimburseAmount != 0 && quota > subGroup.MaxHealthReimburseAmount)
+            {
+                quota = subGroup.MaxHealthReimburseAmount;
+            }
+
+            balance.Quota = Math.Round(quota, 3);
+            balance.Used = Math.Round(SumClaims(employeeId, periodFrom, periodTo, excludeClaimId), 3);
+            balance.Pending = Math.Round(SumPendingClaims(employeeId, periodFrom, periodTo, excludeClaimId), 3);
+            return balance;
+        }
+
+        // No salary profile: the exceptions alone. Legacy takes the window from the FIRST employee exception
+        // in force and sums them all; dependant exceptions add to the amount but bring no window.
+        balance.FromSalaryProfile = false;
+
+        var employeeExceptions = _benefitExceptionRepository.GetAll()
+            .Where(x => x.EmployeeId == employeeId
+                        && x.ExceptionBenefitType == ExceptionBenefitType.HealthReimbursment
+                        && x.StartDate <= date
+                        && x.EndDate >= date)
+            .OrderBy(x => x.Id)
+            .Select(x => new { x.StartDate, x.EndDate, x.Amount })
+            .ToList();
+
+        if (employeeExceptions.Count > 0)
+        {
+            balance.PeriodFrom = employeeExceptions[0].StartDate.Date;
+            balance.PeriodTo = employeeExceptions[0].EndDate.Date;
+            balance.EmployeeExceptionAmount = employeeExceptions.Sum(x => x.Amount);
+        }
+
+        balance.DependantExceptionAmount = (from exception in _dependantExceptionRepository.GetAll()
+                                            join dependant in _dependantRepository.GetAll()
+                                                on exception.EmployeeDependantId equals dependant.Id
+                                            where dependant.EmployeeId == employeeId
+                                                  && exception.ExceptionBenefitType == ExceptionBenefitType.HealthReimbursment
+                                                  && exception.StartDate <= date
+                                                  && exception.EndDate >= date
+                                            select exception.Amount).ToList().Sum();
+
+        balance.Entitlement = balance.EmployeeExceptionAmount + balance.DependantExceptionAmount;
+
+        if (balance.Entitlement == 0)
+        {
+            return balance;
+        }
+
+        balance.HasEntitlement = true;
+        balance.Quota = Math.Round(balance.Entitlement, 3);
+
+        if (balance.HasPeriod)
+        {
+            balance.Used = Math.Round(SumClaims(employeeId, balance.PeriodFrom, balance.PeriodTo, excludeClaimId), 3);
+            balance.Pending = Math.Round(SumPendingClaims(employeeId, balance.PeriodFrom, balance.PeriodTo, excludeClaimId), 3);
+        }
+
+        return balance;
+    }
+
+    public async Task EnsureHrClaimIsAllowedAsync(int employeeId, DateTime paymentDate, double amount, int? excludeClaimId = null)
+    {
+        if (paymentDate == default)
+        {
+            throw new UserFriendlyException(L("PaymentDateIsRequired"));
+        }
+
+        if (amount == 0)
+        {
+            throw new UserFriendlyException(L("AmountCannotBeZero"));
+        }
+
+        var balance = await GetHrClaimBalanceAsync(employeeId, paymentDate, excludeClaimId);
+
+        if (!balance.HasEntitlement)
+        {
+            // Legacy's two refusals: a salary profile whose eligible amount works out at zero points at the
+            // dependants, no salary profile and no exception points at the org assignment.
+            throw new UserFriendlyException(L(balance.FromSalaryProfile
+                ? "HealthReimburseAmountCannotBeZero"
+                : "NoHealthReimburseEntitlementAssigned"));
+        }
+
+        if (amount > balance.Claimable)
+        {
+            if (balance.FromSalaryProfile)
+            {
+                throw new UserFriendlyException(L(
+                    "NotEnoughHealthReimburseBalanceForEmployee",
+                    balance.PeriodFrom.ToString("dd/MM/yyyy"),
+                    balance.PeriodTo.ToString("dd/MM/yyyy"),
+                    Format(balance.Entitlement),
+                    Format(balance.CarriedForward),
+                    Format(balance.Used),
+                    Format(balance.Pending),
+                    Format(balance.Claimable),
+                    Format(amount)));
+            }
+
+            throw new UserFriendlyException(L(
+                "NotEnoughHealthReimburseExceptionBalance",
+                Format(balance.EmployeeExceptionAmount),
+                Format(balance.DependantExceptionAmount),
+                Format(balance.Entitlement),
+                Format(balance.Used),
+                Format(balance.Pending),
+                Format(balance.Claimable),
+                Format(amount)));
+        }
+    }
+
     /// <summary>
     /// Refuses a second claim for the same employee on the same payment date.
     ///

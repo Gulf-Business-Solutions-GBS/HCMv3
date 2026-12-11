@@ -2847,6 +2847,14 @@ export class AppNavigationService {
                 '',
                 [],
                 [
+                    // Every employee's health reimburse claims (legacy Transactions > Benefits Management > "Health
+                    // Reimburse", first item); also on each employee's Health Reimbursements section.
+                    new AppMenuItem(
+                        'HealthReimburse',
+                        'Pages.PersonnelAdministration.EmployeeHealthReimburses',
+                        'flaticon-medical',
+                        '/app/admin/employee-health-reimburses'
+                    ),
                     new AppMenuItem(
                         'InsurancePlans',
                         'Pages.BenefitsManagement.InsurancePlans',

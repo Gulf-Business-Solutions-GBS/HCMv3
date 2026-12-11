@@ -16,6 +16,26 @@ public class HealthReimburseBalance
     /// </summary>
     public bool HasEntitlement { get; set; }
 
+    /// <summary>
+    /// Which legacy branch produced the figures (HR screen calculation only). True: the sub-group carries
+    /// health-reimbursement tiers on the date, so the allowance is the per-dependant eligible amount plus
+    /// carry-forward, capped. False: no tiers, so the allowance is the employee's and dependants' benefit
+    /// exceptions alone, with no carry-forward and no cap. Always true for the request calculation.
+    /// </summary>
+    public bool FromSalaryProfile { get; set; } = true;
+
+    /// <summary>Employee benefit exceptions (Health Reimbursement) in force on the date. Set only when
+    /// <see cref="FromSalaryProfile"/> is false.</summary>
+    public double EmployeeExceptionAmount { get; set; }
+
+    /// <summary>Dependant benefit exceptions (Health Reimbursement) in force on the date. Set only when
+    /// <see cref="FromSalaryProfile"/> is false.</summary>
+    public double DependantExceptionAmount { get; set; }
+
+    /// <summary>True when <see cref="PeriodFrom"/>/<see cref="PeriodTo"/> are meaningful. Legacy's
+    /// exception-only branch has a window only when an employee exception exists.</summary>
+    public bool HasPeriod => PeriodFrom != default && PeriodTo != default;
+
     public int? EmployeeSubGroupId { get; set; }
 
     public string EmployeeSubGroupNameEn { get; set; }

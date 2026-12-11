@@ -80,6 +80,7 @@ public static class ScreenCatalog
         new("app.admin.employee-insurance-details", "SBN002", "BenefitsManagement", "EmployeeInsuranceDetails", "/app/admin/employee-insurance-details", "Pages.BenefitsManagement.EmployeeInsuranceDetails"),
         new("app.admin.insurance-plans", "SBN003", "BenefitsManagement", "InsurancePlans", "/app/admin/insurance-plans", "Pages.BenefitsManagement.InsurancePlans"),
         new("app.admin.insurance-providers", "SBN004", "BenefitsManagement", "InsuranceProviders", "/app/admin/insurance-providers", "Pages.BenefitsManagement.InsuranceProviders"),
+        new("app.admin.employee-health-reimburses", "SBN005", "BenefitsManagement", "HealthReimburse", "/app/admin/employee-health-reimburses", "Pages.PersonnelAdministration.EmployeeHealthReimburses"),
         new("app.admin.cd-forms", "SCD001", "CompetencyDevelopment", "CDForms", "/app/admin/cd-forms", "Pages.CompetencyDevelopment.CDForms"),
         new("app.admin.cd-periods", "SCD002", "CompetencyDevelopment", "CDPeriods", "/app/admin/cd-periods", "Pages.CompetencyDevelopment.CDPeriods"),
         new("app.admin.cd-ratings", "SCD003", "CompetencyDevelopment", "CDRatings", "/app/admin/cd-ratings", "Pages.CompetencyDevelopment.CDRatings"),
