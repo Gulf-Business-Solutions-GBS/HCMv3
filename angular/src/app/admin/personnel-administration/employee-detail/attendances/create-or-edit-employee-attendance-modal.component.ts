@@ -14,7 +14,7 @@ import {
 } from '@shared/service-proxies/service-proxies';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { Subject, of } from 'rxjs';
-import { catchError, debounceTime, finalize, switchMap } from 'rxjs/operators';
+import { catchError, debounceTime, filter, finalize, switchMap } from 'rxjs/operators';
 import { AppBsModalDirective } from '@shared/common/appBsModal/app-bs-modal.directive';
 import { FormsModule } from '@angular/forms';
 import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
@@ -96,6 +96,11 @@ export class CreateOrEditEmployeeAttendanceModalComponent extends AppComponentBa
         this._recalculate
             .pipe(
                 debounceTime(300),
+                // Nothing to work out until the employee, type and Start Date are chosen.
+                filter(() => {
+                    const r = this.record();
+                    return !!r.employeeId && !!r.attendanceTypeId && !!r.startDate;
+                }),
                 switchMap(() => {
                     this.calculating.set(true);
                     return this._service.calculateEmployeeAttendance(this.record()).pipe(

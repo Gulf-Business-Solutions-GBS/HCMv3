@@ -364,6 +364,26 @@ public class EmployeeAttendancesAppService_Tests : AppTestBase
         result.EndDate.ShouldBe(new DateTime(2024, 4, 1));
     }
 
+    /// <summary>
+    /// The form asks for a preview as soon as it opens, before the employee and type are chosen. That must give
+    /// an empty result, not the "request is not valid" error the save-time rules would raise.
+    /// </summary>
+    [Fact]
+    public async Task Should_Preview_Half_Filled_Form_Without_Validation_Error()
+    {
+        var result = await _appService.CalculateEmployeeAttendance(new CreateOrEditEmployeeAttendanceDto
+        {
+            EmployeeId = 0,
+            AttendanceTypeId = 0,
+            AttendanceUnit = AttendanceUnit.Period,
+            StartDate = new DateTime(2024, 4, 1),
+            EndDate = new DateTime(2024, 4, 1)
+        });
+
+        result.Error.ShouldBeNull();
+        result.TotalAttendDays.ShouldBe(0);
+    }
+
     [Fact]
     public async Task Should_Filter_List_By_Employee_Code_And_Offer_Employees_For_Lookup()
     {

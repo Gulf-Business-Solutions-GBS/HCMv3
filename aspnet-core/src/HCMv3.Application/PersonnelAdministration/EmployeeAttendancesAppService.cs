@@ -129,6 +129,7 @@ public class EmployeeAttendancesAppService : HCMv3AppServiceBase, IEmployeeAtten
     /// comes back in <see cref="EmployeeAttendanceCalculationDto.Error"/> rather than as an error dialog.
     /// </summary>
     [HttpPost]
+    [Abp.Runtime.Validation.DisableValidation] // Runs on a half-filled form; the save-time [Range] rules do not apply.
     public async Task<EmployeeAttendanceCalculationDto> CalculateEmployeeAttendance(CreateOrEditEmployeeAttendanceDto input)
     {
         var entity = MapToEntity(input, new EmployeeAttendance());
