@@ -5,6 +5,9 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeCertification",
   "overviewHtml": "<p>A course or professional certification the employee has completed.</p><p>It is recorded for reference; no calculation or report reads it at present. Training certifications can be linked from the employee's training records.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeCertification.EmployeeId",
+    "dom:EmployeeCertification_EmployeeId": "EmployeeCertification.EmployeeId",
+    "dom:EmployeeCertification_EmployeeName": "EmployeeCertification.EmployeeId",
     "loc:StartDate": "EmployeeCertification.StartDate",
     "dom:EmployeeCertification_StartDate": "EmployeeCertification.StartDate",
     "loc:EndDate": "EmployeeCertification.EndDate",
@@ -24,6 +27,21 @@
   },
   "fields": [
     {
+      "id": "EmployeeCertification.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeCertifications",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeCertification_EmployeeId",
+        "dom:EmployeeCertification_EmployeeName"
+      ],
+      "rules": "Required. Chosen from the employee list.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee who holds the certification. Chosen from the list of employees when the record is opened from the Certification screen; fixed when it is opened from the employee's own record.</p><p><strong>Example.</strong> 1025 - Ahmad Ali</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "EmployeeCertification.StartDate",
       "label": "StartDate",
       "section": "EmployeeCertifications",
@@ -31,7 +49,7 @@
         "loc:StartDate",
         "dom:EmployeeCertification_StartDate"
       ],
-      "rules": "Required. Date value.",
+      "rules": "Required. Date value. Starts as today.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The first day this record applies.</p>",
       "adminHtml": "",
@@ -45,7 +63,7 @@
         "loc:EndDate",
         "dom:EmployeeCertification_EndDate"
       ],
-      "rules": "Required. Date value. Cannot be before the start date.",
+      "rules": "Required. Date value. Starts as 31/12/9999 (no end). Cannot be before the start date.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The last day this record applies.</p>",
       "adminHtml": "",
@@ -94,6 +112,20 @@
       "stub": false
     },
     {
+      "id": "EmployeeCertification.CertificationType",
+      "label": "CertificationType",
+      "section": "EmployeeCertifications",
+      "aliases": [
+        "loc:CertificationType",
+        "dom:EmployeeCertification_CertificationType"
+      ],
+      "rules": "Required. One of: Professional, Training.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Whether this is a professional certification or one gained through training.</p><p><strong>Example.</strong> Training</p><p><strong>Why it matters.</strong> Only Training certifications can be linked from the employee's training records. Records that existed before this field was added are Professional.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "EmployeeCertification.Certificate",
       "label": "Certificate",
       "section": "EmployeeCertifications",
@@ -101,7 +133,7 @@
         "loc:Certificate",
         "dom:EmployeeCertification_Certificate"
       ],
-      "rules": "Optional. Maximum 256 characters.",
+      "rules": "Required. Maximum 256 characters. An employee cannot have the same certificate twice.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The certificate awarded.</p><p><strong>Example.</strong> CPP</p>",
       "adminHtml": "",
@@ -118,20 +150,6 @@
       "rules": "Optional. Maximum 64 characters.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The grade achieved.</p><p><strong>Example.</strong> Pass</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeCertification.CertificationType",
-      "label": "CertificationType",
-      "section": "EmployeeCertifications",
-      "aliases": [
-        "loc:CertificationType",
-        "dom:EmployeeCertification_CertificationType"
-      ],
-      "rules": "Required. One of: Professional, Training.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> Whether this is a professional certification or one gained through training.</p><p><strong>Example.</strong> Training</p><p><strong>Why it matters.</strong> Only Training certifications can be linked from the employee's training records. Records that existed before this field was added are Professional.</p>",
       "adminHtml": "",
       "stub": false
     }

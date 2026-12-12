@@ -15,6 +15,15 @@ A course or professional certification the employee has completed.
 
 It is recorded for reference; no calculation or report reads it at present. Training certifications can be linked from the employee's training records.
 
+## Employee {#EmployeeCertification.EmployeeId}
+<!-- alias: loc:Employee, dom:EmployeeCertification_EmployeeId -->
+
+**What it is.** The employee who holds the certification. Chosen from the list of employees when the record is opened from the Certification screen; fixed when it is opened from the employee's own record.
+
+**Example.** 1025 - Ahmad Ali
+
+**Rules.** Required. Chosen from the employee list.
+
 ## Course {#EmployeeCertification.Course}
 <!-- alias: loc:Course, dom:EmployeeCertification_Course -->
 
@@ -42,24 +51,6 @@ It is recorded for reference; no calculation or report reads it at present. Trai
 
 **Rules.** Optional. Maximum 64 characters.
 
-## Certificate {#EmployeeCertification.Certificate}
-<!-- alias: loc:Certificate, dom:EmployeeCertification_Certificate -->
-
-**What it is.** The certificate awarded.
-
-**Example.** CPP
-
-**Rules.** Optional. Maximum 256 characters.
-
-## Grade {#EmployeeCertification.Grade}
-<!-- alias: loc:Grade, dom:EmployeeCertification_Grade -->
-
-**What it is.** The grade achieved.
-
-**Example.** Pass
-
-**Rules.** Optional. Maximum 64 characters.
-
 ## CertificationType {#EmployeeCertification.CertificationType}
 <!-- alias: loc:CertificationType, dom:EmployeeCertification_CertificationType -->
 
@@ -70,3 +61,21 @@ It is recorded for reference; no calculation or report reads it at present. Trai
 **Why it matters.** Only Training certifications can be linked from the employee's training records. Records that existed before this field was added are Professional.
 
 **Rules.** Required. One of: Professional, Training.
+
+## Certificate {#EmployeeCertification.Certificate}
+<!-- alias: loc:Certificate, dom:EmployeeCertification_Certificate -->
+
+**What it is.** The certificate awarded.
+
+**Example.** CPP
+
+**Rules.** Required. Maximum 256 characters. An employee cannot have the same certificate twice.
+
+## Grade {#EmployeeCertification.Grade}
+<!-- alias: loc:Grade, dom:EmployeeCertification_Grade -->
+
+**What it is.** The grade achieved.
+
+**Example.** Pass
+
+**Rules.** Optional. Maximum 64 characters.

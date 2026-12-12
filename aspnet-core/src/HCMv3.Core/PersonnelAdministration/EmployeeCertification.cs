@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using Abp.Domain.Entities;
 using Abp.Domain.Entities.Auditing;
 using HCMv3.GeneralMasterInfo;
@@ -8,9 +9,9 @@ namespace HCMv3.PersonnelAdministration;
 
 /// <summary>
 /// Employee certification/course record (ported from legacy XAF
-/// <c>HCM10.Module.BusinessObjects.PersonnelAdministration.EmployeeCertification</c>). Legacy has an
-/// overlap-validation block but it is commented out (dead code) -- only blank-field validation is
-/// ported (see <c>EmployeeCertificationsAppService</c>).
+/// <c>HCM10.Module.BusinessObjects.PersonnelAdministration.EmployeeCertification</c>). Legacy has
+/// no period-overlap check; its blank-field and duplicate-certificate checks live in
+/// <c>EmployeeCertificationsAppService</c>.
 /// </summary>
 public class EmployeeCertification : FullAuditedEntity, IMustHaveTenant
 {
@@ -47,4 +48,13 @@ public class EmployeeCertification : FullAuditedEntity, IMustHaveTenant
     /// from an <c>EmployeeTraining</c>.
     /// </summary>
     public virtual CertificationType CertificationType { get; set; }
+
+    /// <summary>
+    /// Legacy calculated <c>CodeCertificate</c>: employee code and certificate joined by a dash, or whichever of
+    /// the two is filled. <see cref="Employee"/> must be loaded.
+    /// </summary>
+    public string GetCodeCertificate()
+    {
+        return string.Join("-", new[] { Employee?.Code, Certificate }.Where(part => !string.IsNullOrEmpty(part)));
+    }
 }

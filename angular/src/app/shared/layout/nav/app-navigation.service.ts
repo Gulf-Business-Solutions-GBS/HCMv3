@@ -2395,6 +2395,14 @@ export class AppNavigationService {
                         'flaticon-doc',
                         '/app/admin/employee-visa-infos'
                     ),
+                    // Every employee's certifications (legacy Masters > Personnel Administration > "Certification",
+                    // after Visa Info); also on each employee's Certifications section.
+                    new AppMenuItem(
+                        'EmployeeCertificationList',
+                        'Pages.PersonnelAdministration.EmployeeCertifications',
+                        'flaticon-medal',
+                        '/app/admin/employee-certifications'
+                    ),
                     // Every employee's leave quotas (legacy Transactions > Payroll Management > "Leave Quota"); also
                     // on each employee's Leave Quota tab.
                     new AppMenuItem(

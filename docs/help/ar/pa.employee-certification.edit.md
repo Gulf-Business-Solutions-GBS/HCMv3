@@ -15,6 +15,15 @@ permissions: [Pages.PersonnelAdministration.EmployeeCertifications.Create]
 
 تُسجَّل للرجوع إليها، ولا يقرؤها أي احتساب أو تقرير حالياً. ويمكن ربط الشهادات التدريبية من سجلات تدريب الموظف.
 
+## Employee {#EmployeeCertification.EmployeeId}
+<!-- alias: loc:Employee, dom:EmployeeCertification_EmployeeId -->
+
+**ما هو.** الموظف الحاصل على الشهادة. يُختار من قائمة الموظفين عند فتح السجل من شاشة الشهادات، ويكون ثابتاً عند فتحه من سجل الموظف نفسه.
+
+**مثال.** 1025 - أحمد علي
+
+**القواعد.** إلزامي. يُختار من قائمة الموظفين.
+
 ## Course {#EmployeeCertification.Course}
 <!-- alias: loc:Course, dom:EmployeeCertification_Course -->
 
@@ -42,24 +51,6 @@ permissions: [Pages.PersonnelAdministration.EmployeeCertifications.Create]
 
 **القواعد.** اختياري. الحد الأقصى 64 حرفاً.
 
-## Certificate {#EmployeeCertification.Certificate}
-<!-- alias: loc:Certificate, dom:EmployeeCertification_Certificate -->
-
-**ما هو.** الشهادة الممنوحة.
-
-**مثال.** CPP
-
-**القواعد.** اختياري. الحد الأقصى 256 حرفاً.
-
-## Grade {#EmployeeCertification.Grade}
-<!-- alias: loc:Grade, dom:EmployeeCertification_Grade -->
-
-**ما هو.** التقدير الحاصل عليه.
-
-**مثال.** ناجح
-
-**القواعد.** اختياري. الحد الأقصى 64 حرفاً.
-
 ## CertificationType {#EmployeeCertification.CertificationType}
 <!-- alias: loc:CertificationType, dom:EmployeeCertification_CertificationType -->
 
@@ -70,3 +61,21 @@ permissions: [Pages.PersonnelAdministration.EmployeeCertifications.Create]
 **لماذا يهم.** لا يمكن ربط إلا الشهادات التدريبية من سجلات تدريب الموظف. والسجلات التي كانت موجودة قبل إضافة هذا الحقل مهنية.
 
 **القواعد.** إلزامي. إحدى القيم: مهنية، تدريبية.
+
+## Certificate {#EmployeeCertification.Certificate}
+<!-- alias: loc:Certificate, dom:EmployeeCertification_Certificate -->
+
+**ما هو.** الشهادة الممنوحة.
+
+**مثال.** CPP
+
+**القواعد.** إلزامي. الحد الأقصى 256 حرفاً. لا يمكن تكرار الشهادة نفسها للموظف.
+
+## Grade {#EmployeeCertification.Grade}
+<!-- alias: loc:Grade, dom:EmployeeCertification_Grade -->
+
+**ما هو.** التقدير الحاصل عليه.
+
+**مثال.** ناجح
+
+**القواعد.** اختياري. الحد الأقصى 64 حرفاً.

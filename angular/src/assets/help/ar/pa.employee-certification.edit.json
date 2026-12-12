@@ -5,6 +5,9 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeCertification",
   "overviewHtml": "<p>دورة أو شهادة مهنية أنهاها الموظف.</p><p>تُسجَّل للرجوع إليها، ولا يقرؤها أي احتساب أو تقرير حالياً. ويمكن ربط الشهادات التدريبية من سجلات تدريب الموظف.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeCertification.EmployeeId",
+    "dom:EmployeeCertification_EmployeeId": "EmployeeCertification.EmployeeId",
+    "dom:EmployeeCertification_EmployeeName": "EmployeeCertification.EmployeeId",
     "loc:StartDate": "EmployeeCertification.StartDate",
     "dom:EmployeeCertification_StartDate": "EmployeeCertification.StartDate",
     "loc:EndDate": "EmployeeCertification.EndDate",
@@ -24,6 +27,21 @@
   },
   "fields": [
     {
+      "id": "EmployeeCertification.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeCertifications",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeCertification_EmployeeId",
+        "dom:EmployeeCertification_EmployeeName"
+      ],
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف الحاصل على الشهادة. يُختار من قائمة الموظفين عند فتح السجل من شاشة الشهادات، ويكون ثابتاً عند فتحه من سجل الموظف نفسه.</p><p><strong>مثال.</strong> 1025 - أحمد علي</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "EmployeeCertification.StartDate",
       "label": "StartDate",
       "section": "EmployeeCertifications",
@@ -31,7 +49,7 @@
         "loc:StartDate",
         "dom:EmployeeCertification_StartDate"
       ],
-      "rules": "إلزامي. تاريخ.",
+      "rules": "إلزامي. تاريخ. يبدأ بتاريخ اليوم.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> أول يوم يسري فيه هذا السجل.</p>",
       "adminHtml": "",
@@ -45,7 +63,7 @@
         "loc:EndDate",
         "dom:EmployeeCertification_EndDate"
       ],
-      "rules": "إلزامي. تاريخ. لا يجوز أن يسبق تاريخ البداية.",
+      "rules": "إلزامي. تاريخ. يبدأ بتاريخ 31/12/9999 (بلا نهاية). لا يجوز أن يسبق تاريخ البداية.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> آخر يوم يسري فيه هذا السجل.</p>",
       "adminHtml": "",
@@ -94,6 +112,20 @@
       "stub": false
     },
     {
+      "id": "EmployeeCertification.CertificationType",
+      "label": "CertificationType",
+      "section": "EmployeeCertifications",
+      "aliases": [
+        "loc:CertificationType",
+        "dom:EmployeeCertification_CertificationType"
+      ],
+      "rules": "إلزامي. إحدى القيم: مهنية، تدريبية.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> ما إذا كانت هذه شهادة مهنية أم شهادة نالها الموظف من خلال التدريب.</p><p><strong>مثال.</strong> تدريبية</p><p><strong>لماذا يهم.</strong> لا يمكن ربط إلا الشهادات التدريبية من سجلات تدريب الموظف. والسجلات التي كانت موجودة قبل إضافة هذا الحقل مهنية.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "EmployeeCertification.Certificate",
       "label": "Certificate",
       "section": "EmployeeCertifications",
@@ -101,7 +133,7 @@
         "loc:Certificate",
         "dom:EmployeeCertification_Certificate"
       ],
-      "rules": "اختياري. الحد الأقصى 256 حرفاً.",
+      "rules": "إلزامي. الحد الأقصى 256 حرفاً. لا يمكن تكرار الشهادة نفسها للموظف.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الشهادة الممنوحة.</p><p><strong>مثال.</strong> CPP</p>",
       "adminHtml": "",
@@ -118,20 +150,6 @@
       "rules": "اختياري. الحد الأقصى 64 حرفاً.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> التقدير الحاصل عليه.</p><p><strong>مثال.</strong> ناجح</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeCertification.CertificationType",
-      "label": "CertificationType",
-      "section": "EmployeeCertifications",
-      "aliases": [
-        "loc:CertificationType",
-        "dom:EmployeeCertification_CertificationType"
-      ],
-      "rules": "إلزامي. إحدى القيم: مهنية، تدريبية.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> ما إذا كانت هذه شهادة مهنية أم شهادة نالها الموظف من خلال التدريب.</p><p><strong>مثال.</strong> تدريبية</p><p><strong>لماذا يهم.</strong> لا يمكن ربط إلا الشهادات التدريبية من سجلات تدريب الموظف. والسجلات التي كانت موجودة قبل إضافة هذا الحقل مهنية.</p>",
       "adminHtml": "",
       "stub": false
     }

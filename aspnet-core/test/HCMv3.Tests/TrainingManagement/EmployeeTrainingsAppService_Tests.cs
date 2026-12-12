@@ -71,7 +71,7 @@ public class EmployeeTrainingsAppService_Tests : TrainingManagementAppServiceTes
     [Fact]
     public async Task Should_Save_Training_Certification_Link_And_Show_It_In_List_And_Edit()
     {
-        var employeeId = CreateEmployee();
+        var employeeId = CreateEmployee("TR100");
         var courseId = CreateTrainingCourse();
         var scheduleId = CreateTrainingSchedule(new DateTime(2026, 1, 1), new DateTime(2026, 1, 10), courseId);
         var certificationId = CreateEmployeeCertification(employeeId, CertificationType.Training, "First Aid");
@@ -87,7 +87,7 @@ public class EmployeeTrainingsAppService_Tests : TrainingManagementAppServiceTes
 
         var list = await service.GetAll(new GetAllEmployeeTrainingsInput { EmployeeId = employeeId });
         list.Items[0].EmployeeCertificationId.ShouldBe(certificationId);
-        list.Items[0].EmployeeCertificationName.ShouldBe("First Aid");
+        list.Items[0].EmployeeCertificationName.ShouldBe("TR100-First Aid");
 
         var forEdit = await service.GetEmployeeTrainingForEdit(new EntityDto(list.Items[0].Id));
         forEdit.EmployeeTraining.EmployeeCertificationId.ShouldBe(certificationId);
@@ -135,7 +135,7 @@ public class EmployeeTrainingsAppService_Tests : TrainingManagementAppServiceTes
     [Fact]
     public async Task Should_Offer_Only_The_Employees_Training_Certifications()
     {
-        var employeeId = CreateEmployee();
+        var employeeId = CreateEmployee("TR200");
         var otherEmployeeId = CreateEmployee();
         var training = CreateEmployeeCertification(employeeId, CertificationType.Training, "Training Cert");
         CreateEmployeeCertification(employeeId, CertificationType.Professional, "Professional Cert");
@@ -145,7 +145,7 @@ public class EmployeeTrainingsAppService_Tests : TrainingManagementAppServiceTes
         var result = await service.GetTrainingCertifications(new GetEmployeeTrainingCertificationsInput { EmployeeId = employeeId });
 
         result.Items.Select(i => i.Id).ShouldBe(new[] { training });
-        result.Items[0].DisplayName.ShouldBe("Training Cert");
+        result.Items[0].DisplayName.ShouldBe("TR200-Training Cert");
     }
 
     [Fact]

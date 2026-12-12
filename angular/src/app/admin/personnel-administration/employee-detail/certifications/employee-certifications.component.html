@@ -35,6 +35,7 @@
                         </th>
                         <th>{{ 'Course' | localize }}</th>
                         <th>{{ 'Institution' | localize }}</th>
+                        <th>{{ 'Duration' | localize }}</th>
                         <th>{{ 'Certificate' | localize }}</th>
                         <th>{{ 'Grade' | localize }}</th>
                         <th>{{ 'CertificationType' | localize }}</th>
@@ -63,6 +64,7 @@
                         </td>
                         <td>{{ record.course }}</td>
                         <td>{{ record.institutionName }}</td>
+                        <td>{{ record.duration }}</td>
                         <td>{{ record.certificate }}</td>
                         <td>{{ record.grade }}</td>
                         <td>{{ (record.certificationType === 1 ? 'Training' : 'Professional') | localize }}</td>

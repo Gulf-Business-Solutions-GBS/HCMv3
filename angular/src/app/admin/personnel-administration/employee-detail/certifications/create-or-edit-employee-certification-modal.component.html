@@ -18,10 +18,43 @@
                             } @else {
                                 <span>{{ 'CreateNew' | localize }}</span>
                             }
+                            <span>: {{ 'EmployeeCertificationList' | localize }}</span>
                         </h4>
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
+                        <!-- Fields and order as legacy (LHRMS) EmployeeCertification_DetailView. -->
+                        <div class="mb-5">
+                            @if (choosesEmployee()) {
+                                <label class="form-label required" for="EmployeeCertification_EmployeeId">{{ 'Employee' | localize }}</label>
+                                <p-select
+                                    inputId="EmployeeCertification_EmployeeId"
+                                    #employeeIdInput="ngModel"
+                                    name="EmployeeId"
+                                    styleClass="w-100"
+                                    [appendTo]="null"
+                                    [options]="employeeOptions()"
+                                    optionLabel="label"
+                                    optionValue="id"
+                                    [filter]="true"
+                                    filterBy="label"
+                                    [showClear]="true"
+                                    [virtualScroll]="true"
+                                    [virtualScrollItemSize]="38"
+                                    [ngModel]="record().employeeId"
+                                    (ngModelChange)="updateField('employeeId', $event)"
+                                    required />
+                                <validation-messages [formCtrl]="employeeIdInput" />
+                            } @else {
+                                <label class="form-label" for="EmployeeCertification_EmployeeName">{{ 'Employee' | localize }}</label>
+                                <input
+                                    id="EmployeeCertification_EmployeeName"
+                                    type="text"
+                                    class="form-control"
+                                    [value]="employeeName()"
+                                    readonly />
+                            }
+                        </div>
                         <div class="mb-5">
                             <label class="form-label required" for="EmployeeCertification_StartDate">{{ 'StartDate' | localize }}</label>
                             <input
@@ -58,6 +91,7 @@
                                 name="Course"
                                 [ngModel]="record().course"
                                 (ngModelChange)="updateField('course', $event)"
+                                maxlength="256"
                                 required />
                             <validation-messages [formCtrl]="courseInput" />
                         </div>
@@ -86,27 +120,8 @@
                                 type="text"
                                 name="Duration"
                                 [ngModel]="record().duration"
-                                (ngModelChange)="updateField('duration', $event)" />
-                        </div>
-                        <div class="mb-5">
-                            <label class="form-label" for="EmployeeCertification_Certificate">{{ 'Certificate' | localize }}</label>
-                            <input
-                                id="EmployeeCertification_Certificate"
-                                class="form-control"
-                                type="text"
-                                name="Certificate"
-                                [ngModel]="record().certificate"
-                                (ngModelChange)="updateField('certificate', $event)" />
-                        </div>
-                        <div class="mb-5">
-                            <label class="form-label" for="EmployeeCertification_Grade">{{ 'Grade' | localize }}</label>
-                            <input
-                                id="EmployeeCertification_Grade"
-                                class="form-control"
-                                type="text"
-                                name="Grade"
-                                [ngModel]="record().grade"
-                                (ngModelChange)="updateField('grade', $event)" />
+                                (ngModelChange)="updateField('duration', $event)"
+                                maxlength="64" />
                         </div>
                         <div class="mb-5">
                             <label class="form-label required" for="EmployeeCertification_CertificationType">{{ 'CertificationType' | localize }}</label>
@@ -120,6 +135,31 @@
                                     <option [ngValue]="option.value">{{ option.name | localize }}</option>
                                 }
                             </select>
+                        </div>
+                        <div class="mb-5">
+                            <label class="form-label required" for="EmployeeCertification_Certificate">{{ 'Certificate' | localize }}</label>
+                            <input
+                                id="EmployeeCertification_Certificate"
+                                #certificateInput="ngModel"
+                                class="form-control"
+                                type="text"
+                                name="Certificate"
+                                [ngModel]="record().certificate"
+                                (ngModelChange)="updateField('certificate', $event)"
+                                maxlength="256"
+                                required />
+                            <validation-messages [formCtrl]="certificateInput" />
+                        </div>
+                        <div class="mb-5">
+                            <label class="form-label" for="EmployeeCertification_Grade">{{ 'Grade' | localize }}</label>
+                            <input
+                                id="EmployeeCertification_Grade"
+                                class="form-control"
+                                type="text"
+                                name="Grade"
+                                [ngModel]="record().grade"
+                                (ngModelChange)="updateField('grade', $event)"
+                                maxlength="64" />
                         </div>
                     </div>
                     <div class="modal-footer">

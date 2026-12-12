@@ -3117,6 +3117,14 @@ export const appRoutes: Routes = [
                         data: { permission: 'Pages.PersonnelAdministration.EmployeeVisaInfos' },
                     },
                     {
+                        path: 'employee-certifications',
+                        loadComponent: () =>
+                            import(
+                                './admin/personnel-administration/employee-certifications-list/employee-certifications-list.component'
+                            ).then((m) => m.EmployeeCertificationsListComponent),
+                        data: { permission: 'Pages.PersonnelAdministration.EmployeeCertifications' },
+                    },
+                    {
                         path: 'employee-on-holds',
                         loadComponent: () =>
                             import(

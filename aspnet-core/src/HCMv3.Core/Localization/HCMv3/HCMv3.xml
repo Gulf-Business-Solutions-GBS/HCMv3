@@ -7896,6 +7896,9 @@
     <text name="EmployeeFnFPaymentList">End of Service</text>
     <text name="EmployeeRejoinList">Employee Rejoin</text>
     <text name="EmployeeVisaInfoList">Visa Info</text>
+    <text name="EmployeeCertificationList">Certification</text>
+    <text name="InstitutionCannotBeBlank">Institution cannot be blank.</text>
+    <text name="EmployeeCertificationAlreadyExists">Record already exists. Employee: {0}. Certificate: {1}.</text>
     <text name="VisaInfoFormTitle">Employee Visa/Wazara Form Informations</text>
     <text name="VisaInfoFormHint">Employee visa and other company related information collected for Wazara Forms and other purpose</text>
     <text name="ResidencyInformation">Residency Information</text>

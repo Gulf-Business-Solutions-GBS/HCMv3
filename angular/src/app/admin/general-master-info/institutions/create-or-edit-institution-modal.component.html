@@ -51,6 +51,7 @@
                                 name="NameEn"
                                 [ngModel]="institution().nameEn"
                                 (ngModelChange)="updateField('nameEn', $event)"
+                                (blur)="mirrorNameAr()"
                                 required
                                 maxlength="200" />
                             <validation-messages [formCtrl]="nameEnInput" />

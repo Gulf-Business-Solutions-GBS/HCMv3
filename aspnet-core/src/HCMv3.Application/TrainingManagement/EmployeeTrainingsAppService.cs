@@ -47,7 +47,7 @@ public class EmployeeTrainingsAppService : HCMv3AppServiceBase, IEmployeeTrainin
             .Include(t => t.Employee)
             .Include(t => t.TrainingCourse)
             .Include(t => t.TrainingSchedule)
-            .Include(t => t.EmployeeCertification)
+            .Include(t => t.EmployeeCertification).ThenInclude(c => c.Employee)
             .WhereIf(input.EmployeeId.HasValue, t => t.EmployeeId == input.EmployeeId)
             .WhereIf(input.TrainingScheduleId.HasValue, t => t.TrainingScheduleId == input.TrainingScheduleId);
 
@@ -100,6 +100,7 @@ public class EmployeeTrainingsAppService : HCMv3AppServiceBase, IEmployeeTrainin
     public async Task<ListResultDto<EmployeeTrainingCertificationLookupDto>> GetTrainingCertifications(GetEmployeeTrainingCertificationsInput input)
     {
         var items = await _employeeCertificationRepository.GetAll()
+            .Include(c => c.Employee)
             .Where(c => c.EmployeeId == input.EmployeeId
                         && (c.CertificationType == CertificationType.Training
                             || (input.CurrentCertificationId.HasValue && c.Id == input.CurrentCertificationId.Value)))
@@ -206,9 +207,13 @@ public class EmployeeTrainingsAppService : HCMv3AppServiceBase, IEmployeeTrainin
         };
     }
 
+    /// <summary>
+    /// Legacy shows the calculated <c>CodeCertificate</c> ("employee code-certificate"). Older records saved
+    /// without a certificate show their course instead, so they can still be told apart.
+    /// </summary>
     private static string CertificationDisplayName(EmployeeCertification certification)
     {
-        return string.IsNullOrWhiteSpace(certification.Certificate) ? certification.Course : certification.Certificate;
+        return string.IsNullOrWhiteSpace(certification.Certificate) ? certification.Course : certification.GetCodeCertificate();
     }
 
     private static CreateOrEditEmployeeTrainingDto ToCreateOrEditDto(EmployeeTraining entity)

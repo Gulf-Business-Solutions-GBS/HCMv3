@@ -60,7 +60,7 @@ public abstract class TrainingManagementAppServiceTestBase : AppTestBase
     /// Shared helper: inserts a minimal valid Employee (+ its required Nationality) directly into
     /// <see cref="Context"/> for tests that need an EmployeeId FK.
     /// </summary>
-    protected int CreateEmployee()
+    protected int CreateEmployee(string code = null)
     {
         var nationality = new HCMv3.GeneralMasterInfo.Nationality
         {
@@ -74,6 +74,7 @@ public abstract class TrainingManagementAppServiceTestBase : AppTestBase
         var entity = new Employee
         {
             TenantId = AbpSession.TenantId ?? 1,
+            Code = code,
             FirstNameEn = "F",
             LastNameEn = "L",
             FirstNameAr = "ف",

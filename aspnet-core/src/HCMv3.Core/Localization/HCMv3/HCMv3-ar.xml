@@ -7731,6 +7731,9 @@
     <text name="EmployeeFnFPaymentList">نهاية الخدمة</text>
     <text name="EmployeeRejoinList">إعادة تعيين الموظف</text>
     <text name="EmployeeVisaInfoList">معلومات الاقامة للموظف</text>
+    <text name="EmployeeCertificationList">شهادات الموظفين</text>
+    <text name="InstitutionCannotBeBlank">لا يمكن ترك الجهة التعليمية فارغة.</text>
+    <text name="EmployeeCertificationAlreadyExists">السجل موجود مسبقاً. الموظف: {0}. الشهادة: {1}.</text>
     <text name="VisaInfoFormTitle">موظف معلومات فيزا</text>
     <text name="VisaInfoFormHint">بيانات تأشيرة الموظف وبيانات الشركة المجمعة لنماذج الوزارة ولأغراض أخرى</text>
     <text name="ResidencyInformation">معلومات الإقامة</text>
