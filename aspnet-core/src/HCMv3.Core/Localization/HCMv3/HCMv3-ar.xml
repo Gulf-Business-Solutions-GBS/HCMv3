@@ -7731,6 +7731,10 @@
     <text name="EmployeeFnFPaymentList">نهاية الخدمة</text>
     <text name="EmployeeRejoinList">إعادة تعيين الموظف</text>
     <text name="EmployeeVisaInfoList">معلومات الاقامة للموظف</text>
+    <text name="EmployeeDelegationList">تفويض الموظف</text>
+    <text name="DelegateToCannotBeBlank">لا يمكن ترك حقل التفويض إلى فارغاً.</text>
+    <text name="EmployeeCannotDelegateToSelf">لا يمكن للموظف تفويض مهامه إلى نفسه.</text>
+    <text name="EmployeeDelegationConflictFound">يوجد تعارض مع تفويض آخر للموظف: {0}</text>
     <text name="EmployeeCertificationList">شهادات الموظفين</text>
     <text name="InstitutionCannotBeBlank">لا يمكن ترك الجهة التعليمية فارغة.</text>
     <text name="EmployeeCertificationAlreadyExists">السجل موجود مسبقاً. الموظف: {0}. الشهادة: {1}.</text>

@@ -1101,6 +1101,9 @@
     "EmployeeDate_DayData": [
       "pa.employee-date.edit"
     ],
+    "EmployeeDelegation_EmployeeId": [
+      "pa.employee-delegation.edit"
+    ],
     "EmployeeDelegation_StartDate": [
       "pa.employee-delegation.edit"
     ],

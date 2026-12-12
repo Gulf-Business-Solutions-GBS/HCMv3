@@ -3125,6 +3125,14 @@ export const appRoutes: Routes = [
                         data: { permission: 'Pages.PersonnelAdministration.EmployeeCertifications' },
                     },
                     {
+                        path: 'employee-delegations',
+                        loadComponent: () =>
+                            import(
+                                './admin/personnel-administration/employee-delegations-list/employee-delegations-list.component'
+                            ).then((m) => m.EmployeeDelegationsListComponent),
+                        data: { permission: 'Pages.PersonnelAdministration.EmployeeDelegations' },
+                    },
+                    {
                         path: 'employee-on-holds',
                         loadComponent: () =>
                             import(

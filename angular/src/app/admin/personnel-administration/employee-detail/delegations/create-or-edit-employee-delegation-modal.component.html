@@ -18,10 +18,64 @@
                             } @else {
                                 <span>{{ 'CreateNew' | localize }}</span>
                             }
+                            <span>: {{ 'EmployeeDelegationList' | localize }}</span>
                         </h4>
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
+                        <!-- Fields and order as legacy (LHRMS) EmployeeDelegation_DetailView. -->
+                        <div class="mb-5">
+                            @if (choosesEmployee()) {
+                                <label class="form-label required" for="EmployeeDelegation_EmployeeId">{{ 'Employee' | localize }}</label>
+                                <p-select
+                                    inputId="EmployeeDelegation_EmployeeId"
+                                    #employeeIdInput="ngModel"
+                                    name="EmployeeId"
+                                    styleClass="w-100"
+                                    [appendTo]="null"
+                                    [options]="employeeOptions()"
+                                    optionLabel="label"
+                                    optionValue="id"
+                                    [filter]="true"
+                                    filterBy="label"
+                                    [showClear]="true"
+                                    [virtualScroll]="true"
+                                    [virtualScrollItemSize]="38"
+                                    [ngModel]="record().employeeId"
+                                    (ngModelChange)="updateField('employeeId', $event)"
+                                    required />
+                                <validation-messages [formCtrl]="employeeIdInput" />
+                            } @else {
+                                <label class="form-label" for="EmployeeDelegation_EmployeeName">{{ 'Employee' | localize }}</label>
+                                <input
+                                    id="EmployeeDelegation_EmployeeName"
+                                    type="text"
+                                    class="form-control"
+                                    [value]="employeeName()"
+                                    readonly />
+                            }
+                        </div>
+                        <div class="mb-5">
+                            <label class="form-label required" for="EmployeeDelegation_DelegateToId">{{ 'DelegateTo' | localize }}</label>
+                            <p-select
+                                inputId="EmployeeDelegation_DelegateToId"
+                                #delegateToIdInput="ngModel"
+                                name="DelegateToId"
+                                styleClass="w-100"
+                                [appendTo]="null"
+                                [options]="delegateOptions()"
+                                optionLabel="label"
+                                optionValue="id"
+                                [filter]="true"
+                                filterBy="label"
+                                [showClear]="true"
+                                [virtualScroll]="true"
+                                [virtualScrollItemSize]="38"
+                                [ngModel]="record().delegateToId"
+                                (ngModelChange)="updateField('delegateToId', $event)"
+                                required />
+                            <validation-messages [formCtrl]="delegateToIdInput" />
+                        </div>
                         <div class="mb-5">
                             <label class="form-label required" for="EmployeeDelegation_StartDate">{{ 'StartDate' | localize }}</label>
                             <input
@@ -49,29 +103,13 @@
                             <validation-messages [formCtrl]="endDateInput" />
                         </div>
                         <div class="mb-5">
-                            <label class="form-label required" for="EmployeeDelegation_DelegateToId">{{ 'DelegateTo' | localize }}</label>
-                            <select
-                                id="EmployeeDelegation_DelegateToId"
-                                #delegateToInput="ngModel"
-                                class="form-select"
-                                name="DelegateToId"
-                                [ngModel]="record().delegateToId"
-                                (ngModelChange)="updateField('delegateToId', $event)"
-                                required>
-                                <option [ngValue]="undefined"></option>
-                                @for (item of employees(); track item.id) {
-                                    <option [ngValue]="item.id">{{ item.fullNameEn }} ({{ item.code }})</option>
-                                }
-                            </select>
-                            <validation-messages [formCtrl]="delegateToInput" />
-                        </div>
-                        <div class="mb-5">
                             <label class="form-label" for="EmployeeDelegation_Comments">{{ 'Comments' | localize }}</label>
                             <textarea
                                 id="EmployeeDelegation_Comments"
                                 class="form-control"
                                 name="Comments"
                                 rows="3"
+                                maxlength="1000"
                                 [ngModel]="record().comments"
                                 (ngModelChange)="updateField('comments', $event)"></textarea>
                         </div>

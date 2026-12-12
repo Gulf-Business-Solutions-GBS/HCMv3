@@ -2355,6 +2355,14 @@ export class AppNavigationService {
                         'flaticon-network',
                         '/app/admin/employee-workflow-roles'
                     ),
+                    // Every employee's delegations (legacy Masters > Personnel Administration > "Employee Delegation",
+                    // right after Employee Workflow Role); also on each employee's Delegations section.
+                    new AppMenuItem(
+                        'EmployeeDelegationList',
+                        'Pages.PersonnelAdministration.EmployeeDelegations',
+                        'flaticon-user-ok',
+                        '/app/admin/employee-delegations'
+                    ),
                     // Every employee's payroll holds (legacy Personnel Administration > "Employee On-Hold"); also on
                     // each employee's On Holds section.
                     new AppMenuItem(

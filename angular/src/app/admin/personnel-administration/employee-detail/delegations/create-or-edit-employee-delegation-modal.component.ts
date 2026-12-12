@@ -1,11 +1,10 @@
-import { Component, inject, output, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, output, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     CreateOrEditEmployeeDelegationDto,
     EmployeeDelegationsServiceProxy,
-    EmployeeDto,
-    EmployeesServiceProxy,
-    GetAllEmployeesInput,
+    GetEmployeeDelegationEmployeesInput,
+    SimpleLookupDto,
 } from '@shared/service-proxies/service-proxies';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
@@ -15,9 +14,16 @@ import { ValidationMessagesComponent } from '@shared/utils/validation-messages.c
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
-import { attachEffectiveDatedPrefill } from '@app/shared/common/effective-dated/attach-effective-dated-prefill';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
+import { SelectModule } from 'primeng/select';
 
+/**
+ * One delegation of an employee's duties, laid out as legacy (LHRMS) EmployeeDelegation_DetailView: Employee,
+ * Delegate To, Start Date, End Date, Comments.
+ *
+ * <p>Opened two ways: from inside an employee's record (employee given, shown read-only) or from the Personnel
+ * Administration "Employee Delegation" list (no employee given, chosen here from every employee, as legacy's lookup).</p>
+ */
 @Component({
     selector: 'createOrEditEmployeeDelegationModal',
     templateUrl: './create-or-edit-employee-delegation-modal.component.html',
@@ -28,11 +34,11 @@ import { DateInputDirective } from '@shared/common/dates/date-input.directive';
         ValidationMessagesComponent,
         ButtonBusyDirective,
         LocalizePipe,
+        SelectModule,
     ],
 })
 export class CreateOrEditEmployeeDelegationModalComponent extends AppComponentBase {
     private _service = inject(EmployeeDelegationsServiceProxy);
-    private _employeesService = inject(EmployeesServiceProxy);
 
     readonly modal = viewChild<ModalDirective>('createOrEditModal');
     readonly modalSave = output<void>();
@@ -41,47 +47,89 @@ export class CreateOrEditEmployeeDelegationModalComponent extends AppComponentBa
     readonly saving = signal<boolean>(false);
     readonly record = signal<CreateOrEditEmployeeDelegationDto>(new CreateOrEditEmployeeDelegationDto());
 
-    /** Adding, not editing: only a new record is filled in from the one in force on the date typed. */
-    readonly isNew = signal<boolean>(false);
+    /** True when opened from the list, so the employee is chosen (or changed) in the dialog. */
+    readonly choosesEmployee = signal<boolean>(false);
+    readonly employees = signal<SimpleLookupDto[]>([]);
+    readonly employeeOptions = computed(() =>
+        this.employees().map((e) => ({ id: e.id, label: this.employeeLabel(e.code, e.nameEn) }))
+    );
+    /** Everyone but the employee being covered: the server refuses a delegation to oneself. */
+    readonly delegateOptions = computed(() => {
+        const employeeId = this.record().employeeId;
+        return this.employeeOptions().filter((e) => e.id !== employeeId);
+    });
+    /** The employee's code and name, shown read-only when the dialog belongs to one person. */
+    readonly employeeName = signal<string>('');
 
-    constructor() {
-        super();
-
-        attachEffectiveDatedPrefill({
-            recordType: 'EmployeeDelegation',
-            record: this.record,
-            isNew: this.isNew,
-            keys: () => ({ EmployeeId: this.record().employeeId }),
-            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat('dd/MM/yyyy'))),
-        });
-    }
-    readonly employees = signal<EmployeeDto[]>([]);
-
-    show(employeeId: number, id?: number): void {
-        this.isNew.set(!id);
+    /**
+     * @param employeeId whose record this is, or undefined to choose the employee in the dialog.
+     * @param id the record to edit, or omitted to add one.
+     */
+    show(employeeId: number | undefined, id?: number): void {
+        this.choosesEmployee.set(!employeeId);
+        this.employeeName.set('');
         this.active.set(true);
-
-        this._employeesService
-            .getAll(
-                new GetAllEmployeesInput({ maxResultCount: 1000, skipCount: 0, sorting: undefined, filter: undefined })
-            )
-            .subscribe((result) => this.employees.set(result.items.filter((e) => e.id !== employeeId)));
+        this.loadEmployees(employeeId);
 
         if (!id) {
             const record = new CreateOrEditEmployeeDelegationDto();
             record.employeeId = employeeId;
+            // Legacy AfterConstruction: both dates start as today. Nothing is filled in from an earlier delegation:
+            // one in force on the same date is a conflict, not a template.
+            record.startDate = DateTime.local().startOf('day');
+            record.endDate = DateTime.local().startOf('day');
             this.record.set(record);
             this.modal().show();
         } else {
             this._service.getEmployeeDelegationForEdit(id).subscribe((result) => {
-                this.record.set(result.employeeDelegation);
+                const delegation = result.employeeDelegation;
+                this.record.set(delegation);
+                this.employeeName.set(this.employeeLabel(result.employeeCode, result.employeeFullNameEn));
+                this.employees.set(
+                    this.withEmployees(this.employees(), [
+                        this.toLookup(delegation.employeeId, result.employeeCode, result.employeeFullNameEn),
+                        this.toLookup(delegation.delegateToId, result.delegateToCode, result.delegateToFullNameEn),
+                    ])
+                );
                 this.modal().show();
             });
         }
     }
 
+    /** Legacy's employee lookups have no criteria: every employee is offered. */
+    private loadEmployees(employeeId: number | undefined): void {
+        this._service
+            .getEmployeesForLookup(new GetEmployeeDelegationEmployeesInput({ filter: undefined }))
+            .subscribe((result) => {
+                const { employeeId: current, delegateToId } = this.record();
+                const chosen = this.employees().filter((e) => e.id === current || e.id === delegateToId);
+                this.employees.set(this.withEmployees(result.items, chosen));
+                // Opened from an employee's record to add a row: name that employee.
+                if (employeeId && !this.employeeName()) {
+                    const employee = result.items.find((e) => e.id === employeeId);
+                    if (employee) {
+                        this.employeeName.set(this.employeeLabel(employee.code, employee.nameEn));
+                    }
+                }
+            });
+    }
+
+    /** The record's own employees stay selectable even if the lookup has not come back yet. */
+    private withEmployees(items: SimpleLookupDto[], employees: SimpleLookupDto[]): SimpleLookupDto[] {
+        return [...employees.filter((employee) => !items.some((e) => e.id === employee.id)), ...items];
+    }
+
+    private toLookup(id: number, code: string | undefined, nameEn: string | undefined): SimpleLookupDto {
+        return new SimpleLookupDto({ id, code, nameEn, nameAr: undefined });
+    }
+
+    private employeeLabel(code: string | undefined, name: string | undefined): string {
+        return [code, name].filter((part) => !!part).join(' - ');
+    }
+
     onShown(): void {
-        document.getElementById('EmployeeDelegation_DelegateToId')?.focus();
+        const focusId = this.choosesEmployee() ? 'EmployeeDelegation_EmployeeId' : 'EmployeeDelegation_DelegateToId';
+        document.getElementById(focusId)?.focus();
     }
 
     save(): void {

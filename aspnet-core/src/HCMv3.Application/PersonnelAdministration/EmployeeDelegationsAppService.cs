@@ -3,10 +3,13 @@ using System.Linq.Dynamic.Core;
 using System.Threading.Tasks;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
+using Abp.Domain.Entities;
 using Abp.Domain.Repositories;
+using Abp.Extensions;
 using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
+using HCMv3.GeneralMasterInfo.Dto;
 using HCMv3.PersonnelAdministration.Dto;
 using HCMv3.PersonnelAdministration.Workflow;
 using HCMv3.Workflow;
@@ -34,13 +37,16 @@ namespace HCMv3.PersonnelAdministration;
 public class EmployeeDelegationsAppService : HCMv3AppServiceBase, IEmployeeDelegationsAppService
 {
     private readonly IRepository<EmployeeDelegation> _repository;
+    private readonly IRepository<Employee> _employeeRepository;
     private readonly IAdminTransactionSubmitter _transactionSubmitter;
 
     public EmployeeDelegationsAppService(
         IRepository<EmployeeDelegation> repository,
+        IRepository<Employee> employeeRepository,
         IAdminTransactionSubmitter transactionSubmitter)
     {
         _repository = repository;
+        _employeeRepository = employeeRepository;
         _transactionSubmitter = transactionSubmitter;
     }
 
@@ -48,11 +54,20 @@ public class EmployeeDelegationsAppService : HCMv3AppServiceBase, IEmployeeDeleg
     public async Task<PagedResultDto<EmployeeDelegationDto>> GetAll(GetAllEmployeeDelegationsInput input)
     {
         input.Normalize();
+        var filter = input.Filter?.Trim();
 
         var query = _repository.GetAll()
             .Include(d => d.Employee)
             .Include(d => d.DelegateTo)
-            .WhereIf(input.EmployeeId.HasValue, d => d.EmployeeId == input.EmployeeId.Value);
+            .WhereIf(input.EmployeeId.HasValue, d => d.EmployeeId == input.EmployeeId.Value)
+            .WhereIf(!filter.IsNullOrWhiteSpace(), d =>
+                d.Employee.Code.Contains(filter) ||
+                d.Employee.FullNameEn.Contains(filter) ||
+                d.Employee.FullNameAr.Contains(filter) ||
+                d.DelegateTo.Code.Contains(filter) ||
+                d.DelegateTo.FullNameEn.Contains(filter) ||
+                d.DelegateTo.FullNameAr.Contains(filter) ||
+                d.Comments.Contains(filter));
 
         var totalCount = await query.CountAsync();
 
@@ -71,7 +86,11 @@ public class EmployeeDelegationsAppService : HCMv3AppServiceBase, IEmployeeDeleg
         EmployeeDelegation entity;
         using (CurrentUnitOfWork.DisableFilter(HCMv3DataFilters.ApprovedOnly))
         {
-            entity = await _repository.GetAsync(input.Id);
+            entity = await _repository.GetAll()
+                .Include(d => d.Employee)
+                .Include(d => d.DelegateTo)
+                .FirstOrDefaultAsync(d => d.Id == input.Id)
+                ?? throw new EntityNotFoundException(typeof(EmployeeDelegation), input.Id);
         }
 
         return new GetEmployeeDelegationForEditOutput
@@ -84,7 +103,11 @@ public class EmployeeDelegationsAppService : HCMv3AppServiceBase, IEmployeeDeleg
                 StartDate = entity.StartDate,
                 EndDate = entity.EndDate,
                 Comments = entity.Comments
-            }
+            },
+            EmployeeCode = entity.Employee?.Code,
+            EmployeeFullNameEn = entity.Employee?.FullNameEn,
+            DelegateToCode = entity.DelegateTo?.Code,
+            DelegateToFullNameEn = entity.DelegateTo?.FullNameEn
         };
     }
 
@@ -152,8 +175,54 @@ public class EmployeeDelegationsAppService : HCMv3AppServiceBase, IEmployeeDeleg
         await _repository.DeleteAsync(input.Id);
     }
 
+    /// <summary>Legacy's employee lookups have no criteria: every employee of the tenant is offered.</summary>
+    [HttpPost]
+    public async Task<ListResultDto<SimpleLookupDto>> GetEmployeesForLookup(GetEmployeeDelegationEmployeesInput input)
+    {
+        var filter = input?.Filter?.Trim();
+
+        var items = await _employeeRepository.GetAll()
+            .WhereIf(!filter.IsNullOrWhiteSpace(), e =>
+                e.Code.Contains(filter) ||
+                e.FullNameEn.Contains(filter) ||
+                e.FullNameAr.Contains(filter))
+            .OrderBy(e => e.Code.Length)
+            .ThenBy(e => e.Code)
+            .Select(e => new SimpleLookupDto
+            {
+                Id = e.Id,
+                Code = e.Code,
+                NameEn = e.FullNameEn,
+                NameAr = e.FullNameAr
+            })
+            .ToListAsync();
+
+        return new ListResultDto<SimpleLookupDto>(items);
+    }
+
+    /// <summary>Legacy <c>EmployeeDelegation.PerformValidation</c>, in the same order.</summary>
     private async Task ValidateAsync(EmployeeDelegation entity)
     {
+        if (entity.EmployeeId <= 0)
+        {
+            throw new UserFriendlyException(L("EmployeeCannotBeBlank"));
+        }
+
+        if (entity.DelegateToId <= 0)
+        {
+            throw new UserFriendlyException(L("DelegateToCannotBeBlank"));
+        }
+
+        if (entity.StartDate == default)
+        {
+            throw new UserFriendlyException(L("StartDateCannotBeNull"));
+        }
+
+        if (entity.EndDate == default)
+        {
+            throw new UserFriendlyException(L("EndDateCannotBeNull"));
+        }
+
         if (entity.EndDate < entity.StartDate)
         {
             throw new UserFriendlyException(L("EndDateCannotBeEarlierThanStartDate"));
@@ -164,7 +233,7 @@ public class EmployeeDelegationsAppService : HCMv3AppServiceBase, IEmployeeDeleg
         // is away -- an outage disguised as cover.
         if (entity.DelegateToId == entity.EmployeeId)
         {
-            throw new UserFriendlyException(L("CannotDelegateToYourself"));
+            throw new UserFriendlyException(L("EmployeeCannotDelegateToSelf"));
         }
 
         // The opt-out matters here for the same reason it does in the handler: a delegation awaiting
@@ -183,9 +252,18 @@ public class EmployeeDelegationsAppService : HCMv3AppServiceBase, IEmployeeDeleg
                                    || d.WorkflowStatus == RequestStatus.Open));
             if (overlapping)
             {
-                throw new UserFriendlyException(L("OverlapConflictFound"));
+                throw new UserFriendlyException(L("EmployeeDelegationConflictFound", await GetEmployeeLabelAsync(entity.EmployeeId)));
             }
         }
+    }
+
+    /// <summary>Legacy <c>CodeWithFullNameEn</c>: "code name".</summary>
+    private async Task<string> GetEmployeeLabelAsync(int employeeId)
+    {
+        return await _employeeRepository.GetAll()
+            .Where(e => e.Id == employeeId)
+            .Select(e => e.Code + " " + e.FullNameEn)
+            .FirstOrDefaultAsync();
     }
 
     private static EmployeeDelegationDto ToDto(EmployeeDelegation entity)

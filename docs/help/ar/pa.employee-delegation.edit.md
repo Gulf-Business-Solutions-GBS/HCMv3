@@ -15,6 +15,15 @@ permissions: [Pages.PersonnelAdministration.EmployeeDelegations.Create]
 
 طوال سريان التفويض، يُنسخ الزميل على رسائل الإشعارات التي يتلقاها الموظف. ويمكن توجيه التفويضات للاعتماد، ولا تسري إلا بعد اعتمادها. ولا يجوز للموظف تفويض نفسه، ولا أن تتداخل تفويضات الموظف نفسه.
 
+## Employee {#EmployeeDelegation.EmployeeId}
+<!-- alias: loc:Employee, dom:EmployeeDelegation_EmployeeId -->
+
+**ما هو.** الموظف الذي تُسلَّم مهامه. يُختار من قائمة الموظفين عند فتح السجل من شاشة تفويض الموظف، ويكون ثابتاً عند فتحه من سجل الموظف نفسه.
+
+**مثال.** 1025 - أحمد علي
+
+**القواعد.** إلزامي. يُختار من قائمة الموظفين.
+
 ## DelegateTo {#EmployeeDelegation.DelegateToId}
 <!-- alias: loc:DelegateTo, dom:EmployeeDelegation_DelegateToId -->
 

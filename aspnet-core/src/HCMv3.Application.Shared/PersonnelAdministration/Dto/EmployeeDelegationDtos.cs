@@ -42,11 +42,27 @@ public class CreateOrEditEmployeeDelegationDto
 public class GetEmployeeDelegationForEditOutput
 {
     public CreateOrEditEmployeeDelegationDto EmployeeDelegation { get; set; }
+
+    /// <summary>The employee being covered and the covering colleague, shown in the dialog.</summary>
+    public string EmployeeCode { get; set; }
+    public string EmployeeFullNameEn { get; set; }
+    public string DelegateToCode { get; set; }
+    public string DelegateToFullNameEn { get; set; }
+}
+
+/// <summary>The employees the dialog's Employee and Delegate To lookups offer (legacy: every employee).</summary>
+public class GetEmployeeDelegationEmployeesInput
+{
+    /// <summary>Optional text matched against the employee's code and English and Arabic names.</summary>
+    public string Filter { get; set; }
 }
 
 public class GetAllEmployeeDelegationsInput : PagedAndSortedResultRequestDto, IShouldNormalize
 {
     public int? EmployeeId { get; set; }
+
+    /// <summary>Optional text matched against the codes and names of the employee and the delegate, and the comments.</summary>
+    public string Filter { get; set; }
 
     public void Normalize()
     {
