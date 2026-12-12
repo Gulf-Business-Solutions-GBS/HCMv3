@@ -3,16 +3,46 @@
   "lang": "en",
   "title": "Employee Extended Work Locations — Create / Edit",
   "entity": "HCMv3.PersonnelAdministration.EmployeeExtdWorkLocation",
-  "overviewHtml": "<p>An additional work location the employee may work at for a period, besides the one on their org assignment. The same location cannot be recorded for overlapping periods.</p><p>It is recorded for reference; no calculation or approval step reads it at present.</p>",
+  "overviewHtml": "<p>An additional work location the employee may work at for a period, besides the one on their org assignment. While it is in force, the employee can also clock in and out there with Geo Punch, when their time policy has Allow Punch In (or Out) From External Work Location turned on.</p><p>A new record starts and ends today until you change the dates. The same location cannot be recorded twice for overlapping dates, nor for dates on which it is already the employee's work location in their org assignment.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeExtdWorkLocation.EmployeeId",
+    "dom:EmployeeExtdWorkLocation_EmployeeId": "EmployeeExtdWorkLocation.EmployeeId",
+    "loc:WorkLocation": "EmployeeExtdWorkLocation.WorkLocationId",
+    "dom:EmployeeExtdWorkLocation_WorkLocationId": "EmployeeExtdWorkLocation.WorkLocationId",
     "loc:StartDate": "EmployeeExtdWorkLocation.StartDate",
     "dom:EmployeeExtdWorkLocation_StartDate": "EmployeeExtdWorkLocation.StartDate",
     "loc:EndDate": "EmployeeExtdWorkLocation.EndDate",
-    "dom:EmployeeExtdWorkLocation_EndDate": "EmployeeExtdWorkLocation.EndDate",
-    "loc:WorkLocationId": "EmployeeExtdWorkLocation.WorkLocationId",
-    "dom:EmployeeExtdWorkLocation_WorkLocationId": "EmployeeExtdWorkLocation.WorkLocationId"
+    "dom:EmployeeExtdWorkLocation_EndDate": "EmployeeExtdWorkLocation.EndDate"
   },
   "fields": [
+    {
+      "id": "EmployeeExtdWorkLocation.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeExtdWorkLocations",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeExtdWorkLocation_EmployeeId"
+      ],
+      "rules": "Required. Chosen from the employee list.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee who may also work at the location. Chosen from the list of employees when the record is opened from the Extended Worklocation screen; fixed when it is opened from the employee's own record.</p><p><strong>Example.</strong> 1025 - Ahmad Ali</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeExtdWorkLocation.WorkLocationId",
+      "label": "WorkLocation",
+      "section": "EmployeeExtdWorkLocations",
+      "aliases": [
+        "loc:WorkLocation",
+        "dom:EmployeeExtdWorkLocation_WorkLocationId"
+      ],
+      "rules": "Required. Chosen from Work Location master data.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The additional work location.</p><p><strong>Example.</strong> Warehouse — Shuwaikh</p>",
+      "adminHtml": "<p>Maintained under Organization Management → Work Locations.</p>",
+      "stub": false
+    },
     {
       "id": "EmployeeExtdWorkLocation.StartDate",
       "label": "StartDate",
@@ -21,7 +51,7 @@
         "loc:StartDate",
         "dom:EmployeeExtdWorkLocation_StartDate"
       ],
-      "rules": "Required. Date value.",
+      "rules": "Required. Date value. Its dates cannot overlap another record for the same employee and work location.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The first day this record applies.</p>",
       "adminHtml": "",
@@ -39,20 +69,6 @@
       "when": null,
       "html": "<p><strong>What it is.</strong> The last day this record applies.</p>",
       "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeExtdWorkLocation.WorkLocationId",
-      "label": "WorkLocationId",
-      "section": "EmployeeExtdWorkLocations",
-      "aliases": [
-        "loc:WorkLocationId",
-        "dom:EmployeeExtdWorkLocation_WorkLocationId"
-      ],
-      "rules": "Required. Chosen from Work Location master data.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The additional work location.</p><p><strong>Example.</strong> Warehouse — Shuwaikh</p>",
-      "adminHtml": "<p>Maintained under Organization Management → Work Locations.</p>",
       "stub": false
     }
   ]

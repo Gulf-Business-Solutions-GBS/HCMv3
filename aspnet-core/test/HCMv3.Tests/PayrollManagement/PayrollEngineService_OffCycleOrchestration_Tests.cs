@@ -130,6 +130,79 @@ public class PayrollEngineService_OffCycleOrchestration_Tests
 
     #endregion
 
+    #region << Regular runs: leavers through their last month, never after an End Of Service settlement >>
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Should_Include_A_Leaver_In_The_Area_Wide_Regular_Run_Of_The_Last_Month(bool autorun)
+    {
+        var harness = new Harness { AutorunEnabled = autorun };
+        harness.Employees.Single().Status = EmployeeStatus.Inactive;
+        harness.AddSeparation(Harness.EmployeeId, submission: new DateTime(2024, 5, 1), lastDay: new DateTime(2024, 6, 10));
+
+        await harness.Build().RunAsync(harness.RegularInput());
+
+        harness.Progress.TotalsPublished.First().ShouldBe(1);
+    }
+
+    [Fact]
+    public async Task Should_Not_Include_A_Leaver_In_The_Area_Wide_Regular_Run_After_The_Last_Month()
+    {
+        var harness = new Harness();
+        harness.Employees.Single().Status = EmployeeStatus.Inactive;
+        harness.AddSeparation(Harness.EmployeeId, submission: new DateTime(2024, 4, 1), lastDay: new DateTime(2024, 5, 31));
+
+        await harness.Build().RunAsync(harness.RegularInput());
+
+        harness.Progress.TotalsPublished.First().ShouldBe(0);
+    }
+
+    [Fact]
+    public async Task Should_Exclude_An_Employee_Settled_By_End_Of_Service_From_That_Months_Regular_Run()
+    {
+        var harness = SettledByEndOfService(PayrollOffCycleReasons.EndOfService);
+
+        await harness.Build().RunAsync(harness.RegularInput("E1"));
+
+        harness.Progress.TotalsPublished.First().ShouldBe(0);
+        harness.SalaryRegisters.ShouldNotContain(r => r.PayrollRunType == PayrollRunType.Regular);
+    }
+
+    [Fact]
+    public async Task Should_Not_Exclude_An_Employee_With_Only_An_Advance_Leave_Off_Cycle_From_The_Regular_Run()
+    {
+        var harness = SettledByEndOfService(PayrollOffCycleReasons.AdvanceLeave);
+
+        await harness.Build().RunAsync(harness.RegularInput("E1"));
+
+        harness.Progress.TotalsPublished.First().ShouldBe(1);
+    }
+
+    [Fact]
+    public async Task Should_Not_Exclude_An_Employee_Who_Rejoined_After_The_End_Of_Service_Settlement()
+    {
+        var harness = SettledByEndOfService(PayrollOffCycleReasons.EndOfService);
+        harness.Rejoins.Add(new EmployeeRejoin
+        {
+            Id = 1, EmployeeId = Harness.EmployeeId, RejoinDate = OffCyclePaymentDate.AddDays(5)
+        });
+
+        await harness.Build().RunAsync(harness.RegularInput("E1"));
+
+        harness.Progress.TotalsPublished.First().ShouldBe(1);
+    }
+
+    private static Harness SettledByEndOfService(string reason)
+    {
+        var harness = new Harness();
+        harness.ReasonTypes.Add(new PayrollReasonType { Id = 7, NameEn = reason, NameAr = "R" });
+        harness.AddExistingOffCycleRegister(7, OffCyclePaymentDate);
+        return harness;
+    }
+
+    #endregion
+
     #region << Fix 6: End Of Service autorun candidates need a current separation >>
 
     [Fact]

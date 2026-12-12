@@ -11,12 +11,21 @@ permissions: [Pages.PersonnelAdministration.EmployeeExtdWorkLocations.Create]
 
 ## Overview
 
-An additional work location the employee may work at for a period, besides the one on their org assignment. The same location cannot be recorded for overlapping periods.
+An additional work location the employee may work at for a period, besides the one on their org assignment. While it is in force, the employee can also clock in and out there with Geo Punch, when their time policy has Allow Punch In (or Out) From External Work Location turned on.
 
-It is recorded for reference; no calculation or approval step reads it at present.
+A new record starts and ends today until you change the dates. The same location cannot be recorded twice for overlapping dates, nor for dates on which it is already the employee's work location in their org assignment.
 
-## WorkLocationId {#EmployeeExtdWorkLocation.WorkLocationId}
-<!-- alias: loc:WorkLocationId, dom:EmployeeExtdWorkLocation_WorkLocationId -->
+## Employee {#EmployeeExtdWorkLocation.EmployeeId}
+<!-- alias: loc:Employee, dom:EmployeeExtdWorkLocation_EmployeeId -->
+
+**What it is.** The employee who may also work at the location. Chosen from the list of employees when the record is opened from the Extended Worklocation screen; fixed when it is opened from the employee's own record.
+
+**Example.** 1025 - Ahmad Ali
+
+**Rules.** Required. Chosen from the employee list.
+
+## WorkLocation {#EmployeeExtdWorkLocation.WorkLocationId}
+<!-- alias: loc:WorkLocation, dom:EmployeeExtdWorkLocation_WorkLocationId -->
 
 **What it is.** The additional work location.
 

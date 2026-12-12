@@ -2363,6 +2363,15 @@ export class AppNavigationService {
                         'flaticon-user-ok',
                         '/app/admin/employee-delegations'
                     ),
+                    // Every employee's extended work locations (legacy Masters > Personnel Administration > "Extended
+                    // Worklocation", right after Employee Delegation); also on each employee's Extended Work Locations
+                    // section.
+                    new AppMenuItem(
+                        'EmployeeExtdWorkLocationList',
+                        'Pages.PersonnelAdministration.EmployeeExtdWorkLocations',
+                        'flaticon-map-location',
+                        '/app/admin/employee-extd-work-locations'
+                    ),
                     // Every employee's payroll holds (legacy Personnel Administration > "Employee On-Hold"); also on
                     // each employee's On Holds section.
                     new AppMenuItem(
@@ -2528,6 +2537,14 @@ export class AppNavigationService {
                         'Pages.PersonnelAdministration.EmployeeFunds',
                         'flaticon-coins',
                         '/app/admin/employee-funds'
+                    ),
+                    // Every employee's benefit exceptions (legacy Transactions > Payroll Transaction > "Benefit
+                    // Exception", right after Fund); also on each employee's Benefit Exceptions section.
+                    new AppMenuItem(
+                        'EmployeeBenefitExceptionList',
+                        'Pages.PersonnelAdministration.EmployeeBenefitExceptions',
+                        'flaticon-gift',
+                        '/app/admin/employee-benefit-exceptions'
                     ),
                     // Every employee's dependants (legacy Personnel Administration "Employee Dependant"); also on
                     // each employee's Dependants section. A dependant's exceptions are a grid on the dependant itself,

@@ -11,12 +11,21 @@ permissions: [Pages.PersonnelAdministration.EmployeeExtdWorkLocations.Create]
 
 ## Overview
 
-مكان عمل إضافي يمكن للموظف العمل فيه خلال فترة، إلى جانب مكان العمل في تعيينه التنظيمي. ولا يجوز تسجيل المكان نفسه لفترات متداخلة.
+مكان عمل إضافي يمكن للموظف العمل فيه خلال فترة، إلى جانب مكان العمل في تعيينه التنظيمي. وخلال سريانه يستطيع الموظف تسجيل الحضور والانصراف منه أيضاً عبر البصمة الجغرافية، إذا كان السماح بتسجيل الحضور (أو الانصراف) من مكان عمل خارجي مفعّلاً في سياسة الوقت الخاصة به.
 
-يُسجَّل للرجوع إليه، ولا يقرؤه أي احتساب أو خطوة اعتماد حالياً.
+يبدأ السجل الجديد وينتهي اليوم ما لم تغيّر التواريخ. ولا يجوز تسجيل المكان نفسه مرتين لتواريخ متداخلة، ولا لتواريخ يكون فيها هو مكان عمل الموظف في تعيينه التنظيمي.
 
-## WorkLocationId {#EmployeeExtdWorkLocation.WorkLocationId}
-<!-- alias: loc:WorkLocationId, dom:EmployeeExtdWorkLocation_WorkLocationId -->
+## Employee {#EmployeeExtdWorkLocation.EmployeeId}
+<!-- alias: loc:Employee, dom:EmployeeExtdWorkLocation_EmployeeId -->
+
+**ما هو.** الموظف الذي يمكنه العمل في المكان الإضافي. يُختار من قائمة الموظفين عند فتح السجل من شاشة أماكن العمل الإضافية، ويكون ثابتاً عند فتحه من سجل الموظف نفسه.
+
+**مثال.** 1025 - أحمد علي
+
+**القواعد.** إلزامي. يُختار من قائمة الموظفين.
+
+## WorkLocation {#EmployeeExtdWorkLocation.WorkLocationId}
+<!-- alias: loc:WorkLocation, dom:EmployeeExtdWorkLocation_WorkLocationId -->
 
 **ما هو.** مكان العمل الإضافي.
 

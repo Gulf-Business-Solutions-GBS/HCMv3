@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Abp.Domain.Repositories;
@@ -19,12 +20,15 @@ public class EmployeeSeparationExitService : HCMv3DomainServiceBase, IEmployeeSe
     /// <summary>Legacy reopened a revoked exit's contract to this date.</summary>
     public static readonly DateTime OpenContractEndDate = new DateTime(9999, 12, 31);
 
+    private const string AnnualLeaveCode = "1";
+
     private readonly IRepository<EmployeeSeparation> _separationRepository;
     private readonly IRepository<Employee> _employeeRepository;
     private readonly IRepository<EmployeeRejoin> _rejoinRepository;
     private readonly IRepository<EmployeeFnFPayment> _fnfPaymentRepository;
     private readonly IRepository<EmployeeContract> _contractRepository;
     private readonly IRepository<TimeRegister> _timeRegisterRepository;
+    private readonly IRepository<EmployeeAbsenceQuota> _absenceQuotaRepository;
     private readonly IRepository<User, long> _userRepository;
     private readonly ISysSettingsAccessor _sysSettingsAccessor;
     private readonly IPayrollRetroTrigger _retroTrigger;
@@ -37,6 +41,7 @@ public class EmployeeSeparationExitService : HCMv3DomainServiceBase, IEmployeeSe
         IRepository<EmployeeFnFPayment> fnfPaymentRepository,
         IRepository<EmployeeContract> contractRepository,
         IRepository<TimeRegister> timeRegisterRepository,
+        IRepository<EmployeeAbsenceQuota> absenceQuotaRepository,
         IRepository<User, long> userRepository,
         ISysSettingsAccessor sysSettingsAccessor,
         IPayrollRetroTrigger retroTrigger,
@@ -48,6 +53,7 @@ public class EmployeeSeparationExitService : HCMv3DomainServiceBase, IEmployeeSe
         _fnfPaymentRepository = fnfPaymentRepository;
         _contractRepository = contractRepository;
         _timeRegisterRepository = timeRegisterRepository;
+        _absenceQuotaRepository = absenceQuotaRepository;
         _userRepository = userRepository;
         _sysSettingsAccessor = sysSettingsAccessor;
         _retroTrigger = retroTrigger;
@@ -154,6 +160,7 @@ public class EmployeeSeparationExitService : HCMv3DomainServiceBase, IEmployeeSe
         var laterDays = await _timeRegisterRepository.GetAll()
             .Where(r => r.EmployeeId == separation.EmployeeId && r.DayDate > lastDay)
             .ToListAsync();
+        await RemoveAnnualLeaveAccrualAsync(separation.EmployeeId, laterDays);
         foreach (var day in laterDays)
         {
             await _timeRegisterRepository.DeleteAsync(day);
@@ -161,6 +168,38 @@ public class EmployeeSeparationExitService : HCMv3DomainServiceBase, IEmployeeSe
 
         // Legacy SetRetroDate(Session, GetType(), Employee, LastDayInService): payroll recalculates from that day.
         _retroTrigger.SetRetroDate(typeof(EmployeeSeparation), separation.EmployeeId, lastDay, separation.Id);
+    }
+
+    /// <summary>
+    /// Legacy <c>TimeRegister.OnDeleting</c>: a deleted day gives back the annual leave it had accrued. Without
+    /// this a leaver evaluated beyond the last day in service keeps leave never earned, and the Full &amp; Final
+    /// offers it for payment.
+    /// </summary>
+    private async Task RemoveAnnualLeaveAccrualAsync(int employeeId, List<TimeRegister> deletedDays)
+    {
+        var accruedDays = deletedDays.Where(d => d.AnnualLeaveAccrualPerDay != 0).ToList();
+        if (accruedDays.Count == 0)
+        {
+            return;
+        }
+
+        var quotas = await _absenceQuotaRepository.GetAll()
+            .Where(q => q.EmployeeId == employeeId && q.AbsenceType.Code == AnnualLeaveCode)
+            .OrderBy(q => q.Id)
+            .ToListAsync();
+
+        // Each day belongs to the first quota whose entitlement covers it.
+        foreach (var quotaDays in accruedDays
+                     .GroupBy(d => quotas.FirstOrDefault(q => q.EntitlementFrom <= d.DayDate && q.EntitlementTo >= d.DayDate))
+                     .Where(g => g.Key != null))
+        {
+            var quota = quotaDays.Key;
+            var previousAccrued = quota.QuotaAccrued;
+
+            quota.QuotaAccrued = Math.Round(previousAccrued - quotaDays.Sum(d => d.AnnualLeaveAccrualPerDay), 6);
+            quota.ActualQuotaAccrued += quota.QuotaAccrued - previousAccrued;
+            await _absenceQuotaRepository.UpdateAsync(quota);
+        }
     }
 
     /// <inheritdoc/>

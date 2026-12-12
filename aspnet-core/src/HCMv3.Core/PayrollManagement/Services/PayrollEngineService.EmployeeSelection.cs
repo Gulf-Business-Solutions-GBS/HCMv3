@@ -23,10 +23,62 @@ public partial class PayrollEngineService
         DateTime payInDate,
         PayrollEngineSettings settings)
     {
+        var employees = await SelectEmployeesAsync(input, payInDate, settings);
+
+        return ExcludeProcessedEndOfService(input, employees, payInDate);
+    }
+
+    /// <summary>
+    /// A simulation's employees: the plain legacy list. Legacy <c>SimulationPayrollHelper</c> lines 440-450 then
+    /// narrows a REGULAR simulation as a live run is narrowed: active or still in service this month, and not
+    /// already settled by End Of Service.
+    /// </summary>
+    private async Task<List<Employee>> GetSimulationEmployeeListAsync(PayrollEngineRunInput input, DateTime payInDate)
+    {
+        var employees = await GetEmployeeListLegacyAsync(
+            input.PayrollAreaName,
+            input.EmployeeCodes,
+            payInDate,
+            filterNamedEmployeesByStatus: input.PayrollRunType == PayrollRunType.Regular);
+
+        return ExcludeProcessedEndOfService(input, employees, payInDate);
+    }
+
+    /// <summary>
+    /// Legacy <c>CreateSalaryRegister</c> (LHRMS c195da547): a REGULAR run leaves out everyone already settled by
+    /// an End Of Service off-cycle this month, otherwise the final month would be paid twice.
+    /// </summary>
+    private List<Employee> ExcludeProcessedEndOfService(
+        PayrollEngineRunInput input,
+        List<Employee> employees,
+        DateTime payInDate)
+    {
+        if (input.PayrollRunType != PayrollRunType.Regular || employees.Count == 0)
+        {
+            return employees;
+        }
+
+        var settledIds = PayrollSeparationRules.GetEmployeeIdsWithProcessedEndOfService(
+            _salaryRegisterRepository,
+            _payrollReasonTypeRepository,
+            EmployeeRejoinRepository,
+            employees.Select(e => e.Id).ToList(),
+            payInDate);
+
+        return settledIds.Count == 0
+            ? employees
+            : employees.Where(e => !settledIds.Contains(e.Id)).ToList();
+    }
+
+    private async Task<List<Employee>> SelectEmployeesAsync(
+        PayrollEngineRunInput input,
+        DateTime payInDate,
+        PayrollEngineSettings settings)
+    {
         if (!settings.EnableTimeEngineAutorun)
         {
             // A LIVE run: legacy Program.GetEmployeeList (lines 5456-5464) filters named employees to the
-            // active or still-separating ones. The simulation call site passes false -- see that method.
+            // active or still-separating ones. See GetSimulationEmployeeListAsync for a simulation.
             return await GetEmployeeListLegacyAsync(
                 input.PayrollAreaName, input.EmployeeCodes, payInDate, filterNamedEmployeesByStatus: true);
         }
@@ -49,7 +101,7 @@ public partial class PayrollEngineService
     /// date-window filters (lines 5456-5464). On a LIVE run it keeps a status filter: the employee must be
     /// <c>Active</c> OR have a non-revoked separation whose <c>LastDayInService</c> falls on or after the 1st of
     /// the pay-in month (<c>payrollMonthStart</c>, line 5439) -- so an employee leaving this month can still be
-    /// run by name, but one who left earlier cannot. A SIMULATION run (<c>SimulationPayrollHelper.GetEmployeeList</c>
+    /// run by name, but one who left earlier cannot. An OFF-CYCLE simulation (<c>SimulationPayrollHelper.GetEmployeeList</c>
     /// lines 4500-4505) has NO such filter on the named branch; <paramref name="filterNamedEmployeesByStatus"/>
     /// selects which.</description></item>
     /// <item><description>The no-code branch orders by <c>Employee.Code</c> (line 5359), while the autorun
@@ -88,13 +140,13 @@ public partial class PayrollEngineService
             return Task.FromResult(named.Distinct().ToList());
         }
 
-        return GetActiveEmployeesInPayrollAreaAsync(payrollAreaName, dayDate, orderByCode: true);
+        return GetEmployeesInServiceInPayrollAreaAsync(payrollAreaName, dayDate, orderByCode: true);
     }
 
     /// <summary>Legacy lines 428-450 (autorun + Regular).</summary>
     private async Task<List<Employee>> GetRegularAutorunEmployeeListAsync(PayrollEngineRunInput input, DateTime payInDate)
     {
-        var employees = await GetActiveEmployeesInPayrollAreaAsync(input.PayrollAreaName, payInDate, orderByCode: false);
+        var employees = await GetEmployeesInServiceInPayrollAreaAsync(input.PayrollAreaName, payInDate, orderByCode: false);
 
         if (!string.IsNullOrWhiteSpace(input.EmployeeCodes))
         {
@@ -210,37 +262,8 @@ public partial class PayrollEngineService
     /// </summary>
     private HashSet<int> GetEmployeeIdsWithCurrentSeparation(List<int> employeeIds)
     {
-        if (employeeIds.Count == 0)
-        {
-            return new HashSet<int>();
-        }
-
-        var separations = _employeeSeparationRepository.GetAll()
-            .Where(r => employeeIds.Contains(r.EmployeeId) && r.RevokeDate == null)
-            .Select(r => new { r.EmployeeId, r.SubmissionDate })
-            .ToList();
-
-        if (separations.Count == 0)
-        {
-            return new HashSet<int>();
-        }
-
-        var separatedIds = separations.Select(r => r.EmployeeId).Distinct().ToList();
-
-        var latestRejoinByEmployee = EmployeeRejoinRepository == null
-            ? new Dictionary<int, DateTime>()
-            : EmployeeRejoinRepository.GetAll()
-                .Where(r => separatedIds.Contains(r.EmployeeId))
-                .Select(r => new { r.EmployeeId, r.RejoinDate })
-                .ToList()
-                .GroupBy(r => r.EmployeeId)
-                .ToDictionary(g => g.Key, g => g.Max(r => r.RejoinDate));
-
-        // Legacy lines 754-757.
-        return new HashSet<int>(separations
-            .Where(r => !latestRejoinByEmployee.TryGetValue(r.EmployeeId, out var rejoinDate)
-                        || rejoinDate <= r.SubmissionDate)
-            .Select(r => r.EmployeeId));
+        return PayrollSeparationRules.GetEmployeeIdsWithCurrentSeparation(
+            _employeeSeparationRepository, EmployeeRejoinRepository, employeeIds);
     }
 
     /// <summary>
@@ -271,8 +294,11 @@ public partial class PayrollEngineService
     /// selection, routed through <see cref="IEmployeePayrollAreaResolver"/> because this port's
     /// <see cref="EmployeeOrgAssignment"/> carries no <c>PayrollAreaId</c> FK -- see that interface for the
     /// substitute lookup and its two documented deltas.
+    ///
+    /// <para>Active employees, plus inactive ones whose last day in service falls in this month or later
+    /// (LHRMS 62bf08847): a leaver's final month is still paid by the area-wide run.</para>
     /// </summary>
-    private async Task<List<Employee>> GetActiveEmployeesInPayrollAreaAsync(string payrollAreaName, DateTime asOnDate, bool orderByCode)
+    private async Task<List<Employee>> GetEmployeesInServiceInPayrollAreaAsync(string payrollAreaName, DateTime asOnDate, bool orderByCode)
     {
         var employeeIds = await _payrollAreaResolver.GetEmployeeIdsInPayrollAreaAsync(payrollAreaName, asOnDate);
         if (!employeeIds.Any())
@@ -280,8 +306,13 @@ public partial class PayrollEngineService
             return new List<Employee>();
         }
 
+        var leaverIds = PayrollSeparationRules
+            .GetEmployeeIdsInServiceDuring(_employeeSeparationRepository, employeeIds, asOnDate)
+            .ToList();
+
         var query = _employeeRepository.GetAll()
-            .Where(r => employeeIds.Contains(r.Id) && r.Status == EmployeeStatus.Active);
+            .Where(r => employeeIds.Contains(r.Id)
+                        && (r.Status == EmployeeStatus.Active || leaverIds.Contains(r.Id)));
 
         return orderByCode
             ? query.OrderBy(r => r.Code).ToList()
@@ -377,7 +408,7 @@ public partial class PayrollEngineService
         }
 
         // Legacy lines 1515-1517: the org assignment covering payInDate that carries a payroll area. This port
-        // reads the payroll area through IEmployeePayrollAreaResolver (see GetActiveEmployeesInPayrollAreaAsync).
+        // reads the payroll area through IEmployeePayrollAreaResolver (see GetEmployeesInServiceInPayrollAreaAsync).
         var payrollArea = await _payrollAreaResolver.GetEmployeePayrollAreaAsync(employee.Id, payInDate);
 
         // Legacy lines 1519-1522.

@@ -36,6 +36,7 @@ public class PayrollRunCandidateSelector_Tests
     private readonly List<EmployeeAbsAdjustment> _adjustments = new();
     private readonly List<EmployeeFnFPayment> _fnfPayments = new();
     private readonly List<EmployeeSeparation> _separations = new();
+    private readonly List<EmployeeRejoin> _rejoins = new();
     private readonly List<int> _employeeIdsInArea = new();
 
     private readonly AbsenceType _paidLeave = new() { Id = 1, Code = "1", IsPaid = true, QuotaType = QuotaType.AnnualLeave };
@@ -64,7 +65,10 @@ public class PayrollRunCandidateSelector_Tests
             Repo(_adjustments),
             Repo(_fnfPayments),
             Repo(_separations),
-            resolver);
+            resolver)
+        {
+            EmployeeRejoinRepository = Repo(_rejoins)
+        };
     }
 
     private Employee AddEmployee(int id, EmployeeStatus status = EmployeeStatus.Active, DateTime? joiningDate = null, bool inArea = true)
@@ -248,6 +252,54 @@ public class PayrollRunCandidateSelector_Tests
 
         result.Single(c => c.EmployeeId == 1).IsProcessed.ShouldBeTrue();
         result.Single(c => c.EmployeeId == 2).IsProcessed.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task Should_Not_List_A_Rejoined_Employee_For_End_Of_Service()
+    {
+        AddEmployee(1, EmployeeStatus.Inactive);
+        AddFnF(1, new DateTime(2026, 10, 10));
+        _separations.Add(new EmployeeSeparation { Id = 1, EmployeeId = 1, SubmissionDate = new DateTime(2025, 1, 1) });
+        _rejoins.Add(new EmployeeRejoin { Id = 1, EmployeeId = 1, RejoinDate = new DateTime(2025, 6, 1) });
+
+        var result = await Run(PayrollRunType.OffCycle, PayrollOffCycleReasons.EndOfService);
+
+        result.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task Should_List_A_Leaver_For_A_Regular_Run_Only_Through_The_Last_Month_In_Service()
+    {
+        AddEmployee(1, EmployeeStatus.Inactive);
+        AddEmployee(2, EmployeeStatus.Inactive);
+        AddEmployee(3, EmployeeStatus.Inactive);
+        _separations.Add(new EmployeeSeparation { Id = 1, EmployeeId = 1, LastDayInService = new DateTime(2026, 9, 1) });
+        _separations.Add(new EmployeeSeparation { Id = 2, EmployeeId = 2, LastDayInService = new DateTime(2026, 8, 31) });
+        _separations.Add(new EmployeeSeparation
+        {
+            Id = 3, EmployeeId = 3, LastDayInService = new DateTime(2026, 9, 10), RevokeDate = new DateTime(2026, 9, 5)
+        });
+        AddRegister(1, PayrollRunType.Regular, September);
+
+        var result = await Run(PayrollRunType.Regular);
+
+        result.Select(c => c.EmployeeId).ShouldBe(new[] { 1 });
+        result.Single().IsProcessed.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task Should_Not_List_An_Employee_Settled_By_End_Of_Service_For_That_Months_Regular_Run()
+    {
+        AddEmployee(1, EmployeeStatus.Inactive);
+        AddEmployee(2);
+        _separations.Add(new EmployeeSeparation { Id = 1, EmployeeId = 1, LastDayInService = new DateTime(2026, 9, 10) });
+        AddRegister(1, PayrollRunType.OffCycle, September, reasonTypeId: 11);
+        AddRegister(2, PayrollRunType.OffCycle, September, reasonTypeId: 12);
+
+        var result = await Run(PayrollRunType.Regular);
+
+        // Only End Of Service settles the month; an Advance Leave payslip does not.
+        result.Select(c => c.EmployeeId).ShouldBe(new[] { 2 });
     }
 
     [Fact]

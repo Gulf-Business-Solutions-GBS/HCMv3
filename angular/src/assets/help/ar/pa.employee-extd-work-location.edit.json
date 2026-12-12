@@ -3,16 +3,46 @@
   "lang": "ar",
   "title": "أماكن العمل الإضافية للموظف — إنشاء / تحرير",
   "entity": "HCMv3.PersonnelAdministration.EmployeeExtdWorkLocation",
-  "overviewHtml": "<p>مكان عمل إضافي يمكن للموظف العمل فيه خلال فترة، إلى جانب مكان العمل في تعيينه التنظيمي. ولا يجوز تسجيل المكان نفسه لفترات متداخلة.</p><p>يُسجَّل للرجوع إليه، ولا يقرؤه أي احتساب أو خطوة اعتماد حالياً.</p>",
+  "overviewHtml": "<p>مكان عمل إضافي يمكن للموظف العمل فيه خلال فترة، إلى جانب مكان العمل في تعيينه التنظيمي. وخلال سريانه يستطيع الموظف تسجيل الحضور والانصراف منه أيضاً عبر البصمة الجغرافية، إذا كان السماح بتسجيل الحضور (أو الانصراف) من مكان عمل خارجي مفعّلاً في سياسة الوقت الخاصة به.</p><p>يبدأ السجل الجديد وينتهي اليوم ما لم تغيّر التواريخ. ولا يجوز تسجيل المكان نفسه مرتين لتواريخ متداخلة، ولا لتواريخ يكون فيها هو مكان عمل الموظف في تعيينه التنظيمي.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeExtdWorkLocation.EmployeeId",
+    "dom:EmployeeExtdWorkLocation_EmployeeId": "EmployeeExtdWorkLocation.EmployeeId",
+    "loc:WorkLocation": "EmployeeExtdWorkLocation.WorkLocationId",
+    "dom:EmployeeExtdWorkLocation_WorkLocationId": "EmployeeExtdWorkLocation.WorkLocationId",
     "loc:StartDate": "EmployeeExtdWorkLocation.StartDate",
     "dom:EmployeeExtdWorkLocation_StartDate": "EmployeeExtdWorkLocation.StartDate",
     "loc:EndDate": "EmployeeExtdWorkLocation.EndDate",
-    "dom:EmployeeExtdWorkLocation_EndDate": "EmployeeExtdWorkLocation.EndDate",
-    "loc:WorkLocationId": "EmployeeExtdWorkLocation.WorkLocationId",
-    "dom:EmployeeExtdWorkLocation_WorkLocationId": "EmployeeExtdWorkLocation.WorkLocationId"
+    "dom:EmployeeExtdWorkLocation_EndDate": "EmployeeExtdWorkLocation.EndDate"
   },
   "fields": [
+    {
+      "id": "EmployeeExtdWorkLocation.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeExtdWorkLocations",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeExtdWorkLocation_EmployeeId"
+      ],
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يمكنه العمل في المكان الإضافي. يُختار من قائمة الموظفين عند فتح السجل من شاشة أماكن العمل الإضافية، ويكون ثابتاً عند فتحه من سجل الموظف نفسه.</p><p><strong>مثال.</strong> 1025 - أحمد علي</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeExtdWorkLocation.WorkLocationId",
+      "label": "WorkLocation",
+      "section": "EmployeeExtdWorkLocations",
+      "aliases": [
+        "loc:WorkLocation",
+        "dom:EmployeeExtdWorkLocation_WorkLocationId"
+      ],
+      "rules": "إلزامي. يُختار من قائمة أماكن العمل.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> مكان العمل الإضافي.</p><p><strong>مثال.</strong> المستودع — الشويخ</p>",
+      "adminHtml": "<p>يُدار من إدارة الهيكل التنظيمي ← أماكن العمل.</p>",
+      "stub": false
+    },
     {
       "id": "EmployeeExtdWorkLocation.StartDate",
       "label": "StartDate",
@@ -21,7 +51,7 @@
         "loc:StartDate",
         "dom:EmployeeExtdWorkLocation_StartDate"
       ],
-      "rules": "إلزامي. تاريخ.",
+      "rules": "إلزامي. تاريخ. لا يجوز أن تتداخل فترته مع سجل آخر للموظف نفسه ومكان العمل نفسه.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> أول يوم يسري فيه هذا السجل.</p>",
       "adminHtml": "",
@@ -39,20 +69,6 @@
       "when": null,
       "html": "<p><strong>ما هو.</strong> آخر يوم يسري فيه هذا السجل.</p>",
       "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeExtdWorkLocation.WorkLocationId",
-      "label": "WorkLocationId",
-      "section": "EmployeeExtdWorkLocations",
-      "aliases": [
-        "loc:WorkLocationId",
-        "dom:EmployeeExtdWorkLocation_WorkLocationId"
-      ],
-      "rules": "إلزامي. يُختار من قائمة أماكن العمل.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> مكان العمل الإضافي.</p><p><strong>مثال.</strong> المستودع — الشويخ</p>",
-      "adminHtml": "<p>يُدار من إدارة الهيكل التنظيمي ← أماكن العمل.</p>",
       "stub": false
     }
   ]

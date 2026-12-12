@@ -42,11 +42,25 @@ public class CreateOrEditEmployeeBenefitExceptionDto
 public class GetEmployeeBenefitExceptionForEditOutput
 {
     public CreateOrEditEmployeeBenefitExceptionDto EmployeeBenefitException { get; set; }
+
+    /// <summary>The employee the exception belongs to, shown in the dialog.</summary>
+    public string EmployeeCode { get; set; }
+    public string EmployeeFullNameEn { get; set; }
+}
+
+/// <summary>The employees the dialog's Employee lookup offers (legacy: every employee).</summary>
+public class GetEmployeeBenefitExceptionEmployeesInput
+{
+    /// <summary>Optional text matched against the employee's code and English and Arabic names.</summary>
+    public string Filter { get; set; }
 }
 
 public class GetAllEmployeeBenefitExceptionsInput : PagedAndSortedResultRequestDto, IShouldNormalize
 {
     public int? EmployeeId { get; set; }
+
+    /// <summary>Optional text matched against the employee's code and names, and the comments.</summary>
+    public string Filter { get; set; }
 
     public void Normalize()
     {

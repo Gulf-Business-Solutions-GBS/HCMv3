@@ -181,7 +181,7 @@ function serviceBehaviour(entityName, serviceOverride) {
         // each of the two names must be unique on its own.
         uniqueName: /L\("NameAlreadyInUse"\)/.test(text),
         endAfterStart: /L\("EndDateCannotBeEarlierThanStartDate"\)/.test(text),
-        noOverlap: queryScope(text, /L\("(OverlapConflictFound|EmployeeDelegationConflictFound)"/),
+        noOverlap: queryScope(text, /L\("(OverlapConflictFound|EmployeeDelegationConflictFound|EmployeeExtdWorkLocationOverlapFound)"/),
         uniqueStart: queryScope(text, /L\("StartDateAlreadyExists"/),
         // Effective-dated history: each record ends the day before the next one starts.
         chained: /InfiniteEndDate/.test(text) ? queryScope(text, /\.StartDate\.AddDays\(-1\)/) : null,

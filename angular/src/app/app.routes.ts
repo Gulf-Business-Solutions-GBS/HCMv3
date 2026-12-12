@@ -3133,6 +3133,22 @@ export const appRoutes: Routes = [
                         data: { permission: 'Pages.PersonnelAdministration.EmployeeDelegations' },
                     },
                     {
+                        path: 'employee-extd-work-locations',
+                        loadComponent: () =>
+                            import(
+                                './admin/personnel-administration/employee-extd-work-locations-list/employee-extd-work-locations-list.component'
+                            ).then((m) => m.EmployeeExtdWorkLocationsListComponent),
+                        data: { permission: 'Pages.PersonnelAdministration.EmployeeExtdWorkLocations' },
+                    },
+                    {
+                        path: 'employee-benefit-exceptions',
+                        loadComponent: () =>
+                            import(
+                                './admin/personnel-administration/employee-benefit-exceptions-list/employee-benefit-exceptions-list.component'
+                            ).then((m) => m.EmployeeBenefitExceptionsListComponent),
+                        data: { permission: 'Pages.PersonnelAdministration.EmployeeBenefitExceptions' },
+                    },
+                    {
                         path: 'employee-on-holds',
                         loadComponent: () =>
                             import(

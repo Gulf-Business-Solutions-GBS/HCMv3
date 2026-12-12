@@ -380,7 +380,7 @@ public partial class PayrollEngineService : HCMv3DomainServiceBase, IPayrollEngi
             // Legacy SimulationPayrollHelper.CreateSimulationSalaryRegister line 440: a simulation always picks
             // its employees with the plain GetEmployeeList -- the clone never got the autorun selection branches.
             var employees = IsSimulationRun(input)
-                ? await GetEmployeeListLegacyAsync(input.PayrollAreaName, input.EmployeeCodes, payInDate)
+                ? await GetSimulationEmployeeListAsync(input, payInDate)
                 : await GetEmployeeListAsync(input, payInDate, settings);
 
             // Legacy line 547: payInDate is normalised to its month end before the loop.

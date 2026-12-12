@@ -15,6 +15,17 @@ permissions: [Pages.PersonnelAdministration.EmployeeBenefitExceptions.Create]
 
 في تعويض المصاريف الصحية، يحل المبلغ محل حصة الموظف من استحقاق مجموعته الفرعية. وفي التذاكر، يستخدم محرك الوقت المبلغ عند احتساب تراكم تذكرة الموظف نفسه؛ ويعني المبلغ صفر عدم الاستحقاق.
 
+يبدأ الاستثناء الجديد من اليوم وبلا نهاية (31/12/9999) ما لم تغيّر التواريخ. ولا يجوز أن يغطي استثناءان للموظف نفسه والميزة نفسها التواريخ ذاتها، بينما يجوز ذلك بين استثناء تذكرة واستثناء مصاريف صحية.
+
+## Employee {#EmployeeBenefitException.EmployeeId}
+<!-- alias: loc:Employee, dom:EmployeeBenefitException_EmployeeId -->
+
+**ما هو.** الموظف الذي يُستبدل استحقاقه. يُختار من قائمة الموظفين عند فتح السجل من شاشة استثناء المزايا، ويكون ثابتاً عند فتحه من سجل الموظف نفسه.
+
+**مثال.** 1025 - أحمد علي
+
+**القواعد.** إلزامي. يُختار من قائمة الموظفين.
+
 ## ExceptionBenefitType {#EmployeeBenefitException.ExceptionBenefitType}
 <!-- alias: loc:ExceptionBenefitType, dom:EmployeeBenefitException_ExceptionBenefitType -->
 

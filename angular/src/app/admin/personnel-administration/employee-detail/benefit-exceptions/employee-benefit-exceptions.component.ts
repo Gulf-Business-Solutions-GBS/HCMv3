@@ -3,6 +3,7 @@ import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     EmployeeBenefitExceptionDto,
     EmployeeBenefitExceptionsServiceProxy,
+    ExceptionBenefitType,
     GetAllEmployeeBenefitExceptionsInput,
 } from '@shared/service-proxies/service-proxies';
 import { LazyLoadEvent, MenuItem } from 'primeng/api';
@@ -52,6 +53,11 @@ export class EmployeeBenefitExceptionsComponent extends AppComponentBase {
         });
     }
 
+    /** The localization key of the benefit the record overrides. */
+    benefitTypeKey(record: EmployeeBenefitExceptionDto): string {
+        return ExceptionBenefitType[record.exceptionBenefitType];
+    }
+
     getRecords(event?: LazyLoadEvent): void {
         if (!this.employeeId()) {
             return;
@@ -68,6 +74,7 @@ export class EmployeeBenefitExceptionsComponent extends AppComponentBase {
             .getAll(
                 new GetAllEmployeeBenefitExceptionsInput({
                     employeeId: this.employeeId(),
+                    filter: undefined,
                     sorting: this.primengTableHelper.getSorting(this.dataTable()),
                     maxResultCount: this.primengTableHelper.getMaxResultCount(this.paginator(), event),
                     skipCount: this.primengTableHelper.getSkipCount(this.paginator(), event),

@@ -1029,6 +1029,9 @@
     "EmployeeBasicPay_EmployeeActionId": [
       "pa.employee-basic-pay.edit"
     ],
+    "EmployeeBenefitException_EmployeeId": [
+      "pa.employee-benefit-exception.edit"
+    ],
     "EmployeeBenefitException_StartDate": [
       "pa.employee-benefit-exception.edit"
     ],
@@ -1259,6 +1262,9 @@
     ],
     "EmployeeEducation_YearOfPassing": [
       "pa.employee-education.edit"
+    ],
+    "EmployeeExtdWorkLocation_EmployeeId": [
+      "pa.employee-extd-work-location.edit"
     ],
     "EmployeeExtdWorkLocation_StartDate": [
       "pa.employee-extd-work-location.edit"

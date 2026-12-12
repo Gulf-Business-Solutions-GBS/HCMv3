@@ -7896,6 +7896,11 @@
     <text name="EmployeeFnFPaymentList">End of Service</text>
     <text name="EmployeeRejoinList">Employee Rejoin</text>
     <text name="EmployeeVisaInfoList">Visa Info</text>
+    <text name="EmployeeBenefitExceptionList">Benefit Exception</text>
+    <text name="EmployeeBenefitExceptionOverlapFound">Employee Benefit Exception information can't be overlapped. Employee: {0}, Exception Benefit Type: {1}, Start Date: {2}, End Date: {3}</text>
+    <text name="EmployeeExtdWorkLocationList">Extended Worklocation</text>
+    <text name="EmployeeExtdWorkLocationOverlapFound">Record already exists. Please check StartDate or EndDate should not overlap. Employee: {0}, Work Location: {1}, Start Date: {2}, End Date: {3}</text>
+    <text name="DefaultWorkLocationExistsInOrgAssignment">Default Worklocation already exists in OrgAssignment. Please check StartDate or EndDate should not overlap. Employee: {0}, Work Location: {1}, Start Date: {2}, End Date: {3}</text>
     <text name="EmployeeDelegationList">Employee Delegation</text>
     <text name="DelegateToCannotBeBlank">Delegate To cannot be blank.</text>
     <text name="EmployeeCannotDelegateToSelf">An employee cannot delegate to themselves.</text>

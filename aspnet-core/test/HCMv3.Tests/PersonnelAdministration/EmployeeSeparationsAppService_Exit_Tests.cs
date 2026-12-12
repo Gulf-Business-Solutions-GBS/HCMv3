@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Abp.Application.Services.Dto;
 using Abp.UI;
 using HCMv3.GeneralMasterInfo;
+using HCMv3.PayrollManagement;
 using HCMv3.PersonnelAdministration;
 using HCMv3.PersonnelAdministration.Dto;
 using HCMv3.PersonnelAdministration.Services;
@@ -315,6 +316,53 @@ public class EmployeeSeparationsAppService_Exit_Tests : AppTestBase
                 .Select(r => r.DayDate)
                 .ToList();
             days.ShouldBe(new[] { new DateTime(2023, 3, 30), new DateTime(2023, 3, 31) }, ignoreOrder: true);
+        });
+    }
+
+    [Fact]
+    public async Task Should_Take_Back_The_Annual_Leave_Accrued_After_The_Last_Day_In_Service()
+    {
+        // Arrange
+        var employee = CreateEmployee("EX16");
+        var reason = CreateReason("EXR16");
+        UsingDbContext(context =>
+        {
+            var annualLeave = context.Set<AbsenceType>().FirstOrDefault(t => t.TenantId == TenantId && t.Code == "1")
+                              ?? context.Set<AbsenceType>().Add(new AbsenceType
+                              {
+                                  TenantId = TenantId, Code = "1", NameEn = "Annual Leave", NameAr = "إجازة", IsActive = true
+                              }).Entity;
+            context.SaveChanges();
+
+            context.Set<EmployeeAbsenceQuota>().Add(new EmployeeAbsenceQuota
+            {
+                TenantId = TenantId,
+                EmployeeId = employee.Id,
+                AbsenceTypeId = annualLeave.Id,
+                EntitlementFrom = new DateTime(2020, 1, 1),
+                EntitlementTo = new DateTime(9999, 12, 31),
+                QuotaAccrued = 10,
+                ActualQuotaAccrued = 10
+            });
+
+            foreach (var day in new[] { new DateTime(2023, 3, 31), new DateTime(2023, 4, 1), new DateTime(2023, 4, 2) })
+            {
+                context.Set<TimeRegister>().Add(new TimeRegister
+                {
+                    TenantId = TenantId, EmployeeId = employee.Id, DayDate = day, AnnualLeaveAccrualPerDay = 0.08
+                });
+            }
+        });
+
+        // Act
+        await _appService.CreateOrEdit(NewExit(employee.Id, reason.Id, new DateTime(2023, 1, 1), new DateTime(2023, 3, 31)));
+
+        // Assert: only the two days after the last day in service are given back.
+        UsingDbContext(context =>
+        {
+            var quota = context.Set<EmployeeAbsenceQuota>().Single(q => q.EmployeeId == employee.Id);
+            quota.QuotaAccrued.ShouldBe(9.84, 0.000001);
+            quota.ActualQuotaAccrued.ShouldBe(9.84, 0.000001);
         });
     }
 

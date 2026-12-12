@@ -85,6 +85,11 @@ public class PayrollRunCandidateSelector : HCMv3DomainServiceBase, IPayrollRunCa
         _payrollAreaResolver = payrollAreaResolver;
     }
 
+    /// <summary>
+    /// Rejoin records. Property-injected, as on <see cref="PayrollEngineService"/>; when not set, no rejoin is seen.
+    /// </summary>
+    public IRepository<EmployeeRejoin> EmployeeRejoinRepository { get; set; }
+
     public async Task<List<PayrollRunCandidate>> GetCandidatesAsync(
         string payrollAreaName,
         PayrollRunType payrollRunType,
@@ -128,10 +133,19 @@ public class PayrollRunCandidateSelector : HCMv3DomainServiceBase, IPayrollRunCa
 
         if (payrollRunType == PayrollRunType.Regular)
         {
-            // Legacy lines 871-885: every active employee; processed = a regular register for this very period.
+            // Every active employee, plus leavers through their last month in service, less those an End Of Service
+            // run already settled this month (LHRMS 62bf08847, c195da547) -- the same rules the engine applies.
             eligible = new HashSet<int>(activeIds);
+            eligible.UnionWith(PayrollSeparationRules.GetEmployeeIdsInServiceDuring(
+                _employeeSeparationRepository, inactiveIds, payrollDate));
+            eligible.ExceptWith(PayrollSeparationRules.GetEmployeeIdsWithProcessedEndOfService(
+                _salaryRegisterRepository, _payrollReasonTypeRepository, EmployeeRejoinRepository,
+                eligible.ToList(), payrollDate));
+
+            // Processed = a regular register for this very period.
+            var eligibleIds = eligible.ToList();
             processed = new HashSet<int>(_salaryRegisterRepository.GetAll()
-                .Where(sr => activeIds.Contains(sr.EmployeeId)
+                .Where(sr => eligibleIds.Contains(sr.EmployeeId)
                              && sr.PayrollRunType == PayrollRunType.Regular
                              && sr.ForPeriod == sr.InPeriod
                              && sr.ForPeriod == payrollDate)
@@ -182,7 +196,7 @@ public class PayrollRunCandidateSelector : HCMv3DomainServiceBase, IPayrollRunCa
             else if (reasonType == PayrollOffCycleReasons.EndOfService)
             {
                 // Legacy lines 963-1003: INACTIVE employees with a full-and-final payment this period AND a separation
-                // that has not been revoked.
+                // that has not been revoked nor superseded by a later rejoin (LHRMS db5014436).
                 processed = OffCycleProcessed(inactiveIds, reasonTypeId, offCycleDate);
 
                 var fnf = _employeeFnFPaymentRepository.GetAll()
@@ -192,10 +206,8 @@ public class PayrollRunCandidateSelector : HCMv3DomainServiceBase, IPayrollRunCa
                     .Select(f => f.EmployeeId)
                     .ToList();
 
-                var separated = _employeeSeparationRepository.GetAll()
-                    .Where(s => inactiveIds.Contains(s.EmployeeId) && s.RevokeDate == null)
-                    .Select(s => s.EmployeeId)
-                    .ToList();
+                var separated = PayrollSeparationRules.GetEmployeeIdsWithCurrentSeparation(
+                    _employeeSeparationRepository, EmployeeRejoinRepository, inactiveIds);
 
                 eligible = new HashSet<int>(fnf.Intersect(separated));
             }

@@ -67,7 +67,7 @@
                                 {{ 'Actions' | localize }}
                             </button>
                         </td>
-                        <td>{{ record.exceptionBenefitType }}</td>
+                        <td>{{ benefitTypeKey(record) | localize }}</td>
                         <td>{{ record.startDate | luxonFormat: 'yyyy-MM-dd' }}</td>
                         <td>{{ record.endDate | luxonFormat: 'yyyy-MM-dd' }}</td>
                         <td>{{ record.amount }}</td>

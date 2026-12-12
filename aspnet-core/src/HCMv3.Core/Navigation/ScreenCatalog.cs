@@ -265,6 +265,8 @@ public static class ScreenCatalog
         new("app.admin.employee-fnf-payments", "SPA043", "PersonnelAdministration", "EmployeeFnFPaymentList", "/app/admin/employee-fnf-payments", "Pages.PersonnelAdministration.EmployeeFnFPayments"),
         new("app.admin.employee-visa-infos", "SPA045", "PersonnelAdministration", "EmployeeVisaInfoList", "/app/admin/employee-visa-infos", "Pages.PersonnelAdministration.EmployeeVisaInfos"),
         new("app.admin.employee-delegations", "SPA047", "PersonnelAdministration", "EmployeeDelegationList", "/app/admin/employee-delegations", "Pages.PersonnelAdministration.EmployeeDelegations"),
+        new("app.admin.employee-benefit-exceptions", "SPA048", "PersonnelAdministration", "EmployeeBenefitExceptionList", "/app/admin/employee-benefit-exceptions", "Pages.PersonnelAdministration.EmployeeBenefitExceptions"),
+        new("app.admin.employee-extd-work-locations", "SPA049", "PersonnelAdministration", "EmployeeExtdWorkLocationList", "/app/admin/employee-extd-work-locations", "Pages.PersonnelAdministration.EmployeeExtdWorkLocations"),
         new("app.admin.employee-certifications", "SPA046", "PersonnelAdministration", "EmployeeCertificationList", "/app/admin/employee-certifications", "Pages.PersonnelAdministration.EmployeeCertifications"),
         new("app.admin.employee-non-payroll-trans", "SPA041", "PersonnelAdministration", "NonPayrollTransactionList", "/app/admin/employee-non-payroll-trans", "Pages.PersonnelAdministration.EmployeeNonPayrollTrans"),
         new("app.admin.employee-absence-quotas", "SPA028", "PersonnelAdministration", "EmployeeLeaveQuotas", "/app/admin/employee-absence-quotas", "Pages.PersonnelAdministration.EmployeeAbsenceQuotas"),

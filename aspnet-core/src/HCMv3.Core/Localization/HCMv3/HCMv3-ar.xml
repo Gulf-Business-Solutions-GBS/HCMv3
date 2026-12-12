@@ -7731,6 +7731,11 @@
     <text name="EmployeeFnFPaymentList">نهاية الخدمة</text>
     <text name="EmployeeRejoinList">إعادة تعيين الموظف</text>
     <text name="EmployeeVisaInfoList">معلومات الاقامة للموظف</text>
+    <text name="EmployeeBenefitExceptionList">استثناء المزايا</text>
+    <text name="EmployeeBenefitExceptionOverlapFound">لا يمكن أن تتداخل معلومات استثناء مزايا الموظف. الموظف: {0}، نوع ميزة الاستثناء: {1}، تاريخ البداية: {2}، تاريخ النهاية: {3}</text>
+    <text name="EmployeeExtdWorkLocationList">أماكن العمل الإضافية</text>
+    <text name="EmployeeExtdWorkLocationOverlapFound">السجل موجود بالفعل. يرجى التحقق من عدم تداخل تاريخ البداية أو تاريخ النهاية. الموظف: {0}، مكان العمل: {1}، تاريخ البداية: {2}، تاريخ النهاية: {3}</text>
+    <text name="DefaultWorkLocationExistsInOrgAssignment">مكان العمل الافتراضي موجود بالفعل في التعيين التنظيمي. يرجى التحقق من عدم تداخل تاريخ البداية أو تاريخ النهاية. الموظف: {0}، مكان العمل: {1}، تاريخ البداية: {2}، تاريخ النهاية: {3}</text>
     <text name="EmployeeDelegationList">تفويض الموظف</text>
     <text name="DelegateToCannotBeBlank">لا يمكن ترك حقل التفويض إلى فارغاً.</text>
     <text name="EmployeeCannotDelegateToSelf">لا يمكن للموظف تفويض مهامه إلى نفسه.</text>

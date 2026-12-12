@@ -12,9 +12,8 @@ namespace HCMv3.PersonnelAdministration;
 ///
 /// <see cref="WorkLocationId"/> FKs <c>HCMv3.OrganizationManagement.WorkLocation</c> (already ported).
 ///
-/// DELIBERATE SIMPLIFICATION: the legacy overlap-with-<c>EmployeeOrgAssignment</c>'s-default-WorkLocation
-/// cross-entity validation is application-layer concern, enforced in
-/// <c>EmployeeExtdWorkLocationsAppService</c>, not on the entity itself.
+/// Legacy's <c>PerformValidation</c>, including the check against the <c>EmployeeOrgAssignment</c>'s default
+/// WorkLocation, is enforced in <c>EmployeeExtdWorkLocationsAppService</c>, not on the entity itself.
 /// </summary>
 public class EmployeeExtdWorkLocation : FullAuditedEntity, IMustHaveTenant
 {
