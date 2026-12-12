@@ -3133,6 +3133,30 @@ export const appRoutes: Routes = [
                         data: { permission: 'Pages.PersonnelAdministration.EmployeeDelegations' },
                     },
                     {
+                        path: 'employee-dotted-line-managers',
+                        loadComponent: () =>
+                            import(
+                                './admin/personnel-administration/employee-dotted-line-managers-list/employee-dotted-line-managers-list.component'
+                            ).then((m) => m.EmployeeDottedLineManagersListComponent),
+                        data: { permission: 'Pages.PersonnelAdministration.EmployeeDottedLineManagers' },
+                    },
+                    {
+                        path: 'employee-relationships',
+                        loadComponent: () =>
+                            import(
+                                './admin/personnel-administration/employee-relationships-list/employee-relationships-list.component'
+                            ).then((m) => m.EmployeeRelationshipsListComponent),
+                        data: { permission: 'Pages.PersonnelAdministration.EmployeeRelationships' },
+                    },
+                    {
+                        path: 'employee-work-experiences',
+                        loadComponent: () =>
+                            import(
+                                './admin/personnel-administration/employee-work-experiences-list/employee-work-experiences-list.component'
+                            ).then((m) => m.EmployeeWorkExperiencesListComponent),
+                        data: { permission: 'Pages.PersonnelAdministration.EmployeeWorkExperiences' },
+                    },
+                    {
                         path: 'employee-extd-work-locations',
                         loadComponent: () =>
                             import(

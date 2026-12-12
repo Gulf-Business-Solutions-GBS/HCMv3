@@ -3,43 +3,31 @@
   "lang": "en",
   "title": "Employee Relationships — Create / Edit",
   "entity": "HCMv3.PersonnelAdministration.EmployeeRelationship",
-  "overviewHtml": "<p>A relationship between this employee and another employee — for example a spouse or relative working in the same organisation.</p><p>It is recorded for reference; no calculation or approval step reads it at present.</p>",
+  "overviewHtml": "<p>A relationship between this employee and another employee — for example a spouse or relative working in the same organisation.</p><p>It calculates nothing. Performance appraisals read it: an appraisal step that adds reviewers by relationship type adds the related employees whose period covers today.</p>",
   "aliasIndex": {
-    "loc:StartDate": "EmployeeRelationship.StartDate",
-    "dom:EmployeeRelationship_StartDate": "EmployeeRelationship.StartDate",
-    "loc:EndDate": "EmployeeRelationship.EndDate",
-    "dom:EmployeeRelationship_EndDate": "EmployeeRelationship.EndDate",
+    "loc:Employee": "EmployeeRelationship.EmployeeId",
+    "dom:EmployeeRelationship_EmployeeId": "EmployeeRelationship.EmployeeId",
     "loc:RelationshipType": "EmployeeRelationship.RelationshipTypeId",
     "dom:EmployeeRelationship_RelationshipTypeId": "EmployeeRelationship.RelationshipTypeId",
     "loc:RelatedEmployee": "EmployeeRelationship.RelatedEmployeeId",
-    "dom:EmployeeRelationship_RelatedEmployeeId": "EmployeeRelationship.RelatedEmployeeId"
+    "dom:EmployeeRelationship_RelatedEmployeeId": "EmployeeRelationship.RelatedEmployeeId",
+    "loc:StartDate": "EmployeeRelationship.StartDate",
+    "dom:EmployeeRelationship_StartDate": "EmployeeRelationship.StartDate",
+    "loc:EndDate": "EmployeeRelationship.EndDate",
+    "dom:EmployeeRelationship_EndDate": "EmployeeRelationship.EndDate"
   },
   "fields": [
     {
-      "id": "EmployeeRelationship.StartDate",
-      "label": "StartDate",
+      "id": "EmployeeRelationship.EmployeeId",
+      "label": "Employee",
       "section": "EmployeeRelationships",
       "aliases": [
-        "loc:StartDate",
-        "dom:EmployeeRelationship_StartDate"
+        "loc:Employee",
+        "dom:EmployeeRelationship_EmployeeId"
       ],
-      "rules": "Required. Date value. Its dates cannot overlap another record for the same employee and relationship type.",
+      "rules": "Required. Chosen from the employee list.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> The first day this record applies.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeRelationship.EndDate",
-      "label": "EndDate",
-      "section": "EmployeeRelationships",
-      "aliases": [
-        "loc:EndDate",
-        "dom:EmployeeRelationship_EndDate"
-      ],
-      "rules": "Required. Date value. Cannot be before the start date.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The last day this record applies.</p>",
+      "html": "<p><strong>What it is.</strong> The employee the relationship belongs to. Chosen from the list of employees when the record is opened from the Relationship Detail screen; fixed when it is opened from the employee's own record.</p><p><strong>Example.</strong> 1025 - Ahmad Ali</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -68,6 +56,34 @@
       "rules": "Required. Chosen from the employee list.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The other employee.</p><p><strong>Example.</strong> Sara Al-Mutairi (1188)</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeRelationship.StartDate",
+      "label": "StartDate",
+      "section": "EmployeeRelationships",
+      "aliases": [
+        "loc:StartDate",
+        "dom:EmployeeRelationship_StartDate"
+      ],
+      "rules": "Required. Date value. Its dates cannot overlap another record for the same employee and relationship type.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The first day this record applies.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeRelationship.EndDate",
+      "label": "EndDate",
+      "section": "EmployeeRelationships",
+      "aliases": [
+        "loc:EndDate",
+        "dom:EmployeeRelationship_EndDate"
+      ],
+      "rules": "Required. Date value. Cannot be before the start date.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The last day this record applies.</p>",
       "adminHtml": "",
       "stub": false
     }

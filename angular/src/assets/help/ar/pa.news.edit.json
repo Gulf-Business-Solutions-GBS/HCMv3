@@ -3,37 +3,73 @@
   "lang": "ar",
   "title": "الإعلانات — إنشاء / تحرير",
   "entity": "HCMv3.PersonnelAdministration.News",
-  "overviewHtml": "<p>إعلان من الشركة للموظفين.</p><p>يرى الموظفون الإعلانات في لوحة الخدمة الذاتية بين تاريخ الإصدار وتاريخ الانتهاء. ويُحفظ خيارا الإشعار والبريد الإلكتروني، لكن الإعلانات لا تُرسل بإشعار أو بريد إلكتروني حالياً.</p>",
+  "overviewHtml": "<p>إعلان من الشركة للموظفين.</p><p>يرى الموظف الإعلان في لوحة الخدمة الذاتية بين تاريخ الإصدار وتاريخ الانتهاء، إذا كان يتبع وحدة الشركة المختارة أو وحدة تحتها. وتُرسل الإشعارات ورسائل البريد مرة واحدة، عبر مهمة الإشعارات اليومية، خلال هذه الفترة.</p>",
   "aliasIndex": {
-    "loc:Title": "News.Title",
+    "loc:AnnouncementType": "News.NewsTypeId",
+    "dom:Announcement_NewsTypeId": "News.NewsTypeId",
+    "loc:OrganizationUnitType": "News.OrganizationUnitTypeId",
+    "dom:Announcement_OrganizationUnitTypeId": "News.OrganizationUnitTypeId",
+    "loc:AnnouncementTitle": "News.Title",
     "dom:Announcement_Title": "News.Title",
     "loc:TitleAr": "News.TitleAr",
     "dom:Announcement_TitleAr": "News.TitleAr",
+    "loc:OrganizationUnit": "News.OrganizationUnitId",
+    "dom:Announcement_OrganizationUnitId": "News.OrganizationUnitId",
     "loc:IssueDate": "News.IssueDate",
     "dom:Announcement_IssueDate": "News.IssueDate",
+    "loc:SendEmail": "News.SendEmail",
+    "dom:Announcement_SendEmail": "News.SendEmail",
     "loc:ExpiryDate": "News.ExpiryDate",
     "dom:Announcement_ExpiryDate": "News.ExpiryDate",
-    "loc:Summary": "News.Comments",
-    "dom:Announcement_Comments": "News.Comments",
-    "loc:SummaryAr": "News.CommentAr",
-    "dom:Announcement_CommentAr": "News.CommentAr",
     "loc:SendNotification": "News.SendNotification",
     "dom:Announcement_SendNotification": "News.SendNotification",
-    "loc:SendEmail": "News.SendEmail",
-    "dom:Announcement_SendEmail": "News.SendEmail"
+    "loc:CommentEn": "News.Comments",
+    "dom:Announcement_Comments": "News.Comments",
+    "loc:CommentAr": "News.CommentAr",
+    "dom:Announcement_CommentAr": "News.CommentAr",
+    "loc:DocumentHtml": "News.DocumentHtml",
+    "dom:Announcement_DocumentHtml": "News.DocumentHtml"
   },
   "fields": [
     {
-      "id": "News.Title",
-      "label": "Title",
+      "id": "News.NewsTypeId",
+      "label": "AnnouncementType",
       "section": "Announcements",
       "aliases": [
-        "loc:Title",
+        "loc:AnnouncementType",
+        "dom:Announcement_NewsTypeId"
+      ],
+      "rules": "إلزامي. يُختار من قائمة أنواع الإعلانات.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> نوع الإعلان.</p><p><strong>مثال.</strong> عام</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "News.OrganizationUnitTypeId",
+      "label": "OrganizationUnitType",
+      "section": "Announcements",
+      "aliases": [
+        "loc:OrganizationUnitType",
+        "dom:Announcement_OrganizationUnitTypeId"
+      ],
+      "rules": "إلزامي. يُختار من قائمة أنواع وحدات الشركة.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> المستوى التنظيمي الموجَّه إليه الإعلان.</p><p><strong>مثال.</strong> قسم</p><p><strong>لماذا يهم.</strong> يحدد الوحدات التي يمكن اختيارها في وحدة الشركة.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "News.Title",
+      "label": "AnnouncementTitle",
+      "section": "Announcements",
+      "aliases": [
+        "loc:AnnouncementTitle",
         "dom:Announcement_Title"
       ],
       "rules": "إلزامي. الحد الأقصى 256 حرفاً.",
       "when": null,
-      "html": "<p><strong>ما هو.</strong> عنوان الإعلان بالإنجليزية.</p><p><strong>مثال.</strong> Office closed for National Day</p>",
+      "html": "<p><strong>ما هو.</strong> عنوان الإعلان بالإنجليزية.</p><p><strong>مثال.</strong> Office closed for National Day</p><p><strong>لماذا يهم.</strong> يُستخدم عنواناً لرسالة البريد الإلكتروني.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -52,6 +88,20 @@
       "stub": false
     },
     {
+      "id": "News.OrganizationUnitId",
+      "label": "OrganizationUnit",
+      "section": "Announcements",
+      "aliases": [
+        "loc:OrganizationUnit",
+        "dom:Announcement_OrganizationUnitId"
+      ],
+      "rules": "إلزامي. يُختار من قائمة الوحدات التنظيمية.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الوحدة الموجَّه إليها الإعلان.</p><p><strong>مثال.</strong> المالية</p><p><strong>لماذا يهم.</strong> يصل إلى جميع موظفي الوحدة والوحدات التابعة لها. اختر الشركة نفسها ليصل إلى الجميع.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "News.IssueDate",
       "label": "IssueDate",
       "section": "Announcements",
@@ -62,6 +112,20 @@
       "rules": "إلزامي. تاريخ.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> تاريخ بدء ظهور الإعلان.</p><p><strong>مثال.</strong> 20 فبراير 2027</p><p><strong>لماذا يهم.</strong> لا يجوز أن يأتي بعد تاريخ الانتهاء.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "News.SendEmail",
+      "label": "SendEmail",
+      "section": "Announcements",
+      "aliases": [
+        "loc:SendEmail",
+        "dom:Announcement_SendEmail"
+      ],
+      "rules": "نعم أو لا.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> هل يُرسل بريد إلكتروني للمستلمين.</p><p><strong>لماذا يهم.</strong> يُرسل مرة واحدة إلى الموظفين المسجَّل لهم بريد إلكتروني.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -80,34 +144,6 @@
       "stub": false
     },
     {
-      "id": "News.Comments",
-      "label": "Summary",
-      "section": "Announcements",
-      "aliases": [
-        "loc:Summary",
-        "dom:Announcement_Comments"
-      ],
-      "rules": "اختياري. الحد الأقصى 500 حرف.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> نص الإعلان بالإنجليزية.</p><p><strong>مثال.</strong> The office will be closed on 25 and 26 February.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "News.CommentAr",
-      "label": "SummaryAr",
-      "section": "Announcements",
-      "aliases": [
-        "loc:SummaryAr",
-        "dom:Announcement_CommentAr"
-      ],
-      "rules": "اختياري. الحد الأقصى 500 حرف.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> نص الإعلان بالعربية.</p><p><strong>مثال.</strong> سيُغلق المكتب يومي 25 و26 فبراير.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "News.SendNotification",
       "label": "SendNotification",
       "section": "Announcements",
@@ -117,21 +153,49 @@
       ],
       "rules": "نعم أو لا.",
       "when": null,
-      "html": "<p><strong>ما هو.</strong> هل يُبلَّغ الموظفون داخل التطبيق.</p><p><strong>لماذا يهم.</strong> يُحفظ فقط، ولا يُرسل أي إشعار حالياً.</p>",
+      "html": "<p><strong>ما هو.</strong> هل يُبلَّغ المستلمون داخل التطبيق.</p><p><strong>لماذا يهم.</strong> يُرسل مرة واحدة، ويُبلَّغ مفوَّض الموظف أيضاً.</p>",
       "adminHtml": "",
       "stub": false
     },
     {
-      "id": "News.SendEmail",
-      "label": "SendEmail",
+      "id": "News.Comments",
+      "label": "CommentEn",
       "section": "Announcements",
       "aliases": [
-        "loc:SendEmail",
-        "dom:Announcement_SendEmail"
+        "loc:CommentEn",
+        "dom:Announcement_Comments"
       ],
-      "rules": "نعم أو لا.",
+      "rules": "اختياري. الحد الأقصى 500 حرف.",
       "when": null,
-      "html": "<p><strong>ما هو.</strong> هل يُرسل بريد إلكتروني للموظفين.</p><p><strong>لماذا يهم.</strong> يُحفظ فقط، ولا يُرسل أي بريد حالياً.</p>",
+      "html": "<p><strong>ما هو.</strong> نص الإعلان بالإنجليزية.</p><p><strong>مثال.</strong> The office will be closed on 25 and 26 February.</p><p><strong>لماذا يهم.</strong> هو نص لوحة الإعلانات والإشعار ورسالة البريد.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "News.CommentAr",
+      "label": "CommentAr",
+      "section": "Announcements",
+      "aliases": [
+        "loc:CommentAr",
+        "dom:Announcement_CommentAr"
+      ],
+      "rules": "اختياري. الحد الأقصى 500 حرف.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> نص الإعلان بالعربية.</p><p><strong>مثال.</strong> سيُغلق المكتب يومي 25 و26 فبراير.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "News.DocumentHtml",
+      "label": "DocumentHtml",
+      "section": "Announcements",
+      "aliases": [
+        "loc:DocumentHtml",
+        "dom:Announcement_DocumentHtml"
+      ],
+      "rules": "اختياري.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الإعلان الكامل بتنسيقه.</p><p><strong>لماذا يهم.</strong> يظهر نصه في اللوحة إذا كان التعليق الإنجليزي فارغاً.</p>",
       "adminHtml": "",
       "stub": false
     }

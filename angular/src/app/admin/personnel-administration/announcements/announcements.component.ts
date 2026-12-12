@@ -1,36 +1,38 @@
 import { Component, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { DatePipe } from '@angular/common';
 import { finalize } from 'rxjs/operators';
+import { DateTime } from 'luxon';
+import { Table, TableModule } from 'primeng/table';
+import { Paginator, PaginatorModule } from 'primeng/paginator';
+import { TieredMenu } from 'primeng/tieredmenu';
+import { LazyLoadEvent, MenuItem } from 'primeng/api';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { SubHeaderComponent } from '@app/shared/common/sub-header/sub-header.component';
 import { BusyIfDirective } from '@shared/utils/busy-if.directive';
+import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { NewsServiceProxy, NewsDto, GetAllNewsInput } from '@shared/service-proxies/service-proxies';
 import { CreateOrEditAnnouncementModalComponent } from './create-or-edit-announcement-modal.component';
 
 /**
- * Post and manage announcements -- the rows behind the dashboard's Announcements panel.
- *
- * The entity (News), its service and its permissions all existed; only this screen was missing, which
- * is why the panel had nothing to show.
- *
- * The list deliberately surfaces the ISSUE and EXPIRY dates as the primary columns. An announcement is
- * only visible on the dashboard between those two dates, so "why can nobody see my announcement" is
- * almost always answered by one of them, and burying them behind an edit dialog would make that
- * question need a support call.
+ * Post and manage announcements (legacy Transactions > Personnel Management > "Announcements", News_ListView) --
+ * the rows behind the dashboard's Announcements panel.
  */
 @Component({
     templateUrl: './announcements.component.html',
-    styleUrl: './announcements.component.css',
     animations: [appModuleAnimation()],
     imports: [
         SubHeaderComponent,
         BusyIfDirective,
         FormsModule,
+        TableModule,
+        PaginatorModule,
+        TieredMenu,
         LocalizePipe,
-        DatePipe,
+        LuxonFormatPipe,
+        PermissionPipe,
         CreateOrEditAnnouncementModalComponent,
     ],
 })
@@ -38,108 +40,84 @@ export class AnnouncementsComponent extends AppComponentBase {
     private _newsService = inject(NewsServiceProxy);
 
     readonly createOrEditModal = viewChild<CreateOrEditAnnouncementModalComponent>('createOrEditModal');
+    readonly dataTable = viewChild<Table>('dataTable');
+    readonly paginator = viewChild<Paginator>('paginator');
 
-    readonly isLoading = signal<boolean>(false);
-    readonly items = signal<NewsDto[]>([]);
-    readonly totalCount = signal<number>(0);
+    readonly filterText = signal<string>('');
+    readonly activeMenuItems = signal<MenuItem[]>([]);
 
-    readonly filter = signal<string>('');
-    readonly skipCount = signal<number>(0);
-    readonly pageSize = 20;
+    private readonly canEdit = this.permission.isGranted('Pages.PersonnelAdministration.News.Edit');
+    private readonly canDelete = this.permission.isGranted('Pages.PersonnelAdministration.News.Delete');
+    readonly canChange = this.canEdit || this.canDelete;
 
-    constructor() {
-        super();
-        this.load();
-    }
+    getRecords(event?: LazyLoadEvent): void {
+        // An empty list has no page to go back to: the paginator would ignore the call and the search never run.
+        if (this.primengTableHelper.shouldResetPaging(event) && this.primengTableHelper.totalRecordsCount() > 0) {
+            this.paginator().changePage(0);
+            return;
+        }
 
-    load(): void {
-        const input = new GetAllNewsInput();
-        input.filter = this.filter();
-        input.skipCount = this.skipCount();
-        input.maxResultCount = this.pageSize;
-
-        this.isLoading.set(true);
+        this.primengTableHelper.showLoadingIndicator();
         this._newsService
-            .getAll(input)
-            .pipe(finalize(() => this.isLoading.set(false)))
+            .getAll(
+                new GetAllNewsInput({
+                    filter: this.filterText(),
+                    sorting: this.primengTableHelper.getSorting(this.dataTable()),
+                    maxResultCount: this.primengTableHelper.getMaxResultCount(this.paginator(), event),
+                    skipCount: this.primengTableHelper.getSkipCount(this.paginator(), event),
+                })
+            )
+            .pipe(finalize(() => this.primengTableHelper.hideLoadingIndicator()))
             .subscribe((result) => {
-                this.items.set(result.items ?? []);
-                this.totalCount.set(result.totalCount ?? 0);
+                this.primengTableHelper.totalRecordsCount.set(result.totalCount);
+                this.primengTableHelper.records.set(result.items);
             });
     }
 
-    search(): void {
-        // Back to page one: staying on page 4 of the previous results shows an empty table and reads as
-        // "your search found nothing".
-        this.skipCount.set(0);
-        this.load();
+    reloadPage(): void {
+        const rows = this.paginator().rows || this.primengTableHelper.defaultRecordsCountPerPage;
+        this.getRecords({ first: this.paginator().getPage() * rows, rows } as LazyLoadEvent);
     }
 
-    nextPage(): void {
-        if (this.skipCount() + this.pageSize < this.totalCount()) {
-            this.skipCount.set(this.skipCount() + this.pageSize);
-            this.load();
-        }
-    }
-
-    previousPage(): void {
-        if (this.skipCount() > 0) {
-            this.skipCount.set(Math.max(0, this.skipCount() - this.pageSize));
-            this.load();
-        }
-    }
-
-    create(): void {
+    createRecord(): void {
         this.createOrEditModal().show();
     }
 
-    edit(item: NewsDto): void {
-        this.createOrEditModal().show(item.id);
+    showMenu(event: Event, record: NewsDto, menu: TieredMenu): void {
+        const items: MenuItem[] = [];
+        if (this.canEdit) {
+            items.push({
+                label: this.l('Edit'),
+                icon: 'pi pi-pencil',
+                command: () => this.createOrEditModal().show(record.id),
+            });
+        }
+        if (this.canDelete) {
+            items.push({ label: this.l('Delete'), icon: 'pi pi-trash', command: () => this.deleteRecord(record) });
+        }
+        this.activeMenuItems.set(items);
+        menu.toggle(event);
     }
 
-    delete(item: NewsDto): void {
+    /** Worked out from the dates, which is what decides whether the dashboard shows it right now. */
+    status(record: NewsDto): 'Live' | 'Expired' | 'Scheduled' {
+        const now = DateTime.now();
+        if (record.expiryDate < now) {
+            return 'Expired';
+        }
+        return record.issueDate <= now ? 'Live' : 'Scheduled';
+    }
+
+    private deleteRecord(record: NewsDto): void {
         this.message.confirm(this.l('AnnouncementDeleteWarning'), this.l('AreYouSure'), (isConfirmed) => {
             if (!isConfirmed) {
                 return;
             }
 
-            this.isLoading.set(true);
-            this._newsService
-                .delete(item.id)
-                .pipe(finalize(() => this.isLoading.set(false)))
-                .subscribe(() => {
-                    this.notify.success(this.l('SuccessfullyDeleted'));
-                    this.load();
-                });
+            this._newsService.delete(record.id).subscribe(() => {
+                this.reloadPage();
+                this.notify.success(this.l('SuccessfullyDeleted'));
+            });
         });
-    }
-
-    /**
-     * Whether this announcement is on the dashboard right now.
-     *
-     * Computed on the CLIENT from the dates rather than stored, because "live" is a function of the
-     * current time -- a stored flag would need something to flip it at midnight and would be wrong in
-     * between.
-     */
-    isLive(item: NewsDto): boolean {
-        const now = Date.now();
-        const issue = this.toDate(item.issueDate)?.getTime();
-        const expiry = this.toDate(item.expiryDate)?.getTime();
-
-        return !!issue && !!expiry && issue <= now && now <= expiry;
-    }
-
-    isExpired(item: NewsDto): boolean {
-        const expiry = this.toDate(item.expiryDate)?.getTime();
-        return !!expiry && expiry < Date.now();
-    }
-
-    /** Proxies type dates as luxon DateTime, which the date pipe refuses. */
-    toDate(value: any): Date | null {
-        if (!value) {
-            return null;
-        }
-
-        return typeof value.toJSDate === 'function' ? value.toJSDate() : new Date(value);
     }
 }

@@ -18,38 +18,51 @@
                             } @else {
                                 <span>{{ 'CreateNew' | localize }}</span>
                             }
+                            <span>: {{ 'EmployeeRelationshipList' | localize }}</span>
                         </h4>
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
+                        <!-- Fields and order as legacy (LHRMS) EmployeeRelationship_DetailView. -->
                         <div class="mb-5">
-                            <label class="form-label required" for="EmployeeRelationship_StartDate">{{ 'StartDate' | localize }}</label>
-                            <input
-                                id="EmployeeRelationship_StartDate"
-                                #startDateInput="ngModel"
-                                class="form-control"
-                                type="date"
-                                name="StartDate"
-                                [ngModel]="record().startDate?.toISODate()"
-                                (ngModelChange)="updateDateField('startDate', $event)"
-                                required />
-                            <validation-messages [formCtrl]="startDateInput" />
+                            @if (choosesEmployee()) {
+                                <label class="form-label required" for="EmployeeRelationship_EmployeeId">
+                                    {{ 'Employee' | localize }}
+                                </label>
+                                <p-select
+                                    inputId="EmployeeRelationship_EmployeeId"
+                                    #employeeIdInput="ngModel"
+                                    name="EmployeeId"
+                                    styleClass="w-100"
+                                    [appendTo]="null"
+                                    [options]="employeeOptions()"
+                                    optionLabel="label"
+                                    optionValue="id"
+                                    [filter]="true"
+                                    filterBy="label"
+                                    [showClear]="true"
+                                    [virtualScroll]="true"
+                                    [virtualScrollItemSize]="38"
+                                    [ngModel]="record().employeeId"
+                                    (ngModelChange)="updateField('employeeId', $event)"
+                                    required />
+                                <validation-messages [formCtrl]="employeeIdInput" />
+                            } @else {
+                                <label class="form-label" for="EmployeeRelationship_EmployeeName">
+                                    {{ 'Employee' | localize }}
+                                </label>
+                                <input
+                                    id="EmployeeRelationship_EmployeeName"
+                                    type="text"
+                                    class="form-control"
+                                    [value]="employeeName()"
+                                    readonly />
+                            }
                         </div>
                         <div class="mb-5">
-                            <label class="form-label required" for="EmployeeRelationship_EndDate">{{ 'EndDate' | localize }}</label>
-                            <input
-                                id="EmployeeRelationship_EndDate"
-                                #endDateInput="ngModel"
-                                class="form-control"
-                                type="date"
-                                name="EndDate"
-                                [ngModel]="record().endDate?.toISODate()"
-                                (ngModelChange)="updateDateField('endDate', $event)"
-                                required />
-                            <validation-messages [formCtrl]="endDateInput" />
-                        </div>
-                        <div class="mb-5">
-                            <label class="form-label required" for="EmployeeRelationship_RelationshipTypeId">{{ 'RelationshipType' | localize }}</label>
+                            <label class="form-label required" for="EmployeeRelationship_RelationshipTypeId">
+                                {{ 'RelationshipType' | localize }}
+                            </label>
                             <select
                                 id="EmployeeRelationship_RelationshipTypeId"
                                 #relationshipTypeInput="ngModel"
@@ -66,25 +79,65 @@
                             <validation-messages [formCtrl]="relationshipTypeInput" />
                         </div>
                         <div class="mb-5">
-                            <label class="form-label required" for="EmployeeRelationship_RelatedEmployeeId">{{ 'RelatedEmployee' | localize }}</label>
-                            <select
-                                id="EmployeeRelationship_RelatedEmployeeId"
-                                #relatedEmployeeInput="ngModel"
-                                class="form-select"
+                            <label class="form-label required" for="EmployeeRelationship_RelatedEmployeeId">
+                                {{ 'RelatedEmployee' | localize }}
+                            </label>
+                            <p-select
+                                inputId="EmployeeRelationship_RelatedEmployeeId"
+                                #relatedEmployeeIdInput="ngModel"
                                 name="RelatedEmployeeId"
+                                styleClass="w-100"
+                                [appendTo]="null"
+                                [options]="employeeOptions()"
+                                optionLabel="label"
+                                optionValue="id"
+                                [filter]="true"
+                                filterBy="label"
+                                [showClear]="true"
+                                [virtualScroll]="true"
+                                [virtualScrollItemSize]="38"
                                 [ngModel]="record().relatedEmployeeId"
                                 (ngModelChange)="updateField('relatedEmployeeId', $event)"
-                                required>
-                                <option [ngValue]="undefined"></option>
-                                @for (item of employees(); track item.id) {
-                                    <option [ngValue]="item.id">{{ item.fullNameEn }} ({{ item.code }})</option>
-                                }
-                            </select>
-                            <validation-messages [formCtrl]="relatedEmployeeInput" />
+                                required />
+                            <validation-messages [formCtrl]="relatedEmployeeIdInput" />
+                        </div>
+                        <div class="mb-5">
+                            <label class="form-label required" for="EmployeeRelationship_StartDate">
+                                {{ 'StartDate' | localize }}
+                            </label>
+                            <input
+                                id="EmployeeRelationship_StartDate"
+                                #startDateInput="ngModel"
+                                class="form-control"
+                                type="date"
+                                name="StartDate"
+                                [ngModel]="record().startDate?.toISODate()"
+                                (ngModelChange)="updateDateField('startDate', $event)"
+                                required />
+                            <validation-messages [formCtrl]="startDateInput" />
+                        </div>
+                        <div class="mb-5">
+                            <label class="form-label required" for="EmployeeRelationship_EndDate">
+                                {{ 'EndDate' | localize }}
+                            </label>
+                            <input
+                                id="EmployeeRelationship_EndDate"
+                                #endDateInput="ngModel"
+                                class="form-control"
+                                type="date"
+                                name="EndDate"
+                                [ngModel]="record().endDate?.toISODate()"
+                                (ngModelChange)="updateDateField('endDate', $event)"
+                                required />
+                            <validation-messages [formCtrl]="endDateInput" />
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button [disabled]="saving()" type="button" class="btn btn-light-primary fw-bold" (click)="close()">
+                        <button
+                            [disabled]="saving()"
+                            type="button"
+                            class="btn btn-light-primary fw-bold"
+                            (click)="close()">
                             {{ 'Cancel' | localize }}
                         </button>
                         <button

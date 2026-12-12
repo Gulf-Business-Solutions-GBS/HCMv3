@@ -8174,6 +8174,27 @@
     ],
     "AppraisalStepSetting_CanViewOverallAverageRating": [
       "perf.appraisal-step-setting.edit"
+    ],
+    "EmployeeDottedLineManager_EmployeeId": [
+      "pa.employee-dotted-line-manager.edit"
+    ],
+    "EmployeeRelationship_EmployeeId": [
+      "pa.employee-relationship.edit"
+    ],
+    "EmployeeWorkExperience_EmployeeId": [
+      "pa.employee-work-experience.edit"
+    ],
+    "Announcement_NewsTypeId": [
+      "pa.news.edit"
+    ],
+    "Announcement_OrganizationUnitTypeId": [
+      "pa.news.edit"
+    ],
+    "Announcement_OrganizationUnitId": [
+      "pa.news.edit"
+    ],
+    "Announcement_DocumentHtml": [
+      "pa.news.edit"
     ]
   },
   "hosts": {

@@ -3,8 +3,10 @@
   "lang": "ar",
   "title": "خبرات الموظف العملية — إنشاء / تحرير",
   "entity": "HCMv3.PersonnelAdministration.EmployeeWorkExperience",
-  "overviewHtml": "<p>وظيفة سابقة شغلها الموظف قبل التحاقه. ولا يجوز أن تتداخل فترات الموظف نفسه.</p><p>تُسجَّل للرجوع إليها، ولا يقرؤها أي احتساب أو تقرير حالياً.</p>",
+  "overviewHtml": "<p>وظيفة سابقة شغلها الموظف قبل التحاقه. ولا يجوز أن تتداخل فترات الموظف نفسه.</p><p>يُحتسب إجمالي الخبرة من التاريخين بالسنوات والأشهر المكتملة ولا يمكن كتابته: من 10/03/2015 إلى 09/05/2018 يظهر 3 سنة، 1 شهر. ويبدأ السجل الجديد بتاريخ نهاية 31/12/9999 فتمتد المدة إلى ذلك التاريخ، لذا أدخل تاريخ النهاية الفعلي لتظهر المدة الفعلية.</p><p>ويُحفظ السجل للرجوع إليه: فلا تقرؤه الرواتب ولا نهاية الخدمة.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeWorkExperience.EmployeeId",
+    "dom:EmployeeWorkExperience_EmployeeId": "EmployeeWorkExperience.EmployeeId",
     "loc:StartDate": "EmployeeWorkExperience.StartDate",
     "dom:EmployeeWorkExperience_StartDate": "EmployeeWorkExperience.StartDate",
     "loc:EndDate": "EmployeeWorkExperience.EndDate",
@@ -19,6 +21,20 @@
     "dom:EmployeeWorkExperience_ReasonForLeaving": "EmployeeWorkExperience.ReasonForLeaving"
   },
   "fields": [
+    {
+      "id": "EmployeeWorkExperience.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeWorkExperiences",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeWorkExperience_EmployeeId"
+      ],
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف الذي شغل الوظيفة. يُختار من قائمة الموظفين عند فتح السجل من شاشة الخبرات العملية، ويكون ثابتاً عند فتحه من سجل الموظف نفسه.</p><p><strong>مثال.</strong> 1025 - أحمد علي</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeeWorkExperience.StartDate",
       "label": "StartDate",

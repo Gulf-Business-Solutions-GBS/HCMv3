@@ -10,24 +10,14 @@ namespace HCMv3.PersonnelAdministration;
 
 /// <summary>
 /// Company news/announcement record (ported from legacy XAF
-/// <c>HCM10.Module.BusinessObjects.PersonnelAdministration.News</c>). Recipients are scoped by
-/// <see cref="OrganizationUnitType"/>/<see cref="OrganizationUnit"/> (all employees under the selected org
-/// unit); actual fan-out/dispatch (raising <c>EmployeesNotification</c> rows and/or emails) is deferred
-/// notification/email business logic out of this wave's scope, not implemented here.
+/// <c>HCM10.Module.BusinessObjects.PersonnelAdministration.News</c>). Recipients are the employees under
+/// <see cref="OrganizationUnit"/>. <c>FixedDailyNotificationService.SendNewsNotificationsAsync</c> sends the in-app
+/// notifications and emails once and then sets <see cref="NotificationSent"/>.
 ///
-/// SIMPLIFICATIONS (documented per porting convention, not silently dropped):
-/// - Legacy <c>EmailSetup</c> FK (which SMTP config to send via) is dropped: no <c>EmailSetup</c> entity
-///   exists anywhere in this port (email sending config is handled elsewhere, e.g.
-///   <c>HCMv3.SystemSecurity.Services.IEmailService</c>).
-/// - Legacy <c>DocAttachment</c> FK (an XAF file-attachment business object, auto-created in
-///   <c>AfterConstruction</c>) is dropped: no attachment entity exists in this port. Rich content is still
-///   carried via <see cref="DocumentHtml"/>.
-/// - Legacy <c>IExcelImport</c> is an XAF UI concept and is not ported.
-/// - Legacy self-referencing <c>OrgLevel1List</c> data-source filter is UI-editor plumbing for the XAF
-///   lookup popup and is not ported; <see cref="OrganizationUnitTypeId"/>/<see cref="OrganizationUnitId"/>
-///   are stored as-is. Legacy standalone <c>OrganizationUnit</c> business object corresponds to Zero's own
-///   <c>Abp.Organizations.OrganizationUnit</c> in this port (see <c>OrgUnitProfile</c> remarks) -- referenced
-///   directly here since <c>News</c> has no other HR-specific org-unit fields to warrant its own profile row.
+/// Differences from legacy:
+/// - <c>EmailSetup</c> (which SMTP account to send from) is not stored: email goes out through the tenant's own
+///   email settings, so there is one sender and nothing to choose. The form shows it read-only.
+/// - <c>DocAttachment</c> is an <c>AppAttachment</c> owned by this record (see <c>NewsAttachmentOwnerPolicy</c>).
 /// </summary>
 public class News : FullAuditedEntity, IMustHaveTenant
 {

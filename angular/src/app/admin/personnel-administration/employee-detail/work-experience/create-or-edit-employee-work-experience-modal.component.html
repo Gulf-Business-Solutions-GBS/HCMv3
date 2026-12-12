@@ -18,10 +18,47 @@
                             } @else {
                                 <span>{{ 'CreateNew' | localize }}</span>
                             }
+                            <span>: {{ 'EmployeeWorkExperienceList' | localize }}</span>
                         </h4>
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
+                        <!-- Fields and order as legacy (LHRMS) EmployeeWorkExperience_DetailView. -->
+                        <div class="mb-5">
+                            @if (choosesEmployee()) {
+                                <label class="form-label required" for="EmployeeWorkExperience_EmployeeId">
+                                    {{ 'Employee' | localize }}
+                                </label>
+                                <p-select
+                                    inputId="EmployeeWorkExperience_EmployeeId"
+                                    #employeeIdInput="ngModel"
+                                    name="EmployeeId"
+                                    styleClass="w-100"
+                                    [appendTo]="null"
+                                    [options]="employeeOptions()"
+                                    optionLabel="label"
+                                    optionValue="id"
+                                    [filter]="true"
+                                    filterBy="label"
+                                    [showClear]="true"
+                                    [virtualScroll]="true"
+                                    [virtualScrollItemSize]="38"
+                                    [ngModel]="record().employeeId"
+                                    (ngModelChange)="updateField('employeeId', $event)"
+                                    required />
+                                <validation-messages [formCtrl]="employeeIdInput" />
+                            } @else {
+                                <label class="form-label" for="EmployeeWorkExperience_EmployeeName">
+                                    {{ 'Employee' | localize }}
+                                </label>
+                                <input
+                                    id="EmployeeWorkExperience_EmployeeName"
+                                    type="text"
+                                    class="form-control"
+                                    [value]="employeeName()"
+                                    readonly />
+                            }
+                        </div>
                         <div class="mb-5">
                             <label class="form-label required" for="EmployeeWorkExperience_StartDate">{{ 'StartDate' | localize }}</label>
                             <input
@@ -49,6 +86,17 @@
                             <validation-messages [formCtrl]="endDateInput" />
                         </div>
                         <div class="mb-5">
+                            <label class="form-label" for="EmployeeWorkExperience_TotalExperience">
+                                {{ 'TotalExperience' | localize }}
+                            </label>
+                            <input
+                                id="EmployeeWorkExperience_TotalExperience"
+                                type="text"
+                                class="form-control"
+                                [value]="totalExperience()"
+                                readonly />
+                        </div>
+                        <div class="mb-5">
                             <label class="form-label required" for="EmployeeWorkExperience_Company">{{ 'Company' | localize }}</label>
                             <input
                                 id="EmployeeWorkExperience_Company"
@@ -56,6 +104,7 @@
                                 class="form-control"
                                 type="text"
                                 name="Company"
+                                maxlength="256"
                                 [ngModel]="record().company"
                                 (ngModelChange)="updateField('company', $event)"
                                 required />
@@ -68,6 +117,7 @@
                                 class="form-control"
                                 type="text"
                                 name="Position"
+                                maxlength="256"
                                 [ngModel]="record().position"
                                 (ngModelChange)="updateField('position', $event)" />
                         </div>
@@ -78,6 +128,7 @@
                                 class="form-control"
                                 type="text"
                                 name="Location"
+                                maxlength="256"
                                 [ngModel]="record().location"
                                 (ngModelChange)="updateField('location', $event)" />
                         </div>
@@ -87,6 +138,7 @@
                                 id="EmployeeWorkExperience_ReasonForLeaving"
                                 class="form-control"
                                 name="ReasonForLeaving"
+                                maxlength="1000"
                                 rows="2"
                                 [ngModel]="record().reasonForLeaving"
                                 (ngModelChange)="updateField('reasonForLeaving', $event)"></textarea>

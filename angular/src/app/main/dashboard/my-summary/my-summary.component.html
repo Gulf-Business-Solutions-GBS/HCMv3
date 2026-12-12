@@ -249,9 +249,14 @@
                             <div class="ms-ann-month">{{ toDate(item.issueDate) | date: 'MMM' }}</div>
                         </div>
                         <div class="ms-ann-text">
-                            <div class="ms-ann-title">{{ item.title }}</div>
-                            @if (item.body) {
-                                <p class="ms-ann-body">{{ item.body }}</p>
+                            <div class="ms-ann-title">{{ (isArabic && item.titleAr) || item.title }}</div>
+                            @if ((isArabic && item.bodyAr) || item.body; as body) {
+                                <p class="ms-ann-body">{{ body }}</p>
+                            }
+                            @for (file of item.attachments; track file.id) {
+                                <a href="javascript:;" class="d-block mt-1" (click)="downloadAttachment(file.id)">
+                                    <i class="fa fa-paperclip"></i> {{ file.fileName }}
+                                </a>
                             }
                         </div>
                     </div>

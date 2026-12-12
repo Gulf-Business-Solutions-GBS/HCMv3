@@ -13,14 +13,36 @@ permissions: [Pages.PersonnelAdministration.News.Create, Pages.PersonnelAdminist
 
 إعلان من الشركة للموظفين.
 
-يرى الموظفون الإعلانات في لوحة الخدمة الذاتية بين تاريخ الإصدار وتاريخ الانتهاء. ويُحفظ خيارا الإشعار والبريد الإلكتروني، لكن الإعلانات لا تُرسل بإشعار أو بريد إلكتروني حالياً.
+يرى الموظف الإعلان في لوحة الخدمة الذاتية بين تاريخ الإصدار وتاريخ الانتهاء، إذا كان يتبع وحدة الشركة المختارة أو وحدة تحتها. وتُرسل الإشعارات ورسائل البريد مرة واحدة، عبر مهمة الإشعارات اليومية، خلال هذه الفترة.
 
-## Title {#News.Title}
-<!-- alias: loc:Title, dom:Announcement_Title -->
+## AnnouncementType {#News.NewsTypeId}
+<!-- alias: loc:AnnouncementType, dom:Announcement_NewsTypeId -->
+
+**ما هو.** نوع الإعلان.
+
+**مثال.** عام
+
+**القواعد.** إلزامي. يُختار من أنواع الإعلانات.
+
+## OrganizationUnitType {#News.OrganizationUnitTypeId}
+<!-- alias: loc:OrganizationUnitType, dom:Announcement_OrganizationUnitTypeId -->
+
+**ما هو.** المستوى التنظيمي الموجَّه إليه الإعلان.
+
+**مثال.** قسم
+
+**لماذا يهم.** يحدد الوحدات التي يمكن اختيارها في وحدة الشركة.
+
+**القواعد.** إلزامي.
+
+## AnnouncementTitle {#News.Title}
+<!-- alias: loc:AnnouncementTitle, dom:Announcement_Title -->
 
 **ما هو.** عنوان الإعلان بالإنجليزية.
 
 **مثال.** Office closed for National Day
+
+**لماذا يهم.** يُستخدم عنواناً لرسالة البريد الإلكتروني.
 
 **القواعد.** إلزامي. الحد الأقصى 256 حرفاً.
 
@@ -33,6 +55,17 @@ permissions: [Pages.PersonnelAdministration.News.Create, Pages.PersonnelAdminist
 
 **القواعد.** اختياري. الحد الأقصى 256 حرفاً.
 
+## OrganizationUnit {#News.OrganizationUnitId}
+<!-- alias: loc:OrganizationUnit, dom:Announcement_OrganizationUnitId -->
+
+**ما هو.** الوحدة الموجَّه إليها الإعلان.
+
+**مثال.** المالية
+
+**لماذا يهم.** يصل إلى جميع موظفي الوحدة والوحدات التابعة لها. اختر الشركة نفسها ليصل إلى الجميع.
+
+**القواعد.** إلزامي. يجب أن تكون من نوع الوحدة المختار.
+
 ## IssueDate {#News.IssueDate}
 <!-- alias: loc:IssueDate, dom:Announcement_IssueDate -->
 
@@ -42,7 +75,16 @@ permissions: [Pages.PersonnelAdministration.News.Create, Pages.PersonnelAdminist
 
 **لماذا يهم.** لا يجوز أن يأتي بعد تاريخ الانتهاء.
 
-**القواعد.** إلزامي. تاريخ.
+**القواعد.** إلزامي. القيمة الأولية هي اليوم.
+
+## SendEmail {#News.SendEmail}
+<!-- alias: loc:SendEmail, dom:Announcement_SendEmail -->
+
+**ما هو.** هل يُرسل بريد إلكتروني للمستلمين.
+
+**لماذا يهم.** يُرسل مرة واحدة إلى الموظفين المسجَّل لهم بريد إلكتروني.
+
+**القواعد.** نعم أو لا.
 
 ## ExpiryDate {#News.ExpiryDate}
 <!-- alias: loc:ExpiryDate, dom:Announcement_ExpiryDate -->
@@ -51,18 +93,30 @@ permissions: [Pages.PersonnelAdministration.News.Create, Pages.PersonnelAdminist
 
 **مثال.** 27 فبراير 2027
 
-**القواعد.** إلزامي. تاريخ.
+**القواعد.** إلزامي. القيمة الأولية 31 ديسمبر 9999، أي بلا نهاية.
 
-## Comments {#News.Comments}
+## SendNotification {#News.SendNotification}
+<!-- alias: loc:SendNotification, dom:Announcement_SendNotification -->
+
+**ما هو.** هل يُبلَّغ المستلمون داخل التطبيق.
+
+**لماذا يهم.** يُرسل مرة واحدة، ويُبلَّغ مفوَّض الموظف أيضاً.
+
+**القواعد.** نعم أو لا.
+
+## CommentEn {#News.Comments}
+<!-- alias: loc:CommentEn, dom:Announcement_Comments -->
 
 **ما هو.** نص الإعلان بالإنجليزية.
 
 **مثال.** The office will be closed on 25 and 26 February.
 
+**لماذا يهم.** هو نص لوحة الإعلانات والإشعار ورسالة البريد.
+
 **القواعد.** اختياري. الحد الأقصى 500 حرف.
 
-## SummaryAr {#News.CommentAr}
-<!-- alias: loc:SummaryAr, dom:Announcement_CommentAr -->
+## CommentAr {#News.CommentAr}
+<!-- alias: loc:CommentAr, dom:Announcement_CommentAr -->
 
 **ما هو.** نص الإعلان بالعربية.
 
@@ -70,20 +124,11 @@ permissions: [Pages.PersonnelAdministration.News.Create, Pages.PersonnelAdminist
 
 **القواعد.** اختياري. الحد الأقصى 500 حرف.
 
-## SendNotification {#News.SendNotification}
-<!-- alias: loc:SendNotification, dom:Announcement_SendNotification -->
+## DocumentHtml {#News.DocumentHtml}
+<!-- alias: loc:DocumentHtml, dom:Announcement_DocumentHtml -->
 
-**ما هو.** هل يُبلَّغ الموظفون داخل التطبيق.
+**ما هو.** الإعلان الكامل بتنسيقه.
 
-**لماذا يهم.** يُحفظ فقط، ولا يُرسل أي إشعار حالياً.
+**لماذا يهم.** يظهر نصه في اللوحة إذا كان التعليق الإنجليزي فارغاً.
 
-**القواعد.** نعم أو لا.
-
-## SendEmail {#News.SendEmail}
-<!-- alias: loc:SendEmail, dom:Announcement_SendEmail -->
-
-**ما هو.** هل يُرسل بريد إلكتروني للموظفين.
-
-**لماذا يهم.** يُحفظ فقط، ولا يُرسل أي بريد حالياً.
-
-**القواعد.** نعم أو لا.
+**القواعد.** اختياري.

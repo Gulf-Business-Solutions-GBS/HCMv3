@@ -3,7 +3,9 @@ import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { FileDownloadService } from '@shared/utils/file-download.service';
 import {
+    AttachmentServiceProxy,
     EssInboxServiceProxy,
     MyDashboardLeaveBalanceDto,
     MyDashboardServiceProxy,
@@ -52,6 +54,10 @@ interface QuickAction {
 export class MySummaryComponent extends AppComponentBase implements OnInit {
     private _dashboardService = inject(MyDashboardServiceProxy);
     private _essInboxService = inject(EssInboxServiceProxy);
+    private _attachmentService = inject(AttachmentServiceProxy);
+    private _fileDownloadService = inject(FileDownloadService);
+
+    readonly isArabic = abp.localization.currentLanguage.name?.startsWith('ar') ?? false;
 
     readonly summary = signal<MyDashboardSummaryDto | undefined>(undefined);
     readonly isLoading = signal<boolean>(true);
@@ -148,6 +154,12 @@ export class MySummaryComponent extends AppComponentBase implements OnInit {
     readonly visibleQuickActions = computed(() =>
         this.quickActions.filter((a) => !a.permission || this.isGranted(a.permission))
     );
+
+    downloadAttachment(id: number): void {
+        this._attachmentService
+            .getAttachmentDownload(id)
+            .subscribe((file) => this._fileDownloadService.downloadTempFile(file));
+    }
 
     ngOnInit(): void {
         this._dashboardService.getSummary().subscribe({

@@ -13,7 +13,16 @@ permissions: [Pages.PersonnelAdministration.EmployeeRelationships.Create]
 
 A relationship between this employee and another employee -- for example a spouse or relative working in the same organisation.
 
-It is recorded for reference; no calculation or approval step reads it at present.
+It calculates nothing. Performance appraisals read it: an appraisal step that adds reviewers by relationship type adds the related employees whose period covers today.
+
+## Employee {#EmployeeRelationship.EmployeeId}
+<!-- alias: loc:Employee, dom:EmployeeRelationship_EmployeeId -->
+
+**What it is.** The employee the relationship belongs to. Chosen from the list of employees when the record is opened from the Relationship Detail screen; fixed when it is opened from the employee's own record.
+
+**Example.** 1025 - Ahmad Ali
+
+**Rules.** Required. Chosen from the employee list.
 
 ## RelationshipType {#EmployeeRelationship.RelationshipTypeId}
 <!-- alias: loc:RelationshipType, dom:EmployeeRelationship_RelationshipTypeId -->

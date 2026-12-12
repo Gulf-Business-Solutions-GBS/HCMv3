@@ -7,6 +7,7 @@ using Abp.Domain.Entities.Auditing;
 using Abp.Domain.Repositories;
 using Abp.Domain.Uow;
 using Abp.Runtime.Session;
+using Abp.Timing;
 using HCMv3.Authorization;
 using HCMv3.GeneralMasterInfo;
 using HCMv3.GovtRelationsManagement;
@@ -668,4 +669,51 @@ public class EmployeePaymentAttachmentOwnerPolicy : ScreenPermissionAttachmentOw
     protected override string ViewPermission => AppPermissions.Pages_PersonnelAdministration_EmployeePayments;
 
     protected override string EditPermission => AppPermissions.Pages_PersonnelAdministration_EmployeePayments_Edit;
+}
+
+/// <summary>
+/// The document attached to an announcement (legacy <c>News.DocAttachment</c>). The Announcements screen permissions
+/// decide who maintains it; an employee the announcement is shown to may open it from the dashboard.
+/// </summary>
+public class NewsAttachmentOwnerPolicy : ScreenPermissionAttachmentOwnerPolicy<News>
+{
+    public const string Type = "News";
+
+    private readonly INewsAudienceService _newsAudienceService;
+    private readonly IEmployeeSessionService _employeeSession;
+
+    public NewsAttachmentOwnerPolicy(
+        IRepository<News> repository,
+        IPermissionChecker permissionChecker,
+        INewsAudienceService newsAudienceService,
+        IEmployeeSessionService employeeSession)
+        : base(repository, permissionChecker)
+    {
+        _newsAudienceService = newsAudienceService;
+        _employeeSession = employeeSession;
+    }
+
+    public override string EntityType => Type;
+
+    protected override string ViewPermission => AppPermissions.Pages_PersonnelAdministration_News;
+
+    protected override string EditPermission => AppPermissions.Pages_PersonnelAdministration_News_Edit;
+
+    public override async Task<bool> CanViewAsync(string entityId)
+    {
+        if (await base.CanViewAsync(entityId))
+        {
+            return true;
+        }
+
+        if (!int.TryParse(entityId, out var id))
+        {
+            return false;
+        }
+
+        var visible = await _newsAudienceService.GetVisibleNewsAsync(
+            await _employeeSession.GetCurrentEmployeeIdAsync(), Clock.Now);
+
+        return await visible.AnyAsync(n => n.Id == id);
+    }
 }

@@ -2026,7 +2026,11 @@
           "template": "angular/src/app/admin/personnel-administration/employee-detail/work-experience/create-or-edit-employee-work-experience-modal.component.html"
         }
       },
-      "defaultSection": "EmployeeWorkExperiences"
+      "defaultSection": "EmployeeWorkExperiences",
+      "ignoreInputs": [
+        "EmployeeWorkExperience_EmployeeName",
+        "EmployeeWorkExperience_TotalExperience"
+      ]
     },
     {
       "helpId": "pa.employee-fund-detail.edit",
@@ -2176,7 +2180,10 @@
       },
       "defaultSection": "Announcements",
       "service": "NewsAppService",
-      "domPrefix": "Announcement"
+      "domPrefix": "Announcement",
+      "ignoreInputs": [
+        "Announcement_EmailSetup"
+      ]
     },
     {
       "helpId": "pa.employee-document-mvmt.edit",

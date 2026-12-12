@@ -13,14 +13,36 @@ permissions: [Pages.PersonnelAdministration.News.Create, Pages.PersonnelAdminist
 
 A company announcement for employees.
 
-Employees see announcements on their self-service dashboard between the issue date and the expiry date. The notification and email options are stored, but announcements are not sent by notification or email at present.
+Employees see an announcement on their self-service dashboard between the issue date and the expiry date, if they belong to the chosen organization unit or to a unit below it. Notifications and emails are sent once, by the daily notification job, while the announcement is in that period.
 
-## Title {#News.Title}
-<!-- alias: loc:Title, dom:Announcement_Title -->
+## AnnouncementType {#News.NewsTypeId}
+<!-- alias: loc:AnnouncementType, dom:Announcement_NewsTypeId -->
+
+**What it is.** The kind of announcement.
+
+**Example.** General
+
+**Rules.** Required. Chosen from Announcement Types.
+
+## OrganizationUnitType {#News.OrganizationUnitTypeId}
+<!-- alias: loc:OrganizationUnitType, dom:Announcement_OrganizationUnitTypeId -->
+
+**What it is.** The level of the organization the announcement is for.
+
+**Example.** Department
+
+**Why it matters.** Decides which units can be chosen under Organization Unit.
+
+**Rules.** Required.
+
+## AnnouncementTitle {#News.Title}
+<!-- alias: loc:AnnouncementTitle, dom:Announcement_Title -->
 
 **What it is.** The announcement title in English.
 
 **Example.** Office closed for National Day
+
+**Why it matters.** Used as the subject of the email.
 
 **Rules.** Required. Maximum 256 characters.
 
@@ -33,6 +55,17 @@ Employees see announcements on their self-service dashboard between the issue da
 
 **Rules.** Optional. Maximum 256 characters.
 
+## OrganizationUnit {#News.OrganizationUnitId}
+<!-- alias: loc:OrganizationUnit, dom:Announcement_OrganizationUnitId -->
+
+**What it is.** The unit the announcement is for.
+
+**Example.** Finance
+
+**Why it matters.** Everyone in the unit and in the units below it receives it. Choose the company itself to reach everyone.
+
+**Rules.** Required. Must be of the chosen organization unit type.
+
 ## IssueDate {#News.IssueDate}
 <!-- alias: loc:IssueDate, dom:Announcement_IssueDate -->
 
@@ -42,7 +75,16 @@ Employees see announcements on their self-service dashboard between the issue da
 
 **Why it matters.** Cannot be after the expiry date.
 
-**Rules.** Required. Date value.
+**Rules.** Required. Starts as today.
+
+## SendEmail {#News.SendEmail}
+<!-- alias: loc:SendEmail, dom:Announcement_SendEmail -->
+
+**What it is.** Whether to email the recipients.
+
+**Why it matters.** Sent once, to employees with an email address on their record.
+
+**Rules.** Yes or no.
 
 ## ExpiryDate {#News.ExpiryDate}
 <!-- alias: loc:ExpiryDate, dom:Announcement_ExpiryDate -->
@@ -51,18 +93,30 @@ Employees see announcements on their self-service dashboard between the issue da
 
 **Example.** 27 Feb 2027
 
-**Rules.** Required. Date value.
+**Rules.** Required. Starts as 31 Dec 9999, meaning no end.
 
-## Comments {#News.Comments}
+## SendNotification {#News.SendNotification}
+<!-- alias: loc:SendNotification, dom:Announcement_SendNotification -->
+
+**What it is.** Whether to notify the recipients in the app.
+
+**Why it matters.** Sent once. An employee's delegate is notified too.
+
+**Rules.** Yes or no.
+
+## CommentEn {#News.Comments}
+<!-- alias: loc:CommentEn, dom:Announcement_Comments -->
 
 **What it is.** The announcement text in English.
 
 **Example.** The office will be closed on 25 and 26 February.
 
+**Why it matters.** This is the text of the dashboard panel, the notification and the email.
+
 **Rules.** Optional. Maximum 500 characters.
 
-## SummaryAr {#News.CommentAr}
-<!-- alias: loc:SummaryAr, dom:Announcement_CommentAr -->
+## CommentAr {#News.CommentAr}
+<!-- alias: loc:CommentAr, dom:Announcement_CommentAr -->
 
 **What it is.** The announcement text in Arabic.
 
@@ -70,20 +124,11 @@ Employees see announcements on their self-service dashboard between the issue da
 
 **Rules.** Optional. Maximum 500 characters.
 
-## SendNotification {#News.SendNotification}
-<!-- alias: loc:SendNotification, dom:Announcement_SendNotification -->
+## DocumentHtml {#News.DocumentHtml}
+<!-- alias: loc:DocumentHtml, dom:Announcement_DocumentHtml -->
 
-**What it is.** Whether to notify employees in the app.
+**What it is.** The full announcement, with formatting.
 
-**Why it matters.** Stored only; no notification is sent at present.
+**Why it matters.** Its text is shown on the dashboard when the English comment is empty.
 
-**Rules.** Yes or no.
-
-## SendEmail {#News.SendEmail}
-<!-- alias: loc:SendEmail, dom:Announcement_SendEmail -->
-
-**What it is.** Whether to email employees.
-
-**Why it matters.** Stored only; no email is sent at present.
-
-**Rules.** Yes or no.
+**Rules.** Optional.

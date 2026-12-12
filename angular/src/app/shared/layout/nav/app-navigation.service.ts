@@ -2412,6 +2412,14 @@ export class AppNavigationService {
                         'flaticon-doc',
                         '/app/admin/employee-visa-infos'
                     ),
+                    // Every employee's dotted-line managers (legacy Masters > Personnel Administration > "Dotted Line
+                    // Manager", right after Employee Visa Info); also on each employee's Dotted Line Managers section.
+                    new AppMenuItem(
+                        'EmployeeDottedLineManagerList',
+                        'Pages.PersonnelAdministration.EmployeeDottedLineManagers',
+                        'flaticon-network',
+                        '/app/admin/employee-dotted-line-managers'
+                    ),
                     // Every employee's certifications (legacy Masters > Personnel Administration > "Certification",
                     // after Visa Info); also on each employee's Certifications section.
                     new AppMenuItem(
@@ -2419,6 +2427,22 @@ export class AppNavigationService {
                         'Pages.PersonnelAdministration.EmployeeCertifications',
                         'flaticon-medal',
                         '/app/admin/employee-certifications'
+                    ),
+                    // Every employee's relationships (legacy Masters > Personnel Administration > "Relationship Detail",
+                    // right after Certification); also on each employee's Relationships section.
+                    new AppMenuItem(
+                        'EmployeeRelationshipList',
+                        'Pages.PersonnelAdministration.EmployeeRelationships',
+                        'flaticon-users',
+                        '/app/admin/employee-relationships'
+                    ),
+                    // Every employee's previous jobs (legacy Masters > Personnel Administration > "Work Experience",
+                    // right after Relationship Detail); also on each employee's Work Experience section.
+                    new AppMenuItem(
+                        'EmployeeWorkExperienceList',
+                        'Pages.PersonnelAdministration.EmployeeWorkExperiences',
+                        'flaticon-suitcase',
+                        '/app/admin/employee-work-experiences'
                     ),
                     // Every employee's leave quotas (legacy Transactions > Payroll Management > "Leave Quota"); also
                     // on each employee's Leave Quota tab.

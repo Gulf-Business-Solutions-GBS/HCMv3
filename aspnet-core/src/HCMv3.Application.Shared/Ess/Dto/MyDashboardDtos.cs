@@ -114,4 +114,14 @@ public class MyDashboardAnnouncementDto
     public string BodyAr { get; set; }
 
     public DateTime IssueDate { get; set; }
+
+    /// <summary>The files attached to the announcement, empty when there are none.</summary>
+    public List<MyDashboardAnnouncementAttachmentDto> Attachments { get; set; }
+}
+
+public class MyDashboardAnnouncementAttachmentDto
+{
+    public int Id { get; set; }
+
+    public string FileName { get; set; }
 }

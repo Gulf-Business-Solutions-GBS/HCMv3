@@ -33,11 +33,13 @@
                             ">
                             {{ 'Actions' | localize }}
                         </th>
+                        <th>{{ 'StartDate' | localize }}</th>
+                        <th>{{ 'EndDate' | localize }}</th>
+                        <th>{{ 'TotalExperience' | localize }}</th>
                         <th>{{ 'Company' | localize }}</th>
                         <th>{{ 'Position' | localize }}</th>
                         <th>{{ 'Location' | localize }}</th>
-                        <th>{{ 'StartDate' | localize }}</th>
-                        <th>{{ 'EndDate' | localize }}</th>
+                        <th>{{ 'ReasonForLeaving' | localize }}</th>
                     </tr>
                 </ng-template>
                 <ng-template #body let-record="$implicit">
@@ -59,11 +61,18 @@
                                 {{ 'Actions' | localize }}
                             </button>
                         </td>
+                        <td>{{ record.startDate | luxonFormat: 'DD' }}</td>
+                        <td>{{ record.endDate | luxonFormat: 'DD' }}</td>
+                        <td>
+                            {{
+                                'TotalExperienceYearsMonths'
+                                    | localize: record.totalExperienceYears : record.totalExperienceMonths
+                            }}
+                        </td>
                         <td>{{ record.company }}</td>
                         <td>{{ record.position }}</td>
                         <td>{{ record.location }}</td>
-                        <td>{{ record.startDate | luxonFormat: 'DD' }}</td>
-                        <td>{{ record.endDate | luxonFormat: 'DD' }}</td>
+                        <td>{{ record.reasonForLeaving }}</td>
                     </tr>
                 </ng-template>
             </p-table>

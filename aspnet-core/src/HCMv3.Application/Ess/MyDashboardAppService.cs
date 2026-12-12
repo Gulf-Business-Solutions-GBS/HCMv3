@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Abp.Authorization;
 using Abp.Domain.Repositories;
@@ -8,6 +10,7 @@ using Abp.Timing;
 using HCMv3.Ess.Dto;
 using HCMv3.PersonnelAdministration;
 using HCMv3.PersonnelAdministration.Services;
+using HCMv3.Storage;
 using HCMv3.TimeManagement;
 using Microsoft.EntityFrameworkCore;
 
@@ -32,7 +35,8 @@ public class MyDashboardAppService : HCMv3AppServiceBase, IMyDashboardAppService
     private readonly IRepository<EmployeeOrgAssignment> _orgAssignmentRepository;
     private readonly ILeaveBalanceService _leaveBalanceService;
     private readonly IRepository<TimeEvent> _timeEventRepository;
-    private readonly IRepository<News> _newsRepository;
+    private readonly INewsAudienceService _newsAudienceService;
+    private readonly IAttachmentManager _attachmentManager;
 
     public MyDashboardAppService(
         IEmployeeSessionService employeeSession,
@@ -40,14 +44,16 @@ public class MyDashboardAppService : HCMv3AppServiceBase, IMyDashboardAppService
         IRepository<EmployeeOrgAssignment> orgAssignmentRepository,
         ILeaveBalanceService leaveBalanceService,
         IRepository<TimeEvent> timeEventRepository,
-        IRepository<News> newsRepository)
+        INewsAudienceService newsAudienceService,
+        IAttachmentManager attachmentManager)
     {
         _employeeSession = employeeSession;
         _employeeRepository = employeeRepository;
         _orgAssignmentRepository = orgAssignmentRepository;
         _leaveBalanceService = leaveBalanceService;
         _timeEventRepository = timeEventRepository;
-        _newsRepository = newsRepository;
+        _newsAudienceService = newsAudienceService;
+        _attachmentManager = attachmentManager;
     }
 
     public async Task<MyDashboardSummaryDto> GetSummary()
@@ -63,7 +69,7 @@ public class MyDashboardAppService : HCMv3AppServiceBase, IMyDashboardAppService
             Alerts = await GetAlertsAsync(today),
             // Announcements are tenant news, not personal, so they load for a user with no employee
             // record too -- an administrator should still see what was posted.
-            Announcements = await GetAnnouncementsAsync(employeeId, today),
+            Announcements = await GetAnnouncementsAsync(employeeId),
         };
 
         if (!employeeId.HasValue)
@@ -222,47 +228,46 @@ public class MyDashboardAppService : HCMv3AppServiceBase, IMyDashboardAppService
     /// LEGACY RULES KEPT EXACTLY: issued on or before now, not yet expired, newest first, at most three.
     /// The cap is the legacy's and worth keeping -- a dashboard panel that scrolls stops being read.
     ///
-    /// TARGETING. Legacy resolved announcements department-wise. News carries an optional
-    /// OrganizationUnitId: null means everybody, a value means that unit only. An employee with no org
-    /// assignment therefore sees only the untargeted ones, which on this deployment is all of them --
-    /// every EmployeeOrgAssignment row has a null OrganizationUnitId. That is the honest result of an
-    /// unpopulated org chart, not a bug in the filter.
+    /// Who sees what is decided by <see cref="INewsAudienceService"/>: an announcement addressed to a unit
+    /// reaches everyone in it and below it.
     /// </summary>
-    private async Task<List<MyDashboardAnnouncementDto>> GetAnnouncementsAsync(int? employeeId, DateTime today)
+    private async Task<List<MyDashboardAnnouncementDto>> GetAnnouncementsAsync(int? employeeId)
     {
-        long? myOrgUnitId = null;
+        var visible = await _newsAudienceService.GetVisibleNewsAsync(employeeId, Clock.Now);
 
-        if (employeeId.HasValue)
-        {
-            myOrgUnitId = await _orgAssignmentRepository.GetAll()
-                .Where(a => a.EmployeeId == employeeId.Value && a.StartDate <= today)
-                .OrderByDescending(a => a.StartDate)
-                .Select(a => a.OrganizationUnitId)
-                .FirstOrDefaultAsync();
-        }
-
-        var now = Clock.Now;
-
-        var announcements = await _newsRepository.GetAll()
-            .Where(n => n.IssueDate <= now && now <= n.ExpiryDate)
-            // Untargeted reaches everyone; targeted reaches only its own unit.
-            .Where(n => n.OrganizationUnitId == null || n.OrganizationUnitId == myOrgUnitId)
+        var announcements = await visible
             .OrderByDescending(n => n.IssueDate)
             .Take(3)
             .ToListAsync();
 
-        return announcements.Select(n => new MyDashboardAnnouncementDto
+        var result = new List<MyDashboardAnnouncementDto>();
+
+        foreach (var news in announcements)
         {
-            Id = n.Id,
-            Title = n.Title,
-            TitleAr = n.TitleAr,
-            // Comments is the plain-text summary; DocumentHtml is the full article. The dashboard shows
-            // the summary and links onward, exactly as legacy did -- rendering stored HTML into the
-            // dashboard would let whoever wrote the announcement style the page around it.
-            Body = n.Comments,
-            BodyAr = n.CommentAr,
-            IssueDate = n.IssueDate,
-        }).ToList();
+            var attachments = await _attachmentManager.GetListAsync(NewsAttachmentOwnerPolicy.Type, news.Id.ToString());
+
+            result.Add(new MyDashboardAnnouncementDto
+            {
+                Id = news.Id,
+                Title = news.Title,
+                TitleAr = news.TitleAr,
+                // Comments is the plain-text summary. Without one, legacy showed the text of the document; its
+                // markup is dropped so that whoever wrote it cannot style the page around it.
+                Body = string.IsNullOrWhiteSpace(news.Comments) ? StripHtml(news.DocumentHtml) : news.Comments,
+                BodyAr = news.CommentAr,
+                IssueDate = news.IssueDate,
+                Attachments = attachments
+                    .Select(a => new MyDashboardAnnouncementAttachmentDto { Id = a.Id, FileName = a.FileName })
+                    .ToList()
+            });
+        }
+
+        return result;
+    }
+
+    private static string StripHtml(string html)
+    {
+        return WebUtility.HtmlDecode(Regex.Replace(html ?? string.Empty, "<.*?>", " ", RegexOptions.Singleline)).Trim();
     }
 
     /// <summary>

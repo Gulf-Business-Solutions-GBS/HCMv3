@@ -18,12 +18,74 @@
                             } @else {
                                 <span>{{ 'CreateNew' | localize }}</span>
                             }
+                            <span>: {{ 'EmployeeDottedLineManagerList' | localize }}</span>
                         </h4>
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
+                        <!-- Fields and order as legacy (LHRMS) EmployeeDottedLineManager_DetailView. -->
                         <div class="mb-5">
-                            <label class="form-label required" for="EmployeeDottedLineManager_StartDate">{{ 'StartDate' | localize }}</label>
+                            @if (choosesEmployee()) {
+                                <label class="form-label required" for="EmployeeDottedLineManager_EmployeeId">
+                                    {{ 'Employee' | localize }}
+                                </label>
+                                <p-select
+                                    inputId="EmployeeDottedLineManager_EmployeeId"
+                                    #employeeIdInput="ngModel"
+                                    name="EmployeeId"
+                                    styleClass="w-100"
+                                    [appendTo]="null"
+                                    [options]="employeeOptions()"
+                                    optionLabel="label"
+                                    optionValue="id"
+                                    [filter]="true"
+                                    filterBy="label"
+                                    [showClear]="true"
+                                    [virtualScroll]="true"
+                                    [virtualScrollItemSize]="38"
+                                    [ngModel]="record().employeeId"
+                                    (ngModelChange)="updateField('employeeId', $event)"
+                                    required />
+                                <validation-messages [formCtrl]="employeeIdInput" />
+                            } @else {
+                                <label class="form-label" for="EmployeeDottedLineManager_EmployeeName">
+                                    {{ 'Employee' | localize }}
+                                </label>
+                                <input
+                                    id="EmployeeDottedLineManager_EmployeeName"
+                                    type="text"
+                                    class="form-control"
+                                    [value]="employeeName()"
+                                    readonly />
+                            }
+                        </div>
+                        <div class="mb-5">
+                            <label class="form-label required" for="EmployeeDottedLineManager_ManagerId">
+                                {{ 'Manager' | localize }}
+                            </label>
+                            <p-select
+                                inputId="EmployeeDottedLineManager_ManagerId"
+                                #managerIdInput="ngModel"
+                                name="ManagerId"
+                                styleClass="w-100"
+                                [appendTo]="null"
+                                [options]="employeeOptions()"
+                                optionLabel="label"
+                                optionValue="id"
+                                [filter]="true"
+                                filterBy="label"
+                                [showClear]="true"
+                                [virtualScroll]="true"
+                                [virtualScrollItemSize]="38"
+                                [ngModel]="record().managerId"
+                                (ngModelChange)="updateField('managerId', $event)"
+                                required />
+                            <validation-messages [formCtrl]="managerIdInput" />
+                        </div>
+                        <div class="mb-5">
+                            <label class="form-label required" for="EmployeeDottedLineManager_StartDate">
+                                {{ 'StartDate' | localize }}
+                            </label>
                             <input
                                 id="EmployeeDottedLineManager_StartDate"
                                 #startDateInput="ngModel"
@@ -36,7 +98,9 @@
                             <validation-messages [formCtrl]="startDateInput" />
                         </div>
                         <div class="mb-5">
-                            <label class="form-label required" for="EmployeeDottedLineManager_EndDate">{{ 'EndDate' | localize }}</label>
+                            <label class="form-label required" for="EmployeeDottedLineManager_EndDate">
+                                {{ 'EndDate' | localize }}
+                            </label>
                             <input
                                 id="EmployeeDottedLineManager_EndDate"
                                 #endDateInput="ngModel"
@@ -48,26 +112,13 @@
                                 required />
                             <validation-messages [formCtrl]="endDateInput" />
                         </div>
-                        <div class="mb-5">
-                            <label class="form-label required" for="EmployeeDottedLineManager_ManagerId">{{ 'Manager' | localize }}</label>
-                            <select
-                                id="EmployeeDottedLineManager_ManagerId"
-                                #managerInput="ngModel"
-                                class="form-select"
-                                name="ManagerId"
-                                [ngModel]="record().managerId"
-                                (ngModelChange)="updateField('managerId', $event)"
-                                required>
-                                <option [ngValue]="undefined"></option>
-                                @for (item of employees(); track item.id) {
-                                    <option [ngValue]="item.id">{{ item.fullNameEn }} ({{ item.code }})</option>
-                                }
-                            </select>
-                            <validation-messages [formCtrl]="managerInput" />
-                        </div>
                     </div>
                     <div class="modal-footer">
-                        <button [disabled]="saving()" type="button" class="btn btn-light-primary fw-bold" (click)="close()">
+                        <button
+                            [disabled]="saving()"
+                            type="button"
+                            class="btn btn-light-primary fw-bold"
+                            (click)="close()">
                             {{ 'Cancel' | localize }}
                         </button>
                         <button

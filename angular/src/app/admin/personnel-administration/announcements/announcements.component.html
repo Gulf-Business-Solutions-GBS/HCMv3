@@ -1,108 +1,148 @@
 <div [@routerTransition]>
     <sub-header [title]="'Announcements' | localize" [description]="'AnnouncementsIntro' | localize">
         <div role="actions">
-            <button class="btn btn-primary" type="button" (click)="create()">
-                <i class="fa fa-plus"></i> {{ 'CreateNew' | localize }}
-            </button>
+            @if ('Pages.PersonnelAdministration.News.Create' | permission) {
+                <button class="btn btn-primary" type="button" (click)="createRecord()">
+                    <i class="fa fa-plus"></i> {{ 'CreateNew' | localize }}
+                </button>
+            }
         </div>
     </sub-header>
 
     <div [class]="containerClass">
         <div class="card card-custom">
             <div class="card-body">
-                <div class="row mb-4">
-                    <div class="col-md-6">
-                        <input
-                            type="search"
-                            class="form-control"
-                            [ngModel]="filter()"
-                            (ngModelChange)="filter.set($event)"
-                            (keyup.enter)="search()"
-                            [placeholder]="'SearchWithThreeDot' | localize" />
-                    </div>
-                    <div class="col-md-6">
-                        <button class="btn btn-primary" type="button" (click)="search()">
-                            <i class="fa fa-search"></i> {{ 'Search' | localize }}
-                        </button>
+                <div class="row align-items-center mb-4">
+                    <div class="col-xl-8 col-md-8">
+                        <div class="input-group">
+                            <input
+                                [ngModel]="filterText()"
+                                (ngModelChange)="filterText.set($event)"
+                                name="filterText"
+                                autoFocus
+                                class="form-control"
+                                [placeholder]="l('SearchWithThreeDot')"
+                                type="text"
+                                (keydown.enter)="getRecords()" />
+                            <button class="btn btn-primary" type="button" (click)="getRecords()">
+                                <i class="flaticon-search-1" aria-label="Search"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
-                <div [busyIf]="isLoading()">
-                    <table class="table table-sm table-hover">
-                        <thead>
+                <p-tieredMenu #actionsMenu [model]="activeMenuItems()" [popup]="true" appendTo="body" />
+                <div class="primeng-datatable-container" [busyIf]="primengTableHelper.isLoading()">
+                    <p-table
+                        #dataTable
+                        sortMode="multiple"
+                        (onLazyLoad)="getRecords($event)"
+                        [value]="primengTableHelper.records()"
+                        rows="{{ primengTableHelper.defaultRecordsCountPerPage }}"
+                        [paginator]="false"
+                        [lazy]="true"
+                        [scrollable]="true"
+                        scrollDirection="horizontal"
+                        [resizableColumns]="primengTableHelper.resizableColumns">
+                        <ng-template #header>
+                            <!-- Columns and order as legacy (LHRMS) News_ListView, plus Status worked out from the dates. -->
                             <tr>
-                                <th style="width: 90px">{{ 'Status' | localize }}</th>
-                                <th>{{ 'Title' | localize }}</th>
-                                <th style="width: 120px">{{ 'IssueDate' | localize }}</th>
-                                <th style="width: 120px">{{ 'ExpiryDate' | localize }}</th>
-                                <th>{{ 'OrganizationUnit' | localize }}</th>
-                                <th style="width: 140px"></th>
+                                <th style="width: 130px" [hidden]="!canChange">{{ 'Actions' | localize }}</th>
+                                <th style="min-width: 100px">{{ 'Status' | localize }}</th>
+                                <th style="min-width: 180px" pSortableColumn="newsType.nameEn">
+                                    {{ 'AnnouncementType' | localize }} <p-sortIcon field="newsType.nameEn" />
+                                </th>
+                                <th style="min-width: 200px" pSortableColumn="title">
+                                    {{ 'AnnouncementTitle' | localize }} <p-sortIcon field="title" />
+                                </th>
+                                <th style="min-width: 200px" pSortableColumn="titleAr">
+                                    {{ 'TitleAr' | localize }} <p-sortIcon field="titleAr" />
+                                </th>
+                                <th style="min-width: 130px" pSortableColumn="issueDate">
+                                    {{ 'IssueDate' | localize }} <p-sortIcon field="issueDate" />
+                                </th>
+                                <th style="min-width: 130px" pSortableColumn="expiryDate">
+                                    {{ 'ExpiryDate' | localize }} <p-sortIcon field="expiryDate" />
+                                </th>
+                                <th style="min-width: 200px" pSortableColumn="organizationUnitType.nameEn">
+                                    {{ 'OrganizationUnitType' | localize }}
+                                    <p-sortIcon field="organizationUnitType.nameEn" />
+                                </th>
+                                <th style="min-width: 190px" pSortableColumn="organizationUnit.displayName">
+                                    {{ 'OrganizationUnit' | localize }}
+                                    <p-sortIcon field="organizationUnit.displayName" />
+                                </th>
+                                <th style="min-width: 170px" pSortableColumn="sendNotification">
+                                    {{ 'SendNotification' | localize }} <p-sortIcon field="sendNotification" />
+                                </th>
+                                <th style="min-width: 130px" pSortableColumn="sendEmail">
+                                    {{ 'SendEmail' | localize }} <p-sortIcon field="sendEmail" />
+                                </th>
+                                <th style="min-width: 260px">{{ 'CommentEn' | localize }}</th>
+                                <th style="min-width: 260px">{{ 'CommentAr' | localize }}</th>
+                                <th style="min-width: 170px" pSortableColumn="notificationSent">
+                                    {{ 'NotificationSent' | localize }} <p-sortIcon field="notificationSent" />
+                                </th>
                             </tr>
-                        </thead>
-                        <tbody>
-                            @for (item of items(); track item.id) {
-                                <tr>
-                                    <td>
-                                        <!-- Live / Scheduled / Expired, worked out from the dates. This is
-                                             the column that answers "why can nobody see it". -->
-                                        @if (isLive(item)) {
+                        </ng-template>
+                        <ng-template #body let-record="$implicit">
+                            <tr>
+                                <td style="width: 130px" [hidden]="!canChange">
+                                    <button
+                                        type="button"
+                                        class="btn btn-primary btn-sm dropdown-toggle"
+                                        (click)="showMenu($event, record, actionsMenu)">
+                                        <i class="fa fa-cog"></i> {{ 'Actions' | localize }}
+                                    </button>
+                                </td>
+                                <td>
+                                    @switch (status(record)) {
+                                        @case ('Live') {
                                             <span class="badge badge-light-success">{{ 'Live' | localize }}</span>
-                                        } @else if (isExpired(item)) {
+                                        }
+                                        @case ('Expired') {
                                             <span class="badge badge-light">{{ 'Expired' | localize }}</span>
-                                        } @else {
+                                        }
+                                        @default {
                                             <span class="badge badge-light-warning">{{ 'Scheduled' | localize }}</span>
                                         }
-                                    </td>
-                                    <td>{{ item.title }}</td>
-                                    <td>{{ toDate(item.issueDate) | date: 'dd/MM/yyyy' }}</td>
-                                    <td>{{ toDate(item.expiryDate) | date: 'dd/MM/yyyy' }}</td>
-                                    <td class="text-muted">
-                                        <!-- Blank means everybody. Saying so beats an empty cell that
-                                             looks like missing data. -->
-                                        {{ item.organizationUnitDisplayName || ('Everyone' | localize) }}
-                                    </td>
-                                    <td class="text-end">
-                                        <button class="btn btn-sm btn-light-primary" type="button" (click)="edit(item)">
-                                            {{ 'Edit' | localize }}
-                                        </button>
-                                        <button
-                                            class="btn btn-sm btn-light-danger ms-1"
-                                            type="button"
-                                            (click)="delete(item)">
-                                            {{ 'Delete' | localize }}
-                                        </button>
-                                    </td>
-                                </tr>
-                            }
-                            @if (!items().length) {
-                                <tr>
-                                    <td colspan="6" class="text-center text-muted">{{ 'NoData' | localize }}</td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
-
-                    <div class="d-flex align-items-center justify-content-end gap-2">
-                        <span class="text-muted">{{ totalCount() }}</span>
-                        <button
-                            class="btn btn-sm btn-light"
-                            type="button"
-                            [disabled]="skipCount() === 0"
-                            (click)="previousPage()">
-                            <i class="fa fa-angle-left"></i>
-                        </button>
-                        <button
-                            class="btn btn-sm btn-light"
-                            type="button"
-                            [disabled]="skipCount() + pageSize >= totalCount()"
-                            (click)="nextPage()">
-                            <i class="fa fa-angle-right"></i>
-                        </button>
+                                    }
+                                </td>
+                                <td>{{ record.newsTypeNameEn }}</td>
+                                <td>{{ record.title }}</td>
+                                <td dir="auto">{{ record.titleAr }}</td>
+                                <td>{{ record.issueDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                <td>{{ record.expiryDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                <td>{{ record.organizationUnitTypeNameEn }}</td>
+                                <!-- Only announcements saved before the unit became required have none: everyone sees those. -->
+                                <td>{{ record.organizationUnitDisplayName || ('Everyone' | localize) }}</td>
+                                <td>{{ (record.sendNotification ? 'Yes' : 'No') | localize }}</td>
+                                <td>{{ (record.sendEmail ? 'Yes' : 'No') | localize }}</td>
+                                <td>{{ record.comments }}</td>
+                                <td dir="auto">{{ record.commentAr }}</td>
+                                <td>{{ (record.notificationSent ? 'Yes' : 'No') | localize }}</td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                    @if (primengTableHelper.totalRecordsCount() == 0) {
+                        <div class="primeng-no-data">{{ 'NoData' | localize }}</div>
+                    }
+                    <div class="primeng-paging-container">
+                        <p-paginator
+                            [rows]="primengTableHelper.defaultRecordsCountPerPage"
+                            #paginator
+                            (onPageChange)="getRecords($event)"
+                            [totalRecords]="primengTableHelper.totalRecordsCount()"
+                            [rowsPerPageOptions]="primengTableHelper.predefinedRecordsCountPerPage"
+                            [showCurrentPageReport]="true"
+                            [currentPageReportTemplate]="
+                                'TotalRecordsCount' | localize: primengTableHelper.totalRecordsCount()
+                            " />
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
-<createOrEditAnnouncementModal #createOrEditModal (modalSave)="load()" />
+    <createOrEditAnnouncementModal #createOrEditModal (modalSave)="reloadPage()" />
+</div>

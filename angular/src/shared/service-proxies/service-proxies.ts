@@ -40310,6 +40310,62 @@ export class EmployeeDottedLineManagersServiceProxy {
         }
         return _observableOf(null as any);
     }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    getEmployeesForLookup(body?: GetEmployeeDottedLineManagerEmployeesInput | undefined): Observable<ListResultDtoOfSimpleLookupDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeDottedLineManagers/GetEmployeesForLookup";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetEmployeesForLookup(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetEmployeesForLookup(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+        }));
+    }
+
+    protected processGetEmployeesForLookup(response: HttpResponseBase): Observable<ListResultDtoOfSimpleLookupDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ListResultDtoOfSimpleLookupDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
 }
 
 @Injectable()
@@ -52928,6 +52984,113 @@ export class EmployeeRelationshipsServiceProxy {
         }
         return _observableOf(null as any);
     }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    getEmployeesForLookup(body?: GetEmployeeRelationshipEmployeesInput | undefined): Observable<ListResultDtoOfSimpleLookupDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeRelationships/GetEmployeesForLookup";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetEmployeesForLookup(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetEmployeesForLookup(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+        }));
+    }
+
+    protected processGetEmployeesForLookup(response: HttpResponseBase): Observable<ListResultDtoOfSimpleLookupDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ListResultDtoOfSimpleLookupDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @return OK
+     */
+    getRelationshipTypesForLookup(): Observable<ListResultDtoOfSimpleLookupDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeRelationships/GetRelationshipTypesForLookup";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetRelationshipTypesForLookup(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetRelationshipTypesForLookup(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+        }));
+    }
+
+    protected processGetRelationshipTypesForLookup(response: HttpResponseBase): Observable<ListResultDtoOfSimpleLookupDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ListResultDtoOfSimpleLookupDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
 }
 
 @Injectable()
@@ -64911,6 +65074,62 @@ export class EmployeeWorkExperiencesServiceProxy {
         if (status === 200) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
             return _observableOf(null as any);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    getEmployeesForLookup(body?: GetEmployeeWorkExperienceEmployeesInput | undefined): Observable<ListResultDtoOfSimpleLookupDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeWorkExperiences/GetEmployeesForLookup";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetEmployeesForLookup(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetEmployeesForLookup(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+        }));
+    }
+
+    protected processGetEmployeesForLookup(response: HttpResponseBase): Observable<ListResultDtoOfSimpleLookupDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ListResultDtoOfSimpleLookupDto.fromJS(resultData200);
+            return _observableOf(result200);
             }));
         } else if (status !== 200 && status !== 204) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
@@ -103885,10 +104104,61 @@ export class NewsServiceProxy {
     }
 
     /**
+     * @return OK
+     */
+    getNewsLookups(): Observable<GetNewsLookupsOutput> {
+        let url_ = this.baseUrl + "/api/services/app/News/GetNewsLookups";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetNewsLookups(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetNewsLookups(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<GetNewsLookupsOutput>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<GetNewsLookupsOutput>;
+        }));
+    }
+
+    protected processGetNewsLookups(response: HttpResponseBase): Observable<GetNewsLookupsOutput> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = GetNewsLookupsOutput.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
      * @param body (optional) 
      * @return OK
      */
-    createOrEdit(body?: CreateOrEditNewsDto | undefined): Observable<void> {
+    createOrEdit(body?: CreateOrEditNewsDto | undefined): Observable<number> {
         let url_ = this.baseUrl + "/api/services/app/News/CreateOrEdit";
         url_ = url_.replace(/[?&]$/, "");
 
@@ -103900,6 +104170,7 @@ export class NewsServiceProxy {
             responseType: "blob",
             headers: new HttpHeaders({
                 "Content-Type": "application/json",
+                "Accept": "application/json"
             })
         };
 
@@ -103910,14 +104181,14 @@ export class NewsServiceProxy {
                 try {
                     return this.processCreateOrEdit(response_ as any);
                 } catch (e) {
-                    return _observableThrow(e) as any as Observable<void>;
+                    return _observableThrow(e) as any as Observable<number>;
                 }
             } else
-                return _observableThrow(response_) as any as Observable<void>;
+                return _observableThrow(response_) as any as Observable<number>;
         }));
     }
 
-    protected processCreateOrEdit(response: HttpResponseBase): Observable<void> {
+    protected processCreateOrEdit(response: HttpResponseBase): Observable<number> {
         const status = response.status;
         const responseBlob =
             response instanceof HttpResponse ? response.body :
@@ -103926,7 +104197,11 @@ export class NewsServiceProxy {
         let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
         if (status === 200) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
-            return _observableOf(null as any);
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+                result200 = resultData200 !== undefined ? resultData200 : null as any;
+    
+            return _observableOf(result200);
             }));
         } else if (status !== 200 && status !== 204) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
@@ -200595,7 +200870,7 @@ export class CreateOrEditEmployeeWorkExperienceDto implements ICreateOrEditEmplo
     employeeId!: number;
     startDate!: DateTime;
     endDate!: DateTime;
-    company!: string;
+    company!: string | undefined;
     position!: string | undefined;
     location!: string | undefined;
     reasonForLeaving!: string | undefined;
@@ -200648,7 +200923,7 @@ export interface ICreateOrEditEmployeeWorkExperienceDto {
     employeeId: number;
     startDate: DateTime;
     endDate: DateTime;
-    company: string;
+    company: string | undefined;
     position: string | undefined;
     location: string | undefined;
     reasonForLeaving: string | undefined;
@@ -203767,7 +204042,6 @@ export class CreateOrEditNewsDto implements ICreateOrEditNewsDto {
     sendEmail!: boolean;
     comments!: string | undefined;
     commentAr!: string | undefined;
-    notificationSent!: boolean;
     documentHtml!: string | undefined;
 
     constructor(data?: ICreateOrEditNewsDto) {
@@ -203793,7 +204067,6 @@ export class CreateOrEditNewsDto implements ICreateOrEditNewsDto {
             this.sendEmail = _data["sendEmail"];
             this.comments = _data["comments"];
             this.commentAr = _data["commentAr"];
-            this.notificationSent = _data["notificationSent"];
             this.documentHtml = _data["documentHtml"];
         }
     }
@@ -203819,7 +204092,6 @@ export class CreateOrEditNewsDto implements ICreateOrEditNewsDto {
         data["sendEmail"] = this.sendEmail;
         data["comments"] = this.comments;
         data["commentAr"] = this.commentAr;
-        data["notificationSent"] = this.notificationSent;
         data["documentHtml"] = this.documentHtml;
         return data;
     }
@@ -203838,7 +204110,6 @@ export interface ICreateOrEditNewsDto {
     sendEmail: boolean;
     comments: string | undefined;
     commentAr: string | undefined;
-    notificationSent: boolean;
     documentHtml: string | undefined;
 }
 
@@ -234107,6 +234378,8 @@ export class EmployeeWorkExperienceDto implements IEmployeeWorkExperienceDto {
     employeeFullNameEn!: string | undefined;
     startDate!: DateTime;
     endDate!: DateTime;
+    totalExperienceYears!: number;
+    totalExperienceMonths!: number;
     company!: string | undefined;
     position!: string | undefined;
     location!: string | undefined;
@@ -234129,6 +234402,8 @@ export class EmployeeWorkExperienceDto implements IEmployeeWorkExperienceDto {
             this.employeeFullNameEn = _data["employeeFullNameEn"];
             this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
             this.endDate = _data["endDate"] ? DateTime.fromISO(_data["endDate"].toString()) : undefined as any;
+            this.totalExperienceYears = _data["totalExperienceYears"];
+            this.totalExperienceMonths = _data["totalExperienceMonths"];
             this.company = _data["company"];
             this.position = _data["position"];
             this.location = _data["location"];
@@ -234151,6 +234426,8 @@ export class EmployeeWorkExperienceDto implements IEmployeeWorkExperienceDto {
         data["employeeFullNameEn"] = this.employeeFullNameEn;
         data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
         data["endDate"] = this.endDate ? this.endDate.toString() : undefined as any;
+        data["totalExperienceYears"] = this.totalExperienceYears;
+        data["totalExperienceMonths"] = this.totalExperienceMonths;
         data["company"] = this.company;
         data["position"] = this.position;
         data["location"] = this.location;
@@ -234166,6 +234443,8 @@ export interface IEmployeeWorkExperienceDto {
     employeeFullNameEn: string | undefined;
     startDate: DateTime;
     endDate: DateTime;
+    totalExperienceYears: number;
+    totalExperienceMonths: number;
     company: string | undefined;
     position: string | undefined;
     location: string | undefined;
@@ -245138,6 +245417,7 @@ export class GetAllEmployeeDottedLineManagersInput implements IGetAllEmployeeDot
     skipCount!: number;
     sorting!: string | undefined;
     employeeId!: number | undefined;
+    filter!: string | undefined;
 
     constructor(data?: IGetAllEmployeeDottedLineManagersInput) {
         if (data) {
@@ -245154,6 +245434,7 @@ export class GetAllEmployeeDottedLineManagersInput implements IGetAllEmployeeDot
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
             this.employeeId = _data["employeeId"];
+            this.filter = _data["filter"];
         }
     }
 
@@ -245170,6 +245451,7 @@ export class GetAllEmployeeDottedLineManagersInput implements IGetAllEmployeeDot
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
         data["employeeId"] = this.employeeId;
+        data["filter"] = this.filter;
         return data;
     }
 }
@@ -245179,6 +245461,7 @@ export interface IGetAllEmployeeDottedLineManagersInput {
     skipCount: number;
     sorting: string | undefined;
     employeeId: number | undefined;
+    filter: string | undefined;
 }
 
 export class GetAllEmployeeDutyPeriodsInput implements IGetAllEmployeeDutyPeriodsInput {
@@ -247022,6 +247305,7 @@ export class GetAllEmployeeRelationshipsInput implements IGetAllEmployeeRelation
     skipCount!: number;
     sorting!: string | undefined;
     employeeId!: number | undefined;
+    filter!: string | undefined;
 
     constructor(data?: IGetAllEmployeeRelationshipsInput) {
         if (data) {
@@ -247038,6 +247322,7 @@ export class GetAllEmployeeRelationshipsInput implements IGetAllEmployeeRelation
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
             this.employeeId = _data["employeeId"];
+            this.filter = _data["filter"];
         }
     }
 
@@ -247054,6 +247339,7 @@ export class GetAllEmployeeRelationshipsInput implements IGetAllEmployeeRelation
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
         data["employeeId"] = this.employeeId;
+        data["filter"] = this.filter;
         return data;
     }
 }
@@ -247063,6 +247349,7 @@ export interface IGetAllEmployeeRelationshipsInput {
     skipCount: number;
     sorting: string | undefined;
     employeeId: number | undefined;
+    filter: string | undefined;
 }
 
 export class GetAllEmployeeRemunerationsInput implements IGetAllEmployeeRemunerationsInput {
@@ -248838,6 +249125,7 @@ export class GetAllEmployeeWorkExperiencesInput implements IGetAllEmployeeWorkEx
     skipCount!: number;
     sorting!: string | undefined;
     employeeId!: number | undefined;
+    filter!: string | undefined;
 
     constructor(data?: IGetAllEmployeeWorkExperiencesInput) {
         if (data) {
@@ -248854,6 +249142,7 @@ export class GetAllEmployeeWorkExperiencesInput implements IGetAllEmployeeWorkEx
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
             this.employeeId = _data["employeeId"];
+            this.filter = _data["filter"];
         }
     }
 
@@ -248870,6 +249159,7 @@ export class GetAllEmployeeWorkExperiencesInput implements IGetAllEmployeeWorkEx
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
         data["employeeId"] = this.employeeId;
+        data["filter"] = this.filter;
         return data;
     }
 }
@@ -248879,6 +249169,7 @@ export interface IGetAllEmployeeWorkExperiencesInput {
     skipCount: number;
     sorting: string | undefined;
     employeeId: number | undefined;
+    filter: string | undefined;
 }
 
 export class GetAllEmployeeWorkflowRolesInput implements IGetAllEmployeeWorkflowRolesInput {
@@ -265709,8 +266000,48 @@ export interface IGetEmployeeDocumentReportInput {
     documentTypeCode: string | undefined;
 }
 
+export class GetEmployeeDottedLineManagerEmployeesInput implements IGetEmployeeDottedLineManagerEmployeesInput {
+    filter!: string | undefined;
+
+    constructor(data?: IGetEmployeeDottedLineManagerEmployeesInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.filter = _data["filter"];
+        }
+    }
+
+    static fromJS(data: any): GetEmployeeDottedLineManagerEmployeesInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetEmployeeDottedLineManagerEmployeesInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["filter"] = this.filter;
+        return data;
+    }
+}
+
+export interface IGetEmployeeDottedLineManagerEmployeesInput {
+    filter: string | undefined;
+}
+
 export class GetEmployeeDottedLineManagerForEditOutput implements IGetEmployeeDottedLineManagerForEditOutput {
     employeeDottedLineManager!: CreateOrEditEmployeeDottedLineManagerDto;
+    employeeCode!: string | undefined;
+    employeeFullNameEn!: string | undefined;
+    managerCode!: string | undefined;
+    managerFullNameEn!: string | undefined;
 
     constructor(data?: IGetEmployeeDottedLineManagerForEditOutput) {
         if (data) {
@@ -265724,6 +266055,10 @@ export class GetEmployeeDottedLineManagerForEditOutput implements IGetEmployeeDo
     init(_data?: any) {
         if (_data) {
             this.employeeDottedLineManager = _data["employeeDottedLineManager"] ? CreateOrEditEmployeeDottedLineManagerDto.fromJS(_data["employeeDottedLineManager"]) : undefined as any;
+            this.employeeCode = _data["employeeCode"];
+            this.employeeFullNameEn = _data["employeeFullNameEn"];
+            this.managerCode = _data["managerCode"];
+            this.managerFullNameEn = _data["managerFullNameEn"];
         }
     }
 
@@ -265737,12 +266072,20 @@ export class GetEmployeeDottedLineManagerForEditOutput implements IGetEmployeeDo
     toJSON(data?: any) {
         data = typeof data === 'object' ? data : {};
         data["employeeDottedLineManager"] = this.employeeDottedLineManager ? this.employeeDottedLineManager.toJSON() : undefined as any;
+        data["employeeCode"] = this.employeeCode;
+        data["employeeFullNameEn"] = this.employeeFullNameEn;
+        data["managerCode"] = this.managerCode;
+        data["managerFullNameEn"] = this.managerFullNameEn;
         return data;
     }
 }
 
 export interface IGetEmployeeDottedLineManagerForEditOutput {
     employeeDottedLineManager: CreateOrEditEmployeeDottedLineManagerDto;
+    employeeCode: string | undefined;
+    employeeFullNameEn: string | undefined;
+    managerCode: string | undefined;
+    managerFullNameEn: string | undefined;
 }
 
 export class GetEmployeeDutyPeriodForEditOutput implements IGetEmployeeDutyPeriodForEditOutput {
@@ -268805,8 +269148,49 @@ export interface IGetEmployeeRejoinReportInput {
     employeeStatus: EmployeeStatus;
 }
 
+export class GetEmployeeRelationshipEmployeesInput implements IGetEmployeeRelationshipEmployeesInput {
+    filter!: string | undefined;
+
+    constructor(data?: IGetEmployeeRelationshipEmployeesInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.filter = _data["filter"];
+        }
+    }
+
+    static fromJS(data: any): GetEmployeeRelationshipEmployeesInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetEmployeeRelationshipEmployeesInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["filter"] = this.filter;
+        return data;
+    }
+}
+
+export interface IGetEmployeeRelationshipEmployeesInput {
+    filter: string | undefined;
+}
+
 export class GetEmployeeRelationshipForEditOutput implements IGetEmployeeRelationshipForEditOutput {
     employeeRelationship!: CreateOrEditEmployeeRelationshipDto;
+    employeeCode!: string | undefined;
+    employeeFullNameEn!: string | undefined;
+    relationshipTypeName!: string | undefined;
+    relatedEmployeeCode!: string | undefined;
+    relatedEmployeeFullNameEn!: string | undefined;
 
     constructor(data?: IGetEmployeeRelationshipForEditOutput) {
         if (data) {
@@ -268820,6 +269204,11 @@ export class GetEmployeeRelationshipForEditOutput implements IGetEmployeeRelatio
     init(_data?: any) {
         if (_data) {
             this.employeeRelationship = _data["employeeRelationship"] ? CreateOrEditEmployeeRelationshipDto.fromJS(_data["employeeRelationship"]) : undefined as any;
+            this.employeeCode = _data["employeeCode"];
+            this.employeeFullNameEn = _data["employeeFullNameEn"];
+            this.relationshipTypeName = _data["relationshipTypeName"];
+            this.relatedEmployeeCode = _data["relatedEmployeeCode"];
+            this.relatedEmployeeFullNameEn = _data["relatedEmployeeFullNameEn"];
         }
     }
 
@@ -268833,12 +269222,22 @@ export class GetEmployeeRelationshipForEditOutput implements IGetEmployeeRelatio
     toJSON(data?: any) {
         data = typeof data === 'object' ? data : {};
         data["employeeRelationship"] = this.employeeRelationship ? this.employeeRelationship.toJSON() : undefined as any;
+        data["employeeCode"] = this.employeeCode;
+        data["employeeFullNameEn"] = this.employeeFullNameEn;
+        data["relationshipTypeName"] = this.relationshipTypeName;
+        data["relatedEmployeeCode"] = this.relatedEmployeeCode;
+        data["relatedEmployeeFullNameEn"] = this.relatedEmployeeFullNameEn;
         return data;
     }
 }
 
 export interface IGetEmployeeRelationshipForEditOutput {
     employeeRelationship: CreateOrEditEmployeeRelationshipDto;
+    employeeCode: string | undefined;
+    employeeFullNameEn: string | undefined;
+    relationshipTypeName: string | undefined;
+    relatedEmployeeCode: string | undefined;
+    relatedEmployeeFullNameEn: string | undefined;
 }
 
 export class GetEmployeeRemunerationEmployeesInput implements IGetEmployeeRemunerationEmployeesInput {
@@ -271213,8 +271612,46 @@ export interface IGetEmployeeWageAccountForEditOutput {
     employeeWageAccount: CreateOrEditEmployeeWageAccountDto;
 }
 
+export class GetEmployeeWorkExperienceEmployeesInput implements IGetEmployeeWorkExperienceEmployeesInput {
+    filter!: string | undefined;
+
+    constructor(data?: IGetEmployeeWorkExperienceEmployeesInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.filter = _data["filter"];
+        }
+    }
+
+    static fromJS(data: any): GetEmployeeWorkExperienceEmployeesInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetEmployeeWorkExperienceEmployeesInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["filter"] = this.filter;
+        return data;
+    }
+}
+
+export interface IGetEmployeeWorkExperienceEmployeesInput {
+    filter: string | undefined;
+}
+
 export class GetEmployeeWorkExperienceForEditOutput implements IGetEmployeeWorkExperienceForEditOutput {
     employeeWorkExperience!: CreateOrEditEmployeeWorkExperienceDto;
+    employeeCode!: string | undefined;
+    employeeFullNameEn!: string | undefined;
 
     constructor(data?: IGetEmployeeWorkExperienceForEditOutput) {
         if (data) {
@@ -271228,6 +271665,8 @@ export class GetEmployeeWorkExperienceForEditOutput implements IGetEmployeeWorkE
     init(_data?: any) {
         if (_data) {
             this.employeeWorkExperience = _data["employeeWorkExperience"] ? CreateOrEditEmployeeWorkExperienceDto.fromJS(_data["employeeWorkExperience"]) : undefined as any;
+            this.employeeCode = _data["employeeCode"];
+            this.employeeFullNameEn = _data["employeeFullNameEn"];
         }
     }
 
@@ -271241,12 +271680,16 @@ export class GetEmployeeWorkExperienceForEditOutput implements IGetEmployeeWorkE
     toJSON(data?: any) {
         data = typeof data === 'object' ? data : {};
         data["employeeWorkExperience"] = this.employeeWorkExperience ? this.employeeWorkExperience.toJSON() : undefined as any;
+        data["employeeCode"] = this.employeeCode;
+        data["employeeFullNameEn"] = this.employeeFullNameEn;
         return data;
     }
 }
 
 export interface IGetEmployeeWorkExperienceForEditOutput {
     employeeWorkExperience: CreateOrEditEmployeeWorkExperienceDto;
+    employeeCode: string | undefined;
+    employeeFullNameEn: string | undefined;
 }
 
 export class GetEmployeeWorkLocationReportInput implements IGetEmployeeWorkLocationReportInput {
@@ -275879,6 +276322,7 @@ export interface IGetNationalityForEditOutput {
 
 export class GetNewsForEditOutput implements IGetNewsForEditOutput {
     news!: CreateOrEditNewsDto;
+    notificationSent!: boolean;
 
     constructor(data?: IGetNewsForEditOutput) {
         if (data) {
@@ -275892,6 +276336,7 @@ export class GetNewsForEditOutput implements IGetNewsForEditOutput {
     init(_data?: any) {
         if (_data) {
             this.news = _data["news"] ? CreateOrEditNewsDto.fromJS(_data["news"]) : undefined as any;
+            this.notificationSent = _data["notificationSent"];
         }
     }
 
@@ -275905,12 +276350,86 @@ export class GetNewsForEditOutput implements IGetNewsForEditOutput {
     toJSON(data?: any) {
         data = typeof data === 'object' ? data : {};
         data["news"] = this.news ? this.news.toJSON() : undefined as any;
+        data["notificationSent"] = this.notificationSent;
         return data;
     }
 }
 
 export interface IGetNewsForEditOutput {
     news: CreateOrEditNewsDto;
+    notificationSent: boolean;
+}
+
+export class GetNewsLookupsOutput implements IGetNewsLookupsOutput {
+    newsTypes!: SimpleLookupDto[] | undefined;
+    organizationUnitTypes!: SimpleLookupDto[] | undefined;
+    organizationUnits!: NewsOrganizationUnitDto[] | undefined;
+    emailSetup!: string | undefined;
+
+    constructor(data?: IGetNewsLookupsOutput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            if (Array.isArray(_data["newsTypes"])) {
+                this.newsTypes = [] as any;
+                for (let item of _data["newsTypes"])
+                    this.newsTypes!.push(SimpleLookupDto.fromJS(item));
+            }
+            if (Array.isArray(_data["organizationUnitTypes"])) {
+                this.organizationUnitTypes = [] as any;
+                for (let item of _data["organizationUnitTypes"])
+                    this.organizationUnitTypes!.push(SimpleLookupDto.fromJS(item));
+            }
+            if (Array.isArray(_data["organizationUnits"])) {
+                this.organizationUnits = [] as any;
+                for (let item of _data["organizationUnits"])
+                    this.organizationUnits!.push(NewsOrganizationUnitDto.fromJS(item));
+            }
+            this.emailSetup = _data["emailSetup"];
+        }
+    }
+
+    static fromJS(data: any): GetNewsLookupsOutput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetNewsLookupsOutput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        if (Array.isArray(this.newsTypes)) {
+            data["newsTypes"] = [];
+            for (let item of this.newsTypes)
+                data["newsTypes"].push(item ? item.toJSON() : undefined as any);
+        }
+        if (Array.isArray(this.organizationUnitTypes)) {
+            data["organizationUnitTypes"] = [];
+            for (let item of this.organizationUnitTypes)
+                data["organizationUnitTypes"].push(item ? item.toJSON() : undefined as any);
+        }
+        if (Array.isArray(this.organizationUnits)) {
+            data["organizationUnits"] = [];
+            for (let item of this.organizationUnits)
+                data["organizationUnits"].push(item ? item.toJSON() : undefined as any);
+        }
+        data["emailSetup"] = this.emailSetup;
+        return data;
+    }
+}
+
+export interface IGetNewsLookupsOutput {
+    newsTypes: SimpleLookupDto[] | undefined;
+    organizationUnitTypes: SimpleLookupDto[] | undefined;
+    organizationUnits: NewsOrganizationUnitDto[] | undefined;
+    emailSetup: string | undefined;
 }
 
 export class GetNewsReportInput implements IGetNewsReportInput {
@@ -304364,6 +304883,46 @@ export interface IMyDashboardAlertsDto {
     workAnniversariesThisMonth: number;
 }
 
+export class MyDashboardAnnouncementAttachmentDto implements IMyDashboardAnnouncementAttachmentDto {
+    id!: number;
+    fileName!: string | undefined;
+
+    constructor(data?: IMyDashboardAnnouncementAttachmentDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.id = _data["id"];
+            this.fileName = _data["fileName"];
+        }
+    }
+
+    static fromJS(data: any): MyDashboardAnnouncementAttachmentDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new MyDashboardAnnouncementAttachmentDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["fileName"] = this.fileName;
+        return data;
+    }
+}
+
+export interface IMyDashboardAnnouncementAttachmentDto {
+    id: number;
+    fileName: string | undefined;
+}
+
 export class MyDashboardAnnouncementDto implements IMyDashboardAnnouncementDto {
     id!: number;
     title!: string | undefined;
@@ -304371,6 +304930,7 @@ export class MyDashboardAnnouncementDto implements IMyDashboardAnnouncementDto {
     body!: string | undefined;
     bodyAr!: string | undefined;
     issueDate!: DateTime;
+    attachments!: MyDashboardAnnouncementAttachmentDto[] | undefined;
 
     constructor(data?: IMyDashboardAnnouncementDto) {
         if (data) {
@@ -304389,6 +304949,11 @@ export class MyDashboardAnnouncementDto implements IMyDashboardAnnouncementDto {
             this.body = _data["body"];
             this.bodyAr = _data["bodyAr"];
             this.issueDate = _data["issueDate"] ? DateTime.fromISO(_data["issueDate"].toString()) : undefined as any;
+            if (Array.isArray(_data["attachments"])) {
+                this.attachments = [] as any;
+                for (let item of _data["attachments"])
+                    this.attachments!.push(MyDashboardAnnouncementAttachmentDto.fromJS(item));
+            }
         }
     }
 
@@ -304407,6 +304972,11 @@ export class MyDashboardAnnouncementDto implements IMyDashboardAnnouncementDto {
         data["body"] = this.body;
         data["bodyAr"] = this.bodyAr;
         data["issueDate"] = this.issueDate ? this.issueDate.toString() : undefined as any;
+        if (Array.isArray(this.attachments)) {
+            data["attachments"] = [];
+            for (let item of this.attachments)
+                data["attachments"].push(item ? item.toJSON() : undefined as any);
+        }
         return data;
     }
 }
@@ -304418,6 +304988,7 @@ export interface IMyDashboardAnnouncementDto {
     body: string | undefined;
     bodyAr: string | undefined;
     issueDate: DateTime;
+    attachments: MyDashboardAnnouncementAttachmentDto[] | undefined;
 }
 
 export class MyDashboardAttendanceDto implements IMyDashboardAttendanceDto {
@@ -308084,6 +308655,54 @@ export interface INewsDto {
     commentAr: string | undefined;
     notificationSent: boolean;
     documentHtml: string | undefined;
+}
+
+export class NewsOrganizationUnitDto implements INewsOrganizationUnitDto {
+    id!: number;
+    nameEn!: string | undefined;
+    nameAr!: string | undefined;
+    organizationUnitTypeId!: number;
+
+    constructor(data?: INewsOrganizationUnitDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.id = _data["id"];
+            this.nameEn = _data["nameEn"];
+            this.nameAr = _data["nameAr"];
+            this.organizationUnitTypeId = _data["organizationUnitTypeId"];
+        }
+    }
+
+    static fromJS(data: any): NewsOrganizationUnitDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new NewsOrganizationUnitDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["nameEn"] = this.nameEn;
+        data["nameAr"] = this.nameAr;
+        data["organizationUnitTypeId"] = this.organizationUnitTypeId;
+        return data;
+    }
+}
+
+export interface INewsOrganizationUnitDto {
+    id: number;
+    nameEn: string | undefined;
+    nameAr: string | undefined;
+    organizationUnitTypeId: number;
 }
 
 export class NewsReportRowDto implements INewsReportRowDto {

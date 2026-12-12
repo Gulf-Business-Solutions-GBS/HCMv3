@@ -43,11 +43,28 @@ public class CreateOrEditEmployeeRelationshipDto
 public class GetEmployeeRelationshipForEditOutput
 {
     public CreateOrEditEmployeeRelationshipDto EmployeeRelationship { get; set; }
+
+    /// <summary>The two employees and how they are related, shown in the dialog.</summary>
+    public string EmployeeCode { get; set; }
+    public string EmployeeFullNameEn { get; set; }
+    public string RelationshipTypeName { get; set; }
+    public string RelatedEmployeeCode { get; set; }
+    public string RelatedEmployeeFullNameEn { get; set; }
+}
+
+/// <summary>The employees the dialog's Employee and Related Employee lookups offer (legacy: every employee).</summary>
+public class GetEmployeeRelationshipEmployeesInput
+{
+    /// <summary>Optional text matched against the employee's code and English and Arabic names.</summary>
+    public string Filter { get; set; }
 }
 
 public class GetAllEmployeeRelationshipsInput : PagedAndSortedResultRequestDto, IShouldNormalize
 {
     public int? EmployeeId { get; set; }
+
+    /// <summary>Optional text matched against the relationship type and the codes and names of both employees.</summary>
+    public string Filter { get; set; }
 
     public void Normalize()
     {

@@ -3,37 +3,73 @@
   "lang": "en",
   "title": "Announcements — Create / Edit",
   "entity": "HCMv3.PersonnelAdministration.News",
-  "overviewHtml": "<p>A company announcement for employees.</p><p>Employees see announcements on their self-service dashboard between the issue date and the expiry date. The notification and email options are stored, but announcements are not sent by notification or email at present.</p>",
+  "overviewHtml": "<p>A company announcement for employees.</p><p>Employees see an announcement on their self-service dashboard between the issue date and the expiry date, if they belong to the chosen organization unit or to a unit below it. Notifications and emails are sent once, by the daily notification job, while the announcement is in that period.</p>",
   "aliasIndex": {
-    "loc:Title": "News.Title",
+    "loc:AnnouncementType": "News.NewsTypeId",
+    "dom:Announcement_NewsTypeId": "News.NewsTypeId",
+    "loc:OrganizationUnitType": "News.OrganizationUnitTypeId",
+    "dom:Announcement_OrganizationUnitTypeId": "News.OrganizationUnitTypeId",
+    "loc:AnnouncementTitle": "News.Title",
     "dom:Announcement_Title": "News.Title",
     "loc:TitleAr": "News.TitleAr",
     "dom:Announcement_TitleAr": "News.TitleAr",
+    "loc:OrganizationUnit": "News.OrganizationUnitId",
+    "dom:Announcement_OrganizationUnitId": "News.OrganizationUnitId",
     "loc:IssueDate": "News.IssueDate",
     "dom:Announcement_IssueDate": "News.IssueDate",
+    "loc:SendEmail": "News.SendEmail",
+    "dom:Announcement_SendEmail": "News.SendEmail",
     "loc:ExpiryDate": "News.ExpiryDate",
     "dom:Announcement_ExpiryDate": "News.ExpiryDate",
-    "loc:Summary": "News.Comments",
-    "dom:Announcement_Comments": "News.Comments",
-    "loc:SummaryAr": "News.CommentAr",
-    "dom:Announcement_CommentAr": "News.CommentAr",
     "loc:SendNotification": "News.SendNotification",
     "dom:Announcement_SendNotification": "News.SendNotification",
-    "loc:SendEmail": "News.SendEmail",
-    "dom:Announcement_SendEmail": "News.SendEmail"
+    "loc:CommentEn": "News.Comments",
+    "dom:Announcement_Comments": "News.Comments",
+    "loc:CommentAr": "News.CommentAr",
+    "dom:Announcement_CommentAr": "News.CommentAr",
+    "loc:DocumentHtml": "News.DocumentHtml",
+    "dom:Announcement_DocumentHtml": "News.DocumentHtml"
   },
   "fields": [
     {
-      "id": "News.Title",
-      "label": "Title",
+      "id": "News.NewsTypeId",
+      "label": "AnnouncementType",
       "section": "Announcements",
       "aliases": [
-        "loc:Title",
+        "loc:AnnouncementType",
+        "dom:Announcement_NewsTypeId"
+      ],
+      "rules": "Required. Chosen from News Type master data.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The kind of announcement.</p><p><strong>Example.</strong> General</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "News.OrganizationUnitTypeId",
+      "label": "OrganizationUnitType",
+      "section": "Announcements",
+      "aliases": [
+        "loc:OrganizationUnitType",
+        "dom:Announcement_OrganizationUnitTypeId"
+      ],
+      "rules": "Required. Chosen from Organization Unit Type master data.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The level of the organization the announcement is for.</p><p><strong>Example.</strong> Department</p><p><strong>Why it matters.</strong> Decides which units can be chosen under Organization Unit.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "News.Title",
+      "label": "AnnouncementTitle",
+      "section": "Announcements",
+      "aliases": [
+        "loc:AnnouncementTitle",
         "dom:Announcement_Title"
       ],
       "rules": "Required. Maximum 256 characters.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> The announcement title in English.</p><p><strong>Example.</strong> Office closed for National Day</p>",
+      "html": "<p><strong>What it is.</strong> The announcement title in English.</p><p><strong>Example.</strong> Office closed for National Day</p><p><strong>Why it matters.</strong> Used as the subject of the email.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -52,6 +88,20 @@
       "stub": false
     },
     {
+      "id": "News.OrganizationUnitId",
+      "label": "OrganizationUnit",
+      "section": "Announcements",
+      "aliases": [
+        "loc:OrganizationUnit",
+        "dom:Announcement_OrganizationUnitId"
+      ],
+      "rules": "Required. Chosen from Organization Unit master data.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The unit the announcement is for.</p><p><strong>Example.</strong> Finance</p><p><strong>Why it matters.</strong> Everyone in the unit and in the units below it receives it. Choose the company itself to reach everyone.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "News.IssueDate",
       "label": "IssueDate",
       "section": "Announcements",
@@ -62,6 +112,20 @@
       "rules": "Required. Date value.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The date the announcement starts showing.</p><p><strong>Example.</strong> 20 Feb 2027</p><p><strong>Why it matters.</strong> Cannot be after the expiry date.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "News.SendEmail",
+      "label": "SendEmail",
+      "section": "Announcements",
+      "aliases": [
+        "loc:SendEmail",
+        "dom:Announcement_SendEmail"
+      ],
+      "rules": "Yes or no.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Whether to email the recipients.</p><p><strong>Why it matters.</strong> Sent once, to employees with an email address on their record.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -80,34 +144,6 @@
       "stub": false
     },
     {
-      "id": "News.Comments",
-      "label": "Summary",
-      "section": "Announcements",
-      "aliases": [
-        "loc:Summary",
-        "dom:Announcement_Comments"
-      ],
-      "rules": "Optional. Maximum 500 characters.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The announcement text in English.</p><p><strong>Example.</strong> The office will be closed on 25 and 26 February.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "News.CommentAr",
-      "label": "SummaryAr",
-      "section": "Announcements",
-      "aliases": [
-        "loc:SummaryAr",
-        "dom:Announcement_CommentAr"
-      ],
-      "rules": "Optional. Maximum 500 characters.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The announcement text in Arabic.</p><p><strong>Example.</strong> سيُغلق المكتب يومي 25 و26 فبراير.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "News.SendNotification",
       "label": "SendNotification",
       "section": "Announcements",
@@ -117,21 +153,49 @@
       ],
       "rules": "Yes or no.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> Whether to notify employees in the app.</p><p><strong>Why it matters.</strong> Stored only; no notification is sent at present.</p>",
+      "html": "<p><strong>What it is.</strong> Whether to notify the recipients in the app.</p><p><strong>Why it matters.</strong> Sent once. An employee's delegate is notified too.</p>",
       "adminHtml": "",
       "stub": false
     },
     {
-      "id": "News.SendEmail",
-      "label": "SendEmail",
+      "id": "News.Comments",
+      "label": "CommentEn",
       "section": "Announcements",
       "aliases": [
-        "loc:SendEmail",
-        "dom:Announcement_SendEmail"
+        "loc:CommentEn",
+        "dom:Announcement_Comments"
       ],
-      "rules": "Yes or no.",
+      "rules": "Optional. Maximum 500 characters.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> Whether to email employees.</p><p><strong>Why it matters.</strong> Stored only; no email is sent at present.</p>",
+      "html": "<p><strong>What it is.</strong> The announcement text in English.</p><p><strong>Example.</strong> The office will be closed on 25 and 26 February.</p><p><strong>Why it matters.</strong> This is the text of the dashboard panel, the notification and the email.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "News.CommentAr",
+      "label": "CommentAr",
+      "section": "Announcements",
+      "aliases": [
+        "loc:CommentAr",
+        "dom:Announcement_CommentAr"
+      ],
+      "rules": "Optional. Maximum 500 characters.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The announcement text in Arabic.</p><p><strong>Example.</strong> سيُغلق المكتب يومي 25 و26 فبراير.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "News.DocumentHtml",
+      "label": "DocumentHtml",
+      "section": "Announcements",
+      "aliases": [
+        "loc:DocumentHtml",
+        "dom:Announcement_DocumentHtml"
+      ],
+      "rules": "Optional.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The full announcement, with formatting.</p><p><strong>Why it matters.</strong> Its text is shown on the dashboard when the English comment is empty.</p>",
       "adminHtml": "",
       "stub": false
     }

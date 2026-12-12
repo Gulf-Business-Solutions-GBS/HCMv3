@@ -13,7 +13,16 @@ permissions: [Pages.PersonnelAdministration.EmployeeRelationships.Create]
 
 صلة بين هذا الموظف وموظف آخر -- كزوج أو قريب يعمل في المؤسسة نفسها.
 
-تُسجَّل للرجوع إليها، ولا يقرؤها أي احتساب أو خطوة اعتماد حالياً.
+لا تحتسب شيئاً. ويقرؤها تقييم الأداء: فخطوة التقييم التي تضيف المقيّمين حسب صلة القرابة تضيف الموظفين ذوي الصلة الذين تشمل فترتهم تاريخ اليوم.
+
+## Employee {#EmployeeRelationship.EmployeeId}
+<!-- alias: loc:Employee, dom:EmployeeRelationship_EmployeeId -->
+
+**ما هو.** الموظف صاحب الصلة. يُختار من قائمة الموظفين عند فتح السجل من شاشة تفاصيل صلة القرابة، ويكون ثابتاً عند فتحه من سجل الموظف نفسه.
+
+**مثال.** 1025 - أحمد علي
+
+**القواعد.** إلزامي. يُختار من قائمة الموظفين.
 
 ## RelationshipType {#EmployeeRelationship.RelationshipTypeId}
 <!-- alias: loc:RelationshipType, dom:EmployeeRelationship_RelationshipTypeId -->
