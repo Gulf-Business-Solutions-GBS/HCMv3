@@ -287,4 +287,68 @@ public class EmployeeBanksAppService_Tests : AppTestBase
         result.EmployeeBank.StartDate.ShouldBe(new DateTime(2024, 1, 1));
         typeof(CreateOrEditEmployeeBankDto).GetProperty("EndDate").ShouldBeNull();
     }
+
+    [Fact]
+    public async Task Should_List_Every_Employees_Banks_And_Filter_By_Text()
+    {
+        //Arrange
+        var first = CreateTestEmployee("EB910");
+        var second = CreateTestEmployee("EB920");
+        var bank = CreateTestBank("BK910");
+        var otherBank = CreateTestBank("BK920");
+        await AddAsync(first.Id, bank.Id, new DateTime(2024, 1, 1));
+        await AddAsync(second.Id, otherBank.Id, new DateTime(2024, 1, 1));
+
+        //Act
+        var all = await _appService.GetAll(new GetAllEmployeeBanksInput { Sorting = "accountNum ASC" });
+        var byBank = await _appService.GetAll(new GetAllEmployeeBanksInput { Filter = " BK920 " });
+        var byEmployee = await _appService.GetAll(new GetAllEmployeeBanksInput { Filter = "EB910" });
+
+        //Assert
+        all.Items.Select(i => i.EmployeeCode).ShouldBe(new[] { "EB910", "EB920" }, ignoreOrder: true);
+        byBank.Items.Single().EmployeeCode.ShouldBe("EB920");
+        byEmployee.Items.Single().BankNameEn.ShouldBe("BK910");
+    }
+
+    [Fact]
+    public async Task Should_Offer_Every_Employee_In_The_Lookup()
+    {
+        //Arrange
+        CreateTestEmployee("EB1000");
+        CreateTestEmployee("EB930");
+
+        //Act
+        var result = await _appService.GetEmployeesForLookup(new GetEmployeeBankEmployeesInput { Filter = "EB" });
+
+        //Assert -- shorter codes first, so EB930 comes before EB1000
+        result.Items.Select(i => i.Code).ShouldBe(new[] { "EB930", "EB1000" });
+    }
+
+    [Fact]
+    public async Task Should_Return_The_Employee_For_Edit()
+    {
+        //Arrange
+        var employee = CreateTestEmployee("EB940");
+        var id = await AddAsync(employee.Id, CreateTestBank("BK940").Id, new DateTime(2024, 1, 1));
+
+        //Act
+        var result = await _appService.GetEmployeeBankForEdit(new EntityDto(id));
+
+        //Assert
+        result.EmployeeCode.ShouldBe("EB940");
+        result.EmployeeFullNameEn.ShouldBe("F L");
+    }
+
+    [Fact]
+    public async Task Should_Refuse_A_Record_Without_An_Employee()
+    {
+        var bank = CreateTestBank("BK950");
+
+        await Should.ThrowAsync<UserFriendlyException>(() => _appService.CreateOrEdit(new CreateOrEditEmployeeBankDto
+        {
+            BankId = bank.Id,
+            StartDate = new DateTime(2024, 1, 1),
+            PaymentType = PaymentType.Bank
+        }));
+    }
 }

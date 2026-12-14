@@ -3,11 +3,14 @@ using System.Linq.Dynamic.Core;
 using System.Threading.Tasks;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
+using Abp.Domain.Entities;
 using Abp.Domain.Repositories;
+using Abp.Extensions;
 using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
 using HCMv3.GeneralMasterInfo;
+using HCMv3.GeneralMasterInfo.Dto;
 using HCMv3.PersonnelAdministration.Dto;
 using HCMv3.PersonnelAdministration.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -28,15 +31,18 @@ namespace HCMv3.PersonnelAdministration;
 public class EmployeeBanksAppService : HCMv3AppServiceBase, IEmployeeBanksAppService
 {
     private readonly IRepository<EmployeeBank> _repository;
+    private readonly IRepository<Employee> _employeeRepository;
     private readonly IAdminTransactionSubmitter _transactionSubmitter;
     private readonly EmployeeBankEndDateChain _endDateChain;
 
     public EmployeeBanksAppService(IRepository<EmployeeBank> repository,
+        IRepository<Employee> employeeRepository,
         IAdminTransactionSubmitter transactionSubmitter,
         EmployeeBankEndDateChain endDateChain)
     {
         _transactionSubmitter = transactionSubmitter;
         _repository = repository;
+        _employeeRepository = employeeRepository;
         _endDateChain = endDateChain;
     }
 
@@ -44,6 +50,7 @@ public class EmployeeBanksAppService : HCMv3AppServiceBase, IEmployeeBanksAppSer
     public async Task<PagedResultDto<EmployeeBankDto>> GetAll(GetAllEmployeeBanksInput input)
     {
         input.Normalize();
+        var filter = input.Filter?.Trim();
 
         var query = _repository.GetAll()
             .Include(e => e.Employee)
@@ -51,7 +58,17 @@ public class EmployeeBanksAppService : HCMv3AppServiceBase, IEmployeeBanksAppSer
             .Include(e => e.BankCountry)
             .Include(e => e.PaymentCurrency)
             .Include(e => e.PayerBank)
-            .WhereIf(input.EmployeeId.HasValue, e => e.EmployeeId == input.EmployeeId.Value);
+            .WhereIf(input.EmployeeId.HasValue, e => e.EmployeeId == input.EmployeeId.Value)
+            .WhereIf(!filter.IsNullOrWhiteSpace(), e =>
+                e.Employee.Code.Contains(filter) ||
+                e.Employee.FullNameEn.Contains(filter) ||
+                e.Employee.FullNameAr.Contains(filter) ||
+                e.Bank.NameEn.Contains(filter) ||
+                e.BankCountry.NameEn.Contains(filter) ||
+                e.PaymentCurrency.NameEn.Contains(filter) ||
+                e.AccountNum.Contains(filter) ||
+                e.IBAN.Contains(filter) ||
+                e.BankBranch.Contains(filter));
 
         var totalCount = await query.CountAsync();
 
@@ -65,7 +82,10 @@ public class EmployeeBanksAppService : HCMv3AppServiceBase, IEmployeeBanksAppSer
 
     public async Task<GetEmployeeBankForEditOutput> GetEmployeeBankForEdit(EntityDto input)
     {
-        var entity = await _repository.GetAsync(input.Id);
+        var entity = await _repository.GetAll()
+            .Include(e => e.Employee)
+            .FirstOrDefaultAsync(e => e.Id == input.Id)
+            ?? throw new EntityNotFoundException(typeof(EmployeeBank), input.Id);
 
         return new GetEmployeeBankForEditOutput
         {
@@ -82,7 +102,9 @@ public class EmployeeBanksAppService : HCMv3AppServiceBase, IEmployeeBanksAppSer
                 IBAN = entity.IBAN,
                 BankBranch = entity.BankBranch,
                 PayerBankId = entity.PayerBankId
-            }
+            },
+            EmployeeCode = entity.Employee?.Code,
+            EmployeeFullNameEn = entity.Employee?.FullNameEn
         };
     }
 
@@ -145,8 +167,38 @@ public class EmployeeBanksAppService : HCMv3AppServiceBase, IEmployeeBanksAppSer
         await _endDateChain.RecalculateAsync(entity.EmployeeId);
     }
 
+    /// <summary>Legacy's Employee lookup has no criteria: every employee of the tenant is offered.</summary>
+    [HttpPost]
+    public async Task<ListResultDto<SimpleLookupDto>> GetEmployeesForLookup(GetEmployeeBankEmployeesInput input)
+    {
+        var filter = input?.Filter?.Trim();
+
+        var items = await _employeeRepository.GetAll()
+            .WhereIf(!filter.IsNullOrWhiteSpace(), e =>
+                e.Code.Contains(filter) ||
+                e.FullNameEn.Contains(filter) ||
+                e.FullNameAr.Contains(filter))
+            .OrderBy(e => e.Code.Length)
+            .ThenBy(e => e.Code)
+            .Select(e => new SimpleLookupDto
+            {
+                Id = e.Id,
+                Code = e.Code,
+                NameEn = e.FullNameEn,
+                NameAr = e.FullNameAr
+            })
+            .ToListAsync();
+
+        return new ListResultDto<SimpleLookupDto>(items);
+    }
+
     private async Task ValidateEntityAsync(EmployeeBank entity)
     {
+        if (entity.EmployeeId <= 0)
+        {
+            throw new UserFriendlyException(L("EmployeeCannotBeBlank"));
+        }
+
         if (entity.PaymentType == PaymentType.Bank && entity.BankId == null)
         {
             throw new UserFriendlyException(L("EmployeeBankBankRequiredForBankPaymentType"));

@@ -10887,6 +10887,10 @@
           "label": "BankFileGenerate"
         },
         {
+          "id": "pay.bank-file.net-pay",
+          "label": "BankFileNetPayTitle"
+        },
+        {
           "id": "pay.bank-file.view-log",
           "label": "BankFileViewLog"
         }

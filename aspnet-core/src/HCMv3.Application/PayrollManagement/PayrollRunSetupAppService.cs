@@ -99,7 +99,7 @@ public class PayrollRunSetupAppService : HCMv3AppServiceBase, IPayrollRunSetupAp
         context.PeriodLocked = record.PeriodLocked;
         context.PeriodClosed = record.PeriodClosed;
         context.PeriodStatus = GetPeriodStatus(record);
-        context.PeriodStatusText = BuildPeriodStatusText(record, context.PeriodStatus);
+        context.PeriodStatusText = BuildPeriodStatusText(record, context.PeriodStatus, (key, month) => L(key, month));
 
         // Legacy lines 368-409: locked => Regular (green), closed => OffCycle (yellow), neither => no choice made.
         context.SuggestedRunType = context.PeriodStatus switch
@@ -330,7 +330,7 @@ public class PayrollRunSetupAppService : HCMv3AppServiceBase, IPayrollRunSetupAp
             }
 
             payrollDate = record.CalendarMonthEnd;
-            statusText = BuildPeriodStatusText(record, GetPeriodStatus(record));
+            statusText = BuildPeriodStatusText(record, GetPeriodStatus(record), (key, month) => L(key, month));
         }
 
         var payrollSettings = await _sysSettingsAccessor.GetPayrollSettingsAsync();
@@ -397,7 +397,7 @@ public class PayrollRunSetupAppService : HCMv3AppServiceBase, IPayrollRunSetupAp
                 StringComparer.OrdinalIgnoreCase);
     }
 
-    private static PayrollRunPeriodStatus GetPeriodStatus(PayrollControlRecord record)
+    internal static PayrollRunPeriodStatus GetPeriodStatus(PayrollControlRecord record)
     {
         if (!record.PeriodLocked && !record.PeriodClosed)
         {
@@ -421,7 +421,8 @@ public class PayrollRunSetupAppService : HCMv3AppServiceBase, IPayrollRunSetupAp
     /// Legacy <c>PayrollControlRecord.PayrollStatus</c> (HCM10.Module PayrollControlRecord.cs lines 116-172): the month
     /// comes from <c>CalendarMonthStart</c>; a closed period names the NEXT month, which is where its off-cycle lands.
     /// </summary>
-    private string BuildPeriodStatusText(PayrollControlRecord record, PayrollRunPeriodStatus status)
+    internal static string BuildPeriodStatusText(
+        PayrollControlRecord record, PayrollRunPeriodStatus status, Func<string, string, string> localize)
     {
         if (record.CalendarMonthStart == default(DateTime))
         {
@@ -432,9 +433,9 @@ public class PayrollRunSetupAppService : HCMv3AppServiceBase, IPayrollRunSetupAp
 
         return status switch
         {
-            PayrollRunPeriodStatus.DataCorrection => L("PayrollRunStatusDataCorrection", MonthYear(start)),
-            PayrollRunPeriodStatus.Regular => L("PayrollRunStatusRegular", MonthYear(start)),
-            PayrollRunPeriodStatus.OffCycle => L("PayrollRunStatusOffCycle", MonthYear(start.AddMonths(1))),
+            PayrollRunPeriodStatus.DataCorrection => localize("PayrollRunStatusDataCorrection", MonthYear(start)),
+            PayrollRunPeriodStatus.Regular => localize("PayrollRunStatusRegular", MonthYear(start)),
+            PayrollRunPeriodStatus.OffCycle => localize("PayrollRunStatusOffCycle", MonthYear(start.AddMonths(1))),
             _ => string.Empty
         };
     }

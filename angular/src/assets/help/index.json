@@ -984,6 +984,9 @@
     "EmployeeAttendance_Comments": [
       "pa.employee-attendance.edit"
     ],
+    "EmployeeBank_EmployeeId": [
+      "pa.employee-bank.edit"
+    ],
     "EmployeeBank_StartDate": [
       "pa.employee-bank.edit"
     ],
@@ -4816,6 +4819,9 @@
       "sys.payroll-settings.edit"
     ],
     "PayrollSettings_OffcycleBankFileCutoff": [
+      "sys.payroll-settings.edit"
+    ],
+    "PayrollSettings_AllowBankFileWithoutNetPay": [
       "sys.payroll-settings.edit"
     ],
     "PayrollSettings_BankFileMinAmount": [

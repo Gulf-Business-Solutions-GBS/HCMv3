@@ -13,7 +13,16 @@ permissions: [Pages.PersonnelAdministration.EmployeeBanks.Create]
 
 How and where the employee's salary is paid, from a given date. Two records for the same employee cannot start on the same date.
 
-Bank transfer files use the record in force on the file's end date. Saving a new record does not close the previous one, so set the previous record's end date yourself.
+Bank transfer files use the record in force on the file's end date. The end date is not entered: each record ends the day before the next one starts, and the latest has no end.
+
+## Employee {#EmployeeBank.EmployeeId}
+<!-- alias: loc:Employee, dom:EmployeeBank_EmployeeId, dom:EmployeeBank_Employee -->
+
+**What it is.** The employee whose salary is paid this way. Chosen from the list of employees when the record is opened from the Bank Details screen; fixed when it is opened from the employee's own record.
+
+**Example.** 1025 - Ahmad Ali
+
+**Rules.** Required. Chosen from the employee list.
 
 ## BankId {#EmployeeBank.BankId}
 <!-- alias: loc:BankId, dom:EmployeeBank_BankId -->

@@ -90,6 +90,14 @@ export class CreateOrEditBankModalComponent extends AppComponentBase {
         this.modal().hide();
     }
 
+    /** Legacy NameEn setter: a blank Arabic name takes the English name once it is typed. */
+    mirrorNameAr(): void {
+        const current = this.bank();
+        if (current.nameEn && !current.nameAr) {
+            this.updateField('nameAr', current.nameEn);
+        }
+    }
+
     // Signal-friendly field updaters (keep template bindings immutable).
     updateField(field: keyof CreateOrEditBankDto, value: any): void {
         const current = this.bank();

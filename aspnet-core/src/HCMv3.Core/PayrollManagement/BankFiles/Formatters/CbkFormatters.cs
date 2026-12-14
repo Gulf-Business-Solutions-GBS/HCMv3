@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -438,5 +439,67 @@ public class CbkT7Formatter : CbkTextFormatterBase
                       Amount3(totalAmount, 12));
 
         return Text(FormatCode, sb, seqCount, totalAmount);
+    }
+}
+
+/// <summary>
+/// CBK-C1 -- Excel with a HDR record, one DTL record per employee and a TRL record, and no column headings.
+/// Ported from the live <c>uscBankFile.ascx.cs:802-848</c> and <c>CreateCbkWorkbook :2962</c>.
+/// Employees whose net pay is not above zero, or who have no IBAN, are left out.
+/// </summary>
+public class CbkC1Formatter : IBankFileFormatter
+{
+    public string FormatCode => BankFileFormatCodes.CbkC1;
+
+    public string PayerBankCode => "CBK";
+
+    public BankFileDocument Build(BankFileContext context)
+    {
+        var doc = new BankFileDocument
+        {
+            Kind = BankFileDocumentKind.Grid,
+            FormatCode = FormatCode,
+            WriteColumnHeadings = false,
+            SheetName = "Bank File",
+            Columns = new List<string> { "Type", "MOSAL", "IBAN", "Amount", "CivilID", "Name" },
+            ColumnNumberFormats = new Dictionary<int, string>
+            {
+                [1] = "000000000000",
+                [3] = "0.###",
+                [4] = "0"
+            }
+        };
+
+        doc.Rows.Add(new List<object> { "HDR" });
+
+        var count = 0;
+        var total = 0d;
+
+        foreach (var row in context.Rows.Where(r => r.Amount > 0 && !string.IsNullOrEmpty(r.Iban)))
+        {
+            var amount = Math.Round(row.Amount, 3);
+
+            doc.Rows.Add(new List<object>
+            {
+                "DTL",
+                // Legacy leaves the cell empty for a blank MOSAL or civil ID; both are numbers here, so blank is 0.
+                row.SponsorMosalId == 0 ? null : row.SponsorMosalId,
+                row.Iban,
+                amount,
+                row.CivilId == 0 ? null : row.CivilId,
+                row.FullNameEn
+            });
+
+            count++;
+            total += amount;
+        }
+
+        doc.Rows.Add(new List<object> { "TRL" });
+
+        // HDR and TRL are not payments.
+        doc.RecordCount = count;
+        doc.TotalAmount = Math.Round(total, 3);
+
+        return doc;
     }
 }

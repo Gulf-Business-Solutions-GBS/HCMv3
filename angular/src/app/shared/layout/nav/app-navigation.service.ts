@@ -2267,6 +2267,14 @@ export class AppNavigationService {
                         'flaticon-piggy-bank',
                         '/app/admin/employee-loans'
                     ),
+                    // Every employee's bank details (legacy Masters > Personnel Administration > "Bank Details"); also on
+                    // each employee's Banks section.
+                    new AppMenuItem(
+                        'EmployeeBankList',
+                        'Pages.PersonnelAdministration.EmployeeBanks',
+                        'flaticon-piggy-bank',
+                        '/app/admin/employee-banks'
+                    ),
                     // Every employee's one-off payments (legacy "Payment" transaction); also on each employee's Payments tab.
                     new AppMenuItem(
                         'EmployeePayments',

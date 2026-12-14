@@ -30084,6 +30084,9 @@ namespace HCMv3.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<bool>("AllowBankFileWithoutNetPay")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("AllowDeleteBackdatedSalaryRegister")
                         .HasColumnType("bit");
 

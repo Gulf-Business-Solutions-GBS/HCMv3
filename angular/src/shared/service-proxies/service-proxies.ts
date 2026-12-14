@@ -9562,6 +9562,62 @@ export class BankFilesServiceProxy {
     }
 
     /**
+     * @param body (optional) 
+     * @return OK
+     */
+    exportMissingNetPay(body?: ExportBankFileMissingNetPayInput | undefined): Observable<FileDto> {
+        let url_ = this.baseUrl + "/api/services/app/BankFiles/ExportMissingNetPay";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processExportMissingNetPay(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processExportMissingNetPay(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<FileDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<FileDto>;
+        }));
+    }
+
+    protected processExportMissingNetPay(response: HttpResponseBase): Observable<FileDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = FileDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
      * @return OK
      */
     seedBankFileFormats(): Observable<void> {
@@ -35312,6 +35368,62 @@ export class EmployeeBanksServiceProxy {
         if (status === 200) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
             return _observableOf(null as any);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    getEmployeesForLookup(body?: GetEmployeeBankEmployeesInput | undefined): Observable<ListResultDtoOfSimpleLookupDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeBanks/GetEmployeesForLookup";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetEmployeesForLookup(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetEmployeesForLookup(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+        }));
+    }
+
+    protected processGetEmployeesForLookup(response: HttpResponseBase): Observable<ListResultDtoOfSimpleLookupDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ListResultDtoOfSimpleLookupDto.fromJS(resultData200);
+            return _observableOf(result200);
             }));
         } else if (status !== 200 && status !== 204) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
@@ -183237,7 +183349,140 @@ export interface IBankFileLookupsOutput {
     formats: BankFileFormatDto[] | undefined;
 }
 
+export class BankFileMissingNetPayDto implements IBankFileMissingNetPayDto {
+    registerId!: number;
+    employeeId!: number;
+    employeeCode!: string | undefined;
+    employeeName!: string | undefined;
+    payrollArea!: string | undefined;
+    forPeriod!: DateTime;
+    forPeriodText!: string | undefined;
+    inPeriodText!: string | undefined;
+    isRetro!: boolean;
+    payrollRunType!: PayrollRunType;
+
+    constructor(data?: IBankFileMissingNetPayDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.registerId = _data["registerId"];
+            this.employeeId = _data["employeeId"];
+            this.employeeCode = _data["employeeCode"];
+            this.employeeName = _data["employeeName"];
+            this.payrollArea = _data["payrollArea"];
+            this.forPeriod = _data["forPeriod"] ? DateTime.fromISO(_data["forPeriod"].toString()) : undefined as any;
+            this.forPeriodText = _data["forPeriodText"];
+            this.inPeriodText = _data["inPeriodText"];
+            this.isRetro = _data["isRetro"];
+            this.payrollRunType = _data["payrollRunType"];
+        }
+    }
+
+    static fromJS(data: any): BankFileMissingNetPayDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new BankFileMissingNetPayDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["registerId"] = this.registerId;
+        data["employeeId"] = this.employeeId;
+        data["employeeCode"] = this.employeeCode;
+        data["employeeName"] = this.employeeName;
+        data["payrollArea"] = this.payrollArea;
+        data["forPeriod"] = this.forPeriod ? this.forPeriod.toString() : undefined as any;
+        data["forPeriodText"] = this.forPeriodText;
+        data["inPeriodText"] = this.inPeriodText;
+        data["isRetro"] = this.isRetro;
+        data["payrollRunType"] = this.payrollRunType;
+        return data;
+    }
+}
+
+export interface IBankFileMissingNetPayDto {
+    registerId: number;
+    employeeId: number;
+    employeeCode: string | undefined;
+    employeeName: string | undefined;
+    payrollArea: string | undefined;
+    forPeriod: DateTime;
+    forPeriodText: string | undefined;
+    inPeriodText: string | undefined;
+    isRetro: boolean;
+    payrollRunType: PayrollRunType;
+}
+
+export class BankFileNetPayWarningDto implements IBankFileNetPayWarningDto {
+    canForce!: boolean;
+    token!: string | undefined;
+    payrollAreaText!: string | undefined;
+    payrollStatusText!: string | undefined;
+    registers!: BankFileMissingNetPayDto[] | undefined;
+
+    constructor(data?: IBankFileNetPayWarningDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.canForce = _data["canForce"];
+            this.token = _data["token"];
+            this.payrollAreaText = _data["payrollAreaText"];
+            this.payrollStatusText = _data["payrollStatusText"];
+            if (Array.isArray(_data["registers"])) {
+                this.registers = [] as any;
+                for (let item of _data["registers"])
+                    this.registers!.push(BankFileMissingNetPayDto.fromJS(item));
+            }
+        }
+    }
+
+    static fromJS(data: any): BankFileNetPayWarningDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new BankFileNetPayWarningDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["canForce"] = this.canForce;
+        data["token"] = this.token;
+        data["payrollAreaText"] = this.payrollAreaText;
+        data["payrollStatusText"] = this.payrollStatusText;
+        if (Array.isArray(this.registers)) {
+            data["registers"] = [];
+            for (let item of this.registers)
+                data["registers"].push(item ? item.toJSON() : undefined as any);
+        }
+        return data;
+    }
+}
+
+export interface IBankFileNetPayWarningDto {
+    canForce: boolean;
+    token: string | undefined;
+    payrollAreaText: string | undefined;
+    payrollStatusText: string | undefined;
+    registers: BankFileMissingNetPayDto[] | undefined;
+}
+
 export class BankFileOutput implements IBankFileOutput {
+    netPayWarning!: BankFileNetPayWarningDto;
     fileName!: string | undefined;
     base64Content!: string | undefined;
     contentType!: string | undefined;
@@ -183260,6 +183505,7 @@ export class BankFileOutput implements IBankFileOutput {
 
     init(_data?: any) {
         if (_data) {
+            this.netPayWarning = _data["netPayWarning"] ? BankFileNetPayWarningDto.fromJS(_data["netPayWarning"]) : undefined as any;
             this.fileName = _data["fileName"];
             this.base64Content = _data["base64Content"];
             this.contentType = _data["contentType"];
@@ -183282,6 +183528,7 @@ export class BankFileOutput implements IBankFileOutput {
 
     toJSON(data?: any) {
         data = typeof data === 'object' ? data : {};
+        data["netPayWarning"] = this.netPayWarning ? this.netPayWarning.toJSON() : undefined as any;
         data["fileName"] = this.fileName;
         data["base64Content"] = this.base64Content;
         data["contentType"] = this.contentType;
@@ -183297,6 +183544,7 @@ export class BankFileOutput implements IBankFileOutput {
 }
 
 export interface IBankFileOutput {
+    netPayWarning: BankFileNetPayWarningDto;
     fileName: string | undefined;
     base64Content: string | undefined;
     contentType: string | undefined;
@@ -183380,6 +183628,12 @@ export interface IBankFilePeriodDto {
 export enum BankFilePeriodType {
     Current = 0,
     Other = 1,
+}
+
+export enum BankFileRegisterFilter {
+    All = 0,
+    Main = 1,
+    Retro = 2,
 }
 
 export class BankFileSponsorBankDto implements IBankFileSponsorBankDto {
@@ -236540,6 +236794,114 @@ export interface IExportAttendanceDashboardInput {
     day: DateTime | undefined;
 }
 
+export class ExportBankFileMissingNetPayInput implements IExportBankFileMissingNetPayInput {
+    payrollAreaId!: number | undefined;
+    sponsorId!: number | undefined;
+    sponsorBankId!: number | undefined;
+    mosalId!: number | undefined;
+    employeeCodes!: string | undefined;
+    organizationUnitId!: number | undefined;
+    paymentType!: PaymentType;
+    employeeBankId!: number | undefined;
+    paymentBankId!: number;
+    payrollRunType!: string;
+    year!: number;
+    month!: number;
+    periodType!: BankFilePeriodType;
+    startDate!: DateTime;
+    endDate!: DateTime;
+    splitBankFiles!: boolean;
+    forceWithoutNetPay!: boolean;
+    netPayWarningToken!: string | undefined;
+    registerFilter!: BankFileRegisterFilter;
+
+    constructor(data?: IExportBankFileMissingNetPayInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.payrollAreaId = _data["payrollAreaId"];
+            this.sponsorId = _data["sponsorId"];
+            this.sponsorBankId = _data["sponsorBankId"];
+            this.mosalId = _data["mosalId"];
+            this.employeeCodes = _data["employeeCodes"];
+            this.organizationUnitId = _data["organizationUnitId"];
+            this.paymentType = _data["paymentType"];
+            this.employeeBankId = _data["employeeBankId"];
+            this.paymentBankId = _data["paymentBankId"];
+            this.payrollRunType = _data["payrollRunType"];
+            this.year = _data["year"];
+            this.month = _data["month"];
+            this.periodType = _data["periodType"];
+            this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
+            this.endDate = _data["endDate"] ? DateTime.fromISO(_data["endDate"].toString()) : undefined as any;
+            this.splitBankFiles = _data["splitBankFiles"];
+            this.forceWithoutNetPay = _data["forceWithoutNetPay"];
+            this.netPayWarningToken = _data["netPayWarningToken"];
+            this.registerFilter = _data["registerFilter"];
+        }
+    }
+
+    static fromJS(data: any): ExportBankFileMissingNetPayInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new ExportBankFileMissingNetPayInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["payrollAreaId"] = this.payrollAreaId;
+        data["sponsorId"] = this.sponsorId;
+        data["sponsorBankId"] = this.sponsorBankId;
+        data["mosalId"] = this.mosalId;
+        data["employeeCodes"] = this.employeeCodes;
+        data["organizationUnitId"] = this.organizationUnitId;
+        data["paymentType"] = this.paymentType;
+        data["employeeBankId"] = this.employeeBankId;
+        data["paymentBankId"] = this.paymentBankId;
+        data["payrollRunType"] = this.payrollRunType;
+        data["year"] = this.year;
+        data["month"] = this.month;
+        data["periodType"] = this.periodType;
+        data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
+        data["endDate"] = this.endDate ? this.endDate.toString() : undefined as any;
+        data["splitBankFiles"] = this.splitBankFiles;
+        data["forceWithoutNetPay"] = this.forceWithoutNetPay;
+        data["netPayWarningToken"] = this.netPayWarningToken;
+        data["registerFilter"] = this.registerFilter;
+        return data;
+    }
+}
+
+export interface IExportBankFileMissingNetPayInput {
+    payrollAreaId: number | undefined;
+    sponsorId: number | undefined;
+    sponsorBankId: number | undefined;
+    mosalId: number | undefined;
+    employeeCodes: string | undefined;
+    organizationUnitId: number | undefined;
+    paymentType: PaymentType;
+    employeeBankId: number | undefined;
+    paymentBankId: number;
+    payrollRunType: string;
+    year: number;
+    month: number;
+    periodType: BankFilePeriodType;
+    startDate: DateTime;
+    endDate: DateTime;
+    splitBankFiles: boolean;
+    forceWithoutNetPay: boolean;
+    netPayWarningToken: string | undefined;
+    registerFilter: BankFileRegisterFilter;
+}
+
 export class ExportLeaveDashboardInput implements IExportLeaveDashboardInput {
     fromDate!: DateTime | undefined;
     toDate!: DateTime | undefined;
@@ -239631,6 +239993,8 @@ export class GenerateBankFileInput implements IGenerateBankFileInput {
     startDate!: DateTime;
     endDate!: DateTime;
     splitBankFiles!: boolean;
+    forceWithoutNetPay!: boolean;
+    netPayWarningToken!: string | undefined;
 
     constructor(data?: IGenerateBankFileInput) {
         if (data) {
@@ -239659,6 +240023,8 @@ export class GenerateBankFileInput implements IGenerateBankFileInput {
             this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
             this.endDate = _data["endDate"] ? DateTime.fromISO(_data["endDate"].toString()) : undefined as any;
             this.splitBankFiles = _data["splitBankFiles"];
+            this.forceWithoutNetPay = _data["forceWithoutNetPay"];
+            this.netPayWarningToken = _data["netPayWarningToken"];
         }
     }
 
@@ -239687,6 +240053,8 @@ export class GenerateBankFileInput implements IGenerateBankFileInput {
         data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
         data["endDate"] = this.endDate ? this.endDate.toString() : undefined as any;
         data["splitBankFiles"] = this.splitBankFiles;
+        data["forceWithoutNetPay"] = this.forceWithoutNetPay;
+        data["netPayWarningToken"] = this.netPayWarningToken;
         return data;
     }
 }
@@ -239708,6 +240076,8 @@ export interface IGenerateBankFileInput {
     startDate: DateTime;
     endDate: DateTime;
     splitBankFiles: boolean;
+    forceWithoutNetPay: boolean;
+    netPayWarningToken: string | undefined;
 }
 
 export class GenerateGoogleAuthenticatorKeyOutput implements IGenerateGoogleAuthenticatorKeyOutput {
@@ -244717,6 +245087,7 @@ export class GetAllEmployeeBanksInput implements IGetAllEmployeeBanksInput {
     skipCount!: number;
     sorting!: string | undefined;
     employeeId!: number | undefined;
+    filter!: string | undefined;
 
     constructor(data?: IGetAllEmployeeBanksInput) {
         if (data) {
@@ -244733,6 +245104,7 @@ export class GetAllEmployeeBanksInput implements IGetAllEmployeeBanksInput {
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
             this.employeeId = _data["employeeId"];
+            this.filter = _data["filter"];
         }
     }
 
@@ -244749,6 +245121,7 @@ export class GetAllEmployeeBanksInput implements IGetAllEmployeeBanksInput {
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
         data["employeeId"] = this.employeeId;
+        data["filter"] = this.filter;
         return data;
     }
 }
@@ -244758,6 +245131,7 @@ export interface IGetAllEmployeeBanksInput {
     skipCount: number;
     sorting: string | undefined;
     employeeId: number | undefined;
+    filter: string | undefined;
 }
 
 export class GetAllEmployeeBasicPayDetailsInput implements IGetAllEmployeeBasicPayDetailsInput {
@@ -264656,8 +265030,46 @@ export interface IGetEmployeeAttendanceReportInput {
     employeeStatus: EmployeeStatus;
 }
 
+export class GetEmployeeBankEmployeesInput implements IGetEmployeeBankEmployeesInput {
+    filter!: string | undefined;
+
+    constructor(data?: IGetEmployeeBankEmployeesInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.filter = _data["filter"];
+        }
+    }
+
+    static fromJS(data: any): GetEmployeeBankEmployeesInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetEmployeeBankEmployeesInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["filter"] = this.filter;
+        return data;
+    }
+}
+
+export interface IGetEmployeeBankEmployeesInput {
+    filter: string | undefined;
+}
+
 export class GetEmployeeBankForEditOutput implements IGetEmployeeBankForEditOutput {
     employeeBank!: CreateOrEditEmployeeBankDto;
+    employeeCode!: string | undefined;
+    employeeFullNameEn!: string | undefined;
 
     constructor(data?: IGetEmployeeBankForEditOutput) {
         if (data) {
@@ -264671,6 +265083,8 @@ export class GetEmployeeBankForEditOutput implements IGetEmployeeBankForEditOutp
     init(_data?: any) {
         if (_data) {
             this.employeeBank = _data["employeeBank"] ? CreateOrEditEmployeeBankDto.fromJS(_data["employeeBank"]) : undefined as any;
+            this.employeeCode = _data["employeeCode"];
+            this.employeeFullNameEn = _data["employeeFullNameEn"];
         }
     }
 
@@ -264684,12 +265098,16 @@ export class GetEmployeeBankForEditOutput implements IGetEmployeeBankForEditOutp
     toJSON(data?: any) {
         data = typeof data === 'object' ? data : {};
         data["employeeBank"] = this.employeeBank ? this.employeeBank.toJSON() : undefined as any;
+        data["employeeCode"] = this.employeeCode;
+        data["employeeFullNameEn"] = this.employeeFullNameEn;
         return data;
     }
 }
 
 export interface IGetEmployeeBankForEditOutput {
     employeeBank: CreateOrEditEmployeeBankDto;
+    employeeCode: string | undefined;
+    employeeFullNameEn: string | undefined;
 }
 
 export class GetEmployeeBankReportInput implements IGetEmployeeBankReportInput {
@@ -347212,6 +347630,7 @@ export class PayrollSettingsEditDto implements IPayrollSettingsEditDto {
     changePartialPeriodFactoringInFixedDaysBilling!: boolean;
     partialPeriodCutoffDayInFixedDaysBilling!: number;
     enableEffectiveDateInRecPayment!: boolean;
+    allowBankFileWithoutNetPay!: boolean;
     bankFileMinAmount!: number;
     includeSalaryIncProvDiffInSalReg!: boolean;
     includeSalaryIncProvDiffInSalRegEffDt!: DateTime;
@@ -347271,6 +347690,7 @@ export class PayrollSettingsEditDto implements IPayrollSettingsEditDto {
             this.changePartialPeriodFactoringInFixedDaysBilling = _data["changePartialPeriodFactoringInFixedDaysBilling"];
             this.partialPeriodCutoffDayInFixedDaysBilling = _data["partialPeriodCutoffDayInFixedDaysBilling"];
             this.enableEffectiveDateInRecPayment = _data["enableEffectiveDateInRecPayment"];
+            this.allowBankFileWithoutNetPay = _data["allowBankFileWithoutNetPay"];
             this.bankFileMinAmount = _data["bankFileMinAmount"];
             this.includeSalaryIncProvDiffInSalReg = _data["includeSalaryIncProvDiffInSalReg"];
             this.includeSalaryIncProvDiffInSalRegEffDt = _data["includeSalaryIncProvDiffInSalRegEffDt"] ? DateTime.fromISO(_data["includeSalaryIncProvDiffInSalRegEffDt"].toString()) : undefined as any;
@@ -347330,6 +347750,7 @@ export class PayrollSettingsEditDto implements IPayrollSettingsEditDto {
         data["changePartialPeriodFactoringInFixedDaysBilling"] = this.changePartialPeriodFactoringInFixedDaysBilling;
         data["partialPeriodCutoffDayInFixedDaysBilling"] = this.partialPeriodCutoffDayInFixedDaysBilling;
         data["enableEffectiveDateInRecPayment"] = this.enableEffectiveDateInRecPayment;
+        data["allowBankFileWithoutNetPay"] = this.allowBankFileWithoutNetPay;
         data["bankFileMinAmount"] = this.bankFileMinAmount;
         data["includeSalaryIncProvDiffInSalReg"] = this.includeSalaryIncProvDiffInSalReg;
         data["includeSalaryIncProvDiffInSalRegEffDt"] = this.includeSalaryIncProvDiffInSalRegEffDt ? this.includeSalaryIncProvDiffInSalRegEffDt.toString() : undefined as any;
@@ -347382,6 +347803,7 @@ export interface IPayrollSettingsEditDto {
     changePartialPeriodFactoringInFixedDaysBilling: boolean;
     partialPeriodCutoffDayInFixedDaysBilling: number;
     enableEffectiveDateInRecPayment: boolean;
+    allowBankFileWithoutNetPay: boolean;
     bankFileMinAmount: number;
     includeSalaryIncProvDiffInSalReg: boolean;
     includeSalaryIncProvDiffInSalRegEffDt: DateTime;

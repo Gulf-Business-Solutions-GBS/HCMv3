@@ -134,7 +134,7 @@
       "aliases": [],
       "rules": null,
       "when": null,
-      "html": "<p><strong>What it is.</strong> The file formats known for the chosen payment bank, with their code and type: <strong>Text</strong> or <strong>Grid</strong> (a spreadsheet).</p><p><strong>Example.</strong> A bank with one text layout and one spreadsheet layout shows two rows.</p><p><strong>Why it matters.</strong> Grid formats download as .xlsx. For text formats the record count is the number of detail lines in the file.</p>",
+      "html": "<p><strong>What it is.</strong> The file formats known for the chosen payment bank, with their code and type: <strong>Text</strong> or <strong>Grid</strong> (a spreadsheet).</p><p><strong>Example.</strong> A bank with one text layout and one spreadsheet layout shows two rows.</p><p><strong>Why it matters.</strong> The format used is the one chosen on the bank itself, under General Master Info → Banks → Bank File. Grid formats download as .xlsx. For text formats the record count is the number of detail lines in the file.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -147,6 +147,17 @@
       "when": null,
       "html": "<p><strong>What it is.</strong> Makes and downloads the file. Available once a payment bank and a period are set and at least one of payroll area, sponsor, MOSAL ID or employee codes is given.</p><p><strong>Example.</strong> \"Total: 245 / 112,450.500\"</p><p><strong>Why it matters.</strong> Refused when no employee matches the filters or no salary register is found for them. Needs the right to generate bank files.</p>",
       "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "pay.bank-file.net-pay",
+      "label": "BankFileNetPayTitle",
+      "section": null,
+      "aliases": [],
+      "rules": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Appears instead of the file when some salary registers of the period have no net pay at all, so payroll was never finished for those employees. It lists them, with <strong>All</strong>, <strong>Main</strong> (the period itself) and <strong>Retro</strong> (an earlier period processed in this one) and their counts. <strong>Export to excel</strong> downloads the list as shown.</p><p><strong>Example.</strong> Two employees were added after the payroll run and only their allowances were saved: both are listed, and no file is made until payroll is run for them.</p><p><strong>Why it matters.</strong> The file would leave these employees out without saying so. When a payroll area is chosen, everyone in the area is checked, even employees the other filters leave out. A net pay of zero is a calculated net pay and is not listed.</p>",
+      "adminHtml": "<p><strong>Force Generate Bank File</strong> appears only when the payroll setting <em>Allow Bank File Without Net Pay</em> is on. The file is then made without the employees listed, and their registers are written to the log.</p>",
       "stub": false
     },
     {

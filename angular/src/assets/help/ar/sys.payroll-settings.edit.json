@@ -79,6 +79,8 @@
     "dom:PayrollSettings_BankFileMinAmount": "ManagePayrollSettings.BankFileMinAmount",
     "loc:PickOffcyclePayment": "ManagePayrollSettings.PickOffcyclePayment",
     "dom:PayrollSettings_PickOffcyclePayment": "ManagePayrollSettings.PickOffcyclePayment",
+    "loc:AllowBankFileWithoutNetPay": "ManagePayrollSettings.AllowBankFileWithoutNetPay",
+    "dom:PayrollSettings_AllowBankFileWithoutNetPay": "ManagePayrollSettings.AllowBankFileWithoutNetPay",
     "loc:RunOffCycleForFutureDate": "ManagePayrollSettings.RunOffCycleForFutureDate",
     "dom:PayrollSettings_RunOffCycleForFutureDate": "ManagePayrollSettings.RunOffCycleForFutureDate",
     "loc:AutoUpdateLoanRecoveryEndDate": "ManagePayrollSettings.AutoUpdateLoanRecoveryEndDate",
@@ -614,6 +616,20 @@
       "rules": "إلزامي. إحدى القيم: التاريخ الحالي، الشهر الحالي.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> إلى أي مدى يبحث التشغيل التلقائي خارج الدورة عن الدفعات المقدمة.</p><p><strong>مثال.</strong> التاريخ الحالي</p><p><strong>لماذا يهم.</strong> مع التشغيل التلقائي لمحرك الوقت، <em>التاريخ الحالي</em> يلتقط الإجازات والدفعات المقدمة المؤرخة حتى اليوم، و<em>الشهر الحالي</em> يلتقط كل شيء حتى تاريخ الدفع.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "ManagePayrollSettings.AllowBankFileWithoutNetPay",
+      "label": "AllowBankFileWithoutNetPay",
+      "section": null,
+      "aliases": [
+        "loc:AllowBankFileWithoutNetPay",
+        "dom:PayrollSettings_AllowBankFileWithoutNetPay"
+      ],
+      "rules": "نعم أو لا.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> يتيح لموظف الرواتب إنشاء ملف البنك رغم وجود سجلات رواتب لم يُحتسب صافيها.</p><p><strong>مثال.</strong> عند التفعيل، يعرض التنبيه في شاشة ملف البنك زر <strong>إنشاء ملف البنك رغم ذلك</strong>.</p><p><strong>لماذا يهم.</strong> عند الإيقاف، يُمنع إنشاء ملف البنك حتى تُحتسب رواتب جميع المذكورين. وعند التفعيل يمكن إنشاؤه، دون صرف رواتب المذكورين من خلاله، ويُسجَّلون في سجل التنفيذ.</p>",
       "adminHtml": "",
       "stub": false
     },

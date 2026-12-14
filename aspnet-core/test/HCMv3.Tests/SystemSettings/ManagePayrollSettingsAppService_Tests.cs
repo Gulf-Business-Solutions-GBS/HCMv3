@@ -64,11 +64,13 @@ public class ManagePayrollSettingsAppService_Tests : SystemSettingsAppServiceTes
 
         editDto.ClientId = "CL-200";
         editDto.OvertimeHoursBasis = OvertimeHoursBasis.DutyHours;
+        editDto.AllowBankFileWithoutNetPay = true;
         await _appService.CreateOrEditPayrollSettings(editDto);
 
         var updated = await _appService.GetPayrollSettingsForEdit(new EntityDto(id));
         updated.ClientId.ShouldBe("CL-200");
         updated.OvertimeHoursBasis.ShouldBe(OvertimeHoursBasis.DutyHours);
+        updated.AllowBankFileWithoutNetPay.ShouldBeTrue();
     }
 
     [Fact]

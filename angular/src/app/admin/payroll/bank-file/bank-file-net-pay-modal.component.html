@@ -1,0 +1,146 @@
+<div
+    appBsModal
+    #netPayModal="bs-modal"
+    class="modal fade"
+    tabindex="-1"
+    role="dialog"
+    aria-labelledby="netPayModalTitle"
+    aria-hidden="true"
+    [config]="{ backdrop: 'static', keyboard: !working() }">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            @if (active()) {
+                <div class="modal-header">
+                    <h4 class="modal-title" id="netPayModalTitle">{{ 'BankFileNetPayTitle' | localize }}</h4>
+                    <button
+                        type="button"
+                        class="btn-close"
+                        (click)="close()"
+                        [attr.aria-label]="l('Close')"
+                        [disabled]="working()"></button>
+                </div>
+
+                <div class="modal-body" [busyIf]="working()">
+                    <div class="alert alert-warning mb-5">
+                        {{ (warning()?.canForce ? 'BankFileNetPayCanForce' : 'BankFileNetPayBlocked') | localize }}
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-10 mb-5">
+                        <div>
+                            <span class="text-muted me-2">{{ 'PayrollArea' | localize }}</span>
+                            <span class="fw-bold">{{ warning()?.payrollAreaText || '-' }}</span>
+                        </div>
+                        <div>
+                            <span class="text-muted me-2">{{ 'PayrollStatus' | localize }}</span>
+                            <span class="fw-bold">{{ warning()?.payrollStatusText || '-' }}</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap align-items-center gap-3 mb-5">
+                        <div class="btn-group" role="group">
+                            <button
+                                type="button"
+                                class="btn btn-sm"
+                                [class.btn-primary]="registerFilter() === BankFileRegisterFilter.All"
+                                [class.btn-light]="registerFilter() !== BankFileRegisterFilter.All"
+                                (click)="registerFilter.set(BankFileRegisterFilter.All)">
+                                {{ 'PayrollRunFilterAll' | localize: registers().length }}
+                            </button>
+                            <button
+                                type="button"
+                                class="btn btn-sm"
+                                [class.btn-primary]="registerFilter() === BankFileRegisterFilter.Main"
+                                [class.btn-light]="registerFilter() !== BankFileRegisterFilter.Main"
+                                (click)="registerFilter.set(BankFileRegisterFilter.Main)">
+                                {{ 'BankFileFilterMain' | localize: mainCount() }}
+                            </button>
+                            <button
+                                type="button"
+                                class="btn btn-sm"
+                                [class.btn-primary]="registerFilter() === BankFileRegisterFilter.Retro"
+                                [class.btn-light]="registerFilter() !== BankFileRegisterFilter.Retro"
+                                (click)="registerFilter.set(BankFileRegisterFilter.Retro)">
+                                {{ 'BankFileFilterRetro' | localize: retroCount() }}
+                            </button>
+                        </div>
+
+                        <div class="ms-auto d-flex gap-3">
+                            @if (warning()?.canForce) {
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-danger"
+                                    [disabled]="working()"
+                                    (click)="forceGenerate()">
+                                    {{ 'BankFileForceGenerate' | localize }}
+                                </button>
+                            }
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-success"
+                                [disabled]="working()"
+                                (click)="exportRegisters()">
+                                <i class="far fa-file-excel"></i>
+                                {{ 'ExportToExcel' | localize }}
+                            </button>
+                        </div>
+                    </div>
+
+                    <p-table
+                        [value]="shown()"
+                        [paginator]="true"
+                        [rows]="20"
+                        [scrollable]="true"
+                        scrollHeight="350px"
+                        [tableStyle]="{ 'min-width': '40rem' }">
+                        <ng-template #header>
+                            <tr>
+                                <th style="min-width: 140px" pSortableColumn="employeeCode">
+                                    {{ 'EmployeeCode' | localize }}
+                                    <p-sortIcon field="employeeCode" />
+                                </th>
+                                <th style="min-width: 260px" pSortableColumn="employeeName">
+                                    {{ 'EmployeeName' | localize }}
+                                    <p-sortIcon field="employeeName" />
+                                </th>
+                                <th style="min-width: 130px" pSortableColumn="forPeriod">
+                                    {{ 'ForPeriod' | localize }}
+                                    <p-sortIcon field="forPeriod" />
+                                </th>
+                                <th style="min-width: 130px" pSortableColumn="isRetro">
+                                    {{ 'BankFileRegisterType' | localize }}
+                                    <p-sortIcon field="isRetro" />
+                                </th>
+                            </tr>
+                            <tr>
+                                <th><p-columnFilter type="text" field="employeeCode" matchMode="contains" filterOn="input" [showMenu]="false" /></th>
+                                <th><p-columnFilter type="text" field="employeeName" matchMode="contains" filterOn="input" [showMenu]="false" /></th>
+                                <th><p-columnFilter type="text" field="forPeriodText" matchMode="contains" filterOn="input" [showMenu]="false" /></th>
+                                <th></th>
+                            </tr>
+                        </ng-template>
+                        <ng-template #body let-record>
+                            <tr>
+                                <td>{{ record.employeeCode }}</td>
+                                <td>{{ record.employeeName }}</td>
+                                <td>{{ record.forPeriodText }}</td>
+                                <td>{{ (record.isRetro ? 'Retro' : 'Main') | localize }}</td>
+                            </tr>
+                        </ng-template>
+                        <ng-template #emptymessage>
+                            <tr>
+                                <td colspan="4" class="text-center">{{ 'NoData' | localize }}</td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                </div>
+
+                <div class="modal-footer">
+                    <span class="me-auto text-muted">{{ 'TotalRecordsCount' | localize: shown().length }}</span>
+                    <button type="button" class="btn btn-light-primary fw-bold" [disabled]="working()" (click)="close()">
+                        {{ 'Close' | localize }}
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+</div>

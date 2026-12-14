@@ -43,7 +43,7 @@ namespace HCMv3.PayrollManagement;
 ///
 /// LAYERING: this service does the DATA GATHERING only -- it resolves every employee's bank, sponsor,
 /// on-hold state and net pay into flat <see cref="BankFilePayeeRow"/> instances, then hands them to the pure
-/// <see cref="BankFileGenerator"/> domain service in <c>HCMv3.Core</c>. All 28 layouts live in Core and are
+/// <see cref="BankFileGenerator"/> domain service in <c>HCMv3.Core</c>. All 30 layouts (those 28, and CBK-C1 and BB-G2, which only the live screen has) live in Core and are
 /// unit-testable without a database.
 ///
 /// WHAT THE LIVE SCREEN DOES, AND WHERE IT IS HERE:
@@ -53,6 +53,8 @@ namespace HCMv3.PayrollManagement;
 /// <item>Payment Type ALL / BANK / CASH (<c>:219-238</c>) -- <see cref="BankFilePaymentTypeFilter"/>.</item>
 /// <item>Sponsor (A/C) listed for the chosen sponsor only (<c>BindSponsorBank :2608</c>) --
 /// <see cref="GetBankFileSponsorBanks"/>.</item>
+/// <item>"Net Pay Not Calculated" check, with Export and Force (<c>:3590-3776</c>) --
+/// <see cref="BankFileNetPayChecker"/>.</item>
 /// <item>Run history with a zipped copy of every file (<c>SysService.AddExecutionLog</c>, the "View Log"
 /// popup <c>:3367-3460</c>) -- <see cref="BankFileExecutionLogWriter"/>, <see cref="GetBankFileLogs"/>.</item>
 /// <item>Salary registers locked when the file is made (<c>LockSalaryRegisters :2513</c>) --
@@ -74,6 +76,8 @@ namespace HCMv3.PayrollManagement;
 public class BankFilesAppService : HCMv3AppServiceBase, IBankFilesAppService
 {
     private const string WageTypeNetPayCode = "9000";
+
+    private const string WageTypeBasicCode = "1000";
 
     /// <summary>Legacy <c>OrgService.OrgUT_Company</c>: the org-unit TYPE NAME that marks a company.</summary>
     private const string CompanyOrgUnitTypeName = "Company";
@@ -107,6 +111,8 @@ public class BankFilesAppService : HCMv3AppServiceBase, IBankFilesAppService
     private readonly ITempFileCacheManager _tempFileCacheManager;
     private readonly IBankFileLogExcelExporter _logExcelExporter;
     private readonly EmployeeOrgLevelNameResolver _orgLevelNameResolver;
+    private readonly BankFileNetPayChecker _netPayChecker;
+    private readonly IBankFileMissingNetPayExcelExporter _missingNetPayExporter;
     private readonly BankFileGenerator _generator = new();
 
     public BankFilesAppService(
@@ -136,7 +142,9 @@ public class BankFilesAppService : HCMv3AppServiceBase, IBankFilesAppService
         IAttachmentManager attachmentManager,
         ITempFileCacheManager tempFileCacheManager,
         IBankFileLogExcelExporter logExcelExporter,
-        EmployeeOrgLevelNameResolver orgLevelNameResolver)
+        EmployeeOrgLevelNameResolver orgLevelNameResolver,
+        BankFileNetPayChecker netPayChecker,
+        IBankFileMissingNetPayExcelExporter missingNetPayExporter)
     {
         _salaryRegisterRepository = salaryRegisterRepository;
         _salaryRegisterDetailRepository = salaryRegisterDetailRepository;
@@ -165,6 +173,8 @@ public class BankFilesAppService : HCMv3AppServiceBase, IBankFilesAppService
         _tempFileCacheManager = tempFileCacheManager;
         _logExcelExporter = logExcelExporter;
         _orgLevelNameResolver = orgLevelNameResolver;
+        _netPayChecker = netPayChecker;
+        _missingNetPayExporter = missingNetPayExporter;
     }
 
     #region Lookups and period
@@ -322,13 +332,34 @@ public class BankFilesAppService : HCMv3AppServiceBase, IBankFilesAppService
 
         // ---- 1. Employee filter chain (legacy :112-327) -------------------------------------------------
         var employeeIds = await ResolveEmployeeIdsAsync(input, endDate, payerBank);
+        var payrollSettings = await _sysSettings.GetPayrollSettingsAsync();
+
+        // Live legacy :332 -- before "nobody matched", because a chosen area is checked in full even when the other
+        // filters leave nobody in it.
+        var missingNetPay = await FindMissingNetPayAsync(input, period, employeeIds);
+        if (missingNetPay.Count > 0)
+        {
+            var canForce = payrollSettings?.AllowBankFileWithoutNetPay == true;
+            var token = BankFileNetPayChecker.TokenOf(parameters, period.StartDate, missingNetPay);
+
+            if (!input.ForceWithoutNetPay || !canForce || input.NetPayWarningToken != token)
+            {
+                return new BankFileOutput
+                {
+                    NetPayWarning = await _netPayChecker.BuildWarningAsync(
+                        missingNetPay, input.PayrollAreaId, canForce, token)
+                };
+            }
+
+            parameters.ForcedNetPayDetails = BankFileNetPayChecker.ForcedDetailsOf(missingNetPay);
+        }
+
         if (employeeIds.Count == 0)
         {
             throw new UserFriendlyException(L("BankFileNoEmployeesMatchedFilters"));
         }
 
         // ---- 2. Salary registers + net pay (legacy :329-375) --------------------------------------------
-        var payrollSettings = await _sysSettings.GetPayrollSettingsAsync();
         var minAmount = payrollSettings?.BankFileMinAmount ?? 0d;
 
         var registers = await QueryRegistersAsync(input, period, employeeIds);
@@ -376,6 +407,12 @@ public class BankFilesAppService : HCMv3AppServiceBase, IBankFilesAppService
         // ---- 3. Flatten every payee row (legacy's per-row lookups) --------------------------------------
         var rows = await BuildPayeeRowsAsync(
             payeeEmployeeIds, endDate, payerBank, amountByEmployee, registerCountByEmployee);
+
+        // Only Boubyan's WPS layout (BB-G2) prints wages, so only that bank's run loads them.
+        if (payerBank.Code == "BB")
+        {
+            await FillWagesAsync(rows, netPayRows.Select(d => d.SalaryRegisterId).Distinct().ToList(), registerToEmployee);
+        }
 
         var grandTotal = rows.Sum(r => r.Amount);
 
@@ -504,6 +541,29 @@ public class BankFilesAppService : HCMv3AppServiceBase, IBankFilesAppService
 
         return output;
     }
+
+    [AbpAuthorize(AppPermissions.Pages_PayrollManagement_BankFiles_Generate)]
+    public async Task<FileDto> ExportMissingNetPay(ExportBankFileMissingNetPayInput input)
+    {
+        ValidateInput(input);
+
+        var payerBank = await _bankRepository.FirstOrDefaultAsync(input.PaymentBankId)
+                        ?? throw new UserFriendlyException(L("BankFilePaymentBankNotSelected"));
+
+        var period = await ResolveRunPeriodAsync(input);
+        var employeeIds = await ResolveEmployeeIdsAsync(input, period.EndDate, payerBank);
+        var missing = await FindMissingNetPayAsync(input, period, employeeIds);
+
+        return await _missingNetPayExporter.ExportToFile(missing
+            .Where(r => input.RegisterFilter == BankFileRegisterFilter.All
+                        || r.IsRetro == (input.RegisterFilter == BankFileRegisterFilter.Retro))
+            .ToList());
+    }
+
+    private async Task<List<BankFileMissingNetPayDto>> FindMissingNetPayAsync(
+        GenerateBankFileInput input, BankFilePeriod period, List<int> employeeIds) =>
+        await _netPayChecker.FindMissingAsync(
+            input.PayrollAreaId, employeeIds, period.EndDate, input.PayrollRunType, await GetCutoffDateAsync(period));
 
     [AbpAuthorize(AppPermissions.Pages_PayrollManagement_BankFiles_Generate)]
     public async Task SeedBankFileFormats()
@@ -1093,6 +1153,7 @@ public class BankFilesAppService : HCMv3AppServiceBase, IBankFilesAppService
                 CivilId = emp.CivilID,
                 HasBankRecord = empBank != null,
                 Amount = amountByEmployee.TryGetValue(emp.Id, out var amt) ? amt : 0d,
+                HasQualifyingNetPay = amountByEmployee.ContainsKey(emp.Id),
                 IsBankTransferOnHold = onHoldEmployeeIds.Contains(emp.Id),
                 RegisterCount = registerCountByEmployee.TryGetValue(emp.Id, out var rc) ? rc : 1,
                 HasSponsor = empSponsor != null,
@@ -1130,6 +1191,50 @@ public class BankFilesAppService : HCMv3AppServiceBase, IBankFilesAppService
         }
 
         return rows;
+    }
+
+    /// <summary>
+    /// BB-G2's basic salary, allowances and deductions (live legacy <c>:2519-2531</c>), from the registers whose net
+    /// pay is in the file. Basic is wage type 1000; the rest are the earnings and deductions that count towards net
+    /// pay, summed per wage type, leaving out those that come to zero.
+    /// </summary>
+    private async Task FillWagesAsync(
+        List<BankFilePayeeRow> rows, List<int> registerIds, Dictionary<int, int> registerToEmployee)
+    {
+        var details = await _salaryRegisterDetailRepository.GetAll()
+            .Where(d => registerIds.Contains(d.SalaryRegisterId)
+                        && d.WageType != null
+                        && d.WageType.Code != WageTypeNetPayCode
+                        && (d.WageType.Code == WageTypeBasicCode
+                            || (!d.WageType.DontImpactNetPay
+                                && (d.WageType.BillingType == BillingType.Earning
+                                    || d.WageType.BillingType == BillingType.Deduction))))
+            .Select(d => new
+            {
+                d.SalaryRegisterId, d.WageType.Code, d.WageType.NameEn, d.WageType.BillingType, d.Amount
+            })
+            .ToListAsync();
+
+        var byEmployee = details.ToLookup(d => registerToEmployee[d.SalaryRegisterId]);
+
+        foreach (var row in rows)
+        {
+            row.BasicSalary = byEmployee[row.EmployeeId].Where(d => d.Code == WageTypeBasicCode).Sum(d => d.Amount);
+
+            row.Wages = byEmployee[row.EmployeeId]
+                .Where(d => d.Code != WageTypeBasicCode)
+                .GroupBy(d => new { d.Code, d.NameEn, d.BillingType })
+                .Select(g => new BankFileWageLine
+                {
+                    Code = g.Key.Code,
+                    NameEn = g.Key.NameEn,
+                    IsDeduction = g.Key.BillingType == BillingType.Deduction,
+                    Amount = g.Sum(d => d.Amount)
+                })
+                .Where(w => w.Amount != 0)
+                .OrderBy(w => w.Code, StringComparer.Ordinal)
+                .ToList();
+        }
     }
 
     /// <summary>
@@ -1222,13 +1327,15 @@ public class BankFilesAppService : HCMv3AppServiceBase, IBankFilesAppService
     /// <summary>
     /// Legacy (<c>:894-899</c>) picks the first <c>OrganizationBankInfo</c> whose org unit's TYPE NAME equals
     /// <c>OrgService.OrgUT_Company</c> and whose AccountNo is non-empty -- and notably does NOT filter by the
-    /// payer bank. This port approximates "company level" as the TOP level (Code "Level0"), falling back to any
-    /// non-empty AccountNo. DEVIATION -- kept as it was (Go-Live Setup relies on the fallback); reported.
+    /// payer bank. The same account is picked here. Where no unit of type "Company" has one, the top level's
+    /// (Code "Level0") is used, then any: legacy left the header blank, but Go-Live Setup saves the account on the
+    /// unit most of the area's employees sit in, whatever its type.
     /// </summary>
     private async Task<string> ResolveOrganizationBankAccountNoAsync(int payerBankId)
     {
         var candidates = await _organizationBankInfoRepository.GetAll()
             .Where(r => r.AccountNo != null && r.AccountNo != "" && r.OrganizationUnitId != null)
+            .OrderBy(r => r.Id)
             .Select(r => new { r.AccountNo, r.OrganizationUnitId })
             .ToListAsync();
 
@@ -1240,16 +1347,21 @@ public class BankFilesAppService : HCMv3AppServiceBase, IBankFilesAppService
         // The unit's TYPE lives on the OrgUnitProfile companion row, not on OrganizationUnit itself.
         var orgUnitIds = candidates.Select(c => c.OrganizationUnitId.Value).Distinct().ToList();
 
-        var topLevelUnitIds = new HashSet<long>(await _orgUnitProfileRepository.GetAll()
-            .Where(p => orgUnitIds.Contains(p.OrganizationUnitId)
-                        && p.OrganizationUnitType != null
-                        && p.OrganizationUnitType.Code == "Level0")
-            .Select(p => p.OrganizationUnitId)
-            .ToListAsync());
+        var unitTypes = await _orgUnitProfileRepository.GetAll()
+            .Where(p => orgUnitIds.Contains(p.OrganizationUnitId) && p.OrganizationUnitType != null)
+            .Select(p => new { p.OrganizationUnitId, p.OrganizationUnitType.Code, p.OrganizationUnitType.NameEn })
+            .ToListAsync();
 
-        var companyLevel = candidates.FirstOrDefault(c => topLevelUnitIds.Contains(c.OrganizationUnitId.Value));
+        var companyUnitIds = unitTypes
+            .Where(t => t.NameEn == CompanyOrgUnitTypeName).Select(t => t.OrganizationUnitId).ToHashSet();
+        var topLevelUnitIds = unitTypes
+            .Where(t => t.Code == "Level0").Select(t => t.OrganizationUnitId).ToHashSet();
 
-        return (companyLevel ?? candidates[0]).AccountNo;
+        var chosen = candidates.FirstOrDefault(c => companyUnitIds.Contains(c.OrganizationUnitId.Value))
+                     ?? candidates.FirstOrDefault(c => topLevelUnitIds.Contains(c.OrganizationUnitId.Value))
+                     ?? candidates[0];
+
+        return chosen.AccountNo;
     }
 
     private async Task<long?> ResolveSelectedSponsorMosalIdAsync(GenerateBankFileInput input)
@@ -1352,11 +1464,17 @@ public class BankFilesAppService : HCMv3AppServiceBase, IBankFilesAppService
     private static byte[] RenderXlsx(BankFileDocument doc)
     {
         using var workbook = new XLWorkbook();
-        var sheet = workbook.AddWorksheet("BankFile");
+        var sheet = workbook.AddWorksheet(doc.SheetName ?? "BankFile");
+        var firstDataRow = 1;
 
-        for (var c = 0; c < doc.Columns.Count; c++)
+        if (doc.WriteColumnHeadings)
         {
-            sheet.Cell(1, c + 1).Value = doc.Columns[c];
+            for (var c = 0; c < doc.Columns.Count; c++)
+            {
+                sheet.Cell(1, c + 1).Value = doc.Columns[c];
+            }
+
+            firstDataRow = 2;
         }
 
         for (var r = 0; r < doc.Rows.Count; r++)
@@ -1364,7 +1482,7 @@ public class BankFilesAppService : HCMv3AppServiceBase, IBankFilesAppService
             var row = doc.Rows[r];
             for (var c = 0; c < row.Count && c < doc.Columns.Count; c++)
             {
-                var cell = sheet.Cell(r + 2, c + 1);
+                var cell = sheet.Cell(r + firstDataRow, c + 1);
                 switch (row[c])
                 {
                     case null:
@@ -1385,6 +1503,16 @@ public class BankFilesAppService : HCMv3AppServiceBase, IBankFilesAppService
                         break;
                 }
             }
+        }
+
+        if (doc.ColumnNumberFormats.Count > 0)
+        {
+            foreach (var (column, format) in doc.ColumnNumberFormats)
+            {
+                sheet.Column(column + 1).Style.NumberFormat.Format = format;
+            }
+
+            sheet.Columns(1, doc.Columns.Count).AdjustToContents();
         }
 
         using var stream = new MemoryStream();
@@ -1432,9 +1560,9 @@ public static class BankFileNotPortedNotes
 
     /// <summary>
     /// <c>uscBankFile.ascx.cs:894-899</c> (and the other CBK text branches) -- the company account is the
-    /// <c>OrganizationBankInfo</c> of an org unit whose TYPE NAME is "Company". This port still picks the Level0
-    /// unit's account, falling back to any account, because Go-Live Setup saves the company account on the unit
-    /// most of the area's employees sit in, whatever its type.
+    /// <c>OrganizationBankInfo</c> of an org unit whose TYPE NAME is "Company", and blank without one. This port
+    /// then falls back to the Level0 unit's account, or any, because Go-Live Setup saves the company account on the
+    /// unit most of the area's employees sit in, whatever its type.
     /// </summary>
     public const string CompanyBankAccount = "uscBankFile.ascx.cs:894-899";
 }

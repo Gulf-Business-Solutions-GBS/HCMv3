@@ -72,6 +72,11 @@ public class BankFileRunParameters
         _ => null
     };
 
+    /// <summary>
+    /// The registers without net pay a forced run went ahead with (legacy <c>forcedNetPayLogDetails</c>); null otherwise.
+    /// </summary>
+    public string ForcedNetPayDetails { get; set; }
+
     /// <summary>Legacy order and labels, verbatim (including "Payroll RunType" and the missing space in "File(").</summary>
     public string ToLegacyString()
     {
@@ -132,6 +137,11 @@ public class BankFileRunParameters
         }
 
         parts.Add("Generate Separate Bank File(Employee Bank wise) : " + (SplitBankFiles ? "YES" : "NO"));
+
+        if (!string.IsNullOrEmpty(ForcedNetPayDetails))
+        {
+            parts.Add(ForcedNetPayDetails);
+        }
 
         return string.Join(" | ", parts);
     }

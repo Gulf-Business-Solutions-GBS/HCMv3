@@ -79,11 +79,82 @@ public class GenerateBankFileInput
     /// Legacy collapses back to a single file when only one payee bank is involved.
     /// </summary>
     public bool SplitBankFiles { get; set; }
+
+    /// <summary>
+    /// Make the file although some registers have no net pay (legacy "Force Generate Bank File"). Honoured only when
+    /// the payroll setting allows it and <see cref="NetPayWarningToken"/> is the one the warning was shown with.
+    /// </summary>
+    public bool ForceWithoutNetPay { get; set; }
+
+    /// <summary><see cref="BankFileNetPayWarningDto.Token"/> of the warning the user is forcing past.</summary>
+    public string NetPayWarningToken { get; set; }
+}
+
+/// <summary>Which of the registers without net pay to export (legacy popup radios All / Main / Retro).</summary>
+public enum BankFileRegisterFilter
+{
+    All = 0,
+    Main = 1,
+    Retro = 2
+}
+
+/// <summary>The run whose warning is being exported, and the rows the popup is showing.</summary>
+public class ExportBankFileMissingNetPayInput : GenerateBankFileInput
+{
+    public BankFileRegisterFilter RegisterFilter { get; set; }
+}
+
+/// <summary>Legacy popup "Net Pay Not Calculated": why no file was made, and for whom.</summary>
+public class BankFileNetPayWarningDto
+{
+    /// <summary>The payroll setting lets the user make the file anyway.</summary>
+    public bool CanForce { get; set; }
+
+    /// <summary>Sent back with a forced run, so it only goes ahead for exactly the list the user saw.</summary>
+    public string Token { get; set; }
+
+    public string PayrollAreaText { get; set; }
+
+    public string PayrollStatusText { get; set; }
+
+    public List<BankFileMissingNetPayDto> Registers { get; set; } = new();
+}
+
+/// <summary>One salary register with no calculated net pay.</summary>
+public class BankFileMissingNetPayDto
+{
+    public int RegisterId { get; set; }
+
+    public int EmployeeId { get; set; }
+
+    public string EmployeeCode { get; set; }
+
+    public string EmployeeName { get; set; }
+
+    public string PayrollArea { get; set; }
+
+    public DateTime ForPeriod { get; set; }
+
+    /// <summary>dd/MM/yyyy, so a browser's time zone cannot move it a day.</summary>
+    public string ForPeriodText { get; set; }
+
+    public string InPeriodText { get; set; }
+
+    /// <summary>False: Main, the period itself. True: Retro, an earlier period processed in this one.</summary>
+    public bool IsRetro { get; set; }
+
+    public PayrollRunType PayrollRunType { get; set; }
 }
 
 /// <summary>Generated file, returned inline base64 (same pattern as <c>ReportPdfOutput</c>).</summary>
 public class BankFileOutput
 {
+    /// <summary>
+    /// Set INSTEAD of a file when some salary registers have no net pay: nothing was made, locked or logged. Null
+    /// when the file was made.
+    /// </summary>
+    public BankFileNetPayWarningDto NetPayWarning { get; set; }
+
     public string FileName { get; set; }
 
     public string Base64Content { get; set; }

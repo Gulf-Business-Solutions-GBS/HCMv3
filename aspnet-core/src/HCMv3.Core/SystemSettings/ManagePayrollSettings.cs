@@ -99,6 +99,12 @@ public class ManagePayrollSettings : FullAuditedEntity, IMustHaveTenant
 
     public virtual bool EnableEffectiveDateInRecPayment { get; set; }
 
+    /// <summary>
+    /// Lets a payroll officer force the bank file even though some salary registers have no calculated net pay.
+    /// Off: the file is blocked until payroll is calculated.
+    /// </summary>
+    public virtual bool AllowBankFileWithoutNetPay { get; set; }
+
     public virtual double BankFileMinAmount { get; set; }
 
     public virtual bool IncludeSalaryIncProvDiffInSalReg { get; set; }

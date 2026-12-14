@@ -351,6 +351,13 @@ public class GoLiveBankFileStep : AbpServiceBase, ITransientDependency
             EndDate = monthEnd,
         });
 
+        // This step has no list to show and no way to force: payroll has to be finished first.
+        if (file.NetPayWarning != null)
+        {
+            throw new UserFriendlyException(L("GoLiveBankFileNetPayMissing",
+                string.Join(", ", file.NetPayWarning.Registers.Select(r => r.EmployeeCode).Distinct())));
+        }
+
         output.FileName = file.FileName;
         output.Base64Content = file.Base64Content;
         output.ContentType = file.ContentType;

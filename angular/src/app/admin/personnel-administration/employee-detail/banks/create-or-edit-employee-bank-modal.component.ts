@@ -12,6 +12,7 @@ import {
     GetAllBanksInput,
     GetAllCurrenciesInput,
     GetAllSimpleLookupsInput,
+    GetEmployeeBankEmployeesInput,
     PaymentType,
     SimpleLookupDto,
 } from '@shared/service-proxies/service-proxies';
@@ -26,11 +27,18 @@ import { DateTime } from 'luxon';
 import { attachEffectiveDatedPrefill } from '@app/shared/common/effective-dated/attach-effective-dated-prefill';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 import { RecordDirectlyCheckComponent } from '@app/shared/common/record-directly/record-directly-check.component';
+import { SelectModule } from 'primeng/select';
 import { AttachmentsComponent } from '@app/shared/common/attachments/attachments.component';
 
 /** Legacy CurrencyService.GetDefaultCurrency, which the server's CurrencyService also uses. */
 const DefaultCurrencyCode = 'KWD';
 
+/**
+ * One bank record of an employee, laid out as legacy (LHRMS) EmployeeBank_DetailView.
+ *
+ * <p>Opened two ways: from inside an employee's record (employee given, shown read-only) or from the Personnel
+ * Administration "Bank Details" list (no employee given, chosen here from every employee, as legacy's lookup).</p>
+ */
 @Component({
     selector: 'createOrEditEmployeeBankModal',
     templateUrl: './create-or-edit-employee-bank-modal.component.html',
@@ -43,6 +51,7 @@ const DefaultCurrencyCode = 'KWD';
         ValidationMessagesComponent,
         ButtonBusyDirective,
         LocalizePipe,
+        SelectModule,
     ],
 })
 export class CreateOrEditEmployeeBankModalComponent extends AppComponentBase {
@@ -82,6 +91,13 @@ export class CreateOrEditEmployeeBankModalComponent extends AppComponentBase {
         });
     }
 
+    /** True when opened from the list, so the employee is chosen (or changed) in the dialog. */
+    readonly choosesEmployee = signal<boolean>(false);
+    readonly employees = signal<SimpleLookupDto[]>([]);
+    readonly employeeOptions = computed(() =>
+        this.employees().map((e) => ({ id: e.id, label: [e.code, e.nameEn].filter((part) => !!part).join(' - ') }))
+    );
+
     /** "Code - Name", shown read-only: the record belongs to the employee whose page this is. */
     readonly employeeLabel = signal<string>('');
 
@@ -98,12 +114,21 @@ export class CreateOrEditEmployeeBankModalComponent extends AppComponentBase {
         { value: PaymentType.Na, name: 'Na' },
     ];
 
-    show(employeeId: number, id?: number): void {
+    /**
+     * @param employeeId whose record this is, or undefined to choose the employee in the dialog.
+     * @param id the record to edit, or omitted to add one.
+     */
+    show(employeeId: number | undefined, id?: number): void {
         this.isNew.set(!id);
+        this.choosesEmployee.set(!employeeId);
         this.active.set(true);
 
         this.loadLookups();
-        this.loadEmployeeLabel(employeeId);
+        if (employeeId) {
+            this.loadEmployeeLabel(employeeId);
+        } else {
+            this.loadEmployees();
+        }
 
         if (!id) {
             // Legacy EmployeeBank.AfterConstruction: effective today, paid in the default currency.
@@ -127,9 +152,35 @@ export class CreateOrEditEmployeeBankModalComponent extends AppComponentBase {
         } else {
             this._service.getEmployeeBankForEdit(id).subscribe((result) => {
                 this.record.set(result.employeeBank);
+                this.employees.set(
+                    this.withEmployee(
+                        this.employees(),
+                        new SimpleLookupDto({
+                            id: result.employeeBank.employeeId,
+                            code: result.employeeCode,
+                            nameEn: result.employeeFullNameEn,
+                            nameAr: undefined,
+                        })
+                    )
+                );
                 this.modal().show();
             });
         }
+    }
+
+    /** Legacy's Employee lookup has no criteria: every employee is offered. */
+    private loadEmployees(): void {
+        this._service
+            .getEmployeesForLookup(new GetEmployeeBankEmployeesInput({ filter: undefined }))
+            .subscribe((result) => {
+                const current = this.employees().find((e) => e.id === this.record().employeeId);
+                this.employees.set(current ? this.withEmployee(result.items, current) : result.items);
+            });
+    }
+
+    /** The record's own employee stays selectable even if the lookup has not come back yet. */
+    private withEmployee(items: SimpleLookupDto[], employee: SimpleLookupDto): SimpleLookupDto[] {
+        return items.some((e) => e.id === employee.id) ? items : [employee, ...items];
     }
 
     private loadLookups(): void {
@@ -182,7 +233,7 @@ export class CreateOrEditEmployeeBankModalComponent extends AppComponentBase {
     }
 
     onShown(): void {
-        document.getElementById('EmployeeBank_BankId')?.focus();
+        document.getElementById(this.choosesEmployee() ? 'EmployeeBank_EmployeeId' : 'EmployeeBank_BankId')?.focus();
     }
 
     save(): void {

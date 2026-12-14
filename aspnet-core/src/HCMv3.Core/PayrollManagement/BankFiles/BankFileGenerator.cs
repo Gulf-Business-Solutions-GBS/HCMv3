@@ -45,13 +45,13 @@ public class BankFileGenerator
         _formatters = formatters;
     }
 
-    /// <summary>All 28 ported formats.</summary>
+    /// <summary>All 30 ported formats.</summary>
     public static IReadOnlyList<IBankFileFormatter> DefaultFormatters()
     {
         return new IBankFileFormatter[]
         {
             new NbkG1Formatter(), new NbkG2Formatter(), new NbkG3Formatter(),
-            new CbkG1Formatter(), new CbkG2Formatter(),
+            new CbkG1Formatter(), new CbkG2Formatter(), new CbkC1Formatter(),
             new CbkT1Formatter(), new CbkT2Formatter(), new CbkT3Formatter(), new CbkT4Formatter(),
             new CbkT5Formatter(), new CbkT6Formatter(), new CbkT7Formatter(),
             new GbkT1Formatter(), new GbkG1Formatter(), new GbkG2Formatter(),
@@ -62,7 +62,7 @@ public class BankFileGenerator
             new BurBdT1Formatter(), new BurBdG1Formatter(),
             new NbrG1Formatter(),
             new KfhG1Formatter(),
-            new BbG1Formatter()
+            new BbG1Formatter(), new BbG2Formatter()
         };
     }
 
@@ -83,10 +83,11 @@ public class BankFileGenerator
                 if (Is(BankFileFormatCodes.NbkG3)) return BankFileFormatCodes.NbkG3;
                 return BankFileFormatCodes.NbkG1;
 
-            // Legacy :633-1298 -- note the else-if order: G1, G2, T7, T6, T5, T4, T3, T2, else T1.
+            // Legacy :633-1298 -- note the else-if order: G1, G2, C1, T7, T6, T5, T4, T3, T2, else T1.
             case "CBK":
                 if (Is(BankFileFormatCodes.CbkG1)) return BankFileFormatCodes.CbkG1;
                 if (Is(BankFileFormatCodes.CbkG2)) return BankFileFormatCodes.CbkG2;
+                if (Is(BankFileFormatCodes.CbkC1)) return BankFileFormatCodes.CbkC1;
                 if (Is(BankFileFormatCodes.CbkT7)) return BankFileFormatCodes.CbkT7;
                 if (Is(BankFileFormatCodes.CbkT6)) return BankFileFormatCodes.CbkT6;
                 if (Is(BankFileFormatCodes.CbkT5)) return BankFileFormatCodes.CbkT5;
@@ -126,7 +127,7 @@ public class BankFileGenerator
             case "BURBD":
                 return Is(BankFileFormatCodes.BurBdG1) ? BankFileFormatCodes.BurBdG1 : BankFileFormatCodes.BurBdT1;
 
-            // Legacy :2314-2378, :2383-2442, :2447-2491 -- the formatList test is commented out in all three,
+            // Legacy :2314-2378, :2383-2442 -- the formatList test is commented out in both,
             // so these banks always use their single layout regardless of what is assigned.
             case "NBR":
                 return BankFileFormatCodes.NbrG1;
@@ -134,8 +135,9 @@ public class BankFileGenerator
             case "KFH":
                 return BankFileFormatCodes.KfhG1;
 
+            // Live legacy :2504-2618 -- BB-G2 only when assigned, otherwise BB-G1.
             case "BB":
-                return BankFileFormatCodes.BbG1;
+                return Is(BankFileFormatCodes.BbG2) ? BankFileFormatCodes.BbG2 : BankFileFormatCodes.BbG1;
 
             default:
                 throw new BankFileFormatNotFoundException(payerBankCode);

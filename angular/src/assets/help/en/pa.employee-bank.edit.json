@@ -3,64 +3,50 @@
   "lang": "en",
   "title": "Employee Banks — Create / Edit",
   "entity": "HCMv3.PersonnelAdministration.EmployeeBank",
-  "overviewHtml": "<p>How and where the employee's salary is paid, from a given date. Two records for the same employee cannot start on the same date.</p><p>Bank transfer files use the record in force on the file's end date. Saving a new record does not close the previous one, so set the previous record's end date yourself.</p>",
+  "overviewHtml": "<p>How and where the employee's salary is paid, from a given date. Two records for the same employee cannot start on the same date.</p><p>Bank transfer files use the record in force on the file's end date. The end date is not entered: each record ends the day before the next one starts, and the latest has no end.</p>",
   "aliasIndex": {
-    "loc:StartDate": "EmployeeBank.StartDate",
-    "dom:EmployeeBank_StartDate": "EmployeeBank.StartDate",
-    "loc:EndDate": "EmployeeBank.EndDate",
-    "dom:EmployeeBank_EndDate": "EmployeeBank.EndDate",
-    "loc:BankId": "EmployeeBank.BankId",
+    "loc:Employee": "EmployeeBank.EmployeeId",
+    "dom:EmployeeBank_EmployeeId": "EmployeeBank.EmployeeId",
+    "loc:Bank": "EmployeeBank.BankId",
     "dom:EmployeeBank_BankId": "EmployeeBank.BankId",
-    "loc:PayerBankId": "EmployeeBank.PayerBankId",
-    "dom:EmployeeBank_PayerBankId": "EmployeeBank.PayerBankId",
-    "loc:BankCountryId": "EmployeeBank.BankCountryId",
+    "loc:EffectiveDate": "EmployeeBank.StartDate",
+    "dom:EmployeeBank_StartDate": "EmployeeBank.StartDate",
+    "loc:BankCountry": "EmployeeBank.BankCountryId",
     "dom:EmployeeBank_BankCountryId": "EmployeeBank.BankCountryId",
     "loc:PaymentType": "EmployeeBank.PaymentType",
     "dom:EmployeeBank_PaymentType": "EmployeeBank.PaymentType",
-    "loc:PaymentCurrencyId": "EmployeeBank.PaymentCurrencyId",
-    "dom:EmployeeBank_PaymentCurrencyId": "EmployeeBank.PaymentCurrencyId",
-    "loc:AccountNum": "EmployeeBank.AccountNum",
+    "loc:AccountNumber": "EmployeeBank.AccountNum",
     "dom:EmployeeBank_AccountNum": "EmployeeBank.AccountNum",
-    "loc:Iban": "EmployeeBank.IBAN",
+    "loc:PaymentCurrency": "EmployeeBank.PaymentCurrencyId",
+    "dom:EmployeeBank_PaymentCurrencyId": "EmployeeBank.PaymentCurrencyId",
+    "loc:IBAN": "EmployeeBank.IBAN",
     "dom:EmployeeBank_Iban": "EmployeeBank.IBAN",
     "loc:BankBranch": "EmployeeBank.BankBranch",
-    "dom:EmployeeBank_BankBranch": "EmployeeBank.BankBranch"
+    "dom:EmployeeBank_BankBranch": "EmployeeBank.BankBranch",
+    "loc:PayerBank": "EmployeeBank.PayerBankId",
+    "dom:EmployeeBank_PayerBankId": "EmployeeBank.PayerBankId"
   },
   "fields": [
     {
-      "id": "EmployeeBank.StartDate",
-      "label": "StartDate",
+      "id": "EmployeeBank.EmployeeId",
+      "label": "Employee",
       "section": "EmployeeBanks",
       "aliases": [
-        "loc:StartDate",
-        "dom:EmployeeBank_StartDate"
+        "loc:Employee",
+        "dom:EmployeeBank_EmployeeId"
       ],
-      "rules": "Required. Date value.",
+      "rules": "Required. Chosen from the employee list.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> The first day this record applies.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeBank.EndDate",
-      "label": "EndDate",
-      "section": "EmployeeBanks",
-      "aliases": [
-        "loc:EndDate",
-        "dom:EmployeeBank_EndDate"
-      ],
-      "rules": "Required. Date value.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The last day this record applies.</p>",
+      "html": "<p><strong>What it is.</strong> The employee whose salary is paid this way. Chosen from the list of employees when the record is opened from the Bank Details screen; fixed when it is opened from the employee's own record.</p><p><strong>Example.</strong> 1025 - Ahmad Ali</p>",
       "adminHtml": "",
       "stub": false
     },
     {
       "id": "EmployeeBank.BankId",
-      "label": "BankId",
+      "label": "Bank",
       "section": "EmployeeBanks",
       "aliases": [
-        "loc:BankId",
+        "loc:Bank",
         "dom:EmployeeBank_BankId"
       ],
       "rules": "Optional. Chosen from Bank master data.",
@@ -70,25 +56,25 @@
       "stub": false
     },
     {
-      "id": "EmployeeBank.PayerBankId",
-      "label": "PayerBankId",
+      "id": "EmployeeBank.StartDate",
+      "label": "EffectiveDate",
       "section": "EmployeeBanks",
       "aliases": [
-        "loc:PayerBankId",
-        "dom:EmployeeBank_PayerBankId"
+        "loc:EffectiveDate",
+        "dom:EmployeeBank_StartDate"
       ],
-      "rules": "Optional. Chosen from Bank master data.",
+      "rules": "Required. Date value.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> The company bank that pays this employee, when employees are split across paying banks.</p><p><strong>Example.</strong> Gulf Bank</p>",
-      "adminHtml": "<p>When any employee's record names a paying bank, that bank's transfer file includes only the employees who name it. Otherwise the file includes only employees with no paying bank set.</p>",
+      "html": "<p><strong>What it is.</strong> The first day this record applies.</p>",
+      "adminHtml": "",
       "stub": false
     },
     {
       "id": "EmployeeBank.BankCountryId",
-      "label": "BankCountryId",
+      "label": "BankCountry",
       "section": "EmployeeBanks",
       "aliases": [
-        "loc:BankCountryId",
+        "loc:BankCountry",
         "dom:EmployeeBank_BankCountryId"
       ],
       "rules": "Optional. Chosen from Country master data.",
@@ -112,25 +98,11 @@
       "stub": false
     },
     {
-      "id": "EmployeeBank.PaymentCurrencyId",
-      "label": "PaymentCurrencyId",
-      "section": "EmployeeBanks",
-      "aliases": [
-        "loc:PaymentCurrencyId",
-        "dom:EmployeeBank_PaymentCurrencyId"
-      ],
-      "rules": "Optional. Chosen from Currency master data.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The currency the salary is paid in.</p><p><strong>Example.</strong> KWD</p><p><strong>Why it matters.</strong> Recorded only; bank files do not read it at present.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "EmployeeBank.AccountNum",
-      "label": "AccountNum",
+      "label": "AccountNumber",
       "section": "EmployeeBanks",
       "aliases": [
-        "loc:AccountNum",
+        "loc:AccountNumber",
         "dom:EmployeeBank_AccountNum"
       ],
       "rules": "Optional. Maximum 256 characters.",
@@ -140,11 +112,25 @@
       "stub": false
     },
     {
-      "id": "EmployeeBank.IBAN",
-      "label": "Iban",
+      "id": "EmployeeBank.PaymentCurrencyId",
+      "label": "PaymentCurrency",
       "section": "EmployeeBanks",
       "aliases": [
-        "loc:Iban",
+        "loc:PaymentCurrency",
+        "dom:EmployeeBank_PaymentCurrencyId"
+      ],
+      "rules": "Optional. Chosen from Currency master data.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The currency the salary is paid in.</p><p><strong>Example.</strong> KWD</p><p><strong>Why it matters.</strong> Recorded only; bank files do not read it at present.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeBank.IBAN",
+      "label": "IBAN",
+      "section": "EmployeeBanks",
+      "aliases": [
+        "loc:IBAN",
         "dom:EmployeeBank_Iban"
       ],
       "rules": "Optional. Maximum 256 characters.",
@@ -165,6 +151,20 @@
       "when": null,
       "html": "<p><strong>What it is.</strong> The branch of the employee's bank.</p><p><strong>Example.</strong> Salmiya</p><p><strong>Why it matters.</strong> Included in bank files that carry a branch, and on employee reports.</p>",
       "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeBank.PayerBankId",
+      "label": "PayerBank",
+      "section": "EmployeeBanks",
+      "aliases": [
+        "loc:PayerBank",
+        "dom:EmployeeBank_PayerBankId"
+      ],
+      "rules": "Optional. Chosen from Bank master data.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The company bank that pays this employee, when employees are split across paying banks.</p><p><strong>Example.</strong> Gulf Bank</p>",
+      "adminHtml": "<p>When any employee's record names a paying bank, that bank's transfer file includes only the employees who name it. Otherwise the file includes only employees with no paying bank set.</p>",
       "stub": false
     }
   ]

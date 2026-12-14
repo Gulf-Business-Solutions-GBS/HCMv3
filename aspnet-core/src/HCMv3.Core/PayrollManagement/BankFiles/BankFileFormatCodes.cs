@@ -54,6 +54,11 @@ public static class BankFileFormatCodes
     public const string CbkG1 = "CBK-G1";
     /// <summary>Grid, KHAT. Appends a Net Amount grand-total row.</summary>
     public const string CbkG2 = "CBK-G2";
+    /// <summary>
+    /// Excel, HDR/DTL/TRL rows with no column headings. Added to the live legacy screen after the first port
+    /// (<c>uscBankFile.ascx.cs:802-848</c>, <c>CreateCbkWorkbook :2962</c>).
+    /// </summary>
+    public const string CbkC1 = "CBK-C1";
 
     // ---- GBK / GB (Gulf Bank) ----
     /// <summary>Text, KPHC. HDR/DTL/TRL.</summary>
@@ -104,15 +109,20 @@ public static class BankFileFormatCodes
     // ---- BB (Boubyan Bank) ----
     /// <summary>Grid, ALL clients.</summary>
     public const string BbG1 = "BB-G1";
+    /// <summary>
+    /// Grid, WPS layout: net, basic, and every allowance and deduction. Added to the live legacy screen after
+    /// the first port (<c>uscBankFile.ascx.cs:2509-2575</c>).
+    /// </summary>
+    public const string BbG2 = "BB-G2";
 
     /// <summary>
-    /// All 28 codes in legacy declaration order (uscBankFile2.ascx.cs:2675-2715). Used to seed/verify the
+    /// All 30 codes: the 28 of uscBankFile2.ascx.cs:2675-2715, plus CBK-C1 and BB-G2 from the live uscBankFile.ascx.cs. Used to seed/verify the
     /// <c>BankFile</c> lookup table -- the HCMv3 equivalent of legacy <c>SaveBankFileFormats()</c>.
     /// </summary>
     public static IReadOnlyList<string> All { get; } = new[]
     {
         NbkG1, NbkG2, NbkG3,
-        CbkT1, CbkT3, CbkG1, CbkG2, CbkT2, CbkT4, CbkT5, CbkT6, CbkT7,
+        CbkT1, CbkT3, CbkG1, CbkG2, CbkT2, CbkT4, CbkT5, CbkT6, CbkT7, CbkC1,
         GbkT1, GbkG1, GbkG2,
         AbkG1, AbkG2, AbkG3,
         KibG1,
@@ -121,6 +131,6 @@ public static class BankFileFormatCodes
         BurBdT1, BurBdG1,
         NbrG1,
         KfhG1,
-        BbG1
+        BbG1, BbG2
     };
 }

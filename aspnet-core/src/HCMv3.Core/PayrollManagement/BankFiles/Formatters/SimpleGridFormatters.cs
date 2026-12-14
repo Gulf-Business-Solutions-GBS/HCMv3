@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 
 namespace HCMv3.PayrollManagement.BankFiles.Formatters;
@@ -224,4 +226,86 @@ public class BbG1Formatter : IBankFileFormatter
 
         return doc;
     }
+}
+
+/// <summary>
+/// BB-G2 -- Boubyan's WPS layout: civil ID, bank, IBAN, net and basic salary, then every allowance and deduction
+/// in numbered pairs. Ported from the live <c>uscBankFile.ascx.cs:2509-2575</c>.
+///
+/// <para>A wage type keeps the SAME pair number for every employee in the file, so the pairs are numbered from
+/// all the wage types found in it, in code order. There are always at least five pairs.</para>
+/// </summary>
+public class BbG2Formatter : IBankFileFormatter
+{
+    private const int MinimumPairs = 5;
+    private const int FixedColumns = 7;
+    private const int CellsPerPair = 4;
+
+    public string FormatCode => BankFileFormatCodes.BbG2;
+
+    public string PayerBankCode => "BB";
+
+    public BankFileDocument Build(BankFileContext context)
+    {
+        var rows = context.Rows.Where(r => r.HasQualifyingNetPay).ToList();
+        var allowances = CodesOf(rows, deductions: false);
+        var deductions = CodesOf(rows, deductions: true);
+        var pairs = Math.Max(MinimumPairs, Math.Max(allowances.Count, deductions.Count));
+
+        var doc = new BankFileDocument
+        {
+            Kind = BankFileDocumentKind.Grid,
+            FormatCode = FormatCode,
+            Columns = new List<string>
+            {
+                "Employee Civil ID", "Employee Name", "Employee Bank BIC", "Employee IBAN",
+                "Salary Frequency", "Net Salary", "Basic Salary"
+            }
+        };
+
+        for (var i = 1; i <= pairs; i++)
+        {
+            doc.Columns.Add("Allowances " + i + " Description");
+            doc.Columns.Add("Allowances " + i + " Value");
+            doc.Columns.Add("Deductions " + i + " Description");
+            doc.Columns.Add("Deductions " + i + " Value");
+        }
+
+        foreach (var row in rows)
+        {
+            var cells = new List<object>(new object[doc.Columns.Count])
+            {
+                [0] = row.CivilId.ToString(CultureInfo.InvariantCulture),
+                [1] = row.FullNameEn,
+                [2] = row.HasBankRecord ? row.EmployeeBankSwiftCode ?? string.Empty : null,
+                [3] = row.HasBankRecord ? row.Iban : null,
+                [4] = "MONTHLY",
+                [5] = row.Amount,
+                [6] = row.BasicSalary
+            };
+
+            foreach (var wage in row.Wages)
+            {
+                var pair = (wage.IsDeduction ? deductions : allowances).IndexOf(wage.Code);
+                var cell = FixedColumns + pair * CellsPerPair + (wage.IsDeduction ? 2 : 0);
+                cells[cell] = wage.NameEn;
+                cells[cell + 1] = wage.Amount;
+            }
+
+            doc.Rows.Add(cells);
+        }
+
+        doc.RecordCount = rows.Count;
+        doc.TotalAmount = rows.Sum(r => r.Amount);
+
+        return doc;
+    }
+
+    private static List<string> CodesOf(IEnumerable<BankFilePayeeRow> rows, bool deductions) =>
+        rows.SelectMany(r => r.Wages)
+            .Where(w => w.IsDeduction == deductions)
+            .Select(w => w.Code)
+            .Distinct()
+            .OrderBy(c => c, StringComparer.Ordinal)
+            .ToList();
 }

@@ -79,6 +79,8 @@
     "dom:PayrollSettings_BankFileMinAmount": "ManagePayrollSettings.BankFileMinAmount",
     "loc:PickOffcyclePayment": "ManagePayrollSettings.PickOffcyclePayment",
     "dom:PayrollSettings_PickOffcyclePayment": "ManagePayrollSettings.PickOffcyclePayment",
+    "loc:AllowBankFileWithoutNetPay": "ManagePayrollSettings.AllowBankFileWithoutNetPay",
+    "dom:PayrollSettings_AllowBankFileWithoutNetPay": "ManagePayrollSettings.AllowBankFileWithoutNetPay",
     "loc:RunOffCycleForFutureDate": "ManagePayrollSettings.RunOffCycleForFutureDate",
     "dom:PayrollSettings_RunOffCycleForFutureDate": "ManagePayrollSettings.RunOffCycleForFutureDate",
     "loc:AutoUpdateLoanRecoveryEndDate": "ManagePayrollSettings.AutoUpdateLoanRecoveryEndDate",
@@ -614,6 +616,20 @@
       "rules": "Required. One of: Current Date, Current Month.",
       "when": null,
       "html": "<p><strong>What it is.</strong> How far ahead an automatic off-cycle run looks for advance payments.</p><p><strong>Example.</strong> Current Date</p><p><strong>Why it matters.</strong> With time engine autorun, <em>Current Date</em> picks up advance leave and payments dated up to today; <em>Current Month</em> picks up everything up to the pay date.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "ManagePayrollSettings.AllowBankFileWithoutNetPay",
+      "label": "AllowBankFileWithoutNetPay",
+      "section": null,
+      "aliases": [
+        "loc:AllowBankFileWithoutNetPay",
+        "dom:PayrollSettings_AllowBankFileWithoutNetPay"
+      ],
+      "rules": "Yes or no.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Lets a payroll officer make the bank file although some salary registers have no calculated net pay.</p><p><strong>Example.</strong> On: the warning on the Bank File screen also offers <strong>Force Generate Bank File</strong>.</p><p><strong>Why it matters.</strong> Off, the bank file is blocked until payroll is calculated for everyone listed. On, it can be forced; the employees listed are not paid by it, and the log records them.</p>",
       "adminHtml": "",
       "stub": false
     },

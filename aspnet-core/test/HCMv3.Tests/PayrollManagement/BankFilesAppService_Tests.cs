@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using Abp.Application.Services.Dto;
 using Abp.Organizations;
 using Abp.UI;
+using ClosedXML.Excel;
 using HCMv3.GeneralMasterInfo;
 using HCMv3.GovtRelationsManagement;
 using HCMv3.OrganizationManagement;
@@ -824,7 +825,340 @@ public class BankFilesAppService_Tests : AppTestBase
         output.TotalAmount.ShouldBe(75d);
     }
 
+    // ================================================================== net pay not calculated (live legacy :3590-3776)
+
+    [Fact]
+    public async Task Should_Stop_And_List_Registers_Without_Net_Pay()
+    {
+        UsePayrollSettings(s => s.LockSalaryRegisterOnPayrollExit = true);
+        var paid = CreateEmployeeInArea("E001");
+        CreateEmployeeBank(paid, _nbkId, PaymentType.Bank);
+        var paidRegister = CreateRegister(paid, PayrollRunType.Regular, 100);
+        var missing = CreateEmployeeInArea("E002");
+        CreateEmployeeBank(missing, _nbkId, PaymentType.Bank);
+        CreateRegisterWithoutNetPay(missing);
+
+        var output = await _service.GenerateBankFile(Input());
+
+        output.Base64Content.ShouldBeNull();
+        output.NetPayWarning.CanForce.ShouldBeFalse();
+        output.NetPayWarning.PayrollAreaText.ShouldBe("Main");
+        output.NetPayWarning.PayrollStatusText.ShouldContain("August-2026");
+        var row = output.NetPayWarning.Registers.Single();
+        row.EmployeeCode.ShouldBe("E002");
+        row.ForPeriodText.ShouldBe("31/08/2026");
+        row.IsRetro.ShouldBeFalse();
+
+        // Nothing happened: no lock, and a warning is not a failed run.
+        IsLocked(paidRegister).ShouldBeFalse();
+        (await _service.GetBankFileLogs(new GetBankFileLogsInput())).AllCount.ShouldBe(0);
+    }
+
+    [Fact]
+    public async Task Should_Not_Report_A_Net_Pay_Of_Zero_As_Missing()
+    {
+        var paid = CreateEmployeeInArea("E001");
+        CreateEmployeeBank(paid, _nbkId, PaymentType.Bank);
+        CreateRegister(paid, PayrollRunType.Regular, 100);
+        var zero = CreateEmployeeInArea("E002");
+        CreateEmployeeBank(zero, _nbkId, PaymentType.Bank);
+        CreateRegister(zero, PayrollRunType.Regular, 0);
+
+        var output = await _service.GenerateBankFile(Input());
+
+        output.NetPayWarning.ShouldBeNull();
+        output.TotalAmount.ShouldBe(100d);
+    }
+
+    [Fact]
+    public async Task Should_Mark_An_Earlier_Period_Processed_This_Month_As_Retro()
+    {
+        var employeeId = CreateEmployeeInArea("E001");
+        CreateEmployeeBank(employeeId, _nbkId, PaymentType.Bank);
+        CreateRegister(employeeId, PayrollRunType.Regular, 100);
+        CreateRegisterWithoutNetPay(employeeId, forPeriod: new DateTime(2026, 7, 31));
+
+        var output = await _service.GenerateBankFile(Input());
+
+        var row = output.NetPayWarning.Registers.Single();
+        row.IsRetro.ShouldBeTrue();
+        row.ForPeriodText.ShouldBe("31/07/2026");
+        row.InPeriodText.ShouldBe("31/08/2026");
+    }
+
+    [Fact]
+    public async Task Should_Check_The_Whole_Payroll_Area_Whatever_The_Other_Filters()
+    {
+        var paid = CreateEmployeeInArea("E001");
+        CreateEmployeeBank(paid, _nbkId, PaymentType.Bank);
+        CreateRegister(paid, PayrollRunType.Regular, 100);
+        // No bank record, so the filters leave him out -- but his payroll is unfinished.
+        CreateRegisterWithoutNetPay(CreateEmployeeInArea("E002"));
+
+        var output = await _service.GenerateBankFile(Input(i => i.EmployeeCodes = "E001"));
+
+        output.NetPayWarning.Registers.Single().EmployeeCode.ShouldBe("E002");
+    }
+
+    [Fact]
+    public async Task Should_Check_Only_The_Filtered_Employees_Without_A_Payroll_Area()
+    {
+        var paid = CreateEmployeeInArea("E001");
+        CreateEmployeeBank(paid, _nbkId, PaymentType.Bank);
+        CreateRegister(paid, PayrollRunType.Regular, 100);
+        CreateRegisterWithoutNetPay(CreateEmployeeInArea("E002"));
+
+        var output = await _service.GenerateBankFile(Input(i =>
+        {
+            i.PayrollAreaId = null;
+            i.EmployeeCodes = "E001";
+            i.PeriodType = BankFilePeriodType.Other;
+        }));
+
+        output.NetPayWarning.ShouldBeNull();
+        output.TotalAmount.ShouldBe(100d);
+    }
+
+    [Fact]
+    public async Task Should_Name_Each_Employees_Area_When_None_Is_Chosen()
+    {
+        var employeeId = CreateEmployeeInArea("E001");
+        CreateEmployeeBank(employeeId, _nbkId, PaymentType.Bank);
+        CreateRegisterWithoutNetPay(employeeId);
+
+        var output = await _service.GenerateBankFile(Input(i =>
+        {
+            i.PayrollAreaId = null;
+            i.EmployeeCodes = "E001";
+            i.PeriodType = BankFilePeriodType.Other;
+        }));
+
+        output.NetPayWarning.PayrollAreaText.ShouldBe("Main");
+        output.NetPayWarning.PayrollStatusText.ShouldContain("August-2026");
+    }
+
+    [Fact]
+    public async Task Should_Check_Only_The_Chosen_Run_Type()
+    {
+        var employeeId = CreateEmployeeInArea("E001");
+        CreateEmployeeBank(employeeId, _nbkId, PaymentType.Bank);
+        CreateRegister(employeeId, PayrollRunType.Regular, 100);
+        CreateRegisterWithoutNetPay(employeeId, PayrollRunType.OffCycle, offCycleDate: new DateTime(2026, 8, 20));
+
+        (await _service.GenerateBankFile(Input())).NetPayWarning.ShouldBeNull();
+        (await _service.GenerateBankFile(Input(i => i.PayrollRunType = "A"))).NetPayWarning.Registers.Count.ShouldBe(1);
+    }
+
+    [Fact]
+    public async Task Should_Force_The_File_When_Allowed_And_Log_The_Registers()
+    {
+        UsePayrollSettings(s => s.AllowBankFileWithoutNetPay = true);
+        var registerId = SeedOneOfTwoWithoutNetPay();
+
+        var warned = await _service.GenerateBankFile(Input());
+        warned.NetPayWarning.CanForce.ShouldBeTrue();
+
+        var output = await _service.GenerateBankFile(Input(i =>
+        {
+            i.ForceWithoutNetPay = true;
+            i.NetPayWarningToken = warned.NetPayWarning.Token;
+        }));
+
+        output.NetPayWarning.ShouldBeNull();
+        output.TotalAmount.ShouldBe(100d);
+        LogRow(output.ExecutionLogId.Value).Parameters.ShouldEndWith(
+            "| FORCED GENERATION WITHOUT NET PAY: Employee E002; For Period 31/08/2026; In Period 31/08/2026; " +
+            "Main; Regular; Register " + registerId);
+    }
+
+    [Fact]
+    public async Task Should_Not_Force_When_The_Setting_Is_Off()
+    {
+        SeedOneOfTwoWithoutNetPay();
+        var warned = await _service.GenerateBankFile(Input());
+
+        var output = await _service.GenerateBankFile(Input(i =>
+        {
+            i.ForceWithoutNetPay = true;
+            i.NetPayWarningToken = warned.NetPayWarning.Token;
+        }));
+
+        output.NetPayWarning.ShouldNotBeNull();
+        output.Base64Content.ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task Should_Warn_Again_When_The_List_Changed_After_It_Was_Shown()
+    {
+        UsePayrollSettings(s => s.AllowBankFileWithoutNetPay = true);
+        SeedOneOfTwoWithoutNetPay();
+        var warned = await _service.GenerateBankFile(Input());
+        CreateRegisterWithoutNetPay(CreateEmployeeInArea("E003"));
+
+        var output = await _service.GenerateBankFile(Input(i =>
+        {
+            i.ForceWithoutNetPay = true;
+            i.NetPayWarningToken = warned.NetPayWarning.Token;
+        }));
+
+        output.NetPayWarning.Registers.Count.ShouldBe(2);
+        output.NetPayWarning.Token.ShouldNotBe(warned.NetPayWarning.Token);
+    }
+
+    [Fact]
+    public async Task Should_Export_The_Registers_The_Filter_Shows()
+    {
+        var employeeId = CreateEmployeeInArea("E001");
+        CreateRegisterWithoutNetPay(employeeId);
+        CreateRegisterWithoutNetPay(employeeId, forPeriod: new DateTime(2026, 7, 31));
+
+        var source = Input();
+        var file = await _service.ExportMissingNetPay(new ExportBankFileMissingNetPayInput
+        {
+            PayrollAreaId = source.PayrollAreaId, PaymentBankId = source.PaymentBankId,
+            PayrollRunType = source.PayrollRunType, PeriodType = source.PeriodType,
+            Month = source.Month, Year = source.Year, RegisterFilter = BankFileRegisterFilter.Retro
+        });
+
+        file.FileName.ShouldStartWith("BankFileMissingNetPay_");
+        using var workbook = new XLWorkbook(new MemoryStream(Resolve<ITempFileCacheManager>().GetFile(file.FileToken)));
+        var sheet = workbook.Worksheet("Missing Net Pay");
+        sheet.LastRowUsed().RowNumber().ShouldBe(2);
+        sheet.Row(2).Cells(1, 4).Select(c => c.GetString())
+            .ShouldBe(new[] { "E001", "Employee E001", "31/07/2026", "Retro" });
+    }
+
+    // ================================================================== CBK-C1, BB-G2, company account
+
+    [Fact]
+    public async Task Should_Write_Cbk_C1_Without_Column_Headings()
+    {
+        var cbkId = CreateBank("CBK", "Commercial Bank", formatCode: "CBK-C1");
+        var employeeId = CreateEmployeeInArea("E001");
+        CreateEmployeeBank(employeeId, cbkId, PaymentType.Bank);
+        CreateRegister(employeeId, PayrollRunType.Regular, 100.5);
+
+        var output = await _service.GenerateBankFile(Input(i => i.PaymentBankId = cbkId));
+
+        output.FormatCode.ShouldBe("CBK-C1");
+        output.RecordCount.ShouldBe(1);
+        output.TotalAmount.ShouldBe(100.5d);
+        using var workbook = new XLWorkbook(new MemoryStream(Convert.FromBase64String(output.Base64Content)));
+        var sheet = workbook.Worksheet("Bank File");
+        sheet.Cell(1, 1).GetString().ShouldBe("HDR");
+        sheet.Cell(2, 1).GetString().ShouldBe("DTL");
+        sheet.Cell(2, 4).GetDouble().ShouldBe(100.5d);
+        sheet.Cell(2, 4).Style.NumberFormat.Format.ShouldBe("0.###");
+        sheet.Cell(2, 2).Style.NumberFormat.Format.ShouldBe("000000000000");
+        sheet.Cell(3, 1).GetString().ShouldBe("TRL");
+    }
+
+    [Fact]
+    public async Task Should_Fill_Bb_G2_Wages_From_The_Register()
+    {
+        var bbId = CreateBank("BB", "Boubyan Bank", formatCode: "BB-G2");
+        UsingDbContext(c => c.Set<Bank>().Single(b => b.Id == bbId).SWIFTCode = "BBYNKWKW");
+        var employeeId = CreateEmployeeInArea("E001");
+        CreateEmployeeBank(employeeId, bbId, PaymentType.Bank);
+        var regular = CreateRegister(employeeId, PayrollRunType.Regular, 1150);
+        var offCycle = CreateRegister(employeeId, PayrollRunType.OffCycle, 50, new DateTime(2026, 8, 20));
+        AddWage(regular, "1000", "Basic", BillingType.Earning, 1000);
+        AddWage(regular, "1100", "Housing", BillingType.Earning, 200);
+        AddWage(offCycle, "1100", "Housing", BillingType.Earning, 50);
+        AddWage(regular, "5000", "Loan", BillingType.Deduction, 50);
+        AddWage(regular, "7000", "Provision", BillingType.Provision, 33);
+        AddWage(regular, "1500", "Info only", BillingType.Earning, 44, dontImpactNetPay: true);
+
+        var output = await _service.GenerateBankFile(Input(i =>
+        {
+            i.PaymentBankId = bbId;
+            i.PayrollRunType = "A";
+        }));
+
+        output.FormatCode.ShouldBe("BB-G2");
+        output.TotalAmount.ShouldBe(1200d);
+        using var workbook = new XLWorkbook(new MemoryStream(Convert.FromBase64String(output.Base64Content)));
+        var row = workbook.Worksheet(1).Row(2);
+        row.Cell(3).GetString().ShouldBe("BBYNKWKW");
+        row.Cell(5).GetString().ShouldBe("MONTHLY");
+        row.Cell(6).GetDouble().ShouldBe(1200d);
+        row.Cell(7).GetDouble().ShouldBe(1000d);
+        row.Cell(8).GetString().ShouldBe("Housing");
+        row.Cell(9).GetDouble().ShouldBe(250d);
+        row.Cell(10).GetString().ShouldBe("Loan");
+        row.Cell(11).GetDouble().ShouldBe(50d);
+        // The provision and the information-only line are not part of the net pay.
+        row.Cell(12).IsEmpty().ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task Should_Take_The_Cbk_Header_Account_From_The_Company_Unit()
+    {
+        var cbkId = CreateBank("CBK", "Commercial Bank", formatCode: "CBK-T1");
+        var groupId = CreateOrgUnit("00070", "Group", "Level0", "Group");
+        var companyId = CreateOrgUnit("00071", "Acme", "Level1", "Company");
+        CreateCompanyAccount(groupId, cbkId, "9999999999");
+        CreateCompanyAccount(companyId, cbkId, "3001017974");
+        var employeeId = CreateEmployeeInArea("E001");
+        CreateEmployeeBank(employeeId, cbkId, PaymentType.Bank, account: "1000000001");
+        CreateRegister(employeeId, PayrollRunType.Regular, 100);
+
+        var output = await _service.GenerateBankFile(Input(i => i.PaymentBankId = cbkId));
+
+        var text = Encoding.UTF8.GetString(Convert.FromBase64String(output.Base64Content));
+        text.ShouldContain("3001017974");
+        text.ShouldNotContain("9999999999");
+    }
+
     // ================================================================== helpers
+
+    /// <summary>E001 paid 100; E002 with a register but no net pay. Returns E002's register.</summary>
+    private int SeedOneOfTwoWithoutNetPay()
+    {
+        var paid = CreateEmployeeInArea("E001");
+        CreateEmployeeBank(paid, _nbkId, PaymentType.Bank);
+        CreateRegister(paid, PayrollRunType.Regular, 100);
+        var missing = CreateEmployeeInArea("E002");
+        CreateEmployeeBank(missing, _nbkId, PaymentType.Bank);
+        return CreateRegisterWithoutNetPay(missing);
+    }
+
+    private int CreateRegisterWithoutNetPay(int employeeId, PayrollRunType runType = PayrollRunType.Regular,
+                                            DateTime? forPeriod = null, DateTime? offCycleDate = null) =>
+        UsingDbContext(c =>
+        {
+            var register = c.Set<SalaryRegister>().Add(new SalaryRegister
+            {
+                TenantId = TenantId, EmployeeId = employeeId, ForPeriod = forPeriod ?? MonthEnd, InPeriod = MonthEnd,
+                PayrollRunType = runType, PayrollResultType = PayrollResultType.Current,
+                OffCyclePaymentDate = offCycleDate ?? default
+            }).Entity;
+            c.SaveChanges();
+            return register.Id;
+        });
+
+    private void AddWage(int registerId, string code, string name, BillingType billingType, double amount,
+                         bool dontImpactNetPay = false) =>
+        UsingDbContext(c =>
+        {
+            var wageType = c.Set<WageType>().FirstOrDefault(w => w.Code == code)
+                           ?? c.Set<WageType>().Add(new WageType
+                           {
+                               TenantId = TenantId, Code = code, NameEn = name, NameAr = name, BillingType = billingType,
+                               DontImpactNetPay = dontImpactNetPay
+                           }).Entity;
+            c.SaveChanges();
+            c.Set<SalaryRegisterDetail>().Add(new SalaryRegisterDetail
+            {
+                TenantId = TenantId, SalaryRegisterId = registerId, WageTypeId = wageType.Id, Amount = amount
+            });
+        });
+
+    private void CreateCompanyAccount(long unitId, int bankId, string accountNo) =>
+        UsingDbContext(c => c.Set<OrganizationBankInfo>().Add(new OrganizationBankInfo
+        {
+            TenantId = TenantId, OrganizationUnitId = unitId, BankId = bankId, AccountNo = accountNo
+        }));
 
     private GenerateBankFileInput Input(Action<GenerateBankFileInput> configure = null)
     {

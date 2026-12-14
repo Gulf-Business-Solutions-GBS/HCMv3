@@ -3,64 +3,50 @@
   "lang": "ar",
   "title": "بنوك الموظف — إنشاء / تحرير",
   "entity": "HCMv3.PersonnelAdministration.EmployeeBank",
-  "overviewHtml": "<p>كيف وأين يُصرف راتب الموظف، اعتباراً من تاريخ معين. ولا يجوز أن يبدأ سجلان للموظف نفسه في التاريخ نفسه.</p><p>تستخدم ملفات التحويل البنكي السجل الساري في تاريخ نهاية الملف. ولا يؤدي حفظ سجل جديد إلى إغلاق السابق، لذا حدد تاريخ انتهاء السجل السابق بنفسك.</p>",
+  "overviewHtml": "<p>كيف وأين يُصرف راتب الموظف، اعتباراً من تاريخ معين. ولا يجوز أن يبدأ سجلان للموظف نفسه في التاريخ نفسه.</p><p>تستخدم ملفات التحويل البنكي السجل الساري في تاريخ نهاية الملف. ولا يُدخل تاريخ الانتهاء: ينتهي كل سجل في اليوم السابق لبداية السجل الذي يليه، ولا نهاية للسجل الأحدث.</p>",
   "aliasIndex": {
-    "loc:StartDate": "EmployeeBank.StartDate",
-    "dom:EmployeeBank_StartDate": "EmployeeBank.StartDate",
-    "loc:EndDate": "EmployeeBank.EndDate",
-    "dom:EmployeeBank_EndDate": "EmployeeBank.EndDate",
-    "loc:BankId": "EmployeeBank.BankId",
+    "loc:Employee": "EmployeeBank.EmployeeId",
+    "dom:EmployeeBank_EmployeeId": "EmployeeBank.EmployeeId",
+    "loc:Bank": "EmployeeBank.BankId",
     "dom:EmployeeBank_BankId": "EmployeeBank.BankId",
-    "loc:PayerBankId": "EmployeeBank.PayerBankId",
-    "dom:EmployeeBank_PayerBankId": "EmployeeBank.PayerBankId",
-    "loc:BankCountryId": "EmployeeBank.BankCountryId",
+    "loc:EffectiveDate": "EmployeeBank.StartDate",
+    "dom:EmployeeBank_StartDate": "EmployeeBank.StartDate",
+    "loc:BankCountry": "EmployeeBank.BankCountryId",
     "dom:EmployeeBank_BankCountryId": "EmployeeBank.BankCountryId",
     "loc:PaymentType": "EmployeeBank.PaymentType",
     "dom:EmployeeBank_PaymentType": "EmployeeBank.PaymentType",
-    "loc:PaymentCurrencyId": "EmployeeBank.PaymentCurrencyId",
-    "dom:EmployeeBank_PaymentCurrencyId": "EmployeeBank.PaymentCurrencyId",
-    "loc:AccountNum": "EmployeeBank.AccountNum",
+    "loc:AccountNumber": "EmployeeBank.AccountNum",
     "dom:EmployeeBank_AccountNum": "EmployeeBank.AccountNum",
-    "loc:Iban": "EmployeeBank.IBAN",
+    "loc:PaymentCurrency": "EmployeeBank.PaymentCurrencyId",
+    "dom:EmployeeBank_PaymentCurrencyId": "EmployeeBank.PaymentCurrencyId",
+    "loc:IBAN": "EmployeeBank.IBAN",
     "dom:EmployeeBank_Iban": "EmployeeBank.IBAN",
     "loc:BankBranch": "EmployeeBank.BankBranch",
-    "dom:EmployeeBank_BankBranch": "EmployeeBank.BankBranch"
+    "dom:EmployeeBank_BankBranch": "EmployeeBank.BankBranch",
+    "loc:PayerBank": "EmployeeBank.PayerBankId",
+    "dom:EmployeeBank_PayerBankId": "EmployeeBank.PayerBankId"
   },
   "fields": [
     {
-      "id": "EmployeeBank.StartDate",
-      "label": "StartDate",
+      "id": "EmployeeBank.EmployeeId",
+      "label": "Employee",
       "section": "EmployeeBanks",
       "aliases": [
-        "loc:StartDate",
-        "dom:EmployeeBank_StartDate"
+        "loc:Employee",
+        "dom:EmployeeBank_EmployeeId"
       ],
-      "rules": "إلزامي. تاريخ.",
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
       "when": null,
-      "html": "<p><strong>ما هو.</strong> أول يوم يسري فيه هذا السجل.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeBank.EndDate",
-      "label": "EndDate",
-      "section": "EmployeeBanks",
-      "aliases": [
-        "loc:EndDate",
-        "dom:EmployeeBank_EndDate"
-      ],
-      "rules": "إلزامي. تاريخ.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> آخر يوم يسري فيه هذا السجل.</p>",
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يُصرف راتبه بهذه الطريقة. يُختار من قائمة الموظفين عند فتح السجل من شاشة تفاصيل البنك، ويكون ثابتاً عند فتحه من ملف الموظف نفسه.</p><p><strong>مثال.</strong> 1025 - أحمد علي</p>",
       "adminHtml": "",
       "stub": false
     },
     {
       "id": "EmployeeBank.BankId",
-      "label": "BankId",
+      "label": "Bank",
       "section": "EmployeeBanks",
       "aliases": [
-        "loc:BankId",
+        "loc:Bank",
         "dom:EmployeeBank_BankId"
       ],
       "rules": "اختياري. يُختار من قائمة البنوك.",
@@ -70,25 +56,25 @@
       "stub": false
     },
     {
-      "id": "EmployeeBank.PayerBankId",
-      "label": "PayerBankId",
+      "id": "EmployeeBank.StartDate",
+      "label": "EffectiveDate",
       "section": "EmployeeBanks",
       "aliases": [
-        "loc:PayerBankId",
-        "dom:EmployeeBank_PayerBankId"
+        "loc:EffectiveDate",
+        "dom:EmployeeBank_StartDate"
       ],
-      "rules": "اختياري. يُختار من قائمة البنوك.",
+      "rules": "إلزامي. تاريخ.",
       "when": null,
-      "html": "<p><strong>ما هو.</strong> بنك الشركة الذي يدفع لهذا الموظف، عند توزيع الموظفين على عدة بنوك دافعة.</p><p><strong>مثال.</strong> بنك الخليج</p>",
-      "adminHtml": "<p>إذا حدد سجل أي موظف بنكاً دافعاً، فلا يشمل ملف تحويل ذلك البنك إلا الموظفين الذين يحددونه. وإلا فلا يشمل الملف إلا الموظفين الذين لم يُحدَّد لهم بنك دافع.</p>",
+      "html": "<p><strong>ما هو.</strong> أول يوم يسري فيه هذا السجل.</p>",
+      "adminHtml": "",
       "stub": false
     },
     {
       "id": "EmployeeBank.BankCountryId",
-      "label": "BankCountryId",
+      "label": "BankCountry",
       "section": "EmployeeBanks",
       "aliases": [
-        "loc:BankCountryId",
+        "loc:BankCountry",
         "dom:EmployeeBank_BankCountryId"
       ],
       "rules": "اختياري. يُختار من قائمة الدول.",
@@ -112,25 +98,11 @@
       "stub": false
     },
     {
-      "id": "EmployeeBank.PaymentCurrencyId",
-      "label": "PaymentCurrencyId",
-      "section": "EmployeeBanks",
-      "aliases": [
-        "loc:PaymentCurrencyId",
-        "dom:EmployeeBank_PaymentCurrencyId"
-      ],
-      "rules": "اختياري. يُختار من قائمة العملات.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> العملة التي يُصرف بها الراتب.</p><p><strong>مثال.</strong> KWD</p><p><strong>لماذا يهم.</strong> يُسجَّل فقط، ولا تقرؤه ملفات البنك حالياً.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "EmployeeBank.AccountNum",
-      "label": "AccountNum",
+      "label": "AccountNumber",
       "section": "EmployeeBanks",
       "aliases": [
-        "loc:AccountNum",
+        "loc:AccountNumber",
         "dom:EmployeeBank_AccountNum"
       ],
       "rules": "اختياري. الحد الأقصى 256 حرفاً.",
@@ -140,11 +112,25 @@
       "stub": false
     },
     {
-      "id": "EmployeeBank.IBAN",
-      "label": "Iban",
+      "id": "EmployeeBank.PaymentCurrencyId",
+      "label": "PaymentCurrency",
       "section": "EmployeeBanks",
       "aliases": [
-        "loc:Iban",
+        "loc:PaymentCurrency",
+        "dom:EmployeeBank_PaymentCurrencyId"
+      ],
+      "rules": "اختياري. يُختار من قائمة العملات.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> العملة التي يُصرف بها الراتب.</p><p><strong>مثال.</strong> KWD</p><p><strong>لماذا يهم.</strong> يُسجَّل فقط، ولا تقرؤه ملفات البنك حالياً.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeBank.IBAN",
+      "label": "IBAN",
+      "section": "EmployeeBanks",
+      "aliases": [
+        "loc:IBAN",
         "dom:EmployeeBank_Iban"
       ],
       "rules": "اختياري. الحد الأقصى 256 حرفاً.",
@@ -165,6 +151,20 @@
       "when": null,
       "html": "<p><strong>ما هو.</strong> فرع بنك الموظف.</p><p><strong>مثال.</strong> السالمية</p><p><strong>لماذا يهم.</strong> يُدرج في ملفات البنك التي تتضمن الفرع، وفي تقارير الموظفين.</p>",
       "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeBank.PayerBankId",
+      "label": "PayerBank",
+      "section": "EmployeeBanks",
+      "aliases": [
+        "loc:PayerBank",
+        "dom:EmployeeBank_PayerBankId"
+      ],
+      "rules": "اختياري. يُختار من قائمة البنوك.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> بنك الشركة الذي يدفع لهذا الموظف، عند توزيع الموظفين على عدة بنوك دافعة.</p><p><strong>مثال.</strong> بنك الخليج</p>",
+      "adminHtml": "<p>إذا حدد سجل أي موظف بنكاً دافعاً، فلا يشمل ملف تحويل ذلك البنك إلا الموظفين الذين يحددونه. وإلا فلا يشمل الملف إلا الموظفين الذين لم يُحدَّد لهم بنك دافع.</p>",
       "stub": false
     }
   ]

@@ -346,6 +346,17 @@ permissions: [Pages.SystemSettings.ManagePayrollSettings]
 
 **القواعد.** اختياري. رقم صحيح.
 
+## AllowBankFileWithoutNetPay {#ManagePayrollSettings.AllowBankFileWithoutNetPay}
+<!-- alias: loc:AllowBankFileWithoutNetPay, dom:PayrollSettings_AllowBankFileWithoutNetPay -->
+
+**ما هو.** يتيح لموظف الرواتب إنشاء ملف البنك رغم وجود سجلات رواتب لم يُحتسب صافيها.
+
+**مثال.** عند التفعيل، يعرض التنبيه في شاشة ملف البنك زر **إنشاء ملف البنك رغم ذلك**.
+
+**لماذا يهم.** عند الإيقاف، يُمنع إنشاء ملف البنك حتى تُحتسب رواتب جميع المذكورين. وعند التفعيل يمكن إنشاؤه، دون صرف رواتب المذكورين من خلاله، ويُسجَّلون في سجل التنفيذ.
+
+**القواعد.** اختياري. نعم أو لا.
+
 ## BankFileMinAmount {#ManagePayrollSettings.BankFileMinAmount}
 <!-- alias: loc:BankFileMinAmount, dom:PayrollSettings_BankFileMinAmount -->
 

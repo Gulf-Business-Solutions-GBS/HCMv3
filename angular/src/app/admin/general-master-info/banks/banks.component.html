@@ -78,9 +78,21 @@
                                         {{ 'NameAr' | localize }}
                                         <p-sortIcon field="nameAr" />
                                     </th>
+                                    <th style="min-width: 140px" pSortableColumn="externalCode">
+                                        {{ 'ExternalCode' | localize }}
+                                        <p-sortIcon field="externalCode" />
+                                    </th>
                                     <th style="min-width: 150px" pSortableColumn="swiftCode">
                                         {{ 'SWIFTCode' | localize }}
                                         <p-sortIcon field="swiftCode" />
+                                    </th>
+                                    <th style="min-width: 140px" pSortableColumn="bankFile.nameEn">
+                                        {{ 'BankFile' | localize }}
+                                        <p-sortIcon field="bankFile.nameEn" />
+                                    </th>
+                                    <th style="min-width: 140px" pSortableColumn="companyCode">
+                                        {{ 'CompanyCode' | localize }}
+                                        <p-sortIcon field="companyCode" />
                                     </th>
                                 </tr>
                             </ng-template>
@@ -113,8 +125,17 @@
                                     <td style="min-width: 200px">
                                         <span pTooltip="{{ record.nameAr }}" class="hide-overflown">{{ record.nameAr }}</span>
                                     </td>
+                                    <td style="min-width: 140px">
+                                        <span pTooltip="{{ record.externalCode }}" class="hide-overflown">{{ record.externalCode }}</span>
+                                    </td>
                                     <td style="min-width: 150px">
                                         <span pTooltip="{{ record.swiftCode }}" class="hide-overflown">{{ record.swiftCode }}</span>
+                                    </td>
+                                    <td style="min-width: 140px">
+                                        <span pTooltip="{{ record.bankFileName }}" class="hide-overflown">{{ record.bankFileName }}</span>
+                                    </td>
+                                    <td style="min-width: 140px">
+                                        <span pTooltip="{{ record.companyCode }}" class="hide-overflown">{{ record.companyCode }}</span>
                                     </td>
                                 </tr>
                             </ng-template>

@@ -23,6 +23,7 @@ import {
     PaymentType,
 } from '@shared/service-proxies/service-proxies';
 import { BankFileLogModalComponent } from './bank-file-log-modal.component';
+import { BankFileNetPayModalComponent } from './bank-file-net-pay-modal.component';
 import { HelpPageDirective } from '@app/shared/help/help-page.directive';
 
 /** Legacy Payment Type radios rdPaymentAll / rdPaymentBank / rdPaymentCash. */
@@ -31,7 +32,7 @@ type PaymentTypeChoice = 'ALL' | 'BANK' | 'CASH';
 /**
  * Bank salary-transfer file generation.
  *
- * Ported from the LIVE legacy screen HCM10.Web/UserControls/PayrollManagement/uscBankFile.ascx(.cs). Its 28 file
+ * Ported from the LIVE legacy screen HCM10.Web/UserControls/PayrollManagement/uscBankFile.ascx(.cs). Its file
  * layouts are those of uscBankFile2 line for line; what only the live screen has, and this one now has too:
  *  - the Current / Other period choice, with read-only start and end dates (SetCurrentDates / SetDates);
  *  - the ALL / BANK / CASH payment type radios;
@@ -55,12 +56,14 @@ type PaymentTypeChoice = 'ALL' | 'BANK' | 'CASH';
         CheckboxModule,
         DecimalPipe,
         BankFileLogModalComponent,
+        BankFileNetPayModalComponent,
     ],
 })
 export class BankFileComponent extends AppComponentBase implements OnInit {
     private _bankFileService = inject(BankFilesServiceProxy);
 
     readonly logModal = viewChild<BankFileLogModalComponent>('logModal');
+    readonly netPayModal = viewChild<BankFileNetPayModalComponent>('netPayModal');
 
     readonly BankFilePeriodType = BankFilePeriodType;
 
@@ -121,7 +124,21 @@ export class BankFileComponent extends AppComponentBase implements OnInit {
         this._bankFileService
             .getBankFileLookups()
             .pipe(finalize(() => this.loading.set(false)))
-            .subscribe((result) => this.lookups.set(result));
+            .subscribe((result) => {
+                this.lookups.set(result);
+                this.addMissingFormats(result);
+            });
+    }
+
+    /**
+     * Legacy SaveBankFileFormats ran each time this screen opened: a layout added in a new version becomes
+     * available to choose on the bank (General Master Info > Banks > Bank File) without anyone adding it by hand.
+     */
+    private addMissingFormats(lookups: BankFileLookupsOutput): void {
+        const missing = (lookups.formats ?? []).some((f) => !f.isSeeded);
+        if (missing && this.permission.isGranted('Pages.PayrollManagement.BankFiles.Generate')) {
+            this._bankFileService.seedBankFileFormats().subscribe();
+        }
     }
 
     // Legacy cmbPayrollArea SelectedIndexChanged -> CallbackPanelPeriod.PerformCallback().
@@ -219,11 +236,23 @@ export class BankFileComponent extends AppComponentBase implements OnInit {
         input.month = period.payrollMonth;
         input.splitBankFiles = this.splitBankFiles();
 
+        this.run(input);
+    }
+
+    /** Also called by the "Net Pay Not Calculated" popup, with the same choices and the force flag. */
+    run(input: GenerateBankFileInput): void {
         this.generating.set(true);
         this._bankFileService
             .generateBankFile(input)
             .pipe(finalize(() => this.generating.set(false)))
             .subscribe((result) => {
+                if (result.netPayWarning) {
+                    // No file was made: payroll is not finished for the employees listed.
+                    this.lastResult.set(undefined);
+                    this.netPayModal()?.show(result.netPayWarning, input);
+                    return;
+                }
+
                 this.lastResult.set(result);
                 this.download(result);
                 this.notify.success(this.l('BankFileGeneratedSuccessfully'));

@@ -99,6 +99,8 @@ public class PayrollSettingsEditDto : EntityDto
 
     public bool EnableEffectiveDateInRecPayment { get; set; }
 
+    public bool AllowBankFileWithoutNetPay { get; set; }
+
     public double BankFileMinAmount { get; set; }
 
     public bool IncludeSalaryIncProvDiffInSalReg { get; set; }

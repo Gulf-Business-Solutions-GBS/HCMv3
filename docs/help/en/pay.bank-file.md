@@ -124,7 +124,7 @@ When the FI posting setting *FIPostingAfterPayrollExit* is on and a payroll area
 
 **Example.** A bank with one text layout and one spreadsheet layout shows two rows.
 
-**Why it matters.** Grid formats download as .xlsx. For text formats the record count is the number of detail lines in the file.
+**Why it matters.** The format used is the one chosen on the bank itself, under General Master Info → Banks → Bank File. Grid formats download as .xlsx. For text formats the record count is the number of detail lines in the file.
 
 ## Generate Bank File {#pay.bank-file.generate}
 <!-- alias:  -->
@@ -134,6 +134,19 @@ When the FI posting setting *FIPostingAfterPayrollExit* is on and a payroll area
 **Example.** "Total: 245 / 112,450.500"
 
 **Why it matters.** Refused when no employee matches the filters or no salary register is found for them. Needs the right to generate bank files.
+
+## Net Pay Not Calculated {#pay.bank-file.net-pay}
+<!-- alias:  -->
+
+**What it is.** Appears instead of the file when some salary registers of the period have no net pay at all, so payroll was never finished for those employees. It lists them, with **All**, **Main** (the period itself) and **Retro** (an earlier period processed in this one) and their counts. **Export to excel** downloads the list as shown.
+
+**Example.** Two employees were added after the payroll run and only their allowances were saved: both are listed, and no file is made until payroll is run for them.
+
+**Why it matters.** The file would leave these employees out without saying so. When a payroll area is chosen, everyone in the area is checked, even employees the other filters leave out. A net pay of zero is a calculated net pay and is not listed.
+
+:::admin
+**Force Generate Bank File** appears only when the payroll setting *Allow Bank File Without Net Pay* is on. The file is then made without the employees listed, and their registers are written to the log.
+:::
 
 ## View Log {#pay.bank-file.view-log}
 <!-- alias:  -->

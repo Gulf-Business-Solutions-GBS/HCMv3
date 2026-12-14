@@ -131,6 +131,7 @@ public class ManagePayrollSettingsAppService : HCMv3AppServiceBase, IManagePayro
         entity.ChangePartialPeriodFactoringInFixedDaysBilling = input.ChangePartialPeriodFactoringInFixedDaysBilling;
         entity.PartialPeriodCutoffDayInFixedDaysBilling = input.PartialPeriodCutoffDayInFixedDaysBilling;
         entity.EnableEffectiveDateInRecPayment = input.EnableEffectiveDateInRecPayment;
+        entity.AllowBankFileWithoutNetPay = input.AllowBankFileWithoutNetPay;
         entity.BankFileMinAmount = input.BankFileMinAmount;
         entity.IncludeSalaryIncProvDiffInSalReg = input.IncludeSalaryIncProvDiffInSalReg;
         entity.IncludeSalaryIncProvDiffInSalRegEffDt = input.IncludeSalaryIncProvDiffInSalRegEffDt;
@@ -195,6 +196,7 @@ public class ManagePayrollSettingsAppService : HCMv3AppServiceBase, IManagePayro
             ChangePartialPeriodFactoringInFixedDaysBilling = entity.ChangePartialPeriodFactoringInFixedDaysBilling,
             PartialPeriodCutoffDayInFixedDaysBilling = entity.PartialPeriodCutoffDayInFixedDaysBilling,
             EnableEffectiveDateInRecPayment = entity.EnableEffectiveDateInRecPayment,
+            AllowBankFileWithoutNetPay = entity.AllowBankFileWithoutNetPay,
             BankFileMinAmount = entity.BankFileMinAmount,
             IncludeSalaryIncProvDiffInSalReg = entity.IncludeSalaryIncProvDiffInSalReg,
             IncludeSalaryIncProvDiffInSalRegEffDt = entity.IncludeSalaryIncProvDiffInSalRegEffDt,

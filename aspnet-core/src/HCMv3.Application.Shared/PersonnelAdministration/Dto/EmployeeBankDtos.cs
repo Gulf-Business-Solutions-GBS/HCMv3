@@ -72,11 +72,28 @@ public class CreateOrEditEmployeeBankDto
 public class GetEmployeeBankForEditOutput
 {
     public CreateOrEditEmployeeBankDto EmployeeBank { get; set; }
+
+    /// <summary>The employee the record belongs to, shown in the dialog.</summary>
+    public string EmployeeCode { get; set; }
+    public string EmployeeFullNameEn { get; set; }
+}
+
+/// <summary>The employees the dialog's Employee lookup offers (legacy: every employee).</summary>
+public class GetEmployeeBankEmployeesInput
+{
+    /// <summary>Optional text matched against the employee's code and English and Arabic names.</summary>
+    public string Filter { get; set; }
 }
 
 public class GetAllEmployeeBanksInput : PagedAndSortedResultRequestDto, IShouldNormalize
 {
     public int? EmployeeId { get; set; }
+
+    /// <summary>
+    /// Optional text matched against the list columns: employee code and names, bank, country, account number,
+    /// currency, IBAN and branch.
+    /// </summary>
+    public string Filter { get; set; }
 
     public void Normalize()
     {

@@ -82,6 +82,33 @@ public class BankFilePayeeRow
     /// faithfully -- see <see cref="BankFileRowExpansion"/>.
     /// </summary>
     public int RegisterCount { get; set; } = 1;
+
+    /// <summary>
+    /// True when at least one register carries a net pay line that counts: not zero, and not below the payroll
+    /// setting's minimum. BB-G2 lists only these employees (<c>bobyanEmployees</c>, live legacy <c>:2520</c>).
+    /// </summary>
+    public bool HasQualifyingNetPay { get; set; }
+
+    /// <summary>Sum of wage type 1000 over the registers whose net pay counts. Filled for BB-G2 only.</summary>
+    public double BasicSalary { get; set; }
+
+    /// <summary>
+    /// Every other earning and deduction that makes up the net pay, one line per wage type. Filled for BB-G2
+    /// only (<c>bobyanWages</c>, live legacy <c>:2523-2531</c>).
+    /// </summary>
+    public IReadOnlyList<BankFileWageLine> Wages { get; set; } = new List<BankFileWageLine>();
+}
+
+/// <summary>One wage type of an employee's pay, already summed over the registers in the run.</summary>
+public class BankFileWageLine
+{
+    public string Code { get; set; }
+
+    public string NameEn { get; set; }
+
+    public bool IsDeduction { get; set; }
+
+    public double Amount { get; set; }
 }
 
 /// <summary>
@@ -184,6 +211,18 @@ public class BankFileDocument
     /// <c>DBNull</c>). Numerics are boxed <c>double</c>/<c>int</c> so the spreadsheet keeps them numeric.
     /// </summary>
     public List<List<object>> Rows { get; set; } = new();
+
+    /// <summary>
+    /// False for a layout whose first line is data: the bank reads row 1 as the header record, so a row of column
+    /// headings would be rejected (CBK-C1).
+    /// </summary>
+    public bool WriteColumnHeadings { get; set; } = true;
+
+    /// <summary>The worksheet's name, where the layout fixes one. Null keeps the usual "BankFile".</summary>
+    public string SheetName { get; set; }
+
+    /// <summary>Excel number format per column index, for layouts that fix one. Also sizes the columns to fit.</summary>
+    public Dictionary<int, string> ColumnNumberFormats { get; set; } = new();
 
     /// <summary>
     /// Number of payment lines the file carries, as the format itself counted them -- for a text file the

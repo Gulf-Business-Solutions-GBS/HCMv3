@@ -8213,5 +8213,17 @@
     <text name="HealthReimburseAmountCannotBeZero">لا يمكن أن يكون مبلغ التعويض الصحي صفراً. يرجى التحقق من التعيين التنظيمي وبيانات المعالين.</text>
     <text name="NotEnoughHealthReimburseBalanceForEmployee">مبلغ التعويض الصحي غير كافٍ. فترة الخصم من {0} إلى {1}: مبلغ التعويض الصحي {2}، المرحّل {3}، المستخدم {4}، بانتظار الموافقة {5}، المتبقي {6}. المبلغ المطلوب {7}.</text>
     <text name="NotEnoughHealthReimburseExceptionBalance">مبلغ التعويض الصحي غير كافٍ. مبلغ استثناء الموظف {0}، مبلغ استثناء المعالين {1}، إجمالي الاستثناءات {2}، المستخدم {3}، بانتظار الموافقة {4}، المتبقي {5}. المبلغ المطلوب {6}.</text>
+    <text name="EmployeeBankList">تفاصيل البنك للموظفين</text>
+    <text name="AllowBankFileWithoutNetPay">السماح بملف البنك دون صافي الراتب</text>
+    <text name="AllowBankFileWithoutNetPayHint">يتيح إنشاء ملف البنك رغم عدم احتساب صافي الراتب لبعض سجلات الرواتب. عند الإيقاف، يُمنع إنشاء الملف حتى يتم احتساب الرواتب.</text>
+    <text name="BankFileNetPayTitle">لم يتم احتساب صافي الراتب</text>
+    <text name="BankFileNetPayBlocked">لم يتم احتساب صافي الراتب للسجلات أدناه. إنشاء ملف البنك متوقف حتى يتم احتساب الرواتب بشكل صحيح.</text>
+    <text name="BankFileNetPayCanForce">لم يتم احتساب صافي الراتب للسجلات أدناه. صحّح الرواتب أو اختر إنشاء ملف البنك رغم ذلك. ستُسجَّل السجلات المتأثرة في سجل التنفيذ.</text>
+    <text name="BankFileForceGenerate">إنشاء ملف البنك رغم ذلك</text>
+    <text name="BankFileForceGenerateConfirm">لن يشمل هذا الملف دفع رواتب الموظفين المذكورين. هل تريد إنشاءه رغم ذلك؟</text>
+    <text name="BankFileRegisterType">نوع السجل</text>
+    <text name="BankFileFilterMain">الأساسي ({0})</text>
+    <text name="BankFileFilterRetro">الأثر الرجعي ({0})</text>
+    <text name="GoLiveBankFileNetPayMissing">لم يتم احتساب صافي الراتب للموظفين: {0}. شغّل الرواتب مرة أخرى قبل إنشاء ملف البنك.</text>
   </texts>
 </localizationDictionary>

@@ -10,7 +10,7 @@ using Xunit;
 namespace HCMv3.Tests.PayrollManagement;
 
 /// <summary>
-/// Golden-file style coverage for the 28 bank-transfer file formats ported from legacy
+/// Golden-file style coverage for the 30 bank-transfer file formats ported from legacy
 /// <c>HCM10.Web/UserControls/PayrollManagement/uscBankFile2.ascx.cs</c>.
 ///
 /// These are PURE domain tests -- no database, no ABP container -- because <see cref="BankFileGenerator"/>
@@ -118,6 +118,7 @@ public class BankFileFormatters_Tests
     // CBK :633-1298
     [InlineData("CBK", BankFileFormatCodes.CbkG1, BankFileFormatCodes.CbkG1)]
     [InlineData("CBK", BankFileFormatCodes.CbkG2, BankFileFormatCodes.CbkG2)]
+    [InlineData("CBK", BankFileFormatCodes.CbkC1, BankFileFormatCodes.CbkC1)]
     [InlineData("CBK", BankFileFormatCodes.CbkT7, BankFileFormatCodes.CbkT7)]
     [InlineData("CBK", BankFileFormatCodes.CbkT6, BankFileFormatCodes.CbkT6)]
     [InlineData("CBK", BankFileFormatCodes.CbkT5, BankFileFormatCodes.CbkT5)]
@@ -144,6 +145,8 @@ public class BankFileFormatters_Tests
     [InlineData("NBR", null, BankFileFormatCodes.NbrG1)]
     [InlineData("KFH", "ANYTHING", BankFileFormatCodes.KfhG1)]
     [InlineData("BB", null, BankFileFormatCodes.BbG1)]
+    [InlineData("BB", BankFileFormatCodes.BbG1, BankFileFormatCodes.BbG1)]
+    [InlineData("BB", BankFileFormatCodes.BbG2, BankFileFormatCodes.BbG2)]
     [InlineData("KIB", BankFileFormatCodes.KibG1, BankFileFormatCodes.KibG1)]
     [InlineData("WRB", BankFileFormatCodes.WrbG1, BankFileFormatCodes.WrbG1)]
     public void Should_Resolve_Legacy_Format_Fallback_Chain(string payerBank, string assigned, string expected)
@@ -168,13 +171,13 @@ public class BankFileFormatters_Tests
     }
 
     [Fact]
-    public void Should_Register_All_TwentyEight_Legacy_Formats()
+    public void Should_Register_All_Thirty_Legacy_Formats()
     {
-        BankFileFormatCodes.All.Count.ShouldBe(28);
-        BankFileFormatCodes.All.Distinct().Count().ShouldBe(28);
+        BankFileFormatCodes.All.Count.ShouldBe(30);
+        BankFileFormatCodes.All.Distinct().Count().ShouldBe(30);
 
         var registered = BankFileGenerator.DefaultFormatters().Select(f => f.FormatCode).ToList();
-        registered.Count.ShouldBe(28);
+        registered.Count.ShouldBe(30);
 
         foreach (var code in BankFileFormatCodes.All)
         {
@@ -724,7 +727,9 @@ public class BankFileFormatters_Tests
             }
 
             doc.Columns.Count.ShouldBeGreaterThan(0);
-            foreach (var row in doc.Rows)
+            // CBK-C1 writes no headings: its HDR and TRL records are one cell by design, its payees still fill every column.
+            var rows = doc.WriteColumnHeadings ? doc.Rows : doc.Rows.Where(r => r.Count > 1).ToList();
+            foreach (var row in rows)
             {
                 row.Count.ShouldBe(doc.Columns.Count,
                     $"{formatter.FormatCode}: row width {row.Count} != column count {doc.Columns.Count}");
@@ -747,5 +752,108 @@ public class BankFileFormatters_Tests
 
             Lines(doc).Length.ShouldBe(2, $"{formatter.FormatCode} should still emit header + trailer.");
         }
+    }
+
+    // =====================================================================================================
+    // CBK-C1 and BB-G2 -- added to the live legacy screen after the first port
+    // =====================================================================================================
+
+    [Fact]
+    public void CbkC1_Should_Wrap_One_Detail_Row_Per_Payee_In_Header_And_Trailer()
+    {
+        var rows = DefaultRows();
+        rows[0].Amount = 1056.5404d;
+
+        var doc = new CbkC1Formatter().Build(Context("CBK", rows));
+
+        doc.WriteColumnHeadings.ShouldBeFalse();
+        doc.SheetName.ShouldBe("Bank File");
+        doc.Rows.Count.ShouldBe(4);
+        doc.Rows[0].ShouldBe(new List<object> { "HDR" });
+        doc.Rows[1].ShouldBe(new List<object>
+        {
+            "DTL", 552007152002L, "KW81NBOK0000000000001234560101", 1056.54d, 290010112345L, "Ali Hassan"
+        });
+        // No sponsor, so no MOSAL ID: an empty cell, not a zero.
+        doc.Rows[2][1].ShouldBeNull();
+        doc.Rows[3].ShouldBe(new List<object> { "TRL" });
+        doc.RecordCount.ShouldBe(2);
+        doc.TotalAmount.ShouldBe(1306.54d);
+    }
+
+    [Fact]
+    public void CbkC1_Should_Leave_Out_Payees_Without_An_Iban_Or_A_Positive_Amount()
+    {
+        var rows = DefaultRows();
+        rows[0].Iban = null;
+        rows[1].Amount = -5d;
+
+        var doc = new CbkC1Formatter().Build(Context("CBK", rows));
+
+        doc.Rows.Select(r => r[0]).ShouldBe(new object[] { "HDR", "TRL" });
+        doc.RecordCount.ShouldBe(0);
+    }
+
+    [Fact]
+    public void BbG2_Should_Give_A_Wage_Type_The_Same_Pair_For_Every_Employee()
+    {
+        var rows = DefaultRows();
+        rows[0].HasQualifyingNetPay = rows[1].HasQualifyingNetPay = true;
+        rows[0].BasicSalary = 900d;
+        rows[0].Wages = new[]
+        {
+            new BankFileWageLine { Code = "1100", NameEn = "Housing", Amount = 200d },
+            new BankFileWageLine { Code = "5000", NameEn = "Loan", IsDeduction = true, Amount = 43.46d }
+        };
+        // Only Transport (code 1200): it must stay in pair 2, because Housing (1100) owns pair 1 in this file.
+        rows[1].Wages = new[] { new BankFileWageLine { Code = "1200", NameEn = "Transport", Amount = 30d } };
+
+        var doc = new BbG2Formatter().Build(Context("BB", rows));
+
+        doc.Columns.Take(7).ShouldBe(new[]
+        {
+            "Employee Civil ID", "Employee Name", "Employee Bank BIC", "Employee IBAN",
+            "Salary Frequency", "Net Salary", "Basic Salary"
+        });
+        doc.Columns.Count.ShouldBe(7 + 5 * 4);
+        doc.Columns[7].ShouldBe("Allowances 1 Description");
+        doc.Columns[26].ShouldBe("Deductions 5 Value");
+
+        doc.Rows[0].Take(11).ShouldBe(new object[]
+        {
+            "290010112345", "Ali Hassan", "NBOKKWKW", "KW81NBOK0000000000001234560101", "MONTHLY", 1056.54d, 900d,
+            "Housing", 200d, "Loan", 43.46d
+        });
+        doc.Rows[1][7].ShouldBeNull();
+        doc.Rows[1][11].ShouldBe("Transport");
+        doc.Rows[1][12].ShouldBe(30d);
+        doc.TotalAmount.ShouldBe(1306.54d);
+    }
+
+    [Fact]
+    public void BbG2_Should_Add_Pairs_When_There_Are_More_Than_Five_Wage_Types()
+    {
+        var rows = DefaultRows().Take(1).ToList();
+        rows[0].HasQualifyingNetPay = true;
+        rows[0].Wages = Enumerable.Range(1, 7)
+            .Select(i => new BankFileWageLine { Code = "110" + i, NameEn = "A" + i, Amount = i })
+            .ToList();
+
+        var doc = new BbG2Formatter().Build(Context("BB", rows));
+
+        doc.Columns.Last().ShouldBe("Deductions 7 Value");
+        doc.Rows[0][7 + 6 * 4].ShouldBe("A7");
+    }
+
+    [Fact]
+    public void BbG2_Should_List_Only_Employees_Whose_Net_Pay_Counts()
+    {
+        var rows = DefaultRows();
+        rows[1].HasQualifyingNetPay = true;
+
+        var doc = new BbG2Formatter().Build(Context("BB", rows));
+
+        doc.Rows.Single()[1].ShouldBe("Maria Gomez");
+        doc.RecordCount.ShouldBe(1);
     }
 }

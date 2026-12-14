@@ -28,13 +28,35 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="mb-5">
-                                    <label class="form-label" for="EmployeeBank_Employee">{{ 'Employee' | localize }}</label>
-                                    <input
-                                        id="EmployeeBank_Employee"
-                                        class="form-control"
-                                        type="text"
-                                        [value]="employeeLabel()"
-                                        disabled />
+                                    @if (choosesEmployee()) {
+                                        <label class="form-label required" for="EmployeeBank_EmployeeId">{{ 'Employee' | localize }}</label>
+                                        <p-select
+                                            inputId="EmployeeBank_EmployeeId"
+                                            #employeeIdInput="ngModel"
+                                            name="EmployeeId"
+                                            styleClass="w-100"
+                                            [appendTo]="null"
+                                            [options]="employeeOptions()"
+                                            optionLabel="label"
+                                            optionValue="id"
+                                            [filter]="true"
+                                            filterBy="label"
+                                            [showClear]="true"
+                                            [virtualScroll]="true"
+                                            [virtualScrollItemSize]="38"
+                                            [ngModel]="record().employeeId"
+                                            (ngModelChange)="updateField('employeeId', $event)"
+                                            required />
+                                        <validation-messages [formCtrl]="employeeIdInput" />
+                                    } @else {
+                                        <label class="form-label" for="EmployeeBank_Employee">{{ 'Employee' | localize }}</label>
+                                        <input
+                                            id="EmployeeBank_Employee"
+                                            class="form-control"
+                                            type="text"
+                                            [value]="employeeLabel()"
+                                            disabled />
+                                    }
                                 </div>
                                 <div class="mb-5">
                                     <label class="form-label" [class.required]="isBankPayment()" for="EmployeeBank_BankId">{{ 'Bank' | localize }}</label>

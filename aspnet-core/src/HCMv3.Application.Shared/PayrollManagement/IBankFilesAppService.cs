@@ -40,8 +40,11 @@ public interface IBankFilesAppService : IApplicationService
     /// </summary>
     Task<BankFileOutput> GenerateBankFile(GenerateBankFileInput input);
 
+    /// <summary>Legacy popup's "Export": the registers with no net pay that the same run would be stopped by.</summary>
+    Task<FileDto> ExportMissingNetPay(ExportBankFileMissingNetPayInput input);
+
     /// <summary>
-    /// Ensures every one of the 28 legacy format codes exists as a <c>BankFile</c> lookup row for the
+    /// Ensures every one of the 30 legacy format codes exists as a <c>BankFile</c> lookup row for the
     /// current tenant. HCMv3 equivalent of legacy <c>SaveBankFileFormats()</c>
     /// (<c>uscBankFile.ascx.cs:2663</c>), which ran implicitly on every page load; here it is explicit.
     /// </summary>
