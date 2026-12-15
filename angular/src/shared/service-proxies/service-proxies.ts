@@ -64662,6 +64662,169 @@ export class EmployeeWageAccountsServiceProxy {
         }
         return _observableOf(null as any);
     }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    getEmployeesForLookup(body?: GetEmployeeWageAccountEmployeesInput | undefined): Observable<ListResultDtoOfSimpleLookupDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeWageAccounts/GetEmployeesForLookup";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetEmployeesForLookup(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetEmployeesForLookup(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+        }));
+    }
+
+    protected processGetEmployeesForLookup(response: HttpResponseBase): Observable<ListResultDtoOfSimpleLookupDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ListResultDtoOfSimpleLookupDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @return OK
+     */
+    getCopyLookups(): Observable<GetEmployeeWageAccountCopyLookupsOutput> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeWageAccounts/GetCopyLookups";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetCopyLookups(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetCopyLookups(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<GetEmployeeWageAccountCopyLookupsOutput>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<GetEmployeeWageAccountCopyLookupsOutput>;
+        }));
+    }
+
+    protected processGetCopyLookups(response: HttpResponseBase): Observable<GetEmployeeWageAccountCopyLookupsOutput> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = GetEmployeeWageAccountCopyLookupsOutput.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    copy(body?: CopyEmployeeWageAccountsInput | undefined): Observable<CopyEmployeeWageAccountsOutput> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeWageAccounts/Copy";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processCopy(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processCopy(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<CopyEmployeeWageAccountsOutput>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<CopyEmployeeWageAccountsOutput>;
+        }));
+    }
+
+    protected processCopy(response: HttpResponseBase): Observable<CopyEmployeeWageAccountsOutput> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = CopyEmployeeWageAccountsOutput.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
 }
 
 @Injectable()
@@ -188406,6 +188569,98 @@ export interface ICopyEmployeeSubGroupInput {
     copyLeaveTypes: boolean;
 }
 
+export class CopyEmployeeWageAccountsInput implements ICopyEmployeeWageAccountsInput {
+    copyType!: EmployeeWageAccountCopyType;
+    fromEmployeeId!: number | undefined;
+    toEmployeeId!: number | undefined;
+    toEffectiveDate!: DateTime | undefined;
+    fromWageTypeId!: number | undefined;
+    toWageTypeId!: number | undefined;
+
+    constructor(data?: ICopyEmployeeWageAccountsInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.copyType = _data["copyType"];
+            this.fromEmployeeId = _data["fromEmployeeId"];
+            this.toEmployeeId = _data["toEmployeeId"];
+            this.toEffectiveDate = _data["toEffectiveDate"] ? DateTime.fromISO(_data["toEffectiveDate"].toString()) : undefined as any;
+            this.fromWageTypeId = _data["fromWageTypeId"];
+            this.toWageTypeId = _data["toWageTypeId"];
+        }
+    }
+
+    static fromJS(data: any): CopyEmployeeWageAccountsInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new CopyEmployeeWageAccountsInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["copyType"] = this.copyType;
+        data["fromEmployeeId"] = this.fromEmployeeId;
+        data["toEmployeeId"] = this.toEmployeeId;
+        data["toEffectiveDate"] = this.toEffectiveDate ? this.toEffectiveDate.toString() : undefined as any;
+        data["fromWageTypeId"] = this.fromWageTypeId;
+        data["toWageTypeId"] = this.toWageTypeId;
+        return data;
+    }
+}
+
+export interface ICopyEmployeeWageAccountsInput {
+    copyType: EmployeeWageAccountCopyType;
+    fromEmployeeId: number | undefined;
+    toEmployeeId: number | undefined;
+    toEffectiveDate: DateTime | undefined;
+    fromWageTypeId: number | undefined;
+    toWageTypeId: number | undefined;
+}
+
+export class CopyEmployeeWageAccountsOutput implements ICopyEmployeeWageAccountsOutput {
+    createdCount!: number;
+
+    constructor(data?: ICopyEmployeeWageAccountsOutput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.createdCount = _data["createdCount"];
+        }
+    }
+
+    static fromJS(data: any): CopyEmployeeWageAccountsOutput {
+        data = typeof data === 'object' ? data : {};
+        let result = new CopyEmployeeWageAccountsOutput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["createdCount"] = this.createdCount;
+        return data;
+    }
+}
+
+export interface ICopyEmployeeWageAccountsOutput {
+    createdCount: number;
+}
+
 export class CopyLoanTypeInput implements ICopyLoanTypeInput {
     loanTypeId!: number;
     nameEn!: string;
@@ -234564,17 +234819,25 @@ export interface IEmployeeWageAccGroupDto {
     wageAccGroupName: string | undefined;
 }
 
+export enum EmployeeWageAccountCopyType {
+    Employee = 0,
+    WageType = 1,
+}
+
 export class EmployeeWageAccountDto implements IEmployeeWageAccountDto {
     id!: number;
     employeeId!: number;
+    employeeCode!: string | undefined;
     employeeName!: string | undefined;
     wageTypeId!: number;
     wageTypeName!: string | undefined;
     startDate!: DateTime;
     endDate!: DateTime;
     accountInfoId!: number;
+    accountInfoCode!: string | undefined;
     accountInfoName!: string | undefined;
     offsetAccountInfoId!: number | undefined;
+    offsetAccountInfoCode!: string | undefined;
     offsetAccountInfoName!: string | undefined;
     costElement1Id!: number | undefined;
     costElement2Id!: number | undefined;
@@ -234599,14 +234862,17 @@ export class EmployeeWageAccountDto implements IEmployeeWageAccountDto {
         if (_data) {
             this.id = _data["id"];
             this.employeeId = _data["employeeId"];
+            this.employeeCode = _data["employeeCode"];
             this.employeeName = _data["employeeName"];
             this.wageTypeId = _data["wageTypeId"];
             this.wageTypeName = _data["wageTypeName"];
             this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
             this.endDate = _data["endDate"] ? DateTime.fromISO(_data["endDate"].toString()) : undefined as any;
             this.accountInfoId = _data["accountInfoId"];
+            this.accountInfoCode = _data["accountInfoCode"];
             this.accountInfoName = _data["accountInfoName"];
             this.offsetAccountInfoId = _data["offsetAccountInfoId"];
+            this.offsetAccountInfoCode = _data["offsetAccountInfoCode"];
             this.offsetAccountInfoName = _data["offsetAccountInfoName"];
             this.costElement1Id = _data["costElement1Id"];
             this.costElement2Id = _data["costElement2Id"];
@@ -234631,14 +234897,17 @@ export class EmployeeWageAccountDto implements IEmployeeWageAccountDto {
         data = typeof data === 'object' ? data : {};
         data["id"] = this.id;
         data["employeeId"] = this.employeeId;
+        data["employeeCode"] = this.employeeCode;
         data["employeeName"] = this.employeeName;
         data["wageTypeId"] = this.wageTypeId;
         data["wageTypeName"] = this.wageTypeName;
         data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
         data["endDate"] = this.endDate ? this.endDate.toString() : undefined as any;
         data["accountInfoId"] = this.accountInfoId;
+        data["accountInfoCode"] = this.accountInfoCode;
         data["accountInfoName"] = this.accountInfoName;
         data["offsetAccountInfoId"] = this.offsetAccountInfoId;
+        data["offsetAccountInfoCode"] = this.offsetAccountInfoCode;
         data["offsetAccountInfoName"] = this.offsetAccountInfoName;
         data["costElement1Id"] = this.costElement1Id;
         data["costElement2Id"] = this.costElement2Id;
@@ -234656,14 +234925,17 @@ export class EmployeeWageAccountDto implements IEmployeeWageAccountDto {
 export interface IEmployeeWageAccountDto {
     id: number;
     employeeId: number;
+    employeeCode: string | undefined;
     employeeName: string | undefined;
     wageTypeId: number;
     wageTypeName: string | undefined;
     startDate: DateTime;
     endDate: DateTime;
     accountInfoId: number;
+    accountInfoCode: string | undefined;
     accountInfoName: string | undefined;
     offsetAccountInfoId: number | undefined;
+    offsetAccountInfoCode: string | undefined;
     offsetAccountInfoName: string | undefined;
     costElement1Id: number | undefined;
     costElement2Id: number | undefined;
@@ -249502,6 +249774,8 @@ export class GetAllEmployeeWageAccountsInput implements IGetAllEmployeeWageAccou
     skipCount!: number;
     sorting!: string | undefined;
     employeeId!: number | undefined;
+    filter!: string | undefined;
+    wageTypeId!: number | undefined;
 
     constructor(data?: IGetAllEmployeeWageAccountsInput) {
         if (data) {
@@ -249518,6 +249792,8 @@ export class GetAllEmployeeWageAccountsInput implements IGetAllEmployeeWageAccou
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
             this.employeeId = _data["employeeId"];
+            this.filter = _data["filter"];
+            this.wageTypeId = _data["wageTypeId"];
         }
     }
 
@@ -249534,6 +249810,8 @@ export class GetAllEmployeeWageAccountsInput implements IGetAllEmployeeWageAccou
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
         data["employeeId"] = this.employeeId;
+        data["filter"] = this.filter;
+        data["wageTypeId"] = this.wageTypeId;
         return data;
     }
 }
@@ -249543,6 +249821,8 @@ export interface IGetAllEmployeeWageAccountsInput {
     skipCount: number;
     sorting: string | undefined;
     employeeId: number | undefined;
+    filter: string | undefined;
+    wageTypeId: number | undefined;
 }
 
 export class GetAllEmployeeWorkExperiencesInput implements IGetAllEmployeeWorkExperiencesInput {
@@ -272045,8 +272325,102 @@ export interface IGetEmployeeWageAccGroupForEditOutput {
     employeeWageAccGroup: CreateOrEditEmployeeWageAccGroupDto;
 }
 
+export class GetEmployeeWageAccountCopyLookupsOutput implements IGetEmployeeWageAccountCopyLookupsOutput {
+    fromWageTypes!: SimpleLookupDto[] | undefined;
+    toWageTypes!: SimpleLookupDto[] | undefined;
+
+    constructor(data?: IGetEmployeeWageAccountCopyLookupsOutput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            if (Array.isArray(_data["fromWageTypes"])) {
+                this.fromWageTypes = [] as any;
+                for (let item of _data["fromWageTypes"])
+                    this.fromWageTypes!.push(SimpleLookupDto.fromJS(item));
+            }
+            if (Array.isArray(_data["toWageTypes"])) {
+                this.toWageTypes = [] as any;
+                for (let item of _data["toWageTypes"])
+                    this.toWageTypes!.push(SimpleLookupDto.fromJS(item));
+            }
+        }
+    }
+
+    static fromJS(data: any): GetEmployeeWageAccountCopyLookupsOutput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetEmployeeWageAccountCopyLookupsOutput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        if (Array.isArray(this.fromWageTypes)) {
+            data["fromWageTypes"] = [];
+            for (let item of this.fromWageTypes)
+                data["fromWageTypes"].push(item ? item.toJSON() : undefined as any);
+        }
+        if (Array.isArray(this.toWageTypes)) {
+            data["toWageTypes"] = [];
+            for (let item of this.toWageTypes)
+                data["toWageTypes"].push(item ? item.toJSON() : undefined as any);
+        }
+        return data;
+    }
+}
+
+export interface IGetEmployeeWageAccountCopyLookupsOutput {
+    fromWageTypes: SimpleLookupDto[] | undefined;
+    toWageTypes: SimpleLookupDto[] | undefined;
+}
+
+export class GetEmployeeWageAccountEmployeesInput implements IGetEmployeeWageAccountEmployeesInput {
+    filter!: string | undefined;
+
+    constructor(data?: IGetEmployeeWageAccountEmployeesInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.filter = _data["filter"];
+        }
+    }
+
+    static fromJS(data: any): GetEmployeeWageAccountEmployeesInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetEmployeeWageAccountEmployeesInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["filter"] = this.filter;
+        return data;
+    }
+}
+
+export interface IGetEmployeeWageAccountEmployeesInput {
+    filter: string | undefined;
+}
+
 export class GetEmployeeWageAccountForEditOutput implements IGetEmployeeWageAccountForEditOutput {
     employeeWageAccount!: CreateOrEditEmployeeWageAccountDto;
+    employeeCode!: string | undefined;
+    employeeFullNameEn!: string | undefined;
 
     constructor(data?: IGetEmployeeWageAccountForEditOutput) {
         if (data) {
@@ -272060,6 +272434,8 @@ export class GetEmployeeWageAccountForEditOutput implements IGetEmployeeWageAcco
     init(_data?: any) {
         if (_data) {
             this.employeeWageAccount = _data["employeeWageAccount"] ? CreateOrEditEmployeeWageAccountDto.fromJS(_data["employeeWageAccount"]) : undefined as any;
+            this.employeeCode = _data["employeeCode"];
+            this.employeeFullNameEn = _data["employeeFullNameEn"];
         }
     }
 
@@ -272073,12 +272449,16 @@ export class GetEmployeeWageAccountForEditOutput implements IGetEmployeeWageAcco
     toJSON(data?: any) {
         data = typeof data === 'object' ? data : {};
         data["employeeWageAccount"] = this.employeeWageAccount ? this.employeeWageAccount.toJSON() : undefined as any;
+        data["employeeCode"] = this.employeeCode;
+        data["employeeFullNameEn"] = this.employeeFullNameEn;
         return data;
     }
 }
 
 export interface IGetEmployeeWageAccountForEditOutput {
     employeeWageAccount: CreateOrEditEmployeeWageAccountDto;
+    employeeCode: string | undefined;
+    employeeFullNameEn: string | undefined;
 }
 
 export class GetEmployeeWorkExperienceEmployeesInput implements IGetEmployeeWorkExperienceEmployeesInput {
