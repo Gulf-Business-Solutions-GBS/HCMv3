@@ -707,6 +707,8 @@ public class GoLiveSetupAppService : HCMv3AppServiceBase, IGoLiveSetupAppService
             Year = monthEnd.Year,
             PayrollRunType = PayrollRunType.Regular,
             PayrollAreaId = area?.Id,
+            // The screen lists the rows themselves; a totals row would count as one more employee.
+            IncludeTotals = false,
             SkipCount = 0,
             MaxResultCount = MaxReportRows,
         });

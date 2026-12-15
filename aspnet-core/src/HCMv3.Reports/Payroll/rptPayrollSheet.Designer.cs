@@ -244,7 +244,7 @@ namespace HCMv3.Reports.Payroll
             customSqlQuery3.Name = "dsPayrollArea";
             customSqlQuery3.Sql = PayrollSheetSql.PayrollAreaLookup;
             customSqlQuery4.Name = "dsCostCenter";
-            customSqlQuery4.Sql = PayrollSheetSql.CostCenterLookup;
+            customSqlQuery4.Sql = PayrollSheetSql.CostCenterNameLookup;
             customSqlQuery5.Name = "Query";
             customSqlQuery5.Sql = PayrollSheetSql.CompanyLogoQuery;
             this.PayrollSheetDS.Queries.AddRange(new DevExpress.DataAccess.Sql.SqlQuery[] {

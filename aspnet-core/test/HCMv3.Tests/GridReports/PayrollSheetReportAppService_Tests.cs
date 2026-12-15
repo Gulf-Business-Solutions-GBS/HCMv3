@@ -336,9 +336,11 @@ public class PayrollSheetReportAppService_Tests : AppTestBase
         using var stream = new MemoryStream(bytes);
         var exported = stream.Query(useHeaderRow: true).Cast<IDictionary<string, object>>().ToList();
 
-        exported.Count.ShouldBe(3);
-        exported.Select(r => r["Code"]?.ToString()).OrderBy(c => c)
-            .ShouldBe(new List<string> { "PS-EXP-A", "PS-EXP-B", "PS-EXP-C" });
+        // The three rows, then the totals row the grid shows in its footer.
+        exported.Select(r => r["Code"]?.ToString())
+            .ShouldBe(new List<string> { "PS-EXP-A", "PS-EXP-B", "PS-EXP-C", "Count: 3" });
+        exported.Last()["Basic Salary"].ShouldBe(300d);
+        exported.Last()["Employee"].ShouldBeNull();
     }
 
     /// <summary>
@@ -365,5 +367,109 @@ public class PayrollSheetReportAppService_Tests : AppTestBase
             .ToList();
 
         unresolved.ShouldBeEmpty();
+    }
+
+    /// <summary>
+    /// Legacy's footer summed the whole sheet. Summing only the visible page would show a payroll total that
+    /// changes with the page size.
+    /// </summary>
+    [Fact]
+    public async Task Should_Total_Every_Matching_Row_Not_Just_The_Page()
+    {
+        CreateThreePaidEmployees();
+
+        var result = await _appService.GetPayrollSheetReport(Input(6, 2024, "PS-T-A,PS-T-B,PS-T-C", maxResultCount: 1));
+
+        result.Items.Count.ShouldBe(1);
+        result.TotalCount.ShouldBe(3);
+        result.Totals["amt::PS Basic, Monthly"].ShouldBe(600);
+        result.Totals["difference"].ShouldBe(0);
+        result.Totals.ShouldContainKey("totalSalary");
+        result.Totals.ShouldContainKey("workingDays");
+    }
+
+    /// <summary>The wage type name holds a comma and a space on purpose: it is part of the sorting text.</summary>
+    [Fact]
+    public async Task Should_Sort_By_A_Wage_Type_Column_And_Keep_The_Serial_Numbers()
+    {
+        CreateThreePaidEmployees();
+        var input = Input(6, 2024, "PS-T-A,PS-T-B,PS-T-C");
+        input.Sorting = "amt::PS Basic, Monthly DESC,employeeCode ASC";
+
+        var result = await _appService.GetPayrollSheetReport(input);
+
+        result.Items.Select(i => i.EmployeeCode).ShouldBe(new[] { "PS-T-B", "PS-T-C", "PS-T-A" });
+        result.Items.Select(i => i.SerialNumber).ShouldBe(new[] { 2, 3, 1 });
+    }
+
+    [Theory]
+    [InlineData("employeeCode", "t-b", "PS-T-B")]
+    [InlineData("amt::PS Basic, Monthly", "200", "PS-T-C")]
+    [InlineData("monthYear", "jul", null)]
+    public async Task Should_Filter_Rows_And_Totals_By_What_A_Column_Contains(string field, string text, string expectedCode)
+    {
+        CreateThreePaidEmployees();
+        var input = Input(6, 2024, "PS-T-A,PS-T-B,PS-T-C");
+        input.ColumnFilters = new Dictionary<string, string> { [field] = text };
+
+        var result = await _appService.GetPayrollSheetReport(input);
+
+        result.Items.Select(i => i.EmployeeCode)
+            .ShouldBe(expectedCode == null ? Array.Empty<string>() : new[] { expectedCode });
+        result.Totals["amt::PS Basic, Monthly"].ShouldBe(result.Items.Sum(i => i.WageAmounts["PS Basic, Monthly"]));
+    }
+
+    [Fact]
+    public async Task Should_Export_Without_The_Totals_Row_When_Asked()
+    {
+        CreateThreePaidEmployees();
+        var input = Input(6, 2024, "PS-T-A,PS-T-B,PS-T-C");
+        input.IncludeTotals = false;
+
+        var file = await _appService.GetPayrollSheetReportToExcel(input);
+
+        using var stream = new MemoryStream(_tempFileCacheManager.GetFile(file.FileToken));
+        stream.Query(useHeaderRow: true).Count().ShouldBe(3);
+    }
+
+    /// <summary>Without report settings: one month only, and three decimals.</summary>
+    [Fact]
+    public async Task Should_Offer_The_Filter_Lists_And_Report_Settings()
+    {
+        UsingDbContext(context =>
+        {
+            context.Set<PayrollArea>().Add(new PayrollArea
+            {
+                TenantId = TenantId,
+                Code = "PSAREA",
+                Name = "PS Area",
+                PayrollPeriod = new PayrollPeriod { TenantId = TenantId, Code = "PSM", NameEn = "Monthly", NameAr = "Monthly" },
+                Currency = new Currency { TenantId = TenantId, Code = "PSC", NameEn = "Dinar", NameAr = "Dinar" }
+            });
+            context.Set<PayrollReasonType>().Add(new PayrollReasonType
+            {
+                TenantId = TenantId,
+                Code = "PSR",
+                NameEn = "PS Reason",
+                NameAr = "PS Reason Ar"
+            });
+        });
+
+        var filters = await _appService.GetPayrollSheetFilters();
+
+        filters.ShowPeriod.ShouldBeFalse();
+        filters.DecimalPlaces.ShouldBe(3);
+        filters.PayrollAreas.ShouldContain(a => a.Name == "PS Area" && a.Value > 0);
+        filters.PayrollReasonTypes.ShouldContain(t => t.Name == "PS Reason" && t.Value > 0);
+    }
+
+    /// <summary>A = 100, B = 300, C = 200 in June 2024, all on one wage type.</summary>
+    private void CreateThreePaidEmployees()
+    {
+        var wageType = CreateWageType("1000", "PS Basic, Monthly");
+        foreach (var (code, amount) in new[] { ("PS-T-A", 100d), ("PS-T-B", 300d), ("PS-T-C", 200d) })
+        {
+            CreateDetail(CreateRegister(CreateEmployee(code), new DateTime(2024, 6, 30)), wageType, amount);
+        }
     }
 }

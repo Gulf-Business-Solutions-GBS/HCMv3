@@ -1,0 +1,36 @@
+.payroll-sheet-cell {
+    min-width: 160px;
+    white-space: nowrap;
+}
+
+/* SrNo and Code stay in view while the sheet scrolls sideways. Their widths are fixed because the second
+   one is pinned exactly where the first one ends. */
+.pin-serial,
+.pin-code {
+    position: sticky;
+    z-index: 1;
+    background: var(--p-datatable-row-background, var(--bs-body-bg));
+}
+
+.pin-serial {
+    inset-inline-start: 0;
+    min-width: 90px;
+    max-width: 90px;
+}
+
+.pin-code {
+    inset-inline-start: 90px;
+    min-width: 140px;
+    max-width: 140px;
+}
+
+/* LHRMS column colours, the same in light and dark mode. */
+.total-salary {
+    background: rgb(217, 229, 205) !important;
+    color: #000 !important;
+}
+
+.net-pay {
+    background: slategray !important;
+    color: #fff !important;
+}

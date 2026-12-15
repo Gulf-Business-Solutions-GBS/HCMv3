@@ -51,10 +51,22 @@ public class GetPayrollSheetReportInput : GridReportInputBase
     public int? PayrollAreaId { get; set; }
 
     /// <summary>
-    /// Legacy ordered the sheet by employee Code inside each period (line 2895); the port makes that the
-    /// deterministic default that server-side paging requires.
+    /// Legacy's per-column filter row (<c>ShowFilterRow</c>, condition Contains): column field -> text the
+    /// displayed value must contain. The field names are the ones the Angular grid uses, see
+    /// <see cref="PayrollSheetReportOutput.Totals"/>.
     /// </summary>
-    protected override string DefaultSorting => "EmployeeCode ASC";
+    public Dictionary<string, string> ColumnFilters { get; set; }
+
+    /// <summary>
+    /// Whether the exported file ends with the totals row the grid shows in its footer. Off for callers that
+    /// read the file back as data.
+    /// </summary>
+    public bool IncludeTotals { get; set; } = true;
+
+    /// <summary>
+    /// Legacy filled the sheet month by month and by employee Code inside each month (line 2895).
+    /// </summary>
+    protected override string DefaultSorting => "Period ASC,EmployeeCode ASC";
 }
 
 /// <summary>
@@ -85,6 +97,30 @@ public class PayrollSheetReportOutput : PagedResultDto<PayrollSheetReportRowDto>
     /// <see cref="PayrollSheetReportRowDto.WageDays"/>.
     /// </summary>
     public List<string> LeaveDaysColumns { get; set; } = new();
+
+    /// <summary>
+    /// The footer of the grid: the sum of every amount column over ALL matching rows, not just the page
+    /// (legacy <c>GridReportHelper</c> added a Sum summary for every double column). The key is the column's
+    /// field: the row property in camel case for a fixed column, or <c>act::</c>, <c>days::</c> or
+    /// <c>amt::</c> followed by the wage type name. The footer's employee count is <c>TotalCount</c>.
+    /// </summary>
+    public Dictionary<string, double> Totals { get; set; } = new();
+}
+
+/// <summary>What the Payroll Sheet's filter panel needs to open: its lists and the report settings it follows.</summary>
+public class PayrollSheetFiltersDto
+{
+    /// <summary>
+    /// <c>ManageReportSettings.ShowPeriodInPayrollSheet</c>: only then does the panel offer To Month / To Year.
+    /// </summary>
+    public bool ShowPeriod { get; set; }
+
+    /// <summary><c>ManageReportSettings.DecimalInReports</c>, zero meaning three, as everywhere in the reports.</summary>
+    public int DecimalPlaces { get; set; }
+
+    public List<NameValueDto<int>> PayrollAreas { get; set; } = new();
+
+    public List<NameValueDto<int>> PayrollReasonTypes { get; set; } = new();
 }
 
 /// <summary>
@@ -108,8 +144,8 @@ public class PayrollSheetReportRowDto : EntityDto<int>
 {
     /// <summary>
     /// Legacy "SrNo" column (line 2856) -- a 1-based running number stamped while filling the table.
-    /// Recomputed per page here, offset by the page's skip count so it keeps meaning the position in the
-    /// overall result.
+    /// Stamped over the whole sheet in legacy's row order (month, then employee code) before any column filter
+    /// or user sorting, so a row keeps its number.
     /// </summary>
     public int SerialNumber { get; set; }
 

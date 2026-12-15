@@ -124966,6 +124966,57 @@ export class PayrollSheetReportServiceProxy {
     }
 
     /**
+     * @return OK
+     */
+    getPayrollSheetFilters(): Observable<PayrollSheetFiltersDto> {
+        let url_ = this.baseUrl + "/api/services/app/PayrollSheetReport/GetPayrollSheetFilters";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetPayrollSheetFilters(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetPayrollSheetFilters(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<PayrollSheetFiltersDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<PayrollSheetFiltersDto>;
+        }));
+    }
+
+    protected processGetPayrollSheetFilters(response: HttpResponseBase): Observable<PayrollSheetFiltersDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = PayrollSheetFiltersDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
      * @param body (optional) 
      * @return OK
      */
@@ -281581,6 +281632,8 @@ export class GetPayrollSheetReportInput implements IGetPayrollSheetReportInput {
     payrollRunType!: PayrollRunType;
     payrollReasonTypeId!: number | undefined;
     payrollAreaId!: number | undefined;
+    columnFilters!: { [key: string]: string; } | undefined;
+    includeTotals!: boolean;
 
     constructor(data?: IGetPayrollSheetReportInput) {
         if (data) {
@@ -281607,6 +281660,14 @@ export class GetPayrollSheetReportInput implements IGetPayrollSheetReportInput {
             this.payrollRunType = _data["payrollRunType"];
             this.payrollReasonTypeId = _data["payrollReasonTypeId"];
             this.payrollAreaId = _data["payrollAreaId"];
+            if (_data["columnFilters"]) {
+                this.columnFilters = {} as any;
+                for (let key in _data["columnFilters"]) {
+                    if (_data["columnFilters"].hasOwnProperty(key))
+                        (this.columnFilters as any)![key] = _data["columnFilters"][key];
+                }
+            }
+            this.includeTotals = _data["includeTotals"];
         }
     }
 
@@ -281633,6 +281694,14 @@ export class GetPayrollSheetReportInput implements IGetPayrollSheetReportInput {
         data["payrollRunType"] = this.payrollRunType;
         data["payrollReasonTypeId"] = this.payrollReasonTypeId;
         data["payrollAreaId"] = this.payrollAreaId;
+        if (this.columnFilters) {
+            data["columnFilters"] = {};
+            for (let key in this.columnFilters) {
+                if (this.columnFilters.hasOwnProperty(key))
+                    (data["columnFilters"] as any)[key] = (this.columnFilters as any)[key];
+            }
+        }
+        data["includeTotals"] = this.includeTotals;
         return data;
     }
 }
@@ -281652,6 +281721,8 @@ export interface IGetPayrollSheetReportInput {
     payrollRunType: PayrollRunType;
     payrollReasonTypeId: number | undefined;
     payrollAreaId: number | undefined;
+    columnFilters: { [key: string]: string; } | undefined;
+    includeTotals: boolean;
 }
 
 export class GetPayslipConfigForEditOutput implements IGetPayslipConfigForEditOutput {
@@ -308833,6 +308904,46 @@ export class NameValueDto implements INameValueDto {
 export interface INameValueDto {
     name: string | undefined;
     value: string | undefined;
+}
+
+export class NameValueDtoOfInt32 implements INameValueDtoOfInt32 {
+    name!: string | undefined;
+    value!: number;
+
+    constructor(data?: INameValueDtoOfInt32) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.name = _data["name"];
+            this.value = _data["value"];
+        }
+    }
+
+    static fromJS(data: any): NameValueDtoOfInt32 {
+        data = typeof data === 'object' ? data : {};
+        let result = new NameValueDtoOfInt32();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["name"] = this.name;
+        data["value"] = this.value;
+        return data;
+    }
+}
+
+export interface INameValueDtoOfInt32 {
+    name: string | undefined;
+    value: number;
 }
 
 export class NationalityDto implements INationalityDto {
@@ -348126,12 +348237,77 @@ export interface IPayrollSheetCustom023ReportRowDto {
     difference: number;
 }
 
+export class PayrollSheetFiltersDto implements IPayrollSheetFiltersDto {
+    showPeriod!: boolean;
+    decimalPlaces!: number;
+    payrollAreas!: NameValueDtoOfInt32[] | undefined;
+    payrollReasonTypes!: NameValueDtoOfInt32[] | undefined;
+
+    constructor(data?: IPayrollSheetFiltersDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.showPeriod = _data["showPeriod"];
+            this.decimalPlaces = _data["decimalPlaces"];
+            if (Array.isArray(_data["payrollAreas"])) {
+                this.payrollAreas = [] as any;
+                for (let item of _data["payrollAreas"])
+                    this.payrollAreas!.push(NameValueDtoOfInt32.fromJS(item));
+            }
+            if (Array.isArray(_data["payrollReasonTypes"])) {
+                this.payrollReasonTypes = [] as any;
+                for (let item of _data["payrollReasonTypes"])
+                    this.payrollReasonTypes!.push(NameValueDtoOfInt32.fromJS(item));
+            }
+        }
+    }
+
+    static fromJS(data: any): PayrollSheetFiltersDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new PayrollSheetFiltersDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["showPeriod"] = this.showPeriod;
+        data["decimalPlaces"] = this.decimalPlaces;
+        if (Array.isArray(this.payrollAreas)) {
+            data["payrollAreas"] = [];
+            for (let item of this.payrollAreas)
+                data["payrollAreas"].push(item ? item.toJSON() : undefined as any);
+        }
+        if (Array.isArray(this.payrollReasonTypes)) {
+            data["payrollReasonTypes"] = [];
+            for (let item of this.payrollReasonTypes)
+                data["payrollReasonTypes"].push(item ? item.toJSON() : undefined as any);
+        }
+        return data;
+    }
+}
+
+export interface IPayrollSheetFiltersDto {
+    showPeriod: boolean;
+    decimalPlaces: number;
+    payrollAreas: NameValueDtoOfInt32[] | undefined;
+    payrollReasonTypes: NameValueDtoOfInt32[] | undefined;
+}
+
 export class PayrollSheetReportOutput implements IPayrollSheetReportOutput {
     items!: PayrollSheetReportRowDto[] | undefined;
     totalCount!: number;
     actualBasicPayColumns!: string[] | undefined;
     earningDeductionColumns!: string[] | undefined;
     leaveDaysColumns!: string[] | undefined;
+    totals!: { [key: string]: number; } | undefined;
 
     constructor(data?: IPayrollSheetReportOutput) {
         if (data) {
@@ -348164,6 +348340,13 @@ export class PayrollSheetReportOutput implements IPayrollSheetReportOutput {
                 this.leaveDaysColumns = [] as any;
                 for (let item of _data["leaveDaysColumns"])
                     this.leaveDaysColumns!.push(item);
+            }
+            if (_data["totals"]) {
+                this.totals = {} as any;
+                for (let key in _data["totals"]) {
+                    if (_data["totals"].hasOwnProperty(key))
+                        (this.totals as any)![key] = _data["totals"][key];
+                }
             }
         }
     }
@@ -348198,6 +348381,13 @@ export class PayrollSheetReportOutput implements IPayrollSheetReportOutput {
             for (let item of this.leaveDaysColumns)
                 data["leaveDaysColumns"].push(item);
         }
+        if (this.totals) {
+            data["totals"] = {};
+            for (let key in this.totals) {
+                if (this.totals.hasOwnProperty(key))
+                    (data["totals"] as any)[key] = (this.totals as any)[key];
+            }
+        }
         return data;
     }
 }
@@ -348208,6 +348398,7 @@ export interface IPayrollSheetReportOutput {
     actualBasicPayColumns: string[] | undefined;
     earningDeductionColumns: string[] | undefined;
     leaveDaysColumns: string[] | undefined;
+    totals: { [key: string]: number; } | undefined;
 }
 
 export class PayrollSheetReportRowDto implements IPayrollSheetReportRowDto {

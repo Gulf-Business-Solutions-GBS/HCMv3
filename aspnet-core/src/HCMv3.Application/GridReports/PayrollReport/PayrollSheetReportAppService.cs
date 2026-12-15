@@ -2,8 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Linq.Dynamic.Core;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Domain.Repositories;
 using Abp.Linq.Extensions;
@@ -41,9 +42,14 @@ namespace HCMv3.GridReports.PayrollReport;
 /// half of the panel counts at all; when it does, <c>PeriodMonthLimitInPayrollSheet</c> caps the range
 /// (lines 541-559).
 ///
+/// TOTALS, FILTER ROW AND SORTING: legacy's grid summed every amount column in its footer, filtered per
+/// column and sorted on any column. Most columns are not in the database query (they are stamped on
+/// afterwards), so the whole sheet is built first and filtered, totalled, sorted and paged in memory -- one
+/// row per employee and month, which the export always loaded in full anyway.
+///
 /// NOT PORTED -- DevExpress/WebForms plumbing with no data meaning: the (single-level, therefore dead)
-/// drill-down stack, the ColumnChooser JSON persistence, the callback-panel state machine and the PDF
-/// export button.
+/// drill-down stack, the callback-panel state machine and the PDF export button. The column chooser lives
+/// in the Angular screen.
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_Reports_Analysis_PayrollSheet)]
 public class PayrollSheetReportAppService : GridReportAppServiceBase, IPayrollSheetReportAppService
@@ -68,7 +74,10 @@ public class PayrollSheetReportAppService : GridReportAppServiceBase, IPayrollSh
     private readonly IRepository<EmployeeBank> _employeeBankRepository;
     private readonly IRepository<EmployeeSponsor> _employeeSponsorRepository;
     private readonly IRepository<AbsenceType> _absenceTypeRepository;
+    private readonly IRepository<PayrollArea> _payrollAreaRepository;
+    private readonly IRepository<PayrollReasonType> _payrollReasonTypeRepository;
     private readonly EmployeeOrgLevelNameResolver _orgLevelNameResolver;
+    private readonly IGridReportOrgLevelsAppService _orgLevels;
 
     public PayrollSheetReportAppService(
         IRepository<SalaryRegister> salaryRegisterRepository,
@@ -79,7 +88,10 @@ public class PayrollSheetReportAppService : GridReportAppServiceBase, IPayrollSh
         IRepository<EmployeeBank> employeeBankRepository,
         IRepository<EmployeeSponsor> employeeSponsorRepository,
         IRepository<AbsenceType> absenceTypeRepository,
-        EmployeeOrgLevelNameResolver orgLevelNameResolver)
+        IRepository<PayrollArea> payrollAreaRepository,
+        IRepository<PayrollReasonType> payrollReasonTypeRepository,
+        EmployeeOrgLevelNameResolver orgLevelNameResolver,
+        IGridReportOrgLevelsAppService orgLevels)
     {
         _salaryRegisterRepository = salaryRegisterRepository;
         _salaryRegisterDetailRepository = salaryRegisterDetailRepository;
@@ -89,12 +101,39 @@ public class PayrollSheetReportAppService : GridReportAppServiceBase, IPayrollSh
         _employeeBankRepository = employeeBankRepository;
         _employeeSponsorRepository = employeeSponsorRepository;
         _absenceTypeRepository = absenceTypeRepository;
+        _payrollAreaRepository = payrollAreaRepository;
+        _payrollReasonTypeRepository = payrollReasonTypeRepository;
         _orgLevelNameResolver = orgLevelNameResolver;
+        _orgLevels = orgLevels;
     }
 
     protected override string LegacyScreenName => "uscRptPayrollSheet";
 
     protected override string ScreenCaption => "Payroll Sheet";
+
+    public async Task<PayrollSheetFiltersDto> GetPayrollSheetFilters()
+    {
+        var useArabicNames = UseArabicNames;
+        var reportSettings = await SysSettingsAccessor.GetReportSettingsAsync();
+
+        return new PayrollSheetFiltersDto
+        {
+            ShowPeriod = reportSettings?.ShowPeriodInPayrollSheet == true,
+            DecimalPlaces = ResolveDecimalPlaces(reportSettings?.DecimalInReports ?? 0),
+            PayrollAreas = await _payrollAreaRepository.GetAll()
+                .OrderBy(a => a.Name)
+                .Select(a => new NameValueDto<int> { Name = a.Name, Value = a.Id })
+                .ToListAsync(),
+            PayrollReasonTypes = await _payrollReasonTypeRepository.GetAll()
+                .OrderBy(t => t.NameEn)
+                .Select(t => new NameValueDto<int>
+                {
+                    Name = useArabicNames ? (t.NameAr ?? t.NameEn) : t.NameEn,
+                    Value = t.Id
+                })
+                .ToListAsync()
+        };
+    }
 
     [HttpPost]
     public async Task<PayrollSheetReportOutput> GetPayrollSheetReport(GetPayrollSheetReportInput input)
@@ -102,29 +141,21 @@ public class PayrollSheetReportAppService : GridReportAppServiceBase, IPayrollSh
         input.Normalize();
 
         var periods = await ResolvePeriodsAsync(input);
-        var query = await BuildQueryAsync(input, periods);
-
-        var totalCount = await query.CountAsync();
-
-        var rows = await query
-            .OrderBy(input.Sorting)
-            .PageBy(input)
-            .ToListAsync();
-
-        var columns = await StampDerivedValuesAsync(rows, input, periods, input.SkipCount);
+        var sheet = await BuildSheetAsync(input, periods);
 
         await WriteExecutionLogAsync(
             ExecutionLogAction.VIEW,
             BuildPayrollSheetParameterString(input, periods),
-            totalCount);
+            sheet.Rows.Count);
 
         return new PayrollSheetReportOutput
         {
-            TotalCount = totalCount,
-            Items = rows,
-            ActualBasicPayColumns = columns.ActualBasicPayColumns,
-            EarningDeductionColumns = columns.EarningDeductionColumns,
-            LeaveDaysColumns = columns.LeaveDaysColumns
+            TotalCount = sheet.Rows.Count,
+            Items = sheet.Rows.Skip(input.SkipCount).Take(input.MaxResultCount).ToList(),
+            ActualBasicPayColumns = sheet.ColumnSet.ActualBasicPayColumns,
+            EarningDeductionColumns = sheet.ColumnSet.EarningDeductionColumns,
+            LeaveDaysColumns = sheet.ColumnSet.LeaveDaysColumns,
+            Totals = sheet.Totals
         };
     }
 
@@ -134,21 +165,162 @@ public class PayrollSheetReportAppService : GridReportAppServiceBase, IPayrollSh
         input.Normalize();
 
         var periods = await ResolvePeriodsAsync(input);
-        var query = await BuildQueryAsync(input, periods);
 
-        // Deliberately NOT PageBy: the legacy ASPxGridViewExporter exported the entire filtered data set,
+        // Deliberately not paged: the legacy ASPxGridViewExporter exported the entire filtered data set,
         // so exporting only the current page would be silent data loss.
-        var rows = await query
-            .OrderBy(input.Sorting)
-            .ToListAsync();
+        var sheet = await BuildSheetAsync(input, periods);
+        var captions = (await _orgLevels.GetOrgLevelCaptions()).Items.ToDictionary(c => c.Level, c => c.Caption);
 
-        var columns = await StampDerivedValuesAsync(rows, input, periods, 0);
+        // Exported in the grid's own shape: the tenant's names over the org levels it uses, and the grid
+        // footer as the last row.
+        var columns = sheet.Columns
+            .Where(c => c.OrgLevel == null || captions.ContainsKey(c.OrgLevel.Value))
+            .ToList();
+        var lines = sheet.Rows.Select(row => new ExportLine(row, null)).ToList();
+        if (input.IncludeTotals && lines.Count > 0)
+        {
+            lines.Add(new ExportLine(null, sheet.Totals));
+        }
+
+        var countText = L("Count") + ": " + sheet.Rows.Count;
 
         return await ExportToFileAsync(
             "PayrollSheet.xlsx",
-            rows,
-            GetExportColumns(columns),
+            lines,
+            columns.Select(c => c.ToExportColumn(captions, countText)).ToList(),
             BuildPayrollSheetParameterString(input, periods));
+    }
+
+    /// <summary>
+    /// The whole sheet for the given filters: every row with every column filled, narrowed by the column
+    /// filters, totalled and sorted. The grid pages it, the export writes it -- one path, so the two cannot
+    /// disagree.
+    /// </summary>
+    private async Task<PayrollSheet> BuildSheetAsync(GetPayrollSheetReportInput input, List<DateTime> periods)
+    {
+        var rows = (await (await BuildQueryAsync(input, periods)).ToListAsync())
+            .OrderBy(r => r.Period)
+            .ThenBy(r => r.EmployeeCode, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(r => r.Id)
+            .ToList();
+
+        var columnSet = await StampDerivedValuesAsync(rows, input, periods);
+        var columns = GetColumns(columnSet);
+        var reportSettings = await SysSettingsAccessor.GetReportSettingsAsync();
+
+        rows = ApplyColumnFilters(
+            rows,
+            columns,
+            input.ColumnFilters,
+            ResolveDecimalPlaces(reportSettings?.DecimalInReports ?? 0));
+
+        return new PayrollSheet
+        {
+            ColumnSet = columnSet,
+            Columns = columns,
+            Totals = columns
+                .Where(c => c.IsAmount)
+                .ToDictionary(c => c.Field, c => rows.Sum(r => (double)c.Value(r))),
+            Rows = Sort(rows, columns, input.Sorting)
+        };
+    }
+
+    private static int ResolveDecimalPlaces(int decimalInReports)
+    {
+        return decimalInReports <= 0 ? IGridReportExcelExporter.DefaultDecimalPlaces : decimalInReports;
+    }
+
+    /// <summary>
+    /// Legacy's filter row: keeps the rows whose displayed text contains the given text, whatever its case.
+    /// An amount matches with or without its thousands separators.
+    /// </summary>
+    private static List<PayrollSheetReportRowDto> ApplyColumnFilters(
+        List<PayrollSheetReportRowDto> rows,
+        List<SheetColumn> columns,
+        Dictionary<string, string> filters,
+        int decimalPlaces)
+    {
+        foreach (var filter in filters ?? new Dictionary<string, string>())
+        {
+            var column = FindColumn(columns, filter.Key);
+            var text = filter.Value?.Trim();
+            if (column == null || string.IsNullOrEmpty(text))
+            {
+                continue;
+            }
+
+            rows = rows.Where(r => DisplayTexts(column.Value(r), decimalPlaces)
+                .Any(t => t.Contains(text, StringComparison.OrdinalIgnoreCase))).ToList();
+        }
+
+        return rows;
+    }
+
+    private static IEnumerable<string> DisplayTexts(object value, int decimalPlaces)
+    {
+        switch (value)
+        {
+            case null:
+                yield break;
+            case double amount:
+                var text = amount.ToString("N" + decimalPlaces, CultureInfo.InvariantCulture);
+                yield return text;
+                yield return text.Replace(",", "");
+                break;
+            case DateTime date:
+                yield return date.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture);
+                break;
+            default:
+                yield return Convert.ToString(value, CultureInfo.InvariantCulture);
+                break;
+        }
+    }
+
+    /// <summary>
+    /// Sorts by any column(s) of the sheet. A wage type name may hold spaces and commas ("amt::Loan, Car DESC"),
+    /// so the sorting text is split on its ASC/DESC words rather than on commas.
+    /// </summary>
+    private static List<PayrollSheetReportRowDto> Sort(
+        List<PayrollSheetReportRowDto> rows,
+        List<SheetColumn> columns,
+        string sorting)
+    {
+        IOrderedEnumerable<PayrollSheetReportRowDto> sorted = null;
+
+        foreach (Match part in Regex.Matches(sorting, @"\s*(.+?)\s+(ASC|DESC)\s*(?:,|$)", RegexOptions.IgnoreCase))
+        {
+            var descending = part.Groups[2].Value.Equals("DESC", StringComparison.OrdinalIgnoreCase);
+            var field = part.Groups[1].Value;
+            var column = FindColumn(columns, field);
+
+            // The month column shows text ("AUG-2026") but sorts as a date.
+            Func<PayrollSheetReportRowDto, object> key =
+                field.Equals("period", StringComparison.OrdinalIgnoreCase)
+                || field.Equals("monthYear", StringComparison.OrdinalIgnoreCase)
+                    ? r => r.Period
+                    : column?.Value;
+            if (key == null)
+            {
+                continue;
+            }
+
+            sorted = sorted == null
+                ? (descending ? rows.OrderByDescending(key, CellComparer) : rows.OrderBy(key, CellComparer))
+                : (descending ? sorted.ThenByDescending(key, CellComparer) : sorted.ThenBy(key, CellComparer));
+        }
+
+        return sorted?.ThenBy(r => r.SerialNumber).ToList() ?? rows;
+    }
+
+    /// <summary>Blank cells first, text whatever its case, everything else by value.</summary>
+    private static readonly IComparer<object> CellComparer = Comparer<object>.Create((a, b) =>
+        a is string x && b is string y
+            ? string.Compare(x, y, StringComparison.OrdinalIgnoreCase)
+            : Comparer<object>.Default.Compare(a, b));
+
+    private static SheetColumn FindColumn(List<SheetColumn> columns, string field)
+    {
+        return columns.FirstOrDefault(c => c.Field.Equals(field, StringComparison.OrdinalIgnoreCase));
     }
 
     /// <summary>
@@ -239,12 +411,13 @@ public class PayrollSheetReportAppService : GridReportAppServiceBase, IPayrollSh
     /// The COLUMN LISTS are computed from the filtered data set as a whole, never from the current page --
     /// legacy built them once, before the row loop (lines 2683-2727), so a narrow page must not narrow the
     /// sheet.
+    ///
+    /// <paramref name="rows"/> must be in legacy's row order: SrNo is the position in it.
     /// </summary>
     private async Task<PayrollSheetColumnSet> StampDerivedValuesAsync(
         List<PayrollSheetReportRowDto> rows,
         GetPayrollSheetReportInput input,
-        List<DateTime> periods,
-        int skipCount)
+        List<DateTime> periods)
     {
         var useArabicNames = UseArabicNames;
         var columns = await BuildColumnSetAsync(input, periods, useArabicNames);
@@ -264,6 +437,7 @@ public class PayrollSheetReportAppService : GridReportAppServiceBase, IPayrollSh
             .Where(d => employeeIds.Contains(d.SalaryRegister.EmployeeId))
             .Select(d => new
             {
+                d.SalaryRegister.Id,
                 d.SalaryRegister.EmployeeId,
                 d.SalaryRegister.ForPeriod,
                 d.SalaryRegister.InPeriod,
@@ -279,10 +453,10 @@ public class PayrollSheetReportAppService : GridReportAppServiceBase, IPayrollSh
 
         var registerByKey = registers
             .GroupBy(r => (r.EmployeeId, r.ForPeriod))
-            .ToDictionary(g => g.Key, g => g.First());
+            .ToDictionary(g => g.Key, g => g.OrderBy(r => r.Id).First());
 
         // --- org assignments: three different "as of" dates, exactly as legacy read them ---------------
-        var assignments = await _orgAssignmentRepository.GetAll()
+        var assignments = (await _orgAssignmentRepository.GetAll()
             .Where(o => employeeIds.Contains(o.EmployeeId))
             .Select(o => new AssignmentInfo
             {
@@ -303,22 +477,25 @@ public class PayrollSheetReportAppService : GridReportAppServiceBase, IPayrollSh
                     ? string.Empty
                     : (useArabicNames ? o.CostCenter.NameAr : o.CostCenter.NameEn)
             })
-            .ToListAsync();
+            .ToListAsync())
+            .ToLookup(a => a.EmployeeId);
 
         var orgLevelLookup = await _orgLevelNameResolver.BuildLookupAsync(useArabicNames);
 
         // --- basic pay (TotalSalary, Currency and the "Act" columns), legacy lines 2896-2902 ----------
-        var basicPays = await _basicPayRepository.GetAll()
+        var basicPayRows = await _basicPayRepository.GetAll()
             .Where(b => employeeIds.Contains(b.EmployeeId))
             .Select(b => new { b.Id, b.EmployeeId, b.StartDate, b.EndDate, b.Amount })
             .ToListAsync();
 
-        var basicPayIds = basicPays.Select(b => b.Id).ToList();
+        var basicPayIds = basicPayRows.Select(b => b.Id).ToList();
+        var basicPays = basicPayRows.ToLookup(b => b.EmployeeId);
 
         var basicPayDetails = await _basicPayDetailRepository.GetAll()
             .Where(d => basicPayIds.Contains(d.EmployeeBasicPayId))
             .Select(d => new
             {
+                d.Id,
                 d.EmployeeBasicPayId,
                 d.WageTypeId,
                 WageTypeName = useArabicNames
@@ -334,10 +511,10 @@ public class PayrollSheetReportAppService : GridReportAppServiceBase, IPayrollSh
 
         var detailsByBasicPay = basicPayDetails
             .GroupBy(d => d.EmployeeBasicPayId)
-            .ToDictionary(g => g.Key, g => g.OrderBy(d => d.PayrollOrder).ToList());
+            .ToDictionary(g => g.Key, g => g.OrderBy(d => d.PayrollOrder).ThenBy(d => d.Id).ToList());
 
         // --- banks and sponsors, legacy lines 2904-2918 -----------------------------------------------
-        var banks = await _employeeBankRepository.GetAll()
+        var banks = (await _employeeBankRepository.GetAll()
             .Where(b => employeeIds.Contains(b.EmployeeId))
             .Select(b => new
             {
@@ -353,9 +530,10 @@ public class PayrollSheetReportAppService : GridReportAppServiceBase, IPayrollSh
                     ? string.Empty
                     : b.PayerBank.Code + "-" + b.PayerBank.NameEn
             })
-            .ToListAsync();
+            .ToListAsync())
+            .ToLookup(b => b.EmployeeId);
 
-        var sponsors = await _employeeSponsorRepository.GetAll()
+        var sponsors = (await _employeeSponsorRepository.GetAll()
             .Where(s => employeeIds.Contains(s.EmployeeId))
             .Select(s => new
             {
@@ -368,7 +546,8 @@ public class PayrollSheetReportAppService : GridReportAppServiceBase, IPayrollSh
                     : (useArabicNames ? s.Sponsor.NameAr : s.Sponsor.NameEn),
                 MosalId = s.Sponsor == null ? 0L : s.Sponsor.MOSALID
             })
-            .ToListAsync();
+            .ToListAsync())
+            .ToLookup(s => s.EmployeeId);
 
         // --- the per-wage-type cells, legacy lines 2888-2890 / 3330-3340 ------------------------------
         var wageCells = await ApplyFilters(_salaryRegisterDetailRepository.GetAll(), input, periods, input.ResolveEmployeeCodes())
@@ -376,6 +555,7 @@ public class PayrollSheetReportAppService : GridReportAppServiceBase, IPayrollSh
                         && rowPeriods.Contains(d.SalaryRegister.ForPeriod))
             .Select(d => new
             {
+                d.Id,
                 d.SalaryRegister.EmployeeId,
                 d.SalaryRegister.ForPeriod,
                 WageTypeName = useArabicNames
@@ -388,7 +568,7 @@ public class PayrollSheetReportAppService : GridReportAppServiceBase, IPayrollSh
 
         var wageCellsByKey = wageCells
             .GroupBy(c => (c.EmployeeId, c.ForPeriod))
-            .ToDictionary(g => g.Key, g => g.ToList());
+            .ToDictionary(g => g.Key, g => g.OrderBy(c => c.Id).ToList());
 
         var actualBasicPayColumnSet = columns.ActualBasicPayColumns.ToHashSet();
         var earningDeductionColumnSet = columns.EarningDeductionColumns.ToHashSet();
@@ -398,9 +578,8 @@ public class PayrollSheetReportAppService : GridReportAppServiceBase, IPayrollSh
         {
             var row = rows[i];
 
-            // Legacy line 2856: SrNo is the position in the rendered table; with server paging that has
-            // to be the position in the overall result, so the page offset is added back.
-            row.SerialNumber = skipCount + i + 1;
+            // Legacy line 2856: SrNo is the position at which the table was filled.
+            row.SerialNumber = i + 1;
 
             // Legacy line 2862: "MMM-yyyy" upper-cased, in the INVARIANT culture (legacy's ToString had no
             // culture argument but ran under an English UI thread for this column).
@@ -439,8 +618,8 @@ public class PayrollSheetReportAppService : GridReportAppServiceBase, IPayrollSh
             row.OrgLevel7 = levels[6];
 
             // --- bank ---------------------------------------------------------------------------------
-            var bank = banks
-                .Where(b => b.EmployeeId == row.Id && b.StartDate <= row.Period && b.EndDate >= row.Period)
+            var bank = banks[row.Id]
+                .Where(b => b.StartDate <= row.Period && b.EndDate >= row.Period)
                 .OrderBy(b => b.StartDate)
                 .ThenBy(b => b.Id)
                 .FirstOrDefault();
@@ -461,13 +640,12 @@ public class PayrollSheetReportAppService : GridReportAppServiceBase, IPayrollSh
             }
 
             // --- sponsor: the record current at the period, else the one with the LATEST EndDate -------
-            var sponsor = sponsors
-                    .Where(s => s.EmployeeId == row.Id && s.StartDate <= row.Period && s.EndDate >= row.Period)
+            var sponsor = sponsors[row.Id]
+                    .Where(s => s.StartDate <= row.Period && s.EndDate >= row.Period)
                     .OrderBy(s => s.StartDate)
                     .ThenBy(s => s.Id)
                     .FirstOrDefault()
-                ?? sponsors
-                    .Where(s => s.EmployeeId == row.Id)
+                ?? sponsors[row.Id]
                     .OrderByDescending(s => s.EndDate)
                     .ThenBy(s => s.Id)
                     .FirstOrDefault();
@@ -479,8 +657,8 @@ public class PayrollSheetReportAppService : GridReportAppServiceBase, IPayrollSh
             }
 
             // --- basic pay: TotalSalary, Currency and the "Act" cells ---------------------------------
-            var basicPay = basicPays
-                .Where(b => b.EmployeeId == row.Id && b.StartDate <= row.Period && b.EndDate >= row.Period)
+            var basicPay = basicPays[row.Id]
+                .Where(b => b.StartDate <= row.Period && b.EndDate >= row.Period)
                 .OrderBy(b => b.StartDate)
                 .ThenBy(b => b.Id)
                 .FirstOrDefault();
@@ -671,12 +849,12 @@ public class PayrollSheetReportAppService : GridReportAppServiceBase, IPayrollSh
 
     /// <summary>The org assignment covering <paramref name="asOf"/>, oldest first -- legacy's FirstOrDefault.</summary>
     private static AssignmentInfo PickAssignment(
-        List<AssignmentInfo> assignments,
+        ILookup<int, AssignmentInfo> assignments,
         int employeeId,
         DateTime asOf)
     {
-        return assignments
-            .Where(a => a.EmployeeId == employeeId && a.StartDate <= asOf && a.EndDate >= asOf)
+        return assignments[employeeId]
+            .Where(a => a.StartDate <= asOf && a.EndDate >= asOf)
             .OrderBy(a => a.StartDate)
             .ThenBy(a => a.Id)
             .FirstOrDefault();
@@ -758,75 +936,136 @@ public class PayrollSheetReportAppService : GridReportAppServiceBase, IPayrollSh
     }
 
     /// <summary>
-    /// The exported column set, in legacy column order (lines 2795-2847). The wage-type columns use
-    /// <c>FromLiteralHeader</c> because their headers are master data, not localization keys.
+    /// Every column of the sheet, in legacy column order (lines 2795-2847). The wage-type columns carry a
+    /// literal header because their names are master data, not localization keys.
     /// </summary>
-    private static IReadOnlyList<GridReportColumn<PayrollSheetReportRowDto>> GetExportColumns(
-        PayrollSheetColumnSet columnSet)
+    private static List<SheetColumn> GetColumns(PayrollSheetColumnSet columnSet)
     {
-        var columns = new List<GridReportColumn<PayrollSheetReportRowDto>>
+        var columns = new List<SheetColumn>
         {
-            new("SrNo", r => r.SerialNumber),
-            new("Code", r => r.EmployeeCode),
-            new("Employee", r => r.EmployeeName),
-            new("PayrollArea", r => r.PayrollAreaName),
-            new("MonthYear", r => r.MonthYear),
-            new("RunType", r => r.PayrollRunType),
-            new("ReasonType", r => r.PayrollReasonType),
-            new("OffCyclePaymentDate", r => r.OffCyclePaymentDate),
-            new("JobTitle", r => r.JobTitle),
-            new("OrgLevel1", r => r.OrgLevel1),
-            new("OrgLevel2", r => r.OrgLevel2),
-            new("OrgLevel3", r => r.OrgLevel3),
-            new("OrgLevel4", r => r.OrgLevel4),
-            new("OrgLevel5", r => r.OrgLevel5),
-            new("OrgLevel6", r => r.OrgLevel6),
-            new("OrgLevel7", r => r.OrgLevel7),
-            new("WorkLocation", r => r.WorkLocation),
-            new("SalaryVia", r => r.SalaryVia),
-            new("Currency", r => r.Currency),
-            new("MOSALID", r => r.MosalId),
-            new("NameOfSponsor", r => r.NameOfSponsor),
-            new("IBANNumber", r => r.IbanNumber),
-            new("CivilId", r => r.CivilId),
-            new("CostCenterCode", r => r.CostCenterCode),
-            new("CostCenter", r => r.CostCenterName),
-            new("PaymentType", r => r.PaymentType),
-            new("AccountNo", r => r.AccountNo),
-            new("PayerBank", r => r.PayerBank)
+            new("serialNumber", "SrNo", r => r.SerialNumber),
+            new("employeeCode", "Code", r => r.EmployeeCode),
+            new("employeeName", "Employee", r => r.EmployeeName),
+            new("payrollAreaName", "PayrollArea", r => r.PayrollAreaName),
+            new("monthYear", "MonthYear", r => r.MonthYear),
+            new("payrollRunType", "RunType", r => r.PayrollRunType),
+            new("payrollReasonType", "ReasonType", r => r.PayrollReasonType),
+            // A regular run has no off-cycle payment date (it is stored as 01/01/0001): show nothing.
+            new("offCyclePaymentDate", "OffCyclePaymentDate", r => r.OffCyclePaymentDate == default ? null : r.OffCyclePaymentDate),
+            new("jobTitle", "JobTitle", r => r.JobTitle),
+            new("orgLevel1", "OrgLevel1", r => r.OrgLevel1) { OrgLevel = 1 },
+            new("orgLevel2", "OrgLevel2", r => r.OrgLevel2) { OrgLevel = 2 },
+            new("orgLevel3", "OrgLevel3", r => r.OrgLevel3) { OrgLevel = 3 },
+            new("orgLevel4", "OrgLevel4", r => r.OrgLevel4) { OrgLevel = 4 },
+            new("orgLevel5", "OrgLevel5", r => r.OrgLevel5) { OrgLevel = 5 },
+            new("orgLevel6", "OrgLevel6", r => r.OrgLevel6) { OrgLevel = 6 },
+            new("orgLevel7", "OrgLevel7", r => r.OrgLevel7) { OrgLevel = 7 },
+            new("workLocation", "WorkLocation", r => r.WorkLocation),
+            new("salaryVia", "SalaryVia", r => r.SalaryVia),
+            new("currency", "Currency", r => r.Currency),
+            new("mosalId", "MOSALID", r => r.MosalId),
+            new("nameOfSponsor", "NameOfSponsor", r => r.NameOfSponsor),
+            new("ibanNumber", "IBANNumber", r => r.IbanNumber),
+            new("civilId", "CivilId", r => r.CivilId),
+            new("costCenterCode", "CostCenterCode", r => r.CostCenterCode),
+            new("costCenterName", "CostCenter", r => r.CostCenterName),
+            new("paymentType", "PaymentType", r => r.PaymentType),
+            new("accountNo", "AccountNo", r => r.AccountNo),
+            new("payerBank", "PayerBank", r => r.PayerBank)
         };
 
         foreach (var name in columnSet.ActualBasicPayColumns)
         {
-            var key = name;
-            columns.Add(GridReportColumn<PayrollSheetReportRowDto>.FromLiteralHeader(
-                "Act " + key,
-                r => r.ActualBasicPayAmounts.TryGetValue(key, out var value) ? value : 0));
+            columns.Add(SheetColumn.Amount("act::" + name, "Act " + name, r => r.ActualBasicPayAmounts.GetValueOrDefault(name)));
         }
 
-        columns.Add(new GridReportColumn<PayrollSheetReportRowDto>("TotalSalary", r => r.TotalSalary));
-        columns.Add(new GridReportColumn<PayrollSheetReportRowDto>("WorkingDays", r => r.WorkingDays));
+        columns.Add(new SheetColumn("totalSalary", "TotalSalary", r => r.TotalSalary) { IsAmount = true });
+        columns.Add(new SheetColumn("workingDays", "WorkingDays", r => r.WorkingDays) { IsAmount = true });
 
         foreach (var name in columnSet.EarningDeductionColumns)
         {
-            var key = name;
-
             // Legacy line 2841: the " Days" column comes BEFORE the amount column.
-            if (columnSet.LeaveDaysColumns.Contains(key))
+            if (columnSet.LeaveDaysColumns.Contains(name))
             {
-                columns.Add(GridReportColumn<PayrollSheetReportRowDto>.FromLiteralHeader(
-                    key + " Days",
-                    r => r.WageDays.TryGetValue(key, out var days) ? days : 0));
+                columns.Add(SheetColumn.Amount("days::" + name, name + " Days", r => r.WageDays.GetValueOrDefault(name)));
             }
 
-            columns.Add(GridReportColumn<PayrollSheetReportRowDto>.FromLiteralHeader(
-                key,
-                r => r.WageAmounts.TryGetValue(key, out var value) ? value : 0));
+            columns.Add(SheetColumn.Amount("amt::" + name, name, r => r.WageAmounts.GetValueOrDefault(name)));
         }
 
-        columns.Add(new GridReportColumn<PayrollSheetReportRowDto>("Difference", r => r.Difference));
+        columns.Add(new SheetColumn("difference", "Difference", r => r.Difference) { IsAmount = true });
 
         return columns;
+    }
+
+    /// <summary>One column of the sheet: what the filter row, the sorting, the totals and the export read.</summary>
+    private class SheetColumn
+    {
+        public SheetColumn(string field, string localizationKey, Func<PayrollSheetReportRowDto, object> value)
+        {
+            Field = field;
+            LocalizationKey = localizationKey;
+            Value = value;
+        }
+
+        public static SheetColumn Amount(string field, string header, Func<PayrollSheetReportRowDto, double> value)
+        {
+            return new SheetColumn(field, null, r => value(r)) { LiteralHeader = header, IsAmount = true };
+        }
+
+        /// <summary>The name the Angular grid sends for the column, see <see cref="PayrollSheetReportOutput.Totals"/>.</summary>
+        public string Field { get; }
+
+        public string LocalizationKey { get; }
+
+        public string LiteralHeader { get; private init; }
+
+        public Func<PayrollSheetReportRowDto, object> Value { get; }
+
+        /// <summary>Summed in the footer, as legacy did for every double column.</summary>
+        public bool IsAmount { get; init; }
+
+        /// <summary>1..7 on an organization level column, which is captioned with the tenant's own name for it.</summary>
+        public int? OrgLevel { get; init; }
+
+        public GridReportColumn<ExportLine> ToExportColumn(Dictionary<int, string> orgLevelCaptions, string countText)
+        {
+            object Cell(ExportLine line)
+            {
+                if (line.Row != null)
+                {
+                    return Value(line.Row);
+                }
+
+                if (IsAmount)
+                {
+                    return line.Totals[Field];
+                }
+
+                // Legacy's footer showed the number of rows under its first text column, the employee code.
+                return Field == "employeeCode" ? countText : null;
+            }
+
+            var header = OrgLevel == null ? LiteralHeader : orgLevelCaptions[OrgLevel.Value];
+            return header == null
+                ? new GridReportColumn<ExportLine>(LocalizationKey, Cell)
+                : GridReportColumn<ExportLine>.FromLiteralHeader(header, Cell);
+        }
+    }
+
+    /// <summary>One line of the exported file: an employee row, or (no row) the totals line at the end.</summary>
+    private record ExportLine(PayrollSheetReportRowDto Row, Dictionary<string, double> Totals);
+
+    /// <summary>The built sheet, see <see cref="BuildSheetAsync"/>.</summary>
+    private class PayrollSheet
+    {
+        public List<PayrollSheetReportRowDto> Rows { get; init; }
+
+        public List<SheetColumn> Columns { get; init; }
+
+        public PayrollSheetColumnSet ColumnSet { get; init; }
+
+        public Dictionary<string, double> Totals { get; init; }
     }
 
     /// <summary>The three data-driven column lists, produced once and used by both the grid and the export.</summary>

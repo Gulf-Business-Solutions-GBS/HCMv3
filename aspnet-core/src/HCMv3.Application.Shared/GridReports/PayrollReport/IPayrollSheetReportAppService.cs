@@ -14,6 +14,9 @@ namespace HCMv3.GridReports.PayrollReport;
 /// </summary>
 public interface IPayrollSheetReportAppService : IApplicationService
 {
+    /// <summary>The lists and report settings the filter panel is built from.</summary>
+    Task<PayrollSheetFiltersDto> GetPayrollSheetFilters();
+
     Task<PayrollSheetReportOutput> GetPayrollSheetReport(GetPayrollSheetReportInput input);
 
     Task<FileDto> GetPayrollSheetReportToExcel(GetPayrollSheetReportInput input);

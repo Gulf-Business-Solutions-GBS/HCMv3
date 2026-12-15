@@ -63,6 +63,19 @@ namespace HCMv3.Reports.Payroll
         , SUM(CASE WHEN wt.Code IN ('1000') OR wtSrc.Code IN ('1000') THEN srd.Number END) AS BasicPay_Number
         , SUM(CASE WHEN wt.Code IN ('1000') OR wtSrc.Code IN ('1000') THEN srd.Amount END) AS BasicPay_Amount
 
+        -- The same bucket as the cost-centre family reads it. In a register that carries an advance
+        -- payment (adv) the arrears of overtime, 1052, 1003 and 2005 belong to the basic salary instead
+        -- of to their own column, and a deduction among them (arrear of 2005) is taken off.
+        , SUM(CASE WHEN wt.Code = '1000' OR wtSrc.Code = '1000'
+                     OR (adv.SalaryRegisterId IS NOT NULL AND (otAnySrc.WageTypeId IS NOT NULL OR wtSrc.Code IN ('1052','1003','2005')))
+                   THEN srd.Rate END) AS BasicPayCostCentre_Rate
+        , SUM(CASE WHEN wt.Code = '1000' OR wtSrc.Code = '1000'
+                     OR (adv.SalaryRegisterId IS NOT NULL AND (otAnySrc.WageTypeId IS NOT NULL OR wtSrc.Code IN ('1052','1003','2005')))
+                   THEN srd.Number END) AS BasicPayCostCentre_Number
+        , SUM(CASE WHEN wt.Code = '1000' OR wtSrc.Code = '1000'
+                     OR (adv.SalaryRegisterId IS NOT NULL AND (otAnySrc.WageTypeId IS NOT NULL OR wtSrc.Code IN ('1052','1003','2005')))
+                   THEN CASE WHEN wt.BillingType = 1 THEN -srd.Amount ELSE srd.Amount END END) AS BasicPayCostCentre_Amount
+
         -- All allowance = everything else that counts towards basic pay.
         , SUM(CASE WHEN (wt.IncludeInBasicPay    = 1 AND wt.Code    NOT IN ('1000'))
                      OR (wtSrc.IncludeInBasicPay = 1 AND wtSrc.Code NOT IN ('1000')) THEN srd.Rate   END) AS Allowance_Rate
@@ -82,13 +95,18 @@ namespace HCMv3.Reports.Payroll
 
         -- Overtime. Legacy tested 'WageType.OID IN (SELECT DISTINCT WageType FROM OvertimeType)';
         -- HCMv3 models the same link as OvertimeTypes.WageTypeId, so the FK is used directly.
-        -- NOTE the deliberate asymmetry, faithful to legacy: the cost-centre family did NOT allow the
-        -- arrear-source alternative for OT, the summary report DID. Both are represented -- OT_* has
-        -- no wtSrc term, AllOT_/NormalOT_/WeekendOT_/PHOT_ do.
+        -- The cost-centre family counts an overtime arrear here only when the register carries no advance
+        -- payment (otherwise it is in BasicPayCostCentre); rptPayrollSheetByCostCenter and the summary
+        -- report always count it (AllOT_/NormalOT_/WeekendOT_/PHOT_).
         , SUM(CASE WHEN otAny.WageTypeId IS NOT NULL
+                     OR (adv.SalaryRegisterId IS NULL AND otAnySrc.WageTypeId IS NOT NULL)
                    THEN srd.Number END) AS OT_Number
         , SUM(CASE WHEN otAny.WageTypeId IS NOT NULL
+                     OR (adv.SalaryRegisterId IS NULL AND otAnySrc.WageTypeId IS NOT NULL)
                    THEN srd.Amount END) AS OT_Amount
+        , SUM(CASE WHEN otAny.WageTypeId IS NOT NULL
+                     OR otAnySrc.WageTypeId IS NOT NULL
+                   THEN srd.Number END) AS AllOT_Number
         , SUM(CASE WHEN otNormal.WageTypeId IS NOT NULL
                      OR otNormalSrc.WageTypeId IS NOT NULL
                    THEN srd.Number END) AS NormalOT_Number
@@ -104,7 +122,10 @@ namespace HCMv3.Reports.Payroll
         , SUM(CASE WHEN wt.Code IN ('1043') OR wtSrc.Code IN ('1043') THEN srd.Amount END) AS DirectOT_Amount
 
         -- Leave-related pay.
-        , SUM(CASE WHEN wt.Code IN ('1052')                          THEN srd.Amount END) AS ALPayFractional_Amount   -- legacy: no arrear alternative
+        -- 1052 arrears: in the cost-centre family only without an advance payment, see BasicPayCostCentre.
+        , SUM(CASE WHEN wt.Code = '1052' OR (adv.SalaryRegisterId IS NULL AND wtSrc.Code = '1052')
+                   THEN srd.Amount END) AS ALPayFractional_Amount
+        , SUM(CASE WHEN wt.Code = '1052' OR wtSrc.Code = '1052' THEN srd.Amount END) AS AllALPayFractional_Amount
         , SUM(CASE WHEN wt.Code IN ('1020','1005','1069','1070')
                      OR wtSrc.Code IN ('1020','1005','1069','1070')  THEN srd.Amount END) AS MaternityHajj_Amount
         , SUM(CASE WHEN wt.Code IN ('1013') OR wtSrc.Code IN ('1013') THEN srd.Number END) AS SickLeave_Number
@@ -114,9 +135,10 @@ namespace HCMv3.Reports.Payroll
         , SUM(CASE WHEN wt.Code IN ('1003') OR wtSrc.Code IN ('1003') THEN srd.Amount END) AS AnnualPaidLeave_Amount
 
         -- ""Other leave"" genuinely means two different things in the legacy corpus. Both are kept.
-        --   cost-centre family : Code IN ('1003','1061')  (arrear alternative only for '1061')
+        --   cost-centre family : Code IN ('1003','1061')  (arrears of '1061'; arrears of '1003' only without an advance payment)
         --   summary report     : any wage type an AbsenceType points at, except '1003'/'1013'
-        , SUM(CASE WHEN wt.Code IN ('1003','1061') OR wtSrc.Code IN ('1061') THEN srd.Amount END) AS OtherLeaveCostCentre_Amount
+        , SUM(CASE WHEN wt.Code IN ('1003','1061') OR wtSrc.Code = '1061'
+                     OR (adv.SalaryRegisterId IS NULL AND wtSrc.Code = '1003') THEN srd.Amount END) AS OtherLeaveCostCentre_Amount
         , SUM(CASE WHEN (absAny.WageTypeId IS NOT NULL AND wt.Code    NOT IN ('1003','1013'))
                      OR (absAnySrc.WageTypeId IS NOT NULL AND wtSrc.Code NOT IN ('1003','1013'))
                    THEN srd.Amount END) AS OtherLeaveSummary_Amount
@@ -139,6 +161,14 @@ namespace HCMv3.Reports.Payroll
         , SUM(CASE WHEN (wt.IncludeInCalculatedPay    = 1 AND wt.BillingType    = 1 AND wt.Code    NOT IN ('2001','2002','2014','2027','2018','2028'))
                      OR (wtSrc.IncludeInCalculatedPay = 1 AND wtSrc.BillingType = 1 AND wtSrc.Code NOT IN ('2001','2002','2014','2027','2018','2028'))
                    THEN srd.Amount END) AS AllOtherDed_Amount
+        -- The posting-group and budgeting-group copies also leave out arrears of 2005; the cost-centre
+        -- summary copy does too, but it counts 2028 (rent) here as well as under the loan recovery.
+        , SUM(CASE WHEN (wt.IncludeInCalculatedPay    = 1 AND wt.BillingType    = 1 AND wt.Code    NOT IN ('2001','2002','2014','2027','2018','2028'))
+                     OR (wtSrc.IncludeInCalculatedPay = 1 AND wtSrc.BillingType = 1 AND wtSrc.Code NOT IN ('2001','2002','2014','2027','2018','2028','2005'))
+                   THEN srd.Amount END) AS AllOtherDedPostingGroup_Amount
+        , SUM(CASE WHEN (wt.IncludeInCalculatedPay    = 1 AND wt.BillingType    = 1 AND wt.Code    NOT IN ('2001','2002','2014','2027','2018'))
+                     OR (wtSrc.IncludeInCalculatedPay = 1 AND wtSrc.BillingType = 1 AND wtSrc.Code NOT IN ('2001','2002','2014','2027','2018','2005'))
+                   THEN srd.Amount END) AS AllOtherDedSummary_Amount
 
         -- rptPayrollSheet's ""MiscPay"" / ""MiscDed"" -- the *calculated pay* totals. Same NAME as the
         -- cost-centre family's MiscPay above, completely different definition; kept apart on purpose.
@@ -154,6 +184,8 @@ namespace HCMv3.Reports.Payroll
         -- Gross / total earnings. Signed: a deduction line inside the gross bucket subtracts.
         , SUM(CASE WHEN (wt.BillingType = 0 AND wt.DontImpactNetPay = 0 AND wt.Code <> '9000') OR wtSrc.Code IN ('2005')
                    THEN CASE WHEN wt.BillingType = 1 THEN -srd.Amount ELSE srd.Amount END END) AS GrossSalary_Amount
+        , SUM(CASE WHEN wt.BillingType = 0 AND wt.DontImpactNetPay = 0 AND wt.Code <> '9000'
+                   THEN srd.Amount END) AS GrossSalaryPlain_Amount
         , SUM(CASE WHEN (wt.BillingType    = 0 AND wt.DontImpactNetPay    = 0 AND wt.Code <> '9000')
                      OR (wtSrc.BillingType = 0 AND wtSrc.DontImpactNetPay = 0)
                    THEN srd.Amount END) AS TotalEarnings_Amount
@@ -178,6 +210,13 @@ namespace HCMv3.Reports.Payroll
 
         , SUM(CASE WHEN (wt.BillingType = 1 OR wtSrc.BillingType = 1) AND wt.Code NOT IN ('8005')
                    THEN srd.Amount END) AS TotalDeductionCostCentre_Amount
+        -- Posting-group copy: last month's salary deduction (2011) is left out too.
+        , SUM(CASE WHEN (wt.BillingType = 1 OR wtSrc.BillingType = 1) AND wt.Code NOT IN ('8005','2011')
+                   THEN srd.Amount END) AS TotalDeductionPostingGroup_Amount
+        -- rptPayrollSheetByCostCenter: tardiness (2027) is already taken off its basic salary.
+        , SUM(CASE WHEN (wt.BillingType    = 1 AND wt.Code    <> '2027')
+                     OR (wtSrc.BillingType = 1 AND wtSrc.Code <> '2027')
+                   THEN srd.Amount END) AS TotalDeductionByCostCenter_Amount
         , SUM(CASE WHEN (wt.BillingType    = 1 AND wt.DontImpactNetPay    = 0)
                      OR (wtSrc.BillingType = 1 AND wtSrc.DontImpactNetPay = 0)
                    THEN srd.Amount END) AS TotalDeductionSummary_Amount
@@ -195,6 +234,15 @@ namespace HCMv3.Reports.Payroll
             ON wt.Id = srd.WageTypeId AND wt.TenantId = @TenantId AND wt.IsDeleted = 0
     LEFT JOIN WageTypes wtSrc
            ON wtSrc.Id = wt.ArrearSourceWageTypeId AND wtSrc.TenantId = @TenantId AND wtSrc.IsDeleted = 0
+
+    -- Registers that carry an advance payment: deducted (2005) or paid (8005).
+    LEFT JOIN (SELECT DISTINCT srdAdv.SalaryRegisterId
+               FROM SalaryRegisterDetails srdAdv
+               INNER JOIN WageTypes wtAdv
+                       ON wtAdv.Id = srdAdv.WageTypeId AND wtAdv.TenantId = @TenantId AND wtAdv.IsDeleted = 0
+                      AND wtAdv.Code IN ('2005','8005')
+               WHERE srdAdv.TenantId = @TenantId AND srdAdv.IsDeleted = 0) adv
+           ON adv.SalaryRegisterId = srd.SalaryRegisterId
 
     -- MEMBERSHIP SETS. SQL Server rejects a subquery inside an aggregate's argument --
     -- ""Cannot perform an aggregate function on an expression containing an aggregate or a
@@ -304,7 +352,27 @@ namespace HCMv3.Reports.Payroll
         // ""EOMONTH(STR(@PrmYear)+'-'+STR(@PrmMonth)+'-01')"" expression, written as the equivalent
         // EOMONTH(DATEFROMPARTS(...)) because the legacy string form relies on implicit conversion.
         // =============================================================================================
-        private const string EmployeeDimensions = @"
+        private const string EmployeeDimensions = EmployeeOrgDimensions + PeriodEmployeeBank;
+
+        /// <summary>The employee bank record(s) valid at the end of the reporting month.</summary>
+        private const string PeriodEmployeeBank = @"
+LEFT JOIN EmployeeBanks empBank
+       ON empBank.EmployeeId = emp.Id AND empBank.TenantId = @TenantId AND empBank.IsDeleted = 0
+      AND EOMONTH(DATEFROMPARTS(@PrmYear, @PrmMonth, 1)) BETWEEN empBank.StartDate AND empBank.EndDate";
+
+        /// <summary>
+        /// rptPayrollSheetSummary alone reads the employee's LATEST bank record, whatever its dates, as its legacy
+        /// copy did (<c>TOP 1 ... ORDER BY EndDate DESC</c>).
+        /// </summary>
+        private const string LatestEmployeeBank = @"
+OUTER APPLY (
+    SELECT TOP 1 eb.PaymentType
+    FROM EmployeeBanks eb
+    WHERE eb.EmployeeId = emp.Id AND eb.TenantId = @TenantId AND eb.IsDeleted = 0
+    ORDER BY eb.EndDate DESC
+) empBank";
+
+        private const string EmployeeOrgDimensions = @"
 LEFT JOIN EmployeeOrgAssignments eoa
        ON eoa.EmployeeId = emp.Id AND eoa.TenantId = @TenantId AND eoa.IsDeleted = 0
       AND EOMONTH(DATEFROMPARTS(@PrmYear, @PrmMonth, 1)) BETWEEN eoa.StartDate AND eoa.EndDate
@@ -358,10 +426,6 @@ OUTER APPLY (
       AND anct.NameEn = 'Section'
     ORDER BY LEN(anc.Code)
 ) section
-
-LEFT JOIN EmployeeBanks empBank
-       ON empBank.EmployeeId = emp.Id AND empBank.TenantId = @TenantId AND empBank.IsDeleted = 0
-      AND EOMONTH(DATEFROMPARTS(@PrmYear, @PrmMonth, 1)) BETWEEN empBank.StartDate AND empBank.EndDate
 LEFT JOIN EmployeeBasicPays empBasicPay
        ON empBasicPay.EmployeeId = emp.Id AND empBasicPay.TenantId = @TenantId AND empBasicPay.IsDeleted = 0
       AND EOMONTH(DATEFROMPARTS(@PrmYear, @PrmMonth, 1)) BETWEEN empBasicPay.StartDate AND empBasicPay.EndDate";
@@ -379,7 +443,6 @@ LEFT JOIN EmployeeBasicPays empBasicPay
         , jobTitle.NameAr                                   AS JobTitleAr
         , payrollArea.Name                                  AS PayrollArea
         , costCenter.Code                                   AS CostCenterCode
-        , costCenter.Code + '-' + costCenter.NameEn         AS CostCenterEn
         , costCenter.NameAr                                 AS CostCenterAr
         , costCenterGroup.NameEn                            AS CostCenterGroup
         , postingGroup.Code                                 AS PostingGroupCode
@@ -396,8 +459,22 @@ LEFT JOIN EmployeeBasicPays empBasicPay
         , section.DisplayName                               AS SectionsEn
         , CAST(NULL AS VARBINARY(MAX))                      AS Companylogo    -- placeholder, see EmployeeDimensions
         , eoa.OrganizationUnitId                            AS CompanylogoOrgUnitId   -- see EmployeeDimensions
-        , CASE WHEN empBank.PaymentType = 0 OR empBank.PaymentType IS NULL THEN 'BANK' ELSE 'CASH' END AS PaymentType
         , CASE WHEN ISNULL(empBasicPay.PayInterval, 0) = 0 THEN 'MONTHLY' ELSE 'DAILY' END            AS PayInterval";
+
+        /// <summary>
+        /// An employee without a bank record is paid in cash. rptPayrollSheetBySponsor is the one exception, see
+        /// <see cref="PayrollSheetBySponsorQuery"/>.
+        /// </summary>
+        private const string PaymentTypeColumn = @"
+        , CASE WHEN empBank.PaymentType = 0 THEN 'BANK' ELSE 'CASH' END AS PaymentType";
+
+        /// <summary>The cost centre as the cost-centre reports print it: code and name.</summary>
+        private const string CostCenterCodeNameColumn = @"
+        , costCenter.Code + '-' + costCenter.NameEn         AS CostCenterEn";
+
+        /// <summary>The cost centre as rptPayrollSheet prints it in its group header and total: the name only.</summary>
+        private const string CostCenterNameColumn = @"
+        , costCenter.NameEn                                 AS CostCenterEn";
 
         /// <summary>
         /// The legacy employee sort key, preserved verbatim: numeric codes right-aligned zero-padded
@@ -449,37 +526,53 @@ ORDER BY
   AND ((@PrmPayrollRunType = 1 AND B.PayrollRunType = 'OffCycle') OR (@PrmPayrollRunType <> 1 AND 1 = 1))";
 
         /// <summary>
-        /// ""Was this employee on a pay-in-advance leave that swallowed the whole month, and did that
-        /// leave end during it?"" -- drives the HasFullMonthLeave / HasLeaveEnd zeroing in the three
-        /// cost-centre-family detail reports and in rptSalaryByBudgetingGroup.
+        /// "Was this employee on a pay-in-advance leave that swallowed the whole month, and did that
+        /// leave end during it?" -- drives the HasFullMonthLeave / HasLeaveEnd handling. As in legacy only
+        /// the absences of the LAST advance payment made before the month count, and only for a regular
+        /// (or ALL) run.
         /// </summary>
-        private const string LeaveStatus = @"
+        /// <param name="leaveEndPaidOnly">
+        /// The payroll sheets look at paid absence types only for the leave that ended (legacy ticket 4722);
+        /// rptSalaryByBudgetingGroup never got that correction.
+        /// </param>
+        private static string LeaveStatus(bool leaveEndPaidOnly)
+        {
+            var paidOnly = leaveEndPaidOnly
+                ? @"
+          AND {0}.AbsenceTypeId IN (SELECT at2.Id FROM AbsenceTypes at2
+                                    WHERE at2.TenantId = @TenantId AND at2.IsDeleted = 0 AND at2.IsPaid = 1)"
+                : "";
+
+            return @"
     SELECT
           emp2.Id AS EmployeeId
-        , CASE WHEN fullMonth.EmployeeId IS NOT NULL THEN 1 ELSE 0 END AS HasFullMonthLeave
-        , CASE WHEN leaveEnd.EmployeeId  IS NOT NULL THEN 1 ELSE 0 END AS HasLeaveEnd
+        , CASE WHEN @PrmPayrollRunType IN (-1, 0)
+                AND fullMonth.EndDate >= EOMONTH(DATEFROMPARTS(@PrmYear, @PrmMonth, 1))
+               THEN 1 ELSE 0 END AS HasFullMonthLeave
+        , CASE WHEN @PrmPayrollRunType IN (-1, 0)
+                AND leaveEnd.EndDate >= DATEFROMPARTS(@PrmYear, @PrmMonth, 1)
+                AND leaveEnd.EndDate <= EOMONTH(DATEFROMPARTS(@PrmYear, @PrmMonth, 1))
+               THEN 1 ELSE 0 END AS HasLeaveEnd
     FROM Employees emp2
-    OUTER APPLY (
-        SELECT TOP 1 ea.EmployeeId
-        FROM EmployeeAbsences ea
-        WHERE ea.EmployeeId = emp2.Id AND ea.TenantId = @TenantId AND ea.IsDeleted = 0
-          AND ea.LeavePaymentType = 2
-          AND (ea.StartDate <= DATEFROMPARTS(@PrmYear, @PrmMonth, 1)
-               OR ea.PaymentDate <= DATEFROMPARTS(@PrmYear, @PrmMonth, 1))
-          AND ea.EndDate >= EOMONTH(DATEFROMPARTS(@PrmYear, @PrmMonth, 1))
+    OUTER APPLY (" + LastAdvanceLeave("") + @"
     ) fullMonth
-    OUTER APPLY (
-        SELECT TOP 1 ea.EmployeeId
-        FROM EmployeeAbsences ea
-        INNER JOIN AbsenceTypes at2
-                ON at2.Id = ea.AbsenceTypeId AND at2.TenantId = @TenantId AND at2.IsDeleted = 0
-               AND at2.IsPaid = 1
-        WHERE ea.EmployeeId = emp2.Id AND ea.TenantId = @TenantId AND ea.IsDeleted = 0
-          AND ea.LeavePaymentType = 2
-          AND ea.EndDate >= DATEFROMPARTS(@PrmYear, @PrmMonth, 1)
-          AND ea.EndDate <= EOMONTH(DATEFROMPARTS(@PrmYear, @PrmMonth, 1))
+    OUTER APPLY (" + LastAdvanceLeave(paidOnly) + @"
     ) leaveEnd
     WHERE emp2.TenantId = @TenantId AND emp2.IsDeleted = 0";
+        }
+
+        /// <summary>The last day of the pay-in-advance absences of the last advance payment made before the month.</summary>
+        private static string LastAdvanceLeave(string absenceTypeFilter) => @"
+        SELECT MAX(ea.EndDate) AS EndDate
+        FROM EmployeeAbsences ea
+        WHERE ea.EmployeeId = emp2.Id AND ea.TenantId = @TenantId AND ea.IsDeleted = 0
+          AND ea.LeavePaymentType = 2" + absenceTypeFilter.Replace("{0}", "ea") + @"
+          AND ea.PaymentDate = (
+                SELECT MAX(eaLast.PaymentDate)
+                FROM EmployeeAbsences eaLast
+                WHERE eaLast.EmployeeId = emp2.Id AND eaLast.TenantId = @TenantId AND eaLast.IsDeleted = 0
+                  AND eaLast.LeavePaymentType = 2
+                  AND eaLast.PaymentDate < DATEFROMPARTS(@PrmYear, @PrmMonth, 1)" + absenceTypeFilter.Replace("{0}", "eaLast") + ")";
 
         // =============================================================================================
         // REPORT QUERIES
@@ -497,7 +590,7 @@ SELECT B.*
 FROM (
     SELECT
           sr.ForPeriod
-        , sr.PayrollRunType" + DimensionColumns + @"
+        , sr.PayrollRunType" + DimensionColumns + PaymentTypeColumn + CostCenterNameColumn + @"
         , ISNULL(b.BasicPay_Rate, 0)                                        AS BasicSalary_Rate
         , ISNULL(b.Allowance_Rate, 0)                                       AS Allowance_Rate
         , ISNULL(b.BasicPay_Rate, 0) + ISNULL(b.Allowance_Rate, 0)          AS TotalSalary_Rate
@@ -544,12 +637,12 @@ WHERE 1 = 1
 SELECT
       ROW_NUMBER() OVER (ORDER BY B.Code) AS SrNo
     , B.*
-    , CONVERT(DECIMAL(18, 3), B.TotalEarnings - (B.BasicSalary + B.AnnualLeavePay + B.SickLeavePay + B.OTAmount))       AS OtherEarnings
-    , CONVERT(DECIMAL(18, 3), B.TotalDeduction - (B.ResiDed + B.WaningLetterDed + B.PIFSSDed + B.RentDed))              AS OtherDeduction
+    , CONVERT(DECIMAL(10, 3), B.TotalEarnings - (B.BasicSalary + B.AnnualLeavePay + B.SickLeavePay + B.OTAmount))       AS OtherEarnings
+    , CONVERT(DECIMAL(10, 3), B.TotalDeduction - (B.ResiDed + B.WaningLetterDed + B.PIFSSDed + B.RentDed))              AS OtherDeduction
 FROM (
     SELECT
           sr.ForPeriod
-        , sr.PayrollRunType" + DimensionColumns + @"
+        , sr.PayrollRunType" + DimensionColumns + PaymentTypeColumn + CostCenterCodeNameColumn + @"
         , ISNULL(b.BasicPay_Rate, 0)                                        AS BasicSalary_Rate
         , ISNULL(b.Allowance_Rate, 0)                                       AS Allowance_Rate
         , ISNULL(b.BasicPay_Rate, 0) + ISNULL(b.Allowance_Rate, 0)          AS TotalSalary_Rate
@@ -573,7 +666,7 @@ FROM (
         , ISNULL(b.NetPayCarrier_Amount, 0)                                 AS NetPay
     FROM SalaryRegisters sr
     INNER JOIN Employees emp
-            ON emp.Id = sr.EmployeeId AND emp.TenantId = @TenantId AND emp.IsDeleted = 0" + EmployeeDimensions + @"
+            ON emp.Id = sr.EmployeeId AND emp.TenantId = @TenantId AND emp.IsDeleted = 0" + EmployeeOrgDimensions + LatestEmployeeBank + @"
     LEFT JOIN (" + Buckets + @"
     ) b ON b.SalaryRegisterId = sr.Id
     WHERE sr.TenantId = @TenantId
@@ -581,7 +674,8 @@ FROM (
       AND sr.InPeriod = sr.ForPeriod
       AND DATEPART(Month, sr.ForPeriod) = @PrmMonth
       AND DATEPART(Year,  sr.ForPeriod) = @PrmYear
-      AND sr.PayrollRunType = @PrmPayrollRunType
+      AND ((@PrmPayrollRunType IS NOT NULL AND sr.PayrollRunType = @PrmPayrollRunType)
+           OR (@PrmPayrollRunType IS NULL AND 1 = 1))
 ) B
 WHERE ((ISNULL(@PrmPayrollArea, '') <> '' AND B.PayrollArea  = @PrmPayrollArea) OR (ISNULL(@PrmPayrollArea, '') = '' AND 1 = 1))
   AND ((ISNULL(@PrmDepartment,  '') <> '' AND B.DepartmentEn = @PrmDepartment)  OR (ISNULL(@PrmDepartment,  '') = '' AND 1 = 1))
@@ -596,23 +690,59 @@ WHERE ((ISNULL(@PrmPayrollArea, '') <> '' AND B.PayrollArea  = @PrmPayrollArea) 
         // They differ only in the grouping dimension they filter on and the columns the layout prints.
         // ---------------------------------------------------------------------------------------------
 
-        /// <summary>The inner per-employee projection shared by the four cost-centre-family reports.</summary>
-        private const string CostCentreFamilyBody = @"
-    SELECT
+        /// <summary>
+        /// Net pay of the cost-centre reports: the sum of the paid and deducted lines, unless the Net Pay line
+        /// (9000) that payroll wrote differs from it -- then that line.
+        /// </summary>
+        private const string ReconciledNetPay = @"CASE WHEN ISNULL(b.NetPayCarrier_Amount, 0) <> CONVERT(DECIMAL(10, 3), ISNULL(b.NetPaySigned_Amount, 0))
+               THEN ISNULL(b.NetPayCarrier_Amount, 0) ELSE ISNULL(b.NetPaySigned_Amount, 0) END";
+
+        /// <summary>
+        /// The register of the month (End Of Service excluded) and its buckets, joined to every employee.
+        /// </summary>
+        private const string CostCentreRegisterJoin = @"
+    LEFT JOIN SalaryRegisters sr
+           ON sr.EmployeeId = emp.Id AND sr.TenantId = @TenantId AND sr.IsDeleted = 0
+          AND sr.InPeriod = sr.ForPeriod
+          AND DATEPART(Month, sr.ForPeriod) = @PrmMonth
+          AND DATEPART(Year,  sr.ForPeriod) = @PrmYear
+          AND (@PrmPayrollRunType = -1 OR sr.PayrollRunType = @PrmPayrollRunType)
+          AND (sr.PayrollReasonTypeId IS NULL
+               OR sr.PayrollReasonTypeId NOT IN (SELECT prt.Id FROM PayrollReasonTypes prt
+                                                 WHERE prt.TenantId = @TenantId AND prt.IsDeleted = 0
+                                                   AND prt.NameEn = 'End Of Service'))
+    LEFT JOIN (" + Buckets + @"
+    ) b ON b.SalaryRegisterId = sr.Id
+    LEFT JOIN (" + TardinessHours + @"
+    ) th ON th.EmployeeId = emp.Id";
+
+        /// <summary>
+        /// The inner per-employee projection of the posting-group, cost-centre-summary and budgeting-group
+        /// reports. The parameters are the places where the three legacy copies genuinely differ.
+        /// rptPayrollSheetByCostCenter has its own body, <see cref="ByCostCenterBody"/>.
+        /// </summary>
+        private static string CostCentreFamilyBody(
+            string allOtherDedColumn,
+            string totalDeductionColumn,
+            string netPayExpression = ReconciledNetPay,
+            bool deathLeaveInBasic = true,
+            bool leaveEndPaidOnly = true) => @"
+    SELECT DISTINCT
           RANK() OVER (PARTITION BY emp.Code ORDER BY sr.PayrollRunType DESC)  AS RankOrder
         , emp.Id                                                               AS EmployeeId
         , ISNULL(sr.ForPeriod, EOMONTH(DATEFROMPARTS(@PrmYear, @PrmMonth, 1))) AS ForPeriod
         , CASE WHEN sr.PayrollRunType = 1 THEN 'OffCycle' ELSE 'Regular' END   AS PayrollRunType
         , ls.HasFullMonthLeave
-        , ls.HasLeaveEnd" + DimensionColumns + @"
-        , ISNULL(b.BasicPay_Rate, 0)                                           AS BasicSalary_Rate
+        , ls.HasLeaveEnd" + DimensionColumns + PaymentTypeColumn + CostCenterCodeNameColumn + @"
+        , ISNULL(b.BasicPayCostCentre_Rate, 0)                                 AS BasicSalary_Rate
         , CASE WHEN sr.PayrollRunType = 0 THEN ISNULL(b.PresentDays_Number, 0)
-               ELSE ISNULL(b.BasicPay_Number, 0) END                           AS WorkingDays
-        , ISNULL(th.LateHours, 0)                                              AS LateHours
+               ELSE ISNULL(b.BasicPayCostCentre_Number, 0) END                 AS WorkingDays
+        , CASE WHEN sr.Id IS NULL THEN 0 ELSE ISNULL(th.LateHours, 0) END      AS LateHours
         , ISNULL(b.OT_Number, 0)                                               AS OTHours
-        , ISNULL(b.BasicPay_Amount, 0)
+        , ISNULL(b.BasicPayCostCentre_Amount, 0)
             + ISNULL(b.BasicAdjust_Amount, 0)
-            + ISNULL(b.SickLeave_Amount, 0)
+            + ISNULL(b.SickLeave_Amount, 0)" + (deathLeaveInBasic ? @"
+            + ISNULL(b.DeathLeave_Amount, 0)" : "") + @"
             + ISNULL(b.MiscPay1017_Amount, 0)                                  AS BasicSalary
         , ISNULL(b.HousingAllowance_Amount, 0)                                 AS HousingAllowance
         , ISNULL(b.TransportAllowance_Amount, 0)                               AS TransportAllowance
@@ -636,30 +766,60 @@ WHERE ((ISNULL(@PrmPayrollArea, '') <> '' AND B.PayrollArea  = @PrmPayrollArea) 
         , ISNULL(b.LastSalaryDed_Amount, 0)                                    AS LastSalaryDed
         , ISNULL(b.MobileChargesDed_Amount, 0)                                 AS MobileChargesDed
         , ISNULL(b.AdvancePaymentDed_Amount, 0)                                AS AdvancePaymentDed
-        , ISNULL(b.AllOtherDed_Amount, 0)
+        , ISNULL(b." + allOtherDedColumn + @", 0)
             - (CASE WHEN ls.HasLeaveEnd = 1 THEN ISNULL(b.AdvancePaymentDed_Amount, 0) ELSE 0 END) AS AllOtherDed
-        , ISNULL(b.TotalDeductionCostCentre_Amount, 0)
+        , ISNULL(b." + totalDeductionColumn + @", 0)
             - (CASE WHEN ls.HasLeaveEnd = 1 THEN ISNULL(b.AdvancePaymentDed_Amount, 0) ELSE 0 END) AS TotalDeduction
-        , ISNULL(b.NetPaySigned_Amount, 0)                                     AS NetPay
+        , " + netPayExpression + @" AS NetPay
         , 1                                                                    AS Number
-    FROM Employees emp
-    LEFT JOIN SalaryRegisters sr
-           ON sr.EmployeeId = emp.Id AND sr.TenantId = @TenantId AND sr.IsDeleted = 0
-          AND sr.InPeriod = sr.ForPeriod
-          AND DATEPART(Month, sr.ForPeriod) = @PrmMonth
-          AND DATEPART(Year,  sr.ForPeriod) = @PrmYear
-          AND (sr.PayrollReasonTypeId IS NULL
-               OR sr.PayrollReasonTypeId NOT IN (SELECT prt.Id FROM PayrollReasonTypes prt
-                                                 WHERE prt.TenantId = @TenantId AND prt.IsDeleted = 0
-                                                   AND prt.NameEn = 'End Of Service'))
-    LEFT JOIN (" + Buckets + @"
-    ) b ON b.SalaryRegisterId = sr.Id
-    LEFT JOIN (" + TardinessHours + @"
-    ) th ON th.EmployeeId = emp.Id
-    LEFT JOIN (" + LeaveStatus + @"
+    FROM Employees emp" + CostCentreRegisterJoin + @"
+    LEFT JOIN (" + LeaveStatus(leaveEndPaidOnly) + @"
     ) ls ON ls.EmployeeId = emp.Id" + EmployeeDimensions + @"
     WHERE emp.TenantId = @TenantId
       AND emp.IsDeleted = 0" + InServiceFilter;
+
+        /// <summary>
+        /// rptPayrollSheetByCostCenter's own per-employee projection. It is the older of the two legacy bodies:
+        /// tardiness is taken off the basic salary (and left out of the total deduction), arrears always stay in
+        /// their own column, a pay-in-advance leave changes nothing, and only active employees are listed.
+        /// </summary>
+        private const string ByCostCenterBody = @"
+    SELECT DISTINCT
+          emp.Id                                                               AS EmployeeId
+        , ISNULL(sr.ForPeriod, EOMONTH(DATEFROMPARTS(@PrmYear, @PrmMonth, 1))) AS ForPeriod
+        , CASE WHEN sr.PayrollRunType = 1 THEN 'OffCycle' ELSE 'Regular' END   AS PayrollRunType" + DimensionColumns + PaymentTypeColumn + CostCenterCodeNameColumn + @"
+        , ISNULL(b.BasicPay_Rate, 0)                                           AS BasicSalary_Rate
+        , CASE WHEN sr.PayrollRunType = 0 THEN ISNULL(b.PresentDays_Number, 0)
+               ELSE ISNULL(b.BasicPay_Number, 0) END                           AS WorkingDays
+        , CASE WHEN sr.Id IS NULL THEN 0 ELSE ISNULL(th.LateHours, 0) END      AS LateHours
+        , ISNULL(b.AllOT_Number, 0)                                            AS OTHours
+        , ISNULL(b.BasicPay_Amount, 0)
+            + ISNULL(b.BasicAdjust_Amount, 0)
+            + ISNULL(b.SickLeave_Amount, 0)
+            - ISNULL(b.TardinessDed_Amount, 0)                                 AS BasicSalary
+        , ISNULL(b.HousingAllowance_Amount, 0)                                 AS HousingAllowance
+        , ISNULL(b.TransportAllowance_Amount, 0)                               AS TransportAllowance
+        , ISNULL(b.InchargeAllowance_Amount, 0)                                AS InchargeAllowance
+        , ISNULL(b.OtherAllowance_Amount, 0)                                   AS OtherAllowance
+        , ISNULL(b.AllOT_Amount, 0) + ISNULL(b.DirectOT_Amount, 0)             AS OTPay
+        , ISNULL(b.AnnualPaidLeave_Amount, 0)
+            + ISNULL(b.AllALPayFractional_Amount, 0)                           AS OtherLeavePay
+        , ISNULL(b.BonusPay_Amount, 0)                                         AS BonusPay
+        , ISNULL(b.MaternityHajj_Amount, 0)                                    AS Maternity_HajjLeavePay
+        , ISNULL(b.AllOtherPay_Amount, 0)                                      AS AllOtherPay
+        , ISNULL(b.GrossSalaryPlain_Amount, 0)                                 AS GrossSalary
+        , ISNULL(b.LoanRecoveryDed_Amount, 0)                                  AS LoanRecoveryDed
+        , ISNULL(b.SocialSecurityDed_Amount, 0)                                AS SocialSecurityDed
+        , ISNULL(b.LastSalaryDed_Amount, 0)                                    AS LastSalaryDed
+        , ISNULL(b.MobileChargesDed_Amount, 0)                                 AS MobileChargesDed
+        , ISNULL(b.AllOtherDed_Amount, 0)                                      AS AllOtherDed
+        , ISNULL(b.TotalDeductionByCostCenter_Amount, 0)                       AS TotalDeduction
+        , " + ReconciledNetPay + @" AS NetPay
+        , 1                                                                    AS Number
+    FROM Employees emp" + CostCentreRegisterJoin + EmployeeDimensions + @"
+    WHERE emp.TenantId = @TenantId
+      AND emp.IsDeleted = 0
+      AND emp.Status = 1";
 
         /// <summary>
         /// The ""a full month of advance leave means nothing is payable this month"" zeroing that the
@@ -745,27 +905,24 @@ WHERE ((ISNULL(@PrmPayrollArea, '') <> '' AND B.PayrollArea  = @PrmPayrollArea) 
 
         /// <summary>rptPayrollSheetByCostCenter :: PayrollSheetQuery. Detail sheet grouped by cost centre.</summary>
         public const string PayrollSheetByCostCenterQuery = @"-- rptPayrollSheetByCostCenter :: PayrollSheetQuery (master)
--- HCMv3 rewrite; shared body: PayrollSheetSql.CostCentreFamilyBody.
---
--- LEGACY DIVERGENCE MADE CONSISTENT: this report alone did NOT apply the HasFullMonthLeave zeroing
--- or the RunTypeSelection block (its copy had them commented out), while its three siblings did.
--- Both are applied here so the four agree -- see PORTING-NOTES-PayrollSheets.md, ""Layout deviations"".
-SELECT" + CostCentreFamilyHeaderColumns + FullMonthLeaveZeroing + GrossSalaryColumn + @"
-FROM (" + CostCentreFamilyBody + @"
+-- HCMv3 rewrite; body: PayrollSheetSql.ByCostCenterBody. As in legacy, an ALL run lists the regular and the
+-- off-cycle register of an employee on separate lines (RunTypeSelection was commented out in this copy).
+SELECT B.*
+FROM (" + ByCostCenterBody + @"
 ) B
 WHERE ((ISNULL(@PrmCompany, '')        <> '' AND B.CompanyEn       = @PrmCompany)        OR (ISNULL(@PrmCompany, '')        = '' AND 1 = 1))
   AND ((ISNULL(@PrmCostCenterGroup,'') <> '' AND B.CostCenterGroup = @PrmCostCenterGroup) OR (ISNULL(@PrmCostCenterGroup,'') = '' AND 1 = 1))
-  AND ((ISNULL(@PrmCostCenter, '')     <> '' AND B.CostCenterEn    = @PrmCostCenter)     OR (ISNULL(@PrmCostCenter, '')     = '' AND 1 = 1))" + RunTypeSelection + CodeSortOrder;
+  AND ((ISNULL(@PrmCostCenter, '')     <> '' AND B.CostCenterEn    = @PrmCostCenter)     OR (ISNULL(@PrmCostCenter, '')     = '' AND 1 = 1))" + CodeSortOrder;
 
         /// <summary>rptPayrollSheetByCostCenterPostingGroup :: PayrollSheetQuery. Cost centre within posting group.</summary>
-        public const string PayrollSheetByCostCenterPostingGroupQuery = @"-- rptPayrollSheetByCostCenterPostingGroup :: PayrollSheetQuery (master)
+        public static readonly string PayrollSheetByCostCenterPostingGroupQuery = @"-- rptPayrollSheetByCostCenterPostingGroup :: PayrollSheetQuery (master)
 -- HCMv3 rewrite; shared body: PayrollSheetSql.CostCentreFamilyBody.
 --
 -- PORT DEVIATION: the legacy SQL was wrapped in ""IF (ISNULL(@PrmCompany,'') != '') BEGIN ... END"".
 -- DevExpress CustomSqlQuery rejects anything that is not purely SELECT, so the guard is expressed as
 -- an ordinary predicate below. Semantics identical: no company selected returns no rows.
 SELECT" + CostCentreFamilyHeaderColumns + FullMonthLeaveZeroing + GrossSalaryColumn + @"
-FROM (" + CostCentreFamilyBody + @"
+FROM (" + CostCentreFamilyBody("AllOtherDedPostingGroup_Amount", "TotalDeductionPostingGroup_Amount") + @"
 ) B
 WHERE ISNULL(@PrmCompany, '') <> ''
   AND B.CompanyEn = @PrmCompany
@@ -773,10 +930,10 @@ WHERE ISNULL(@PrmCompany, '') <> ''
   AND ((ISNULL(@PrmCostCenter, '')     <> '' AND B.CostCenterEn    = @PrmCostCenter)     OR (ISNULL(@PrmCostCenter, '')     = '' AND 1 = 1))" + RunTypeSelection + CodeSortOrder;
 
         /// <summary>rptPayrollSheetByCostCenterSummary :: PayrollSheetQuery. Cost-centre roll-up sheet.</summary>
-        public const string PayrollSheetByCostCenterSummaryQuery = @"-- rptPayrollSheetByCostCenterSummary :: PayrollSheetQuery (master)
+        public static readonly string PayrollSheetByCostCenterSummaryQuery = @"-- rptPayrollSheetByCostCenterSummary :: PayrollSheetQuery (master)
 -- HCMv3 rewrite; shared body: PayrollSheetSql.CostCentreFamilyBody.
 SELECT" + CostCentreFamilyHeaderColumns + FullMonthLeaveZeroing + GrossSalaryColumn + @"
-FROM (" + CostCentreFamilyBody + @"
+FROM (" + CostCentreFamilyBody("AllOtherDedSummary_Amount", "TotalDeductionCostCentre_Amount") + @"
 ) B
 WHERE ((ISNULL(@PrmCostCenter, '') <> '' AND B.CostCenterEn = @PrmCostCenter) OR (ISNULL(@PrmCostCenter, '') = '' AND 1 = 1))
   AND ((ISNULL(@PrmCompany, '')    <> '' AND B.CompanyEn    = @PrmCompany)    OR (ISNULL(@PrmCompany, '')    = '' AND 1 = 1))" + RunTypeSelection + CodeSortOrder;
@@ -785,7 +942,7 @@ WHERE ((ISNULL(@PrmCostCenter, '') <> '' AND B.CostCenterEn = @PrmCostCenter) OR
         /// rptSalaryByBudgetingGroup :: LeaveAccrualQuery. Workmen-compensation category sheet,
         /// grouped by budgeting group.
         /// </summary>
-        public const string SalaryByBudgetingGroupQuery = @"-- rptSalaryByBudgetingGroup :: LeaveAccrualQuery (master)
+        public static readonly string SalaryByBudgetingGroupQuery = @"-- rptSalaryByBudgetingGroup :: LeaveAccrualQuery (master)
 -- HCMv3 rewrite; shared body: PayrollSheetSql.CostCentreFamilyBody.
 --
 -- PORT DEVIATION: as with the posting-group report, the legacy ""IF ... BEGIN ... END"" wrapper is
@@ -794,7 +951,9 @@ WHERE ((ISNULL(@PrmCostCenter, '') <> '' AND B.CostCenterEn = @PrmCostCenter) OR
 -- DEFECT CARRIED OVER: GrossSalary is printed NET OF BasicSalary (""GrossSalary - BasicSalary"").
 -- That is what the legacy report did and what its totals were reconciled against; it is preserved.
 SELECT" + CostCentreFamilyHeaderColumns + FullMonthLeaveZeroing + GrossSalaryLessBasicColumn + @"
-FROM (" + CostCentreFamilyBody + @"
+FROM (" + CostCentreFamilyBody(
+        "AllOtherDedPostingGroup_Amount", "TotalDeductionCostCentre_Amount",
+        netPayExpression: "ISNULL(b.NetPayCarrier_Amount, 0)", deathLeaveInBasic: false, leaveEndPaidOnly: false) + @"
 ) B
 WHERE ISNULL(@PrmCompany, '') <> ''
   AND B.CompanyEn = @PrmCompany
@@ -833,7 +992,9 @@ FROM (
     SELECT
           sr.ForPeriod
         , sponsor.NameEn                                                    AS Sponsor
-        , N'ملف رقم / File Number :' + CONVERT(VARCHAR(100), sponsor.MOSALID) AS FileNumber" + DimensionColumns + @"
+        , N'ملف رقم / File Number :' + CONVERT(VARCHAR(100), sponsor.MOSALID) AS FileNumber" + DimensionColumns + CostCenterCodeNameColumn + @"
+        -- this copy alone counts an employee without a bank record as paid by bank
+        , CASE WHEN ISNULL(empBank.PaymentType, 0) = 0 THEN 'BANK' ELSE 'CASH' END AS PaymentType
         , ISNULL(srdNet.Amount, 0)                                          AS NetPay
     FROM SalaryRegisters sr
     INNER JOIN Employees emp
@@ -957,6 +1118,22 @@ FROM CostCenters cc
 WHERE cc.TenantId = @TenantId
   AND cc.IsDeleted = 0
 ORDER BY cc.Code + '-' + cc.NameEn;";
+
+        /// <summary>
+        /// rptPayrollSheet's dsCostCenter: that report prints and filters on the cost-centre NAME only
+        /// (<see cref="CostCenterNameColumn"/>), so its list offers the name only.
+        /// </summary>
+        public const string CostCenterNameLookup = @"-- rptPayrollSheet :: dsCostCenter (parameter look-up list)
+SELECT
+      cc.Id     AS Id
+    , cc.NameEn AS NameEn
+    , cc.NameEn AS CostCenterEn
+    , cc.NameAr AS NameAr
+    , cc.NameAr AS CostCenterAr
+FROM CostCenters cc
+WHERE cc.TenantId = @TenantId
+  AND cc.IsDeleted = 0
+ORDER BY cc.NameEn;";
 
         /// <summary>dsCostCenterGroup.</summary>
         public const string CostCenterGroupLookup = @"-- Payroll sheets :: dsCostCenterGroup (parameter look-up list)

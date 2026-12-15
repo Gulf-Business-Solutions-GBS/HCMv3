@@ -4,8 +4,8 @@
     <div [class]="containerClass">
         <div class="card card-custom">
             <div class="card-body">
-                <!-- Legacy panel is Month/Year + To Month/Year + Run Type + employee code: no date range,
-                     no employee status. -->
+                <!-- Legacy panel: Payroll Area, Run Type, Reason Type, Month/Year, To Month/Year and employee
+                     code; no date range, no employee status. -->
                 <grid-report-filter
                     [(employeeCode)]="employeeCode"
                     [showDateRange]="false"
@@ -38,28 +38,45 @@
                             (keydown.enter)="reloadPage()" />
                     </div>
 
-                    <div class="col-md-1">
-                        <label class="form-label">{{ 'ToMonth' | localize }}</label>
-                        <input
-                            type="number"
-                            class="form-control"
-                            name="payrollSheetToMonth"
-                            min="1"
-                            max="12"
-                            [ngModel]="toMonth()"
-                            (ngModelChange)="toMonth.set($event)"
-                            (keydown.enter)="reloadPage()" />
-                    </div>
+                    @if (showPeriod()) {
+                        <div class="col-md-1">
+                            <label class="form-label">{{ 'ToMonth' | localize }}</label>
+                            <input
+                                type="number"
+                                class="form-control"
+                                name="payrollSheetToMonth"
+                                min="1"
+                                max="12"
+                                [ngModel]="toMonth()"
+                                (ngModelChange)="toMonth.set($event)"
+                                (keydown.enter)="reloadPage()" />
+                        </div>
 
-                    <div class="col-md-1">
-                        <label class="form-label">{{ 'ToYear' | localize }}</label>
-                        <input
-                            type="number"
-                            class="form-control"
-                            name="payrollSheetToYear"
-                            [ngModel]="toYear()"
-                            (ngModelChange)="toYear.set($event)"
-                            (keydown.enter)="reloadPage()" />
+                        <div class="col-md-1">
+                            <label class="form-label">{{ 'ToYear' | localize }}</label>
+                            <input
+                                type="number"
+                                class="form-control"
+                                name="payrollSheetToYear"
+                                [ngModel]="toYear()"
+                                (ngModelChange)="toYear.set($event)"
+                                (keydown.enter)="reloadPage()" />
+                        </div>
+                    }
+
+                    <div class="col-md-2">
+                        <label class="form-label">{{ 'PayrollArea' | localize }}</label>
+                        <p-select
+                            [options]="payrollAreaOptions()"
+                            [ngModel]="payrollAreaId()"
+                            (ngModelChange)="payrollAreaId.set($event ?? undefined)"
+                            name="payrollSheetPayrollArea"
+                            optionLabel="name"
+                            optionValue="value"
+                            [filter]="true"
+                            [showClear]="true"
+                            [placeholder]="'All' | localize"
+                            styleClass="w-100" />
                     </div>
 
                     <div class="col-md-2">
@@ -67,15 +84,44 @@
                         <p-select
                             [options]="runTypeOptions"
                             [ngModel]="payrollRunType()"
-                            (ngModelChange)="payrollRunType.set($event)"
+                            (ngModelChange)="payrollRunType.set($event ?? undefined)"
                             name="payrollSheetRunType"
                             optionLabel="label"
                             optionValue="value"
                             [showClear]="true"
-                            [placeholder]="'RunType' | localize"
+                            [placeholder]="'All' | localize"
+                            styleClass="w-100" />
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="form-label">{{ 'ReasonType' | localize }}</label>
+                        <p-select
+                            [options]="reasonTypeOptions()"
+                            [ngModel]="payrollReasonTypeId()"
+                            (ngModelChange)="payrollReasonTypeId.set($event ?? undefined)"
+                            name="payrollSheetReasonType"
+                            optionLabel="name"
+                            optionValue="value"
+                            [showClear]="true"
+                            [placeholder]="'All' | localize"
                             styleClass="w-100" />
                     </div>
                 </grid-report-filter>
+
+                <div class="d-flex justify-content-end mb-3">
+                    <p-multiselect
+                        [options]="columnOptions()"
+                        [ngModel]="visibleFields()"
+                        (ngModelChange)="setVisibleFields($event)"
+                        name="payrollSheetColumns"
+                        optionLabel="label"
+                        optionValue="value"
+                        [maxSelectedLabels]="0"
+                        [selectedItemsLabel]="('Columns' | localize) + ' ({0})'"
+                        [placeholder]="'Columns' | localize"
+                        appendTo="body"
+                        styleClass="payroll-sheet-columns" />
+                </div>
 
                 <div class="row align-items-center">
                     <!--<Primeng-TurboTable-Start>-->
@@ -97,12 +143,40 @@
                                     <!-- Fixed columns plus one per wage type present in the period; the
                                          list comes from the server so grid and xlsx cannot drift apart. -->
                                     @for (column of displayColumns(); track column.field) {
-                                        <th style="min-width: 180px">
+                                        <th
+                                            class="payroll-sheet-cell"
+                                            [class.pin-serial]="column.field === 'serialNumber'"
+                                            [class.pin-code]="column.field === 'employeeCode'"
+                                            [class.total-salary]="column.field === 'totalSalary'"
+                                            [class.net-pay]="column.field === 'amt::Net Pay'"
+                                            [class.text-end]="column.amount"
+                                            [class.text-center]="column.date"
+                                            [pSortableColumn]="column.field">
                                             @if (column.localize) {
                                                 {{ column.header | localize }}
                                             } @else {
                                                 {{ column.header }}
                                             }
+                                            <p-sortIcon [field]="column.field" />
+                                        </th>
+                                    }
+                                </tr>
+                                <tr>
+                                    @for (column of displayColumns(); track column.field) {
+                                        <th
+                                            class="payroll-sheet-cell py-1"
+                                            [class.pin-serial]="column.field === 'serialNumber'"
+                                            [class.pin-code]="column.field === 'employeeCode'">
+                                            <input
+                                                type="text"
+                                                class="form-control form-control-sm"
+                                                [attr.aria-label]="
+                                                    ('Filter' | localize) +
+                                                    ' ' +
+                                                    (column.localize ? (column.header | localize) : column.header)
+                                                "
+                                                [value]="columnFilters()[column.field] ?? ''"
+                                                (change)="setColumnFilter(column.field, $any($event.target).value)" />
                                         </th>
                                     }
                                 </tr>
@@ -110,13 +184,47 @@
                             <ng-template #body let-record="$implicit">
                                 <tr>
                                     @for (column of displayColumns(); track column.field) {
-                                        <td style="min-width: 180px">
-                                            <span pTooltip="{{ record[column.field] }}" class="hide-overflown">
-                                                {{ record[column.field] }}
-                                            </span>
+                                        <td
+                                            class="payroll-sheet-cell"
+                                            [class.pin-serial]="column.field === 'serialNumber'"
+                                            [class.pin-code]="column.field === 'employeeCode'"
+                                            [class.total-salary]="column.field === 'totalSalary'"
+                                            [class.net-pay]="column.field === 'amt::Net Pay'"
+                                            [class.text-end]="column.amount"
+                                            [class.text-center]="column.date">
+                                            @if (column.amount) {
+                                                {{ record[column.field] | number: amountFormat() }}
+                                            } @else if (column.date) {
+                                                {{ record[column.field] | luxonFormat: 'dd/MM/yyyy' }}
+                                            } @else {
+                                                <span pTooltip="{{ record[column.field] }}" class="hide-overflown">
+                                                    {{ record[column.field] }}
+                                                </span>
+                                            }
                                         </td>
                                     }
                                 </tr>
+                            </ng-template>
+                            <ng-template #footer>
+                                @if (primengTableHelper.totalRecordsCount() > 0) {
+                                    <tr>
+                                        @for (column of displayColumns(); track column.field) {
+                                            <td
+                                                class="payroll-sheet-cell fw-bold"
+                                                [class.pin-serial]="column.field === 'serialNumber'"
+                                                [class.pin-code]="column.field === 'employeeCode'"
+                                                [class.total-salary]="column.field === 'totalSalary'"
+                                                [class.net-pay]="column.field === 'amt::Net Pay'"
+                                                [class.text-end]="column.amount">
+                                                @if (column.amount) {
+                                                    {{ totals()[column.field] | number: amountFormat() }}
+                                                } @else if (column.field === 'employeeCode') {
+                                                    {{ 'Count' | localize }}: {{ primengTableHelper.totalRecordsCount() }}
+                                                }
+                                            </td>
+                                        }
+                                    </tr>
+                                }
                             </ng-template>
                         </p-table>
                         @if (primengTableHelper.totalRecordsCount() == 0) {
