@@ -55,6 +55,7 @@ export class SimpleLookupComponent extends AppComponentBase implements OnInit {
     flag: SimpleLookupFlag | undefined;
     detailRoute: string | undefined;
     copyNameEnToNameAr = false;
+    descriptionKey = 'GeneralMasterInfo';
     readonly flaggedIds = signal<ReadonlySet<number>>(new Set());
 
     readonly filterText = signal<string>('');
@@ -74,6 +75,7 @@ export class SimpleLookupComponent extends AppComponentBase implements OnInit {
         this.flag = data.flag;
         this.detailRoute = data.detailRoute;
         this.copyNameEnToNameAr = !!data.copyNameEnToNameAr;
+        this.descriptionKey = data.descriptionKey ?? 'GeneralMasterInfo';
     }
 
     getRecords(event?: LazyLoadEvent): void {

@@ -8212,7 +8212,7 @@
     <text name="HealthReimburseAmountCannotBeZero">لا يمكن أن يكون مبلغ التعويض الصحي صفراً. يرجى التحقق من التعيين التنظيمي وبيانات المعالين.</text>
     <text name="NotEnoughHealthReimburseBalanceForEmployee">مبلغ التعويض الصحي غير كافٍ. فترة الخصم من {0} إلى {1}: مبلغ التعويض الصحي {2}، المرحّل {3}، المستخدم {4}، بانتظار الموافقة {5}، المتبقي {6}. المبلغ المطلوب {7}.</text>
     <text name="NotEnoughHealthReimburseExceptionBalance">مبلغ التعويض الصحي غير كافٍ. مبلغ استثناء الموظف {0}، مبلغ استثناء المعالين {1}، إجمالي الاستثناءات {2}، المستخدم {3}، بانتظار الموافقة {4}، المتبقي {5}. المبلغ المطلوب {6}.</text>
-    <text name="EmployeeBankList">تفاصيل البنك للموظفين</text>
+    <text name="EmployeeBankList">بنوك الموظف</text>
     <text name="AllowBankFileWithoutNetPay">السماح بملف البنك دون صافي الراتب</text>
     <text name="AllowBankFileWithoutNetPayHint">يتيح إنشاء ملف البنك رغم عدم احتساب صافي الراتب لبعض سجلات الرواتب. عند الإيقاف، يُمنع إنشاء الملف حتى يتم احتساب الرواتب.</text>
     <text name="BankFileNetPayTitle">لم يتم احتساب صافي الراتب</text>

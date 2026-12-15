@@ -36,6 +36,8 @@ export interface SimpleLookupRouteData {
     detailRoute?: string;
     /** Legacy NameEn setter: leaving Name (En) fills an empty Name (Ar) with the same text. */
     copyNameEnToNameAr?: boolean;
+    /** Sub-header description (localization key) naming the menu group; defaults to GeneralMasterInfo. */
+    descriptionKey?: string;
 }
 
 /**

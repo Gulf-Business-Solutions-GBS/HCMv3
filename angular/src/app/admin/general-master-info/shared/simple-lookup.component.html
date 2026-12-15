@@ -1,5 +1,5 @@
 <div [@routerTransition]>
-    <sub-header [title]="titleKey | localize" [description]="'GeneralMasterInfo' | localize">
+    <sub-header [title]="titleKey | localize" [description]="descriptionKey | localize">
         <div role="actions">
             @if (createPermission | permission) {
                 <button (click)="createRecord()" class="btn btn-primary float-end">
