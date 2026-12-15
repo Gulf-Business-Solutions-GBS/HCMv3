@@ -51,6 +51,7 @@
                                 name="NameEn"
                                 [ngModel]="item().nameEn"
                                 (ngModelChange)="updateField('nameEn', $event)"
+                                (blur)="onNameEnLeft()"
                                 required
                                 maxlength="200" />
                             <validation-messages [formCtrl]="nameEnInput" />

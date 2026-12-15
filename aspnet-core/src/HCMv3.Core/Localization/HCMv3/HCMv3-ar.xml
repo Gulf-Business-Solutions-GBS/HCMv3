@@ -2276,7 +2276,6 @@
     <text name="PaymentCurrencyId">عملة الدفع</text>
     <text name="AccountNum">رقم الحساب</text>
     <text name="BankBranch">فرع البنك</text>
-    <text name="BankDetails">تفاصيل البنك</text>
     <text name="AssetId">العهدة</text>
     <text name="AssetDeductionMode">طريقة خصم العهدة</text>
     <text name="WorkLocationId">مكان العمل</text>
@@ -8225,5 +8224,25 @@
     <text name="BankFileFilterMain">الأساسي ({0})</text>
     <text name="BankFileFilterRetro">الأثر الرجعي ({0})</text>
     <text name="GoLiveBankFileNetPayMissing">لم يتم احتساب صافي الراتب للموظفين: {0}. شغّل الرواتب مرة أخرى قبل إنشاء ملف البنك.</text>
+    <text name="AccountInfo">بيانات الحساب</text>
+    <text name="AccountInfoCannotBeBlank">بيانات الحساب لا يمكن أن تكون فارغة.</text>
+    <text name="EmployeeWageAccountDuplicateFound">يوجد سجل مكرر للموظف : {0}، تاريخ البدء : '{1}'، نوع الأجر : {2}.</text>
+    <text name="EmployeeWageAccountTotalCostPercentageExceeded">يجب ألا يزيد إجمالي نسبة التكلفة عن 100. الموظف : {0}، نوع الأجر : {1}، تاريخ السريان : {2}، نسبة التكلفة : {3}.</text>
+    <text name="EmployeeWageAccountCostElementTypeMismatch">{0} : '{1}' لا يمكن ربطه بـ {2} : '{3}' لعنصر التكلفة (الرمز-الاسم): '{4}'.</text>
+    <text name="FromEmployeeCannotBeBlank">من الموظف لا يمكن أن يكون فارغاً.</text>
+    <text name="ToEmployeeCannotBeBlank">إلى الموظف لا يمكن أن يكون فارغاً.</text>
+    <text name="ToEffectiveDateCannotBeBlank">تاريخ السريان الجديد لا يمكن أن يكون فارغاً.</text>
+    <text name="FromWageTypeCannotBeBlank">من نوع الأجر لا يمكن أن يكون فارغاً.</text>
+    <text name="ToWageTypeCannotBeBlank">إلى نوع الأجر لا يمكن أن يكون فارغاً.</text>
+    <text name="FinancePostingManagement">إدارة الترحيل المالي</text>
+    <text name="WageAccountAssignment">تعيين حسابات الأجور</text>
+    <text name="CopyWageAccountAssignment">نسخ تعيين حسابات الأجور</text>
+    <text name="CopyType">نوع النسخ</text>
+    <text name="FromEmployee">من الموظف</text>
+    <text name="ToEffectiveDate">إلى تاريخ السريان</text>
+    <text name="FromWageType">من نوع الأجر</text>
+    <text name="ToWageType">إلى نوع الأجر</text>
+    <text name="EmployeeWageAccountGroup">حساب أجر الموظف</text>
+    <text name="WageAccountAssignmentsCopied">تم نسخ {0} سجل.</text>
   </texts>
 </localizationDictionary>

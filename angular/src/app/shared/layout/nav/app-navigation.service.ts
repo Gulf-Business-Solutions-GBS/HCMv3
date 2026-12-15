@@ -1488,12 +1488,6 @@ export class AppNavigationService {
                         '/app/admin/cost-center-groups'
                     ),
                     new AppMenuItem(
-                        'CostElementTypes',
-                        'Pages.OrganizationManagement.CostElementTypes',
-                        'flaticon-list-3',
-                        '/app/admin/cost-element-types'
-                    ),
-                    new AppMenuItem(
                         'JobTitles',
                         'Pages.OrganizationManagement.JobTitles',
                         'flaticon-list-3',
@@ -1510,12 +1504,6 @@ export class AppNavigationService {
                         'Pages.OrganizationManagement.CostCenters',
                         'flaticon-list-3',
                         '/app/admin/cost-centers'
-                    ),
-                    new AppMenuItem(
-                        'CostElements',
-                        'Pages.OrganizationManagement.CostElements',
-                        'flaticon-list-3',
-                        '/app/admin/cost-elements'
                     ),
                     new AppMenuItem(
                         'OrganizationUnitTypes',
@@ -1771,18 +1759,6 @@ export class AppNavigationService {
                         '/app/admin/attendance-types'
                     ),
                     new AppMenuItem(
-                        'AccountTypes',
-                        'Pages.PayrollManagement.AccountTypes',
-                        'flaticon-list-3',
-                        '/app/admin/account-types'
-                    ),
-                    new AppMenuItem(
-                        'AccountInfos',
-                        'Pages.PayrollManagement.AccountInfos',
-                        'flaticon-list-3',
-                        '/app/admin/account-infos'
-                    ),
-                    new AppMenuItem(
                         'PayrollReasonTypes',
                         'Pages.PayrollManagement.PayrollReasonTypes',
                         'flaticon-list-3',
@@ -1860,7 +1836,7 @@ export class AppNavigationService {
                         '/app/admin/bulk-import-export'
                     ),
                     new AppMenuItem(
-                        'BankFile',
+                        'BankFileGenerate',
                         'Pages.PayrollManagement.BankFiles',
                         'flaticon-piggy-bank',
                         '/app/admin/bank-file'
@@ -2083,6 +2059,47 @@ export class AppNavigationService {
                         'Pages.JobProfileManagement.JobDescriptionAcknowledgements',
                         'flaticon-list-3',
                         '/app/admin/job-description-acknowledgements'
+                    ),
+                ]
+            ),
+            // Legacy (LHRMS) "Finance Posting Management", the module right after Job Profile Management: the five
+            // screens and order of its menu.
+            new AppMenuItem(
+                'FinancePostingManagement',
+                '',
+                'flaticon-coins',
+                '',
+                [],
+                [
+                    new AppMenuItem(
+                        'WageAccountAssignment',
+                        'Pages.PayrollManagement.EmployeeWageAccounts',
+                        'flaticon-list-3',
+                        '/app/admin/employee-wage-accounts'
+                    ),
+                    new AppMenuItem(
+                        'CostElement',
+                        'Pages.OrganizationManagement.CostElements',
+                        'flaticon-list-3',
+                        '/app/admin/cost-elements'
+                    ),
+                    new AppMenuItem(
+                        'CostElementType',
+                        'Pages.OrganizationManagement.CostElementTypes',
+                        'flaticon-list-3',
+                        '/app/admin/cost-element-types'
+                    ),
+                    new AppMenuItem(
+                        'AccountInfo',
+                        'Pages.PayrollManagement.AccountInfos',
+                        'flaticon-list-3',
+                        '/app/admin/account-infos'
+                    ),
+                    new AppMenuItem(
+                        'AccountType',
+                        'Pages.PayrollManagement.AccountTypes',
+                        'flaticon-list-3',
+                        '/app/admin/account-types'
                     ),
                 ]
             ),

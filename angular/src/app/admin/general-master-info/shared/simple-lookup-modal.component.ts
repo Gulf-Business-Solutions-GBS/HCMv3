@@ -18,6 +18,15 @@ import { ISimpleLookupServiceProxy } from './simple-lookup.types';
 export class SimpleLookupModalComponent extends AppComponentBase {
     readonly service = input.required<ISimpleLookupServiceProxy>();
     readonly titleKey = input.required<string>();
+    /** Legacy NameEn setter: leaving Name (En) fills an empty Name (Ar) with the same text. */
+    readonly copyNameEnToNameAr = input<boolean>(false);
+
+    onNameEnLeft(): void {
+        const item = this.item();
+        if (this.copyNameEnToNameAr() && !item.nameAr && item.nameEn) {
+            this.updateField('nameAr', item.nameEn);
+        }
+    }
 
     readonly modalSave = output<void>();
 

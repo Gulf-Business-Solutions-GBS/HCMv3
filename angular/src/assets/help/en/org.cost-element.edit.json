@@ -65,7 +65,7 @@
         "loc:CostElementType",
         "dom:CostElement_CostElementTypeId"
       ],
-      "rules": "Optional. Chosen from Cost Element Type master data.",
+      "rules": "Required. Chosen from Cost Element Type master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The kind of dimension.</p><p><strong>Example.</strong> Department</p>",
       "adminHtml": "",

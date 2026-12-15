@@ -15,6 +15,15 @@ Which ledger account one of the employee's wagetypes posts to, from a given date
 
 Records for the same employee and wagetype form a history: saving a new one closes the previous one on the day before the new start date. A wagetype can be split across several accounts starting on the same date, as long as the percentages add up to no more than 100.
 
+## Employee {#EmployeeWageAccount.EmployeeId}
+<!-- alias: loc:Employee, dom:EmployeeWageAccount_EmployeeId -->
+
+**What it is.** The employee whose wagetype this row maps to a ledger account. Opened from the employee's own record, it is that employee and cannot be changed; opened from Finance Posting Management > WageAccount Assignment, you choose it here.
+
+**Example.** 1001 - Ahmed Ali
+
+**Rules.** Required. Chosen from the employee list.
+
 ## WageTypeId {#EmployeeWageAccount.WageTypeId}
 <!-- alias: loc:WageTypeId, dom:EmployeeWageAccount_WageTypeId -->
 

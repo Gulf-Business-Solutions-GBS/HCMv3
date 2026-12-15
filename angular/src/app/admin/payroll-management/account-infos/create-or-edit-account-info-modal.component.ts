@@ -85,4 +85,12 @@ export class CreateOrEditAccountInfoModalComponent extends AppComponentBase {
         Object.assign(next, current);
         this.accountInfo.set(next);
     }
+
+    /** Legacy NameEn setter: leaving Name (En) fills an empty Name (Ar) with the same text. */
+    onNameEnLeft(): void {
+        const item = this.accountInfo();
+        if (!item.nameAr && item.nameEn) {
+            this.updateField('nameAr', item.nameEn);
+        }
+    }
 }

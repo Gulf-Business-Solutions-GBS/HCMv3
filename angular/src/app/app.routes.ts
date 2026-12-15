@@ -125,6 +125,11 @@ function simpleLookupRoute(
     };
 }
 
+/** Legacy NameEn setter on this lookup: leaving Name (En) fills an empty Name (Ar) with the same text. */
+function withNameArFromNameEn(route: Route): Route {
+    return { ...route, data: { ...route.data, copyNameEnToNameAr: true } };
+}
+
 export const appRoutes: Routes = [
     {
         path: 'app',
@@ -704,12 +709,15 @@ export const appRoutes: Routes = [
                         CostCenterGroupsServiceProxy,
                         'OrganizationManagement'
                     ),
-                    simpleLookupRoute(
-                        'cost-element-types',
-                        'CostElementTypes',
-                        'CostElementTypes',
-                        CostElementTypesServiceProxy,
-                        'OrganizationManagement'
+                    // Finance Posting Management > Cost Element Type (legacy caption).
+                    withNameArFromNameEn(
+                        simpleLookupRoute(
+                            'cost-element-types',
+                            'CostElementTypes',
+                            'CostElementType',
+                            CostElementTypesServiceProxy,
+                            'OrganizationManagement'
+                        )
                     ),
                     simpleLookupRoute(
                         'job-titles',
@@ -1077,12 +1085,15 @@ export const appRoutes: Routes = [
                             ),
                         data: { permission: 'Pages.PayrollManagement.PayrollEngine' },
                     },
-                    simpleLookupRoute(
-                        'account-types',
-                        'AccountTypes',
-                        'AccountTypes',
-                        AccountTypesServiceProxy,
-                        'PayrollManagement'
+                    // Finance Posting Management > Account Type (legacy caption).
+                    withNameArFromNameEn(
+                        simpleLookupRoute(
+                            'account-types',
+                            'AccountTypes',
+                            'AccountType',
+                            AccountTypesServiceProxy,
+                            'PayrollManagement'
+                        )
                     ),
                     simpleLookupRoute(
                         'payroll-reason-types',
@@ -1370,6 +1381,16 @@ export const appRoutes: Routes = [
                                 (m) => m.WageAccountsComponent
                             ),
                         data: { permission: 'Pages.PayrollManagement.WageAccounts' },
+                    },
+                    {
+                        // Finance Posting Management > WageAccount Assignment: every employee's rows (legacy
+                        // EmployeeWageAccount_ListView); also on each employee's Wage Accounts section.
+                        path: 'employee-wage-accounts',
+                        loadComponent: () =>
+                            import(
+                                './admin/payroll-management/employee-wage-accounts/employee-wage-accounts-list.component'
+                            ).then((m) => m.EmployeeWageAccountsListComponent),
+                        data: { permission: 'Pages.PayrollManagement.EmployeeWageAccounts' },
                     },
                     {
                         path: 'wagetype-leaves',

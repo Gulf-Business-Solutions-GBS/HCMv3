@@ -10,6 +10,8 @@ public class EmployeeWageAccountDto : EntityDto<int>
 {
     public int EmployeeId { get; set; }
 
+    public string EmployeeCode { get; set; }
+
     public string EmployeeName { get; set; }
 
     public int WageTypeId { get; set; }
@@ -22,9 +24,13 @@ public class EmployeeWageAccountDto : EntityDto<int>
 
     public int AccountInfoId { get; set; }
 
+    public string AccountInfoCode { get; set; }
+
     public string AccountInfoName { get; set; }
 
     public int? OffsetAccountInfoId { get; set; }
+
+    public string OffsetAccountInfoCode { get; set; }
 
     public string OffsetAccountInfoName { get; set; }
 

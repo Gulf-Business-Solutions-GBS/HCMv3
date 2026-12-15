@@ -1,0 +1,144 @@
+<div
+    appBsModal
+    #copyModal="bs-modal"
+    class="modal fade"
+    tabindex="-1"
+    role="dialog"
+    aria-labelledby="copyModal"
+    aria-hidden="true"
+    [config]="{ backdrop: 'static', keyboard: !saving() }">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            @if (active()) {
+                <form #copyForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                    <div class="modal-header">
+                        <h4 class="modal-title">{{ 'CopyWageAccountAssignment' | localize }}</h4>
+                        <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-5">
+                            <label class="form-label required" for="EmployeeWageAccountCopy_CopyType">{{ 'CopyType' | localize }}</label>
+                            <select
+                                id="EmployeeWageAccountCopy_CopyType"
+                                class="form-select"
+                                name="CopyType"
+                                [ngModel]="input().copyType"
+                                (ngModelChange)="updateField('copyType', $event)"
+                                required>
+                                <option [ngValue]="CopyType.Employee">{{ 'Employee' | localize }}</option>
+                                <option [ngValue]="CopyType.WageType">{{ 'WageType' | localize }}</option>
+                            </select>
+                        </div>
+
+                        @if (input().copyType === CopyType.Employee) {
+                            <div class="mb-5">
+                                <label class="form-label required" for="EmployeeWageAccountCopy_FromEmployeeId">{{ 'FromEmployee' | localize }}</label>
+                                <p-select
+                                    inputId="EmployeeWageAccountCopy_FromEmployeeId"
+                                    #fromEmployeeInput="ngModel"
+                                    name="FromEmployeeId"
+                                    styleClass="w-100"
+                                    [appendTo]="null"
+                                    [options]="employeeOptions()"
+                                    optionLabel="label"
+                                    optionValue="id"
+                                    [filter]="true"
+                                    filterBy="label"
+                                    [showClear]="true"
+                                    [virtualScroll]="true"
+                                    [virtualScrollItemSize]="38"
+                                    [ngModel]="input().fromEmployeeId"
+                                    (ngModelChange)="updateField('fromEmployeeId', $event)"
+                                    required />
+                                <validation-messages [formCtrl]="fromEmployeeInput" />
+                            </div>
+                            <div class="mb-5">
+                                <label class="form-label required" for="EmployeeWageAccountCopy_ToEmployeeId">{{ 'ToEmployee' | localize }}</label>
+                                <p-select
+                                    inputId="EmployeeWageAccountCopy_ToEmployeeId"
+                                    #toEmployeeInput="ngModel"
+                                    name="ToEmployeeId"
+                                    styleClass="w-100"
+                                    [appendTo]="null"
+                                    [options]="employeeOptions()"
+                                    optionLabel="label"
+                                    optionValue="id"
+                                    [filter]="true"
+                                    filterBy="label"
+                                    [showClear]="true"
+                                    [virtualScroll]="true"
+                                    [virtualScrollItemSize]="38"
+                                    [ngModel]="input().toEmployeeId"
+                                    (ngModelChange)="updateField('toEmployeeId', $event)"
+                                    required />
+                                <validation-messages [formCtrl]="toEmployeeInput" />
+                            </div>
+                            <div class="mb-5">
+                                <label class="form-label required" for="EmployeeWageAccountCopy_ToEffectiveDate">{{ 'ToEffectiveDate' | localize }}</label>
+                                <input
+                                    id="EmployeeWageAccountCopy_ToEffectiveDate"
+                                    #toEffectiveDateInput="ngModel"
+                                    type="date"
+                                    class="form-control"
+                                    name="ToEffectiveDate"
+                                    [ngModel]="input().toEffectiveDate?.toISODate()"
+                                    (ngModelChange)="updateToEffectiveDate($event)"
+                                    required />
+                                <validation-messages [formCtrl]="toEffectiveDateInput" />
+                            </div>
+                        } @else {
+                            <div class="mb-5">
+                                <label class="form-label required" for="EmployeeWageAccountCopy_FromWageTypeId">{{ 'FromWageType' | localize }}</label>
+                                <select
+                                    id="EmployeeWageAccountCopy_FromWageTypeId"
+                                    #fromWageTypeInput="ngModel"
+                                    class="form-select"
+                                    name="FromWageTypeId"
+                                    [ngModel]="input().fromWageTypeId"
+                                    (ngModelChange)="updateField('fromWageTypeId', $event)"
+                                    required>
+                                    <option [ngValue]="undefined"></option>
+                                    @for (wt of fromWageTypes(); track wt.id) {
+                                        <option [ngValue]="wt.id">{{ wt.code }}-{{ wt.nameEn }}</option>
+                                    }
+                                </select>
+                                <validation-messages [formCtrl]="fromWageTypeInput" />
+                            </div>
+                            <div class="mb-5">
+                                <label class="form-label required" for="EmployeeWageAccountCopy_ToWageTypeId">{{ 'ToWageType' | localize }}</label>
+                                <select
+                                    id="EmployeeWageAccountCopy_ToWageTypeId"
+                                    #toWageTypeInput="ngModel"
+                                    class="form-select"
+                                    name="ToWageTypeId"
+                                    [ngModel]="input().toWageTypeId"
+                                    (ngModelChange)="updateField('toWageTypeId', $event)"
+                                    required>
+                                    <option [ngValue]="undefined"></option>
+                                    @for (wt of toWageTypes(); track wt.id) {
+                                        <option [ngValue]="wt.id">{{ wt.code }}-{{ wt.nameEn }}</option>
+                                    }
+                                </select>
+                                <validation-messages [formCtrl]="toWageTypeInput" />
+                            </div>
+                        }
+                    </div>
+                    <div class="modal-footer">
+                        <button [disabled]="saving()" type="button" class="btn btn-light-primary fw-bold" (click)="close()">
+                            {{ 'Cancel' | localize }}
+                        </button>
+                        <button
+                            type="submit"
+                            class="btn btn-primary fw-bold"
+                            [disabled]="!copyForm.form.valid"
+                            [buttonBusy]="saving()"
+                            [busyText]="l('SavingWithThreeDot')">
+                            <i class="fa fa-copy"></i>
+                            <span>{{ 'CopyWageAccountAssignment' | localize }}</span>
+                        </button>
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+</div>

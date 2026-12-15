@@ -5,7 +5,9 @@
   "entity": "HCMv3.PayrollManagement.EmployeeWageAccount",
   "overviewHtml": "<p>الحساب في دفتر الأستاذ الذي يُرحَّل إليه أحد أنواع أجور الموظف اعتباراً من تاريخ معين، وعناصر التكلفة التي يُرحَّل تحتها. يقرأ محرك التكلفة وملفات القيود المحاسبية هذه السجلات لترحيل أجر الموظف.</p><p>تشكّل سجلات الموظف ونوع الأجر نفسه تاريخاً متتابعاً: فعند حفظ سجل جديد يُغلق السابق في اليوم السابق لتاريخ البداية الجديد. ويمكن توزيع نوع الأجر على عدة حسابات تبدأ في التاريخ نفسه، بشرط ألا يزيد مجموع النسب على 100.</p>",
   "aliasIndex": {
-    "loc:StartDate": "EmployeeWageAccount.StartDate",
+    "loc:Employee": "EmployeeWageAccount.EmployeeId",
+    "dom:EmployeeWageAccount_EmployeeId": "EmployeeWageAccount.EmployeeId",
+    "loc:EffectiveDate": "EmployeeWageAccount.StartDate",
     "dom:EmployeeWageAccount_StartDate": "EmployeeWageAccount.StartDate",
     "loc:WageTypeId": "EmployeeWageAccount.WageTypeId",
     "dom:EmployeeWageAccount_WageTypeId": "EmployeeWageAccount.WageTypeId",
@@ -34,14 +36,28 @@
   },
   "fields": [
     {
-      "id": "EmployeeWageAccount.StartDate",
-      "label": "StartDate",
+      "id": "EmployeeWageAccount.EmployeeId",
+      "label": "Employee",
       "section": "EmployeeWageAccounts",
       "aliases": [
-        "loc:StartDate",
+        "loc:Employee",
+        "dom:EmployeeWageAccount_EmployeeId"
+      ],
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يربط هذا السجل نوع أجره بحساب في دفتر الأستاذ. عند فتح النموذج من سجل الموظف نفسه يكون هو الموظف ولا يمكن تغييره؛ وعند فتحه من إدارة الترحيل المالي &gt; تعيين حسابات الأجور تختاره هنا.</p><p><strong>مثال.</strong> 1001 - أحمد علي</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeWageAccount.StartDate",
+      "label": "EffectiveDate",
+      "section": "EmployeeWageAccounts",
+      "aliases": [
+        "loc:EffectiveDate",
         "dom:EmployeeWageAccount_StartDate"
       ],
-      "rules": "إلزامي. تاريخ. عند الحفظ يُغلق السجل السابق للموظف نفسه ونوع الأجر نفسه في اليوم السابق لهذا التاريخ، ويبقى أحدث سجل مفتوحاً.",
+      "rules": "إلزامي. تاريخ.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> أول يوم يسري فيه هذا السجل.</p>",
       "adminHtml": "",

@@ -15,9 +15,9 @@
                     <div class="modal-header">
                         <h4 class="modal-title">
                             @if (accountInfo().id) {
-                                <span>{{ 'EditItem' | localize }}: {{ 'AccountInfos' | localize }}</span>
+                                <span>{{ 'EditItem' | localize }}: {{ 'AccountInfo' | localize }}</span>
                             } @else {
-                                <span>{{ 'CreateNewItem' | localize }}: {{ 'AccountInfos' | localize }}</span>
+                                <span>{{ 'CreateNewItem' | localize }}: {{ 'AccountInfo' | localize }}</span>
                             }
                         </h4>
                         <button
@@ -51,6 +51,7 @@
                                     name="NameEn"
                                     [ngModel]="accountInfo().nameEn"
                                     (ngModelChange)="updateField('nameEn', $event)"
+                                    (blur)="onNameEnLeft()"
                                     required
                                     maxlength="200" />
                                 <validation-messages [formCtrl]="nameEnInput" />

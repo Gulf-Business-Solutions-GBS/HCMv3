@@ -77,6 +77,16 @@ export class CostElementSlotsService {
         return option ? this.pick(option.nameEn, option.nameAr) || option.code : `#${id}`;
     }
 
+    /** Code of the cost element stored in this slot of a row (legacy list columns show the Code). */
+    valueCode(slot: CostElementSlotDto, record: unknown): string {
+        const id = (record as Record<string, number | undefined>)?.[this.fieldOf(slot)];
+        if (!id) {
+            return '';
+        }
+        const option = slot.options?.find((o) => o.id === id);
+        return option ? option.code || this.pick(option.nameEn, option.nameAr) : `#${id}`;
+    }
+
     pick(en: string | undefined, ar: string | undefined): string {
         const arabic = abp.localization.currentLanguage.name?.startsWith('ar') ?? false;
         return arabic ? ar || en || '' : en || '';

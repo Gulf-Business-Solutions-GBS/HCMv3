@@ -51,6 +51,7 @@
                                 name="NameEn"
                                 [ngModel]="costElement().nameEn"
                                 (ngModelChange)="updateField('nameEn', $event)"
+                                (blur)="onNameEnLeft()"
                                 required
                                 maxlength="200" />
                             <validation-messages [formCtrl]="nameEnInput" />
@@ -73,18 +74,21 @@
                         </div>
 
                         <div class="mb-5">
-                            <label class="form-label" for="CostElement_CostElementTypeId">{{ 'CostElementType' | localize }}</label>
+                            <label class="form-label required" for="CostElement_CostElementTypeId">{{ 'CostElementType' | localize }}</label>
                             <select
                                 id="CostElement_CostElementTypeId"
+                                #costElementTypeIdInput="ngModel"
                                 class="form-select"
                                 name="CostElementTypeId"
                                 [ngModel]="costElement().costElementTypeId"
-                                (ngModelChange)="updateField('costElementTypeId', $event)">
+                                (ngModelChange)="updateField('costElementTypeId', $event)"
+                                required>
                                 <option [ngValue]="undefined"></option>
                                 @for (type of costElementTypes(); track type.id) {
                                     <option [ngValue]="type.id">{{ type.nameEn }}</option>
                                 }
                             </select>
+                            <validation-messages [formCtrl]="costElementTypeIdInput" />
                         </div>
                     </div>
                     <div class="modal-footer">

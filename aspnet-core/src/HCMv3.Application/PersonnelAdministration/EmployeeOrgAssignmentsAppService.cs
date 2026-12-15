@@ -43,6 +43,7 @@ public class EmployeeOrgAssignmentsAppService : HCMv3AppServiceBase, IEmployeeOr
     private readonly IRepository<HCMv3.OrganizationManagement.CostElementType> _costElementTypeRepository;
     private readonly IRepository<HCMv3.OrganizationManagement.CostElement> _costElementRepository;
     private readonly IRepository<HCMv3.OrganizationManagement.CostCenter> _costCenterRepository;
+    private readonly HCMv3.PayrollManagement.EmployeeWageAccountManager _employeeWageAccountManager;
 
     /// <summary>Property-injected so existing callers that build this service by hand keep compiling.</summary>
     public IPositionOccupancyService PositionOccupancy { get; set; }
@@ -58,8 +59,10 @@ public class EmployeeOrgAssignmentsAppService : HCMv3AppServiceBase, IEmployeeOr
         IRepository<HCMv3.PayrollManagement.EmployeeWageAccount> employeeWageAccountRepository,
         IRepository<HCMv3.OrganizationManagement.CostElementType> costElementTypeRepository,
         IRepository<HCMv3.OrganizationManagement.CostElement> costElementRepository,
-        IRepository<HCMv3.OrganizationManagement.CostCenter> costCenterRepository)
+        IRepository<HCMv3.OrganizationManagement.CostCenter> costCenterRepository,
+        HCMv3.PayrollManagement.EmployeeWageAccountManager employeeWageAccountManager)
     {
+        _employeeWageAccountManager = employeeWageAccountManager;
         _repository = repository;
         _employeeSubGroupRepository = employeeSubGroupRepository;
         _orgUnitProfileRepository = orgUnitProfileRepository;
@@ -283,7 +286,7 @@ public class EmployeeOrgAssignmentsAppService : HCMv3AppServiceBase, IEmployeeOr
         {
             int? Slot(string slotName, int? oldValue) => locationTypeCode == slotName ? locationElementId : oldValue;
 
-            await _employeeWageAccountRepository.InsertAsync(new HCMv3.PayrollManagement.EmployeeWageAccount
+            var row = new HCMv3.PayrollManagement.EmployeeWageAccount
             {
                 TenantId = entity.TenantId,
                 EmployeeId = old.EmployeeId,
@@ -301,7 +304,19 @@ public class EmployeeOrgAssignmentsAppService : HCMv3AppServiceBase, IEmployeeOr
                 CostElement7Id = Slot(HCMv3.PayrollManagement.CostElementNames.CostElement7, old.CostElement7Id),
                 CostPercentage = old.CostPercentage,
                 MergeOffsetAccount = old.MergeOffsetAccount
-            });
+            };
+
+            // Legacy saves each new row through EmployeeWageAccount.OnSaving (PerformValidation) ...
+            await _employeeWageAccountManager.ValidateAsync(row);
+            await _employeeWageAccountRepository.InsertAsync(row);
+            await CurrentUnitOfWork.SaveChangesAsync();
+        }
+
+        // ... and OnSaved (SetEndDate): the row it replaces now ends the day before the new assignment, instead of
+        // running on beside it and being costed twice.
+        foreach (var wageTypeId in currentAccounts.Select(a => a.WageTypeId).Distinct())
+        {
+            await _employeeWageAccountManager.SetEndDatesAsync(entity.EmployeeId, wageTypeId);
         }
     }
 

@@ -103,6 +103,42 @@ public class EmployeeOrgAssignmentAutoWageAccount_Tests : AppTestBase
     }
 
     [Fact]
+    public async Task Moving_To_Another_Cost_Centre_Should_Close_The_Old_Wage_Account_The_Day_Before()
+    {
+        SetAutoWageAccountEntry(true);
+        CreateLocationCostElementType();
+
+        var employee = _data.CreateEmployee("AWA120");
+        var wageType = _data.CreateWageType("1002", BillingType.Earning);
+        var account = _data.CreateAccount("50003", "Salaries 3");
+        var oldCostCentre = _data.CreateCostCenter("CC-OLD3");
+        var newCostCentre = _data.CreateCostCenter("CC-NEW3");
+        var oldLocation = _data.CreateCostElement("CC-OLD3");
+        _data.CreateCostElement("CC-NEW3");
+
+        var payrollArea = _data.CreatePayrollArea("PA-AWA120", "Monthly");
+        _data.CreateOrgAssignment(employee, payrollArea, new DateTime(2024, 1, 1), new DateTime(2099, 12, 31), costCenter: oldCostCentre);
+        _data.CreateWageAccount(employee, wageType, account, costElement3: oldLocation, endDate: OpenEnded);
+
+        await _appService.CreateOrEdit(new CreateOrEditEmployeeOrgAssignmentDto
+        {
+            EmployeeId = employee.Id,
+            StartDate = new DateTime(2024, 7, 1),
+            CostCenterId = newCostCentre.Id
+        });
+
+        var rows = UsingDbContext(context => context.Set<EmployeeWageAccount>()
+            .Where(w => w.EmployeeId == employee.Id)
+            .OrderBy(w => w.StartDate)
+            .ToList());
+
+        // Legacy OnSaved -> SetEndDate: the old row stops where the new one starts, so costing never counts both.
+        rows.Count.ShouldBe(2);
+        rows[0].EndDate.ShouldBe(new DateTime(2024, 6, 30));
+        rows[1].EndDate.ShouldBe(OpenEnded);
+    }
+
+    [Fact]
     public async Task With_The_Setting_Off_Nothing_Is_Copied()
     {
         SetAutoWageAccountEntry(false);

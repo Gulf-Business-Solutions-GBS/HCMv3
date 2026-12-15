@@ -139,5 +139,10 @@
         </div>
     </div>
 
-    <simpleLookupModal #createOrEditModal [service]="service" [titleKey]="titleKey" (modalSave)="reloadPage()" />
+    <simpleLookupModal
+        #createOrEditModal
+        [service]="service"
+        [titleKey]="titleKey"
+        [copyNameEnToNameAr]="copyNameEnToNameAr"
+        (modalSave)="reloadPage()" />
 </div>

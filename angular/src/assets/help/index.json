@@ -2001,6 +2001,9 @@
     "EmployeeWageAccount_WageTypeId": [
       "pa.employee-wage-account.edit"
     ],
+    "EmployeeWageAccount_EmployeeId": [
+      "pa.employee-wage-account.edit"
+    ],
     "EmployeeWageAccount_CostPercentage": [
       "pa.employee-wage-account.edit"
     ],

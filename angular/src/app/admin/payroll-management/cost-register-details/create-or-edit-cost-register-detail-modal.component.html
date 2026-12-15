@@ -73,7 +73,7 @@
                                     required>
                                     <option [ngValue]="undefined"></option>
                                     @for (account of accountInfos(); track account.id) {
-                                        <option [ngValue]="account.id">{{ account.nameEn }}</option>
+                                        <option [ngValue]="account.id">{{ account.code }}-{{ account.nameEn }}</option>
                                     }
                                 </select>
                                 <validation-messages [formCtrl]="accountInfoIdInput" />

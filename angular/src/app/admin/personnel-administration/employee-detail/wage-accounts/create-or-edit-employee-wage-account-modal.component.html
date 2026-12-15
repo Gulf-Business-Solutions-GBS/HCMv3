@@ -19,13 +19,47 @@
                             } @else {
                                 <span>{{ 'CreateNew' | localize }}</span>
                             }
+                            <span>: {{ 'WageAccountAssignment' | localize }}</span>
                         </h4>
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
+                        <!-- Fields and order as legacy (LHRMS) EmployeeWageAccount_DetailView. -->
+                        <h6 class="fw-bold mb-4">{{ 'EmployeeWageAccountGroup' | localize }}</h6>
                         <div class="row">
+                            <div class="col-md-8 mb-5">
+                                @if (choosesEmployee()) {
+                                    <label class="form-label required" for="EmployeeWageAccount_EmployeeId">{{ 'Employee' | localize }}</label>
+                                    <p-select
+                                        inputId="EmployeeWageAccount_EmployeeId"
+                                        #employeeIdInput="ngModel"
+                                        name="EmployeeId"
+                                        styleClass="w-100"
+                                        [appendTo]="null"
+                                        [options]="employeeOptions()"
+                                        optionLabel="label"
+                                        optionValue="id"
+                                        [filter]="true"
+                                        filterBy="label"
+                                        [showClear]="true"
+                                        [virtualScroll]="true"
+                                        [virtualScrollItemSize]="38"
+                                        [ngModel]="record().employeeId"
+                                        (ngModelChange)="updateField('employeeId', $event)"
+                                        required />
+                                    <validation-messages [formCtrl]="employeeIdInput" />
+                                } @else {
+                                    <label class="form-label" for="EmployeeWageAccount_EmployeeName">{{ 'Employee' | localize }}</label>
+                                    <input
+                                        id="EmployeeWageAccount_EmployeeName"
+                                        type="text"
+                                        class="form-control"
+                                        [value]="employeeName()"
+                                        readonly />
+                                }
+                            </div>
                             <div class="col-md-4 mb-5">
-                                <label class="form-label required" for="EmployeeWageAccount_StartDate">{{ 'StartDate' | localize }}</label>
+                                <label class="form-label required" for="EmployeeWageAccount_StartDate">{{ 'EffectiveDate' | localize }}</label>
                                 <input
                                     id="EmployeeWageAccount_StartDate"
                                     #startDateInput="ngModel"
@@ -37,7 +71,9 @@
                                     required />
                                 <validation-messages [formCtrl]="startDateInput" />
                             </div>
-                            <div class="col-md-4 mb-5">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-8 mb-5">
                                 <label class="form-label required" for="EmployeeWageAccount_WageTypeId">{{ 'WageTypeId' | localize }}</label>
                                 <select
                                     id="EmployeeWageAccount_WageTypeId"
@@ -78,7 +114,7 @@
                                     required>
                                     <option [ngValue]="undefined"></option>
                                     @for (account of accountInfos(); track account.id) {
-                                        <option [ngValue]="account.id">{{ account.nameEn }}</option>
+                                        <option [ngValue]="account.id">{{ account.code }}-{{ account.nameEn }}</option>
                                     }
                                 </select>
                                 <validation-messages [formCtrl]="accountInfoIdInput" />
@@ -93,7 +129,7 @@
                                     (ngModelChange)="updateField('offsetAccountInfoId', $event)">
                                     <option [ngValue]="undefined"></option>
                                     @for (account of accountInfos(); track account.id) {
-                                        <option [ngValue]="account.id">{{ account.nameEn }}</option>
+                                        <option [ngValue]="account.id">{{ account.code }}-{{ account.nameEn }}</option>
                                     }
                                 </select>
                             </div>
@@ -110,6 +146,7 @@
                                 </div>
                             </div>
                         </div>
+                        <h6 class="fw-bold mt-2">{{ 'CostElements' | localize }}</h6>
                         <costElementSlotFields
                             [record]="record()"
                             idPrefix="EmployeeWageAccount_"

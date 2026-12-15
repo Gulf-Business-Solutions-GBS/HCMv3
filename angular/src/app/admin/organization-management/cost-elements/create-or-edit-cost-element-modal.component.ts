@@ -87,4 +87,12 @@ export class CreateOrEditCostElementModalComponent extends AppComponentBase {
         Object.assign(next, current);
         this.costElement.set(next);
     }
+
+    /** Legacy NameEn setter: leaving Name (En) fills an empty Name (Ar) with the same text. */
+    onNameEnLeft(): void {
+        const item = this.costElement();
+        if (!item.nameAr && item.nameEn) {
+            this.updateField('nameAr', item.nameEn);
+        }
+    }
 }

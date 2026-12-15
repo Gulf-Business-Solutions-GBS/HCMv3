@@ -20,4 +20,4 @@ An extra accounting dimension, such as a department code or activity, set on wag
 
 **Example.** Department
 
-**Rules.** Optional. Chosen from Cost Element Type master data.
+**Rules.** Required. Chosen from Cost Element Type master data.

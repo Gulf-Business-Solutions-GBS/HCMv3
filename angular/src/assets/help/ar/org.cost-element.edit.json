@@ -65,7 +65,7 @@
         "loc:CostElementType",
         "dom:CostElement_CostElementTypeId"
       ],
-      "rules": "اختياري. يُختار من قائمة أنواع عناصر التكلفة.",
+      "rules": "إلزامي. يُختار من قائمة أنواع عناصر التكلفة.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> نوع البُعد.</p><p><strong>مثال.</strong> القسم</p>",
       "adminHtml": "",

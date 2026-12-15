@@ -12,12 +12,8 @@ namespace HCMv3.PayrollManagement;
 /// <see cref="WageAccount"/> (Wave 3), but scoped by <see cref="Employee"/> in addition to WageType. Unlike
 /// <see cref="WageAccount"/> (which Wave 3 deliberately simplified to a manual-EndDate/overlap-check
 /// pattern), the legacy <c>EmployeeWageAccount</c> business object DOES implement <c>SetEndDate</c>
-/// auto-chaining, so it is ported here scoped by (EmployeeId, WageTypeId) — see
-/// <c>EmployeeWageAccountsAppService</c>, mirroring <c>OrgUnitWageAccGroupsAppService</c>'s pattern.
-///
-/// DELIBERATE SIMPLIFICATION: see <see cref="WageAccGroupDetail"/> remarks — the legacy CostElement-slot
-/// CostElementType cross-check is not ported (no established pattern to mirror in this codebase, same
-/// decision as <see cref="WageAccount"/>).
+/// auto-chaining, so it is ported here scoped by (EmployeeId, WageTypeId). Validation (including the legacy
+/// CostElement-slot CostElementType cross-check) and chaining are in <see cref="EmployeeWageAccountManager"/>.
 /// </summary>
 public class EmployeeWageAccount : FullAuditedEntity, IMustHaveTenant
 {

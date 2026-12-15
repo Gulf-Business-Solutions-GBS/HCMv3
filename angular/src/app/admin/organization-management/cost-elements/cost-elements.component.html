@@ -1,5 +1,5 @@
 <div [@routerTransition]>
-    <sub-header [title]="'CostElements' | localize" [description]="'OrganizationManagement' | localize">
+    <sub-header [title]="'CostElement' | localize" [description]="'FinancePostingManagement' | localize">
         <div role="actions">
             @if ('Pages.OrganizationManagement.CostElements.Create' | permission) {
                 <button (click)="createCostElement()" class="btn btn-primary float-end">

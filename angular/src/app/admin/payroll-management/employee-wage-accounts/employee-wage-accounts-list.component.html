@@ -1,0 +1,171 @@
+<div [@routerTransition]>
+    <sub-header [title]="'WageAccountAssignment' | localize" [description]="'FinancePostingManagement' | localize">
+        <div role="actions">
+            @if ('Pages.PayrollManagement.EmployeeWageAccounts.Create' | permission) {
+                <button (click)="copyRecords()" class="btn btn-light-primary me-2">
+                    <i class="fa fa-copy btn-md-icon"></i>
+                    <span class="d-none d-md-inline-block">
+                        {{ 'CopyWageAccountAssignment' | localize }}
+                    </span>
+                </button>
+                <button (click)="createRecord()" class="btn btn-primary">
+                    <i class="fa fa-plus btn-md-icon"></i>
+                    <span class="d-none d-md-inline-block">
+                        {{ 'CreateNew' | localize }}
+                    </span>
+                </button>
+            }
+        </div>
+    </sub-header>
+
+    <div [class]="containerClass">
+        <div class="card card-custom">
+            <div class="card-body">
+                <div class="form">
+                    <div class="row align-items-center mb-4">
+                        <div class="col-xl-8 col-md-8">
+                            <div class="input-group">
+                                <input
+                                    [ngModel]="filterText()"
+                                    (ngModelChange)="filterText.set($event)"
+                                    name="filterText"
+                                    autoFocus
+                                    class="form-control"
+                                    [placeholder]="l('SearchWithThreeDot')"
+                                    type="text"
+                                    (keydown.enter)="getRecords()" />
+                                <button class="btn btn-primary" (click)="getRecords()">
+                                    <i class="flaticon-search-1" aria-label="Search"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row align-items-center">
+                    <p-tieredMenu #actionsMenu [model]="activeMenuItems()" [popup]="true" appendTo="body" />
+                    <div class="primeng-datatable-container" [busyIf]="primengTableHelper.isLoading()">
+                        <p-table
+                            #dataTable
+                            sortMode="multiple"
+                            (onLazyLoad)="getRecords($event)"
+                            [value]="primengTableHelper.records()"
+                            rows="{{ primengTableHelper.defaultRecordsCountPerPage }}"
+                            [paginator]="false"
+                            [lazy]="true"
+                            [scrollable]="true"
+                            scrollDirection="horizontal"
+                            [resizableColumns]="primengTableHelper.resizableColumns">
+                            <ng-template #header>
+                                <!-- Columns and order as legacy (LHRMS) EmployeeWageAccount_ListView; End Date added. -->
+                                <tr>
+                                    <th
+                                        style="width: 130px"
+                                        [hidden]="
+                                            !(
+                                                [
+                                                    'Pages.PayrollManagement.EmployeeWageAccounts.Edit',
+                                                    'Pages.PayrollManagement.EmployeeWageAccounts.Delete'
+                                                ] | permissionAny
+                                            )
+                                        ">
+                                        {{ 'Actions' | localize }}
+                                    </th>
+                                    <th style="min-width: 100px" pSortableColumn="employee.code">
+                                        {{ 'EmpCode' | localize }}
+                                        <p-sortIcon field="employee.code" />
+                                    </th>
+                                    <th style="min-width: 200px" pSortableColumn="employee.fullNameEn">
+                                        {{ 'Employee' | localize }}
+                                        <p-sortIcon field="employee.fullNameEn" />
+                                    </th>
+                                    <th style="min-width: 160px" pSortableColumn="wageType.nameEn">
+                                        {{ 'WageTypeId' | localize }}
+                                        <p-sortIcon field="wageType.nameEn" />
+                                    </th>
+                                    <th style="min-width: 120px" pSortableColumn="startDate">
+                                        {{ 'EffectiveDate' | localize }}
+                                        <p-sortIcon field="startDate" />
+                                    </th>
+                                    <th style="min-width: 120px" pSortableColumn="endDate">
+                                        {{ 'EndDate' | localize }}
+                                        <p-sortIcon field="endDate" />
+                                    </th>
+                                    <th style="min-width: 120px" pSortableColumn="accountInfo.code">
+                                        {{ 'AccountInfoId' | localize }}
+                                        <p-sortIcon field="accountInfo.code" />
+                                    </th>
+                                    <th style="min-width: 120px">{{ 'OffsetAccountInfoId' | localize }}</th>
+                                    @for (slot of costElementSlots.slots(); track slot.slot) {
+                                        <th style="min-width: 110px">{{ costElementSlots.label(slot) }}</th>
+                                    }
+                                    <th style="min-width: 100px" pSortableColumn="costPercentage">
+                                        {{ 'CostPercentage' | localize }}
+                                        <p-sortIcon field="costPercentage" />
+                                    </th>
+                                    <th style="min-width: 100px">{{ 'MergeOffsetAccount' | localize }}</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template #body let-record="$implicit">
+                                <tr>
+                                    <td
+                                        style="width: 130px"
+                                        [hidden]="
+                                            !(
+                                                [
+                                                    'Pages.PayrollManagement.EmployeeWageAccounts.Edit',
+                                                    'Pages.PayrollManagement.EmployeeWageAccounts.Delete'
+                                                ] | permissionAny
+                                            )
+                                        ">
+                                        <button
+                                            type="button"
+                                            class="btn btn-primary btn-sm dropdown-toggle"
+                                            (click)="showMenu($event, record, actionsMenu)">
+                                            <i class="fa fa-cog"></i>
+                                            {{ 'Actions' | localize }}
+                                        </button>
+                                    </td>
+                                    <td>{{ record.employeeCode }}</td>
+                                    <td>{{ record.employeeName }}</td>
+                                    <td>{{ record.wageTypeName }}</td>
+                                    <td>{{ record.startDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                    <td>{{ record.endDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                    <td [title]="record.accountInfoName">{{ record.accountInfoCode }}</td>
+                                    <td [title]="record.offsetAccountInfoName || ''">{{ record.offsetAccountInfoCode }}</td>
+                                    @for (slot of costElementSlots.slots(); track slot.slot) {
+                                        <td [title]="costElementSlots.valueName(slot, record)">
+                                            {{ costElementSlots.valueCode(slot, record) }}
+                                        </td>
+                                    }
+                                    <td>{{ record.costPercentage }}</td>
+                                    <td>
+                                        @if (record.mergeOffsetAccount) {
+                                            <i class="fa fa-check text-success"></i>
+                                        }
+                                    </td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
+                        @if (primengTableHelper.totalRecordsCount() == 0) {
+                            <div class="primeng-no-data">{{ 'NoData' | localize }}</div>
+                        }
+                        <div class="primeng-paging-container">
+                            <p-paginator
+                                [rows]="primengTableHelper.defaultRecordsCountPerPage"
+                                #paginator
+                                (onPageChange)="getRecords($event)"
+                                [totalRecords]="primengTableHelper.totalRecordsCount()"
+                                [rowsPerPageOptions]="primengTableHelper.predefinedRecordsCountPerPage"
+                                [showCurrentPageReport]="true"
+                                [currentPageReportTemplate]="'TotalRecordsCount' | localize: primengTableHelper.totalRecordsCount()" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <createOrEditEmployeeWageAccountModal #createOrEditModal (modalSave)="reloadPage()" />
+    <copyEmployeeWageAccountsModal #copyModal (modalSave)="reloadPage()" />
+</div>

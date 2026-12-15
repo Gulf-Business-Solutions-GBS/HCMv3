@@ -15,6 +15,15 @@ permissions: [Pages.PayrollManagement.EmployeeWageAccounts.Create]
 
 تشكّل سجلات الموظف ونوع الأجر نفسه تاريخاً متتابعاً: فعند حفظ سجل جديد يُغلق السابق في اليوم السابق لتاريخ البداية الجديد. ويمكن توزيع نوع الأجر على عدة حسابات تبدأ في التاريخ نفسه، بشرط ألا يزيد مجموع النسب على 100.
 
+## Employee {#EmployeeWageAccount.EmployeeId}
+<!-- alias: loc:Employee, dom:EmployeeWageAccount_EmployeeId -->
+
+**ما هو.** الموظف الذي يربط هذا السجل نوع أجره بحساب في دفتر الأستاذ. عند فتح النموذج من سجل الموظف نفسه يكون هو الموظف ولا يمكن تغييره؛ وعند فتحه من إدارة الترحيل المالي > تعيين حسابات الأجور تختاره هنا.
+
+**مثال.** 1001 - أحمد علي
+
+**القواعد.** إلزامي. يُختار من قائمة الموظفين.
+
 ## WageTypeId {#EmployeeWageAccount.WageTypeId}
 <!-- alias: loc:WageTypeId, dom:EmployeeWageAccount_WageTypeId -->
 

@@ -2300,7 +2300,6 @@
     <text name="PaymentCurrencyId">Payment Currency</text>
     <text name="AccountNum">Account Number</text>
     <text name="BankBranch">Bank Branch</text>
-    <text name="BankDetails">Bank Details</text>
     <text name="AssetId">Asset</text>
     <text name="AssetDeductionMode">Asset Deduction Mode</text>
     <text name="WorkLocationId">Work Location</text>
@@ -8390,5 +8389,25 @@
     <text name="BankFileFilterMain">Main ({0})</text>
     <text name="BankFileFilterRetro">Retro ({0})</text>
     <text name="GoLiveBankFileNetPayMissing">Net pay has not been calculated for: {0}. Run payroll again before making the bank file.</text>
+    <text name="AccountInfo">Account Info</text>
+    <text name="AccountInfoCannotBeBlank">AccountInfo cannot be blank.</text>
+    <text name="EmployeeWageAccountDuplicateFound">Duplicate record found for Employee : {0}, StartDate : '{1}', WageType : {2}.</text>
+    <text name="EmployeeWageAccountTotalCostPercentageExceeded">Total Cost Percentage should not be greater than 100. Employee : {0}, WageType : {1}, Effective Date : {2}, Cost Percentage : {3}.</text>
+    <text name="EmployeeWageAccountCostElementTypeMismatch">{0} : '{1}' can't be mapped with {2} : '{3}' of CostElement (Code-NameEn): '{4}'.</text>
+    <text name="FromEmployeeCannotBeBlank">From Employee cannot be blank.</text>
+    <text name="ToEmployeeCannotBeBlank">To Employee cannot be blank.</text>
+    <text name="ToEffectiveDateCannotBeBlank">To Effective Date cannot be blank.</text>
+    <text name="FromWageTypeCannotBeBlank">From Wage Type cannot be blank.</text>
+    <text name="ToWageTypeCannotBeBlank">To Wage Type cannot be blank.</text>
+    <text name="FinancePostingManagement">Finance Posting Management</text>
+    <text name="WageAccountAssignment">WageAccount Assignment</text>
+    <text name="CopyWageAccountAssignment">Copy WageAccount Assignment</text>
+    <text name="CopyType">Copy Type</text>
+    <text name="FromEmployee">From Employee</text>
+    <text name="ToEffectiveDate">To Effective Date</text>
+    <text name="FromWageType">From Wage Type</text>
+    <text name="ToWageType">To Wage Type</text>
+    <text name="EmployeeWageAccountGroup">Employee Wage Account</text>
+    <text name="WageAccountAssignmentsCopied">{0} record(s) copied.</text>
   </texts>
 </localizationDictionary>

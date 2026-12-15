@@ -1,5 +1,5 @@
 <div [@routerTransition]>
-    <sub-header [title]="'AccountInfos' | localize" [description]="'PayrollManagement' | localize">
+    <sub-header [title]="'AccountInfo' | localize" [description]="'FinancePostingManagement' | localize">
         <div role="actions">
             @if ('Pages.PayrollManagement.AccountInfos.Create' | permission) {
                 <button (click)="createAccountInfo()" class="btn btn-primary float-end">
