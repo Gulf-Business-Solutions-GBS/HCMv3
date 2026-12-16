@@ -69,6 +69,7 @@ public class ThemeDefaultUiCustomizer : UiThemeCustomizerBase, IUiCustomizer
                     HoverableAside =
                         await GetSettingValueAsync<bool>(AppSettings.UiManagement.LeftAside.HoverableAside),
                     SearchActive = await GetSettingValueAsync<bool>(AppSettings.UiManagement.SearchActive),
+                    ModuleMenuStyle = ModuleMenuStyles.Normalize(await GetSettingValueAsync(AppSettings.UiManagement.ModuleMenuStyle)),
                 },
                 Footer = new ThemeFooterSettingsDto
                 {
@@ -129,6 +130,8 @@ public class ThemeDefaultUiCustomizer : UiThemeCustomizerBase, IUiCustomizer
             settings.Menu.HoverableAside.ToString());
         await ChangeSettingForUserAsync(user, AppSettings.UiManagement.SearchActive,
             settings.Menu.SearchActive.ToString());
+        await ChangeSettingForUserAsync(user, AppSettings.UiManagement.ModuleMenuStyle,
+            ModuleMenuStyles.Normalize(settings.Menu.ModuleMenuStyle));
 
         await ChangeSettingForUserAsync(user, AppSettings.UiManagement.Footer.DesktopFixedFooter,
             settings.Footer.DesktopFixedFooter.ToString());
@@ -175,6 +178,8 @@ public class ThemeDefaultUiCustomizer : UiThemeCustomizerBase, IUiCustomizer
             settings.Menu.HoverableAside.ToString());
         await ChangeSettingForTenantAsync(tenantId, AppSettings.UiManagement.SearchActive,
             settings.Menu.SearchActive.ToString());
+        await ChangeSettingForTenantAsync(tenantId, AppSettings.UiManagement.ModuleMenuStyle,
+            ModuleMenuStyles.Normalize(settings.Menu.ModuleMenuStyle));
 
         await ChangeSettingForTenantAsync(tenantId, AppSettings.UiManagement.Footer.DesktopFixedFooter,
             settings.Footer.DesktopFixedFooter.ToString());
@@ -221,6 +226,8 @@ public class ThemeDefaultUiCustomizer : UiThemeCustomizerBase, IUiCustomizer
             settings.Menu.HoverableAside.ToString());
         await ChangeSettingForApplicationAsync(AppSettings.UiManagement.SearchActive,
             settings.Menu.SearchActive.ToString());
+        await ChangeSettingForApplicationAsync(AppSettings.UiManagement.ModuleMenuStyle,
+            ModuleMenuStyles.Normalize(settings.Menu.ModuleMenuStyle));
 
         await ChangeSettingForApplicationAsync(AppSettings.UiManagement.Footer.DesktopFixedFooter,
             settings.Footer.DesktopFixedFooter.ToString());
@@ -270,6 +277,8 @@ public class ThemeDefaultUiCustomizer : UiThemeCustomizerBase, IUiCustomizer
                         AppSettings.UiManagement.LeftAside.HoverableAside),
                 SearchActive =
                     await GetSettingValueForApplicationAsync<bool>(AppSettings.UiManagement.SearchActive),
+                ModuleMenuStyle = ModuleMenuStyles.Normalize(
+                    await GetSettingValueForApplicationAsync(AppSettings.UiManagement.ModuleMenuStyle)),
             },
             Footer = new ThemeFooterSettingsDto
             {
@@ -322,7 +331,9 @@ public class ThemeDefaultUiCustomizer : UiThemeCustomizerBase, IUiCustomizer
                 HoverableAside =
                     await GetSettingValueForTenantAsync<bool>(AppSettings.UiManagement.LeftAside.HoverableAside,
                         tenantId),
-                SearchActive = await GetSettingValueForApplicationAsync<bool>(AppSettings.UiManagement.SearchActive)
+                SearchActive = await GetSettingValueForApplicationAsync<bool>(AppSettings.UiManagement.SearchActive),
+                ModuleMenuStyle = ModuleMenuStyles.Normalize(
+                    await GetSettingValueForTenantAsync(AppSettings.UiManagement.ModuleMenuStyle, tenantId))
             },
             Footer = new ThemeFooterSettingsDto
             {

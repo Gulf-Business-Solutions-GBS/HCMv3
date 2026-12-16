@@ -1,9 +1,10 @@
-import { Component, inject, output, signal, viewChild } from '@angular/core';
+import { Component, HostListener, inject, output, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { AppNavigationService } from '../app-navigation.service';
 import { ScreenNavigationService } from '../screen-navigation.service';
 import { Router } from '@angular/router';
 
+import { SearchableScreen, searchScreens } from './menu-search';
 import { AutoComplete, AutoCompleteModule } from 'primeng/autocomplete';
 import { FormsModule } from '@angular/forms';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
@@ -15,13 +16,19 @@ import {
     SearchPeopleInput,
 } from '@shared/service-proxies/service-proxies';
 
+/** A screen of the menu, ready to be searched and opened. */
+interface MenuScreen extends SearchableScreen {
+    external?: boolean;
+    parameters?: any;
+}
+
 /** One row in the dropdown. `kind` decides which template renders it and what selecting it does. */
 interface GlobalSearchResult {
     kind: 'action' | 'person';
     /** Shown under "Recent", with a remove button. */
     recent?: boolean;
     name: string;
-    /** Job title and department, for a person. */
+    /** Job title and email for a person, place in the menu for a screen. */
     subtitle?: string;
     /** Action only. */
     route?: string;
@@ -62,12 +69,15 @@ export class MenuSearchBarComponent extends AppComponentBase {
     /** Enough to be worth reading; more would bury the action results in a shared dropdown. */
     private static readonly PeopleLimit = 8;
 
+    /** The same reasoning, for screens: the best matches come first, so the twentieth is already a poor one. */
+    private static readonly ActionsLimit = 20;
+
     private _appNavigationService = inject(AppNavigationService);
     private _screenNavigation = inject(ScreenNavigationService);
     private _globalSearchService = inject(GlobalSearchServiceProxy);
     private router = inject(Router);
 
-    allMenuItems: any[];
+    allMenuItems: MenuScreen[] = [];
 
     /**
      * A signal, not a plain field, because the app runs zoneless. People arrive over HTTP after the
@@ -101,11 +111,20 @@ export class MenuSearchBarComponent extends AppComponentBase {
         this.initializeMenuSearch();
     }
 
-    showMenuItem(menuItem): boolean {
-        return this._appNavigationService.showMenuItem(menuItem);
-    }
-
     private readonly _autoComplete = viewChild(AutoComplete);
+
+    /** Ctrl+K (Cmd+K) from anywhere puts the cursor in the search, so the menu is never needed. */
+    @HostListener('document:keydown', ['$event'])
+    focusOnShortcut(event: KeyboardEvent): void {
+        if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key?.toLowerCase() === 'k') {
+            const input = this._autoComplete()?.inputEL?.nativeElement as HTMLInputElement | undefined;
+            if (input?.offsetParent) {
+                event.preventDefault();
+                input.focus();
+                input.select();
+            }
+        }
+    }
 
     /** Identifies the latest search, so answers to superseded keystrokes can be dropped. */
     private _searchId = 0;
@@ -245,12 +264,8 @@ export class MenuSearchBarComponent extends AppComponentBase {
         }
 
         return {
-            kind: 'action',
+            ...this.toActionResult({ ...menuItem, code: this._screenNavigation.codeForRoute(menuItem.route) }),
             recent: true,
-            name: this.labelFor(menuItem.name, this._screenNavigation.codeForRoute(menuItem.route)),
-            route: menuItem.route,
-            external: menuItem.external,
-            parameters: menuItem.parameters,
         };
     }
 
@@ -287,30 +302,28 @@ export class MenuSearchBarComponent extends AppComponentBase {
     }
 
     /**
-     * Matches on name, route AND Screen Code, in the SAME box -- no second search field. Somebody who
-     * knows a screen is SPY007 should be able to type it where they already type its name, and somebody
-     * who does not should never notice codes exist here.
+     * Matches on name, Screen Code, legacy wording and place in the menu, in the SAME box -- no second search
+     * field. See menu-search.ts for the order. Somebody who knows a screen is SPY007 should be able to type it
+     * where they already type its name, and somebody who does not should never notice codes exist here.
      */
     private searchActions(query: string): GlobalSearchResult[] {
-        const lowered = query.toLowerCase();
+        const screens = this.allMenuItems.map((item) => ({ ...item, code: this._screenNavigation.codeForRoute(item.route) }));
 
-        return this.allMenuItems
-            .map((item) => ({ ...item, code: this._screenNavigation.codeForRoute(item.route) }))
-            .filter(
-                (item) =>
-                    item.name.toLowerCase().includes(lowered) ||
-                    item.route.toLowerCase().includes(lowered) ||
-                    (item.code && item.code.toLowerCase().includes(lowered))
-            )
-            .map((menuItem) => ({
-                kind: 'action' as const,
-                // The code rides in the label so a result is identifiable at a glance and the person
-                // learns the code of a screen they reached by name.
-                name: this.labelFor(menuItem.name, menuItem.code),
-                route: menuItem.route,
-                external: menuItem.external,
-                parameters: menuItem.parameters,
-            }));
+        return searchScreens(screens, query, MenuSearchBarComponent.ActionsLimit).map((screen) => this.toActionResult(screen));
+    }
+
+    private toActionResult(screen: MenuScreen & { code?: string }): GlobalSearchResult {
+        return {
+            kind: 'action',
+            // The code rides in the label so a result is identifiable at a glance and the person
+            // learns the code of a screen they reached by name.
+            name: this.labelFor(screen.name, screen.code),
+            // Where it sits: several screens share a name, and it teaches the menu to anyone who wants it.
+            subtitle: screen.path.join(' › ') || undefined,
+            route: screen.route,
+            external: screen.external,
+            parameters: screen.parameters,
+        };
     }
 
     private buildPeopleInput(query: string): SearchPeopleInput {
@@ -399,18 +412,15 @@ export class MenuSearchBarComponent extends AppComponentBase {
         return code && this._screenNavigation.showScreenCodes() ? name + ' (' + code + ')' : name;
     }
 
-    private getAllMenuItems() {
-        return this._appNavigationService
-            .getAllMenuItems()
-            .filter((item) => this.showMenuItem(item) && item.route)
-            .map((menuItem) => {
-                return {
-                    name: this.l(menuItem.name),
-                    route: menuItem.route,
-                    external: menuItem.external,
-                    parameters: menuItem.parameters,
-                };
-            });
+    private getAllMenuItems(): MenuScreen[] {
+        return this._appNavigationService.getVisibleScreens().map(({ item, path }) => ({
+            name: this.l(item.name),
+            key: item.name,
+            route: item.route,
+            path: path.map((group) => this.l(group)),
+            external: item.external,
+            parameters: item.parameters,
+        }));
     }
 
     private initializeMenuSearch() {

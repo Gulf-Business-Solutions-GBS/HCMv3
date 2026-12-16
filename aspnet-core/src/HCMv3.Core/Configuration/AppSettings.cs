@@ -44,6 +44,9 @@ public static class AppSettings
 
         public const string SearchActive = "App.UiManagement.MenuSearch";
 
+        /// <summary>One of <see cref="Configuration.ModuleMenuStyles"/>: burger menu or top menu.</summary>
+        public const string ModuleMenuStyle = "App.UiManagement.ModuleMenuStyle";
+
         public static class Header
         {
             public const string DesktopFixedHeader = "App.UiManagement.Header.DesktopFixedHeader";

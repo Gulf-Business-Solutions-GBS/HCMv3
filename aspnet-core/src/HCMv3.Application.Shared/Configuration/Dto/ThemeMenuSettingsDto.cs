@@ -19,5 +19,11 @@ public class ThemeMenuSettingsDto
     public bool EnableSecondary { get; set; }
 
     public bool HoverableAside { get; set; }
+
+    /// <summary>
+    /// How modules are picked: "burger" or "top". Only the default layout (and Theme14, which is the same
+    /// layout in other colours) uses it.
+    /// </summary>
+    public string ModuleMenuStyle { get; set; }
 }
 

@@ -369539,6 +369539,7 @@ export class ThemeMenuSettingsDto implements IThemeMenuSettingsDto {
     searchActive!: boolean;
     enableSecondary!: boolean;
     hoverableAside!: boolean;
+    moduleMenuStyle!: string | undefined;
 
     constructor(data?: IThemeMenuSettingsDto) {
         if (data) {
@@ -369560,6 +369561,7 @@ export class ThemeMenuSettingsDto implements IThemeMenuSettingsDto {
             this.searchActive = _data["searchActive"];
             this.enableSecondary = _data["enableSecondary"];
             this.hoverableAside = _data["hoverableAside"];
+            this.moduleMenuStyle = _data["moduleMenuStyle"];
         }
     }
 
@@ -369581,6 +369583,7 @@ export class ThemeMenuSettingsDto implements IThemeMenuSettingsDto {
         data["searchActive"] = this.searchActive;
         data["enableSecondary"] = this.enableSecondary;
         data["hoverableAside"] = this.hoverableAside;
+        data["moduleMenuStyle"] = this.moduleMenuStyle;
         return data;
     }
 }
@@ -369595,6 +369598,7 @@ export interface IThemeMenuSettingsDto {
     searchActive: boolean;
     enableSecondary: boolean;
     hoverableAside: boolean;
+    moduleMenuStyle: string | undefined;
 }
 
 export class ThemeSettingsDto implements IThemeSettingsDto {

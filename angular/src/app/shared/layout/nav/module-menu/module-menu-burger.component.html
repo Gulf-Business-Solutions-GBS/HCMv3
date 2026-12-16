@@ -1,0 +1,25 @@
+<button
+    type="button"
+    class="module-burger btn btn-sm btn-active-color-primary"
+    aria-controls="module-burger-list"
+    [attr.aria-expanded]="isOpen()"
+    (click)="toggle()">
+    <i class="fa fa-bars" aria-hidden="true"></i>
+    <span>{{ 'UiCustomization_Menu' | localize }}</span>
+</button>
+
+@if (isOpen()) {
+    <nav id="module-burger-list" class="module-list module-list--burger" [attr.aria-label]="'Modules' | localize">
+        @for (module of moduleNavigation.modules(); track module.name) {
+            <button
+                type="button"
+                class="module-list__item"
+                [class.module-list__item--active]="module.name === moduleNavigation.activeModule()?.name"
+                [attr.aria-current]="module.name === moduleNavigation.activeModule()?.name ? 'true' : null"
+                (click)="select(module)">
+                <i [ngClass]="module.icon" aria-hidden="true"></i>
+                <span>{{ module.name | localize }}</span>
+            </button>
+        }
+    </nav>
+}

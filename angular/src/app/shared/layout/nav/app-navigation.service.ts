@@ -3989,6 +3989,26 @@ export class AppNavigationService {
         return allMenuItems;
     }
 
+    /**
+     * Every screen this user can open, with the groups above it (outermost first), for the global search.
+     */
+    getVisibleScreens(): { item: AppMenuItem; path: string[] }[] {
+        const screens: { item: AppMenuItem; path: string[] }[] = [];
+        const collect = (items: AppMenuItem[], path: string[]) => {
+            for (const item of items.filter((candidate) => this.showMenuItem(candidate))) {
+                if (item.route) {
+                    screens.push({ item, path });
+                }
+
+                collect(item.items, [...path, item.name]);
+            }
+        };
+
+        collect(this.getMenu().items, []);
+
+        return screens;
+    }
+
     private getAllMenuItemsRecursive(menuItem: AppMenuItem): AppMenuItem[] {
         if (!menuItem.items) {
             return [menuItem];

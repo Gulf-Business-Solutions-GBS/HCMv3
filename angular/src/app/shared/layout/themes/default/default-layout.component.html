@@ -96,6 +96,9 @@
                           theirs. Hidden below lg: on a phone the header has room for the logo and the
                           controls, and squeezing a search field between them leaves all three unusable.
                         -->
+                        @if (moduleMenuStyle === 'burger') {
+                            <module-menu-burger class="d-none d-lg-flex align-items-center" />
+                        }
                         <div class="d-none d-lg-flex align-items-center flex-grow-1 justify-content-center px-4">
                             <menu-search-bar />
                         </div>
@@ -245,7 +248,7 @@
                         data-kt-scroll-wrappers="#kt_app_sidebar_menu"
                         data-kt-scroll-offset="5px"
                         data-kt-scroll-save-state="true">
-                        <side-bar-menu />
+                        <side-bar-menu [byModule]="true" />
                     </div>
                     <!--end::Menu wrapper-->
                 </div>
@@ -254,6 +257,9 @@
             <!--end::sidebar-->
             <!--begin::Main-->
             <div class="app-main app-content flex-column flex-row-fluid" id="kt_app_main">
+                @if (moduleMenuStyle === 'top') {
+                    <module-menu-top class="d-none d-lg-block" />
+                }
                 <!--begin::Content wrapper-->
                 <div class="d-flex flex-column flex-column-fluid pb-5">
                     <router-outlet />

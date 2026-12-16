@@ -1034,6 +1034,12 @@
     <text name="UiCustomization_Dark">Dark</text>
     <text name="UiCustomization_DropdownSkin">Dropdown skin</text>
     <text name="UiCustomization_Menu">Menu</text>
+    <text name="UiCustomization_ModuleMenuStyle">Module menu style</text>
+    <text name="UiCustomization_ModuleMenuStyle_Burger">Burger menu</text>
+    <text name="UiCustomization_ModuleMenuStyle_Top">Top menu</text>
+    <text name="UiCustomization_ModuleMenuStyle_Hint">Choose how users pick a module. In both styles the module's screens open in the left menu.</text>
+    <text name="MoreModules">More</text>
+    <text name="Modules">Modules</text>
     <text name="UiCustomization_MenuPosition">Position</text>
     <text name="UiCustomization_Left">Left</text>
     <text name="UiCustomization_Top">Top</text>

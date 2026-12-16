@@ -449,3 +449,20 @@ select.form-select:focus {
         display: inline-flex !important;
     }
 }
+
+/*
+ * Top menu together with a fixed page title (Visual Settings > Toolbar). Metronic pins the title right under
+ * the header and leaves room for it, which put the module tabs below the title. Here the tabs take the place
+ * under the header and the title moves down by their height. 30px is the
+ * padding Metronic adds above the content in this mode.
+ */
+@media (min-width: 992px) {
+    body[data-kt-app-header-fixed='true'][data-kt-app-toolbar-fixed='true'] module-menu-top {
+        margin-top: calc(-1 * (var(--bs-app-toolbar-height) + 30px));
+        margin-bottom: calc(var(--bs-app-toolbar-height) + 30px);
+    }
+
+    body[data-kt-app-header-fixed='true'][data-kt-app-toolbar-fixed='true'] module-menu-top ~ * .app-toolbar {
+        top: calc(var(--bs-app-header-height) + 45px);
+    }
+}

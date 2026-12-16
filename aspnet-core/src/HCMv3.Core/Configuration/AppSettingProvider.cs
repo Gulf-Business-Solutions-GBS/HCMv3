@@ -373,7 +373,10 @@ public class AppSettingProvider : SettingProvider
                     GetFromAppSettings(themeName + "." + AppSettings.UiManagement.Footer.MobileFixedFooter, "false"),
                     clientVisibilityProvider: _visibleSettingClientVisibilityProvider, scopes: SettingScopes.All),
                 new SettingDefinition(themeName + "." + AppSettings.UiManagement.SearchActive,
-                    GetFromAppSettings(themeName + "." + AppSettings.UiManagement.SearchActive, "false"),
+                    GetFromAppSettings(themeName + "." + AppSettings.UiManagement.SearchActive, "true"),
+                    clientVisibilityProvider: _visibleSettingClientVisibilityProvider, scopes: SettingScopes.All),
+                new SettingDefinition(themeName + "." + AppSettings.UiManagement.ModuleMenuStyle,
+                    GetFromAppSettings(themeName + "." + AppSettings.UiManagement.ModuleMenuStyle, ModuleMenuStyles.Burger),
                     clientVisibilityProvider: _visibleSettingClientVisibilityProvider, scopes: SettingScopes.All),
 
                 new SettingDefinition(themeName + "." + AppSettings.UiManagement.Toolbar.DesktopFixedToolbar,

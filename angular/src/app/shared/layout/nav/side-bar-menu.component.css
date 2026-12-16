@@ -128,3 +128,44 @@
 [dir='rtl'] .menu-item.here.menu-accordion > .menu-link {
     box-shadow: inset -2px 0 0 0 var(--bs-primary);
 }
+
+/* ---------- the open module's name, above its screens ---------- */
+.menu-module-name {
+    padding: 4px 16px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--bs-gray-900);
+}
+
+[data-kt-app-layout='dark-sidebar'] .menu-module-name,
+[data-kt-app-layout='dark-sidebar'] .menu-module-option {
+    color: #ffffff;
+}
+
+/* Collapsed to icons there is no room for a name; it is back as soon as the menu is hovered open. */
+[data-kt-app-sidebar-minimize='on'] .app-sidebar:not(:hover) .menu-module-name {
+    visibility: hidden;
+    white-space: nowrap;
+}
+
+.menu-module-picker,
+.menu-module-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: start;
+}
+
+.menu-module-picker {
+    justify-content: space-between;
+}
+
+.menu-module-option {
+    min-height: 40px;
+    padding: 6px 16px;
+    font-size: 13px;
+    color: var(--bs-gray-800);
+}

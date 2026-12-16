@@ -21,6 +21,8 @@ import { SideBarMenuComponent } from '../../nav/side-bar-menu.component';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { FooterComponent } from '../../footer.component';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { ModuleMenuBurgerComponent } from '../../nav/module-menu/module-menu-burger.component';
+import { ModuleMenuTopComponent } from '../../nav/module-menu/module-menu-top.component';
 import { MenuSearchBarComponent } from '../../nav/menu-search-bar/menu-search-bar.component';
 
 @Component({
@@ -44,11 +46,16 @@ import { MenuSearchBarComponent } from '../../nav/menu-search-bar/menu-search-ba
         FooterComponent,
         LocalizePipe,
         MenuSearchBarComponent,
+        ModuleMenuBurgerComponent,
+        ModuleMenuTopComponent,
     ],
 })
 export class DefaultLayoutComponent extends ThemesLayoutBaseComponent implements OnInit {
     private document = inject<Document>(DOCUMENT);
     private router = inject(Router);
+
+    /** Where the module is picked: 'burger' (the default) or 'top'. Chosen in Visual Settings. */
+    readonly moduleMenuStyle = this.currentTheme.baseSettings.menu.moduleMenuStyle === 'top' ? 'top' : 'burger';
 
     /** Metronic's lg breakpoint. Below it the sidebar is an off-canvas menu; at or above it, a fixed column. */
     private readonly mobileQuery = window.matchMedia('(max-width: 991.98px)');

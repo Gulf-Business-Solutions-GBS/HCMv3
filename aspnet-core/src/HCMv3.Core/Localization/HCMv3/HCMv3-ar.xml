@@ -706,6 +706,12 @@
     <text name="UiCustomization_Dark">داكن</text>
     <text name="UiCustomization_DropdownSkin">تصميم القائمة المنسدلة</text>
     <text name="UiCustomization_Menu">القائمة</text>
+    <text name="UiCustomization_ModuleMenuStyle">نمط قائمة الوحدات</text>
+    <text name="UiCustomization_ModuleMenuStyle_Burger">قائمة منسدلة جانبية</text>
+    <text name="UiCustomization_ModuleMenuStyle_Top">قائمة علوية</text>
+    <text name="UiCustomization_ModuleMenuStyle_Hint">اختر طريقة اختيار الوحدة. في كلا النمطين تظهر شاشات الوحدة في القائمة الجانبية.</text>
+    <text name="MoreModules">المزيد</text>
+    <text name="Modules">الوحدات</text>
     <text name="UiCustomization_MenuPosition">الموضع</text>
     <text name="UiCustomization_Left">يسار</text>
     <text name="UiCustomization_Top">فوق</text>

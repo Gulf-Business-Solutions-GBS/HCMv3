@@ -1,0 +1,135 @@
+/*
+ * The module picker, in both its forms. Theme variables throughout, so light, dark and the legacy skin all
+ * follow. Logical properties (inset-inline-*, text-align: start) so Arabic mirrors without extra rules.
+ */
+:host {
+    position: relative;
+    display: block;
+}
+
+/* The tabs stay in view with the header while the page scrolls under them. */
+:host(module-menu-top) {
+    position: sticky;
+    top: var(--bs-app-header-height);
+    z-index: 99;
+}
+
+/* ---------- list of modules: burger menu, and the top menu's dropdown ---------- */
+.module-list {
+    position: absolute;
+    top: 100%;
+    z-index: 110;
+    width: 250px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    padding: 6px;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 8px;
+    background: var(--bs-body-bg);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+.module-list--burger {
+    inset-inline-start: 0;
+}
+
+.module-list--more {
+    inset-inline-end: 0;
+}
+
+.module-list__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 34px;
+    padding: 5px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--bs-body-color);
+    font-size: 13px;
+    text-align: start;
+}
+
+.module-list__item i {
+    flex: 0 0 18px;
+    color: var(--bs-gray-600);
+}
+
+.module-list__item:hover {
+    background: var(--bs-gray-100);
+}
+
+.module-list__item--active,
+.module-list__item--active i {
+    color: var(--bs-primary);
+    font-weight: 600;
+}
+
+/* ---------- burger button ---------- */
+.module-burger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.module-burger i {
+    font-size: 18px;
+}
+
+/* ---------- top menu ---------- */
+.module-tabs {
+    display: flex;
+    align-items: stretch;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--bs-border-color);
+    background: var(--bs-body-bg);
+}
+
+.module-tabs__tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 44px;
+    padding: 4px 8px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--bs-gray-700);
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.module-tabs > .module-tabs__tab,
+.module-tabs__more {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.module-tabs__more {
+    position: relative;
+}
+
+.module-tabs__tab i {
+    font-size: 10px;
+}
+
+.module-tabs__tab:hover {
+    color: var(--bs-primary);
+}
+
+.module-tabs__tab--active {
+    border-bottom-color: var(--bs-primary);
+    color: var(--bs-primary);
+    font-weight: 600;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: -2px;
+}
