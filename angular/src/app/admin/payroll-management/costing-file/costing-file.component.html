@@ -159,17 +159,28 @@
                                 <span>{{ 'GenerateCostingFile' | localize }}</span>
                             </button>
 
-                            <button type="button" class="btn btn-warning" [disabled]="!isRunning()" (click)="requestStop()">
+                            <button type="button" class="btn btn-warning" [disabled]="!isCostingRunning()" (click)="requestStop()">
                                 <i class="fa fa-stop btn-md-icon"></i>
-                                <span>{{ 'StopProcess' | localize }}</span>
+                                <span>{{ 'StopCostingFile' | localize }}</span>
                             </button>
+                        }
 
+                        <!-- Legacy Clear Status empties the one log that both runs share. -->
+                        @if (('Pages.PayrollManagement.CostingFile.Run' | permission) || ('Pages.PayrollManagement.PostJv.Post' | permission)) {
                             <button type="button" class="btn btn-light" [disabled]="isRunning()" (click)="clearStatus()">
                                 <i class="fa fa-eraser btn-md-icon"></i>
                                 <span>{{ 'ClearStatus' | localize }}</span>
                             </button>
                         }
 
+                        @if ('Pages.PayrollManagement.CostingFile.Export' | permission) {
+                            <button type="button" class="btn btn-success" [disabled]="!canSubmit()" (click)="exportCostingFile()">
+                                <i class="fa fa-file-excel btn-md-icon"></i>
+                                <span>{{ 'ExportCostingFile' | localize }}</span>
+                            </button>
+                        }
+
+                        <!-- Not in legacy: Post JV posts only a JV that has been previewed and is still current. -->
                         <button type="button" class="btn btn-secondary" [disabled]="!canSubmit()" (click)="previewJournalVoucher()">
                             <i class="fa fa-table btn-md-icon"></i>
                             <span>{{ 'JournalVoucher' | localize }}</span>
@@ -180,10 +191,20 @@
                             <span>{{ 'ValidateJV' | localize }}</span>
                         </button>
 
-                        @if ('Pages.PayrollManagement.CostingFile.Export' | permission) {
-                            <button type="button" class="btn btn-success" [disabled]="!canSubmit()" (click)="exportCostingFile()">
-                                <i class="fa fa-file-excel btn-md-icon"></i>
-                                <span>{{ 'ExportCostingFile' | localize }}</span>
+                        @if ('Pages.PayrollManagement.PostJv.Post' | permission) {
+                            <button
+                                type="button"
+                                class="btn btn-primary"
+                                [disabled]="!canPost()"
+                                [pTooltip]="postBlockedReason()"
+                                (click)="postJournalVoucher()">
+                                <i class="fa fa-paper-plane btn-md-icon"></i>
+                                <span>{{ 'PostJv' | localize }}</span>
+                            </button>
+
+                            <button type="button" class="btn btn-warning" [disabled]="!isPostJvRunning()" (click)="requestStop()">
+                                <i class="fa fa-stop btn-md-icon"></i>
+                                <span>{{ 'StopPostJV' | localize }}</span>
                             </button>
                         }
                     </div>

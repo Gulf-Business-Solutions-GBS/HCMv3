@@ -116,4 +116,38 @@ public class CostRegisterDetailsAppService_Tests : PayrollManagementAppServiceTe
         result.Items[0].Amount.ShouldBe(1500.5);
         result.Items[0].CostElement1Id.ShouldBe(costElementId);
     }
+
+    [Fact]
+    public async Task Should_List_The_Account_Code_And_Currency_Name()
+    {
+        var employeeId = CreateEmployee();
+        var costRegisterId = CreateCostRegister(employeeId);
+        var wageTypeId = CreateWageType("CRD_WT2");
+        var accountInfoId = CreateAccountInfo("CRD_AI2");
+        var currency = new HCMv3.GeneralMasterInfo.Currency
+        {
+            TenantId = AbpSession.TenantId ?? 1,
+            Code = "CRD_KWD",
+            NameEn = "Kuwaiti Dinar",
+            NameAr = "دينار",
+            DecimalCount = 3
+        };
+        Context.Currencies.Add(currency);
+        Context.SaveChanges();
+        var service = CreateAppService();
+
+        await service.CreateOrEdit(new CreateOrEditCostRegisterDetailDto
+        {
+            CostRegisterId = costRegisterId,
+            WageTypeId = wageTypeId,
+            AccountInfoId = accountInfoId,
+            CurrencyId = currency.Id,
+            Amount = 10
+        });
+
+        var item = (await service.GetAll(new GetAllCostRegisterDetailsInput { CostRegisterId = costRegisterId })).Items[0];
+
+        item.AccountInfoCode.ShouldBe("CRD_AI2");
+        item.CurrencyName.ShouldBe("Kuwaiti Dinar");
+    }
 }

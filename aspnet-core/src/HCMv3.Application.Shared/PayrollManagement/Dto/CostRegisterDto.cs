@@ -12,6 +12,9 @@ public class CostRegisterDto : EntityDto<int>
 
     public string EmployeeCode { get; set; }
 
+    /// <summary>Legacy list column "Employee" (FullNameEn).</summary>
+    public string EmployeeFullNameEn { get; set; }
+
     public DateTime Period { get; set; }
 
     public PayrollRunType PayrollRunType { get; set; }

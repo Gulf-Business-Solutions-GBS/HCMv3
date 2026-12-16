@@ -23,19 +23,20 @@
             <div class="card-body">
                 @if (register(); as register) {
                     <div class="row">
-                        <div class="col-md-4 mb-5">
-                            <label class="form-label">{{ 'EmployeeId' | localize }}</label>
-                            <div class="form-control-plaintext fw-bold">{{ register.employeeCode }}</div>
+                        <!-- Fields and order as legacy (LHRMS) CostRegister_DetailView: Employee, Period | Payroll Run Type. -->
+                        <div class="col-md-6 mb-5">
+                            <label class="form-label">{{ 'Employee' | localize }}</label>
+                            <div class="form-control-plaintext fw-bold">{{ employeeLabel() }}</div>
                         </div>
-                        <div class="col-md-4 mb-5">
-                            <label class="form-label">{{ 'Period' | localize }}</label>
-                            <div class="form-control-plaintext fw-bold">{{ register.period | luxonFormat: 'DD' }}</div>
-                        </div>
-                        <div class="col-md-4 mb-5">
+                        <div class="col-md-6 mb-5">
                             <label class="form-label">{{ 'PayrollRunType' | localize }}</label>
                             <div class="form-control-plaintext fw-bold">
                                 {{ register.payrollRunType === 0 ? ('Regular' | localize) : ('OffCycle' | localize) }}
                             </div>
+                        </div>
+                        <div class="col-md-6 mb-5">
+                            <label class="form-label">{{ 'Period' | localize }}</label>
+                            <div class="form-control-plaintext fw-bold">{{ register.period | luxonFormat: 'DD' }}</div>
                         </div>
                     </div>
                 }

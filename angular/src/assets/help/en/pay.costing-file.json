@@ -3,7 +3,7 @@
   "lang": "en",
   "title": "Cost Engine",
   "entity": null,
-  "overviewHtml": "<p>Turns a period's salary registers into cost registers, split by the employees' accounts and cost elements, and shows the journal voucher (JV) that results, ready to be posted to Dynamics 365 Finance on <strong>Post JV</strong>.</p><p>The usual order is: choose the payroll area, run type and period, press <strong>Generate Costing File</strong> and wait for the run to finish, then press <strong>Journal Voucher</strong> to see the JV lines and <strong>Validate JV</strong> to check that debit equals credit. <strong>Export costing file</strong> downloads the same lines as a file.</p><p><strong>Generate Costing File</strong> runs in the background: the status panel shows its progress, and <strong>Show details</strong> lists each employee's result. Only one finance run (Cost Engine or Post JV) can be in progress at a time; a run that has given no sign of life for 20 minutes no longer blocks a new one.</p><p>:::admin The run's log is the same table the Project Cost Engine and Post JV use, and every run starts by emptying it, as in the old system. Starting any of them clears what the others left there. :::</p>",
+  "overviewHtml": "<p>Turns a period's salary registers into cost registers, split by the employees' accounts and cost elements, and shows the journal voucher (JV) that results, and posts it to Dynamics 365 Finance with <strong>Post JV</strong>, all on this one screen as in the old system.</p><p>The usual order is: choose the payroll area, run type and period, press <strong>Generate Costing File</strong> and wait for the run to finish, then press <strong>Journal Voucher</strong> to see the JV lines and <strong>Validate JV</strong> to check that debit equals credit. <strong>Export costing file</strong> downloads the same lines as a file. Finally press <strong>Post JV</strong> to send the previewed JV to Dynamics 365.</p><p><strong>Generate Costing File</strong> and <strong>Post JV</strong> run in the background: the status panel shows its progress, and <strong>Show details</strong> lists each employee's result. Only one finance run (Cost Engine or Post JV) can be in progress at a time; a run that has given no sign of life for 20 minutes no longer blocks a new one.</p><p>:::admin The run's log is the same table the Project Cost Engine and Post JV use, and every run starts by emptying it, as in the old system. Starting any of them clears what the others left there. :::</p>",
   "aliasIndex": {},
   "fields": [
     {
@@ -74,12 +74,12 @@
     },
     {
       "id": "pay.finance.stop",
-      "label": "StopProcess",
+      "label": "StopCostingFile",
       "section": null,
       "aliases": [],
       "rules": null,
       "when": null,
-      "html": "<p><strong>What it is.</strong> Asks the run in progress to stop.</p><p><strong>Why it matters.</strong> The cost run stops before the next employee. A posting run stops before its next journal (or next employee for an off-cycle run), never in the middle of a journal.</p>",
+      "html": "<p><strong>What it is.</strong> Asks the run in progress to stop: <strong>Stop Costing File</strong> a cost run, <strong>Stop Post JV</strong> a posting run.</p><p><strong>Why it matters.</strong> The cost run stops before the next employee. A posting run stops before its next journal (or next employee for an off-cycle run), never in the middle of a journal.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -128,13 +128,24 @@
       "stub": false
     },
     {
+      "id": "pay.post-jv.post",
+      "label": "PostJv",
+      "section": null,
+      "aliases": [],
+      "rules": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Sends the previewed JV to Dynamics 365 Finance, after you confirm. Available only when a balanced preview is on screen and the area has its FI company and FI bank; otherwise hovering over the button shows why.</p><p><strong>Example.</strong> Regular run for April: one salary journal, \"Payroll/Salary JV Posted Successfully.\", with its journal batch number.</p><p><strong>Why it matters.</strong> Refused, before the run is queued and again before the first journal is sent, when posting to Dynamics 365 Finance is switched off in the <strong>Integration Center</strong> or the JV has changed since it was previewed. A <strong>Regular</strong> run posts the area as one journal, or two (salary and provision) when <em>Separate Provision Posting</em> is on. An <strong>Off Cycle</strong> run posts one journal per employee. If a journal fails part-way, what has already reached Dynamics 365 stays there and is not reversed: the failure line in <strong>Show details</strong> names the journals already posted. Needs the right to post JVs.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "pay.finance.run-status",
       "label": "EngineRunProgress",
       "section": null,
       "aliases": [],
       "rules": null,
       "when": null,
-      "html": "<p><strong>What it is.</strong> The status panel of the latest finance run: its status (Running, Completed, Completed With Errors, Stopped By Operator or Interrupted), when and by whom it started, how many employees are done of the total, the current employee, an estimate of the time left, and the counts of all, successful and failed records.</p><p><strong>Example.</strong> \"120 of 400 employees processed\"</p><p><strong>Why it matters.</strong> It refreshes itself while a run is in progress.</p>",
+      "html": "<p><strong>What it is.</strong> The status panel of the latest run started here, cost run or posting: its status (Running, Completed, Completed With Errors, Stopped By Operator or Interrupted), when and by whom it started, how many employees are done of the total, the current employee, an estimate of the time left, and the counts of all, successful and failed records.</p><p><strong>Example.</strong> \"120 of 400 employees processed\"</p><p><strong>Why it matters.</strong> It refreshes itself while a run is in progress.</p>",
       "adminHtml": "",
       "stub": false
     },

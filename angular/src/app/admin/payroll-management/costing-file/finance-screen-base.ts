@@ -1,4 +1,4 @@
-import { Directive, OnDestroy, OnInit, computed, signal, viewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, signal, viewChild } from '@angular/core';
 import { DateTime } from 'luxon';
 import { finalize } from 'rxjs/operators';
 
@@ -28,7 +28,11 @@ import { FinanceScreenApi } from './finance-screen-api';
  *
  * Long runs are background jobs on the server; the status is polled while one is going (legacy's timer1).
  */
-@Directive()
+// A @Component like AppComponentBase: Angular refuses a @Directive that extends a component (NG0903).
+@Component({
+    template: '',
+    standalone: false,
+})
 export abstract class FinanceScreenBase extends AppComponentBase implements OnInit, OnDestroy {
     /** Legacy timer interval for the status panel. */
     static readonly PollMilliseconds = 3000;
@@ -277,8 +281,21 @@ export abstract class FinanceScreenBase extends AppComponentBase implements OnIn
 
     // ------------------------------------------------------------------ status panel
 
+    /**
+     * The API whose run the status panel follows. The Cost Engine screen switches it between the cost engine and
+     * Post JV, as legacy's one status panel showed whichever of the two was started last.
+     */
+    protected statusApi(): FinanceScreenApi {
+        return this.api;
+    }
+
+    /** The API that empties the run log for Clear Status; the log is one table, so either screen's API will do. */
+    protected clearStatusApi(): FinanceScreenApi {
+        return this.statusApi();
+    }
+
     refreshStatus(): void {
-        this.api.getProcessStatus().subscribe((status) => {
+        this.statusApi().getProcessStatus().subscribe((status) => {
             this.status.set(status);
 
             if (status.isRunning) {
@@ -297,7 +314,7 @@ export abstract class FinanceScreenBase extends AppComponentBase implements OnIn
 
     /** Legacy Stop button. */
     requestStop(): void {
-        this.api.requestStop().subscribe(() => {
+        this.statusApi().requestStop().subscribe(() => {
             this.notify.info(this.l('EngineRunStopRequested'));
             this.refreshStatus();
         });
@@ -306,7 +323,7 @@ export abstract class FinanceScreenBase extends AppComponentBase implements OnIn
     /** Legacy "Clear Status" -> TruncateLog. */
     clearStatus(): void {
         this.busy.set(true);
-        this.api
+        this.clearStatusApi()
             .clearProcessStatus()
             .pipe(finalize(() => this.busy.set(false)))
             .subscribe(() => {
@@ -316,7 +333,7 @@ export abstract class FinanceScreenBase extends AppComponentBase implements OnIn
     }
 
     showDetails(): void {
-        this.logModal().show(this.api);
+        this.logModal().show(this.statusApi());
     }
 
     private startPolling(): void {

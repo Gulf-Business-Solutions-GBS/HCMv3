@@ -4,9 +4,12 @@ using System.Threading.Tasks;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Domain.Repositories;
+using Abp.Extensions;
 using Abp.Linq.Extensions;
 using HCMv3.Authorization;
+using HCMv3.GeneralMasterInfo.Dto;
 using HCMv3.PayrollManagement.Dto;
+using HCMv3.PersonnelAdministration;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -21,10 +24,14 @@ namespace HCMv3.PayrollManagement;
 public class CostRegistersAppService : HCMv3AppServiceBase, ICostRegistersAppService
 {
     private readonly IRepository<CostRegister> _costRegisterRepository;
+    private readonly IRepository<Employee> _employeeRepository;
 
-    public CostRegistersAppService(IRepository<CostRegister> costRegisterRepository)
+    public CostRegistersAppService(
+        IRepository<CostRegister> costRegisterRepository,
+        IRepository<Employee> employeeRepository)
     {
         _costRegisterRepository = costRegisterRepository;
+        _employeeRepository = employeeRepository;
     }
 
     [HttpPost]
@@ -87,6 +94,31 @@ public class CostRegistersAppService : HCMv3AppServiceBase, ICostRegistersAppSer
         await _costRegisterRepository.DeleteAsync(input.Id);
     }
 
+    /// <summary>Legacy's employee lookup has no criteria: every employee of the tenant is offered.</summary>
+    [HttpPost]
+    public async Task<ListResultDto<SimpleLookupDto>> GetEmployeesForLookup(GetCostRegisterEmployeesInput input)
+    {
+        var filter = input?.Filter?.Trim();
+
+        var items = await _employeeRepository.GetAll()
+            .WhereIf(!filter.IsNullOrWhiteSpace(), e =>
+                e.Code.Contains(filter) ||
+                e.FullNameEn.Contains(filter) ||
+                e.FullNameAr.Contains(filter))
+            .OrderBy(e => e.Code.Length)
+            .ThenBy(e => e.Code)
+            .Select(e => new SimpleLookupDto
+            {
+                Id = e.Id,
+                Code = e.Code,
+                NameEn = e.FullNameEn,
+                NameAr = e.FullNameAr
+            })
+            .ToListAsync();
+
+        return new ListResultDto<SimpleLookupDto>(items);
+    }
+
     [AbpAuthorize(AppPermissions.Pages_PayrollManagement_CostRegisters_Create)]
     protected virtual async Task CreateAsync(CreateOrEditCostRegisterDto input)
     {
@@ -121,6 +153,7 @@ public class CostRegistersAppService : HCMv3AppServiceBase, ICostRegistersAppSer
             Id = entity.Id,
             EmployeeId = entity.EmployeeId,
             EmployeeCode = entity.Employee?.Code,
+            EmployeeFullNameEn = entity.Employee?.FullNameEn,
             Period = entity.Period,
             PayrollRunType = entity.PayrollRunType
         };

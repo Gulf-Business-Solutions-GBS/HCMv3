@@ -21408,6 +21408,62 @@ export class CostRegistersServiceProxy {
         }
         return _observableOf(null as any);
     }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    getEmployeesForLookup(body?: GetCostRegisterEmployeesInput | undefined): Observable<ListResultDtoOfSimpleLookupDto> {
+        let url_ = this.baseUrl + "/api/services/app/CostRegisters/GetEmployeesForLookup";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetEmployeesForLookup(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetEmployeesForLookup(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+        }));
+    }
+
+    protected processGetEmployeesForLookup(response: HttpResponseBase): Observable<ListResultDtoOfSimpleLookupDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ListResultDtoOfSimpleLookupDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
 }
 
 @Injectable()
@@ -189087,6 +189143,7 @@ export class CostRegisterDetailDto implements ICostRegisterDetailDto {
     wageTypeId!: number;
     wageTypeName!: string | undefined;
     accountInfoId!: number;
+    accountInfoCode!: string | undefined;
     accountInfoName!: string | undefined;
     costElement1Id!: number | undefined;
     costElement2Id!: number | undefined;
@@ -189097,6 +189154,7 @@ export class CostRegisterDetailDto implements ICostRegisterDetailDto {
     costElement7Id!: number | undefined;
     amount!: number;
     currencyId!: number | undefined;
+    currencyName!: string | undefined;
 
     constructor(data?: ICostRegisterDetailDto) {
         if (data) {
@@ -189114,6 +189172,7 @@ export class CostRegisterDetailDto implements ICostRegisterDetailDto {
             this.wageTypeId = _data["wageTypeId"];
             this.wageTypeName = _data["wageTypeName"];
             this.accountInfoId = _data["accountInfoId"];
+            this.accountInfoCode = _data["accountInfoCode"];
             this.accountInfoName = _data["accountInfoName"];
             this.costElement1Id = _data["costElement1Id"];
             this.costElement2Id = _data["costElement2Id"];
@@ -189124,6 +189183,7 @@ export class CostRegisterDetailDto implements ICostRegisterDetailDto {
             this.costElement7Id = _data["costElement7Id"];
             this.amount = _data["amount"];
             this.currencyId = _data["currencyId"];
+            this.currencyName = _data["currencyName"];
         }
     }
 
@@ -189141,6 +189201,7 @@ export class CostRegisterDetailDto implements ICostRegisterDetailDto {
         data["wageTypeId"] = this.wageTypeId;
         data["wageTypeName"] = this.wageTypeName;
         data["accountInfoId"] = this.accountInfoId;
+        data["accountInfoCode"] = this.accountInfoCode;
         data["accountInfoName"] = this.accountInfoName;
         data["costElement1Id"] = this.costElement1Id;
         data["costElement2Id"] = this.costElement2Id;
@@ -189151,6 +189212,7 @@ export class CostRegisterDetailDto implements ICostRegisterDetailDto {
         data["costElement7Id"] = this.costElement7Id;
         data["amount"] = this.amount;
         data["currencyId"] = this.currencyId;
+        data["currencyName"] = this.currencyName;
         return data;
     }
 }
@@ -189161,6 +189223,7 @@ export interface ICostRegisterDetailDto {
     wageTypeId: number;
     wageTypeName: string | undefined;
     accountInfoId: number;
+    accountInfoCode: string | undefined;
     accountInfoName: string | undefined;
     costElement1Id: number | undefined;
     costElement2Id: number | undefined;
@@ -189171,12 +189234,14 @@ export interface ICostRegisterDetailDto {
     costElement7Id: number | undefined;
     amount: number;
     currencyId: number | undefined;
+    currencyName: string | undefined;
 }
 
 export class CostRegisterDto implements ICostRegisterDto {
     id!: number;
     employeeId!: number;
     employeeCode!: string | undefined;
+    employeeFullNameEn!: string | undefined;
     period!: DateTime;
     payrollRunType!: PayrollRunType;
 
@@ -189194,6 +189259,7 @@ export class CostRegisterDto implements ICostRegisterDto {
             this.id = _data["id"];
             this.employeeId = _data["employeeId"];
             this.employeeCode = _data["employeeCode"];
+            this.employeeFullNameEn = _data["employeeFullNameEn"];
             this.period = _data["period"] ? DateTime.fromISO(_data["period"].toString()) : undefined as any;
             this.payrollRunType = _data["payrollRunType"];
         }
@@ -189211,6 +189277,7 @@ export class CostRegisterDto implements ICostRegisterDto {
         data["id"] = this.id;
         data["employeeId"] = this.employeeId;
         data["employeeCode"] = this.employeeCode;
+        data["employeeFullNameEn"] = this.employeeFullNameEn;
         data["period"] = this.period ? this.period.toString() : undefined as any;
         data["payrollRunType"] = this.payrollRunType;
         return data;
@@ -189221,6 +189288,7 @@ export interface ICostRegisterDto {
     id: number;
     employeeId: number;
     employeeCode: string | undefined;
+    employeeFullNameEn: string | undefined;
     period: DateTime;
     payrollRunType: PayrollRunType;
 }
@@ -262659,6 +262727,42 @@ export class GetCostRegisterDetailForEditOutput implements IGetCostRegisterDetai
 
 export interface IGetCostRegisterDetailForEditOutput {
     costRegisterDetail: CreateOrEditCostRegisterDetailDto;
+}
+
+export class GetCostRegisterEmployeesInput implements IGetCostRegisterEmployeesInput {
+    filter!: string | undefined;
+
+    constructor(data?: IGetCostRegisterEmployeesInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.filter = _data["filter"];
+        }
+    }
+
+    static fromJS(data: any): GetCostRegisterEmployeesInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetCostRegisterEmployeesInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["filter"] = this.filter;
+        return data;
+    }
+}
+
+export interface IGetCostRegisterEmployeesInput {
+    filter: string | undefined;
 }
 
 export class GetCostRegisterForEditOutput implements IGetCostRegisterForEditOutput {

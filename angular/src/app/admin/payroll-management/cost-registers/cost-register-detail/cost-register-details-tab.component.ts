@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, input, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
+    CostElementSlotDto,
     CostRegisterDetailDto,
     CostRegisterDetailsServiceProxy,
     GetAllCostRegisterDetailsInput,
@@ -74,6 +75,17 @@ export class CostRegisterDetailsTabComponent extends AppComponentBase implements
                 this.primengTableHelper.records.set(result.items);
                 this.primengTableHelper.hideLoadingIndicator();
             });
+    }
+
+    /** Legacy shows the account and cost elements as CodeWithNameEn ("code-name"). */
+    codeWithName(code: string | undefined, name: string | undefined): string {
+        return [code, name].filter((part) => !!part).join('-');
+    }
+
+    costElementLabel(slot: CostElementSlotDto, record: CostRegisterDetailDto): string {
+        const code = this.costElementSlots.valueCode(slot, record);
+        const name = this.costElementSlots.valueName(slot, record);
+        return code && name && code !== name ? this.codeWithName(code, name) : code || name;
     }
 
     reloadPage(): void {

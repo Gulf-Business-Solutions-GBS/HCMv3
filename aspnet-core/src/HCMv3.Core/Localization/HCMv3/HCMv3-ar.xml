@@ -4607,6 +4607,8 @@
     <text name="AllRecords">جميع السجلات</text>
     <text name="ClearStatus">مسح الحالة</text>
     <text name="StopProcess">إيقاف العملية</text>
+    <text name="StopCostingFile">إيقاف ملف التكلفة</text>
+    <text name="StopPostJV">إيقاف ترحيل قيد اليومية</text>
     <text name="CostingFileRunCompleted">اكتمل تشغيل محرك التكلفة: {0} نجحت، {1} فشلت من أصل {2}.</text>
     <text name="CostingFileRunAborted">تم إيقاف محرك التكلفة قبل اكتماله.</text>
     <text name="AdministrationTools">أدوات الإدارة</text>

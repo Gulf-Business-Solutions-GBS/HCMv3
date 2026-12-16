@@ -36,6 +36,7 @@ public class CostRegisterDetailsAppService : HCMv3AppServiceBase, ICostRegisterD
         var query = _costRegisterDetailRepository.GetAll()
             .Include(d => d.WageType)
             .Include(d => d.AccountInfo)
+            .Include(d => d.Currency)
             .WhereIf(input.CostRegisterId.HasValue, d => d.CostRegisterId == input.CostRegisterId);
 
         var totalCount = await query.CountAsync();
@@ -123,6 +124,7 @@ public class CostRegisterDetailsAppService : HCMv3AppServiceBase, ICostRegisterD
             WageTypeId = entity.WageTypeId,
             WageTypeName = entity.WageType?.NameEn,
             AccountInfoId = entity.AccountInfoId,
+            AccountInfoCode = entity.AccountInfo?.Code,
             AccountInfoName = entity.AccountInfo?.NameEn,
             CostElement1Id = entity.CostElement1Id,
             CostElement2Id = entity.CostElement2Id,
@@ -132,7 +134,8 @@ public class CostRegisterDetailsAppService : HCMv3AppServiceBase, ICostRegisterD
             CostElement6Id = entity.CostElement6Id,
             CostElement7Id = entity.CostElement7Id,
             Amount = entity.Amount,
-            CurrencyId = entity.CurrencyId
+            CurrencyId = entity.CurrencyId,
+            CurrencyName = entity.Currency?.NameEn
         };
     }
 

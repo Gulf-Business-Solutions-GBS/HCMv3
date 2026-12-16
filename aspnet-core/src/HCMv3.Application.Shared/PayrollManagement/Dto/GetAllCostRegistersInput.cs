@@ -22,3 +22,10 @@ public class GetAllCostRegistersInput : PagedAndSortedResultRequestDto, IShouldN
         }
     }
 }
+
+/// <summary>Input of the employee lookup offered in the cost register dialog.</summary>
+public class GetCostRegisterEmployeesInput
+{
+    /// <summary>Optional text matched against the employee's code and English and Arabic names.</summary>
+    public string Filter { get; set; }
+}

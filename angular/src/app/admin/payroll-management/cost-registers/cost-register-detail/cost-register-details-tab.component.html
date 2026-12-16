@@ -32,15 +32,23 @@
                         ">
                         {{ 'Actions' | localize }}
                     </th>
-                    <th style="min-width: 180px">{{ 'WageTypeId' | localize }}</th>
-                    <th style="min-width: 180px">{{ 'AccountInfoId' | localize }}</th>
-                    <th style="min-width: 120px" pSortableColumn="amount">
-                        {{ 'Amount' | localize }}
-                        <p-sortIcon field="amount" />
+                    <!-- Columns and order as legacy (LHRMS) CostRegister_CostRegisterDetail_ListView. -->
+                    <th style="min-width: 180px" pSortableColumn="wageType.nameEn">
+                        {{ 'WageTypeId' | localize }}
+                        <p-sortIcon field="wageType.nameEn" />
+                    </th>
+                    <th style="min-width: 200px" pSortableColumn="accountInfo.code">
+                        {{ 'AccountInfoId' | localize }}
+                        <p-sortIcon field="accountInfo.code" />
                     </th>
                     @for (slot of costElementSlots.slots(); track slot.slot) {
                         <th style="min-width: 150px">{{ costElementSlots.label(slot) }}</th>
                     }
+                    <th style="min-width: 120px" pSortableColumn="amount">
+                        {{ 'Amount' | localize }}
+                        <p-sortIcon field="amount" />
+                    </th>
+                    <th style="min-width: 120px">{{ 'CurrencyId' | localize }}</th>
                 </tr>
             </ng-template>
             <ng-template #body let-record="$implicit">
@@ -56,11 +64,12 @@
                         </button>
                     </td>
                     <td style="min-width: 180px">{{ record.wageTypeName }}</td>
-                    <td style="min-width: 180px">{{ record.accountInfoName }}</td>
-                    <td style="min-width: 120px">{{ record.amount }}</td>
+                    <td style="min-width: 200px">{{ codeWithName(record.accountInfoCode, record.accountInfoName) }}</td>
                     @for (slot of costElementSlots.slots(); track slot.slot) {
-                        <td style="min-width: 150px">{{ costElementSlots.valueName(slot, record) }}</td>
+                        <td style="min-width: 150px">{{ costElementLabel(slot, record) }}</td>
                     }
+                    <td style="min-width: 120px">{{ record.amount }}</td>
+                    <td style="min-width: 120px">{{ record.currencyName }}</td>
                 </tr>
             </ng-template>
         </p-table>

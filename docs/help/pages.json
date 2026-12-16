@@ -10994,7 +10994,7 @@
         },
         {
           "id": "pay.finance.stop",
-          "label": "StopProcess"
+          "label": "StopCostingFile"
         },
         {
           "id": "pay.finance.clear",
@@ -11011,6 +11011,10 @@
         {
           "id": "pay.costing-file.export",
           "label": "ExportCostingFile"
+        },
+        {
+          "id": "pay.post-jv.post",
+          "label": "PostJv"
         },
         {
           "id": "pay.finance.run-status",

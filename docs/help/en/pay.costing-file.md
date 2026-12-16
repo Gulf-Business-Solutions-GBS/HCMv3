@@ -10,11 +10,11 @@ permissions: [Pages.PayrollManagement.CostingFile]
 
 ## Overview
 
-Turns a period's salary registers into cost registers, split by the employees' accounts and cost elements, and shows the journal voucher (JV) that results, ready to be posted to Dynamics 365 Finance on **Post JV**.
+Turns a period's salary registers into cost registers, split by the employees' accounts and cost elements, and shows the journal voucher (JV) that results, and posts it to Dynamics 365 Finance with **Post JV**, all on this one screen as in the old system.
 
-The usual order is: choose the payroll area, run type and period, press **Generate Costing File** and wait for the run to finish, then press **Journal Voucher** to see the JV lines and **Validate JV** to check that debit equals credit. **Export costing file** downloads the same lines as a file.
+The usual order is: choose the payroll area, run type and period, press **Generate Costing File** and wait for the run to finish, then press **Journal Voucher** to see the JV lines and **Validate JV** to check that debit equals credit. **Export costing file** downloads the same lines as a file. Finally press **Post JV** to send the previewed JV to Dynamics 365.
 
-**Generate Costing File** runs in the background: the status panel shows its progress, and **Show details** lists each employee's result. Only one finance run (Cost Engine or Post JV) can be in progress at a time; a run that has given no sign of life for 20 minutes no longer blocks a new one.
+**Generate Costing File** and **Post JV** run in the background: the status panel shows its progress, and **Show details** lists each employee's result. Only one finance run (Cost Engine or Post JV) can be in progress at a time; a run that has given no sign of life for 20 minutes no longer blocks a new one.
 
 :::admin
 The run's log is the same table the Project Cost Engine and Post JV use, and every run starts by emptying it, as in the old system. Starting any of them clears what the others left there.
@@ -74,10 +74,10 @@ The run's log is the same table the Project Cost Engine and Post JV use, and eve
 
 **Why it matters.** Refused while another finance run is in progress, naming who started it and when. Needs the right to run the Cost Engine.
 
-## Stop Process {#pay.finance.stop}
-<!-- alias:  -->
+## Stop Costing File / Stop Post JV {#pay.finance.stop}
+<!-- alias: Stop Process -->
 
-**What it is.** Asks the run in progress to stop.
+**What it is.** Asks the run in progress to stop: **Stop Costing File** a cost run, **Stop Post JV** a posting run.
 
 **Why it matters.** The cost run stops before the next employee. A posting run stops before its next journal (or next employee for an off-cycle run), never in the middle of a journal.
 
@@ -115,10 +115,19 @@ The run's log is the same table the Project Cost Engine and Post JV use, and eve
 
 **Why it matters.** Needs the right to export the costing file.
 
+## Post JV {#pay.post-jv.post}
+<!-- alias:  -->
+
+**What it is.** Sends the previewed JV to Dynamics 365 Finance, after you confirm. Available only when a balanced preview is on screen and the area has its FI company and FI bank; otherwise hovering over the button shows why.
+
+**Example.** Regular run for April: one salary journal, "Payroll/Salary JV Posted Successfully.", with its journal batch number.
+
+**Why it matters.** Refused, before the run is queued and again before the first journal is sent, when posting to Dynamics 365 Finance is switched off in the **Integration Center** or the JV has changed since it was previewed. A **Regular** run posts the area as one journal, or two (salary and provision) when *Separate Provision Posting* is on. An **Off Cycle** run posts one journal per employee. If a journal fails part-way, what has already reached Dynamics 365 stays there and is not reversed: the failure line in **Show details** names the journals already posted. Needs the right to post JVs.
+
 ## Run Progress {#pay.finance.run-status}
 <!-- alias:  -->
 
-**What it is.** The status panel of the latest finance run: its status (Running, Completed, Completed With Errors, Stopped By Operator or Interrupted), when and by whom it started, how many employees are done of the total, the current employee, an estimate of the time left, and the counts of all, successful and failed records.
+**What it is.** The status panel of the latest run started here, cost run or posting: its status (Running, Completed, Completed With Errors, Stopped By Operator or Interrupted), when and by whom it started, how many employees are done of the total, the current employee, an estimate of the time left, and the counts of all, successful and failed records.
 
 **Example.** "120 of 400 employees processed"
 

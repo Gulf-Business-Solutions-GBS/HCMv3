@@ -50,11 +50,15 @@ export class CostRegisterDetailComponent extends AppComponentBase implements OnI
     readonly register = signal<CostRegisterDto | undefined>(undefined);
     readonly loading = signal<boolean>(false);
 
-    readonly title = computed(() => {
+    /** The employee's code and name, as legacy's lookup shows it. */
+    readonly employeeLabel = computed(() => {
         const register = this.register();
-        return register?.employeeCode
-            ? `${this.l('CostRegisters')} - ${register.employeeCode}`
-            : this.l('CostRegisters');
+        return [register?.employeeCode, register?.employeeFullNameEn].filter((part) => !!part).join(' - ');
+    });
+
+    readonly title = computed(() => {
+        const label = this.employeeLabel();
+        return label ? `${this.l('CostRegisters')} - ${label}` : this.l('CostRegisters');
     });
 
     readonly canEdit = this.permission.isGranted('Pages.PayrollManagement.CostRegisters.Edit');

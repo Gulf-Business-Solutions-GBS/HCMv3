@@ -43,8 +43,19 @@
                                         ">
                                         {{ 'Actions' | localize }}
                                     </th>
-                                    <th style="min-width: 150px">{{ 'EmployeeId' | localize }}</th>
-                                    <th style="min-width: 150px">{{ 'Period' | localize }}</th>
+                                    <!-- Columns and order as legacy (LHRMS) CostRegister_ListView. -->
+                                    <th style="min-width: 100px" pSortableColumn="employee.code">
+                                        {{ 'EmpCode' | localize }}
+                                        <p-sortIcon field="employee.code" />
+                                    </th>
+                                    <th style="min-width: 220px" pSortableColumn="employee.fullNameEn">
+                                        {{ 'Employee' | localize }}
+                                        <p-sortIcon field="employee.fullNameEn" />
+                                    </th>
+                                    <th style="min-width: 120px" pSortableColumn="period">
+                                        {{ 'Period' | localize }}
+                                        <p-sortIcon field="period" />
+                                    </th>
                                     <th style="min-width: 150px">{{ 'PayrollRunType' | localize }}</th>
                                 </tr>
                             </ng-template>
@@ -66,10 +77,11 @@
                                             {{ 'Actions' | localize }}
                                         </button>
                                     </td>
-                                    <td style="min-width: 150px">
+                                    <td style="min-width: 100px">
                                         <a [routerLink]="['/app/admin/cost-registers', record.id]">{{ record.employeeCode }}</a>
                                     </td>
-                                    <td style="min-width: 150px">{{ record.period | luxonFormat: 'DD' }}</td>
+                                    <td style="min-width: 220px">{{ record.employeeFullNameEn }}</td>
+                                    <td style="min-width: 120px">{{ record.period | luxonFormat: 'DD' }}</td>
                                     <td style="min-width: 150px">{{ record.payrollRunType === 0 ? ('Regular' | localize) : ('OffCycle' | localize) }}</td>
                                 </tr>
                             </ng-template>

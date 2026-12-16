@@ -4679,6 +4679,8 @@
     <text name="AllRecords">All Records</text>
     <text name="ClearStatus">Clear Status</text>
     <text name="StopProcess">Stop Process</text>
+    <text name="StopCostingFile">Stop Costing File</text>
+    <text name="StopPostJV">Stop Post JV</text>
     <text name="CostingFileRunCompleted">Cost engine completed: {0} succeeded, {1} failed out of {2}.</text>
     <text name="CostingFileRunAborted">Cost engine was stopped before completing.</text>
 

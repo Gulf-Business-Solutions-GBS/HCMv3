@@ -13,10 +13,12 @@ public class CostRegistersAppService_Tests : PayrollManagementAppServiceTestBase
 {
     private CostRegistersAppService CreateAppService()
     {
-        return CreateService(() => new CostRegistersAppService(FakeRepository.For<CostRegister>(Context)));
+        return CreateService(() => new CostRegistersAppService(
+            FakeRepository.For<CostRegister>(Context),
+            FakeRepository.For<Employee>(Context)));
     }
 
-    private int CreateEmployee()
+    private int CreateEmployee(string code = null, string firstName = "F")
     {
         var nationality = new HCMv3.GeneralMasterInfo.Nationality
         {
@@ -30,7 +32,9 @@ public class CostRegistersAppService_Tests : PayrollManagementAppServiceTestBase
         var entity = new Employee
         {
             TenantId = AbpSession.TenantId ?? 1,
-            FirstNameEn = "F",
+            Code = code,
+            FirstNameEn = firstName,
+            FullNameEn = firstName + " L",
             LastNameEn = "L",
             FirstNameAr = "ف",
             LastNameAr = "ل",
@@ -87,5 +91,47 @@ public class CostRegistersAppService_Tests : PayrollManagementAppServiceTestBase
 
         await Should.ThrowAsync<Abp.Domain.Entities.EntityNotFoundException>(
             () => service.GetCostRegister(new Abp.Application.Services.Dto.EntityDto(999999)));
+    }
+
+    [Fact]
+    public async Task Should_List_The_Employee_Code_And_Name()
+    {
+        var employeeId = CreateEmployee("CR_E1", "Ahmad");
+        var service = CreateAppService();
+        await service.CreateOrEdit(new CreateOrEditCostRegisterDto
+        {
+            EmployeeId = employeeId,
+            Period = new DateTime(2026, 3, 1),
+            PayrollRunType = PayrollRunType.OffCycle
+        });
+
+        var item = (await service.GetAll(new GetAllCostRegistersInput { EmployeeId = employeeId })).Items[0];
+
+        item.EmployeeCode.ShouldBe("CR_E1");
+        item.EmployeeFullNameEn.ShouldBe("Ahmad L");
+    }
+
+    [Fact]
+    public async Task Should_Offer_Every_Employee_In_The_Lookup()
+    {
+        CreateEmployee("CR_LK1", "Lookup");
+        var service = CreateAppService();
+
+        var result = await service.GetEmployeesForLookup(new GetCostRegisterEmployeesInput());
+
+        result.Items.ShouldContain(e => e.Code == "CR_LK1" && e.NameEn == "Lookup L");
+    }
+
+    [Fact]
+    public async Task Should_Filter_The_Employee_Lookup_By_Code_Or_Name()
+    {
+        CreateEmployee("CR_FA1", "Zayed");
+        CreateEmployee("CR_FB1", "Omar");
+        var service = CreateAppService();
+
+        var result = await service.GetEmployeesForLookup(new GetCostRegisterEmployeesInput { Filter = "Zayed" });
+
+        result.Items.ShouldContain(e => e.Code == "CR_FA1");
+        result.Items.ShouldNotContain(e => e.Code == "CR_FB1");
     }
 }

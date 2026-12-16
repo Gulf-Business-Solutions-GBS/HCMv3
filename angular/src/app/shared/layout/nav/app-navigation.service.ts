@@ -1820,12 +1820,8 @@ export class AppNavigationService {
                         'flaticon-line-graph',
                         '/app/admin/costing-file'
                     ),
-                    new AppMenuItem(
-                        'PostJv',
-                        'Pages.PayrollManagement.PostJv',
-                        'flaticon-piggy-bank',
-                        '/app/admin/post-jv'
-                    ),
+                    // As in LHRMS, Post JV is done from the Cost Engine screen and its own menu item is hidden.
+                    // The /app/admin/post-jv route stays for direct links.
                     // Legacy HCM10.Web/UserControls/ImportExport/ -- the screen is cross-module (it can
                     // import ANY entity), but it is placed here so it sits next to the other operator
                     // "run something" screens rather than needing a new top-level group.
@@ -1962,12 +1958,6 @@ export class AppNavigationService {
                         'Pages.PayrollManagement.CostRegisters',
                         'flaticon-list-3',
                         '/app/admin/cost-registers'
-                    ),
-                    new AppMenuItem(
-                        'CostRegisterDetails',
-                        'Pages.PayrollManagement.CostRegisterDetails',
-                        'flaticon-list-3',
-                        '/app/admin/cost-register-details'
                     ),
                     new AppMenuItem(
                         'SalaryRegisters',

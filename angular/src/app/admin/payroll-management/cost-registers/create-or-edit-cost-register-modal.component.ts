@@ -1,9 +1,11 @@
-import { Component, inject, output, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, output, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     CostRegistersServiceProxy,
     CreateOrEditCostRegisterDto,
+    GetCostRegisterEmployeesInput,
     PayrollRunType,
+    SimpleLookupDto,
 } from '@shared/service-proxies/service-proxies';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
@@ -14,6 +16,7 @@ import { ButtonBusyDirective } from '../../../../shared/utils/button-busy.direct
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
+import { SelectModule } from 'primeng/select';
 
 @Component({
     selector: 'createOrEditCostRegisterModal',
@@ -25,6 +28,7 @@ import { DateInputDirective } from '@shared/common/dates/date-input.directive';
         ValidationMessagesComponent,
         ButtonBusyDirective,
         LocalizePipe,
+        SelectModule,
     ],
 })
 export class CreateOrEditCostRegisterModalComponent extends AppComponentBase {
@@ -37,6 +41,12 @@ export class CreateOrEditCostRegisterModalComponent extends AppComponentBase {
     readonly saving = signal<boolean>(false);
     readonly costRegister = signal<CreateOrEditCostRegisterDto>(new CreateOrEditCostRegisterDto());
 
+    /** Every employee of the tenant, as legacy's lookup offers them (no criteria). */
+    readonly employees = signal<SimpleLookupDto[]>([]);
+    readonly employeeOptions = computed(() =>
+        this.employees().map((e) => ({ id: e.id, label: [e.code, e.nameEn].filter((part) => !!part).join(' - ') }))
+    );
+
     readonly payrollRunTypes = [
         { value: PayrollRunType.Regular, name: 'Regular' },
         { value: PayrollRunType.OffCycle, name: 'OffCycle' },
@@ -44,9 +54,12 @@ export class CreateOrEditCostRegisterModalComponent extends AppComponentBase {
 
     show(costRegisterId?: number): void {
         this.active.set(true);
+        this.loadEmployees();
 
         if (!costRegisterId) {
-            this.costRegister.set(new CreateOrEditCostRegisterDto());
+            const record = new CreateOrEditCostRegisterDto();
+            record.payrollRunType = PayrollRunType.Regular;
+            this.costRegister.set(record);
             this.modal().show();
         } else {
             this._costRegistersService.getCostRegisterForEdit(costRegisterId).subscribe((result) => {
@@ -54,6 +67,12 @@ export class CreateOrEditCostRegisterModalComponent extends AppComponentBase {
                 this.modal().show();
             });
         }
+    }
+
+    private loadEmployees(): void {
+        this._costRegistersService
+            .getEmployeesForLookup(new GetCostRegisterEmployeesInput({ filter: undefined }))
+            .subscribe((result) => this.employees.set(result.items));
     }
 
     onShown(): void {

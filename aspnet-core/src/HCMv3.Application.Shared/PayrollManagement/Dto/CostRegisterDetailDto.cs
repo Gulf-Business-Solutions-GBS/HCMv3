@@ -15,6 +15,8 @@ public class CostRegisterDetailDto : EntityDto<int>
 
     public int AccountInfoId { get; set; }
 
+    public string AccountInfoCode { get; set; }
+
     public string AccountInfoName { get; set; }
 
     public int? CostElement1Id { get; set; }
@@ -34,4 +36,6 @@ public class CostRegisterDetailDto : EntityDto<int>
     public double Amount { get; set; }
 
     public int? CurrencyId { get; set; }
+
+    public string CurrencyName { get; set; }
 }

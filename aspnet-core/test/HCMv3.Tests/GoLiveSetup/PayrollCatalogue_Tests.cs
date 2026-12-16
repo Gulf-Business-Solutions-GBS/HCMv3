@@ -101,6 +101,15 @@ public class PayrollCatalogue_Tests : AppTestBase
     }
 
     [Fact]
+    public void Should_Not_Post_Net_Pay_Through_The_Cost_Engine()
+    {
+        // The cost engine skips Net Pay's wage accounts (legacy: !(Code == "9000" && AccountInfo != null)) and the
+        // JV posts net pay to the payroll area's FI bank, so a Net Pay flagged for FI posting fails every employee
+        // with "WageType : 'Net Pay' not configured". Legacy has the flag off.
+        Pack.WageTypes.Single(w => w.Code == "9000").IncludeInFIPosting.ShouldBeFalse();
+    }
+
+    [Fact]
     public void Should_Not_Repeat_A_Code()
     {
         Pack.WageTypes.GroupBy(w => w.Code).Where(g => g.Count() > 1).Select(g => g.Key).ShouldBeEmpty();
