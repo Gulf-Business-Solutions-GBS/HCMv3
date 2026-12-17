@@ -11,7 +11,7 @@
    ============================================================================ */
 
 [data-hcm-skin='legacy-ess'] {
-    /* Sampled from the legacy self-service screens. Navy is the chrome -- sidebar and sub-header -- and
+    /* Sampled from the legacy self-service screens. Navy is the chrome -- header and sub-header -- and
        the blue is what the legacy screens use for anything a person acts on: headings, figures, links. */
     --hcm-navy: #0b1c3f;
     --hcm-navy-dark: #071430;
@@ -57,62 +57,13 @@
     font-weight: 700;
 }
 
-/* ---------- sidebar ----------
-   The navy the user asked for. Metronic's dark-sidebar variables are set rather than its rules
-   overridden, so hover, active and minimised states keep working as they were built to. */
-[data-hcm-skin='legacy-ess'] .app-sidebar {
-    background-color: var(--hcm-navy) !important;
-    border-right: 0 !important;
+/* ---------- header and left menu ----------
+   Navy across the top; the left menu below it is light, so it keeps Metronic's own sidebar colours. */
+[data-hcm-skin='legacy-ess'] .hcm-module-shell {
+    --hcm-header-bg: var(--hcm-navy);
 }
 
-[data-hcm-skin='legacy-ess'] .app-sidebar .menu-title,
-[data-hcm-skin='legacy-ess'] .app-sidebar .menu-icon i,
-[data-hcm-skin='legacy-ess'] .app-sidebar .menu-arrow:after {
-    color: #c7d3e8 !important;
-}
-
-[data-hcm-skin='legacy-ess'] .app-sidebar .menu-link:hover .menu-title,
-[data-hcm-skin='legacy-ess'] .app-sidebar .menu-link:hover .menu-icon i {
-    color: #ffffff !important;
-}
-
-[data-hcm-skin='legacy-ess'] .app-sidebar .menu-link:hover,
-[data-hcm-skin='legacy-ess'] .app-sidebar .menu-item.here > .menu-link {
-    background-color: var(--hcm-navy-soft) !important;
-}
-
-[data-hcm-skin='legacy-ess'] .app-sidebar .menu-link.active {
-    background-color: var(--hcm-blue) !important;
-}
-
-[data-hcm-skin='legacy-ess'] .app-sidebar .menu-link.active .menu-title,
-[data-hcm-skin='legacy-ess'] .app-sidebar .menu-link.active .menu-icon i {
-    color: #ffffff !important;
-}
-
-[data-hcm-skin='legacy-ess'] .app-sidebar .menu-sub {
-    background-color: var(--hcm-navy-dark) !important;
-}
-
-/* Screen Codes stay legible against navy. They are a reference people read across the screen, so they
-   must not become decoration. */
-[data-hcm-skin='legacy-ess'] .app-sidebar .menu-scode {
-    color: #8fa6cc !important;
-    background: rgba(255, 255, 255, 0.06) !important;
-}
-
-[data-hcm-skin='legacy-ess'] .app-sidebar .menuSearchBarContainer .p-inputtext {
-    background-color: var(--hcm-navy-dark) !important;
-    border-color: var(--hcm-navy-soft) !important;
-    color: #dce5f3 !important;
-}
-
-/* ---------- header and toolbar ---------- */
-[data-hcm-skin='legacy-ess'] .app-header {
-    background-color: #ffffff !important;
-    border-bottom: 1px solid var(--hcm-line) !important;
-}
-
+/* ---------- toolbar ---------- */
 /* The navy band under the header, as on the legacy Home screen. */
 [data-hcm-skin='legacy-ess'] .app-toolbar {
     background-color: var(--hcm-navy) !important;

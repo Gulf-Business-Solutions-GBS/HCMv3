@@ -117,6 +117,13 @@ export class SideBarMenuComponent extends AppComponentBase implements OnInit, Af
         });
     }
 
+    /** How many screens a sub-menu holds, shown beside its name. */
+    screenCount(item: AppMenuItem): number {
+        return item.items
+            .filter((child) => this.showMenuItem(child))
+            .reduce((count, child) => count + (child.items.length ? this.screenCount(child) : 1), 0);
+    }
+
     pickModule(module: AppModule): void {
         this.isPickingModule.set(false);
         this.moduleNavigation.select(module);

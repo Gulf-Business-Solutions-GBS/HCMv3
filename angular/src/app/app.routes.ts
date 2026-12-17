@@ -168,6 +168,12 @@ export const appRoutes: Routes = [
                         data: { permission: 'Pages.Tenant.Dashboard' },
                     },
                     {
+                        // The first page of a module in the burger menu or the top menu.
+                        path: 'module/:name',
+                        loadComponent: () =>
+                            import('./main/module-overview/module-overview.component').then((m) => m.ModuleOverviewComponent),
+                    },
+                    {
                         // AI assistant (feat/ai-agent). On trial behind Ess.AiAgent; making it the landing page
                         // later means pointing the empty /app redirect and AppRouteGuard.selectBestRoute here.
                         path: 'ai-assistant',

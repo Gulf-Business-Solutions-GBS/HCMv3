@@ -1,4 +1,4 @@
-<div id="#kt_app_sidebar_menu" data-kt-menu="true" data-kt-menu-expand="false" [class]="menuClass()">
+<div id="#kt_app_sidebar_menu" data-kt-menu="true" data-kt-menu-expand="false" [class]="menuClass() + (byModule() ? ' menu-by-module' : '')">
     <!-- Favourites and Recently Visited used to sit here. They now live on the dashboard, below Quick
          Actions: putting them in the sidebar meant they scrolled with 585 menu items, and a shortcut you
          have to scroll the menu to reach is not a shortcut. The star on each menu item stays -- pinning
@@ -28,6 +28,16 @@
             }
         </div>
     } @else {
+        @if (byModule() && moduleNavigation.activeModule(); as module) {
+            @if (moduleNavigation.overviewRoute(module); as overview) {
+                <div class="menu-item">
+                    <a [routerLink]="overview" routerLinkActive="active" class="menu-link without-sub">
+                        <span class="menu-icon m-auto"><i class="flaticon-squares" aria-hidden="true"></i></span>
+                        <span class="menu-title">{{ 'Overview' | localize }}</span>
+                    </a>
+                </div>
+            }
+        }
         <ng-container [ngTemplateOutlet]="menuListTemplate" />
     }
 </div>
@@ -191,7 +201,12 @@
 
             <!-- if menu item has submenu child then put arrow icon -->
             @if (item.items.length && (!iconMenu() || parentItem != null)) {
-                <span class="menu-arrow"></span>
+                @if (byModule()) {
+                    <span class="menu-count">{{ screenCount(item) }}</span>
+                    <i class="fa fa-angle-right menu-chevron" aria-hidden="true"></i>
+                } @else {
+                    <span class="menu-arrow"></span>
+                }
             }
         </a>
     }

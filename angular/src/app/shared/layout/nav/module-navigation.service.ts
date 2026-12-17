@@ -4,6 +4,7 @@ import { filter } from 'rxjs/operators';
 import { FormattedStringValueExtracter } from '@shared/helpers/FormattedStringValueExtracter';
 import { AppMenuItem } from './app-menu-item';
 import { AppNavigationService } from './app-navigation.service';
+import { MENU_LAYOUT } from './menu-layout';
 
 /** One entry of the burger menu or the top menu, with the left menu that belongs to it. */
 export interface AppModule {
@@ -13,63 +14,53 @@ export interface AppModule {
     items: AppMenuItem[];
 }
 
+/** A screen this user can open, with where it stands: module, then sub-menu if it is in one. */
+export interface PlacedScreen {
+    item: AppMenuItem;
+    path: string[];
+}
+
 /**
- * Splits the application menu into modules: pick one in the burger menu or the top menu, and the left menu
- * shows that module's own screens.
+ * Arranges the application menu into modules: pick one in the burger menu or the top menu, and the left menu
+ * shows that module's own screens. The arrangement itself is in menu-layout.ts.
  *
- * A MODULE IS A TOP-LEVEL GROUP OF AppNavigationService, NOTHING ELSE. Those groups follow the source folders
- * (PayrollManagement, TimeManagement, ...), here and in legacy HRMS, so a screen's module is always the folder its
- * code lives in. Nothing is regrouped here, and a group added to the menu becomes a module by itself.
- *
- * The exception is the handful of top-level entries that are single screens rather than groups. A module with
- * one screen in it would waste a tab, so they are listed under Home, or under the module named in
- * standaloneScreenModules.
+ * Employee Self Service is not in the layout: it is its own application with its own menu, so it follows the
+ * other modules exactly as AppNavigationService defines it.
  */
 @Injectable({ providedIn: 'root' })
 export class ModuleNavigationService {
     static readonly HomeModule = 'Home';
 
-    /** The modules used every day, first. They get the tabs of the top menu; the rest keep the menu's order. */
-    private static readonly leadingModules = [
-        ModuleNavigationService.HomeModule,
-        'EmployeeSelfService',
-        'PersonnelAdministration',
-        'OrganizationManagement',
-        'TimeManagement',
-        'PayrollManagement',
-        'Recruitment',
-        'PerformanceManagement',
-        'AnalysisReports',
-    ];
+    static readonly SelfServiceModule = 'EmployeeSelfService';
 
-    private static readonly standaloneScreenModules: Record<string, string> = {
-        PrintReports: 'AnalysisReports',
-        ReportDistribution: 'AnalysisReports',
-        ConfigureBusinessRules: 'SystemSettings',
-    };
+    private static readonly OverviewPath = '/app/main/module/';
 
     private _appNavigationService = inject(AppNavigationService);
     private _router = inject(Router);
 
-    private readonly _allModules = signal<AppModule[]>([]);
     private readonly _activeName = signal<string | null>(null);
 
-    /** Only the modules this user can open something in. */
-    readonly modules = computed<AppModule[]>(() =>
-        this._allModules()
-            .map((module) => ({
-                ...module,
-                items: module.items.filter((item) => this._appNavigationService.showMenuItem(item)),
-            }))
-            .filter((module) => module.items.length > 0)
-    );
+    /** Only the modules this user can open something in, holding only the screens they can open. */
+    readonly modules = computed<AppModule[]>(() => this.buildModules());
+
+    /** The same screens as a flat list, each once, for the global search. */
+    readonly screens = computed<PlacedScreen[]>(() => {
+        const placed = new Map<string, PlacedScreen>();
+
+        for (const screen of this.modules().flatMap((module) => this.screensOf(module))) {
+            if (!placed.has(screen.item.route)) {
+                placed.set(screen.item.route, screen);
+            }
+        }
+
+        return [...placed.values()];
+    });
 
     readonly activeModule = computed<AppModule | undefined>(
         () => this.modules().find((module) => module.name === this._activeName()) ?? this.modules()[0]
     );
 
     constructor() {
-        this._allModules.set(this.buildModules(this._appNavigationService.getMenu().items));
         this.followRoute(this._router.url);
 
         this._router.events
@@ -77,17 +68,37 @@ export class ModuleNavigationService {
             .subscribe((event) => this.followRoute(event.urlAfterRedirects));
     }
 
-    /**
-     * Opens a module's left menu. The page behind it stays where it is, except when there is nothing to choose
-     * from: Home is a page in its own right, and a module with a single screen is that screen.
-     */
+    /** Every screen of a module the user can open, sub-menu by sub-menu. */
+    screensOf(module: AppModule): PlacedScreen[] {
+        const collect = (items: AppMenuItem[], path: string[]): PlacedScreen[] =>
+            items
+                .filter((item) => this._appNavigationService.showMenuItem(item))
+                .flatMap((item) => [...(item.route ? [{ item, path }] : []), ...collect(item.items, [...path, item.name])]);
+
+        return collect(module.items, [module.name]);
+    }
+
+    /** The module's first page, or undefined when it needs none: Home is a page, and so is a single screen. */
+    overviewRoute(module: AppModule): string | undefined {
+        const isSingleScreen = module.items.length === 1 && !module.items[0].items.length;
+
+        return module.name === ModuleNavigationService.HomeModule || isSingleScreen
+            ? undefined
+            : ModuleNavigationService.OverviewPath + module.name;
+    }
+
+    /** Opens a module: its left menu, and its overview beside it. */
     select(module: AppModule): void {
         this._activeName.set(module.name);
 
-        const onlyItem = module.items.length === 1 && !module.items[0].items.length ? module.items[0] : undefined;
-        const target = module.name === ModuleNavigationService.HomeModule ? module.items[0] : onlyItem;
+        const overview = this.overviewRoute(module);
+        if (overview) {
+            this._router.navigate([overview]);
+            return;
+        }
 
-        if (target?.route && !target.external) {
+        const target = module.items[0];
+        if (target.route && !target.external) {
             this._router.navigate([target.route], { queryParams: target.parameters });
         }
     }
@@ -99,6 +110,12 @@ export class ModuleNavigationService {
     private followRoute(url: string): void {
         const path = this.cleanPath(url);
         const modules = this.modules();
+
+        if (path.startsWith(ModuleNavigationService.OverviewPath)) {
+            this._activeName.set(path.slice(ModuleNavigationService.OverviewPath.length));
+            return;
+        }
+
         const scored = modules.map((module) => ({ name: module.name, score: this.matchScore(module.items, path) }));
         const best = Math.max(0, ...scored.map((entry) => entry.score));
 
@@ -152,23 +169,68 @@ export class ModuleNavigationService {
         return (url || '').split(/[?#]/)[0].replace(/\/$/, '');
     }
 
-    private buildModules(menuItems: AppMenuItem[]): AppModule[] {
-        const home: AppModule = { name: ModuleNavigationService.HomeModule, icon: 'flaticon-home', items: [] };
-        const groups = menuItems
-            .filter((item) => item.items.length)
-            .map((item) => ({ name: item.name, icon: item.icon, items: [...item.items] }));
+    /**
+     * Starts from the screens the user may open, so moving a screen in the layout can never show it to somebody
+     * its place in AppNavigationService hides it from.
+     */
+    private buildModules(): AppModule[] {
+        const visible = this._appNavigationService
+            .getVisibleScreens()
+            .filter((screen) => screen.path[0] !== ModuleNavigationService.SelfServiceModule);
+        const selfService = this._appNavigationService
+            .getMenu()
+            .items.find((item) => item.name === ModuleNavigationService.SelfServiceModule);
+        const selfServiceItems =
+            selfService && this._appNavigationService.showMenuItem(selfService)
+                ? selfService.items.filter((item) => this._appNavigationService.showMenuItem(item))
+                : [];
 
-        for (const screen of menuItems.filter((item) => !item.items.length)) {
-            const owner = ModuleNavigationService.standaloneScreenModules[screen.name];
-            (groups.find((group) => group.name === owner) ?? home).items.push(screen);
+        const byRoute = new Map(visible.map((screen) => [screen.item.route, screen.item]));
+        // A self-service screen the layout places as well, such as Approvals under My Tasks, is in both.
+        selfServiceItems
+            .filter((item) => item.route && !byRoute.has(item.route))
+            .forEach((item) => byRoute.set(item.route, item));
+
+        const unplaced = this.findUnplaced(visible);
+
+        const modules = MENU_LAYOUT.map((module) => ({
+            name: module.name,
+            icon: module.icon,
+            items: module.groups.flatMap((group) => {
+                const items = group.screens
+                    .flatMap((route) => [byRoute.get(route), ...(unplaced.get(route) ?? [])])
+                    .filter((item): item is AppMenuItem => !!item);
+
+                return group.name && items.length
+                    ? [new AppMenuItem(group.name, '', 'flaticon-folder-1', '', [], items)]
+                    : items;
+            }),
+        }));
+
+        if (selfService) {
+            modules.push({ name: selfService.name, icon: selfService.icon, items: selfServiceItems });
         }
 
-        const rank = (module: AppModule) => {
-            const index = ModuleNavigationService.leadingModules.indexOf(module.name);
-            return index < 0 ? ModuleNavigationService.leadingModules.length : index;
-        };
+        return modules.filter((module) => module.items.length);
+    }
 
-        // Array.sort is stable, so everything outside leadingModules stays in menu order.
-        return [home, ...groups].sort((a, b) => rank(a) - rank(b));
+    /**
+     * Screens somebody added to the menu but not to the layout, by the route each should follow: its neighbour
+     * in the menu. A unit test catches them, so this only keeps a screen from vanishing until it is placed.
+     */
+    private findUnplaced(visible: PlacedScreen[]): Map<string, AppMenuItem[]> {
+        const placed = new Set(MENU_LAYOUT.flatMap((module) => module.groups.flatMap((group) => group.screens)));
+        const unplaced = new Map<string, AppMenuItem[]>();
+        let neighbour = MENU_LAYOUT[0].groups[0].screens[0];
+
+        for (const { item } of visible) {
+            if (placed.has(item.route)) {
+                neighbour = item.route;
+            } else {
+                unplaced.set(neighbour, [...(unplaced.get(neighbour) ?? []), item]);
+            }
+        }
+
+        return unplaced;
     }
 }

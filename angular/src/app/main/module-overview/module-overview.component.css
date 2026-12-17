@@ -1,0 +1,34 @@
+.module-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 14px;
+    padding-top: 16px;
+}
+
+.module-overview__card {
+    padding: 14px 18px;
+}
+
+.module-overview__name {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.module-overview__screen,
+.module-overview__more {
+    display: block;
+    padding: 5px 0;
+    border: 0;
+    background: transparent;
+    font-size: 13px;
+    text-align: start;
+}
+
+.module-overview__screen:hover {
+    text-decoration: underline;
+}
+
+.module-overview__more {
+    color: var(--bs-gray-600);
+}

@@ -169,3 +169,51 @@
     font-size: 13px;
     color: var(--bs-gray-800);
 }
+
+/* ---------- one module's menu: plain rows, a count and an arrow ---------- */
+.menu-by-module .menu-module-name {
+    padding: 4px 10px 10px;
+    font-size: 15px;
+}
+
+.menu-by-module .menu-link {
+    min-height: 38px;
+    padding: 0 10px;
+    border-radius: 7px;
+    font-size: 13.5px;
+    font-weight: 500;
+}
+
+.menu-by-module .menu-count {
+    margin-inline-start: auto;
+    padding-inline: 8px;
+    font-size: 12px;
+    color: var(--bs-gray-600);
+}
+
+.menu-by-module .menu-chevron {
+    width: 10px;
+    font-size: 16px;
+    text-align: center;
+    color: var(--bs-gray-600);
+    transition: transform 0.2s ease;
+}
+
+[dir='rtl'] .menu-by-module .menu-chevron {
+    transform: scaleX(-1);
+}
+
+.menu-by-module .menu-item.show > .menu-link .menu-chevron {
+    transform: rotate(90deg);
+}
+
+/* Names alone, except collapsed to icons, where the icon is all there is. */
+body:not([data-kt-app-sidebar-minimize='on']) .menu-by-module .menu-icon,
+[data-kt-app-sidebar-minimize='on'] .app-sidebar:hover .menu-by-module .menu-icon {
+    display: none;
+}
+
+[data-kt-app-sidebar-minimize='on'] .app-sidebar:not(:hover) .menu-by-module .menu-count,
+[data-kt-app-sidebar-minimize='on'] .app-sidebar:not(:hover) .menu-by-module .menu-chevron {
+    display: none;
+}

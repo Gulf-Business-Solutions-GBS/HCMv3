@@ -1,0 +1,32 @@
+<div [@routerTransition]>
+    @if (module(); as module) {
+        <sub-header [title]="module.name | localize" [description]="'Overview' | localize" />
+
+        <div class="app-container container-fluid module-overview">
+            @for (card of cards(); track card.name) {
+                <section class="card module-overview__card">
+                    <h2 class="module-overview__name">{{ card.name | localize }}</h2>
+                    @for (screen of shown(card); track screen.item.route) {
+                        @if (screen.item.external) {
+                            <a [href]="screen.item.route" target="_blank" rel="noopener" class="module-overview__screen">{{
+                                screen.item.name | localize
+                            }}</a>
+                        } @else {
+                            <a
+                                [routerLink]="screen.item.route"
+                                [queryParams]="screen.item.parameters"
+                                class="module-overview__screen"
+                                >{{ screen.item.name | localize }}</a
+                            >
+                        }
+                    }
+                    @if (card.screens.length > shown(card).length) {
+                        <button type="button" class="module-overview__more" (click)="expand(card)">
+                            {{ l('ShowMoreCount', card.screens.length - shown(card).length) }}
+                        </button>
+                    }
+                </section>
+            }
+        </div>
+    }
+</div>

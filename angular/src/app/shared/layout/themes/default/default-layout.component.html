@@ -1,4 +1,4 @@
-<div [@routerTransition] class="d-flex flex-column flex-root app-root" id="kt_app_root">
+<div [@routerTransition] class="d-flex flex-column flex-root app-root" [class.hcm-module-shell]="!appSession.theme.isTopMenuUsed" id="kt_app_root">
     <!--begin::Page-->
     <div class="app-page flex-column flex-column-fluid" id="kt_app_page">
         <!--begin::Mobile search overlay-->
@@ -9,7 +9,7 @@
                   still does. Escape closes too -- see the host listener on the component.
                 -->
                 <div class="mobile-search-overlay__panel" (click)="$event.stopPropagation()">
-                    <menu-search-bar (resultSelected)="closeMobileSearch()" />
+                    <menu-search-bar [byModule]="true" (resultSelected)="closeMobileSearch()" />
                     <button
                         type="button"
                         class="btn btn-icon btn-sm mobile-search-overlay__close"
@@ -63,11 +63,17 @@
                     </button>
                 </div>
                 <!--end::sidebar mobile toggle-->
-                <!--begin::Mobile logo-->
+                @if (!appSession.theme.isTopMenuUsed && moduleMenuStyle === 'burger') {
+                    <module-menu-burger class="d-none d-lg-flex align-items-center" />
+                }
+                <!--begin::Logo-->
                 <div class="d-flex align-items-center flex-grow-1 flex-lg-grow-0">
-                    <default-logo [customHrefClass]="'d-lg-none'" />
+                    <default-logo [customHrefClass]="appSession.theme.isTopMenuUsed ? 'd-lg-none' : 'hcm-header-logo'" />
+                    @if (!appSession.theme.isTopMenuUsed) {
+                        <span class="hcm-header-name d-none d-lg-inline">{{ 'ProductName' | localize }}</span>
+                    }
                 </div>
-                <!--end::Mobile logo-->
+                <!--end::Logo-->
                 <!--begin::Header wrapper-->
                 <div
                     class="d-flex align-items-stretch justify-content-between flex-lg-grow-1"
@@ -96,11 +102,8 @@
                           theirs. Hidden below lg: on a phone the header has room for the logo and the
                           controls, and squeezing a search field between them leaves all three unusable.
                         -->
-                        @if (moduleMenuStyle === 'burger') {
-                            <module-menu-burger class="d-none d-lg-flex align-items-center" />
-                        }
                         <div class="d-none d-lg-flex align-items-center flex-grow-1 justify-content-center px-4">
-                            <menu-search-bar />
+                            <menu-search-bar [byModule]="true" />
                         </div>
                     }
                     <!--end::Menu wrapper-->

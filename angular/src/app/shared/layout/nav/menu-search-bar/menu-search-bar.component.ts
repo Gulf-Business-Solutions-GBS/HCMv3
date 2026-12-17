@@ -1,6 +1,7 @@
-import { Component, HostListener, inject, output, signal, viewChild } from '@angular/core';
+import { Component, HostListener, OnInit, inject, input, output, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { AppNavigationService } from '../app-navigation.service';
+import { ModuleNavigationService } from '../module-navigation.service';
 import { ScreenNavigationService } from '../screen-navigation.service';
 import { Router } from '@angular/router';
 
@@ -62,7 +63,7 @@ interface GlobalSearchGroup {
     styleUrls: ['./menu-search-bar.component.css'],
     imports: [AutoCompleteModule, FormsModule, LocalizePipe],
 })
-export class MenuSearchBarComponent extends AppComponentBase {
+export class MenuSearchBarComponent extends AppComponentBase implements OnInit {
     /** Matches the org-chart cards, so a face fetched for one is already cached for the other. */
     private static readonly PhotoSize = 112;
 
@@ -76,6 +77,11 @@ export class MenuSearchBarComponent extends AppComponentBase {
     private _screenNavigation = inject(ScreenNavigationService);
     private _globalSearchService = inject(GlobalSearchServiceProxy);
     private router = inject(Router);
+
+    /** Say where a screen is in the module menu. Set by the layouts that have one, like side-bar-menu's. */
+    readonly byModule = input(false);
+
+    private _moduleNavigation = inject(ModuleNavigationService);
 
     allMenuItems: MenuScreen[] = [];
 
@@ -106,8 +112,7 @@ export class MenuSearchBarComponent extends AppComponentBase {
      */
     readonly resultSelected = output<void>();
 
-    constructor() {
-        super();
+    ngOnInit(): void {
         this.initializeMenuSearch();
     }
 
@@ -413,7 +418,11 @@ export class MenuSearchBarComponent extends AppComponentBase {
     }
 
     private getAllMenuItems(): MenuScreen[] {
-        return this._appNavigationService.getVisibleScreens().map(({ item, path }) => ({
+        const screens = this.byModule()
+            ? this._moduleNavigation.screens()
+            : this._appNavigationService.getVisibleScreens();
+
+        return screens.map(({ item, path }) => ({
             name: this.l(item.name),
             key: item.name,
             route: item.route,

@@ -466,3 +466,81 @@ select.form-select:focus {
         top: calc(var(--bs-app-header-height) + 45px);
     }
 }
+
+/*
+ * The shell of the burger menu and the top menu: one dark header across the whole width, carrying the menu
+ * button, the logo and the product name, and the left menu starting below it.
+ */
+.hcm-module-shell {
+    --hcm-header-bg: #12354a;
+
+    #kt_app_header {
+        /* !important: the theme paints a fixed header through a longer selector. */
+        background-color: var(--hcm-header-bg) !important;
+        border-bottom: 0;
+        box-shadow: none;
+    }
+
+    .hcm-header-logo {
+        display: flex;
+        align-items: center;
+        padding: 4px 8px;
+        border-radius: 8px;
+        background: #ffffff;
+
+        img {
+            height: 30px !important;
+        }
+    }
+
+    .hcm-header-name {
+        margin-inline-start: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        white-space: nowrap;
+        color: #ffffff;
+    }
+
+    #kt_app_header .module-burger,
+    #kt_app_header .module-burger i,
+    #kt_app_sidebar_mobile_toggle,
+    #kt_app_header .app-navbar .btn:not(.menu-sub *),
+    #kt_app_header .app-navbar .btn:not(.menu-sub *) i {
+        color: #ffffff;
+    }
+
+    #kt_app_header .module-burger:hover,
+    #kt_app_header .module-burger[aria-expanded='true'],
+    #kt_app_header .app-navbar .btn:not(.menu-sub *):hover {
+        background-color: rgba(255, 255, 255, 0.14) !important;
+        color: #ffffff !important;
+    }
+}
+
+/* The dark-mode logo is drawn for a dark background, so it needs no white plate. */
+[data-bs-theme='dark'] .hcm-module-shell .hcm-header-logo {
+    background: transparent;
+}
+
+@media (min-width: 992px) {
+    .hcm-module-shell {
+        /* Over the sidebar (105), which still starts at the top of the window: its own logo row lies behind the
+           header and keeps Metronic's scroll height and minimise behaviour right. */
+        #kt_app_header {
+            inset-inline: 0 !important;
+            z-index: 106;
+        }
+
+        .app-sidebar-logo > *:not(#kt_app_sidebar_toggle) {
+            visibility: hidden;
+        }
+
+        .app-sidebar-logo {
+            border: 0;
+        }
+
+        #kt_app_sidebar_toggle {
+            top: calc(100% + 26px) !important;
+        }
+    }
+}
