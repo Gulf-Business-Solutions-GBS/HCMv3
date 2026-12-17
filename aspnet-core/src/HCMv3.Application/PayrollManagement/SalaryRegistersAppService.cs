@@ -70,6 +70,7 @@ public class SalaryRegistersAppService : HCMv3AppServiceBase, ISalaryRegistersAp
     {
         input.Normalize();
 
+        var filter = string.IsNullOrWhiteSpace(input.Filter) ? null : input.Filter.Trim();
         var today = Clock.Now.Date;
         var currentAssignments = EmployeeOrgAssignmentRepository?.GetAll()
             .Where(a => a.StartDate <= today && a.EndDate >= today);
@@ -78,6 +79,12 @@ public class SalaryRegistersAppService : HCMv3AppServiceBase, ISalaryRegistersAp
             .Include(r => r.Employee)
             .Include(r => r.PayrollReasonType)
             .WhereIf(input.EmployeeId.HasValue, r => r.EmployeeId == input.EmployeeId)
+            .WhereIf(filter != null, r =>
+                (r.Employee.Code != null && r.Employee.Code.Contains(filter))
+                || (r.Employee.FullNameEn != null && r.Employee.FullNameEn.Contains(filter))
+                || (r.Employee.FullNameAr != null && r.Employee.FullNameAr.Contains(filter))
+                || (r.PayrollReasonType != null && r.PayrollReasonType.NameEn != null
+                    && r.PayrollReasonType.NameEn.Contains(filter)))
             .WhereIf(input.PayrollAreaId.HasValue && currentAssignments != null,
                 r => currentAssignments.Any(a => a.EmployeeId == r.EmployeeId && a.PayrollAreaId == input.PayrollAreaId));
 

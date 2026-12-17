@@ -256798,6 +256798,7 @@ export class GetAllSalaryRegistersInput implements IGetAllSalaryRegistersInput {
     skipCount!: number;
     sorting!: string | undefined;
     employeeId!: number | undefined;
+    filter!: string | undefined;
     payrollAreaId!: number | undefined;
 
     constructor(data?: IGetAllSalaryRegistersInput) {
@@ -256815,6 +256816,7 @@ export class GetAllSalaryRegistersInput implements IGetAllSalaryRegistersInput {
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
             this.employeeId = _data["employeeId"];
+            this.filter = _data["filter"];
             this.payrollAreaId = _data["payrollAreaId"];
         }
     }
@@ -256832,6 +256834,7 @@ export class GetAllSalaryRegistersInput implements IGetAllSalaryRegistersInput {
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
         data["employeeId"] = this.employeeId;
+        data["filter"] = this.filter;
         data["payrollAreaId"] = this.payrollAreaId;
         return data;
     }
@@ -256842,6 +256845,7 @@ export interface IGetAllSalaryRegistersInput {
     skipCount: number;
     sorting: string | undefined;
     employeeId: number | undefined;
+    filter: string | undefined;
     payrollAreaId: number | undefined;
 }
 

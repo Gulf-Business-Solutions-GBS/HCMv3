@@ -15,7 +15,22 @@
     <div [class]="containerClass">
         <div class="card card-custom">
             <div class="card-body">
-                <div class="row align-items-center mb-4">
+                <div class="row align-items-end mb-4">
+                    <div class="col-md-8">
+                        <div class="input-group">
+                            <input
+                                [ngModel]="filterText()"
+                                (ngModelChange)="filterText.set($event)"
+                                name="filterText"
+                                class="form-control"
+                                [placeholder]="l('SearchWithThreeDot')"
+                                type="text"
+                                (keydown.enter)="getSalaryRegisters()" />
+                            <button class="btn btn-primary" (click)="getSalaryRegisters()">
+                                <i class="flaticon-search-1" aria-label="Search"></i>
+                            </button>
+                        </div>
+                    </div>
                     <div class="col-md-4">
                         <label class="form-label" for="SalaryRegisters_PayrollAreaFilter">{{ 'PayrollArea' | localize }}</label>
                         <select
@@ -58,14 +73,39 @@
                                         ">
                                         {{ 'Actions' | localize }}
                                     </th>
-                                    <th style="min-width: 150px">{{ 'EmployeeId' | localize }}</th>
+                                    <th style="min-width: 150px" pSortableColumn="employee.code">
+                                        {{ 'EmployeeId' | localize }}
+                                        <p-sortIcon field="employee.code" />
+                                    </th>
                                     <th style="min-width: 160px">{{ 'PayrollArea' | localize }}</th>
-                                    <th style="min-width: 140px">{{ 'ForPeriod' | localize }}</th>
-                                    <th style="min-width: 140px">{{ 'InPeriod' | localize }}</th>
-                                    <th style="min-width: 140px">{{ 'PayrollRunType' | localize }}</th>
-                                    <th style="min-width: 140px">{{ 'PayrollResultType' | localize }}</th>
-                                    <th style="min-width: 180px">{{ 'PayrollReasonTypeId' | localize }}</th>
-                                    <th style="min-width: 100px">{{ 'Locked' | localize }}</th>
+                                    <th style="min-width: 140px" pSortableColumn="forPeriod">
+                                        {{ 'ForPeriod' | localize }}
+                                        <p-sortIcon field="forPeriod" />
+                                    </th>
+                                    <th style="min-width: 140px" pSortableColumn="inPeriod">
+                                        {{ 'InPeriod' | localize }}
+                                        <p-sortIcon field="inPeriod" />
+                                    </th>
+                                    <th style="min-width: 140px" pSortableColumn="payrollRunType">
+                                        {{ 'PayrollRunType' | localize }}
+                                        <p-sortIcon field="payrollRunType" />
+                                    </th>
+                                    <th style="min-width: 140px" pSortableColumn="payrollResultType">
+                                        {{ 'PayrollResultType' | localize }}
+                                        <p-sortIcon field="payrollResultType" />
+                                    </th>
+                                    <th style="min-width: 180px" pSortableColumn="payrollReasonType.nameEn">
+                                        {{ 'PayrollReasonTypeId' | localize }}
+                                        <p-sortIcon field="payrollReasonType.nameEn" />
+                                    </th>
+                                    <th style="min-width: 160px" pSortableColumn="offCyclePaymentDate">
+                                        {{ 'OffCyclePaymentDate' | localize }}
+                                        <p-sortIcon field="offCyclePaymentDate" />
+                                    </th>
+                                    <th style="min-width: 100px" pSortableColumn="locked">
+                                        {{ 'Locked' | localize }}
+                                        <p-sortIcon field="locked" />
+                                    </th>
                                 </tr>
                             </ng-template>
                             <ng-template #body let-record="$implicit">
@@ -105,6 +145,11 @@
                                         }}
                                     </td>
                                     <td style="min-width: 180px">{{ record.payrollReasonTypeName }}</td>
+                                    <td style="min-width: 160px">
+                                        @if (isSet(record.offCyclePaymentDate)) {
+                                            {{ record.offCyclePaymentDate | luxonFormat: 'DD' }}
+                                        }
+                                    </td>
                                     <td style="min-width: 100px">
                                         <i
                                             class="fa"

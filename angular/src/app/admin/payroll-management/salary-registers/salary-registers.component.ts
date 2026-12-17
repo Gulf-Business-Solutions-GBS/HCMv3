@@ -1,4 +1,5 @@
 import { Component, OnInit, inject, viewChild, signal } from '@angular/core';
+import { DateTime } from 'luxon';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
@@ -57,6 +58,8 @@ export class SalaryRegistersComponent extends AppComponentBase implements OnInit
     readonly activeMenuItems = signal<MenuItem[]>([]);
     readonly payrollAreas = signal<PayrollAreaDto[]>([]);
     readonly payrollAreaId = signal<number | undefined>(undefined);
+    /** Search box: employee code, English/Arabic name or payroll reason type. */
+    readonly filterText = signal<string>('');
 
     ngOnInit(): void {
         // The PrimeNG table's (onLazyLoad) triggers the first getSalaryRegisters(); only the filter list loads here.
@@ -84,6 +87,7 @@ export class SalaryRegistersComponent extends AppComponentBase implements OnInit
             .getAll(
                 new GetAllSalaryRegistersInput({
                     employeeId: undefined,
+                    filter: this.filterText(),
                     payrollAreaId: this.payrollAreaId(),
                     sorting: this.primengTableHelper.getSorting(this.dataTable()),
                     maxResultCount: this.primengTableHelper.getMaxResultCount(this.paginator(), event),
@@ -153,5 +157,10 @@ export class SalaryRegistersComponent extends AppComponentBase implements OnInit
                 }
             }
         );
+    }
+
+    /** Unset dates come back as 01/01/0001; show those blank. */
+    isSet(date: DateTime | undefined): boolean {
+        return !!date && date.year > 1;
     }
 }

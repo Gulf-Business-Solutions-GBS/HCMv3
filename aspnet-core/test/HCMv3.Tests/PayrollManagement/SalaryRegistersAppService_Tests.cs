@@ -366,4 +366,73 @@ public class SalaryRegistersAppService_Tests : PayrollManagementAppServiceTestBa
         result.EmployeeCode.ShouldBe("5364");
         result.EmployeeName.ShouldBe("Edit Employee");
     }
+
+    /// <summary>The list's search box matches the employee code, the employee name or the reason type.</summary>
+    [Theory]
+    [InlineData("7101")]
+    [InlineData("Searchable")]
+    [InlineData("SR_FIND")]
+    public async Task Should_Filter_List_By_Employee_Code_Name_Or_Reason_Type(string filter)
+    {
+        var matchId = CreateNamedEmployee("7101", "Searchable Person");
+        var otherId = CreateNamedEmployee("7102", "Other Person");
+        CreateSalaryRegister(matchId, CreatePayrollReasonType("SR_FIND"), locked: false);
+        CreateSalaryRegister(otherId, CreatePayrollReasonType("SR_SKIP"), locked: false);
+        var service = CreateAppService();
+
+        var result = await service.GetAll(new GetAllSalaryRegistersInput { Filter = $"  {filter} " });
+
+        result.TotalCount.ShouldBe(1);
+        result.Items[0].EmployeeId.ShouldBe(matchId);
+    }
+
+    [Fact]
+    public async Task Should_List_All_Registers_When_Filter_Is_Blank()
+    {
+        var employeeId = CreateNamedEmployee("7103", "Blank Filter");
+        CreateSalaryRegister(employeeId, CreatePayrollReasonType("SR_BLANK"), locked: false);
+        CreateSalaryRegister(employeeId, CreatePayrollReasonType("SR_BLANK2"), locked: false);
+        var service = CreateAppService();
+
+        var result = await service.GetAll(new GetAllSalaryRegistersInput { Filter = "   " });
+
+        result.TotalCount.ShouldBe(2);
+    }
+
+    /// <summary>The list's column headers send these sort names (grid field names, camel case).</summary>
+    [Theory]
+    [InlineData("employee.code ASC", "7201", "7202")]
+    [InlineData("employee.code DESC", "7202", "7201")]
+    [InlineData("payrollReasonType.nameEn ASC", "7202", "7201")]
+    [InlineData("payrollReasonType.nameEn DESC", "7201", "7202")]
+    public async Task Should_Sort_List_By_The_Column_Headers_Fields(string sorting, string firstCode, string secondCode)
+    {
+        var first = CreateNamedEmployee("7201", "Sort One");
+        var second = CreateNamedEmployee("7202", "Sort Two");
+        CreateSalaryRegister(first, CreatePayrollReasonType("SR_SORT_Z"), locked: false);
+        CreateSalaryRegister(second, CreatePayrollReasonType("SR_SORT_A"), locked: false);
+        var service = CreateAppService();
+
+        var result = await service.GetAll(new GetAllSalaryRegistersInput { Filter = "Sort ", Sorting = sorting });
+
+        result.Items.Select(i => i.EmployeeCode).ToList().ShouldBe(new[] { firstCode, secondCode });
+    }
+
+    [Theory]
+    [InlineData("forPeriod DESC")]
+    [InlineData("inPeriod ASC")]
+    [InlineData("payrollRunType ASC")]
+    [InlineData("payrollResultType DESC")]
+    [InlineData("offCyclePaymentDate DESC")]
+    [InlineData("locked DESC")]
+    public async Task Should_Accept_Every_Sortable_Column(string sorting)
+    {
+        var employeeId = CreateNamedEmployee("7203", "Sort Column");
+        CreateSalaryRegister(employeeId, CreatePayrollReasonType("SR_SORT_COL"), locked: true);
+        var service = CreateAppService();
+
+        var result = await service.GetAll(new GetAllSalaryRegistersInput { Filter = "7203", Sorting = sorting });
+
+        result.TotalCount.ShouldBe(1);
+    }
 }
