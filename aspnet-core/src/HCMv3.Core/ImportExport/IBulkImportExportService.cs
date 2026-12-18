@@ -52,7 +52,7 @@ public interface IBulkImportExportService
     /// repo's "no DbContext outside EntityFrameworkCore" rule, so the same result is produced with
     /// reflection + <c>IRepository&lt;T&gt;.GetAll()</c> + ClosedXML. The emitted column set, the ordering
     /// and the value formatting (<c>YES</c>/<c>NO</c> for bool, <c>HH:mm</c> for "*Time*" columns,
-    /// enum names, and the referenced row's <c>Code</c>/<c>NameEn</c>/<c>Name</c> for reference columns)
+    /// enum names, and the referenced row's <c>NameEn</c>/<c>Name</c> -- its <c>Code</c> only when it has neither -- for reference columns)
     /// follow legacy exactly.</para>
     /// </summary>
     byte[] BuildWorkbook(string entityFullName, bool withData);

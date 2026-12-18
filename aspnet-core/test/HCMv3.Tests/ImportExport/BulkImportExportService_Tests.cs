@@ -132,7 +132,7 @@ public class BulkImportExportService_Tests : AppTestBase
     }
 
     [Fact]
-    public async Task BuildWorkbook_WithData_Should_Emit_Reference_As_Its_Code()
+    public async Task BuildWorkbook_WithData_Should_Emit_Reference_In_Its_Column()
     {
         var calendarId = await CreateHolidayCalendarAsync("CAL-EXP");
         await CreateHolidayAsync("H-EXP", calendarId);
@@ -157,7 +157,7 @@ public class BulkImportExportService_Tests : AppTestBase
     #region << Import: happy path >>
 
     [Fact]
-    public async Task ImportAsync_Should_Insert_Rows_And_Resolve_References_By_Code()
+    public async Task ImportAsync_Should_Insert_Rows_And_Resolve_References()
     {
         var calendarId = await CreateHolidayCalendarAsync("CAL-OK");
 
@@ -753,6 +753,253 @@ public class BulkImportExportService_Tests : AppTestBase
 
     #endregion
 
+    #region << Reference columns go by name >>
+
+    [Fact]
+    public async Task ImportAsync_Should_Resolve_A_Reference_By_Its_NameEn()
+    {
+        var calendarId = await CreateHolidayCalendarAsync("CAL-N1", "Public Holidays");
+
+        var result = await _service.ImportAsync(new BulkImportRunInput
+        {
+            TenantId = TestTenantId,
+            EntityFullName = HolidayTypeName,
+            FileContent = BuildHolidayWorkbook(new[] { "NAME-1", "National Day", "اليوم الوطني", "public holidays" })
+        });
+
+        result.Successfull.ShouldBe(1);
+
+        await UsingDbContextAsync(async ctx =>
+        {
+            (await ctx.Holidays.FirstAsync(h => h.Code == "NAME-1")).HolidayCalendarId.ShouldBe(calendarId);
+        });
+    }
+
+    [Fact]
+    public async Task ImportAsync_Should_Still_Accept_A_Reference_By_Its_Code()
+    {
+        var calendarId = await CreateHolidayCalendarAsync("CAL-N2", "Bank Holidays");
+
+        var result = await _service.ImportAsync(new BulkImportRunInput
+        {
+            TenantId = TestTenantId,
+            EntityFullName = HolidayTypeName,
+            FileContent = BuildHolidayWorkbook(new[] { "NAME-2", "Liberation Day", "يوم التحرير", "CAL-N2" })
+        });
+
+        result.Successfull.ShouldBe(1);
+
+        await UsingDbContextAsync(async ctx =>
+        {
+            (await ctx.Holidays.FirstAsync(h => h.Code == "NAME-2")).HolidayCalendarId.ShouldBe(calendarId);
+        });
+    }
+
+    [Fact]
+    public async Task ImportAsync_Should_Prefer_A_Name_Over_A_Code_With_The_Same_Text()
+    {
+        // One calendar is CODED "7"; another is NAMED "7". The cell "7" means the name.
+        await CreateHolidayCalendarAsync("7", "Coded Seven");
+        var namedId = await CreateHolidayCalendarAsync("CAL-N3", "7");
+
+        await _service.ImportAsync(new BulkImportRunInput
+        {
+            TenantId = TestTenantId,
+            EntityFullName = HolidayTypeName,
+            FileContent = BuildHolidayWorkbook(new[] { "NAME-3", "Seven", "سبعة", "7" })
+        });
+
+        await UsingDbContextAsync(async ctx =>
+        {
+            (await ctx.Holidays.FirstAsync(h => h.Code == "NAME-3")).HolidayCalendarId.ShouldBe(namedId);
+        });
+    }
+
+    [Fact]
+    public async Task BuildWorkbook_WithData_Should_Emit_A_Reference_As_Its_NameEn()
+    {
+        var calendarId = await CreateHolidayCalendarAsync("CAL-N4", "School Holidays");
+        await CreateHolidayAsync("NAME-4", calendarId);
+
+        var sheet = OpenFirstSheet(_service.BuildWorkbook(HolidayTypeName, withData: true));
+        var headers = sheet.Row(1).CellsUsed().ToDictionary(c => c.GetString(), c => c.Address.ColumnNumber);
+        var row = sheet.RowsUsed().First(r => r.Cell(headers["Code"]).GetString() == "NAME-4");
+
+        row.Cell(headers["HolidayCalendar"]).GetString().ShouldBe("School Holidays");
+    }
+
+    #endregion
+
+    #region << List screens' Import Excel button (legacy ImportExcelController) >>
+
+    [Fact]
+    public async Task SkipExisting_Should_Not_Insert_A_Row_Whose_NameEn_Already_Exists()
+    {
+        var calendarId = await CreateHolidayCalendarAsync("CAL-SKIP");
+        // CreateHolidayAsync uses the code as NameEn too.
+        await CreateHolidayAsync("Eid", calendarId);
+
+        var result = await _service.ImportAsync(new BulkImportRunInput
+        {
+            TenantId = TestTenantId,
+            EntityFullName = HolidayTypeName,
+            SkipExisting = true,
+            FileContent = BuildHolidayWorkbook(
+                new[] { "SKIP-1", "eid", "عيد", "CAL-SKIP" },
+                new[] { "SKIP-2", "New Year", "رأس السنة", "CAL-SKIP" })
+        });
+
+        // Legacy counted the row it left alone as successful.
+        result.TotalRecords.ShouldBe(2);
+        result.Successfull.ShouldBe(2);
+        result.Skipped.ShouldBe(1);
+        result.Failed.ShouldBe(0);
+
+        await UsingDbContextAsync(async ctx =>
+        {
+            (await ctx.Holidays.CountAsync(h => h.Code == "SKIP-1")).ShouldBe(0);
+            (await ctx.Holidays.CountAsync(h => h.Code == "SKIP-2")).ShouldBe(1);
+        });
+    }
+
+    [Fact]
+    public async Task SkipExisting_Should_Skip_A_Name_Repeated_In_The_Same_File()
+    {
+        await CreateHolidayCalendarAsync("CAL-REP");
+
+        var result = await _service.ImportAsync(new BulkImportRunInput
+        {
+            TenantId = TestTenantId,
+            EntityFullName = HolidayTypeName,
+            SkipExisting = true,
+            FileContent = BuildHolidayWorkbook(
+                new[] { "REP-1", "Liberation Day", "يوم التحرير", "CAL-REP" },
+                new[] { "REP-2", "Liberation Day", "يوم التحرير", "CAL-REP" })
+        });
+
+        result.Successfull.ShouldBe(2);
+        result.Skipped.ShouldBe(1);
+
+        await UsingDbContextAsync(async ctx =>
+        {
+            (await ctx.Holidays.CountAsync(h => h.NameEn == "Liberation Day")).ShouldBe(1);
+        });
+    }
+
+    [Fact]
+    public async Task SkipExisting_Should_Not_Treat_A_Failed_Row_As_Existing()
+    {
+        await CreateHolidayCalendarAsync("CAL-FAIL");
+
+        var result = await _service.ImportAsync(new BulkImportRunInput
+        {
+            TenantId = TestTenantId,
+            EntityFullName = HolidayTypeName,
+            SkipExisting = true,
+            FileContent = BuildHolidayWorkbook(
+                new[] { "FAIL-1", "Founding Day", "يوم التأسيس", "NO-SUCH-CALENDAR" },
+                new[] { "FAIL-2", "Founding Day", "يوم التأسيس", "CAL-FAIL" })
+        });
+
+        result.Failed.ShouldBe(1);
+        result.Skipped.ShouldBe(0);
+
+        await UsingDbContextAsync(async ctx =>
+        {
+            (await ctx.Holidays.CountAsync(h => h.Code == "FAIL-2")).ShouldBe(1);
+        });
+    }
+
+    [Fact]
+    public async Task Without_SkipExisting_Should_Insert_A_Repeated_Name()
+    {
+        await CreateHolidayCalendarAsync("CAL-NOSKIP");
+
+        var result = await _service.ImportAsync(new BulkImportRunInput
+        {
+            TenantId = TestTenantId,
+            EntityFullName = HolidayTypeName,
+            FileContent = BuildHolidayWorkbook(
+                new[] { "NOSKIP-1", "Same Name", "نفس الاسم", "CAL-NOSKIP" },
+                new[] { "NOSKIP-2", "Same Name", "نفس الاسم", "CAL-NOSKIP" })
+        });
+
+        result.Skipped.ShouldBe(0);
+
+        await UsingDbContextAsync(async ctx =>
+        {
+            (await ctx.Holidays.CountAsync(h => h.NameEn == "Same Name")).ShouldBe(2);
+        });
+    }
+
+    [Fact]
+    public async Task Inline_Should_Return_Row_Errors_And_Write_No_Log_Rows()
+    {
+        await CreateHolidayCalendarAsync("CAL-INL");
+        await _service.ClearLogAsync();
+
+        var result = await _service.ImportAsync(new BulkImportRunInput
+        {
+            TenantId = TestTenantId,
+            EntityFullName = HolidayTypeName,
+            Inline = true,
+            FileContent = BuildHolidayWorkbook(
+                new[] { "INL-1", "Good", "جيد", "CAL-INL" },
+                new[] { "INL-2", "Bad", "سيئ", "NO-SUCH-CALENDAR" })
+        });
+
+        result.Successfull.ShouldBe(1);
+        result.Failed.ShouldBe(1);
+        result.Errors.Count.ShouldBe(1);
+        // The bad row is the third Excel row; legacy's popup listed "Excel RowNo : N - message".
+        result.Errors[0].ShouldStartWith("Excel RowNo : 3 - ");
+        result.Errors[0].ShouldContain("NO-SUCH-CALENDAR");
+
+        await UsingDbContextAsync(async ctx =>
+        {
+            (await ctx.BulkUploadLogs.CountAsync()).ShouldBe(0);
+            // The run itself is still on record.
+            (await ctx.ExecutionLogs.AnyAsync(e => e.Id == result.ExecutionLogId)).ShouldBeTrue();
+        });
+    }
+
+    [Fact]
+    public async Task A_Queued_Run_Should_Not_Return_Row_Errors()
+    {
+        await CreateHolidayCalendarAsync("CAL-QUE");
+
+        var result = await _service.ImportAsync(new BulkImportRunInput
+        {
+            TenantId = TestTenantId,
+            EntityFullName = HolidayTypeName,
+            FileContent = BuildHolidayWorkbook(new[] { "QUE-1", "Bad", "سيئ", "NO-SUCH-CALENDAR" })
+        });
+
+        result.Failed.ShouldBe(1);
+        result.Errors.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task Inline_Should_Ignore_A_Stop_Request_Left_For_A_Queued_Run()
+    {
+        await CreateHolidayCalendarAsync("CAL-STOPINL");
+        await _service.ClearLogAsync();
+        await _service.RequestStopAsync();
+
+        var result = await _service.ImportAsync(new BulkImportRunInput
+        {
+            TenantId = TestTenantId,
+            EntityFullName = HolidayTypeName,
+            Inline = true,
+            FileContent = BuildHolidayWorkbook(new[] { "STOPINL-1", "One", "واحد", "CAL-STOPINL" })
+        });
+
+        result.Aborted.ShouldBeFalse();
+        result.Successfull.ShouldBe(1);
+    }
+
+    #endregion
+
     #region << Helpers >>
 
     private static IXLWorksheet OpenFirstSheet(byte[] bytes)
@@ -788,7 +1035,7 @@ public class BulkImportExportService_Tests : AppTestBase
         return stream.ToArray();
     }
 
-    private async Task<int> CreateHolidayCalendarAsync(string code)
+    private async Task<int> CreateHolidayCalendarAsync(string code, string nameEn = null)
     {
         return await UsingDbContextAsync(async ctx =>
         {
@@ -796,8 +1043,8 @@ public class BulkImportExportService_Tests : AppTestBase
             {
                 TenantId = TestTenantId,
                 Code = code,
-                NameEn = code,
-                NameAr = code
+                NameEn = nameEn ?? code,
+                NameAr = nameEn ?? code
             };
 
             ctx.HolidayCalendars.Add(calendar);

@@ -8335,5 +8335,11 @@
     <text name="TravelFeedbackText">تقرير ما بعد السفر</text>
     <text name="TravelAirline">شركة الطيران</text>
     <text name="Hotel">الفندق</text>
+    <!-- List screens' Import Excel button: legacy HCM10.Module/Controllers/Import/ImportExcelController -->
+    <text name="ImportExcel">استيراد Excel</text>
+    <text name="ErrorRecords">السجلات الخاطئة</text>
+    <text name="ImportExcelSelectValidFile">يرجى اختيار ملف Excel صالح قبل الاستيراد.</text>
+    <text name="ImportExcelExistingSkipped">{0} من السجلات الناجحة كانت موجودة مسبقاً ولم يتم تغييرها.</text>
+    <text name="ImportExcelTemplateHint">يجب أن يكون الملف مصنف ‎.xlsx‎ يحتوي صفه الأول على أسماء الأعمدة الموجودة في القالب.</text>
   </texts>
 </localizationDictionary>

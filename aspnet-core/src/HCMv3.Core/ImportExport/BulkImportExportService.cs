@@ -41,10 +41,16 @@ public class BulkImportExportService : HCMv3DomainServiceBase, IBulkImportExport
         "LastModifierUserId"
     };
 
-    /// <summary>Legacy <c>GetClassSelect</c> tried <c>Code</c>, then <c>NameEn</c>, then fell back to the
-    /// primary key; <c>GetClassObject</c> tried <c>Code</c>, then <c>NameEn</c>, then <c>Name</c>. This is
-    /// the union, in legacy's precedence order, used for both directions.</summary>
-    private static readonly string[] ReferenceDisplayProperties = { "Code", "NameEn", "Name" };
+    /// <summary>
+    /// What a reference column (Title, Nationality, ...) shows and is matched on: the referenced row's
+    /// <c>NameEn</c>, else its <c>Name</c>, and its <c>Code</c> only when it has neither (an Employee, say).
+    ///
+    /// <para><b>DEVIATION.</b> Legacy <c>GetClassSelect</c>/<c>GetClassObject</c> put <c>Code</c> first.
+    /// Master codes here are mostly bare numbers ("120" for Kuwaiti), which nobody can type or check in a
+    /// spreadsheet, so the name leads. On import the code is still accepted when no row carries that text
+    /// as its name, which keeps files written the old way working.</para>
+    /// </summary>
+    private static readonly string[] ReferenceDisplayProperties = { "NameEn", "Name", "Code" };
 
     private readonly IIocResolver _iocResolver;
     private readonly IRepository<BulkUploadLog> _bulkUploadLogRepository;
@@ -158,7 +164,7 @@ public class BulkImportExportService : HCMv3DomainServiceBase, IBulkImportExport
     /// <item><b>The <c>{Nav}Id</c> shadow scalar</b> when a matching reference navigation property exists
     /// (e.g. <c>EmployeeId</c> is dropped because <c>Employee</c> is present). Legacy XPO had exactly one
     /// member per reference, so emitting both would produce two columns for one relationship that could
-    /// disagree. The navigation column (matched by <c>Code</c>/<c>NameEn</c>/<c>Name</c>) is kept, matching
+    /// disagree. The navigation column (matched by <c>NameEn</c>/<c>Name</c>, else <c>Code</c>) is kept, matching
     /// legacy's behaviour; the FK id is written through from it on import.</item>
     /// </list></para>
     /// </summary>
@@ -269,7 +275,7 @@ public class BulkImportExportService : HCMv3DomainServiceBase, IBulkImportExport
     /// Value formatting, matching legacy's SQL <c>CASE</c> projections in <c>GetDataToExport</c> one for one:
     /// bool -&gt; <c>YES</c>/<c>NO</c>; a <c>DateTime</c> column whose name contains "time" -&gt;
     /// <c>CONVERT(VARCHAR(5), x, 108)</c> i.e. <c>HH:mm</c>; enum -&gt; <c>Enum.GetName</c>; reference -&gt;
-    /// the target row's <c>Code</c>/<c>NameEn</c> (legacy fell back to the raw key, this port falls back to
+    /// the target row's <c>NameEn</c>/<c>Name</c>, else <c>Code</c> (legacy fell back to the raw key, this port falls back to
     /// <c>Name</c> first -- see <see cref="ReferenceDisplayProperties"/> -- then to the key).
     ///
     /// <para>DEVIATION: dates are emitted as <c>dd-MM-yyyy</c> text rather than a native Excel date, because
@@ -432,19 +438,42 @@ public class BulkImportExportService : HCMv3DomainServiceBase, IBulkImportExport
         var lookupCaches = new Dictionary<Type, Dictionary<string, int>>();
         var succeeded = 0;
         var failed = 0;
+        var skipped = 0;
         var aborted = false;
+        var rowErrors = new List<string>();
+
+        // Legacy ImportExcelController: `if (rec.Any() || rec2.Any()) { successfull++; continue; }`, where
+        // rec is the table and rec2 the rows already taken from this file.
+        var existingKeyProperty = input.SkipExisting && !input.ValidateOnly
+            ? FindExistingKeyProperty(properties, headers)
+            : null;
+        HashSet<string> existingKeys = null;
+        if (existingKeyProperty != null)
+        {
+            await RunInOwnUnitOfWorkAsync(input.TenantId, () =>
+            {
+                existingKeys = new HashSet<string>(
+                    GetAllEntities(type)
+                        .Select(e => (existingKeyProperty.GetValue(e) as string)?.Trim())
+                        .Where(v => !string.IsNullOrEmpty(v)),
+                    StringComparer.OrdinalIgnoreCase);
+                return Task.CompletedTask;
+            });
+        }
 
         foreach (var row in dataRows)
         {
             // Legacy checked `objSpace.GetObjectsQuery<BulkUploadLog>().Where(x => x.StopFlag).Any()` at the
-            // top of every iteration and `break`s.
-            if (await IsStopRequestedAsync(input.TenantId))
+            // top of every iteration and `break`s. An inline run has no Stop button and must not be
+            // stopped by a flag left for a queued one.
+            if (!input.Inline && await IsStopRequestedAsync(input.TenantId))
             {
                 aborted = true;
                 break;
             }
 
             string errorMessage = null;
+            string insertedKey = null;
 
             try
             {
@@ -471,6 +500,17 @@ public class BulkImportExportService : HCMv3DomainServiceBase, IBulkImportExport
                         return;
                     }
 
+                    string existingKey = null;
+                    if (existingKeyProperty != null)
+                    {
+                        existingKey = (values[existingKeyProperty] as string)?.Trim();
+                        if (!string.IsNullOrEmpty(existingKey) && existingKeys.Contains(existingKey))
+                        {
+                            skipped++;
+                            return;
+                        }
+                    }
+
                     var entity = Activator.CreateInstance(type);
                     foreach (var pair in values)
                     {
@@ -487,6 +527,7 @@ public class BulkImportExportService : HCMv3DomainServiceBase, IBulkImportExport
                     }
 
                     await InsertAsync(type, entity);
+                    insertedKey = existingKey;
                 });
             }
             catch (Exception ex)
@@ -497,13 +538,35 @@ public class BulkImportExportService : HCMv3DomainServiceBase, IBulkImportExport
             if (errorMessage == null)
             {
                 succeeded++;
-                // Legacy's success message is the literal string "Successfull".
-                await SaveLogAsync(input.TenantId, "Successfull", 0, totalRows, row.RowNumber);
+                // Only once the row's unit of work has committed: a row that failed on save must not
+                // make a later, valid row with the same name look like a duplicate.
+                if (!string.IsNullOrEmpty(insertedKey))
+                {
+                    existingKeys.Add(insertedKey);
+                }
+
+                if (!input.Inline)
+                {
+                    // Legacy's success message is the literal string "Successfull".
+                    await SaveLogAsync(input.TenantId, "Successfull", 0, totalRows, row.RowNumber);
+                }
             }
             else
             {
                 failed++;
-                await SaveLogAsync(input.TenantId, errorMessage, 1, totalRows, row.RowNumber);
+                if (input.Inline)
+                {
+                    // Conversion errors already carry the "Excel RowNo : N - " prefix; a failure on save
+                    // (a database constraint, say) does not, and legacy's popup prefixed every line.
+                    var prefix = L("BulkImportRowError", row.RowNumber, "");
+                    rowErrors.Add(errorMessage.StartsWith(prefix, StringComparison.Ordinal)
+                        ? errorMessage
+                        : L("BulkImportRowError", row.RowNumber, errorMessage));
+                }
+                else
+                {
+                    await SaveLogAsync(input.TenantId, errorMessage, 1, totalRows, row.RowNumber);
+                }
             }
         }
 
@@ -513,6 +576,8 @@ public class BulkImportExportService : HCMv3DomainServiceBase, IBulkImportExport
             TotalRecords = totalRows,
             Successfull = succeeded,
             Failed = failed,
+            Skipped = skipped,
+            Errors = rowErrors,
             Aborted = aborted,
             ValidateOnly = input.ValidateOnly,
             StartedAt = startedAt,
@@ -522,6 +587,24 @@ public class BulkImportExportService : HCMv3DomainServiceBase, IBulkImportExport
         await CompleteExecutionLogAsync(input.TenantId, executionLogId, result);
 
         return result;
+    }
+
+    /// <summary>
+    /// The column a row is recognised by when <see cref="BulkImportRunInput.SkipExisting"/> is set:
+    /// <c>NameEn</c> (what legacy <c>ImportExcelController</c> compared), else <c>Code</c>. Null when the
+    /// entity has neither as a string, or the file does not carry it.
+    /// </summary>
+    private static PropertyInfo FindExistingKeyProperty(Dictionary<string, PropertyInfo> properties, List<string> headers)
+    {
+        foreach (var name in new[] { "NameEn", "Code" })
+        {
+            if (properties.TryGetValue(name, out var property) && property.PropertyType == typeof(string))
+            {
+                return headers.Contains(name, StringComparer.OrdinalIgnoreCase) ? property : null;
+            }
+        }
+
+        return null;
     }
 
     public async Task RequestStopAsync()
@@ -747,14 +830,22 @@ public class BulkImportExportService : HCMv3DomainServiceBase, IBulkImportExport
             return existing;
         }
 
-        var displayProperty = FindDisplayProperty(referencedType);
         var map = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        var rows = GetAllEntities(referencedType);
 
-        if (displayProperty != null)
+        // One pass per property, in precedence order, so that a name always beats a code: a cell reading
+        // "2" finds the row NAMED "2" before the row whose CODE is "2".
+        foreach (var name in ReferenceDisplayProperties)
         {
-            foreach (var row in GetAllEntities(referencedType))
+            var displayProperty = referencedType.GetProperty(name, BindingFlags.Public | BindingFlags.Instance);
+            if (displayProperty == null || displayProperty.PropertyType != typeof(string))
             {
-                var key = Convert.ToString(displayProperty.GetValue(row), CultureInfo.InvariantCulture);
+                continue;
+            }
+
+            foreach (var row in rows)
+            {
+                var key = Convert.ToString(displayProperty.GetValue(row), CultureInfo.InvariantCulture)?.Trim();
                 if (!string.IsNullOrEmpty(key) && !map.ContainsKey(key))
                 {
                     // Legacy used FindObject, i.e. "first match wins" on duplicates. Preserved.

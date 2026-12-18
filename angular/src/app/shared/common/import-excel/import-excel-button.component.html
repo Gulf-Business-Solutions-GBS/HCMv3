@@ -1,0 +1,108 @@
+@if (visible) {
+    <button type="button" class="btn btn-outline btn-outline-success btn-active-light-success me-1" (click)="show()">
+        <i class="far fa-file-excel btn-md-icon"></i>
+        <span class="d-none d-md-inline-block">
+            {{ 'ImportExcel' | localize }}
+        </span>
+    </button>
+
+    <div
+        appBsModal
+        #importExcelModal="bs-modal"
+        class="modal fade"
+        tabindex="-1"
+        role="dialog"
+        aria-labelledby="importExcelModal"
+        aria-hidden="true"
+        [config]="{ backdrop: 'static', keyboard: !saving() }">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span>{{ 'ImportExcel' | localize }}</span>
+                        @if (caption()) {
+                            <span> - {{ caption() }}</span>
+                        }
+                    </h4>
+                    <button
+                        type="button"
+                        class="btn-close"
+                        (click)="close()"
+                        [attr.aria-label]="l('Close')"
+                        [disabled]="saving()"></button>
+                </div>
+
+                @if (!result()) {
+                    <div class="modal-body">
+                        <div class="mb-5">
+                            <label class="form-label" for="ImportExcel_File">{{ 'File' | localize }}</label>
+                            <input
+                                id="ImportExcel_File"
+                                class="form-control"
+                                type="file"
+                                accept=".xlsx"
+                                [disabled]="saving()"
+                                (change)="onFileSelected($event)" />
+                            <div class="form-text">{{ 'ImportExcelTemplateHint' | localize }}</div>
+                        </div>
+                        <button
+                            type="button"
+                            class="btn btn-link p-0"
+                            [disabled]="downloading()"
+                            (click)="downloadTemplate()">
+                            <i class="fa fa-download"></i>
+                            {{ 'DownloadTemplate' | localize }}
+                        </button>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light-primary fw-bold" [disabled]="saving()" (click)="close()">
+                            {{ 'Close' | localize }}
+                        </button>
+                        <button
+                            type="button"
+                            class="btn btn-primary fw-bold"
+                            [disabled]="!fileReady()"
+                            [buttonBusy]="saving()"
+                            [busyText]="l('SavingWithThreeDot')"
+                            (click)="save()">
+                            <i class="fa fa-save"></i>
+                            <span>{{ 'Save' | localize }}</span>
+                        </button>
+                    </div>
+                } @else {
+                    <div class="modal-body">
+                        <div class="row mb-3">
+                            <div class="col-6 fw-bold">{{ 'Module' | localize }}</div>
+                            <div class="col-6">{{ caption() || result().moduleName }}</div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6 fw-bold">{{ 'TotalRecords' | localize }}</div>
+                            <div class="col-6">{{ result().totalRecords }}</div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6 fw-bold">{{ 'SuccessfulRecords' | localize }}</div>
+                            <div class="col-6 text-success fw-bold">{{ result().successfulRecords }}</div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6 fw-bold">{{ 'ErrorRecords' | localize }}</div>
+                            <div class="col-6 text-danger fw-bold">{{ result().errorRecords }}</div>
+                        </div>
+                        @if (result().skippedRecords > 0) {
+                            <div class="text-muted mb-3">{{ l('ImportExcelExistingSkipped', result().skippedRecords) }}</div>
+                        }
+                        <div class="fw-bold mb-2">{{ 'Status' | localize }}</div>
+                        <div
+                            class="border rounded p-3"
+                            style="white-space: pre-wrap; max-height: 240px; overflow-y: auto"
+                            [class.text-danger]="result().errorRecords > 0">{{ result().status }}</div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary fw-bold" (click)="close()">
+                            {{ 'Done' | localize }}
+                        </button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}

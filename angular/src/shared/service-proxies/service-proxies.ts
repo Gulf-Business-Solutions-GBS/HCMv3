@@ -12483,6 +12483,118 @@ export class BulkImportExportServiceProxy {
         }
         return _observableOf(null as any);
     }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    importExcel(body?: ImportExcelInput | undefined): Observable<ImportExcelOutput> {
+        let url_ = this.baseUrl + "/api/services/app/BulkImportExport/ImportExcel";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processImportExcel(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processImportExcel(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ImportExcelOutput>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ImportExcelOutput>;
+        }));
+    }
+
+    protected processImportExcel(response: HttpResponseBase): Observable<ImportExcelOutput> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ImportExcelOutput.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    downloadImportExcelTemplate(body?: ImportExcelTemplateInput | undefined): Observable<BulkExcelOutput> {
+        let url_ = this.baseUrl + "/api/services/app/BulkImportExport/DownloadImportExcelTemplate";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processDownloadImportExcelTemplate(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processDownloadImportExcelTemplate(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<BulkExcelOutput>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<BulkExcelOutput>;
+        }));
+    }
+
+    protected processDownloadImportExcelTemplate(response: HttpResponseBase): Observable<BulkExcelOutput> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = BulkExcelOutput.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
 }
 
 @Injectable()
@@ -295368,6 +295480,142 @@ export interface IImportEmployeeBasicPaysOutput {
     errorRecords: number;
     status: string | undefined;
     errors: string[] | undefined;
+}
+
+export class ImportExcelInput implements IImportExcelInput {
+    entityName!: string;
+    fileName!: string | undefined;
+    fileBase64!: string;
+
+    constructor(data?: IImportExcelInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.entityName = _data["entityName"];
+            this.fileName = _data["fileName"];
+            this.fileBase64 = _data["fileBase64"];
+        }
+    }
+
+    static fromJS(data: any): ImportExcelInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new ImportExcelInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["entityName"] = this.entityName;
+        data["fileName"] = this.fileName;
+        data["fileBase64"] = this.fileBase64;
+        return data;
+    }
+}
+
+export interface IImportExcelInput {
+    entityName: string;
+    fileName: string | undefined;
+    fileBase64: string;
+}
+
+export class ImportExcelOutput implements IImportExcelOutput {
+    moduleName!: string | undefined;
+    totalRecords!: number;
+    successfulRecords!: number;
+    errorRecords!: number;
+    skippedRecords!: number;
+    status!: string | undefined;
+
+    constructor(data?: IImportExcelOutput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.moduleName = _data["moduleName"];
+            this.totalRecords = _data["totalRecords"];
+            this.successfulRecords = _data["successfulRecords"];
+            this.errorRecords = _data["errorRecords"];
+            this.skippedRecords = _data["skippedRecords"];
+            this.status = _data["status"];
+        }
+    }
+
+    static fromJS(data: any): ImportExcelOutput {
+        data = typeof data === 'object' ? data : {};
+        let result = new ImportExcelOutput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["moduleName"] = this.moduleName;
+        data["totalRecords"] = this.totalRecords;
+        data["successfulRecords"] = this.successfulRecords;
+        data["errorRecords"] = this.errorRecords;
+        data["skippedRecords"] = this.skippedRecords;
+        data["status"] = this.status;
+        return data;
+    }
+}
+
+export interface IImportExcelOutput {
+    moduleName: string | undefined;
+    totalRecords: number;
+    successfulRecords: number;
+    errorRecords: number;
+    skippedRecords: number;
+    status: string | undefined;
+}
+
+export class ImportExcelTemplateInput implements IImportExcelTemplateInput {
+    entityName!: string;
+
+    constructor(data?: IImportExcelTemplateInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.entityName = _data["entityName"];
+        }
+    }
+
+    static fromJS(data: any): ImportExcelTemplateInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new ImportExcelTemplateInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["entityName"] = this.entityName;
+        return data;
+    }
+}
+
+export interface IImportExcelTemplateInput {
+    entityName: string;
 }
 
 export class ImportTimesheetInput implements IImportTimesheetInput {

@@ -207,3 +207,53 @@ public class ImportTimesheetOutput
 
     public List<string> Errors { get; set; } = new List<string>();
 }
+
+/// <summary>
+/// Input for the "Import Excel" button on a list screen -- legacy <c>ImportExcelController</c>, whose popup
+/// was a <c>TempFileData</c> detail view holding nothing but the file.
+/// </summary>
+public class ImportExcelInput
+{
+    /// <summary>The list's entity: its full type name, or just its short name (<c>Title</c>), which is what
+    /// the Angular list screens send.</summary>
+    [Required]
+    [StringLength(512)]
+    public string EntityName { get; set; }
+
+    [StringLength(260)]
+    public string FileName { get; set; }
+
+    /// <summary>Base64-encoded <c>.xlsx</c>. Never written to disk (see <see cref="BulkExcelOutput"/>).</summary>
+    [Required]
+    [DisableValidation]
+    public string FileBase64 { get; set; }
+}
+
+/// <summary>Names the list whose empty import template is wanted.</summary>
+public class ImportExcelTemplateInput
+{
+    /// <inheritdoc cref="ImportExcelInput.EntityName"/>
+    [Required]
+    [StringLength(512)]
+    public string EntityName { get; set; }
+}
+
+/// <summary>The legacy <c>ImportExcelController.ImportStatus</c> popup, field for field.</summary>
+public class ImportExcelOutput
+{
+    public string ModuleName { get; set; }
+
+    public int TotalRecords { get; set; }
+
+    public int SuccessfulRecords { get; set; }
+
+    public int ErrorRecords { get; set; }
+
+    /// <summary>Rows counted as successful that already existed and were left alone. Legacy did not show
+    /// this number; it is here so "10 successful" on a re-import is not read as "10 added".</summary>
+    public int SkippedRecords { get; set; }
+
+    /// <summary>Legacy: "Data has been imported successfully." when every row went through, otherwise the
+    /// error log, one "Excel RowNo : N - message" line per failed row.</summary>
+    public string Status { get; set; }
+}

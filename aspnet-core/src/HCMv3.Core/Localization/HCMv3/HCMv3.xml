@@ -8500,5 +8500,11 @@
     <text name="TravelFeedbackText">Travel Feedback</text>
     <text name="TravelAirline">Airline</text>
     <text name="Hotel">Hotel</text>
+    <!-- List screens' Import Excel button: legacy HCM10.Module/Controllers/Import/ImportExcelController -->
+    <text name="ImportExcel">Import Excel</text>
+    <text name="ErrorRecords">Error Records</text>
+    <text name="ImportExcelSelectValidFile">Please select a valid Excel file before importing.</text>
+    <text name="ImportExcelExistingSkipped">{0} of the successful records already existed and were left unchanged.</text>
+    <text name="ImportExcelTemplateHint">The file must be an .xlsx workbook whose first row holds the column names from the template.</text>
   </texts>
 </localizationDictionary>

@@ -86,4 +86,23 @@ public interface IBulkImportExportAppService : IApplicationService
     /// screen even carried a -- never called -- 500-row cap, <c>CheckNoOfRecordsCount</c>).
     /// </summary>
     Task<ImportTimesheetOutput> ImportTimesheet(ImportTimesheetInput input);
+
+    /// <summary>
+    /// The "Import Excel" button on a list screen. Legacy <c>ImportExcelController</c>
+    /// (<c>HCM10.Module/Controllers/Import</c>), which put that action on every list view of an
+    /// <c>IExcelImport</c> object. Runs INLINE and answers with the legacy status popup's numbers, as
+    /// legacy did.
+    ///
+    /// <para><b>DEVIATION.</b> Legacy carried a hand-written column list and rule set per entity (about
+    /// 175 of them). This runs the generic engine instead, so the file's columns are the entity's own --
+    /// the ones <see cref="DownloadBulkExcel"/> puts in the template -- and the only legacy rule kept is
+    /// the one every entity shared: a row whose <c>NameEn</c> (or <c>Code</c>) already exists is left
+    /// alone and counted as successful. <c>.xlsx</c> only; legacy also read <c>.xls</c>.</para>
+    /// </summary>
+    Task<ImportExcelOutput> ImportExcel(ImportExcelInput input);
+
+    /// <summary>The empty template for a list screen's "Import Excel" popup: the header row
+    /// <see cref="ImportExcel"/> expects. No legacy equivalent -- legacy's columns were fixed in code and
+    /// handed out as sample files.</summary>
+    Task<BulkExcelOutput> DownloadImportExcelTemplate(ImportExcelTemplateInput input);
 }

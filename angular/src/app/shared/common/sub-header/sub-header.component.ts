@@ -1,6 +1,7 @@
 import { Component, inject, input } from '@angular/core';
 import { NavigationExtras, Router } from '@angular/router';
 import { AppComponentBase } from '@shared/common/app-component-base';
+import { ImportExcelButtonComponent } from '../import-excel/import-excel-button.component';
 
 export class BreadcrumbItem {
     text: string;
@@ -21,7 +22,7 @@ export class BreadcrumbItem {
 @Component({
     selector: 'sub-header',
     templateUrl: './sub-header.component.html',
-    imports: [],
+    imports: [ImportExcelButtonComponent],
 })
 export class SubHeaderComponent extends AppComponentBase {
     private _router = inject(Router);

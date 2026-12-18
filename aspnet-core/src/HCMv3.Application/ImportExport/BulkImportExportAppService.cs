@@ -299,6 +299,77 @@ public class BulkImportExportAppService : HCMv3AppServiceBase, IBulkImportExport
         };
     }
 
+    [AbpAuthorize(AppPermissions.Pages_ImportExport_BulkImportExport_Import)]
+    public async Task<ImportExcelOutput> ImportExcel(ImportExcelInput input)
+    {
+        var descriptor = ResolveListEntity(input.EntityName);
+
+        // Legacy: "Please select a valid Excel file before importing."
+        var content = DecodeBase64(input.FileBase64, L("ImportExcelSelectValidFile"));
+
+        var result = await _bulkImportExportService.ImportAsync(new BulkImportRunInput
+        {
+            TenantId = AbpSession.GetTenantId(),
+            EntityFullName = descriptor.FullName,
+            FileContent = content,
+            FileName = input.FileName,
+            ImportType = BulkImportType.Incremental,
+            CurrentUserName = (await GetCurrentUserAsync()).UserName,
+            Inline = true,
+            SkipExisting = true
+        });
+
+        return new ImportExcelOutput
+        {
+            ModuleName = descriptor.Name,
+            TotalRecords = result.TotalRecords,
+            SuccessfulRecords = result.Successfull,
+            ErrorRecords = result.Failed,
+            SkippedRecords = result.Skipped,
+            // Legacy ImportStatus: `if (TotalRecords == SuccessfullRecords) Status = "Data has been
+            // imported successfully."; else Status = errorLog;`
+            Status = result.Failed == 0
+                ? L("BasicPayImportAllRowsImported")
+                : string.Join(Environment.NewLine, result.Errors)
+        };
+    }
+
+    [AbpAuthorize(AppPermissions.Pages_ImportExport_BulkImportExport_Import)]
+    public Task<BulkExcelOutput> DownloadImportExcelTemplate(ImportExcelTemplateInput input)
+    {
+        var descriptor = ResolveListEntity(input.EntityName);
+        var bytes = _bulkImportExportService.BuildWorkbook(descriptor.FullName, withData: false);
+
+        return Task.FromResult(new BulkExcelOutput
+        {
+            FileName = descriptor.Name + ".xlsx",
+            Base64Content = Convert.ToBase64String(bytes)
+        });
+    }
+
+    /// <summary>
+    /// A list screen names its entity by short name (<c>Title</c>); the engine wants the full type name.
+    /// A short name shared by two entities is refused rather than guessed at.
+    /// </summary>
+    private BulkEntityDescriptor ResolveListEntity(string entityName)
+    {
+        if (entityName.IsNullOrWhiteSpace() || entityName.Contains('.'))
+        {
+            return _bulkImportExportService.GetEntityDescriptor(entityName);
+        }
+
+        var matches = _bulkImportExportService.GetImportableEntities()
+            .Where(e => string.Equals(e.Name, entityName, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+        if (matches.Count != 1)
+        {
+            throw new UserFriendlyException(L("BulkImportEntityNotFound", entityName));
+        }
+
+        return matches[0];
+    }
+
     private static byte[] DecodeBase64(string value, string emptyMessage)
     {
         if (value.IsNullOrWhiteSpace())

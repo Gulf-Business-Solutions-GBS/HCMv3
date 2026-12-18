@@ -152,6 +152,13 @@ export const appRoutes: Routes = [
                                 (m) => m.NotificationsComponent
                             ),
                     },
+                    {
+                        // Where a list steps for an instant after an Excel import, so that coming back
+                        // rebuilds it. See ImportExcelButtonComponent.close().
+                        path: 'reload',
+                        loadComponent: () =>
+                            import('./shared/common/import-excel/reload.component').then((m) => m.ReloadComponent),
+                    },
                     // The landing page: the tenant's configured startup dashboard (General Settings),
                     // otherwise the best route for the user's permissions -- see the guard.
                     { path: '', pathMatch: 'full', canActivate: [startupDashboardGuard], children: [] },

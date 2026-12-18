@@ -59,6 +59,23 @@ public class BulkImportRunInput
     /// engine writes is <c>IMustHaveTenant</c>.
     /// </summary>
     public int TenantId { get; set; }
+
+    /// <summary>
+    /// True for the list screens' "Import Excel" button (legacy <c>ImportExcelController</c>), which runs
+    /// while the operator waits and reports in a popup. The run then writes no <c>BulkUploadLog</c> rows
+    /// and ignores the stop flag -- both belong to the Bulk Import / Export screen's status panel, and a
+    /// list import must not disturb a queued run's log -- and returns the failed rows' messages in
+    /// <see cref="BulkImportRunResult.Errors"/> instead. The <c>ExecutionLog</c> summary is still written.
+    /// </summary>
+    public bool Inline { get; set; }
+
+    /// <summary>
+    /// Legacy <c>ImportExcelController</c>: a row whose <c>NameEn</c> already exists (in the database or
+    /// earlier in the same file) is not inserted again and is counted as successful, so the same file can
+    /// be imported twice safely. Entities with no <c>NameEn</c> are matched on <c>Code</c>; entities with
+    /// neither, and files that do not carry the column, are imported as-is.
+    /// </summary>
+    public bool SkipExisting { get; set; }
 }
 
 /// <summary>Outcome of one bulk import run -- the numbers legacy's
@@ -72,6 +89,14 @@ public class BulkImportRunResult
     public int Successfull { get; set; }
 
     public int Failed { get; set; }
+
+    /// <summary>Rows counted in <see cref="Successfull"/> that were not inserted because they already
+    /// existed. Only ever non-zero when <see cref="BulkImportRunInput.SkipExisting"/> is set.</summary>
+    public int Skipped { get; set; }
+
+    /// <summary>The failed rows' messages, in file order. Only filled for an
+    /// <see cref="BulkImportRunInput.Inline"/> run; a queued run writes them to <c>BulkUploadLog</c>.</summary>
+    public List<string> Errors { get; set; } = new List<string>();
 
     /// <summary>True when the run stopped early because a <c>BulkUploadLog.StopFlag</c> row was found
     /// (legacy's <c>btnStopUploadingFile</c> handshake).</summary>
