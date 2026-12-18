@@ -3409,6 +3409,11 @@
     <text name="StartDateMustBeFirstDayOfMonth">Start Date should be the first day of the month.</text>
     <text name="EndDateMustBeLastDayOfMonth">End Date should be the last day of the month.</text>
     <text name="EmployeeProjectMustHaveAtLeastOneDetail">Employee Project must have at least one Project Detail.</text>
+    <text name="ProjectDetail">Project Detail</text>
+    <text name="TotalPercentage">Total Percentage</text>
+    <text name="ProjectRequired">Project cannot be blank.</text>
+    <text name="ProjectDetailAlreadyExists">Project Detail '{0}' already exists for an overlapping period.</text>
+    <text name="AddRow">Add Row</text>
     <text name="EmployeeProjectDetailDateRangeOutsideParent">Start Date / End Date of project should be within employee project duration.</text>
     <text name="PercentageMustBeBetween1And100">Percentage cannot be blank and should be greater than 0 and up to 100.</text>
     <!-- PerformanceManagement -->
@@ -3982,9 +3987,10 @@
     <text name="TrainingSchedules">Training Schedules</text>
     <text name="EmployeeTrainings">Employee Trainings</text>
     <text name="TrainingAttendances">Training Attendances</text>
-    <text name="EmployeeTrainingAlreadyExists">This Employee already has a training record for this Course/Schedule combination.</text>
+    <text name="EmployeeTrainingAlreadyExists">This employee already has a training record for this course.</text>
     <text name="TrainingAttendanceAlreadyExists">An attendance record for this Employee/Schedule/Day already exists.</text>
     <text name="DayDateMustBeWithinTrainingScheduleRange">Day date must fall between the training schedule's start date '{0}' and end date '{1}'.</text>
+    <text name="Minute">Minute</text>
 
     <text name="SuccessionManagement">Succession Management</text>
     <text name="ImpactOfLosses">Impact of Losses</text>
@@ -4376,6 +4382,8 @@
     <text name="ProjectCostEngine">Project Cost Engine</text>
     <text name="RunProjectCostEngine">Run Project Cost Engine</text>
     <text name="StopProjectCostEngine">Stop Project Cost Engine</text>
+    <text name="RunProjectCosting">Run Project Costing</text>
+    <text name="StopProjectCosting">Stop Project Costing</text>
     <text name="ProjectCostEnginePayInDateRequired">No Pay Date defined for Project Costing. Please select a Pay Date.</text>
     <text name="ProjectCostEnginePayrollAreaRequired">Payroll Area is required to run the Project Cost Engine.</text>
     <text name="ProjectCostEnginePayrollAreaOrEmployeeCodeRequired">No Payroll Area or Employee Code entered.</text>

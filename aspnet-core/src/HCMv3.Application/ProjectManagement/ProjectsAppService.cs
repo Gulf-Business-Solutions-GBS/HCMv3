@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Dynamic.Core;
 using System.Threading.Tasks;
@@ -26,10 +27,14 @@ namespace HCMv3.ProjectManagement;
 public class ProjectsAppService : HCMv3AppServiceBase, IProjectsAppService
 {
     private readonly IRepository<Project> _projectRepository;
+    private readonly IRepository<ProjectWageType> _projectWageTypeRepository;
 
-    public ProjectsAppService(IRepository<Project> projectRepository)
+    public ProjectsAppService(
+        IRepository<Project> projectRepository,
+        IRepository<ProjectWageType> projectWageTypeRepository)
     {
         _projectRepository = projectRepository;
+        _projectWageTypeRepository = projectWageTypeRepository;
     }
 
     [HttpPost]
@@ -60,9 +65,16 @@ public class ProjectsAppService : HCMv3AppServiceBase, IProjectsAppService
     {
         var entity = await _projectRepository.GetAsync(input.Id);
 
+        var dto = ToCreateOrEditDto(entity);
+        dto.WageTypeIds = await _projectWageTypeRepository.GetAll()
+            .Where(w => w.ProjectId == entity.Id)
+            .OrderBy(w => w.Id)
+            .Select(w => w.WageTypeId)
+            .ToListAsync();
+
         return new GetProjectForEditOutput
         {
-            Project = ToCreateOrEditDto(entity)
+            Project = dto
         };
     }
 
@@ -81,6 +93,8 @@ public class ProjectsAppService : HCMv3AppServiceBase, IProjectsAppService
     [AbpAuthorize(AppPermissions.Pages_ProjectManagement_Projects_Delete)]
     public async Task Delete(EntityDto input)
     {
+        // Legacy ProjectWageType was [Aggregated]: deleting the project deletes its wage types.
+        await _projectWageTypeRepository.DeleteAsync(w => w.ProjectId == input.Id);
         await _projectRepository.DeleteAsync(input.Id);
     }
 
@@ -93,7 +107,10 @@ public class ProjectsAppService : HCMv3AppServiceBase, IProjectsAppService
         await AssignCodeIfEmptyAsync(entity);
         await ValidateUniquenessAsync(entity);
 
-        await _projectRepository.InsertAsync(entity);
+        ValidateWageTypes(input.WageTypeIds);
+
+        var id = await _projectRepository.InsertAndGetIdAsync(entity);
+        await SaveWageTypesAsync(id, input.WageTypeIds);
     }
 
     [AbpAuthorize(AppPermissions.Pages_ProjectManagement_Projects_Edit)]
@@ -105,7 +122,10 @@ public class ProjectsAppService : HCMv3AppServiceBase, IProjectsAppService
         await AssignCodeIfEmptyAsync(entity);
         await ValidateUniquenessAsync(entity);
 
+        ValidateWageTypes(input.WageTypeIds);
+
         await _projectRepository.UpdateAsync(entity);
+        await SaveWageTypesAsync(entity.Id, input.WageTypeIds);
     }
 
     /// <summary>
@@ -149,6 +169,55 @@ public class ProjectsAppService : HCMv3AppServiceBase, IProjectsAppService
         if (duplicateName)
         {
             throw new UserFriendlyException(L("NameAlreadyInUse"));
+        }
+    }
+
+    /// <summary>
+    /// Legacy <c>ProjectWageType.PerformValidation</c>: a wage type may appear only once in a project.
+    /// </summary>
+    private void ValidateWageTypes(List<int> wageTypeIds)
+    {
+        if (wageTypeIds == null)
+        {
+            return;
+        }
+
+        if (wageTypeIds.Any(id => id <= 0))
+        {
+            throw new UserFriendlyException(L("WageTypeRequired"));
+        }
+
+        if (wageTypeIds.Count != wageTypeIds.Distinct().Count())
+        {
+            throw new UserFriendlyException(L("WageTypeAlreadyExists"));
+        }
+    }
+
+    /// <summary>Replaces the project's wage types with <paramref name="wageTypeIds"/>; null leaves them as they are.</summary>
+    private async Task SaveWageTypesAsync(int projectId, List<int> wageTypeIds)
+    {
+        if (wageTypeIds == null)
+        {
+            return;
+        }
+
+        var existing = await _projectWageTypeRepository.GetAll()
+            .Where(w => w.ProjectId == projectId)
+            .ToListAsync();
+
+        foreach (var removed in existing.Where(w => !wageTypeIds.Contains(w.WageTypeId)))
+        {
+            await _projectWageTypeRepository.DeleteAsync(removed);
+        }
+
+        foreach (var wageTypeId in wageTypeIds.Where(id => existing.All(w => w.WageTypeId != id)))
+        {
+            await _projectWageTypeRepository.InsertAsync(new ProjectWageType
+            {
+                TenantId = AbpSession.TenantId ?? 0,
+                ProjectId = projectId,
+                WageTypeId = wageTypeId
+            });
         }
     }
 

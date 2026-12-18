@@ -21,4 +21,8 @@ public class TrainingScheduleDto : EntityDto<int>
     public DateTime StartDate { get; set; }
 
     public DateTime EndDate { get; set; }
+
+    public TrainingDurationUnit Unit { get; set; }
+
+    public double Number { get; set; }
 }

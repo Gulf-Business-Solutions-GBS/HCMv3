@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Abp.Domain.Uow;
+using Abp.UI;
 using HCMv3.PayrollManagement;
 using HCMv3.PersonnelAdministration;
 
@@ -65,14 +67,23 @@ public partial class ProjectCostEngineService
             return;
         }
 
-        var wageTypes = _wageTypeRepository.GetAll().ToList().ToDictionary(w => w.Id);
+        // Soft-deleted wage types included: a salary register line can still point to one, and legacy navigated
+        // r.WageType straight through. Filtered, the lookups below would throw KeyNotFoundException.
+        Dictionary<int, WageType> wageTypes;
+        using (CurrentUnitOfWork.DisableFilter(AbpDataFilters.SoftDelete))
+        {
+            wageTypes = _wageTypeRepository.GetAll().ToList().ToDictionary(w => w.Id);
+        }
 
         var salaryRegisterDetails = _salaryRegisterDetailRepository.GetAll()
             .Where(r => r.SalaryRegisterId == salreg.Id)
             .ToList();
 
+        // Legacy read empProject.ProjectDetail in collection (Oid) order; the last one seen feeds the leave
+        // carry-over below, so the order must be fixed.
         var projectDetails = _employeeProjectDetailRepository.GetAll()
             .Where(r => r.EmployeeProjectId == empProject.Id)
+            .OrderBy(r => r.Id)
             .ToList();
 
         if (empProject.CostingMethod == ProjectCostingMethod.ActualDays)
@@ -427,12 +438,27 @@ public partial class ProjectCostEngineService
                         && r.PaymentDate >= startdate
                         && r.PaymentDate <= enddate
                         && r.LeavePaymentType == LeavePaymentType.PayFullWithPayroll)
-            .Select(r => new { r.StartDate, r.EndDate, WageTypeId = r.AbsenceType.WageTypeId })
+            .Select(r => new
+            {
+                r.StartDate,
+                r.EndDate,
+                WageTypeId = r.AbsenceType.WageTypeId,
+                AbsenceTypeCode = r.AbsenceType.Code
+            })
             .FirstOrDefault();
 
-        if (empAbsFullPay == null || empAbsFullPay.WageTypeId == null)
+        if (empAbsFullPay == null)
         {
             return;
+        }
+
+        if (empAbsFullPay.WageTypeId == null)
+        {
+            // Legacy line 1002 dereferenced empAbsFullPay.WageType and failed the employee; say why instead.
+            throw new UserFriendlyException(string.Format(
+                "Absence Type '{0}' has no Wage Type, Cannot cost the leave paid with payroll for Employee {1}",
+                empAbsFullPay.AbsenceTypeCode,
+                emp.Code));
         }
 
         var absenceWageTypeId = empAbsFullPay.WageTypeId.Value;
@@ -463,6 +489,7 @@ public partial class ProjectCostEngineService
                 lastProjectDetail.Clear();
                 lastProjectDetail.AddRange(_employeeProjectDetailRepository.GetAll()
                     .Where(r => r.EmployeeProjectId == empProjectNext.Id)
+                    .OrderBy(r => r.Id)
                     .ToList());
             }
 

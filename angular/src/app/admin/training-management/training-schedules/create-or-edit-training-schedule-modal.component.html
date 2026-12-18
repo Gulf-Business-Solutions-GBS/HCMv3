@@ -7,7 +7,7 @@
     role="dialog"
     aria-hidden="true"
     [config]="{ backdrop: 'static', keyboard: !saving() }">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-xl">
         <div class="modal-content">
             @if (active()) {
                 <form #recordForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
@@ -24,17 +24,17 @@
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="TrainingSchedule_Code">{{ 'Code' | localize }}</label>
+                                <label class="form-label" for="TrainingSchedule_Code">{{ 'Code' | localize }}</label>
+                                <!-- Optional, as in legacy: a blank code gets the next number on save. -->
                                 <input
                                     id="TrainingSchedule_Code"
                                     #codeInput="ngModel"
                                     type="text"
                                     class="form-control"
                                     name="Code"
-                                    maxlength="64"
+                                    maxlength="50"
                                     [ngModel]="record().code"
-                                    (ngModelChange)="updateField('code', $event)"
-                                    required />
+                                    (ngModelChange)="updateField('code', $event)" />
                                 <validation-messages [formCtrl]="codeInput" />
                             </div>
                             <div class="col-md-6 mb-5">
@@ -112,6 +112,112 @@
                                     required />
                                 <validation-messages [formCtrl]="endDateInput" />
                             </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-5">
+                                <label class="form-label" for="TrainingSchedule_Unit">{{ 'Unit' | localize }}</label>
+                                <select
+                                    id="TrainingSchedule_Unit"
+                                    class="form-select"
+                                    name="Unit"
+                                    [ngModel]="record().unit"
+                                    (ngModelChange)="updateField('unit', $event)">
+                                    @for (unit of units; track unit.value) {
+                                        <option [ngValue]="unit.value">{{ unit.name | localize }}</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-5">
+                                <label class="form-label" for="TrainingSchedule_Number">{{ 'Number' | localize }}</label>
+                                <input
+                                    id="TrainingSchedule_Number"
+                                    type="number"
+                                    step="any"
+                                    class="form-control"
+                                    name="Number"
+                                    [ngModel]="record().number"
+                                    (ngModelChange)="updateField('number', $event)" />
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <h5 class="mb-0">{{ 'TrainingAttendances' | localize }}</h5>
+                            <button type="button" class="btn btn-light-primary btn-sm" (click)="addLine()">
+                                <i class="fa fa-plus"></i>
+                                {{ 'AddRow' | localize }}
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th style="min-width: 100px">{{ 'EmpCode' | localize }}</th>
+                                        <th style="min-width: 260px">{{ 'Employee' | localize }} *</th>
+                                        <th style="min-width: 160px">{{ 'DayDate' | localize }} *</th>
+                                        <th style="min-width: 140px">{{ 'Attendance' | localize }}</th>
+                                        <th style="width: 60px"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (line of lines(); track line.key) {
+                                        <tr>
+                                            <td>{{ employeeCode(line.employeeId) }}</td>
+                                            <td>
+                                                <select
+                                                    class="form-select"
+                                                    [name]="'LineEmployee_' + line.key"
+                                                    [attr.aria-label]="'Employee' | localize"
+                                                    [ngModel]="line.employeeId"
+                                                    (ngModelChange)="updateLine(line.key, { employeeId: $event })"
+                                                    required>
+                                                    <option [ngValue]="undefined"></option>
+                                                    @for (employee of employees(); track employee.id) {
+                                                        <option [ngValue]="employee.id">{{ employeeLabel(employee) }}</option>
+                                                    }
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <input
+                                                    type="date"
+                                                    class="form-control"
+                                                    [name]="'LineDayDate_' + line.key"
+                                                    [attr.aria-label]="'DayDate' | localize"
+                                                    [min]="record().startDate?.toISODate()"
+                                                    [max]="record().endDate?.toISODate()"
+                                                    [ngModel]="line.dayDate?.toISODate()"
+                                                    (ngModelChange)="updateLineDate(line.key, $event)"
+                                                    required />
+                                            </td>
+                                            <td>
+                                                <select
+                                                    class="form-select"
+                                                    [name]="'LineAttendance_' + line.key"
+                                                    [attr.aria-label]="'Attendance' | localize"
+                                                    [ngModel]="line.attendance"
+                                                    (ngModelChange)="updateLine(line.key, { attendance: $event })">
+                                                    @for (option of attendanceOptions; track option.value) {
+                                                        <option [ngValue]="option.value">{{ option.name | localize }}</option>
+                                                    }
+                                                </select>
+                                            </td>
+                                            <td class="text-end">
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-icon btn-sm btn-light-danger"
+                                                    [title]="'Delete' | localize"
+                                                    [attr.aria-label]="'Delete' | localize"
+                                                    (click)="removeLine(line.key)">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    } @empty {
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted">{{ 'NoData' | localize }}</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                     <div class="modal-footer">

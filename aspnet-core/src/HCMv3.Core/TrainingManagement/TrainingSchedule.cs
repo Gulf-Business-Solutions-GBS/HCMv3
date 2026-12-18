@@ -37,4 +37,10 @@ public class TrainingSchedule : FullAuditedEntity, IMustHaveTenant
     public virtual DateTime StartDate { get; set; }
 
     public virtual DateTime EndDate { get; set; }
+
+    /// <summary>Legacy <c>Unit</c> of the training duration (default Hours).</summary>
+    public virtual TrainingDurationUnit Unit { get; set; }
+
+    /// <summary>Legacy <c>Number</c>: how many <see cref="Unit"/>s the training lasts.</summary>
+    public virtual double Number { get; set; }
 }

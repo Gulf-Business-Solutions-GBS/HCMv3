@@ -52077,6 +52077,62 @@ export class EmployeeProjectsServiceProxy {
      * @param body (optional) 
      * @return OK
      */
+    calculateDetailDays(body?: CalculateEmployeeProjectDaysInput | undefined): Observable<ListResultDtoOfCalculateWorkDaysOutput> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeProjects/CalculateDetailDays";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processCalculateDetailDays(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processCalculateDetailDays(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ListResultDtoOfCalculateWorkDaysOutput>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ListResultDtoOfCalculateWorkDaysOutput>;
+        }));
+    }
+
+    protected processCalculateDetailDays(response: HttpResponseBase): Observable<ListResultDtoOfCalculateWorkDaysOutput> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ListResultDtoOfCalculateWorkDaysOutput.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
     createOrEdit(body?: CreateOrEditEmployeeProjectDto | undefined): Observable<void> {
         let url_ = this.baseUrl + "/api/services/app/EmployeeProjects/CreateOrEdit";
         url_ = url_.replace(/[?&]$/, "");
@@ -130702,6 +130758,64 @@ export class ProjectCostEngineServiceProxy {
     }
 
     /**
+     * @return OK
+     */
+    getPayrollAreasForLookup(): Observable<PayrollAreaLookupDto[]> {
+        let url_ = this.baseUrl + "/api/services/app/ProjectCostEngine/GetPayrollAreasForLookup";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetPayrollAreasForLookup(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetPayrollAreasForLookup(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<PayrollAreaLookupDto[]>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<PayrollAreaLookupDto[]>;
+        }));
+    }
+
+    protected processGetPayrollAreasForLookup(response: HttpResponseBase): Observable<PayrollAreaLookupDto[]> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (Array.isArray(resultData200)) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200!.push(PayrollAreaLookupDto.fromJS(item));
+            }
+            else {
+                result200 = null as any;
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
      * @param payrollAreaName (optional) 
      * @return OK
      */
@@ -186047,6 +186161,54 @@ export interface ICalculateEmployeeAssetInvoiceAmountsInput {
     invoiceAmount: number;
 }
 
+export class CalculateEmployeeProjectDaysInput implements ICalculateEmployeeProjectDaysInput {
+    employeeId!: number;
+    lines!: EmployeeProjectDayRangeDto[] | undefined;
+
+    constructor(data?: ICalculateEmployeeProjectDaysInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.employeeId = _data["employeeId"];
+            if (Array.isArray(_data["lines"])) {
+                this.lines = [] as any;
+                for (let item of _data["lines"])
+                    this.lines!.push(EmployeeProjectDayRangeDto.fromJS(item));
+            }
+        }
+    }
+
+    static fromJS(data: any): CalculateEmployeeProjectDaysInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new CalculateEmployeeProjectDaysInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["employeeId"] = this.employeeId;
+        if (Array.isArray(this.lines)) {
+            data["lines"] = [];
+            for (let item of this.lines)
+                data["lines"].push(item ? item.toJSON() : undefined as any);
+        }
+        return data;
+    }
+}
+
+export interface ICalculateEmployeeProjectDaysInput {
+    employeeId: number;
+    lines: EmployeeProjectDayRangeDto[] | undefined;
+}
+
 export class CalculateEmployeeTicketAmountInput implements ICalculateEmployeeTicketAmountInput {
     employeeId!: number;
     ticketTypeId!: number;
@@ -198955,6 +199117,7 @@ export class CreateOrEditEmployeeProjectDto implements ICreateOrEditEmployeeProj
     startDate!: DateTime;
     endDate!: DateTime;
     costingMethod!: ProjectCostingMethod;
+    details!: EmployeeProjectDetailLineDto[] | undefined;
 
     constructor(data?: ICreateOrEditEmployeeProjectDto) {
         if (data) {
@@ -198972,6 +199135,11 @@ export class CreateOrEditEmployeeProjectDto implements ICreateOrEditEmployeeProj
             this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
             this.endDate = _data["endDate"] ? DateTime.fromISO(_data["endDate"].toString()) : undefined as any;
             this.costingMethod = _data["costingMethod"];
+            if (Array.isArray(_data["details"])) {
+                this.details = [] as any;
+                for (let item of _data["details"])
+                    this.details!.push(EmployeeProjectDetailLineDto.fromJS(item));
+            }
         }
     }
 
@@ -198989,6 +199157,11 @@ export class CreateOrEditEmployeeProjectDto implements ICreateOrEditEmployeeProj
         data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
         data["endDate"] = this.endDate ? this.endDate.toString() : undefined as any;
         data["costingMethod"] = this.costingMethod;
+        if (Array.isArray(this.details)) {
+            data["details"] = [];
+            for (let item of this.details)
+                data["details"].push(item ? item.toJSON() : undefined as any);
+        }
         return data;
     }
 }
@@ -198999,6 +199172,7 @@ export interface ICreateOrEditEmployeeProjectDto {
     startDate: DateTime;
     endDate: DateTime;
     costingMethod: ProjectCostingMethod;
+    details: EmployeeProjectDetailLineDto[] | undefined;
 }
 
 export class CreateOrEditEmployeeRecurringPaymentDto implements ICreateOrEditEmployeeRecurringPaymentDto {
@@ -201141,7 +201315,7 @@ export class CreateOrEditEmployeeTrainingDto implements ICreateOrEditEmployeeTra
     id!: number | undefined;
     employeeId!: number;
     trainingCourseId!: number;
-    trainingScheduleId!: number;
+    trainingScheduleId!: number | undefined;
     completionStatus!: TrainingCompletionStatus;
     score!: number;
     comments!: string | undefined;
@@ -201194,7 +201368,7 @@ export interface ICreateOrEditEmployeeTrainingDto {
     id: number | undefined;
     employeeId: number;
     trainingCourseId: number;
-    trainingScheduleId: number;
+    trainingScheduleId: number | undefined;
     completionStatus: TrainingCompletionStatus;
     score: number;
     comments: string | undefined;
@@ -207974,6 +208148,7 @@ export class CreateOrEditProjectDto implements ICreateOrEditProjectDto {
     startDate!: DateTime;
     endDate!: DateTime;
     comments!: string | undefined;
+    wageTypeIds!: number[] | undefined;
 
     constructor(data?: ICreateOrEditProjectDto) {
         if (data) {
@@ -207994,6 +208169,11 @@ export class CreateOrEditProjectDto implements ICreateOrEditProjectDto {
             this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
             this.endDate = _data["endDate"] ? DateTime.fromISO(_data["endDate"].toString()) : undefined as any;
             this.comments = _data["comments"];
+            if (Array.isArray(_data["wageTypeIds"])) {
+                this.wageTypeIds = [] as any;
+                for (let item of _data["wageTypeIds"])
+                    this.wageTypeIds!.push(item);
+            }
         }
     }
 
@@ -208014,6 +208194,11 @@ export class CreateOrEditProjectDto implements ICreateOrEditProjectDto {
         data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
         data["endDate"] = this.endDate ? this.endDate.toString() : undefined as any;
         data["comments"] = this.comments;
+        if (Array.isArray(this.wageTypeIds)) {
+            data["wageTypeIds"] = [];
+            for (let item of this.wageTypeIds)
+                data["wageTypeIds"].push(item);
+        }
         return data;
     }
 }
@@ -208027,6 +208212,7 @@ export interface ICreateOrEditProjectDto {
     startDate: DateTime;
     endDate: DateTime;
     comments: string | undefined;
+    wageTypeIds: number[] | undefined;
 }
 
 export class CreateOrEditProjectLogDto implements ICreateOrEditProjectLogDto {
@@ -208153,6 +208339,7 @@ export class CreateOrEditProjectRegisterDto implements ICreateOrEditProjectRegis
     id!: number | undefined;
     employeeId!: number;
     period!: DateTime;
+    details!: ProjectRegisterLineDto[] | undefined;
 
     constructor(data?: ICreateOrEditProjectRegisterDto) {
         if (data) {
@@ -208168,6 +208355,11 @@ export class CreateOrEditProjectRegisterDto implements ICreateOrEditProjectRegis
             this.id = _data["id"];
             this.employeeId = _data["employeeId"];
             this.period = _data["period"] ? DateTime.fromISO(_data["period"].toString()) : undefined as any;
+            if (Array.isArray(_data["details"])) {
+                this.details = [] as any;
+                for (let item of _data["details"])
+                    this.details!.push(ProjectRegisterLineDto.fromJS(item));
+            }
         }
     }
 
@@ -208183,6 +208375,11 @@ export class CreateOrEditProjectRegisterDto implements ICreateOrEditProjectRegis
         data["id"] = this.id;
         data["employeeId"] = this.employeeId;
         data["period"] = this.period ? this.period.toString() : undefined as any;
+        if (Array.isArray(this.details)) {
+            data["details"] = [];
+            for (let item of this.details)
+                data["details"].push(item ? item.toJSON() : undefined as any);
+        }
         return data;
     }
 }
@@ -208191,6 +208388,7 @@ export interface ICreateOrEditProjectRegisterDto {
     id: number | undefined;
     employeeId: number;
     period: DateTime;
+    details: ProjectRegisterLineDto[] | undefined;
 }
 
 export class CreateOrEditProjectWageTypeDto implements ICreateOrEditProjectWageTypeDto {
@@ -213073,6 +213271,9 @@ export class CreateOrEditTrainingScheduleDto implements ICreateOrEditTrainingSch
     trainingCourseId!: number;
     startDate!: DateTime;
     endDate!: DateTime;
+    unit!: TrainingDurationUnit;
+    number!: number;
+    trainingAttendances!: TrainingScheduleAttendanceLineDto[] | undefined;
 
     constructor(data?: ICreateOrEditTrainingScheduleDto) {
         if (data) {
@@ -213092,6 +213293,13 @@ export class CreateOrEditTrainingScheduleDto implements ICreateOrEditTrainingSch
             this.trainingCourseId = _data["trainingCourseId"];
             this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
             this.endDate = _data["endDate"] ? DateTime.fromISO(_data["endDate"].toString()) : undefined as any;
+            this.unit = _data["unit"];
+            this.number = _data["number"];
+            if (Array.isArray(_data["trainingAttendances"])) {
+                this.trainingAttendances = [] as any;
+                for (let item of _data["trainingAttendances"])
+                    this.trainingAttendances!.push(TrainingScheduleAttendanceLineDto.fromJS(item));
+            }
         }
     }
 
@@ -213111,6 +213319,13 @@ export class CreateOrEditTrainingScheduleDto implements ICreateOrEditTrainingSch
         data["trainingCourseId"] = this.trainingCourseId;
         data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
         data["endDate"] = this.endDate ? this.endDate.toString() : undefined as any;
+        data["unit"] = this.unit;
+        data["number"] = this.number;
+        if (Array.isArray(this.trainingAttendances)) {
+            data["trainingAttendances"] = [];
+            for (let item of this.trainingAttendances)
+                data["trainingAttendances"].push(item ? item.toJSON() : undefined as any);
+        }
         return data;
     }
 }
@@ -213123,6 +213338,9 @@ export interface ICreateOrEditTrainingScheduleDto {
     trainingCourseId: number;
     startDate: DateTime;
     endDate: DateTime;
+    unit: TrainingDurationUnit;
+    number: number;
+    trainingAttendances: TrainingScheduleAttendanceLineDto[] | undefined;
 }
 
 export class CreateOrEditTravelDetailCostDto implements ICreateOrEditTravelDetailCostDto {
@@ -230094,6 +230312,46 @@ export interface IEmployeeProfileDto {
     emergencyContactAddress: string | undefined;
 }
 
+export class EmployeeProjectDayRangeDto implements IEmployeeProjectDayRangeDto {
+    startDate!: DateTime | undefined;
+    endDate!: DateTime | undefined;
+
+    constructor(data?: IEmployeeProjectDayRangeDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
+            this.endDate = _data["endDate"] ? DateTime.fromISO(_data["endDate"].toString()) : undefined as any;
+        }
+    }
+
+    static fromJS(data: any): EmployeeProjectDayRangeDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new EmployeeProjectDayRangeDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
+        data["endDate"] = this.endDate ? this.endDate.toString() : undefined as any;
+        return data;
+    }
+}
+
+export interface IEmployeeProjectDayRangeDto {
+    startDate: DateTime | undefined;
+    endDate: DateTime | undefined;
+}
+
 export class EmployeeProjectDetailDto implements IEmployeeProjectDetailDto {
     id!: number;
     employeeProjectId!: number;
@@ -230154,10 +230412,80 @@ export interface IEmployeeProjectDetailDto {
     percentage: number;
 }
 
+export class EmployeeProjectDetailLineDto implements IEmployeeProjectDetailLineDto {
+    id!: number | undefined;
+    projectId!: number;
+    projectCode!: string | undefined;
+    projectNameEn!: string | undefined;
+    startDate!: DateTime;
+    endDate!: DateTime;
+    percentage!: number;
+    calendarDays!: number;
+    workDays!: number;
+
+    constructor(data?: IEmployeeProjectDetailLineDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.id = _data["id"];
+            this.projectId = _data["projectId"];
+            this.projectCode = _data["projectCode"];
+            this.projectNameEn = _data["projectNameEn"];
+            this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
+            this.endDate = _data["endDate"] ? DateTime.fromISO(_data["endDate"].toString()) : undefined as any;
+            this.percentage = _data["percentage"];
+            this.calendarDays = _data["calendarDays"];
+            this.workDays = _data["workDays"];
+        }
+    }
+
+    static fromJS(data: any): EmployeeProjectDetailLineDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new EmployeeProjectDetailLineDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["projectId"] = this.projectId;
+        data["projectCode"] = this.projectCode;
+        data["projectNameEn"] = this.projectNameEn;
+        data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
+        data["endDate"] = this.endDate ? this.endDate.toString() : undefined as any;
+        data["percentage"] = this.percentage;
+        data["calendarDays"] = this.calendarDays;
+        data["workDays"] = this.workDays;
+        return data;
+    }
+}
+
+export interface IEmployeeProjectDetailLineDto {
+    id: number | undefined;
+    projectId: number;
+    projectCode: string | undefined;
+    projectNameEn: string | undefined;
+    startDate: DateTime;
+    endDate: DateTime;
+    percentage: number;
+    calendarDays: number;
+    workDays: number;
+}
+
 export class EmployeeProjectDto implements IEmployeeProjectDto {
     id!: number;
     employeeId!: number;
     employeeCode!: string | undefined;
+    employeeFullNameEn!: string | undefined;
+    employeeFullNameAr!: string | undefined;
     startDate!: DateTime;
     endDate!: DateTime;
     costingMethod!: ProjectCostingMethod;
@@ -230176,6 +230504,8 @@ export class EmployeeProjectDto implements IEmployeeProjectDto {
             this.id = _data["id"];
             this.employeeId = _data["employeeId"];
             this.employeeCode = _data["employeeCode"];
+            this.employeeFullNameEn = _data["employeeFullNameEn"];
+            this.employeeFullNameAr = _data["employeeFullNameAr"];
             this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
             this.endDate = _data["endDate"] ? DateTime.fromISO(_data["endDate"].toString()) : undefined as any;
             this.costingMethod = _data["costingMethod"];
@@ -230194,6 +230524,8 @@ export class EmployeeProjectDto implements IEmployeeProjectDto {
         data["id"] = this.id;
         data["employeeId"] = this.employeeId;
         data["employeeCode"] = this.employeeCode;
+        data["employeeFullNameEn"] = this.employeeFullNameEn;
+        data["employeeFullNameAr"] = this.employeeFullNameAr;
         data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
         data["endDate"] = this.endDate ? this.endDate.toString() : undefined as any;
         data["costingMethod"] = this.costingMethod;
@@ -230205,6 +230537,8 @@ export interface IEmployeeProjectDto {
     id: number;
     employeeId: number;
     employeeCode: string | undefined;
+    employeeFullNameEn: string | undefined;
+    employeeFullNameAr: string | undefined;
     startDate: DateTime;
     endDate: DateTime;
     costingMethod: ProjectCostingMethod;
@@ -234187,9 +234521,10 @@ export class EmployeeTrainingDto implements IEmployeeTrainingDto {
     id!: number;
     employeeId!: number;
     employeeCode!: string | undefined;
+    employeeFullNameEn!: string | undefined;
     trainingCourseId!: number;
     trainingCourseNameEn!: string | undefined;
-    trainingScheduleId!: number;
+    trainingScheduleId!: number | undefined;
     trainingScheduleNameEn!: string | undefined;
     completionStatus!: TrainingCompletionStatus;
     score!: number;
@@ -234211,6 +234546,7 @@ export class EmployeeTrainingDto implements IEmployeeTrainingDto {
             this.id = _data["id"];
             this.employeeId = _data["employeeId"];
             this.employeeCode = _data["employeeCode"];
+            this.employeeFullNameEn = _data["employeeFullNameEn"];
             this.trainingCourseId = _data["trainingCourseId"];
             this.trainingCourseNameEn = _data["trainingCourseNameEn"];
             this.trainingScheduleId = _data["trainingScheduleId"];
@@ -234235,6 +234571,7 @@ export class EmployeeTrainingDto implements IEmployeeTrainingDto {
         data["id"] = this.id;
         data["employeeId"] = this.employeeId;
         data["employeeCode"] = this.employeeCode;
+        data["employeeFullNameEn"] = this.employeeFullNameEn;
         data["trainingCourseId"] = this.trainingCourseId;
         data["trainingCourseNameEn"] = this.trainingCourseNameEn;
         data["trainingScheduleId"] = this.trainingScheduleId;
@@ -234252,9 +234589,10 @@ export interface IEmployeeTrainingDto {
     id: number;
     employeeId: number;
     employeeCode: string | undefined;
+    employeeFullNameEn: string | undefined;
     trainingCourseId: number;
     trainingCourseNameEn: string | undefined;
-    trainingScheduleId: number;
+    trainingScheduleId: number | undefined;
     trainingScheduleNameEn: string | undefined;
     completionStatus: TrainingCompletionStatus;
     score: number;
@@ -247918,6 +248256,7 @@ export class GetAllEmployeeProjectsInput implements IGetAllEmployeeProjectsInput
     skipCount!: number;
     sorting!: string | undefined;
     employeeId!: number | undefined;
+    filter!: string | undefined;
 
     constructor(data?: IGetAllEmployeeProjectsInput) {
         if (data) {
@@ -247934,6 +248273,7 @@ export class GetAllEmployeeProjectsInput implements IGetAllEmployeeProjectsInput
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
             this.employeeId = _data["employeeId"];
+            this.filter = _data["filter"];
         }
     }
 
@@ -247950,6 +248290,7 @@ export class GetAllEmployeeProjectsInput implements IGetAllEmployeeProjectsInput
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
         data["employeeId"] = this.employeeId;
+        data["filter"] = this.filter;
         return data;
     }
 }
@@ -247959,6 +248300,7 @@ export interface IGetAllEmployeeProjectsInput {
     skipCount: number;
     sorting: string | undefined;
     employeeId: number | undefined;
+    filter: string | undefined;
 }
 
 export class GetAllEmployeeRecurringPaymentsInput implements IGetAllEmployeeRecurringPaymentsInput {
@@ -255382,6 +255724,7 @@ export class GetAllProjectRegistersInput implements IGetAllProjectRegistersInput
     skipCount!: number;
     sorting!: string | undefined;
     employeeId!: number | undefined;
+    filter!: string | undefined;
 
     constructor(data?: IGetAllProjectRegistersInput) {
         if (data) {
@@ -255398,6 +255741,7 @@ export class GetAllProjectRegistersInput implements IGetAllProjectRegistersInput
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
             this.employeeId = _data["employeeId"];
+            this.filter = _data["filter"];
         }
     }
 
@@ -255414,6 +255758,7 @@ export class GetAllProjectRegistersInput implements IGetAllProjectRegistersInput
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
         data["employeeId"] = this.employeeId;
+        data["filter"] = this.filter;
         return data;
     }
 }
@@ -255423,6 +255768,7 @@ export interface IGetAllProjectRegistersInput {
     skipCount: number;
     sorting: string | undefined;
     employeeId: number | undefined;
+    filter: string | undefined;
 }
 
 export class GetAllProjectWageTypesInput implements IGetAllProjectWageTypesInput {
@@ -257266,6 +257612,7 @@ export class GetAllSimulationSalaryRegistersInput implements IGetAllSimulationSa
     skipCount!: number;
     sorting!: string | undefined;
     employeeId!: number | undefined;
+    filter!: string | undefined;
 
     constructor(data?: IGetAllSimulationSalaryRegistersInput) {
         if (data) {
@@ -257282,6 +257629,7 @@ export class GetAllSimulationSalaryRegistersInput implements IGetAllSimulationSa
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
             this.employeeId = _data["employeeId"];
+            this.filter = _data["filter"];
         }
     }
 
@@ -257298,6 +257646,7 @@ export class GetAllSimulationSalaryRegistersInput implements IGetAllSimulationSa
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
         data["employeeId"] = this.employeeId;
+        data["filter"] = this.filter;
         return data;
     }
 }
@@ -257307,6 +257656,7 @@ export interface IGetAllSimulationSalaryRegistersInput {
     skipCount: number;
     sorting: string | undefined;
     employeeId: number | undefined;
+    filter: string | undefined;
 }
 
 export class GetAllSimulationTimeRegisterDetailsInput implements IGetAllSimulationTimeRegisterDetailsInput {
@@ -300961,6 +301311,50 @@ export class ListResultDtoOfCacheDto implements IListResultDtoOfCacheDto {
 
 export interface IListResultDtoOfCacheDto {
     items: CacheDto[] | undefined;
+}
+
+export class ListResultDtoOfCalculateWorkDaysOutput implements IListResultDtoOfCalculateWorkDaysOutput {
+    items!: CalculateWorkDaysOutput[] | undefined;
+
+    constructor(data?: IListResultDtoOfCalculateWorkDaysOutput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            if (Array.isArray(_data["items"])) {
+                this.items = [] as any;
+                for (let item of _data["items"])
+                    this.items!.push(CalculateWorkDaysOutput.fromJS(item));
+            }
+        }
+    }
+
+    static fromJS(data: any): ListResultDtoOfCalculateWorkDaysOutput {
+        data = typeof data === 'object' ? data : {};
+        let result = new ListResultDtoOfCalculateWorkDaysOutput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        if (Array.isArray(this.items)) {
+            data["items"] = [];
+            for (let item of this.items)
+                data["items"].push(item ? item.toJSON() : undefined as any);
+        }
+        return data;
+    }
+}
+
+export interface IListResultDtoOfCalculateWorkDaysOutput {
+    items: CalculateWorkDaysOutput[] | undefined;
 }
 
 export class ListResultDtoOfCareersApplicationDto implements IListResultDtoOfCareersApplicationDto {
@@ -352200,6 +352594,7 @@ export class ProjectRegisterDto implements IProjectRegisterDto {
     id!: number;
     employeeId!: number;
     employeeCode!: string | undefined;
+    employeeName!: string | undefined;
     period!: DateTime;
 
     constructor(data?: IProjectRegisterDto) {
@@ -352216,6 +352611,7 @@ export class ProjectRegisterDto implements IProjectRegisterDto {
             this.id = _data["id"];
             this.employeeId = _data["employeeId"];
             this.employeeCode = _data["employeeCode"];
+            this.employeeName = _data["employeeName"];
             this.period = _data["period"] ? DateTime.fromISO(_data["period"].toString()) : undefined as any;
         }
     }
@@ -352232,6 +352628,7 @@ export class ProjectRegisterDto implements IProjectRegisterDto {
         data["id"] = this.id;
         data["employeeId"] = this.employeeId;
         data["employeeCode"] = this.employeeCode;
+        data["employeeName"] = this.employeeName;
         data["period"] = this.period ? this.period.toString() : undefined as any;
         return data;
     }
@@ -352241,7 +352638,68 @@ export interface IProjectRegisterDto {
     id: number;
     employeeId: number;
     employeeCode: string | undefined;
+    employeeName: string | undefined;
     period: DateTime;
+}
+
+export class ProjectRegisterLineDto implements IProjectRegisterLineDto {
+    id!: number | undefined;
+    projectId!: number;
+    projectName!: string | undefined;
+    wageTypeId!: number;
+    wageTypeName!: string | undefined;
+    number!: number;
+    amount!: number;
+
+    constructor(data?: IProjectRegisterLineDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.id = _data["id"];
+            this.projectId = _data["projectId"];
+            this.projectName = _data["projectName"];
+            this.wageTypeId = _data["wageTypeId"];
+            this.wageTypeName = _data["wageTypeName"];
+            this.number = _data["number"];
+            this.amount = _data["amount"];
+        }
+    }
+
+    static fromJS(data: any): ProjectRegisterLineDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new ProjectRegisterLineDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["projectId"] = this.projectId;
+        data["projectName"] = this.projectName;
+        data["wageTypeId"] = this.wageTypeId;
+        data["wageTypeName"] = this.wageTypeName;
+        data["number"] = this.number;
+        data["amount"] = this.amount;
+        return data;
+    }
+}
+
+export interface IProjectRegisterLineDto {
+    id: number | undefined;
+    projectId: number;
+    projectName: string | undefined;
+    wageTypeId: number;
+    wageTypeName: string | undefined;
+    number: number;
+    amount: number;
 }
 
 export class ProjectWageTypeAmountDto implements IProjectWageTypeAmountDto {
@@ -372269,6 +372727,70 @@ export enum TrainingDeliveryMethod {
     Classroom = 1,
 }
 
+export enum TrainingDurationUnit {
+    Hours = 0,
+    Year = 1,
+    Month = 2,
+    Day = 3,
+    Minute = 4,
+}
+
+export class TrainingScheduleAttendanceLineDto implements ITrainingScheduleAttendanceLineDto {
+    id!: number | undefined;
+    employeeId!: number;
+    employeeCode!: string | undefined;
+    employeeFullNameEn!: string | undefined;
+    dayDate!: DateTime;
+    attendance!: TrainingAttendanceStatus;
+
+    constructor(data?: ITrainingScheduleAttendanceLineDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.id = _data["id"];
+            this.employeeId = _data["employeeId"];
+            this.employeeCode = _data["employeeCode"];
+            this.employeeFullNameEn = _data["employeeFullNameEn"];
+            this.dayDate = _data["dayDate"] ? DateTime.fromISO(_data["dayDate"].toString()) : undefined as any;
+            this.attendance = _data["attendance"];
+        }
+    }
+
+    static fromJS(data: any): TrainingScheduleAttendanceLineDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new TrainingScheduleAttendanceLineDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["employeeId"] = this.employeeId;
+        data["employeeCode"] = this.employeeCode;
+        data["employeeFullNameEn"] = this.employeeFullNameEn;
+        data["dayDate"] = this.dayDate ? this.dayDate.toString() : undefined as any;
+        data["attendance"] = this.attendance;
+        return data;
+    }
+}
+
+export interface ITrainingScheduleAttendanceLineDto {
+    id: number | undefined;
+    employeeId: number;
+    employeeCode: string | undefined;
+    employeeFullNameEn: string | undefined;
+    dayDate: DateTime;
+    attendance: TrainingAttendanceStatus;
+}
+
 export class TrainingScheduleDto implements ITrainingScheduleDto {
     id!: number;
     code!: string | undefined;
@@ -372278,6 +372800,8 @@ export class TrainingScheduleDto implements ITrainingScheduleDto {
     trainingCourseNameEn!: string | undefined;
     startDate!: DateTime;
     endDate!: DateTime;
+    unit!: TrainingDurationUnit;
+    number!: number;
 
     constructor(data?: ITrainingScheduleDto) {
         if (data) {
@@ -372298,6 +372822,8 @@ export class TrainingScheduleDto implements ITrainingScheduleDto {
             this.trainingCourseNameEn = _data["trainingCourseNameEn"];
             this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
             this.endDate = _data["endDate"] ? DateTime.fromISO(_data["endDate"].toString()) : undefined as any;
+            this.unit = _data["unit"];
+            this.number = _data["number"];
         }
     }
 
@@ -372318,6 +372844,8 @@ export class TrainingScheduleDto implements ITrainingScheduleDto {
         data["trainingCourseNameEn"] = this.trainingCourseNameEn;
         data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
         data["endDate"] = this.endDate ? this.endDate.toString() : undefined as any;
+        data["unit"] = this.unit;
+        data["number"] = this.number;
         return data;
     }
 }
@@ -372331,6 +372859,8 @@ export interface ITrainingScheduleDto {
     trainingCourseNameEn: string | undefined;
     startDate: DateTime;
     endDate: DateTime;
+    unit: TrainingDurationUnit;
+    number: number;
 }
 
 export class TrainingScheduleReportRowDto implements ITrainingScheduleReportRowDto {

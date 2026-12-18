@@ -24,17 +24,16 @@
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="TrainingCourse_Code">{{ 'Code' | localize }}</label>
+                                <label class="form-label" for="TrainingCourse_Code">{{ 'Code' | localize }}</label>
                                 <input
                                     id="TrainingCourse_Code"
                                     #codeInput="ngModel"
                                     type="text"
                                     class="form-control"
                                     name="Code"
-                                    maxlength="64"
+                                    maxlength="50"
                                     [ngModel]="record().code"
-                                    (ngModelChange)="updateField('code', $event)"
-                                    required />
+                                    (ngModelChange)="updateField('code', $event)" />
                                 <validation-messages [formCtrl]="codeInput" />
                             </div>
                             <div class="col-md-6 mb-5 d-flex align-items-end">

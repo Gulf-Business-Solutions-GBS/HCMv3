@@ -31,11 +31,16 @@ public class SimulationSalaryRegistersAppService : HCMv3AppServiceBase, ISimulat
     public async Task<PagedResultDto<SimulationSalaryRegisterDto>> GetAll(GetAllSimulationSalaryRegistersInput input)
     {
         input.Normalize();
+        var filter = input.Filter?.Trim();
 
         var query = _simulationSalaryRegisterRepository.GetAll()
             .Include(r => r.Employee)
             .Include(r => r.PayrollReasonType)
-            .WhereIf(input.EmployeeId.HasValue, r => r.EmployeeId == input.EmployeeId);
+            .WhereIf(input.EmployeeId.HasValue, r => r.EmployeeId == input.EmployeeId)
+            .WhereIf(!string.IsNullOrWhiteSpace(filter), r =>
+                (r.Employee.Code != null && r.Employee.Code.Contains(filter)) ||
+                (r.Employee.FullNameEn != null && r.Employee.FullNameEn.Contains(filter)) ||
+                (r.PayrollReasonType != null && r.PayrollReasonType.NameEn.Contains(filter)));
 
         var totalCount = await query.CountAsync();
 

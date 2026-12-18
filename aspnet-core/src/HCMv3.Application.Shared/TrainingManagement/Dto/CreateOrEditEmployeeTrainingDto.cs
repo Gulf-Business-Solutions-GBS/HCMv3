@@ -16,8 +16,8 @@ public class CreateOrEditEmployeeTrainingDto
     [Required]
     public int TrainingCourseId { get; set; }
 
-    [Required]
-    public int TrainingScheduleId { get; set; }
+    /// <summary>Optional, as in legacy.</summary>
+    public int? TrainingScheduleId { get; set; }
 
     public TrainingCompletionStatus CompletionStatus { get; set; }
 

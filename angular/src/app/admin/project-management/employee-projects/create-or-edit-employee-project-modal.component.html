@@ -7,83 +7,207 @@
     role="dialog"
     aria-hidden="true"
     [config]="{ backdrop: 'static', keyboard: !saving() }">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-xl">
         <div class="modal-content">
             @if (active()) {
                 <form #recordForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
                     <div class="modal-header">
                         <h4 class="modal-title">
                             @if (record().id) {
-                                <span>{{ 'EditItem' | localize }}: {{ 'EmployeeProjects' | localize }}</span>
+                                <span>{{ 'EditItem' | localize }}: {{ 'EmployeeProject' | localize }}</span>
                             } @else {
-                                <span>{{ 'CreateNewItem' | localize }}: {{ 'EmployeeProjects' | localize }}</span>
+                                <span>{{ 'CreateNewItem' | localize }}: {{ 'EmployeeProject' | localize }}</span>
                             }
                         </h4>
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
                         <div class="row">
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="EmployeeProject_EmployeeId">{{ 'Employee' | localize }}</label>
-                                <select
-                                    id="EmployeeProject_EmployeeId"
-                                    #employeeIdInput="ngModel"
-                                    class="form-select"
-                                    name="EmployeeId"
-                                    [ngModel]="record().employeeId"
-                                    (ngModelChange)="updateField('employeeId', $event)"
-                                    required>
-                                    <option [ngValue]="undefined"></option>
-                                    @for (employee of employees(); track employee.id) {
-                                        <option [ngValue]="employee.id">{{ employeeLabel(employee) }}</option>
-                                    }
-                                </select>
-                                <validation-messages [formCtrl]="employeeIdInput" />
+                            <div class="col-md-6">
+                                <div class="mb-5">
+                                    <label class="form-label required" for="EmployeeProject_EmployeeId">{{ 'Employee' | localize }}</label>
+                                    <select
+                                        id="EmployeeProject_EmployeeId"
+                                        #employeeIdInput="ngModel"
+                                        class="form-select"
+                                        name="EmployeeId"
+                                        [ngModel]="record().employeeId"
+                                        (ngModelChange)="updateField('employeeId', $event)"
+                                        required>
+                                        <option [ngValue]="undefined"></option>
+                                        @for (employee of employees(); track employee.id) {
+                                            <option [ngValue]="employee.id">{{ employeeLabel(employee) }}</option>
+                                        }
+                                    </select>
+                                    <validation-messages [formCtrl]="employeeIdInput" />
+                                </div>
+                                <div class="mb-5">
+                                    <label class="form-label required" for="EmployeeProject_CostingMethod">{{ 'CostingMethod' | localize }}</label>
+                                    <select
+                                        id="EmployeeProject_CostingMethod"
+                                        #costingMethodInput="ngModel"
+                                        class="form-select"
+                                        name="CostingMethod"
+                                        [ngModel]="record().costingMethod"
+                                        (ngModelChange)="updateField('costingMethod', $event)"
+                                        required>
+                                        @for (item of costingMethods; track item.value) {
+                                            <option [ngValue]="item.value">{{ item.name | localize }}</option>
+                                        }
+                                    </select>
+                                    <validation-messages [formCtrl]="costingMethodInput" />
+                                </div>
                             </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="EmployeeProject_CostingMethod">{{ 'CostingMethod' | localize }}</label>
-                                <select
-                                    id="EmployeeProject_CostingMethod"
-                                    #costingMethodInput="ngModel"
-                                    class="form-select"
-                                    name="CostingMethod"
-                                    [ngModel]="record().costingMethod"
-                                    (ngModelChange)="updateField('costingMethod', $event)"
-                                    required>
-                                    @for (item of costingMethods; track item.value) {
-                                        <option [ngValue]="item.value">{{ item.name | localize }}</option>
-                                    }
-                                </select>
-                                <validation-messages [formCtrl]="costingMethodInput" />
+                            <div class="col-md-6">
+                                <div class="mb-5">
+                                    <label class="form-label required" for="EmployeeProject_StartDate">{{ 'StartDate' | localize }}</label>
+                                    <input
+                                        id="EmployeeProject_StartDate"
+                                        #startDateInput="ngModel"
+                                        type="date"
+                                        class="form-control"
+                                        name="StartDate"
+                                        [ngModel]="record().startDate?.toISODate()"
+                                        (ngModelChange)="updateDateField('startDate', $event)"
+                                        required />
+                                    <validation-messages [formCtrl]="startDateInput" />
+                                </div>
+                                <div class="mb-5">
+                                    <label class="form-label required" for="EmployeeProject_EndDate">{{ 'EndDate' | localize }}</label>
+                                    <input
+                                        id="EmployeeProject_EndDate"
+                                        #endDateInput="ngModel"
+                                        type="date"
+                                        class="form-control"
+                                        name="EndDate"
+                                        [ngModel]="record().endDate?.toISODate()"
+                                        (ngModelChange)="updateDateField('endDate', $event)"
+                                        required />
+                                    <validation-messages [formCtrl]="endDateInput" />
+                                </div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="EmployeeProject_StartDate">{{ 'StartDate' | localize }}</label>
-                                <input
-                                    id="EmployeeProject_StartDate"
-                                    #startDateInput="ngModel"
-                                    type="date"
-                                    class="form-control"
-                                    name="StartDate"
-                                    [ngModel]="record().startDate?.toISODate()"
-                                    (ngModelChange)="updateDateField('startDate', $event)"
-                                    required />
-                                <validation-messages [formCtrl]="startDateInput" />
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="EmployeeProject_EndDate">{{ 'EndDate' | localize }}</label>
-                                <input
-                                    id="EmployeeProject_EndDate"
-                                    #endDateInput="ngModel"
-                                    type="date"
-                                    class="form-control"
-                                    name="EndDate"
-                                    [ngModel]="record().endDate?.toISODate()"
-                                    (ngModelChange)="updateDateField('endDate', $event)"
-                                    required />
-                                <validation-messages [formCtrl]="endDateInput" />
-                            </div>
+
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <h5 class="mb-0">
+                                {{ 'ProjectDetail' | localize }}
+                                @if (calculatingDays()) {
+                                    <i class="fa fa-spinner fa-spin ms-2 text-muted"></i>
+                                }
+                            </h5>
+                            <button type="button" class="btn btn-light-primary btn-sm" (click)="addLine()">
+                                <i class="fa fa-plus"></i>
+                                {{ 'AddRow' | localize }}
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th style="min-width: 240px">{{ 'Project' | localize }} *</th>
+                                        <th style="min-width: 150px">{{ 'StartDate' | localize }} *</th>
+                                        <th style="min-width: 150px">{{ 'EndDate' | localize }} *</th>
+                                        <th class="text-end" style="min-width: 110px">{{ 'CalendarDays' | localize }}</th>
+                                        <th class="text-end" style="min-width: 100px">{{ 'WorkDays' | localize }}</th>
+                                        <th style="min-width: 120px">
+                                            {{ 'Percentage' | localize }}@if (isPercentage()) { *}
+                                        </th>
+                                        <th style="width: 60px"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (line of lines(); track line.key) {
+                                        <tr>
+                                            <td>
+                                                <select
+                                                    class="form-select"
+                                                    [name]="'LineProject_' + line.key"
+                                                    [attr.aria-label]="'Project' | localize"
+                                                    [ngModel]="line.projectId"
+                                                    (ngModelChange)="updateLine(line.key, { projectId: $event })"
+                                                    required>
+                                                    <option [ngValue]="undefined"></option>
+                                                    @for (project of projects(); track project.id) {
+                                                        <option [ngValue]="project.id">{{ projectLabel(project) }}</option>
+                                                    }
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <input
+                                                    type="date"
+                                                    class="form-control"
+                                                    [name]="'LineStartDate_' + line.key"
+                                                    [attr.aria-label]="'StartDate' | localize"
+                                                    [min]="record().startDate?.toISODate()"
+                                                    [max]="record().endDate?.toISODate()"
+                                                    [ngModel]="line.startDate?.toISODate()"
+                                                    (ngModelChange)="updateLineDate(line.key, 'startDate', $event)"
+                                                    required />
+                                            </td>
+                                            <td>
+                                                <input
+                                                    type="date"
+                                                    class="form-control"
+                                                    [name]="'LineEndDate_' + line.key"
+                                                    [attr.aria-label]="'EndDate' | localize"
+                                                    [min]="record().startDate?.toISODate()"
+                                                    [max]="record().endDate?.toISODate()"
+                                                    [ngModel]="line.endDate?.toISODate()"
+                                                    (ngModelChange)="updateLineDate(line.key, 'endDate', $event)"
+                                                    required />
+                                            </td>
+                                            <td class="text-end">{{ line.calendarDays }}</td>
+                                            <td class="text-end">
+                                                @if (line.workDays !== undefined) {
+                                                    {{ line.workDays }}
+                                                } @else {
+                                                    <span class="text-muted">-</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <input
+                                                    class="form-control"
+                                                    type="number"
+                                                    step="any"
+                                                    min="0"
+                                                    max="100"
+                                                    [name]="'LinePercentage_' + line.key"
+                                                    [attr.aria-label]="'Percentage' | localize"
+                                                    [ngModel]="line.percentage"
+                                                    (ngModelChange)="updateLine(line.key, { percentage: $event })"
+                                                    [required]="isPercentage()" />
+                                            </td>
+                                            <td class="text-end">
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-icon btn-sm btn-light-danger"
+                                                    [title]="'Delete' | localize"
+                                                    [attr.aria-label]="'Delete' | localize"
+                                                    (click)="removeLine(line.key)">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    } @empty {
+                                        <tr>
+                                            <td colspan="7" class="text-center text-muted">{{ 'NoData' | localize }}</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                                @if (lines().length > 0) {
+                                    <tfoot>
+                                        <tr class="fw-bold">
+                                            <td colspan="3">{{ 'Total' | localize }}</td>
+                                            <td class="text-end">{{ totalCalendarDays() }}</td>
+                                            <td class="text-end">{{ totalWorkDays() }}</td>
+                                            <td [class.text-danger]="isPercentage() && totalPercentage() > 100">
+                                                {{ totalPercentage() }}
+                                            </td>
+                                            <td></td>
+                                        </tr>
+                                    </tfoot>
+                                }
+                            </table>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -93,7 +217,7 @@
                         <button
                             type="submit"
                             class="btn btn-primary fw-bold"
-                            [disabled]="!recordForm.form.valid"
+                            [disabled]="!recordForm.form.valid || lines().length === 0"
                             [buttonBusy]="saving()"
                             [busyText]="l('SavingWithThreeDot')">
                             <i class="fa fa-save"></i>

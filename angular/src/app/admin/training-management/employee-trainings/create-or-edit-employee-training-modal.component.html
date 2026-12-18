@@ -60,15 +60,14 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="EmployeeTraining_TrainingScheduleId">{{ 'TrainingScheduleId' | localize }}</label>
+                                <label class="form-label" for="EmployeeTraining_TrainingScheduleId">{{ 'TrainingScheduleId' | localize }}</label>
                                 <select
                                     id="EmployeeTraining_TrainingScheduleId"
                                     #trainingScheduleIdInput="ngModel"
                                     class="form-select"
                                     name="TrainingScheduleId"
                                     [ngModel]="record().trainingScheduleId"
-                                    (ngModelChange)="updateField('trainingScheduleId', $event)"
-                                    required>
+                                    (ngModelChange)="updateField('trainingScheduleId', $event)">
                                     <option [ngValue]="undefined"></option>
                                     @for (schedule of trainingSchedules(); track schedule.id) {
                                         <option [ngValue]="schedule.id">{{ schedule.code }} - {{ schedule.nameEn }}</option>

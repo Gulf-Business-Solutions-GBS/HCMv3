@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace HCMv3.ProjectManagement.Dto;
@@ -32,4 +33,10 @@ public class CreateOrEditProjectDto
 
     [StringLength(500)]
     public string Comments { get; set; }
+
+    /// <summary>
+    /// The project's wage types (legacy aggregated <c>Project.ProjectWageType</c> grid), saved with the
+    /// project. <c>null</c> leaves the saved wage types unchanged; a list replaces them.
+    /// </summary>
+    public List<int> WageTypeIds { get; set; }
 }

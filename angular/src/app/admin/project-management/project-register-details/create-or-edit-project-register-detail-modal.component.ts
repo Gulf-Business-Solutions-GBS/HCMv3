@@ -52,6 +52,7 @@ export class CreateOrEditProjectRegisterDetailModalComponent extends AppComponen
                     skipCount: 0,
                     sorting: undefined,
                     employeeId: undefined,
+                    filter: undefined,
                 })
             )
             .subscribe((result) => this.projectRegisters.set(result.items));

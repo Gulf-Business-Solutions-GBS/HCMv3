@@ -46,6 +46,7 @@ export class EmployeeProjectsComponent extends AppComponentBase implements OnIni
     readonly paginator = viewChild<Paginator>('paginator');
 
     readonly activeMenuItems = signal<MenuItem[]>([]);
+    readonly filterText = signal<string>('');
 
     ngOnInit(): void {
         // Intentionally empty: the PrimeNG table's (onLazyLoad) triggers the first getEmployeeProjects().
@@ -63,6 +64,7 @@ export class EmployeeProjectsComponent extends AppComponentBase implements OnIni
             .getAll(
                 new GetAllEmployeeProjectsInput({
                     employeeId: undefined,
+                    filter: this.filterText(),
                     sorting: this.primengTableHelper.getSorting(this.dataTable()),
                     maxResultCount: this.primengTableHelper.getMaxResultCount(this.paginator(), event),
                     skipCount: this.primengTableHelper.getSkipCount(this.paginator(), event),
@@ -127,7 +129,7 @@ export class EmployeeProjectsComponent extends AppComponentBase implements OnIni
 
     deleteEmployeeProject(record: EmployeeProjectDto): void {
         this.message.confirm(
-            this.l('SimpleLookupDeleteWarningMessage', record.employeeCode),
+            this.l('SimpleLookupDeleteWarningMessage', `${record.employeeCode} - ${record.employeeFullNameEn ?? ''}`),
             this.l('AreYouSure'),
             (isConfirmed) => {
                 if (isConfirmed) {

@@ -12,5 +12,7 @@ public class ProjectRegisterDto : EntityDto<int>
 
     public string EmployeeCode { get; set; }
 
+    public string EmployeeName { get; set; }
+
     public DateTime Period { get; set; }
 }

@@ -15,6 +15,23 @@
     <div [class]="containerClass">
         <div class="card card-custom">
             <div class="card-body">
+                <div class="row align-items-center mb-4">
+                    <div class="col-md-8">
+                        <div class="input-group">
+                            <input
+                                [ngModel]="filterText()"
+                                (ngModelChange)="filterText.set($event)"
+                                name="filterText"
+                                class="form-control"
+                                [placeholder]="l('SearchWithThreeDot')"
+                                type="text"
+                                (keydown.enter)="getProjectRegisters()" />
+                            <button class="btn btn-primary" (click)="getProjectRegisters()">
+                                <i class="flaticon-search-1" aria-label="Search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
                 <div class="row align-items-center">
                     <!--<Primeng-TurboTable-Start>-->
                     <p-tieredMenu #actionsMenu [model]="activeMenuItems()" [popup]="true" appendTo="body" />
@@ -45,8 +62,13 @@
                                         ">
                                         {{ 'Actions' | localize }}
                                     </th>
-                                    <th style="min-width: 220px">
+                                    <th style="min-width: 130px" pSortableColumn="employee.code">
+                                        {{ 'EmployeeCode' | localize }}
+                                        <p-sortIcon field="employee.code" />
+                                    </th>
+                                    <th style="min-width: 220px" pSortableColumn="employee.fullNameEn">
                                         {{ 'Employee' | localize }}
+                                        <p-sortIcon field="employee.fullNameEn" />
                                     </th>
                                     <th style="min-width: 130px" pSortableColumn="period">
                                         {{ 'Period' | localize }}
@@ -74,7 +96,8 @@
                                             {{ 'Actions' | localize }}
                                         </button>
                                     </td>
-                                    <td style="min-width: 220px">{{ record.employeeCode }}</td>
+                                    <td style="min-width: 130px">{{ record.employeeCode }}</td>
+                                    <td style="min-width: 220px">{{ record.employeeName }}</td>
                                     <td style="min-width: 130px">{{ record.period | luxonFormat:'yyyy-MM-dd' }}</td>
                                 </tr>
                             </ng-template>

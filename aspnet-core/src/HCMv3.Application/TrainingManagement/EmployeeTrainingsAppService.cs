@@ -18,9 +18,10 @@ namespace HCMv3.TrainingManagement;
 /// <summary>
 /// Application service for <see cref="EmployeeTraining"/> (ported from legacy XAF
 /// <c>HCM10.Module.BusinessObjects.TrainingManagement.EmployeeTraining</c>). Legacy
-/// <c>PerformValidation</c> parity: no duplicate Employee+TrainingCourse+TrainingSchedule combination. The
-/// legacy "Employee/TrainingCourse/TrainingSchedule should not be blank" checks are covered by
-/// <c>[Required]</c> on <see cref="CreateOrEditEmployeeTrainingDto"/> instead. The optional certification
+/// <c>PerformValidation</c> parity: no duplicate Employee+TrainingCourse combination. The
+/// legacy "Employee/TrainingCourse should not be blank" checks are covered by
+/// <c>[Required]</c> on <see cref="CreateOrEditEmployeeTrainingDto"/> instead; TrainingSchedule is optional,
+/// as in legacy (that check is commented out there). The optional certification
 /// link must be one of the same employee's certifications of type Training (legacy
 /// <c>TrainingCertificationList</c> filter).
 /// </summary>
@@ -143,7 +144,8 @@ public class EmployeeTrainingsAppService : HCMv3AppServiceBase, IEmployeeTrainin
     }
 
     /// <summary>
-    /// Legacy <c>PerformValidation</c> parity: no duplicate Employee+TrainingCourse+TrainingSchedule row.
+    /// Legacy <c>PerformValidation</c> parity: no duplicate Employee+TrainingCourse row (legacy left
+    /// TrainingSchedule out of that check).
     /// A newly chosen certification must be the same employee's and of type Training; a link left as it
     /// was is not re-checked, so a record stays saveable after its certification's type is changed.
     /// </summary>
@@ -167,8 +169,7 @@ public class EmployeeTrainingsAppService : HCMv3AppServiceBase, IEmployeeTrainin
         var duplicate = await _employeeTrainingRepository.GetAll()
             .AnyAsync(t => t.Id != entity.Id &&
                            t.EmployeeId == entity.EmployeeId &&
-                           t.TrainingCourseId == entity.TrainingCourseId &&
-                           t.TrainingScheduleId == entity.TrainingScheduleId);
+                           t.TrainingCourseId == entity.TrainingCourseId);
         if (duplicate)
         {
             throw new UserFriendlyException(L("EmployeeTrainingAlreadyExists"));
@@ -195,6 +196,7 @@ public class EmployeeTrainingsAppService : HCMv3AppServiceBase, IEmployeeTrainin
             Id = entity.Id,
             EmployeeId = entity.EmployeeId,
             EmployeeCode = entity.Employee?.Code,
+            EmployeeFullNameEn = entity.Employee?.FullNameEn,
             TrainingCourseId = entity.TrainingCourseId,
             TrainingCourseNameEn = entity.TrainingCourse?.NameEn,
             TrainingScheduleId = entity.TrainingScheduleId,

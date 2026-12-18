@@ -15,6 +15,27 @@
     <div [class]="containerClass">
         <div class="card card-custom">
             <div class="card-body">
+                <div class="form">
+                    <div class="row align-items-center mb-4">
+                        <div class="col-xl-8 col-md-8">
+                            <div class="input-group">
+                                <input
+                                    [ngModel]="filterText()"
+                                    (ngModelChange)="filterText.set($event)"
+                                    name="filterText"
+                                    autoFocus
+                                    class="form-control"
+                                    [placeholder]="l('SearchWithThreeDot')"
+                                    type="text"
+                                    (keydown.enter)="getSimulationSalaryRegisters()" />
+                                <button class="btn btn-primary" (click)="getSimulationSalaryRegisters()">
+                                    <i class="flaticon-search-1" aria-label="Search"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="row align-items-center">
                     <!--<Primeng-TurboTable-Start>-->
                     <p-tieredMenu #actionsMenu [model]="activeMenuItems()" [popup]="true" appendTo="body" />
@@ -43,12 +64,30 @@
                                         ">
                                         {{ 'Actions' | localize }}
                                     </th>
-                                    <th style="min-width: 150px">{{ 'EmployeeId' | localize }}</th>
-                                    <th style="min-width: 140px">{{ 'ForPeriod' | localize }}</th>
-                                    <th style="min-width: 140px">{{ 'InPeriod' | localize }}</th>
-                                    <th style="min-width: 140px">{{ 'PayrollRunType' | localize }}</th>
-                                    <th style="min-width: 140px">{{ 'PayrollResultType' | localize }}</th>
-                                    <th style="min-width: 180px">{{ 'PayrollReasonTypeId' | localize }}</th>
+                                    <th style="min-width: 150px" pSortableColumn="Employee.Code">
+                                        {{ 'EmployeeId' | localize }}
+                                        <p-sortIcon field="Employee.Code" />
+                                    </th>
+                                    <th style="min-width: 140px" pSortableColumn="ForPeriod">
+                                        {{ 'ForPeriod' | localize }}
+                                        <p-sortIcon field="ForPeriod" />
+                                    </th>
+                                    <th style="min-width: 140px" pSortableColumn="InPeriod">
+                                        {{ 'InPeriod' | localize }}
+                                        <p-sortIcon field="InPeriod" />
+                                    </th>
+                                    <th style="min-width: 140px" pSortableColumn="PayrollRunType">
+                                        {{ 'PayrollRunType' | localize }}
+                                        <p-sortIcon field="PayrollRunType" />
+                                    </th>
+                                    <th style="min-width: 140px" pSortableColumn="PayrollResultType">
+                                        {{ 'PayrollResultType' | localize }}
+                                        <p-sortIcon field="PayrollResultType" />
+                                    </th>
+                                    <th style="min-width: 180px" pSortableColumn="PayrollReasonType.NameEn">
+                                        {{ 'PayrollReasonTypeId' | localize }}
+                                        <p-sortIcon field="PayrollReasonType.NameEn" />
+                                    </th>
                                 </tr>
                             </ng-template>
                             <ng-template #body let-record="$implicit">

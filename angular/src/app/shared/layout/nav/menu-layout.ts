@@ -295,10 +295,8 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                     '/app/admin/project-registers',
                     '/app/admin/project-register-details',
                     '/app/admin/employee-projects',
-                    '/app/admin/employee-project-details',
                     '/app/admin/projects',
                     '/app/admin/project-types',
-                    '/app/admin/project-wagetypes',
                     '/app/admin/project-logs',
                     '/app/admin/project-cost-engine',
                 ],
@@ -617,10 +615,9 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
             {
                 name: 'TrainingManagement',
                 screens: [
-                    '/app/admin/training-courses',
-                    '/app/admin/training-schedules',
                     '/app/admin/employee-trainings',
-                    '/app/admin/training-attendances',
+                    '/app/admin/training-schedules',
+                    '/app/admin/training-courses',
                 ],
             },
             {

@@ -45,6 +45,8 @@ export class ProjectRegistersComponent extends AppComponentBase implements OnIni
     readonly paginator = viewChild<Paginator>('paginator');
 
     readonly activeMenuItems = signal<MenuItem[]>([]);
+    /** Search box: employee code or English/Arabic name. */
+    readonly filterText = signal<string>('');
 
     ngOnInit(): void {
         // Intentionally empty: the PrimeNG table's (onLazyLoad) triggers the first getProjectRegisters().
@@ -62,6 +64,7 @@ export class ProjectRegistersComponent extends AppComponentBase implements OnIni
             .getAll(
                 new GetAllProjectRegistersInput({
                     employeeId: undefined,
+                    filter: this.filterText(),
                     sorting: this.primengTableHelper.getSorting(this.dataTable()),
                     maxResultCount: this.primengTableHelper.getMaxResultCount(this.paginator(), event),
                     skipCount: this.primengTableHelper.getSkipCount(this.paginator(), event),

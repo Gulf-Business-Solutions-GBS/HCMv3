@@ -51,6 +51,7 @@ export class SimulationSalaryRegistersComponent extends AppComponentBase impleme
     readonly paginator = viewChild<Paginator>('paginator');
 
     readonly activeMenuItems = signal<MenuItem[]>([]);
+    readonly filterText = signal<string>('');
 
     ngOnInit(): void {
         // Intentionally empty: the PrimeNG table's (onLazyLoad) triggers the first getSimulationSalaryRegisters().
@@ -68,6 +69,7 @@ export class SimulationSalaryRegistersComponent extends AppComponentBase impleme
             .getAll(
                 new GetAllSimulationSalaryRegistersInput({
                     employeeId: undefined,
+                    filter: this.filterText(),
                     sorting: this.primengTableHelper.getSorting(this.dataTable()),
                     maxResultCount: this.primengTableHelper.getMaxResultCount(this.paginator(), event),
                     skipCount: this.primengTableHelper.getSkipCount(this.paginator(), event),

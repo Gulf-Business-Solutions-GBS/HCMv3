@@ -3,7 +3,11 @@ using System.Threading.Tasks;
 using Abp.UI;
 using HCMv3.ProjectManagement;
 using HCMv3.ProjectManagement.Dto;
+using HCMv3.ProjectManagement.Services;
+using HCMv3.SystemSettings;
+using HCMv3.SystemSettings.Services;
 using HCMv3.TimeManagement;
+using NSubstitute;
 using Shouldly;
 using Xunit;
 
@@ -12,12 +16,20 @@ namespace HCMv3.Tests.ProjectManagement;
 // ReSharper disable once InconsistentNaming
 public class EmployeeProjectDetailsAppService_Tests : ProjectManagementAppServiceTestBase
 {
-    private EmployeeProjectDetailsAppService CreateAppService()
+    private EmployeeProjectDetailsAppService CreateAppService(bool enableTimeRegisterApproval = false)
     {
         return CreateService(() => new EmployeeProjectDetailsAppService(
             FakeRepository.For<EmployeeProjectDetail>(Context),
             FakeRepository.For<EmployeeProject>(Context),
-            FakeRepository.For<TimeRegister>(Context)));
+            new EmployeeProjectDayCalculator(FakeRepository.For<TimeRegister>(Context), TimeSettings(enableTimeRegisterApproval))));
+    }
+
+    private static ISysSettingsAccessor TimeSettings(bool enableTimeRegisterApproval)
+    {
+        var settings = Substitute.For<ISysSettingsAccessor>();
+        settings.GetTimeSettingsAsync().Returns(Task.FromResult(
+            new ManageTimeSettings { EnableTimeRegisterApproval = enableTimeRegisterApproval }));
+        return settings;
     }
 
     private int CreateProjectType()
@@ -162,7 +174,7 @@ public class EmployeeProjectDetailsAppService_Tests : ProjectManagementAppServic
         var employeeId = CreateEmployee();
         var employeeProjectId = CreateEmployeeProject(employeeId, ProjectCostingMethod.ActualDays);
         var projectId = CreateProject("P1");
-        var service = CreateAppService();
+        var service = CreateAppService(enableTimeRegisterApproval: true);
 
         await service.CreateOrEdit(new CreateOrEditEmployeeProjectDetailDto
         {

@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 using HCMv3.PayrollManagement;
 using HCMv3.PayrollManagement.Dto;
@@ -123,6 +124,60 @@ public class SimulationSalaryRegistersAppService_Tests : PayrollManagementAppSer
         register.Id.ShouldBe(id);
         register.EmployeeId.ShouldBe(employeeId);
         register.PayrollReasonTypeName.ShouldBe("SSR_RT3");
+    }
+
+    private async Task CreateRegisterForEmployeeCode(SimulationSalaryRegistersAppService service, string employeeCode, int reasonTypeId)
+    {
+        var employeeId = CreateEmployee();
+        Context.Employees.Find(employeeId).Code = employeeCode;
+        Context.SaveChanges();
+        await service.CreateOrEdit(new CreateOrEditSimulationSalaryRegisterDto
+        {
+            EmployeeId = employeeId,
+            ForPeriod = new DateTime(2026, 6, 1),
+            InPeriod = new DateTime(2026, 6, 1),
+            PayrollReasonTypeId = reasonTypeId
+        });
+    }
+
+    [Fact]
+    public async Task Should_Search_By_Employee_Code()
+    {
+        var reasonTypeId = CreatePayrollReasonType("SSR_RT6");
+        var service = CreateAppService();
+        await CreateRegisterForEmployeeCode(service, "SSRF-111", reasonTypeId);
+        await CreateRegisterForEmployeeCode(service, "SSRF-222", reasonTypeId);
+
+        var result = await service.GetAll(new GetAllSimulationSalaryRegistersInput { Filter = " SSRF-222 " });
+
+        result.TotalCount.ShouldBe(1);
+        result.Items[0].EmployeeCode.ShouldBe("SSRF-222");
+    }
+
+    [Fact]
+    public async Task Should_Search_By_Payroll_Reason_Type()
+    {
+        var service = CreateAppService();
+        await CreateRegisterForEmployeeCode(service, "SSRF-333", CreatePayrollReasonType("SSR_FindMe"));
+        await CreateRegisterForEmployeeCode(service, "SSRF-444", CreatePayrollReasonType("SSR_Other"));
+
+        var result = await service.GetAll(new GetAllSimulationSalaryRegistersInput { Filter = "FindMe" });
+
+        result.TotalCount.ShouldBe(1);
+        result.Items[0].EmployeeCode.ShouldBe("SSRF-333");
+    }
+
+    [Fact]
+    public async Task Should_Sort_By_Employee_Code_Column()
+    {
+        var reasonTypeId = CreatePayrollReasonType("SSR_RT7");
+        var service = CreateAppService();
+        await CreateRegisterForEmployeeCode(service, "SSRS-B", reasonTypeId);
+        await CreateRegisterForEmployeeCode(service, "SSRS-A", reasonTypeId);
+
+        var result = await service.GetAll(new GetAllSimulationSalaryRegistersInput { Filter = "SSRS-", Sorting = "Employee.Code DESC" });
+
+        result.Items.Select(r => r.EmployeeCode).ShouldBe(new[] { "SSRS-B", "SSRS-A" });
     }
 
     [Fact]

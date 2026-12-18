@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace HCMv3.TrainingManagement.Dto;
@@ -30,4 +31,15 @@ public class CreateOrEditTrainingScheduleDto
 
     [Required]
     public DateTime EndDate { get; set; }
+
+    /// <summary>Legacy default: Hours.</summary>
+    public TrainingDurationUnit Unit { get; set; } = TrainingDurationUnit.Hours;
+
+    public double Number { get; set; }
+
+    /// <summary>
+    /// The full set of attendance rows (legacy aggregated <c>TrainingSchedule.TrainingAttendance</c> grid,
+    /// saved with the schedule). Rows already saved but missing from this list are deleted on save.
+    /// </summary>
+    public List<TrainingScheduleAttendanceLineDto> TrainingAttendances { get; set; } = new();
 }

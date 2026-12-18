@@ -8,8 +8,8 @@ namespace HCMv3.TrainingManagement;
 /// <summary>
 /// Links an Employee to a course + a specific scheduled run of it, tracking completion (ported from legacy
 /// XAF <c>HCM10.Module.BusinessObjects.TrainingManagement.EmployeeTraining</c>). Legacy
-/// <c>PerformValidation</c> parity (Employee/TrainingCourse/TrainingSchedule required, no duplicate
-/// Employee+TrainingCourse+TrainingSchedule combination) is enforced in
+/// <c>PerformValidation</c> parity (Employee/TrainingCourse required, no duplicate
+/// Employee+TrainingCourse combination) is enforced in
 /// <c>EmployeeTrainingsAppService</c>, not here.
 ///
 /// Legacy's <c>DocAttachment</c> 1:1 child is replaced by the generic per-tenant attachment store
@@ -29,7 +29,8 @@ public class EmployeeTraining : FullAuditedEntity, IMustHaveTenant
 
     public virtual TrainingCourse TrainingCourse { get; set; }
 
-    public virtual int TrainingScheduleId { get; set; }
+    /// <summary>Optional, as in legacy (its "TrainingSchedule should not be blank" check is commented out).</summary>
+    public virtual int? TrainingScheduleId { get; set; }
 
     public virtual TrainingSchedule TrainingSchedule { get; set; }
 

@@ -7,7 +7,7 @@
     role="dialog"
     aria-hidden="true"
     [config]="{ backdrop: 'static', keyboard: !saving() }">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-xl">
         <div class="modal-content">
             @if (active()) {
                 <form #recordForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
@@ -54,6 +54,105 @@
                                 <validation-messages [formCtrl]="periodInput" />
                             </div>
                         </div>
+
+                        @if (showLines()) {
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <h5 class="mb-0">{{ 'ProjectRegisterDetails' | localize }}</h5>
+                                @if (canAddLines) {
+                                    <button type="button" class="btn btn-light-primary btn-sm" (click)="addLine()">
+                                        <i class="fa fa-plus"></i>
+                                        {{ 'Add' | localize }}
+                                    </button>
+                                }
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th style="min-width: 220px">{{ 'Project' | localize }} *</th>
+                                            <th style="min-width: 200px">{{ 'WageType' | localize }} *</th>
+                                            <th style="min-width: 120px">{{ 'Number' | localize }}</th>
+                                            <th style="min-width: 140px">{{ 'Amount' | localize }}</th>
+                                            <th style="width: 60px"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @for (line of lines(); track line.key) {
+                                            <tr>
+                                                <td>
+                                                    <select
+                                                        class="form-select"
+                                                        [name]="'LineProject_' + line.key"
+                                                        [attr.aria-label]="'Project' | localize"
+                                                        [ngModel]="line.projectId"
+                                                        (ngModelChange)="updateLine(line.key, { projectId: $event })"
+                                                        [disabled]="!canEditLine(line)"
+                                                        required>
+                                                        <option [ngValue]="undefined"></option>
+                                                        @for (project of projects(); track project.id) {
+                                                            <option [ngValue]="project.id">{{ project.nameEn }}</option>
+                                                        }
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select
+                                                        class="form-select"
+                                                        [name]="'LineWageType_' + line.key"
+                                                        [attr.aria-label]="'WageType' | localize"
+                                                        [ngModel]="line.wageTypeId"
+                                                        (ngModelChange)="updateLine(line.key, { wageTypeId: $event })"
+                                                        [disabled]="!canEditLine(line)"
+                                                        required>
+                                                        <option [ngValue]="undefined"></option>
+                                                        @for (type of wageTypes(); track type.id) {
+                                                            <option [ngValue]="type.id">{{ type.nameEn }}</option>
+                                                        }
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <input
+                                                        class="form-control"
+                                                        type="number"
+                                                        step="any"
+                                                        [name]="'LineNumber_' + line.key"
+                                                        [attr.aria-label]="'Number' | localize"
+                                                        [ngModel]="line.number"
+                                                        (ngModelChange)="updateLine(line.key, { number: $event })"
+                                                        [disabled]="!canEditLine(line)" />
+                                                </td>
+                                                <td>
+                                                    <input
+                                                        class="form-control"
+                                                        type="number"
+                                                        step="any"
+                                                        [name]="'LineAmount_' + line.key"
+                                                        [attr.aria-label]="'Amount' | localize"
+                                                        [ngModel]="line.amount"
+                                                        (ngModelChange)="updateLine(line.key, { amount: $event })"
+                                                        [disabled]="!canEditLine(line)" />
+                                                </td>
+                                                <td class="text-end">
+                                                    @if (canRemoveLine(line)) {
+                                                        <button
+                                                            type="button"
+                                                            class="btn btn-icon btn-sm btn-light-danger"
+                                                            [title]="'Delete' | localize"
+                                                            [attr.aria-label]="'Delete' | localize"
+                                                            (click)="removeLine(line.key)">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    }
+                                                </td>
+                                            </tr>
+                                        } @empty {
+                                            <tr>
+                                                <td colspan="5" class="text-center text-muted">{{ 'NoData' | localize }}</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
                     </div>
                     <div class="modal-footer">
                         <button [disabled]="saving()" type="button" class="btn btn-light-primary fw-bold" (click)="close()">

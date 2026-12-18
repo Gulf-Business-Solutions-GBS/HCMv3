@@ -38,7 +38,8 @@
                                         [hidden]="!(['Pages.TrainingManagement.EmployeeTrainings.Edit', 'Pages.TrainingManagement.EmployeeTrainings.Delete'] | permissionAny)">
                                         {{ 'Actions' | localize }}
                                     </th>
-                                    <th style="min-width: 200px">{{ 'EmployeeId' | localize }}</th>
+                                    <th style="min-width: 110px">{{ 'EmpCode' | localize }}</th>
+                                    <th style="min-width: 220px">{{ 'EmployeeName' | localize }}</th>
                                     <th style="min-width: 200px">{{ 'TrainingCourseId' | localize }}</th>
                                     <th style="min-width: 200px">{{ 'TrainingScheduleId' | localize }}</th>
                                     <th style="min-width: 150px">{{ 'CompletionStatus' | localize }}</th>
@@ -46,7 +47,6 @@
                                         {{ 'Score' | localize }}
                                         <p-sortIcon field="score" />
                                     </th>
-                                    <th style="min-width: 200px">{{ 'Certificate' | localize }}</th>
                                     <th style="min-width: 220px">{{ 'Comments' | localize }}</th>
                                 </tr>
                             </ng-template>
@@ -63,14 +63,14 @@
                                             {{ 'Actions' | localize }}
                                         </button>
                                     </td>
-                                    <td style="min-width: 200px">
-                                        <span pTooltip="{{ record.employeeCode }}" class="hide-overflown">{{ record.employeeCode }}</span>
+                                    <td style="min-width: 110px">{{ record.employeeCode }}</td>
+                                    <td style="min-width: 220px">
+                                        <span pTooltip="{{ record.employeeFullNameEn }}" class="hide-overflown">{{ record.employeeFullNameEn }}</span>
                                     </td>
                                     <td style="min-width: 200px">{{ record.trainingCourseNameEn }}</td>
                                     <td style="min-width: 200px">{{ record.trainingScheduleNameEn }}</td>
                                     <td style="min-width: 150px">{{ (record.completionStatus === 0 ? 'Complete' : 'Pending') | localize }}</td>
                                     <td style="min-width: 120px">{{ record.score }}</td>
-                                    <td style="min-width: 200px">{{ record.employeeCertificationName }}</td>
                                     <td style="min-width: 220px">
                                         <span pTooltip="{{ record.comments }}" class="hide-overflown">{{ record.comments }}</span>
                                     </td>

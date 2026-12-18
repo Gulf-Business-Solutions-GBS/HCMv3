@@ -5,6 +5,7 @@ import {
     TrainingScheduleDto,
     TrainingSchedulesServiceProxy,
     GetAllTrainingSchedulesInput,
+    TrainingDurationUnit,
 } from '@shared/service-proxies/service-proxies';
 import { Table, TableModule } from 'primeng/table';
 import { Paginator, PaginatorModule } from 'primeng/paginator';
@@ -86,6 +87,11 @@ export class TrainingSchedulesComponent extends AppComponentBase implements OnIn
 
     createRecord(): void {
         this.createOrEditModal().show();
+    }
+
+    /** Localization key of a duration unit (the enum names are the keys: Year, Month, Day, Hours, Minute). */
+    unitName(unit: TrainingDurationUnit): string {
+        return TrainingDurationUnit[unit] ?? '';
     }
 
     showMenu(event: Event, record: TrainingScheduleDto, menu: any): void {

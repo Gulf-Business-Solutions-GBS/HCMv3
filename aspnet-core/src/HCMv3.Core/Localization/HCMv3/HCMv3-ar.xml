@@ -3365,6 +3365,11 @@
     <text name="StartDateMustBeFirstDayOfMonth">يجب أن يكون تاريخ البداية أول يوم في الشهر.</text>
     <text name="EndDateMustBeLastDayOfMonth">يجب أن يكون تاريخ النهاية آخر يوم في الشهر.</text>
     <text name="EmployeeProjectMustHaveAtLeastOneDetail">يجب أن يحتوي مشروع الموظف على تفصيل مشروع واحد على الأقل.</text>
+    <text name="ProjectDetail">تفاصيل المشروع</text>
+    <text name="TotalPercentage">إجمالي النسبة</text>
+    <text name="ProjectRequired">لا يمكن ترك المشروع فارغاً.</text>
+    <text name="ProjectDetailAlreadyExists">تفصيل المشروع '{0}' موجود بالفعل لفترة متداخلة.</text>
+    <text name="AddRow">إضافة سطر</text>
     <text name="EmployeeProjectDetailDateRangeOutsideParent">يجب أن يقع تاريخ بداية ونهاية المشروع ضمن مدة مشروع الموظف.</text>
     <text name="PercentageMustBeBetween1And100">لا يمكن ترك النسبة فارغة ويجب أن تكون أكبر من 0 وحتى 100.</text>
     <text name="PerformanceManagement">إدارة الأداء</text>
@@ -3923,9 +3928,10 @@
     <text name="TrainingSchedules">جداول التدريب</text>
     <text name="EmployeeTrainings">تدريب الموظفين</text>
     <text name="TrainingAttendances">حضور التدريب</text>
-    <text name="EmployeeTrainingAlreadyExists">يوجد سجل تدريب لهذا الموظف لهذه الدورة والجدول مسبقاً.</text>
+    <text name="EmployeeTrainingAlreadyExists">يوجد سجل تدريب لهذا الموظف لهذه الدورة مسبقاً.</text>
     <text name="TrainingAttendanceAlreadyExists">يوجد سجل حضور لهذا الموظف وهذا الجدول وهذا اليوم مسبقاً.</text>
     <text name="DayDateMustBeWithinTrainingScheduleRange">يجب أن يقع تاريخ اليوم بين تاريخ بداية جدول التدريب '{0}' وتاريخ نهايته '{1}'.</text>
+    <text name="Minute">دقيقة</text>
     <text name="SuccessionManagement">إدارة التعاقب الوظيفي</text>
     <text name="ImpactOfLosses">أثر فقدان الكفاءات</text>
     <text name="NineBoxRatings">تقديرات المصفوفة التساعية</text>
@@ -4313,6 +4319,8 @@
     <text name="ProjectCostEngine">محرك تكلفة المشاريع</text>
     <text name="RunProjectCostEngine">تشغيل محرك تكلفة المشاريع</text>
     <text name="StopProjectCostEngine">إيقاف محرك تكلفة المشاريع</text>
+    <text name="RunProjectCosting">حساب تكلفة المشروع</text>
+    <text name="StopProjectCosting">وقف محرك تكلفة المشروع</text>
     <text name="ProjectCostEnginePayInDateRequired">لم يتم تحديد تاريخ الدفع لاحتساب تكلفة المشاريع. الرجاء اختيار تاريخ الدفع.</text>
     <text name="ProjectCostEnginePayrollAreaRequired">منطقة الرواتب مطلوبة لتشغيل محرك تكلفة المشاريع.</text>
     <text name="ProjectCostEnginePayrollAreaOrEmployeeCodeRequired">لم يتم إدخال منطقة الرواتب أو رقم الموظف.</text>

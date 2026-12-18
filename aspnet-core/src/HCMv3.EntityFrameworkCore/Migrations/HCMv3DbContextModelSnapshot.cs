@@ -33832,7 +33832,7 @@ namespace HCMv3.Migrations
                     b.Property<int>("TrainingCourseId")
                         .HasColumnType("int");
 
-                    b.Property<int>("TrainingScheduleId")
+                    b.Property<int?>("TrainingScheduleId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -34015,6 +34015,9 @@ namespace HCMv3.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<double>("Number")
+                        .HasColumnType("float");
+
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("datetime2");
 
@@ -34022,6 +34025,9 @@ namespace HCMv3.Migrations
                         .HasColumnType("int");
 
                     b.Property<int>("TrainingCourseId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Unit")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -42757,8 +42763,7 @@ namespace HCMv3.Migrations
                     b.HasOne("HCMv3.TrainingManagement.TrainingSchedule", "TrainingSchedule")
                         .WithMany()
                         .HasForeignKey("TrainingScheduleId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Employee");
 

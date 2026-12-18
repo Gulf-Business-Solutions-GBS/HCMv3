@@ -2748,34 +2748,16 @@ export class AppNavigationService {
                         '/app/admin/projects'
                     ),
                     new AppMenuItem(
-                        'ProjectWageTypes',
-                        'Pages.ProjectManagement.ProjectWageTypes',
-                        'flaticon-list-3',
-                        '/app/admin/project-wagetypes'
-                    ),
-                    new AppMenuItem(
                         'EmployeeProjects',
                         'Pages.ProjectManagement.EmployeeProjects',
                         'flaticon-list-3',
                         '/app/admin/employee-projects'
                     ),
                     new AppMenuItem(
-                        'EmployeeProjectDetails',
-                        'Pages.ProjectManagement.EmployeeProjectDetails',
-                        'flaticon-list-3',
-                        '/app/admin/employee-project-details'
-                    ),
-                    new AppMenuItem(
                         'ProjectRegisters',
                         'Pages.ProjectManagement.ProjectRegisters',
                         'flaticon-list-3',
                         '/app/admin/project-registers'
-                    ),
-                    new AppMenuItem(
-                        'ProjectRegisterDetails',
-                        'Pages.ProjectManagement.ProjectRegisterDetails',
-                        'flaticon-list-3',
-                        '/app/admin/project-register-details'
                     ),
                     new AppMenuItem(
                         'ProjectLogs',
@@ -3287,12 +3269,14 @@ export class AppNavigationService {
                 'flaticon-book',
                 '',
                 [],
+                // Legacy order: Employee Training, Training Schedule, Training Course. Training Attendance is
+                // edited inside Training Schedule, as in legacy, so it has no menu entry (its route is kept).
                 [
                     new AppMenuItem(
-                        'TrainingCourses',
-                        'Pages.TrainingManagement.TrainingCourses',
+                        'EmployeeTrainings',
+                        'Pages.TrainingManagement.EmployeeTrainings',
                         'flaticon-list-3',
-                        '/app/admin/training-courses'
+                        '/app/admin/employee-trainings'
                     ),
                     new AppMenuItem(
                         'TrainingSchedules',
@@ -3301,16 +3285,10 @@ export class AppNavigationService {
                         '/app/admin/training-schedules'
                     ),
                     new AppMenuItem(
-                        'EmployeeTrainings',
-                        'Pages.TrainingManagement.EmployeeTrainings',
+                        'TrainingCourses',
+                        'Pages.TrainingManagement.TrainingCourses',
                         'flaticon-list-3',
-                        '/app/admin/employee-trainings'
-                    ),
-                    new AppMenuItem(
-                        'TrainingAttendances',
-                        'Pages.TrainingManagement.TrainingAttendances',
-                        'flaticon-list-3',
-                        '/app/admin/training-attendances'
+                        '/app/admin/training-courses'
                     ),
                 ]
             ),

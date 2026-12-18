@@ -152,12 +152,16 @@
                             [busyIf]="running()"
                             (click)="runProjectCostEngine()">
                             <i class="fa fa-play"></i>
-                            <span>{{ 'RunProjectCostEngine' | localize }}</span>
+                            <span>{{ 'RunProjectCosting' | localize }}</span>
                         </button>
 
-                        <button type="button" class="btn btn-danger fw-bold" (click)="stopProjectCostEngine()">
+                        <button
+                            type="button"
+                            class="btn btn-danger fw-bold"
+                            [disabled]="!isEngineRunning()"
+                            (click)="stopProjectCostEngine()">
                             <i class="fa fa-stop"></i>
-                            <span>{{ 'StopProjectCostEngine' | localize }}</span>
+                            <span>{{ 'StopProjectCosting' | localize }}</span>
                         </button>
 
                         <button type="button" class="btn btn-warning fw-bold" (click)="clearStatus()">

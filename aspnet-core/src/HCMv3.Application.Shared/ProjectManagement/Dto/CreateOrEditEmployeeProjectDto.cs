@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace HCMv3.ProjectManagement.Dto;
@@ -21,4 +22,10 @@ public class CreateOrEditEmployeeProjectDto
     public DateTime EndDate { get; set; }
 
     public ProjectCostingMethod CostingMethod { get; set; }
+
+    /// <summary>
+    /// The full set of Project Detail rows (legacy aggregated header + detail grid saved together). Rows
+    /// already saved but missing from this list are deleted on save.
+    /// </summary>
+    public List<EmployeeProjectDetailLineDto> Details { get; set; } = new();
 }

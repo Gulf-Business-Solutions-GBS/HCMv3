@@ -11,11 +11,13 @@ public class EmployeeTrainingDto : EntityDto<int>
 
     public string EmployeeCode { get; set; }
 
+    public string EmployeeFullNameEn { get; set; }
+
     public int TrainingCourseId { get; set; }
 
     public string TrainingCourseNameEn { get; set; }
 
-    public int TrainingScheduleId { get; set; }
+    public int? TrainingScheduleId { get; set; }
 
     public string TrainingScheduleNameEn { get; set; }
 

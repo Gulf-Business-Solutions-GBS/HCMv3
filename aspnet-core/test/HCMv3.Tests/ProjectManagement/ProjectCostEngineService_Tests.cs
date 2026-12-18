@@ -895,6 +895,128 @@ public class ProjectCostEngineService_Tests
 
     #endregion
 
+    #region << Legacy parity fixes (061) >>
+
+    /// <summary>Legacy SysService.AddExecutionLog stored the running user and the screen caption.</summary>
+    [Fact]
+    public async Task Should_Record_The_User_And_Caption_On_The_ExecutionLog()
+    {
+        var harness = new Harness();
+        harness.AddTimeRegisterWorkingDays(10);
+        var service = harness.Build();
+        var input = RegularInput();
+        input.CurrentUserName = "operator1";
+
+        await service.RunAsync(input);
+
+        var log = harness.ExecutionLogs.Single();
+        log.UserName.ShouldBe("operator1");
+        log.ScreenCaption.ShouldBe("Project Cost Engine");
+    }
+
+    /// <summary>Legacy lines 537-540 stamped the modifier on a register it reused.</summary>
+    [Fact]
+    public async Task Should_Mark_A_Reused_Register_As_Modified()
+    {
+        var harness = new Harness();
+        harness.AddTimeRegisterWorkingDays(10);
+        var existing = new ProjectRegister
+        {
+            Id = 77,
+            TenantId = TenantId,
+            EmployeeId = Harness.EmployeeId,
+            Period = PeriodEnd
+        };
+        harness.ProjectRegisters.Add(existing);
+        var service = harness.Build();
+
+        await service.RunAsync(RegularInput());
+
+        existing.LastModificationTime.ShouldNotBeNull();
+        await harness.ProjectRegisterRepository.Received(1).UpdateAsync(existing);
+    }
+
+    /// <summary>A salary register line can point to a soft-deleted wage type; the lookup must include them.</summary>
+    [Fact]
+    public async Task Should_Read_Wage_Types_With_The_SoftDelete_Filter_Disabled()
+    {
+        var harness = new Harness();
+        harness.AddTimeRegisterWorkingDays(10);
+        var service = harness.Build();
+
+        var result = await service.RunAsync(RegularInput());
+
+        result.EmployeeResults.Single().Succeeded.ShouldBeTrue();
+        harness.UnitOfWorkManager.Current.Received().DisableFilter(AbpDataFilters.SoftDelete);
+    }
+
+    /// <summary>Legacy read the employee's project lines in Oid order; the port must not depend on storage order.</summary>
+    [Fact]
+    public async Task Should_Process_Project_Lines_In_Id_Order()
+    {
+        const int otherProjectId = 6;
+        var harness = new Harness();
+        harness.AddTimeRegisterWorkingDays(10);
+
+        // Stored out of order: the line with the higher Id comes first.
+        var firstLine = harness.EmployeeProjectDetails[0];
+        harness.EmployeeProjectDetails.Clear();
+        harness.EmployeeProjectDetails.Add(new EmployeeProjectDetail
+        {
+            Id = 9,
+            TenantId = TenantId,
+            EmployeeProjectId = firstLine.EmployeeProjectId,
+            ProjectId = otherProjectId,
+            StartDate = firstLine.StartDate,
+            EndDate = firstLine.EndDate,
+            Percentage = 100
+        });
+        harness.EmployeeProjectDetails.Add(firstLine);
+        harness.ProjectWageTypes.Add(new ProjectWageType
+        {
+            Id = 2,
+            TenantId = TenantId,
+            ProjectId = otherProjectId,
+            WageTypeId = Harness.BasicWageTypeId
+        });
+        var service = harness.Build();
+
+        await service.RunAsync(RegularInput());
+
+        harness.ProjectRegisterDetails.Select(d => d.ProjectId).ShouldBe(new[] { Harness.ProjectId, otherProjectId });
+    }
+
+    /// <summary>Legacy line 1002 failed the employee when the paid-with-payroll leave had no wage type.</summary>
+    [Fact]
+    public async Task Should_Fail_The_Employee_When_A_Leave_Paid_With_Payroll_Has_No_Wage_Type()
+    {
+        var harness = new Harness();
+        harness.AddTimeRegisterWorkingDays(10);
+        harness.EmployeeAbsences.Add(new EmployeeAbsence
+        {
+            Id = 1,
+            TenantId = TenantId,
+            EmployeeId = Harness.EmployeeId,
+            AbsenceTypeId = 3,
+            AbsenceType = new AbsenceType { Id = 3, TenantId = TenantId, Code = "AL", IsPaid = true, WageTypeId = null },
+            StartDate = new DateTime(2024, 1, 20),
+            EndDate = new DateTime(2024, 2, 10),
+            AbsenceHours = 0,
+            PaymentDate = new DateTime(2024, 1, 15),
+            LeavePaymentType = LeavePaymentType.PayFullWithPayroll
+        });
+        var service = harness.Build();
+
+        var result = await service.RunAsync(RegularInput());
+
+        var employee = result.EmployeeResults.Single();
+        employee.Succeeded.ShouldBeFalse();
+        employee.Message.ShouldContain("Absence Type 'AL' has no Wage Type");
+        harness.ProjectLogs.Single().Status.ShouldBe(1);
+    }
+
+    #endregion
+
     private static ProjectCostEngineRunInput RegularInput()
     {
         return new ProjectCostEngineRunInput
@@ -1228,8 +1350,11 @@ public class ProjectCostEngineService_Tests
             }
         }
 
+        public IRepository<ProjectRegister> ProjectRegisterRepository { get; private set; }
+
         public ProjectCostEngineService Build()
         {
+            ProjectRegisterRepository = ProjectCostEngineFakes.RepoOver(ProjectRegisters);
             var sysSettings = Substitute.For<ISysSettingsAccessor>();
             sysSettings.GetSecuritySettingsAsync().Returns(Task.FromResult<ManageSecuritySettings>(null));
             sysSettings.GetProjectCostingSettingsAsync().Returns(Task.FromResult<ManageProjectCostingSettings>(null));
@@ -1262,7 +1387,7 @@ public class ProjectCostEngineService_Tests
                 ProjectCostEngineFakes.RepoOver(TimeRegisters),
                 ProjectCostEngineFakes.RepoOver(ExecutionLogs),
                 ProjectCostEngineFakes.RepoOver(ProjectLogs),
-                ProjectCostEngineFakes.RepoOver(ProjectRegisters),
+                ProjectRegisterRepository,
                 ProjectCostEngineFakes.RepoOver(ProjectRegisterDetails),
                 ProjectCostEngineFakes.RepoOver(EmployeeProjects),
                 ProjectCostEngineFakes.RepoOver(EmployeeProjectDetails),

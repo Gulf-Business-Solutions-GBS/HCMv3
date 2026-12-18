@@ -37,6 +37,9 @@ public interface IProjectCostEngineAppService : IApplicationService
     /// <summary>The per-employee results of a run (latest when <c>RunId</c> is null).</summary>
     Task<PagedResultDto<EngineRunEmployeeDto>> GetProjectCostEngineRunEmployees(GetEngineRunEmployeesInput input);
 
+    /// <summary>Legacy <c>BindPayrollArea</c>: the Payroll Area combo, needing no permission beyond this screen's.</summary>
+    Task<List<PayrollAreaLookupDto>> GetPayrollAreasForLookup();
+
     /// <summary>Legacy <c>SetCurrentDates</c> (rdCurrent, lines 1317-1330).</summary>
     Task<ProjectCostEnginePeriodDto> GetProjectCostEngineContext(string payrollAreaName);
 

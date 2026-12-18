@@ -79,6 +79,7 @@ export class CreateOrEditEmployeeProjectDetailModalComponent extends AppComponen
                     skipCount: 0,
                     sorting: undefined,
                     employeeId: undefined,
+                    filter: undefined,
                 })
             )
             .subscribe((result) => this.employeeProjects.set(result.items));

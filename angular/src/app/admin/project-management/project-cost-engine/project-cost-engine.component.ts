@@ -12,12 +12,10 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import {
     EngineType,
-    GetAllPayrollAreasInput,
     GetProjectCostEngineCandidatesInput,
     GetProjectCostEngineLogsInput,
     GetProjectCostEngineLogsToExcelInput,
-    PayrollAreaDto,
-    PayrollAreasServiceProxy,
+    PayrollAreaLookupDto,
     PayrollRunCandidateFilter,
     PayrollRunType,
     ProjectCostEnginePeriodDto,
@@ -70,7 +68,6 @@ import { HelpPageDirective } from '@app/shared/help/help-page.directive';
 })
 export class ProjectCostEngineComponent extends AppComponentBase implements OnInit, OnDestroy {
     private _projectCostEngineService = inject(ProjectCostEngineServiceProxy);
-    private _payrollAreasService = inject(PayrollAreasServiceProxy);
     private _fileDownloadService = inject(FileDownloadService);
 
     readonly dataTable = viewChild<Table>('dataTable');
@@ -83,7 +80,7 @@ export class ProjectCostEngineComponent extends AppComponentBase implements OnIn
     readonly EngineType = EngineType;
 
     // Legacy cmbPayrollArea / txtEmpCode.
-    readonly payrollAreas = signal<PayrollAreaDto[]>([]);
+    readonly payrollAreas = signal<PayrollAreaLookupDto[]>([]);
     readonly payrollAreaName = signal<string>('');
     readonly employeeCodes = signal<string>('');
 
@@ -110,16 +107,10 @@ export class ProjectCostEngineComponent extends AppComponentBase implements OnIn
 
     ngOnInit(): void {
         // The log table's (onLazyLoad) fires the first getLogs() -- do not call it here.
-        this._payrollAreasService
-            .getAll(
-                new GetAllPayrollAreasInput({
-                    maxResultCount: 1000,
-                    skipCount: 0,
-                    sorting: undefined,
-                    filter: undefined,
-                })
-            )
-            .subscribe((result) => this.payrollAreas.set(result.items));
+        // Legacy BindPayrollArea, served by this screen's own service: no Payroll Areas permission needed.
+        this._projectCostEngineService
+            .getPayrollAreasForLookup()
+            .subscribe((areas) => this.payrollAreas.set(areas));
 
         // A run may already be going (started earlier or by someone else): keep the log fresh until it ends.
         this.startLogPolling(false);
@@ -307,7 +298,7 @@ export class ProjectCostEngineComponent extends AppComponentBase implements OnIn
     private confirmRun(employeesText: string): void {
         const text = [this.payrollAreaName(), this.formatDate(this.payInDate()), employeesText].join(' - ');
 
-        this.message.confirm(text, this.l('RunProjectCostEngine') + '?', (isConfirmed) => {
+        this.message.confirm(text, this.l('RunProjectCosting') + '?', (isConfirmed) => {
             if (isConfirmed) {
                 this.queueRun();
             }
@@ -339,6 +330,11 @@ export class ProjectCostEngineComponent extends AppComponentBase implements OnIn
                 this.startLogPolling(true);
                 this.reloadLogs();
             });
+    }
+
+    /** Stop applies only to a run in progress, as on the Cost Engine screen. */
+    isEngineRunning(): boolean {
+        return !!this.engineProgress()?.status()?.isRunning;
     }
 
     /** Legacy btnStopProjectCosting -- on the run itself. */

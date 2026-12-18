@@ -14,6 +14,11 @@ public class GetAllSimulationSalaryRegistersInput : PagedAndSortedResultRequestD
     /// </summary>
     public int? EmployeeId { get; set; }
 
+    /// <summary>
+    /// Optional search text: matches the employee code or name, or the payroll reason type.
+    /// </summary>
+    public string Filter { get; set; }
+
     public void Normalize()
     {
         if (Sorting.IsNullOrWhiteSpace())

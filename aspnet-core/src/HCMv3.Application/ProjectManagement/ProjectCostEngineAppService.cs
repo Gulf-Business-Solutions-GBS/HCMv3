@@ -214,6 +214,27 @@ public class ProjectCostEngineAppService : HCMv3AppServiceBase, IProjectCostEngi
     #region << Period (legacy SetCurrentDates / SetDates) >>
 
     /// <summary>
+    /// Legacy <c>BindPayrollArea</c> (lines 1384-1392). Served here, behind this screen's own view permission, so an
+    /// operator who may run the Project Cost Engine does not also need the Payroll Areas setup permission.
+    /// </summary>
+    [AbpAuthorize(AppPermissions.Pages_ProjectManagement_ProjectCostEngine)]
+    public Task<List<PayrollAreaLookupDto>> GetPayrollAreasForLookup()
+    {
+        var areas = _payrollAreaRepository.GetAll()
+            .OrderBy(a => a.Name)
+            .Select(a => new PayrollAreaLookupDto
+            {
+                Id = a.Id,
+                Code = a.Code,
+                Name = a.Name,
+                IsFiConfigured = a.FICompanyId != null && a.FIBankId != null
+            })
+            .ToList();
+
+        return Task.FromResult(areas);
+    }
+
+    /// <summary>
     /// Legacy <c>SetCurrentDates</c> (lines 1317-1330, null-guarded on 7 August 2026): the area's control record gives
     /// month, year, start and end. No control record: nothing filled.
     /// </summary>

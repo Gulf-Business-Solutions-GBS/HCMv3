@@ -12,6 +12,10 @@ public class EmployeeProjectDto : EntityDto<int>
 
     public string EmployeeCode { get; set; }
 
+    public string EmployeeFullNameEn { get; set; }
+
+    public string EmployeeFullNameAr { get; set; }
+
     public DateTime StartDate { get; set; }
 
     public DateTime EndDate { get; set; }

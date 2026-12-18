@@ -3,9 +3,12 @@ import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     CreateOrEditProjectDto,
     GetAllSimpleLookupsInput,
+    GetAllWageTypesInput,
     ProjectTypesServiceProxy,
     ProjectsServiceProxy,
     SimpleLookupDto,
+    WageTypeDto,
+    WageTypesServiceProxy,
 } from '@shared/service-proxies/service-proxies';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
@@ -16,6 +19,12 @@ import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
+
+/** One row of the Project Wage Types grid; the key identifies it on screen. */
+interface WageTypeRow {
+    key: number;
+    wageTypeId?: number;
+}
 
 @Component({
     selector: 'createOrEditProjectModal',
@@ -32,6 +41,7 @@ import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 export class CreateOrEditProjectModalComponent extends AppComponentBase {
     private _service = inject(ProjectsServiceProxy);
     private _projectTypesService = inject(ProjectTypesServiceProxy);
+    private _wageTypesService = inject(WageTypesServiceProxy);
 
     readonly modal = viewChild<ModalDirective>('createOrEditModal');
     readonly modalSave = output<void>();
@@ -40,6 +50,11 @@ export class CreateOrEditProjectModalComponent extends AppComponentBase {
     readonly saving = signal<boolean>(false);
     readonly record = signal<CreateOrEditProjectDto>(new CreateOrEditProjectDto());
     readonly projectTypes = signal<SimpleLookupDto[]>([]);
+    /** Active wage types only, as the LHRMS lookup filtered on Status = 1. */
+    readonly wageTypes = signal<WageTypeDto[]>([]);
+    readonly wageTypeRows = signal<WageTypeRow[]>([]);
+
+    private _nextKey = 1;
 
     show(id?: number): void {
         this.active.set(true);
@@ -55,12 +70,20 @@ export class CreateOrEditProjectModalComponent extends AppComponentBase {
             )
             .subscribe((result) => this.projectTypes.set(result.items));
 
+        this.wageTypeRows.set([]);
+        this._wageTypesService
+            .getAll(new GetAllWageTypesInput({ maxResultCount: 1000, skipCount: 0, sorting: 'Code', filter: undefined }))
+            .subscribe((result) => this.wageTypes.set(result.items.filter((w) => w.status)));
+
         if (!id) {
             this.record.set(new CreateOrEditProjectDto());
             this.modal().show();
         } else {
             this._service.getProjectForEdit(id).subscribe((result) => {
                 this.record.set(result.project);
+                this.wageTypeRows.set(
+                    (result.project.wageTypeIds ?? []).map((wageTypeId) => ({ key: this._nextKey++, wageTypeId }))
+                );
                 this.modal().show();
             });
         }
@@ -71,15 +94,41 @@ export class CreateOrEditProjectModalComponent extends AppComponentBase {
     }
 
     save(): void {
+        const input = new CreateOrEditProjectDto();
+        Object.assign(input, this.record());
+        input.wageTypeIds = this.wageTypeRows().map((row) => row.wageTypeId);
+
         this.saving.set(true);
         this._service
-            .createOrEdit(this.record())
+            .createOrEdit(input)
             .pipe(finalize(() => this.saving.set(false)))
             .subscribe(() => {
                 this.notify.info(this.l('SavedSuccessfully'));
                 this.close();
                 this.modalSave.emit();
             });
+    }
+
+    addWageType(): void {
+        this.wageTypeRows.update((rows) => [...rows, { key: this._nextKey++ }]);
+    }
+
+    updateWageType(key: number, wageTypeId: number): void {
+        this.wageTypeRows.update((rows) => rows.map((row) => (row.key === key ? { ...row, wageTypeId } : row)));
+    }
+
+    removeWageType(key: number): void {
+        this.wageTypeRows.update((rows) => rows.filter((row) => row.key !== key));
+    }
+
+    /** A wage type may appear once per project, so other rows' choices are left out of each list. */
+    wageTypeOptions(row: WageTypeRow): WageTypeDto[] {
+        const taken = new Set(
+            this.wageTypeRows()
+                .filter((other) => other.key !== row.key && other.wageTypeId)
+                .map((other) => other.wageTypeId)
+        );
+        return this.wageTypes().filter((w) => !taken.has(w.id) || w.id === row.wageTypeId);
     }
 
     close(): void {

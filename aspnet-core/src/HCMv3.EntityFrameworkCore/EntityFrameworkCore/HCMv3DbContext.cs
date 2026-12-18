@@ -2626,6 +2626,8 @@ public class HCMv3DbContext : AbpZeroDbContext<Tenant, Role, User, HCMv3DbContex
             // TrainingScheduleId->TrainingSchedule->TrainingCourseId.
             b.HasOne(e => e.TrainingCourse).WithMany().HasForeignKey(e => e.TrainingCourseId).OnDelete(DeleteBehavior.Restrict);
             b.HasOne(e => e.EmployeeCertification).WithMany().HasForeignKey(e => e.EmployeeCertificationId).OnDelete(DeleteBehavior.Restrict);
+            // Optional, as in legacy.
+            b.HasOne(e => e.TrainingSchedule).WithMany().HasForeignKey(e => e.TrainingScheduleId).OnDelete(DeleteBehavior.Restrict);
         });
 
         modelBuilder.Entity<TrainingAttendance>(b =>

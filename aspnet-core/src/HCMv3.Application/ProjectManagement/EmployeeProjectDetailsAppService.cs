@@ -8,7 +8,7 @@ using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
 using HCMv3.ProjectManagement.Dto;
-using HCMv3.TimeManagement;
+using HCMv3.ProjectManagement.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -29,16 +29,16 @@ public class EmployeeProjectDetailsAppService : HCMv3AppServiceBase, IEmployeePr
 {
     private readonly IRepository<EmployeeProjectDetail> _employeeProjectDetailRepository;
     private readonly IRepository<EmployeeProject> _employeeProjectRepository;
-    private readonly IRepository<TimeRegister> _timeRegisterRepository;
+    private readonly IEmployeeProjectDayCalculator _dayCalculator;
 
     public EmployeeProjectDetailsAppService(
         IRepository<EmployeeProjectDetail> employeeProjectDetailRepository,
         IRepository<EmployeeProject> employeeProjectRepository,
-        IRepository<TimeRegister> timeRegisterRepository)
+        IEmployeeProjectDayCalculator dayCalculator)
     {
         _employeeProjectDetailRepository = employeeProjectDetailRepository;
         _employeeProjectRepository = employeeProjectRepository;
-        _timeRegisterRepository = timeRegisterRepository;
+        _dayCalculator = dayCalculator;
     }
 
     [HttpPost]
@@ -146,7 +146,7 @@ public class EmployeeProjectDetailsAppService : HCMv3AppServiceBase, IEmployeePr
 
         if (parent.CostingMethod == ProjectCostingMethod.Percentage)
         {
-            if (entity.Percentage <= 0 || entity.Percentage > 100)
+            if (entity.Percentage < 1 || entity.Percentage > 100)
             {
                 throw new UserFriendlyException(L("PercentageMustBeBetween1And100"));
             }
@@ -164,39 +164,18 @@ public class EmployeeProjectDetailsAppService : HCMv3AppServiceBase, IEmployeePr
     }
 
     /// <summary>
-    /// On-demand replacement for the legacy XAF non-persistent <c>WorkDays</c> property -- see
-    /// <see cref="EmployeeProjectDetail"/> class remarks.
-    ///
-    /// DELIBERATE SIMPLIFICATION: the legacy getter branched on
-    /// <c>SysService.GetTimeSettings(Session).EnableTimeRegisterApproval</c> to decide whether to sum
-    /// <c>ActualWorkingDay</c> or <c>ApprovedActualWorkingDay</c>. That per-tenant toggle
-    /// (<c>EnableTimeRegisterApproval</c>) has no ported equivalent in this codebase yet (no
-    /// <c>SysService</c>/time-settings concept exists in this solution), so this implementation always sums
-    /// <see cref="TimeRegister.ApprovedActualWorkingDay"/> (the safer, approval-aware figure) instead of
-    /// toggling between the two -- a straightforward LINQ sum, not a full reimplementation of the legacy
-    /// toggle branching.
+    /// Legacy non-persistent <c>CalendarDays</c>/<c>WorkDays</c> of one saved detail row. Work Days follows
+    /// the tenant's <c>EnableTimeRegisterApproval</c> time setting, see <see cref="IEmployeeProjectDayCalculator"/>.
     /// </summary>
     public async Task<CalculateWorkDaysOutput> CalculateWorkDaysAsync(CalculateWorkDaysInput input)
     {
         var detail = await _employeeProjectDetailRepository.GetAsync(input.EmployeeProjectDetailId);
         var parent = await _employeeProjectRepository.GetAsync(detail.EmployeeProjectId);
 
-        if (detail.StartDate == default || detail.EndDate == default)
-        {
-            return new CalculateWorkDaysOutput { WorkDays = 0, CalendarDays = 0 };
-        }
-
-        var workDays = await _timeRegisterRepository.GetAll()
-            .Where(r => r.EmployeeId == parent.EmployeeId &&
-                        r.DayDate >= detail.StartDate &&
-                        r.DayDate <= detail.EndDate &&
-                        (r.ApprovedActualWorkingDay != 0 || r.PublicHoliday == 1 || r.RestDay == 1))
-            .SumAsync(r => (double?)(r.ApprovedActualWorkingDay + r.PublicHoliday + r.RestDay)) ?? 0;
-
         return new CalculateWorkDaysOutput
         {
-            WorkDays = workDays,
-            CalendarDays = (detail.EndDate - detail.StartDate).TotalDays + 1
+            WorkDays = await _dayCalculator.CalculateWorkDaysAsync(parent.EmployeeId, detail.StartDate, detail.EndDate),
+            CalendarDays = _dayCalculator.CalculateCalendarDays(detail.StartDate, detail.EndDate)
         };
     }
 

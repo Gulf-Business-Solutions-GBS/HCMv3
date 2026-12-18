@@ -325,6 +325,20 @@ public class ProjectCostEngineAppService_Tests
     }
 
     [Fact]
+    public async Task Should_List_Payroll_Areas_By_Name_For_The_Area_Combo()
+    {
+        _payrollAreas.Add(new PayrollArea { Id = 2, TenantId = 1, Code = "Z", Name = "Zeta", FICompanyId = 1, FIBankId = 1 });
+        _payrollAreas.Add(new PayrollArea { Id = 1, TenantId = 1, Code = "A", Name = "Alpha" });
+
+        var areas = await CreateService().GetPayrollAreasForLookup();
+
+        areas.Select(a => a.Name).ShouldBe(new[] { "Alpha", "Zeta" });
+        areas[0].Code.ShouldBe("A");
+        areas[0].IsFiConfigured.ShouldBeFalse();
+        areas[1].IsFiConfigured.ShouldBeTrue();
+    }
+
+    [Fact]
     public async Task Context_Should_Ask_For_A_Payroll_Area_First()
     {
         var period = await CreateService().GetProjectCostEngineContext(null);

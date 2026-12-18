@@ -16,6 +16,15 @@
         <div class="card card-custom">
             <div class="card-body">
                 <div class="row align-items-center">
+                    <div class="col-md-4 mb-3">
+                        <input
+                            type="text"
+                            class="form-control"
+                            [placeholder]="'SearchWithThreeDot' | localize"
+                            [ngModel]="filterText()"
+                            (ngModelChange)="filterText.set($event)"
+                            (keyup.enter)="reloadPage()" />
+                    </div>
                     <!--<Primeng-TurboTable-Start>-->
                     <p-tieredMenu #actionsMenu [model]="activeMenuItems()" [popup]="true" appendTo="body" />
                     <div class="primeng-datatable-container" [busyIf]="primengTableHelper.isLoading()">
@@ -45,8 +54,13 @@
                                         ">
                                         {{ 'Actions' | localize }}
                                     </th>
-                                    <th style="min-width: 200px">
+                                    <th style="min-width: 110px" pSortableColumn="employee.code">
+                                        {{ 'EmpCode' | localize }}
+                                        <p-sortIcon field="employee.code" />
+                                    </th>
+                                    <th style="min-width: 220px" pSortableColumn="employee.fullNameEn">
                                         {{ 'Employee' | localize }}
+                                        <p-sortIcon field="employee.fullNameEn" />
                                     </th>
                                     <th style="min-width: 130px" pSortableColumn="startDate">
                                         {{ 'StartDate' | localize }}
@@ -81,7 +95,8 @@
                                             {{ 'Actions' | localize }}
                                         </button>
                                     </td>
-                                    <td style="min-width: 200px">{{ record.employeeCode }}</td>
+                                    <td style="min-width: 110px">{{ record.employeeCode }}</td>
+                                    <td style="min-width: 220px">{{ record.employeeFullNameEn }}</td>
                                     <td style="min-width: 130px">{{ record.startDate | luxonFormat:'yyyy-MM-dd' }}</td>
                                     <td style="min-width: 130px">{{ record.endDate | luxonFormat:'yyyy-MM-dd' }}</td>
                                     <td style="min-width: 160px">{{ costingMethodLabel(record.costingMethod) | localize }}</td>

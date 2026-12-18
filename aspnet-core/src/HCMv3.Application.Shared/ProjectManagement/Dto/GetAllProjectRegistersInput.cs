@@ -14,6 +14,11 @@ public class GetAllProjectRegistersInput : PagedAndSortedResultRequestDto, IShou
     /// </summary>
     public int? EmployeeId { get; set; }
 
+    /// <summary>
+    /// Optional search text: matches the employee code or English/Arabic name.
+    /// </summary>
+    public string Filter { get; set; }
+
     public void Normalize()
     {
         if (Sorting.IsNullOrWhiteSpace())

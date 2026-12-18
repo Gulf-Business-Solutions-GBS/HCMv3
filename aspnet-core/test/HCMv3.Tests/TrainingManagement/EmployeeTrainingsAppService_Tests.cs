@@ -69,6 +69,72 @@ public class EmployeeTrainingsAppService_Tests : TrainingManagementAppServiceTes
     }
 
     [Fact]
+    public async Task Should_Throw_When_Same_Employee_And_Course_Even_With_Another_Schedule()
+    {
+        var employeeId = CreateEmployee();
+        var courseId = CreateTrainingCourse();
+        var firstScheduleId = CreateTrainingSchedule(new DateTime(2026, 1, 1), new DateTime(2026, 1, 10), courseId);
+        var secondScheduleId = CreateTrainingSchedule(new DateTime(2026, 2, 1), new DateTime(2026, 2, 10), courseId);
+        var service = CreateAppService();
+
+        await service.CreateOrEdit(new CreateOrEditEmployeeTrainingDto
+        {
+            EmployeeId = employeeId,
+            TrainingCourseId = courseId,
+            TrainingScheduleId = firstScheduleId
+        });
+
+        await Should.ThrowAsync<UserFriendlyException>(() =>
+            service.CreateOrEdit(new CreateOrEditEmployeeTrainingDto
+            {
+                EmployeeId = employeeId,
+                TrainingCourseId = courseId,
+                TrainingScheduleId = secondScheduleId
+            }));
+    }
+
+    [Fact]
+    public async Task Should_Save_Without_A_Training_Schedule()
+    {
+        var employeeId = CreateEmployee();
+        var courseId = CreateTrainingCourse();
+        var service = CreateAppService();
+
+        await service.CreateOrEdit(new CreateOrEditEmployeeTrainingDto
+        {
+            EmployeeId = employeeId,
+            TrainingCourseId = courseId,
+            TrainingScheduleId = null
+        });
+
+        var result = await service.GetAll(new GetAllEmployeeTrainingsInput { EmployeeId = employeeId });
+        result.TotalCount.ShouldBe(1);
+        result.Items[0].TrainingScheduleId.ShouldBeNull();
+        result.Items[0].TrainingScheduleNameEn.ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task Should_Show_Employee_Code_And_Name_In_List()
+    {
+        var employeeId = CreateEmployee("E100");
+        var employee = Context.Employees.Find(employeeId);
+        employee.FullNameEn = "Ali Hassan";
+        Context.SaveChanges();
+        var courseId = CreateTrainingCourse();
+        var service = CreateAppService();
+
+        await service.CreateOrEdit(new CreateOrEditEmployeeTrainingDto
+        {
+            EmployeeId = employeeId,
+            TrainingCourseId = courseId
+        });
+
+        var result = await service.GetAll(new GetAllEmployeeTrainingsInput { EmployeeId = employeeId });
+        result.Items[0].EmployeeCode.ShouldBe("E100");
+        result.Items[0].EmployeeFullNameEn.ShouldBe("Ali Hassan");
+    }
+
+    [Fact]
     public async Task Should_Save_Training_Certification_Link_And_Show_It_In_List_And_Edit()
     {
         var employeeId = CreateEmployee("TR100");

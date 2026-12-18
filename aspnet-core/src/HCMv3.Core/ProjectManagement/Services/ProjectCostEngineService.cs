@@ -29,6 +29,7 @@ public partial class ProjectCostEngineService : HCMv3DomainServiceBase, IProject
     /// execution-log reports keep working.
     /// </summary>
     private const string ProjectCostEngineScreenName = "HCM10.Web.UserControls.ProjectManagement.uscProjectCosting";
+    private const string ProjectCostEngineScreenCaption = "Project Cost Engine";
 
     /// <summary>Legacy static field <c>endOfServiceOffcycle</c> (line 34).</summary>
     internal const string EndOfServiceOffCycleReason = "End Of Service";
@@ -688,6 +689,11 @@ public partial class ProjectCostEngineService : HCMv3DomainServiceBase, IProject
                 // Legacy lines 530-540: the existing register is REUSED and all its detail rows deleted.
                 projectRegister = projRegisterList[0];
 
+                // Legacy lines 537-540 stamped SysModifier / SysModifiedOn on the reused register. Touching the
+                // modification time marks it modified, so ABP's auditing stamps LastModifierUserId and the time.
+                projectRegister.LastModificationTime = Clock.Now;
+                await _projectRegisterRepository.UpdateAsync(projectRegister);
+
                 var existingDetails = _projectRegisterDetailRepository.GetAll()
                     .Where(r => r.ProjectRegisterId == projectRegister.Id)
                     .ToList();
@@ -885,6 +891,9 @@ public partial class ProjectCostEngineService : HCMv3DomainServiceBase, IProject
             Action = ExecutionLogAction.RUN,
             Module = ExecutionLogModule.ProjectEngine,
             ScreenName = ProjectCostEngineScreenName,
+            // Legacy SysService.AddExecutionLog (SysService.cs lines 1056-1069): the running user and the caption.
+            UserName = input.CurrentUserName,
+            ScreenCaption = ProjectCostEngineScreenCaption,
             Parameters = BuildExecutionLogParameters(input, payInDate),
             ExecutionStatus = ExecutionLogStatus.INPRECESS,
             TotalRecords = 0,
