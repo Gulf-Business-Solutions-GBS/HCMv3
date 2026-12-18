@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Dynamic.Core;
 using System.Threading.Tasks;
@@ -18,9 +19,10 @@ namespace HCMv3.TravelManagement;
 /// Application service for <see cref="TravelDetail"/>, the aggregated child of <see cref="Travel"/> (ported
 /// from legacy XAF <c>HCM10.Module.BusinessObjects.TravelManagement.TravelDetail</c>). Legacy
 /// <c>PerformValidation</c> parity ported here: ArrivalDate must not be earlier than DepartureDate. Delete is
-/// blocked when child <see cref="TravelDetailCost"/> rows exist (legacy <c>OnDeleting</c> parity). See
-/// <see cref="TravelDetail"/> class remarks for the dropped legacy <c>PerDiemRate</c>/<c>PerDiemAmount</c>
-/// non-persistent properties and the dropped <c>SavePerDiemAmount()</c> auto-creation side effect. Create,
+/// blocked when child <see cref="TravelDetailCost"/> rows exist (legacy <c>OnDeleting</c> parity). Legacy's
+/// non-persistent <c>PerDiemRate</c>/<c>PerDiemAmount</c> are calculated by <see cref="ITravelPerDiemService"/>
+/// and returned with every leg; a new leg gets its "PerDiem Expense" cost line (legacy
+/// <c>SavePerDiemAmount()</c>). Create,
 /// update and delete re-sum the trip's TotalTravelCost through <see cref="ITravelCostRollupService"/>
 /// (legacy <c>TravelDetail.UpdateTotalAmount</c>).
 /// </summary>
@@ -29,22 +31,22 @@ public class TravelDetailsAppService : HCMv3AppServiceBase, ITravelDetailsAppSer
 {
     private readonly IRepository<TravelDetail> _repository;
     private readonly IRepository<TravelDetailCost> _travelDetailCostRepository;
-    private readonly IRepository<TravelPerDiem> _travelPerDiemRepository;
     private readonly IRepository<Travel> _travelRepository;
     private readonly ITravelCostRollupService _costRollupService;
+    private readonly ITravelPerDiemService _perDiemService;
 
     public TravelDetailsAppService(
         IRepository<TravelDetail> repository,
         IRepository<TravelDetailCost> travelDetailCostRepository,
-        IRepository<TravelPerDiem> travelPerDiemRepository,
         IRepository<Travel> travelRepository,
-        ITravelCostRollupService costRollupService)
+        ITravelCostRollupService costRollupService,
+        ITravelPerDiemService perDiemService)
     {
         _repository = repository;
         _travelDetailCostRepository = travelDetailCostRepository;
-        _travelPerDiemRepository = travelPerDiemRepository;
         _travelRepository = travelRepository;
         _costRollupService = costRollupService;
+        _perDiemService = perDiemService;
     }
 
     /// <summary>
@@ -87,9 +89,26 @@ public class TravelDetailsAppService : HCMv3AppServiceBase, ITravelDetailsAppSer
                 .PageBy(input)
                 .ToListAsync();
 
-            return new PagedResultDto<TravelDetailDto>(
-                totalCount,
-                items.Select(ToDto).ToList());
+            var travelIds = items.Select(i => i.TravelId).Distinct().ToList();
+            var travellers = await _travelRepository.GetAll()
+                .Where(t => travelIds.Contains(t.Id))
+                .Select(t => new { t.Id, t.EmployeeId })
+                .ToListAsync();
+
+            var dtos = new List<TravelDetailDto>();
+            foreach (var item in items)
+            {
+                var employeeId = travellers.FirstOrDefault(t => t.Id == item.TravelId)?.EmployeeId;
+                var rate = await _perDiemService.GetRateAsync(
+                    employeeId, item.DepartureId, item.ArrivalId, item.DepartureDate);
+
+                var dto = ToDto(item);
+                dto.PerDiemRate = rate;
+                dto.PerDiemAmount = TravelPerDiemFormula.PerDiemAmount(employeeId.HasValue, item.TotalNights, rate);
+                dtos.Add(dto);
+            }
+
+            return new PagedResultDto<TravelDetailDto>(totalCount, dtos);
         }
     }
 
@@ -124,10 +143,22 @@ public class TravelDetailsAppService : HCMv3AppServiceBase, ITravelDetailsAppSer
         ValidateDates(entity);
 
         await _repository.InsertAsync(entity);
-
-        // Legacy TravelDetail.OnSaving -> UpdateTotalAmount(0) (TravelDetail.cs lines 227, 262-279): re-sum
-        // the trip's legs, this one included.
         await CurrentUnitOfWork.SaveChangesAsync();
+
+        // Legacy TravelDetail.SavePerDiemAmount (TravelDetail.cs lines 280-320): a new leg gets a "PerDiem
+        // Expense" cost line of TotalNights x rate. It is not touched again when the leg is edited.
+        var perDiemLine = await _perDiemService.BuildPerDiemCostLineAsync(
+            await GetTravellerEmployeeIdAsync(entity.TravelId), entity, entity.TenantId);
+        if (perDiemLine != null)
+        {
+            perDiemLine.TravelDetailId = entity.Id;
+            await _travelDetailCostRepository.InsertAsync(perDiemLine);
+            await CurrentUnitOfWork.SaveChangesAsync();
+        }
+
+        // Leg = rounded sum of its cost lines, then the trip re-sums its legs, this one included (legacy
+        // TravelDetail.cs lines 227, 262-279 and TravelDetailCost.cs lines 111-133).
+        await _costRollupService.RecalculateTravelDetailTotalAsync(entity.Id);
         await _costRollupService.RecalculateTravelTotalAsync(entity.TravelId);
     }
 
@@ -177,46 +208,20 @@ public class TravelDetailsAppService : HCMv3AppServiceBase, ITravelDetailsAppSer
     }
 
     /// <summary>
-    /// On-demand replacement for the legacy XAF non-persistent <c>PerDiemRate</c>/<c>PerDiemAmount</c>
-    /// properties -- see <see cref="TravelDetail"/> class remarks and
-    /// <see cref="Dto.CalculateExpectedPerDiemInput"/> remarks (EmployeeGroup/EmployeeSubGroup must be
-    /// supplied by the caller in this codebase, since <c>EmployeeOrgAssignment</c> doesn't carry those FKs).
+    /// Legacy <c>TravelDetail.PerDiemRate</c>/<c>PerDiemAmount</c> for a saved leg. Both are 0 for an
+    /// applicant's trip: per diem is priced by the traveller's employee group and sub-group, and an applicant
+    /// has none.
     /// </summary>
     public async Task<CalculateExpectedPerDiemOutput> CalculateExpectedPerDiemAsync(CalculateExpectedPerDiemInput input)
     {
         var detail = await _repository.GetAsync(input.TravelDetailId);
+        var employeeId = await GetTravellerEmployeeIdAsync(detail.TravelId);
 
-        // Legacy TravelDetail.PerDiemRate/PerDiemAmount: both 0 unless Travel.Employee is set. Per diem is
-        // priced by the traveller's salary profile, and an applicant has none -- so an applicant's leg gets
-        // nothing, exactly as in legacy, whatever group the caller passes in.
-        bool isApplicantTrip;
-        using (CurrentUnitOfWork.DisableFilter(HCMv3DataFilters.ApprovedOnly))
-        {
-            isApplicantTrip = await _travelRepository.GetAll()
-                .AnyAsync(t => t.Id == detail.TravelId && t.EmployeeId == null);
-        }
-
-        if (isApplicantTrip)
-        {
-            return new CalculateExpectedPerDiemOutput
-            {
-                PerDiemRate = 0,
-                PerDiemAmount = 0,
-                PerDiemPayPercentage = detail.PerDiemPayPercentage,
-                PerDiemPayAmount = 0
-            };
-        }
-
-        var rate = await _travelPerDiemRepository.GetAll()
-            .Where(p => p.FromDestinationId == detail.DepartureId &&
-                        p.ToDestinationId == detail.ArrivalId &&
-                        p.EmployeeGroupId == input.EmployeeGroupId &&
-                        p.EmployeeSubGroupId == input.EmployeeSubGroupId)
-            .Select(p => (double?)p.Amount)
-            .FirstOrDefaultAsync() ?? 0;
+        var rate = await _perDiemService.GetRateAsync(
+            employeeId, detail.DepartureId, detail.ArrivalId, detail.DepartureDate);
 
         // Same arithmetic the payroll rule uses (TravelPerDiemPayWageTypeCalculator), so the two cannot drift.
-        var amount = TravelPerDiemFormula.PerDiemAmount(hasEmployee: true, detail.TotalNights, rate);
+        var amount = TravelPerDiemFormula.PerDiemAmount(employeeId.HasValue, detail.TotalNights, rate);
 
         return new CalculateExpectedPerDiemOutput
         {
@@ -229,6 +234,18 @@ public class TravelDetailsAppService : HCMv3AppServiceBase, ITravelDetailsAppSer
         };
     }
 
+    /// <summary>The employee the trip belongs to; null for an applicant's trip. Reads in-flight trips too.</summary>
+    private async Task<int?> GetTravellerEmployeeIdAsync(int travelId)
+    {
+        using (CurrentUnitOfWork.DisableFilter(HCMv3DataFilters.ApprovedOnly))
+        {
+            return await _travelRepository.GetAll()
+                .Where(t => t.Id == travelId)
+                .Select(t => t.EmployeeId)
+                .FirstOrDefaultAsync();
+        }
+    }
+
     /// <summary>
     /// Legacy <c>PerformValidation</c>: arrival not before departure, and "Per Diem Pay (%) should between 0
     /// and 100".
@@ -237,7 +254,7 @@ public class TravelDetailsAppService : HCMv3AppServiceBase, ITravelDetailsAppSer
     {
         if (entity.ArrivalDate.Date < entity.DepartureDate.Date)
         {
-            throw new UserFriendlyException(L("EndDateCannotBeEarlierThanStartDate"));
+            throw new UserFriendlyException(L("ArrivalDateCannotBeEarlierThanDepartureDate"));
         }
 
         if (entity.PerDiemPayPercentage < 0 || entity.PerDiemPayPercentage > 100)
@@ -326,7 +343,9 @@ public class TravelDetailsAppService : HCMv3AppServiceBase, ITravelDetailsAppSer
             HotelComments = entity.HotelComments,
             AnyOtherExpense = entity.AnyOtherExpense,
             OtherComments = entity.OtherComments,
-            Comments = entity.Comments
+            Comments = entity.Comments,
+            // Read-only for the form: the rounded sum of the leg's cost lines.
+            TotalAmount = entity.TotalAmount
         };
     }
 }

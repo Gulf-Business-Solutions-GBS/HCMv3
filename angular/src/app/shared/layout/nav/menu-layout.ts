@@ -152,6 +152,7 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                     '/app/admin/travel-details',
                     '/app/admin/travel-detail-costs',
                     '/app/admin/travel-feedbacks',
+                    '/app/admin/travel-cancellation-requests',
                     '/app/admin/travel-types',
                     '/app/admin/travel-per-diems',
                     '/app/admin/travel-destinations',

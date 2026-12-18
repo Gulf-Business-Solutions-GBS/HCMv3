@@ -1480,6 +1480,11 @@ public static class AppPermissions
     public const string Pages_TravelManagement_TravelFeedbacks_Edit = "Pages.TravelManagement.TravelFeedbacks.Edit";
     public const string Pages_TravelManagement_TravelFeedbacks_Delete = "Pages.TravelManagement.TravelFeedbacks.Delete";
 
+    public const string Pages_TravelManagement_TravelCancellationRequests = "Pages.TravelManagement.TravelCancellationRequests";
+    public const string Pages_TravelManagement_TravelCancellationRequests_Create = "Pages.TravelManagement.TravelCancellationRequests.Create";
+    public const string Pages_TravelManagement_TravelCancellationRequests_Edit = "Pages.TravelManagement.TravelCancellationRequests.Edit";
+    public const string Pages_TravelManagement_TravelCancellationRequests_Delete = "Pages.TravelManagement.TravelCancellationRequests.Delete";
+
     public const string Pages_PayrollManagement_AbsenceViolationActionLogs = "Pages.PayrollManagement.AbsenceViolationActionLogs";
     public const string Pages_PayrollManagement_AbsenceViolationActionLogs_Create = "Pages.PayrollManagement.AbsenceViolationActionLogs.Create";
     public const string Pages_PayrollManagement_AbsenceViolationActionLogs_Edit = "Pages.PayrollManagement.AbsenceViolationActionLogs.Edit";

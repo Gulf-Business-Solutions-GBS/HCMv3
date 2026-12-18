@@ -1538,6 +1538,11 @@ public class AppAuthorizationProvider : AuthorizationProvider
         travelFeedbacks.CreateChildPermission(AppPermissions.Pages_TravelManagement_TravelFeedbacks_Edit, L("EditItem"));
         travelFeedbacks.CreateChildPermission(AppPermissions.Pages_TravelManagement_TravelFeedbacks_Delete, L("DeleteItem"));
 
+        var travelCancellationRequests = travelManagement.CreateChildPermission(AppPermissions.Pages_TravelManagement_TravelCancellationRequests, L("TravelCancellationRequests"));
+        travelCancellationRequests.CreateChildPermission(AppPermissions.Pages_TravelManagement_TravelCancellationRequests_Create, L("CreateNewItem"));
+        travelCancellationRequests.CreateChildPermission(AppPermissions.Pages_TravelManagement_TravelCancellationRequests_Edit, L("EditItem"));
+        travelCancellationRequests.CreateChildPermission(AppPermissions.Pages_TravelManagement_TravelCancellationRequests_Delete, L("DeleteItem"));
+
         var govtRelationsManagement = pages.CreateChildPermission(AppPermissions.Pages_GovtRelationsManagement, L("GovtRelationsManagement"));
 
         var businessTypes = govtRelationsManagement.CreateChildPermission(AppPermissions.Pages_GovtRelationsManagement_BusinessTypes, L("BusinessTypes"));

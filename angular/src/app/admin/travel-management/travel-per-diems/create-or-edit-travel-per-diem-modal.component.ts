@@ -1,4 +1,4 @@
-import { Component, inject, output, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, output, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     CreateOrEditTravelPerDiemDto,
@@ -41,6 +41,18 @@ export class CreateOrEditTravelPerDiemModalComponent extends AppComponentBase {
     readonly destinations = signal<SimpleLookupDto[]>([]);
     readonly employeeGroups = signal<EmployeeGroupDto[]>([]);
     readonly employeeSubGroups = signal<EmployeeSubGroupDto[]>([]);
+
+    /** Legacy TravelPerDiem: the sub-group list holds only the chosen group's sub-groups. */
+    readonly groupSubGroups = computed(() => {
+        const groupId = this.record().employeeGroupId;
+        return groupId ? this.employeeSubGroups().filter((g) => g.employeeGroupId === groupId) : [];
+    });
+
+    /** A sub-group belongs to one group, so changing the group clears it. */
+    onEmployeeGroupChange(value: number | undefined): void {
+        this.updateField('employeeGroupId', value);
+        this.updateField('employeeSubGroupId', undefined);
+    }
 
     show(id?: number): void {
         this.active.set(true);

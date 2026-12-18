@@ -14,4 +14,10 @@ public interface ITravelTypesAppService : IApplicationService
     Task CreateOrEdit(CreateOrEditTravelTypeDto input);
 
     Task Delete(EntityDto input);
+
+    /// <summary>
+    /// The wage types a travel type may be linked to (legacy <c>TravelType.TravelTypeWageType</c>), plus the
+    /// one the travel type being edited already has.
+    /// </summary>
+    Task<ListResultDto<TravelTypeWageTypeLookupDto>> GetWageTypesForLookup(NullableIdDto input);
 }

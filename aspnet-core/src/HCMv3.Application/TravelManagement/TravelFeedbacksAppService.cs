@@ -154,6 +154,7 @@ public class TravelFeedbacksAppService : HCMv3AppServiceBase, ITravelFeedbacksAp
         entity.TravelId = input.TravelId;
         entity.ClaimDate = input.ClaimDate;
         entity.ClaimAmount = input.ClaimAmount;
+        entity.Feedback = input.Feedback;
         entity.Comments = input.Comments;
 
         return entity;
@@ -178,6 +179,7 @@ public class TravelFeedbacksAppService : HCMv3AppServiceBase, ITravelFeedbacksAp
             TravelCode = entity.Travel?.Code,
             ClaimDate = entity.ClaimDate,
             ClaimAmount = entity.ClaimAmount,
+            Feedback = entity.Feedback,
             Comments = entity.Comments
         };
     }
@@ -192,6 +194,7 @@ public class TravelFeedbacksAppService : HCMv3AppServiceBase, ITravelFeedbacksAp
             TravelId = entity.TravelId,
             ClaimDate = entity.ClaimDate,
             ClaimAmount = entity.ClaimAmount,
+            Feedback = entity.Feedback,
             Comments = entity.Comments
         };
     }

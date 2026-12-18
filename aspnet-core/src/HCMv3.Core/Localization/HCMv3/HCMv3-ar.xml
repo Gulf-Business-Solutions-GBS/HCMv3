@@ -8321,5 +8321,19 @@
     <text name="Overview">نظرة عامة</text>
     <text name="ProductName">Pinnacle HCM</text>
     <text name="ShowMoreCount">عرض {0} إضافية</text>
+    <text name="ArrivalDateCannotBeEarlierThanDepartureDate">يجب أن يكون تاريخ الوصول مساوياً لتاريخ المغادرة أو بعده.</text>
+    <text name="TravelDetailDoesNotBelongToThisTravel">أحد تفاصيل السفر لا يتبع هذه الرحلة.</text>
+    <text name="TravelDetailCostDoesNotBelongToThisTravelDetail">أحد بنود التكلفة لا يتبع تفاصيل السفر هذه.</text>
+    <text name="TravelCancellationRequests">طلبات إلغاء السفر</text>
+    <text name="TravelCancellationRequest">طلب إلغاء سفر</text>
+    <text name="TravelCancelReason">سبب إلغاء السفر</text>
+    <text name="TravelIsRequired">يجب اختيار الرحلة.</text>
+    <text name="OnlyAnApprovedTravelCanBeCancelled">يمكن إلغاء السفر المعتمد فقط.</text>
+    <text name="ACancellationRequestAlreadyExistsForThisTravel">يوجد طلب إلغاء مسبق لهذه الرحلة.</text>
+    <text name="TheTravelOfACancellationRequestCannotBeChanged">لا يمكن تغيير الرحلة في طلب الإلغاء.</text>
+    <text name="AnApprovedTravelCancellationCannotBeDeleted">لا يمكن حذف طلب إلغاء سفر معتمد.</text>
+    <text name="TravelFeedbackText">تقرير ما بعد السفر</text>
+    <text name="TravelAirline">شركة الطيران</text>
+    <text name="Hotel">الفندق</text>
   </texts>
 </localizationDictionary>

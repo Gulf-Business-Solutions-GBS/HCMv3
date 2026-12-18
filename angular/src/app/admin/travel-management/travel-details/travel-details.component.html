@@ -29,7 +29,7 @@
                             [lazy]="true"
                             [scrollable]="true"
                             scrollDirection="horizontal"
-                            [tableStyle]="{ 'min-width': '110rem' }"
+                            [tableStyle]="{ 'min-width': '135rem' }"
                             [resizableColumns]="primengTableHelper.resizableColumns">
                             <ng-template #header>
                                 <tr>
@@ -51,11 +51,33 @@
                                     <th style="min-width: 160px">
                                         {{ 'Departure' | localize }}
                                     </th>
-                                    <th style="min-width: 160px">
-                                        {{ 'Arrival' | localize }}
-                                    </th>
+                                    <!-- Legacy Travel Detail grid order, then the columns HCMv3 shows besides. -->
                                     <th style="min-width: 130px">
                                         {{ 'DepartureDate' | localize }}
+                                    </th>
+                                    <th style="min-width: 130px">
+                                        {{ 'DepartureTime' | localize }}
+                                    </th>
+                                    <th style="min-width: 160px">
+                                        {{ 'TravelAirline' | localize }}
+                                    </th>
+                                    <th style="min-width: 110px">
+                                        {{ 'NightStay' | localize }}
+                                    </th>
+                                    <th class="text-end" style="min-width: 130px">
+                                        {{ 'TotalNights' | localize }}
+                                    </th>
+                                    <th class="text-end" style="min-width: 130px">
+                                        {{ 'PerDiemRate' | localize }}
+                                    </th>
+                                    <th class="text-end" style="min-width: 130px">
+                                        {{ 'PerDiemAmount' | localize }}
+                                    </th>
+                                    <th class="text-end" style="min-width: 130px">
+                                        {{ 'TotalAmount' | localize }}
+                                    </th>
+                                    <th style="min-width: 160px">
+                                        {{ 'Arrival' | localize }}
                                     </th>
                                     <th style="min-width: 130px">
                                         {{ 'ArrivalDate' | localize }}
@@ -63,20 +85,8 @@
                                     <th style="min-width: 160px">
                                         {{ 'Hotel' | localize }}
                                     </th>
-                                    <th style="min-width: 160px">
-                                        {{ 'TravelAirlines' | localize }}
-                                    </th>
-                                    <th style="min-width: 110px">
-                                        {{ 'NightStay' | localize }}
-                                    </th>
-                                    <th style="min-width: 130px">
-                                        {{ 'TotalNights' | localize }}
-                                    </th>
-                                    <th style="min-width: 130px">
+                                    <th class="text-end" style="min-width: 130px">
                                         {{ 'PerDiemPayPercentage' | localize }}
-                                    </th>
-                                    <th style="min-width: 130px">
-                                        {{ 'TotalAmount' | localize }}
                                     </th>
                                 </tr>
                             </ng-template>
@@ -102,17 +112,20 @@
                                     </td>
                                     <td style="min-width: 130px">{{ record.travelId }}</td>
                                     <td style="min-width: 160px">{{ record.departureNameEn }}</td>
-                                    <td style="min-width: 160px">{{ record.arrivalNameEn }}</td>
                                     <td style="min-width: 130px">{{ record.departureDate | luxonFormat:'yyyy-MM-dd' }}</td>
-                                    <td style="min-width: 130px">{{ record.arrivalDate | luxonFormat:'yyyy-MM-dd' }}</td>
-                                    <td style="min-width: 160px">{{ record.hotelNameEn }}</td>
+                                    <td style="min-width: 130px">{{ record.departureTime | luxonFormat:'HH:mm' }}</td>
                                     <td style="min-width: 160px">{{ record.travelAirlineNameEn }}</td>
                                     <td style="min-width: 110px">
                                         <i class="fa" [ngClass]="record.nightStay ? 'fa-check text-success' : 'fa-times text-danger'"></i>
                                     </td>
-                                    <td style="min-width: 130px">{{ record.totalNights }}</td>
-                                    <td style="min-width: 130px">{{ record.perDiemPayPercentage }}</td>
-                                    <td style="min-width: 130px">{{ record.totalAmount }}</td>
+                                    <td class="text-end" style="min-width: 130px">{{ record.totalNights }}</td>
+                                    <td class="text-end" style="min-width: 130px">{{ record.perDiemRate | number: '1.3-3' }}</td>
+                                    <td class="text-end" style="min-width: 130px">{{ record.perDiemAmount | number: '1.3-3' }}</td>
+                                    <td class="text-end" style="min-width: 130px">{{ record.totalAmount | number: '1.3-3' }}</td>
+                                    <td style="min-width: 160px">{{ record.arrivalNameEn }}</td>
+                                    <td style="min-width: 130px">{{ record.arrivalDate | luxonFormat:'yyyy-MM-dd' }}</td>
+                                    <td style="min-width: 160px">{{ record.hotelNameEn }}</td>
+                                    <td class="text-end" style="min-width: 130px">{{ record.perDiemPayPercentage }}</td>
                                 </tr>
                             </ng-template>
                         </p-table>

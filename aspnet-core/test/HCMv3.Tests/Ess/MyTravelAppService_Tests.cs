@@ -543,7 +543,7 @@ public class MyTravelAppService_Tests : AppTestBase
 
         var itinerary = await VisibleItineraryAsync(submission.TransactionId);
         itinerary.legs.ShouldBe(1);
-        itinerary.costs.ShouldBe(1);
+        itinerary.costs.ShouldBe(2); // the entered line plus the automatic PerDiem Expense line
 
         UsingDbContext(c => c.Set<Travel>().IgnoreQueryFilters().Single(t => t.Id == submission.TransactionId))
             .WorkflowStatus.ShouldBe(RequestStatus.Approved);
@@ -580,7 +580,7 @@ public class MyTravelAppService_Tests : AppTestBase
         leg.VisaComments.ShouldBe("Business visa on arrival");
 
         UsingDbContext(c => c.Set<TravelDetailCost>().IgnoreQueryFilters()
-            .Single(c2 => c2.TravelDetailId == leg.Id)).CurrencyId.ShouldBe(currencyId);
+            .Single(c2 => c2.TravelDetailId == leg.Id && c2.ExpenseTypeId == expenseTypeId)).CurrencyId.ShouldBe(currencyId);
 
         UsingDbContext(c => c.Set<Travel>().IgnoreQueryFilters()
             .Single(t => t.Id == submission.TransactionId)).TravelPurpose.ShouldBe("Supplier audit");
@@ -651,7 +651,7 @@ public class MyTravelAppService_Tests : AppTestBase
         dto.CanCancel.ShouldBeTrue();
         dto.TravelPurpose.ShouldBe("Supplier audit");
         dto.Legs.Single().ArrivalNameEn.ShouldBe("Beirut");
-        dto.Legs.Single().Costs.Single().Amount.ShouldBe(450);
+        dto.Legs.Single().Costs.Count(c => c.Amount == 450).ShouldBe(1); // beside the automatic PerDiem Expense line
         dto.TotalTravelCost.ShouldBe(450);
     }
 

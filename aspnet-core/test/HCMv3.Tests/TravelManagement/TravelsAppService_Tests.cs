@@ -26,7 +26,10 @@ public class TravelsAppService_Tests : TravelManagementAppServiceTestBase
             FakeRepository.For<Travel>(Context),
             new HCMv3.Tests.PerformanceManagement.FakeAdminTransactionSubmitter(),
             TravelCostRollupTestFactory.Create(Context),
-            FakeRepository.For<HCMv3.Recruitment.Applicant>(Context)));
+            FakeRepository.For<HCMv3.Recruitment.Applicant>(Context),
+            FakeRepository.For<TravelDetail>(Context),
+            FakeRepository.For<TravelDetailCost>(Context),
+            TravelPerDiemTestFactory.Create(Context)));
     }
 
     [Fact]
@@ -133,7 +136,10 @@ public class TravelsAppService_Tests : TravelManagementAppServiceTestBase
             FakeRepository.For<Travel>(Context),
             submitter,
             TravelCostRollupTestFactory.Create(Context),
-            FakeRepository.For<HCMv3.Recruitment.Applicant>(Context)));
+            FakeRepository.For<HCMv3.Recruitment.Applicant>(Context),
+            FakeRepository.For<TravelDetail>(Context),
+            FakeRepository.For<TravelDetailCost>(Context),
+            TravelPerDiemTestFactory.Create(Context)));
 
         await service.CreateOrEdit(new CreateOrEditTravelDto
         {

@@ -79,6 +79,7 @@ public class MyTravelClaimAppService : MyTransactionAppServiceBase<TravelFeedbac
                 TravelId = input.TravelId,
                 ClaimDate = input.ClaimDate.Date,
                 ClaimAmount = input.ClaimAmount,
+                Feedback = input.Feedback,
                 Comments = input.Comments
             },
             // Claims route by trip where one is recorded, so a chain can differ by destination or cost
@@ -96,6 +97,7 @@ public class MyTravelClaimAppService : MyTransactionAppServiceBase<TravelFeedbac
             TravelId = entity.TravelId,
             ClaimDate = entity.ClaimDate,
             ClaimAmount = entity.ClaimAmount,
+            Feedback = entity.Feedback,
             Comments = entity.Comments,
             WorkflowStatus = entity.WorkflowStatus,
             WorkflowRequestId = entity.WorkflowRequestId,

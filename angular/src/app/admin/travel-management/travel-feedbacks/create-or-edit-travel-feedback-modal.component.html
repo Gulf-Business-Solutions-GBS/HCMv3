@@ -136,6 +136,18 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12 mb-5">
+                                <label class="form-label" for="TravelFeedback_Feedback">{{ 'TravelFeedbackText' | localize }}</label>
+                                <textarea
+                                    id="TravelFeedback_Feedback"
+                                    class="form-control"
+                                    rows="4"
+                                    name="Feedback"
+                                    [ngModel]="record().feedback"
+                                    (ngModelChange)="updateField('feedback', $event)"></textarea>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 mb-5">
                                 <label class="form-label" for="TravelFeedback_Comments">{{ 'Comments' | localize }}</label>
                                 <textarea
                                     id="TravelFeedback_Comments"

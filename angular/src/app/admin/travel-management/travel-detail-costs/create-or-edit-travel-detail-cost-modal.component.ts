@@ -2,6 +2,9 @@ import { Component, inject, output, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     CreateOrEditTravelDetailCostDto,
+    CurrenciesServiceProxy,
+    CurrencyDto,
+    GetAllCurrenciesInput,
     ExpenseTypesServiceProxy,
     GetAllSimpleLookupsInput,
     GetAllTravelDetailsInput,
@@ -27,6 +30,7 @@ export class CreateOrEditTravelDetailCostModalComponent extends AppComponentBase
     private _service = inject(TravelDetailCostsServiceProxy);
     private _travelDetailsService = inject(TravelDetailsServiceProxy);
     private _expenseTypesService = inject(ExpenseTypesServiceProxy);
+    private _currenciesService = inject(CurrenciesServiceProxy);
 
     readonly modal = viewChild<ModalDirective>('createOrEditModal');
     readonly modalSave = output<void>();
@@ -36,6 +40,8 @@ export class CreateOrEditTravelDetailCostModalComponent extends AppComponentBase
     readonly record = signal<CreateOrEditTravelDetailCostDto>(new CreateOrEditTravelDetailCostDto());
     readonly travelDetails = signal<TravelDetailDto[]>([]);
     readonly expenseTypes = signal<SimpleLookupDto[]>([]);
+    /** Same list the cost lines on the Travel form offer (legacy TravelDetailCost.Currency). */
+    readonly currencies = signal<CurrencyDto[]>([]);
 
     show(id?: number): void {
         this.active.set(true);
@@ -61,6 +67,12 @@ export class CreateOrEditTravelDetailCostModalComponent extends AppComponentBase
                 })
             )
             .subscribe((result) => this.expenseTypes.set(result.items));
+
+        this._currenciesService
+            .getAll(
+                new GetAllCurrenciesInput({ maxResultCount: 1000, skipCount: 0, sorting: undefined, filter: undefined })
+            )
+            .subscribe((result) => this.currencies.set(result.items));
 
         if (!id) {
             this.record.set(new CreateOrEditTravelDetailCostDto());

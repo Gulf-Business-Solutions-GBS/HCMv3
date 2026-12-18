@@ -43,10 +43,11 @@ public class CreateOrEditTravelDto
     public string Comments { get; set; }
 
     /// <summary>
-    /// The legs, on CREATE only. The travel desk books on somebody's behalf, and that booking goes through
-    /// the same approval chain as a self-service request -- which refuses a trip with no legs. So the legs
-    /// have to arrive with the header, in the same entity graph, rather than being added afterwards through
-    /// <c>ITravelDetailsAppService</c>. Ignored on update: an existing trip's legs are edited there.
+    /// The legs with their cost lines, as on the legacy Travel form (Travel, Travel Detail and Travel Detail
+    /// Cost in one screen). On create they arrive with the header because the approval chain refuses a trip
+    /// with no legs. On update the list is the trip's complete set of legs: a leg with an Id is updated, one
+    /// without is added, and a stored leg that is missing is deleted with its cost lines. Null on update
+    /// leaves the legs as they are.
     /// </summary>
     public List<CreateOrEditTravelDetailDto> TravelDetails { get; set; }
 }

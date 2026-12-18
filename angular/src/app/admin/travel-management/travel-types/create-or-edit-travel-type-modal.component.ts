@@ -2,10 +2,8 @@ import { Component, inject, output, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     CreateOrEditTravelTypeDto,
-    GetAllWageTypesInput,
+    TravelTypeWageTypeLookupDto,
     TravelTypesServiceProxy,
-    WageTypeDto,
-    WageTypesServiceProxy,
 } from '@shared/service-proxies/service-proxies';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
@@ -22,7 +20,6 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 })
 export class CreateOrEditTravelTypeModalComponent extends AppComponentBase {
     private _service = inject(TravelTypesServiceProxy);
-    private _wageTypesService = inject(WageTypesServiceProxy);
 
     readonly modal = viewChild<ModalDirective>('createOrEditModal');
     readonly modalSave = output<void>();
@@ -30,16 +27,14 @@ export class CreateOrEditTravelTypeModalComponent extends AppComponentBase {
     readonly active = signal<boolean>(false);
     readonly saving = signal<boolean>(false);
     readonly record = signal<CreateOrEditTravelTypeDto>(new CreateOrEditTravelTypeDto());
-    readonly wageTypes = signal<WageTypeDto[]>([]);
+    readonly wageTypes = signal<TravelTypeWageTypeLookupDto[]>([]);
 
     show(id?: number): void {
         this.active.set(true);
 
-        this._wageTypesService
-            .getAll(
-                new GetAllWageTypesInput({ maxResultCount: 1000, skipCount: 0, sorting: undefined, filter: undefined })
-            )
-            .subscribe((result) => this.wageTypes.set(result.items));
+        // Legacy TravelType.TravelTypeWageType: active earning wage types that are not part of basic,
+        // calculated or arrear pay and are not already used by an overtime, absence, ticket or loan type.
+        this._service.getWageTypesForLookup(id).subscribe((result) => this.wageTypes.set(result.items));
 
         if (!id) {
             this.record.set(new CreateOrEditTravelTypeDto());
@@ -49,6 +44,14 @@ export class CreateOrEditTravelTypeModalComponent extends AppComponentBase {
                 this.record.set(result.travelType);
                 this.modal().show();
             });
+        }
+    }
+
+    /** Legacy TravelType.NameEn setter: leaving Name (En) fills an empty Name (Ar) with the same text. */
+    onNameEnLeft(): void {
+        const record = this.record();
+        if (!record.nameAr && record.nameEn) {
+            this.updateField('nameAr', record.nameEn);
         }
     }
 

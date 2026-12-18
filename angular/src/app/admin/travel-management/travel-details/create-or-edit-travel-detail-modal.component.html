@@ -145,7 +145,7 @@
                                 </select>
                             </div>
                             <div class="col-md-4 mb-5">
-                                <label class="form-label" for="TravelDetail_TravelAirlineId">{{ 'TravelAirlines' | localize }}</label>
+                                <label class="form-label" for="TravelDetail_TravelAirlineId">{{ 'TravelAirline' | localize }}</label>
                                 <select
                                     id="TravelDetail_TravelAirlineId"
                                     class="form-select"
@@ -196,6 +196,78 @@
                                 </div>
                             </div>
                         </div>
+                        <!-- Same three flags as the leg on the Travel form: what has to be arranged for it. -->
+                        <div class="row">
+                            <div class="col-md-4 mb-5">
+                                <div class="form-check mb-2">
+                                    <input
+                                        id="TravelDetail_IsVisaRequired"
+                                        class="form-check-input"
+                                        type="checkbox"
+                                        name="IsVisaRequired"
+                                        [ngModel]="record().isVisaRequired"
+                                        (ngModelChange)="updateField('isVisaRequired', !!$event)" />
+                                    <label class="form-check-label" for="TravelDetail_IsVisaRequired">{{ 'VisaRequired' | localize }}</label>
+                                </div>
+                                @if (record().isVisaRequired) {
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        maxlength="500"
+                                        name="VisaComments"
+                                        [placeholder]="'VisaComments' | localize"
+                                        [attr.aria-label]="'VisaComments' | localize"
+                                        [ngModel]="record().visaComments"
+                                        (ngModelChange)="updateField('visaComments', $event)" />
+                                }
+                            </div>
+                            <div class="col-md-4 mb-5">
+                                <div class="form-check mb-2">
+                                    <input
+                                        id="TravelDetail_IsHotelRequired"
+                                        class="form-check-input"
+                                        type="checkbox"
+                                        name="IsHotelRequired"
+                                        [ngModel]="record().isHotelRequired"
+                                        (ngModelChange)="updateField('isHotelRequired', !!$event)" />
+                                    <label class="form-check-label" for="TravelDetail_IsHotelRequired">{{ 'HotelRequired' | localize }}</label>
+                                </div>
+                                @if (record().isHotelRequired) {
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        maxlength="500"
+                                        name="HotelComments"
+                                        [placeholder]="'HotelComments' | localize"
+                                        [attr.aria-label]="'HotelComments' | localize"
+                                        [ngModel]="record().hotelComments"
+                                        (ngModelChange)="updateField('hotelComments', $event)" />
+                                }
+                            </div>
+                            <div class="col-md-4 mb-5">
+                                <div class="form-check mb-2">
+                                    <input
+                                        id="TravelDetail_AnyOtherExpense"
+                                        class="form-check-input"
+                                        type="checkbox"
+                                        name="AnyOtherExpense"
+                                        [ngModel]="record().anyOtherExpense"
+                                        (ngModelChange)="updateField('anyOtherExpense', !!$event)" />
+                                    <label class="form-check-label" for="TravelDetail_AnyOtherExpense">{{ 'AnyOtherExpense' | localize }}</label>
+                                </div>
+                                @if (record().anyOtherExpense) {
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        maxlength="500"
+                                        name="OtherComments"
+                                        [placeholder]="'OtherComments' | localize"
+                                        [attr.aria-label]="'OtherComments' | localize"
+                                        [ngModel]="record().otherComments"
+                                        (ngModelChange)="updateField('otherComments', $event)" />
+                                }
+                            </div>
+                        </div>
                         <div class="row">
                             <div class="col-md-12 mb-5">
                                 <label class="form-label" for="TravelDetail_Comments">{{ 'Comments' | localize }}</label>
@@ -210,54 +282,59 @@
                             </div>
                         </div>
                         @if (record().id) {
+                            <!-- Read-only: worked out by the server from the saved leg and the employee's group and
+                                 sub group on the departure date. -->
                             <hr />
-                            <div class="row align-items-end">
+                            <div class="row">
                                 <div class="col-md-3 mb-5">
-                                    <label class="form-label" for="TravelDetail_CalcEmployeeGroupId">{{ 'EmployeeGroup' | localize }}</label>
-                                    <select
-                                        id="TravelDetail_CalcEmployeeGroupId"
-                                        class="form-select"
-                                        name="CalcEmployeeGroupId"
-                                        [ngModel]="calcEmployeeGroupId()"
-                                        (ngModelChange)="calcEmployeeGroupId.set($event)">
-                                        <option [ngValue]="undefined"></option>
-                                        @for (item of employeeGroups(); track item.id) {
-                                            <option [ngValue]="item.id">{{ item.nameEn }}</option>
+                                    <label class="form-label" for="TravelDetail_PerDiemRate">
+                                        {{ 'PerDiemRate' | localize }}
+                                        @if (calculating()) {
+                                            <i class="fa fa-spinner fa-spin ms-2 text-muted"></i>
                                         }
-                                    </select>
+                                    </label>
+                                    <input
+                                        id="TravelDetail_PerDiemRate"
+                                        class="form-control text-end"
+                                        type="text"
+                                        name="PerDiemRate"
+                                        [value]="perDiemRate() ?? 0 | number: '1.3-3'"
+                                        readonly
+                                        disabled />
                                 </div>
                                 <div class="col-md-3 mb-5">
-                                    <label class="form-label" for="TravelDetail_CalcEmployeeSubGroupId">{{ 'EmployeeSubGroup' | localize }}</label>
-                                    <select
-                                        id="TravelDetail_CalcEmployeeSubGroupId"
-                                        class="form-select"
-                                        name="CalcEmployeeSubGroupId"
-                                        [ngModel]="calcEmployeeSubGroupId()"
-                                        (ngModelChange)="calcEmployeeSubGroupId.set($event)">
-                                        <option [ngValue]="undefined"></option>
-                                        @for (item of employeeSubGroups(); track item.id) {
-                                            <option [ngValue]="item.id">{{ item.nameEn }}</option>
-                                        }
-                                    </select>
+                                    <label class="form-label" for="TravelDetail_PerDiemAmount">{{ 'PerDiemAmount' | localize }}</label>
+                                    <input
+                                        id="TravelDetail_PerDiemAmount"
+                                        class="form-control text-end"
+                                        type="text"
+                                        name="PerDiemAmount"
+                                        [value]="perDiemAmount() ?? 0 | number: '1.3-3'"
+                                        readonly
+                                        disabled />
                                 </div>
                                 <div class="col-md-3 mb-5">
-                                    <button
-                                        type="button"
-                                        class="btn btn-light-primary fw-bold"
-                                        [disabled]="!calcEmployeeGroupId() || !calcEmployeeSubGroupId()"
-                                        [buttonBusy]="calculating()"
-                                        [busyText]="l('CalculatingWithThreeDot')"
-                                        (click)="calculateExpectedPerDiem()">
-                                        {{ 'CalculateExpectedPerDiem' | localize }}
-                                    </button>
+                                    <label class="form-label" for="TravelDetail_PerDiemPayAmount">{{ 'PerDiemPayAmount' | localize }}</label>
+                                    <input
+                                        id="TravelDetail_PerDiemPayAmount"
+                                        class="form-control text-end"
+                                        type="text"
+                                        name="PerDiemPayAmount"
+                                        [value]="perDiemPayAmount() ?? 0 | number: '1.3-3'"
+                                        readonly
+                                        disabled />
                                 </div>
-                                @if (perDiemAmount() !== undefined) {
-                                    <div class="col-md-3 mb-5">
-                                        <div><strong>{{ 'PerDiemRate' | localize }}:</strong> {{ perDiemRate() }}</div>
-                                        <div><strong>{{ 'PerDiemAmount' | localize }}:</strong> {{ perDiemAmount() }}</div>
-                                        <div><strong>{{ 'PerDiemPayAmount' | localize }}:</strong> {{ perDiemPayAmount() }}</div>
-                                    </div>
-                                }
+                                <div class="col-md-3 mb-5">
+                                    <label class="form-label" for="TravelDetail_TotalAmount">{{ 'TotalAmount' | localize }}</label>
+                                    <input
+                                        id="TravelDetail_TotalAmount"
+                                        class="form-control text-end"
+                                        type="text"
+                                        name="TotalAmount"
+                                        [value]="record().totalAmount ?? 0 | number: '1.3-3'"
+                                        readonly
+                                        disabled />
+                                </div>
                             </div>
                         }
                     </div>

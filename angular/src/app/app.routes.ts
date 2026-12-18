@@ -3814,34 +3814,44 @@ export const appRoutes: Routes = [
                             ),
                         data: { permission: 'Pages.ProjectManagement.ProjectCostEngine' },
                     },
-                    simpleLookupRoute(
-                        'expense-types',
-                        'ExpenseTypes',
-                        'ExpenseTypes',
-                        ExpenseTypesServiceProxy,
-                        'TravelManagement'
+                    withNameArFromNameEn(
+                        simpleLookupRoute(
+                            'expense-types',
+                            'ExpenseTypes',
+                            'ExpenseTypes',
+                            ExpenseTypesServiceProxy,
+                            'TravelManagement'
+                        )
                     ),
-                    simpleLookupRoute('hotels', 'Hotels', 'Hotels', HotelsServiceProxy, 'TravelManagement'),
-                    simpleLookupRoute(
-                        'travel-airlines',
-                        'TravelAirlines',
-                        'TravelAirlines',
-                        TravelAirlinesServiceProxy,
-                        'TravelManagement'
+                    withNameArFromNameEn(
+                        simpleLookupRoute('hotels', 'Hotels', 'Hotels', HotelsServiceProxy, 'TravelManagement')
                     ),
-                    simpleLookupRoute(
-                        'travel-cancel-reasons',
-                        'TravelCancelReasons',
-                        'TravelCancelReasons',
-                        TravelCancelReasonsServiceProxy,
-                        'TravelManagement'
+                    withNameArFromNameEn(
+                        simpleLookupRoute(
+                            'travel-airlines',
+                            'TravelAirlines',
+                            'TravelAirlines',
+                            TravelAirlinesServiceProxy,
+                            'TravelManagement'
+                        )
                     ),
-                    simpleLookupRoute(
-                        'travel-destinations',
-                        'TravelDestinations',
-                        'TravelDestinations',
-                        TravelDestinationsServiceProxy,
-                        'TravelManagement'
+                    withNameArFromNameEn(
+                        simpleLookupRoute(
+                            'travel-cancel-reasons',
+                            'TravelCancelReasons',
+                            'TravelCancelReasons',
+                            TravelCancelReasonsServiceProxy,
+                            'TravelManagement'
+                        )
+                    ),
+                    withNameArFromNameEn(
+                        simpleLookupRoute(
+                            'travel-destinations',
+                            'TravelDestinations',
+                            'TravelDestinations',
+                            TravelDestinationsServiceProxy,
+                            'TravelManagement'
+                        )
                     ),
                     {
                         path: 'travel-types',
@@ -3890,6 +3900,14 @@ export const appRoutes: Routes = [
                                 (m) => m.TravelFeedbacksComponent
                             ),
                         data: { permission: 'Pages.TravelManagement.TravelFeedbacks' },
+                    },
+                    {
+                        path: 'travel-cancellation-requests',
+                        loadComponent: () =>
+                            import(
+                                './admin/travel-management/travel-cancellation-requests/travel-cancellation-requests.component'
+                            ).then((m) => m.TravelCancellationRequestsComponent),
+                        data: { permission: 'Pages.TravelManagement.TravelCancellationRequests' },
                     },
                     {
                         path: 'business-rules',

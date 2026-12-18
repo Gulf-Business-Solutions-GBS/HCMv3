@@ -29,6 +29,7 @@ public class MyTravelAppService : MyTransactionAppServiceBase<Travel>, IMyTravel
     private readonly IRepository<TravelDetailCost> _travelDetailCostRepository;
     private readonly IRepository<TravelDestination> _destinationRepository;
     private readonly IRepository<ExpenseType> _expenseTypeRepository;
+    private readonly ITravelPerDiemService _perDiemService;
 
     public MyTravelAppService(
         IRepository<Travel> repository,
@@ -40,7 +41,8 @@ public class MyTravelAppService : MyTransactionAppServiceBase<Travel>, IMyTravel
         IRepository<ExpenseType> expenseTypeRepository,
         IEmployeeScopeProvider employeeScopeProvider,
         IRequestMasterResolver requestMasterResolver,
-        IWorkflowApprovalService workflowApprovalService)
+        IWorkflowApprovalService workflowApprovalService,
+        ITravelPerDiemService perDiemService)
         : base(repository, requestRepository, employeeScopeProvider, requestMasterResolver, workflowApprovalService)
     {
         _travelTypeRepository = travelTypeRepository;
@@ -48,6 +50,7 @@ public class MyTravelAppService : MyTransactionAppServiceBase<Travel>, IMyTravel
         _travelDetailCostRepository = travelDetailCostRepository;
         _destinationRepository = destinationRepository;
         _expenseTypeRepository = expenseTypeRepository;
+        _perDiemService = perDiemService;
     }
 
     protected override string RequestType => TravelWorkflowTransactionHandler.TravelRequestType;
@@ -189,7 +192,7 @@ public class MyTravelAppService : MyTransactionAppServiceBase<Travel>, IMyTravel
         }).ToList();
     }
 
-    public Task<MyRequestSubmissionDto> RequestTravel(RequestTravelInput input)
+    public async Task<MyRequestSubmissionDto> RequestTravel(RequestTravelInput input)
     {
         if (input.Legs == null || input.Legs.Count == 0)
         {
@@ -205,14 +208,22 @@ public class MyTravelAppService : MyTransactionAppServiceBase<Travel>, IMyTravel
 
         var tenantId = AbpSession.TenantId ?? 0;
 
-        return CreateAndSubmitAsync(
+        // The legs travel with the header, so EF inserts the whole graph in one go and the children
+        // exist by the time the handler validates the submission. Building a header now and adding
+        // legs afterwards would give the handler a trip with nowhere to go and it would refuse it.
+        var legs = BuildLegs(input, tenantId);
+
+        // Legacy TravelDeskDetailRequest.SavePerDiemAmount (lines 307-346): each leg gets a "PerDiem
+        // Expense" cost line of TotalNights x the rate for the requester's group and sub-group.
+        await _perDiemService.AddPerDiemCostLinesAsync(await GetMyEmployeeIdAsync(), legs, tenantId);
+        foreach (var leg in legs)
+        {
+            leg.TotalAmount = leg.TravelDetailCosts.Sum(c => c.Amount);
+        }
+
+        return await CreateAndSubmitAsync(
             employeeId =>
             {
-                // The legs travel with the header, so EF inserts the whole graph in one go and the children
-                // exist by the time the handler validates the submission. Building a header now and adding
-                // legs afterwards would give the handler a trip with nowhere to go and it would refuse it.
-                var legs = BuildLegs(input, tenantId);
-
                 return new Travel
                 {
                     TenantId = tenantId,

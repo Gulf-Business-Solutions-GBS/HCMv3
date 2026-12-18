@@ -3060,6 +3060,12 @@ export class AppNavigationService {
                         'flaticon-list-3',
                         '/app/admin/travel-feedbacks'
                     ),
+                    new AppMenuItem(
+                        'TravelCancellationRequests',
+                        'Pages.TravelManagement.TravelCancellationRequests',
+                        'flaticon-list-3',
+                        '/app/admin/travel-cancellation-requests'
+                    ),
                 ]
             ),
             new AppMenuItem(

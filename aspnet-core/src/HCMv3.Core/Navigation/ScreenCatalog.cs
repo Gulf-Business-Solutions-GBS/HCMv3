@@ -647,6 +647,7 @@ public static class ScreenCatalog
         new("app.admin.travel-per-diems", "STV009", "TravelManagement", "TravelPerDiems", "/app/admin/travel-per-diems", "Pages.TravelManagement.TravelPerDiems"),
         new("app.admin.travel-types", "STV010", "TravelManagement", "TravelTypes", "/app/admin/travel-types", "Pages.TravelManagement.TravelTypes"),
         new("app.admin.travels", "STV011", "TravelManagement", "Travels", "/app/admin/travels", "Pages.TravelManagement.Travels"),
+        new("app.admin.travel-cancellation-requests", "STV012", "TravelManagement", "TravelCancellationRequests", "/app/admin/travel-cancellation-requests", "Pages.TravelManagement.TravelCancellationRequests"),
         new("app.admin.request-detail-parallels", "SWF001", "Workflow", "RequestDetailParallels", "/app/admin/request-detail-parallels", "Pages.Workflow.RequestDetailParallels"),
         new("app.admin.request-details", "SWF002", "Workflow", "RequestDetails", "/app/admin/request-details", "Pages.Workflow.RequestDetails"),
         new("app.admin.request-logs", "SWF003", "Workflow", "RequestLogs", "/app/admin/request-logs", "Pages.Workflow.RequestLogs"),

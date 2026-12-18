@@ -163891,6 +163891,285 @@ export class TravelAirlinesServiceProxy {
 }
 
 @Injectable()
+export class TravelCancellationRequestsServiceProxy {
+    private http: HttpClient;
+    private baseUrl: string;
+    protected jsonParseReviver: ((key: string, value: any) => any) | undefined = undefined;
+
+    constructor(@Inject(HttpClient) http: HttpClient, @Optional() @Inject(API_BASE_URL) baseUrl?: string) {
+        this.http = http;
+        this.baseUrl = baseUrl ?? "";
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    getAll(body?: GetAllTravelCancellationRequestsInput | undefined): Observable<PagedResultDtoOfTravelCancellationRequestDto> {
+        let url_ = this.baseUrl + "/api/services/app/TravelCancellationRequests/GetAll";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetAll(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetAll(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<PagedResultDtoOfTravelCancellationRequestDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<PagedResultDtoOfTravelCancellationRequestDto>;
+        }));
+    }
+
+    protected processGetAll(response: HttpResponseBase): Observable<PagedResultDtoOfTravelCancellationRequestDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = PagedResultDtoOfTravelCancellationRequestDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param id (optional) 
+     * @return OK
+     */
+    getTravelCancellationRequestForEdit(id?: number | undefined): Observable<GetTravelCancellationRequestForEditOutput> {
+        let url_ = this.baseUrl + "/api/services/app/TravelCancellationRequests/GetTravelCancellationRequestForEdit?";
+        if (id === null)
+            throw new globalThis.Error("The parameter 'id' cannot be null.");
+        else if (id !== undefined)
+            url_ += "Id=" + encodeURIComponent("" + id) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetTravelCancellationRequestForEdit(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetTravelCancellationRequestForEdit(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<GetTravelCancellationRequestForEditOutput>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<GetTravelCancellationRequestForEditOutput>;
+        }));
+    }
+
+    protected processGetTravelCancellationRequestForEdit(response: HttpResponseBase): Observable<GetTravelCancellationRequestForEditOutput> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = GetTravelCancellationRequestForEditOutput.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @return OK
+     */
+    getTravelsForLookup(): Observable<ListResultDtoOfTravelForCancellationLookupDto> {
+        let url_ = this.baseUrl + "/api/services/app/TravelCancellationRequests/GetTravelsForLookup";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetTravelsForLookup(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetTravelsForLookup(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ListResultDtoOfTravelForCancellationLookupDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ListResultDtoOfTravelForCancellationLookupDto>;
+        }));
+    }
+
+    protected processGetTravelsForLookup(response: HttpResponseBase): Observable<ListResultDtoOfTravelForCancellationLookupDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ListResultDtoOfTravelForCancellationLookupDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    createOrEdit(body?: CreateOrEditTravelCancellationRequestDto | undefined): Observable<void> {
+        let url_ = this.baseUrl + "/api/services/app/TravelCancellationRequests/CreateOrEdit";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processCreateOrEdit(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processCreateOrEdit(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<void>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<void>;
+        }));
+    }
+
+    protected processCreateOrEdit(response: HttpResponseBase): Observable<void> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return _observableOf(null as any);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param id (optional) 
+     * @return OK
+     */
+    delete(id?: number | undefined): Observable<void> {
+        let url_ = this.baseUrl + "/api/services/app/TravelCancellationRequests/Delete?";
+        if (id === null)
+            throw new globalThis.Error("The parameter 'id' cannot be null.");
+        else if (id !== undefined)
+            url_ += "Id=" + encodeURIComponent("" + id) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+            })
+        };
+
+        return this.http.request("delete", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processDelete(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processDelete(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<void>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<void>;
+        }));
+    }
+
+    protected processDelete(response: HttpResponseBase): Observable<void> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return _observableOf(null as any);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+}
+
+@Injectable()
 export class TravelCancelReasonsServiceProxy {
     private http: HttpClient;
     private baseUrl: string;
@@ -165326,6 +165605,62 @@ export class TravelsServiceProxy {
     }
 
     /**
+     * @param body (optional) 
+     * @return OK
+     */
+    calculatePerDiem(body?: CalculateTravelPerDiemInput | undefined): Observable<CalculateExpectedPerDiemOutput> {
+        let url_ = this.baseUrl + "/api/services/app/Travels/CalculatePerDiem";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processCalculatePerDiem(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processCalculatePerDiem(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<CalculateExpectedPerDiemOutput>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<CalculateExpectedPerDiemOutput>;
+        }));
+    }
+
+    protected processCalculatePerDiem(response: HttpResponseBase): Observable<CalculateExpectedPerDiemOutput> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = CalculateExpectedPerDiemOutput.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
      * @return OK
      */
     getApplicantsForLookup(): Observable<ListResultDtoOfTravelApplicantLookupDto> {
@@ -165602,6 +165937,60 @@ export class TravelTypesServiceProxy {
     constructor(@Inject(HttpClient) http: HttpClient, @Optional() @Inject(API_BASE_URL) baseUrl?: string) {
         this.http = http;
         this.baseUrl = baseUrl ?? "";
+    }
+
+    /**
+     * @param id (optional) 
+     * @return OK
+     */
+    getWageTypesForLookup(id?: number | null | undefined): Observable<ListResultDtoOfTravelTypeWageTypeLookupDto> {
+        let url_ = this.baseUrl + "/api/services/app/TravelTypes/GetWageTypesForLookup?";
+        if (id !== undefined && id !== null)
+            url_ += "Id=" + encodeURIComponent("" + id) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetWageTypesForLookup(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetWageTypesForLookup(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ListResultDtoOfTravelTypeWageTypeLookupDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ListResultDtoOfTravelTypeWageTypeLookupDto>;
+        }));
+    }
+
+    protected processGetWageTypesForLookup(response: HttpResponseBase): Observable<ListResultDtoOfTravelTypeWageTypeLookupDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ListResultDtoOfTravelTypeWageTypeLookupDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
     }
 
     /**
@@ -186263,8 +186652,6 @@ export interface ICalculateEmployeeTicketAmountInput {
 
 export class CalculateExpectedPerDiemInput implements ICalculateExpectedPerDiemInput {
     travelDetailId!: number;
-    employeeGroupId!: number;
-    employeeSubGroupId!: number;
 
     constructor(data?: ICalculateExpectedPerDiemInput) {
         if (data) {
@@ -186278,8 +186665,6 @@ export class CalculateExpectedPerDiemInput implements ICalculateExpectedPerDiemI
     init(_data?: any) {
         if (_data) {
             this.travelDetailId = _data["travelDetailId"];
-            this.employeeGroupId = _data["employeeGroupId"];
-            this.employeeSubGroupId = _data["employeeSubGroupId"];
         }
     }
 
@@ -186293,16 +186678,12 @@ export class CalculateExpectedPerDiemInput implements ICalculateExpectedPerDiemI
     toJSON(data?: any) {
         data = typeof data === 'object' ? data : {};
         data["travelDetailId"] = this.travelDetailId;
-        data["employeeGroupId"] = this.employeeGroupId;
-        data["employeeSubGroupId"] = this.employeeSubGroupId;
         return data;
     }
 }
 
 export interface ICalculateExpectedPerDiemInput {
     travelDetailId: number;
-    employeeGroupId: number;
-    employeeSubGroupId: number;
 }
 
 export class CalculateExpectedPerDiemOutput implements ICalculateExpectedPerDiemOutput {
@@ -186351,6 +186732,62 @@ export interface ICalculateExpectedPerDiemOutput {
     perDiemAmount: number;
     perDiemPayPercentage: number;
     perDiemPayAmount: number;
+}
+
+export class CalculateTravelPerDiemInput implements ICalculateTravelPerDiemInput {
+    employeeId!: number | undefined;
+    departureId!: number;
+    arrivalId!: number;
+    departureDate!: DateTime;
+    totalNights!: number;
+    perDiemPayPercentage!: number;
+
+    constructor(data?: ICalculateTravelPerDiemInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.employeeId = _data["employeeId"];
+            this.departureId = _data["departureId"];
+            this.arrivalId = _data["arrivalId"];
+            this.departureDate = _data["departureDate"] ? DateTime.fromISO(_data["departureDate"].toString()) : undefined as any;
+            this.totalNights = _data["totalNights"];
+            this.perDiemPayPercentage = _data["perDiemPayPercentage"];
+        }
+    }
+
+    static fromJS(data: any): CalculateTravelPerDiemInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new CalculateTravelPerDiemInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["employeeId"] = this.employeeId;
+        data["departureId"] = this.departureId;
+        data["arrivalId"] = this.arrivalId;
+        data["departureDate"] = this.departureDate ? this.departureDate.toString() : undefined as any;
+        data["totalNights"] = this.totalNights;
+        data["perDiemPayPercentage"] = this.perDiemPayPercentage;
+        return data;
+    }
+}
+
+export interface ICalculateTravelPerDiemInput {
+    employeeId: number | undefined;
+    departureId: number;
+    arrivalId: number;
+    departureDate: DateTime;
+    totalNights: number;
+    perDiemPayPercentage: number;
 }
 
 export class CalculateWorkDaysInput implements ICalculateWorkDaysInput {
@@ -213343,6 +213780,58 @@ export interface ICreateOrEditTrainingScheduleDto {
     trainingAttendances: TrainingScheduleAttendanceLineDto[] | undefined;
 }
 
+export class CreateOrEditTravelCancellationRequestDto implements ICreateOrEditTravelCancellationRequestDto {
+    id!: number | undefined;
+    travelId!: number;
+    travelCancelReasonId!: number | undefined;
+    requestComments!: string | undefined;
+    recordDirectly!: boolean;
+
+    constructor(data?: ICreateOrEditTravelCancellationRequestDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.id = _data["id"];
+            this.travelId = _data["travelId"];
+            this.travelCancelReasonId = _data["travelCancelReasonId"];
+            this.requestComments = _data["requestComments"];
+            this.recordDirectly = _data["recordDirectly"];
+        }
+    }
+
+    static fromJS(data: any): CreateOrEditTravelCancellationRequestDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new CreateOrEditTravelCancellationRequestDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["travelId"] = this.travelId;
+        data["travelCancelReasonId"] = this.travelCancelReasonId;
+        data["requestComments"] = this.requestComments;
+        data["recordDirectly"] = this.recordDirectly;
+        return data;
+    }
+}
+
+export interface ICreateOrEditTravelCancellationRequestDto {
+    id: number | undefined;
+    travelId: number;
+    travelCancelReasonId: number | undefined;
+    requestComments: string | undefined;
+    recordDirectly: boolean;
+}
+
 export class CreateOrEditTravelDetailCostDto implements ICreateOrEditTravelDetailCostDto {
     id!: number | undefined;
     travelDetailId!: number;
@@ -213420,6 +213909,9 @@ export class CreateOrEditTravelDetailDto implements ICreateOrEditTravelDetailDto
     anyOtherExpense!: boolean;
     otherComments!: string | undefined;
     comments!: string | undefined;
+    perDiemRate!: number;
+    perDiemAmount!: number;
+    totalAmount!: number;
     travelDetailCosts!: CreateOrEditTravelDetailCostDto[] | undefined;
 
     constructor(data?: ICreateOrEditTravelDetailDto) {
@@ -213453,6 +213945,9 @@ export class CreateOrEditTravelDetailDto implements ICreateOrEditTravelDetailDto
             this.anyOtherExpense = _data["anyOtherExpense"];
             this.otherComments = _data["otherComments"];
             this.comments = _data["comments"];
+            this.perDiemRate = _data["perDiemRate"];
+            this.perDiemAmount = _data["perDiemAmount"];
+            this.totalAmount = _data["totalAmount"];
             if (Array.isArray(_data["travelDetailCosts"])) {
                 this.travelDetailCosts = [] as any;
                 for (let item of _data["travelDetailCosts"])
@@ -213490,6 +213985,9 @@ export class CreateOrEditTravelDetailDto implements ICreateOrEditTravelDetailDto
         data["anyOtherExpense"] = this.anyOtherExpense;
         data["otherComments"] = this.otherComments;
         data["comments"] = this.comments;
+        data["perDiemRate"] = this.perDiemRate;
+        data["perDiemAmount"] = this.perDiemAmount;
+        data["totalAmount"] = this.totalAmount;
         if (Array.isArray(this.travelDetailCosts)) {
             data["travelDetailCosts"] = [];
             for (let item of this.travelDetailCosts)
@@ -213520,6 +214018,9 @@ export interface ICreateOrEditTravelDetailDto {
     anyOtherExpense: boolean;
     otherComments: string | undefined;
     comments: string | undefined;
+    perDiemRate: number;
+    perDiemAmount: number;
+    totalAmount: number;
     travelDetailCosts: CreateOrEditTravelDetailCostDto[] | undefined;
 }
 
@@ -213610,6 +214111,7 @@ export class CreateOrEditTravelFeedbackDto implements ICreateOrEditTravelFeedbac
     travelId!: number | undefined;
     claimDate!: DateTime;
     claimAmount!: number;
+    feedback!: string | undefined;
     comments!: string | undefined;
     recordDirectly!: boolean;
 
@@ -213630,6 +214132,7 @@ export class CreateOrEditTravelFeedbackDto implements ICreateOrEditTravelFeedbac
             this.travelId = _data["travelId"];
             this.claimDate = _data["claimDate"] ? DateTime.fromISO(_data["claimDate"].toString()) : undefined as any;
             this.claimAmount = _data["claimAmount"];
+            this.feedback = _data["feedback"];
             this.comments = _data["comments"];
             this.recordDirectly = _data["recordDirectly"];
         }
@@ -213650,6 +214153,7 @@ export class CreateOrEditTravelFeedbackDto implements ICreateOrEditTravelFeedbac
         data["travelId"] = this.travelId;
         data["claimDate"] = this.claimDate ? this.claimDate.toString() : undefined as any;
         data["claimAmount"] = this.claimAmount;
+        data["feedback"] = this.feedback;
         data["comments"] = this.comments;
         data["recordDirectly"] = this.recordDirectly;
         return data;
@@ -213663,6 +214167,7 @@ export interface ICreateOrEditTravelFeedbackDto {
     travelId: number | undefined;
     claimDate: DateTime;
     claimAmount: number;
+    feedback: string | undefined;
     comments: string | undefined;
     recordDirectly: boolean;
 }
@@ -259563,6 +260068,54 @@ export interface IGetAllTrainingSchedulesInput {
     trainingCourseId: number | undefined;
 }
 
+export class GetAllTravelCancellationRequestsInput implements IGetAllTravelCancellationRequestsInput {
+    maxResultCount!: number;
+    skipCount!: number;
+    sorting!: string | undefined;
+    employeeId!: number | undefined;
+
+    constructor(data?: IGetAllTravelCancellationRequestsInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.maxResultCount = _data["maxResultCount"];
+            this.skipCount = _data["skipCount"];
+            this.sorting = _data["sorting"];
+            this.employeeId = _data["employeeId"];
+        }
+    }
+
+    static fromJS(data: any): GetAllTravelCancellationRequestsInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetAllTravelCancellationRequestsInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["maxResultCount"] = this.maxResultCount;
+        data["skipCount"] = this.skipCount;
+        data["sorting"] = this.sorting;
+        data["employeeId"] = this.employeeId;
+        return data;
+    }
+}
+
+export interface IGetAllTravelCancellationRequestsInput {
+    maxResultCount: number;
+    skipCount: number;
+    sorting: string | undefined;
+    employeeId: number | undefined;
+}
+
 export class GetAllTravelDetailCostsInput implements IGetAllTravelDetailCostsInput {
     maxResultCount!: number;
     skipCount!: number;
@@ -289059,6 +289612,46 @@ export interface IGetTrainingScheduleReportInput {
     trainingCourseCode: string | undefined;
 }
 
+export class GetTravelCancellationRequestForEditOutput implements IGetTravelCancellationRequestForEditOutput {
+    travelCancellationRequest!: CreateOrEditTravelCancellationRequestDto;
+    travel!: TravelForCancellationLookupDto;
+
+    constructor(data?: IGetTravelCancellationRequestForEditOutput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.travelCancellationRequest = _data["travelCancellationRequest"] ? CreateOrEditTravelCancellationRequestDto.fromJS(_data["travelCancellationRequest"]) : undefined as any;
+            this.travel = _data["travel"] ? TravelForCancellationLookupDto.fromJS(_data["travel"]) : undefined as any;
+        }
+    }
+
+    static fromJS(data: any): GetTravelCancellationRequestForEditOutput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetTravelCancellationRequestForEditOutput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["travelCancellationRequest"] = this.travelCancellationRequest ? this.travelCancellationRequest.toJSON() : undefined as any;
+        data["travel"] = this.travel ? this.travel.toJSON() : undefined as any;
+        return data;
+    }
+}
+
+export interface IGetTravelCancellationRequestForEditOutput {
+    travelCancellationRequest: CreateOrEditTravelCancellationRequestDto;
+    travel: TravelForCancellationLookupDto;
+}
+
 export class GetTravelDetailCostForEditOutput implements IGetTravelDetailCostForEditOutput {
     travelDetailCost!: CreateOrEditTravelDetailCostDto;
 
@@ -302985,6 +303578,94 @@ export interface IListResultDtoOfTravelApplicantLookupDto {
     items: TravelApplicantLookupDto[] | undefined;
 }
 
+export class ListResultDtoOfTravelForCancellationLookupDto implements IListResultDtoOfTravelForCancellationLookupDto {
+    items!: TravelForCancellationLookupDto[] | undefined;
+
+    constructor(data?: IListResultDtoOfTravelForCancellationLookupDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            if (Array.isArray(_data["items"])) {
+                this.items = [] as any;
+                for (let item of _data["items"])
+                    this.items!.push(TravelForCancellationLookupDto.fromJS(item));
+            }
+        }
+    }
+
+    static fromJS(data: any): ListResultDtoOfTravelForCancellationLookupDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new ListResultDtoOfTravelForCancellationLookupDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        if (Array.isArray(this.items)) {
+            data["items"] = [];
+            for (let item of this.items)
+                data["items"].push(item ? item.toJSON() : undefined as any);
+        }
+        return data;
+    }
+}
+
+export interface IListResultDtoOfTravelForCancellationLookupDto {
+    items: TravelForCancellationLookupDto[] | undefined;
+}
+
+export class ListResultDtoOfTravelTypeWageTypeLookupDto implements IListResultDtoOfTravelTypeWageTypeLookupDto {
+    items!: TravelTypeWageTypeLookupDto[] | undefined;
+
+    constructor(data?: IListResultDtoOfTravelTypeWageTypeLookupDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            if (Array.isArray(_data["items"])) {
+                this.items = [] as any;
+                for (let item of _data["items"])
+                    this.items!.push(TravelTypeWageTypeLookupDto.fromJS(item));
+            }
+        }
+    }
+
+    static fromJS(data: any): ListResultDtoOfTravelTypeWageTypeLookupDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new ListResultDtoOfTravelTypeWageTypeLookupDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        if (Array.isArray(this.items)) {
+            data["items"] = [];
+            for (let item of this.items)
+                data["items"].push(item ? item.toJSON() : undefined as any);
+        }
+        return data;
+    }
+}
+
+export interface IListResultDtoOfTravelTypeWageTypeLookupDto {
+    items: TravelTypeWageTypeLookupDto[] | undefined;
+}
+
 export class ListResultDtoOfUserSessionDto implements IListResultDtoOfUserSessionDto {
     items!: UserSessionDto[] | undefined;
 
@@ -309350,6 +310031,7 @@ export class MyTravelClaimDto implements IMyTravelClaimDto {
     travelId!: number | undefined;
     claimDate!: DateTime;
     claimAmount!: number;
+    feedback!: string | undefined;
     comments!: string | undefined;
 
     constructor(data?: IMyTravelClaimDto) {
@@ -309372,6 +310054,7 @@ export class MyTravelClaimDto implements IMyTravelClaimDto {
             this.travelId = _data["travelId"];
             this.claimDate = _data["claimDate"] ? DateTime.fromISO(_data["claimDate"].toString()) : undefined as any;
             this.claimAmount = _data["claimAmount"];
+            this.feedback = _data["feedback"];
             this.comments = _data["comments"];
         }
     }
@@ -309394,6 +310077,7 @@ export class MyTravelClaimDto implements IMyTravelClaimDto {
         data["travelId"] = this.travelId;
         data["claimDate"] = this.claimDate ? this.claimDate.toString() : undefined as any;
         data["claimAmount"] = this.claimAmount;
+        data["feedback"] = this.feedback;
         data["comments"] = this.comments;
         return data;
     }
@@ -309409,6 +310093,7 @@ export interface IMyTravelClaimDto {
     travelId: number | undefined;
     claimDate: DateTime;
     claimAmount: number;
+    feedback: string | undefined;
     comments: string | undefined;
 }
 
@@ -341994,6 +342679,54 @@ export interface IPagedResultDtoOfTrainingScheduleReportRowDto {
     totalCount: number;
 }
 
+export class PagedResultDtoOfTravelCancellationRequestDto implements IPagedResultDtoOfTravelCancellationRequestDto {
+    items!: TravelCancellationRequestDto[] | undefined;
+    totalCount!: number;
+
+    constructor(data?: IPagedResultDtoOfTravelCancellationRequestDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            if (Array.isArray(_data["items"])) {
+                this.items = [] as any;
+                for (let item of _data["items"])
+                    this.items!.push(TravelCancellationRequestDto.fromJS(item));
+            }
+            this.totalCount = _data["totalCount"];
+        }
+    }
+
+    static fromJS(data: any): PagedResultDtoOfTravelCancellationRequestDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new PagedResultDtoOfTravelCancellationRequestDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        if (Array.isArray(this.items)) {
+            data["items"] = [];
+            for (let item of this.items)
+                data["items"].push(item ? item.toJSON() : undefined as any);
+        }
+        data["totalCount"] = this.totalCount;
+        return data;
+    }
+}
+
+export interface IPagedResultDtoOfTravelCancellationRequestDto {
+    items: TravelCancellationRequestDto[] | undefined;
+    totalCount: number;
+}
+
 export class PagedResultDtoOfTravelDetailCostDto implements IPagedResultDtoOfTravelDetailCostDto {
     items!: TravelDetailCostDto[] | undefined;
     totalCount!: number;
@@ -357296,6 +358029,7 @@ export class RequestTravelClaimInput implements IRequestTravelClaimInput {
     travelId!: number | undefined;
     claimDate!: DateTime;
     claimAmount!: number;
+    feedback!: string | undefined;
     comments!: string | undefined;
 
     constructor(data?: IRequestTravelClaimInput) {
@@ -357312,6 +358046,7 @@ export class RequestTravelClaimInput implements IRequestTravelClaimInput {
             this.travelId = _data["travelId"];
             this.claimDate = _data["claimDate"] ? DateTime.fromISO(_data["claimDate"].toString()) : undefined as any;
             this.claimAmount = _data["claimAmount"];
+            this.feedback = _data["feedback"];
             this.comments = _data["comments"];
         }
     }
@@ -357328,6 +358063,7 @@ export class RequestTravelClaimInput implements IRequestTravelClaimInput {
         data["travelId"] = this.travelId;
         data["claimDate"] = this.claimDate ? this.claimDate.toString() : undefined as any;
         data["claimAmount"] = this.claimAmount;
+        data["feedback"] = this.feedback;
         data["comments"] = this.comments;
         return data;
     }
@@ -357337,6 +358073,7 @@ export interface IRequestTravelClaimInput {
     travelId: number | undefined;
     claimDate: DateTime;
     claimAmount: number;
+    feedback: string | undefined;
     comments: string | undefined;
 }
 
@@ -373024,6 +373761,102 @@ export interface ITravelApplicantLookupDto {
     fullNameAr: string | undefined;
 }
 
+export class TravelCancellationRequestDto implements ITravelCancellationRequestDto {
+    id!: number;
+    travelId!: number;
+    travelCode!: string | undefined;
+    employeeId!: number | undefined;
+    employeeCode!: string | undefined;
+    employeeFullNameEn!: string | undefined;
+    applicantFullNameEn!: string | undefined;
+    travelTypeNameEn!: string | undefined;
+    startDate!: DateTime | undefined;
+    endDate!: DateTime | undefined;
+    travelCancelReasonId!: number | undefined;
+    travelCancelReasonNameEn!: string | undefined;
+    requestComments!: string | undefined;
+    workflowStatus!: RequestStatus;
+    workflowRequestId!: number | undefined;
+    creationTime!: DateTime;
+
+    constructor(data?: ITravelCancellationRequestDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.id = _data["id"];
+            this.travelId = _data["travelId"];
+            this.travelCode = _data["travelCode"];
+            this.employeeId = _data["employeeId"];
+            this.employeeCode = _data["employeeCode"];
+            this.employeeFullNameEn = _data["employeeFullNameEn"];
+            this.applicantFullNameEn = _data["applicantFullNameEn"];
+            this.travelTypeNameEn = _data["travelTypeNameEn"];
+            this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
+            this.endDate = _data["endDate"] ? DateTime.fromISO(_data["endDate"].toString()) : undefined as any;
+            this.travelCancelReasonId = _data["travelCancelReasonId"];
+            this.travelCancelReasonNameEn = _data["travelCancelReasonNameEn"];
+            this.requestComments = _data["requestComments"];
+            this.workflowStatus = _data["workflowStatus"];
+            this.workflowRequestId = _data["workflowRequestId"];
+            this.creationTime = _data["creationTime"] ? DateTime.fromISO(_data["creationTime"].toString()) : undefined as any;
+        }
+    }
+
+    static fromJS(data: any): TravelCancellationRequestDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new TravelCancellationRequestDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["travelId"] = this.travelId;
+        data["travelCode"] = this.travelCode;
+        data["employeeId"] = this.employeeId;
+        data["employeeCode"] = this.employeeCode;
+        data["employeeFullNameEn"] = this.employeeFullNameEn;
+        data["applicantFullNameEn"] = this.applicantFullNameEn;
+        data["travelTypeNameEn"] = this.travelTypeNameEn;
+        data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
+        data["endDate"] = this.endDate ? this.endDate.toString() : undefined as any;
+        data["travelCancelReasonId"] = this.travelCancelReasonId;
+        data["travelCancelReasonNameEn"] = this.travelCancelReasonNameEn;
+        data["requestComments"] = this.requestComments;
+        data["workflowStatus"] = this.workflowStatus;
+        data["workflowRequestId"] = this.workflowRequestId;
+        data["creationTime"] = this.creationTime ? this.creationTime.toString() : undefined as any;
+        return data;
+    }
+}
+
+export interface ITravelCancellationRequestDto {
+    id: number;
+    travelId: number;
+    travelCode: string | undefined;
+    employeeId: number | undefined;
+    employeeCode: string | undefined;
+    employeeFullNameEn: string | undefined;
+    applicantFullNameEn: string | undefined;
+    travelTypeNameEn: string | undefined;
+    startDate: DateTime | undefined;
+    endDate: DateTime | undefined;
+    travelCancelReasonId: number | undefined;
+    travelCancelReasonNameEn: string | undefined;
+    requestComments: string | undefined;
+    workflowStatus: RequestStatus;
+    workflowRequestId: number | undefined;
+    creationTime: DateTime;
+}
+
 export class TravelDetailCostDto implements ITravelDetailCostDto {
     id!: number;
     travelDetailId!: number;
@@ -373102,6 +373935,8 @@ export class TravelDetailDto implements ITravelDetailDto {
     nightStay!: boolean;
     totalNights!: number;
     totalAmount!: number;
+    perDiemRate!: number;
+    perDiemAmount!: number;
     perDiemPayPercentage!: number;
     isVisaRequired!: boolean;
     visaComments!: string | undefined;
@@ -373139,6 +373974,8 @@ export class TravelDetailDto implements ITravelDetailDto {
             this.nightStay = _data["nightStay"];
             this.totalNights = _data["totalNights"];
             this.totalAmount = _data["totalAmount"];
+            this.perDiemRate = _data["perDiemRate"];
+            this.perDiemAmount = _data["perDiemAmount"];
             this.perDiemPayPercentage = _data["perDiemPayPercentage"];
             this.isVisaRequired = _data["isVisaRequired"];
             this.visaComments = _data["visaComments"];
@@ -373176,6 +374013,8 @@ export class TravelDetailDto implements ITravelDetailDto {
         data["nightStay"] = this.nightStay;
         data["totalNights"] = this.totalNights;
         data["totalAmount"] = this.totalAmount;
+        data["perDiemRate"] = this.perDiemRate;
+        data["perDiemAmount"] = this.perDiemAmount;
         data["perDiemPayPercentage"] = this.perDiemPayPercentage;
         data["isVisaRequired"] = this.isVisaRequired;
         data["visaComments"] = this.visaComments;
@@ -373206,6 +374045,8 @@ export interface ITravelDetailDto {
     nightStay: boolean;
     totalNights: number;
     totalAmount: number;
+    perDiemRate: number;
+    perDiemAmount: number;
     perDiemPayPercentage: number;
     isVisaRequired: boolean;
     visaComments: string | undefined;
@@ -373328,6 +374169,7 @@ export class TravelFeedbackDto implements ITravelFeedbackDto {
     travelCode!: string | undefined;
     claimDate!: DateTime;
     claimAmount!: number;
+    feedback!: string | undefined;
     comments!: string | undefined;
 
     constructor(data?: ITravelFeedbackDto) {
@@ -373352,6 +374194,7 @@ export class TravelFeedbackDto implements ITravelFeedbackDto {
             this.travelCode = _data["travelCode"];
             this.claimDate = _data["claimDate"] ? DateTime.fromISO(_data["claimDate"].toString()) : undefined as any;
             this.claimAmount = _data["claimAmount"];
+            this.feedback = _data["feedback"];
             this.comments = _data["comments"];
         }
     }
@@ -373376,6 +374219,7 @@ export class TravelFeedbackDto implements ITravelFeedbackDto {
         data["travelCode"] = this.travelCode;
         data["claimDate"] = this.claimDate ? this.claimDate.toString() : undefined as any;
         data["claimAmount"] = this.claimAmount;
+        data["feedback"] = this.feedback;
         data["comments"] = this.comments;
         return data;
     }
@@ -373393,7 +374237,72 @@ export interface ITravelFeedbackDto {
     travelCode: string | undefined;
     claimDate: DateTime;
     claimAmount: number;
+    feedback: string | undefined;
     comments: string | undefined;
+}
+
+export class TravelForCancellationLookupDto implements ITravelForCancellationLookupDto {
+    id!: number;
+    code!: string | undefined;
+    employeeCode!: string | undefined;
+    employeeFullNameEn!: string | undefined;
+    applicantFullNameEn!: string | undefined;
+    travelTypeNameEn!: string | undefined;
+    startDate!: DateTime;
+    endDate!: DateTime;
+
+    constructor(data?: ITravelForCancellationLookupDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.id = _data["id"];
+            this.code = _data["code"];
+            this.employeeCode = _data["employeeCode"];
+            this.employeeFullNameEn = _data["employeeFullNameEn"];
+            this.applicantFullNameEn = _data["applicantFullNameEn"];
+            this.travelTypeNameEn = _data["travelTypeNameEn"];
+            this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
+            this.endDate = _data["endDate"] ? DateTime.fromISO(_data["endDate"].toString()) : undefined as any;
+        }
+    }
+
+    static fromJS(data: any): TravelForCancellationLookupDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new TravelForCancellationLookupDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["code"] = this.code;
+        data["employeeCode"] = this.employeeCode;
+        data["employeeFullNameEn"] = this.employeeFullNameEn;
+        data["applicantFullNameEn"] = this.applicantFullNameEn;
+        data["travelTypeNameEn"] = this.travelTypeNameEn;
+        data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
+        data["endDate"] = this.endDate ? this.endDate.toString() : undefined as any;
+        return data;
+    }
+}
+
+export interface ITravelForCancellationLookupDto {
+    id: number;
+    code: string | undefined;
+    employeeCode: string | undefined;
+    employeeFullNameEn: string | undefined;
+    applicantFullNameEn: string | undefined;
+    travelTypeNameEn: string | undefined;
+    startDate: DateTime;
+    endDate: DateTime;
 }
 
 export class TravelPerDiemDto implements ITravelPerDiemDto {
@@ -373572,6 +374481,54 @@ export class TravelTypeLookupDto implements ITravelTypeLookupDto {
 }
 
 export interface ITravelTypeLookupDto {
+    id: number;
+    code: string | undefined;
+    nameEn: string | undefined;
+    nameAr: string | undefined;
+}
+
+export class TravelTypeWageTypeLookupDto implements ITravelTypeWageTypeLookupDto {
+    id!: number;
+    code!: string | undefined;
+    nameEn!: string | undefined;
+    nameAr!: string | undefined;
+
+    constructor(data?: ITravelTypeWageTypeLookupDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.id = _data["id"];
+            this.code = _data["code"];
+            this.nameEn = _data["nameEn"];
+            this.nameAr = _data["nameAr"];
+        }
+    }
+
+    static fromJS(data: any): TravelTypeWageTypeLookupDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new TravelTypeWageTypeLookupDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["code"] = this.code;
+        data["nameEn"] = this.nameEn;
+        data["nameAr"] = this.nameAr;
+        return data;
+    }
+}
+
+export interface ITravelTypeWageTypeLookupDto {
     id: number;
     code: string | undefined;
     nameEn: string | undefined;

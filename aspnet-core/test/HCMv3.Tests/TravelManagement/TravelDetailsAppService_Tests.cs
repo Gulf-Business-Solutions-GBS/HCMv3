@@ -18,14 +18,17 @@ public class TravelDetailsAppService_Tests : TravelManagementAppServiceTestBase
         return CreateService(() => new TravelDetailsAppService(
             FakeRepository.For<TravelDetail>(Context),
             FakeRepository.For<TravelDetailCost>(Context),
-            FakeRepository.For<TravelPerDiem>(Context),
             FakeRepository.For<Travel>(Context),
-            TravelCostRollupTestFactory.Create(Context)));
+            TravelCostRollupTestFactory.Create(Context),
+            TravelPerDiemTestFactory.Create(Context)));
     }
+
+    private int _employeeId;
 
     private (int travelId, int departureId, int arrivalId) CreateTravelWithDestinations()
     {
         var employeeId = CreateEmployee();
+        _employeeId = employeeId;
         var travelTypeId = CreateTravelType();
         var travelId = CreateTravel(employeeId, travelTypeId);
         var departureId = CreateTravelDestination("Riyadh");
@@ -112,6 +115,7 @@ public class TravelDetailsAppService_Tests : TravelManagementAppServiceTestBase
         var (travelId, departureId, arrivalId) = CreateTravelWithDestinations();
         var groupId = CreateEmployeeGroup();
         var subGroupId = CreateEmployeeSubGroup(groupId);
+        AssignEmployeeGroup(_employeeId, groupId, subGroupId);
 
         Context.TravelPerDiems.Add(new TravelPerDiem
         {
@@ -139,9 +143,7 @@ public class TravelDetailsAppService_Tests : TravelManagementAppServiceTestBase
 
         var output = await service.CalculateExpectedPerDiemAsync(new CalculateExpectedPerDiemInput
         {
-            TravelDetailId = detail.Id,
-            EmployeeGroupId = groupId,
-            EmployeeSubGroupId = subGroupId
+            TravelDetailId = detail.Id
         });
 
         output.PerDiemRate.ShouldBe(100);
@@ -170,6 +172,7 @@ public class TravelDetailsAppService_Tests : TravelManagementAppServiceTestBase
 
         var forEdit = await service.GetTravelDetailForEdit(new Abp.Application.Services.Dto.EntityDto(item.Id));
         forEdit.TravelDetail.PerDiemPayPercentage.ShouldBe(100);
+        forEdit.TravelDetail.TotalAmount.ShouldBe(item.TotalAmount);
     }
 
     [Fact]
@@ -178,6 +181,7 @@ public class TravelDetailsAppService_Tests : TravelManagementAppServiceTestBase
         var (travelId, departureId, arrivalId) = CreateTravelWithDestinations();
         var groupId = CreateEmployeeGroup();
         var subGroupId = CreateEmployeeSubGroup(groupId);
+        AssignEmployeeGroup(_employeeId, groupId, subGroupId);
 
         Context.TravelPerDiems.Add(new TravelPerDiem
         {
@@ -206,9 +210,7 @@ public class TravelDetailsAppService_Tests : TravelManagementAppServiceTestBase
 
         var output = await service.CalculateExpectedPerDiemAsync(new CalculateExpectedPerDiemInput
         {
-            TravelDetailId = detail.Id,
-            EmployeeGroupId = groupId,
-            EmployeeSubGroupId = subGroupId
+            TravelDetailId = detail.Id
         });
 
         // Legacy PerDiemAmount (nights x rate) ignores the percentage; legacy payroll paid
@@ -298,9 +300,7 @@ public class TravelDetailsAppService_Tests : TravelManagementAppServiceTestBase
 
         var output = await service.CalculateExpectedPerDiemAsync(new CalculateExpectedPerDiemInput
         {
-            TravelDetailId = detail.Id,
-            EmployeeGroupId = groupId,
-            EmployeeSubGroupId = subGroupId
+            TravelDetailId = detail.Id
         });
 
         output.PerDiemRate.ShouldBe(0);

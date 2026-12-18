@@ -48,7 +48,7 @@
                                     required>
                                     <option [ngValue]="undefined"></option>
                                     @for (item of wageTypes(); track item.id) {
-                                        <option [ngValue]="item.id">{{ item.nameEn }}</option>
+                                        <option [ngValue]="item.id">{{ item.code }} - {{ item.nameEn }}</option>
                                     }
                                 </select>
                                 <validation-messages [formCtrl]="wageTypeIdInput" />
@@ -66,6 +66,7 @@
                                     maxlength="256"
                                     [ngModel]="record().nameEn"
                                     (ngModelChange)="updateField('nameEn', $event)"
+                                    (blur)="onNameEnLeft()"
                                     required />
                                 <validation-messages [formCtrl]="nameEnInput" />
                             </div>

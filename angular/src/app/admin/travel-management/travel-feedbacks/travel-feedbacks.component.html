@@ -29,7 +29,7 @@
                             [lazy]="true"
                             [scrollable]="true"
                             scrollDirection="horizontal"
-                            [tableStyle]="{ 'min-width': '90rem' }"
+                            [tableStyle]="{ 'min-width': '110rem' }"
                             [resizableColumns]="primengTableHelper.resizableColumns">
                             <ng-template #header>
                                 <tr>
@@ -58,6 +58,9 @@
                                     <th style="min-width: 130px" pSortableColumn="claimAmount">
                                         {{ 'ClaimAmount' | localize }}
                                         <p-sortIcon field="claimAmount" />
+                                    </th>
+                                    <th style="min-width: 260px">
+                                        {{ 'TravelFeedbackText' | localize }}
                                     </th>
                                     <th style="min-width: 220px">
                                         {{ 'Comments' | localize }}
@@ -95,6 +98,9 @@
                                     <td style="min-width: 130px">{{ record.travelCode }}</td>
                                     <td style="min-width: 130px">{{ record.claimDate | luxonFormat:'yyyy-MM-dd' }}</td>
                                     <td style="min-width: 130px">{{ record.claimAmount }}</td>
+                                    <td style="min-width: 260px">
+                                        <span pTooltip="{{ record.feedback }}" class="hide-overflown">{{ record.feedback }}</span>
+                                    </td>
                                     <td style="min-width: 220px">
                                         <span pTooltip="{{ record.comments }}" class="hide-overflown">{{ record.comments }}</span>
                                     </td>

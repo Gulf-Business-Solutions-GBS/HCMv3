@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Dynamic.Core;
@@ -53,17 +54,45 @@ public class TravelsAppService : HCMv3AppServiceBase, ITravelsAppService
     private readonly IAdminTransactionSubmitter _transactionSubmitter;
     private readonly ITravelCostRollupService _costRollupService;
     private readonly IRepository<Applicant> _applicantRepository;
+    private readonly IRepository<TravelDetail> _travelDetailRepository;
+    private readonly IRepository<TravelDetailCost> _travelDetailCostRepository;
+    private readonly ITravelPerDiemService _perDiemService;
 
     public TravelsAppService(
         IRepository<Travel> repository,
         IAdminTransactionSubmitter transactionSubmitter,
         ITravelCostRollupService costRollupService,
-        IRepository<Applicant> applicantRepository)
+        IRepository<Applicant> applicantRepository,
+        IRepository<TravelDetail> travelDetailRepository,
+        IRepository<TravelDetailCost> travelDetailCostRepository,
+        ITravelPerDiemService perDiemService)
     {
         _repository = repository;
         _transactionSubmitter = transactionSubmitter;
         _costRollupService = costRollupService;
         _applicantRepository = applicantRepository;
+        _travelDetailRepository = travelDetailRepository;
+        _travelDetailCostRepository = travelDetailCostRepository;
+        _perDiemService = perDiemService;
+    }
+
+    /// <inheritdoc/>
+    [HttpPost]
+    public async Task<CalculateExpectedPerDiemOutput> CalculatePerDiem(CalculateTravelPerDiemInput input)
+    {
+        var employeeId = TravelParty.Normalize(input.EmployeeId);
+
+        var rate = await _perDiemService.GetRateAsync(
+            employeeId, input.DepartureId, input.ArrivalId, input.DepartureDate);
+        var amount = TravelPerDiemFormula.PerDiemAmount(employeeId.HasValue, input.TotalNights, rate);
+
+        return new CalculateExpectedPerDiemOutput
+        {
+            PerDiemRate = rate,
+            PerDiemAmount = amount,
+            PerDiemPayPercentage = input.PerDiemPayPercentage,
+            PerDiemPayAmount = TravelPerDiemFormula.PerDiemPayAmount(amount, input.PerDiemPayPercentage)
+        };
     }
 
     /// <summary>
@@ -121,9 +150,12 @@ public class TravelsAppService : HCMv3AppServiceBase, ITravelsAppService
         {
             var entity = await _repository.GetAsync(input.Id);
 
+            var travel = ToCreateOrEditDto(entity);
+            travel.TravelDetails = await GetDetailsForEditAsync(entity);
+
             return new GetTravelForEditOutput
             {
-                Travel = ToCreateOrEditDto(entity),
+                Travel = travel,
                 TotalTravelCost = entity.TotalTravelCost
             };
         }
@@ -150,6 +182,15 @@ public class TravelsAppService : HCMv3AppServiceBase, ITravelsAppService
         // Legs travel with the header so they exist by the time the handler validates the submission -- EF
         // inserts the graph, and the submitter saves before it submits. Same shape as the manpower plan.
         entity.TravelDetails = BuildDetails(input, entity.TenantId);
+        foreach (var leg in entity.TravelDetails)
+        {
+            ValidateLeg(leg);
+        }
+
+        // Legacy TravelDetail.SavePerDiemAmount (TravelDetail.cs lines 280-320): a new leg gets a "PerDiem
+        // Expense" cost line of TotalNights x rate.
+        await _perDiemService.AddPerDiemCostLinesAsync(entity.EmployeeId, entity.TravelDetails, entity.TenantId);
+
         // Legacy Travel.UpdateTotalAmount (Travel.cs lines 194-211) and TravelDetailCost.UpdateTotalAmount
         // (TravelDetailCost.cs lines 117-118): leg = rounded sum of its costs, trip = rounded sum of its legs.
         await _costRollupService.ApplyToNewTravelAsync(entity);
@@ -197,6 +238,8 @@ public class TravelsAppService : HCMv3AppServiceBase, ITravelsAppService
 
             await _repository.UpdateAsync(entity);
 
+            await SyncDetailsAsync(entity, input);
+
             // Legacy Travel.OnSaving (Travel.cs lines 153-156): every save of the header re-sums its legs.
             await _costRollupService.RecalculateTravelTotalAsync(entity.Id);
         }
@@ -207,7 +250,217 @@ public class TravelsAppService : HCMv3AppServiceBase, ITravelsAppService
     {
         using (CurrentUnitOfWork.DisableFilter(HCMv3DataFilters.ApprovedOnly))
         {
+            // The legs and cost lines are part of the trip (legacy: aggregated collections), so they go with it.
+            var legIds = await _travelDetailRepository.GetAll()
+                .Where(d => d.TravelId == input.Id)
+                .Select(d => d.Id)
+                .ToListAsync();
+
+            var costIds = await _travelDetailCostRepository.GetAll()
+                .Where(c => legIds.Contains(c.TravelDetailId))
+                .Select(c => c.Id)
+                .ToListAsync();
+
+            foreach (var costId in costIds)
+            {
+                await _travelDetailCostRepository.DeleteAsync(costId);
+            }
+
+            foreach (var legId in legIds)
+            {
+                await _travelDetailRepository.DeleteAsync(legId);
+            }
+
             await _repository.DeleteAsync(input.Id);
+        }
+    }
+
+    /// <summary>
+    /// The trip's legs and cost lines for the form, each leg with its calculated per-diem rate and amount.
+    /// </summary>
+    private async Task<List<CreateOrEditTravelDetailDto>> GetDetailsForEditAsync(Travel travel)
+    {
+        var legs = await _travelDetailRepository.GetAll()
+            .Where(d => d.TravelId == travel.Id)
+            .OrderBy(d => d.DepartureDate)
+            .ThenBy(d => d.Id)
+            .ToListAsync();
+
+        var legIds = legs.Select(l => l.Id).ToList();
+
+        var costs = await _travelDetailCostRepository.GetAll()
+            .Where(c => legIds.Contains(c.TravelDetailId))
+            .OrderBy(c => c.Id)
+            .ToListAsync();
+
+        var result = new List<CreateOrEditTravelDetailDto>();
+        foreach (var leg in legs)
+        {
+            var rate = await _perDiemService.GetRateAsync(
+                travel.EmployeeId, leg.DepartureId, leg.ArrivalId, leg.DepartureDate);
+
+            result.Add(new CreateOrEditTravelDetailDto
+            {
+                Id = leg.Id,
+                TravelId = leg.TravelId,
+                DepartureId = leg.DepartureId,
+                ArrivalId = leg.ArrivalId,
+                DepartureDate = leg.DepartureDate,
+                DepartureTime = leg.DepartureTime,
+                ArrivalDate = leg.ArrivalDate,
+                ArrivalTime = leg.ArrivalTime,
+                HotelId = leg.HotelId,
+                TravelAirlineId = leg.TravelAirlineId,
+                NightStay = leg.NightStay,
+                TotalNights = leg.TotalNights,
+                PerDiemPayPercentage = leg.PerDiemPayPercentage,
+                IsVisaRequired = leg.IsVisaRequired,
+                VisaComments = leg.VisaComments,
+                IsHotelRequired = leg.IsHotelRequired,
+                HotelComments = leg.HotelComments,
+                AnyOtherExpense = leg.AnyOtherExpense,
+                OtherComments = leg.OtherComments,
+                Comments = leg.Comments,
+                PerDiemRate = rate,
+                PerDiemAmount = TravelPerDiemFormula.PerDiemAmount(travel.EmployeeId.HasValue, leg.TotalNights, rate),
+                TotalAmount = leg.TotalAmount,
+                TravelDetailCosts = costs
+                    .Where(c => c.TravelDetailId == leg.Id)
+                    .Select(c => new CreateOrEditTravelDetailCostDto
+                    {
+                        Id = c.Id,
+                        TravelDetailId = c.TravelDetailId,
+                        ExpenseTypeId = c.ExpenseTypeId,
+                        CurrencyId = c.CurrencyId,
+                        Amount = c.Amount,
+                        Comments = c.Comments
+                    })
+                    .ToList()
+            });
+        }
+
+        return result;
+    }
+
+    /// <summary>
+    /// Saves the legs and cost lines posted with an existing trip, as the legacy Travel form did: the posted
+    /// list is the complete set. Ids are checked against the trip, so a posted id cannot reach another trip's
+    /// leg or another leg's cost line. Totals are then recalculated from what is stored.
+    /// </summary>
+    private async Task SyncDetailsAsync(Travel travel, CreateOrEditTravelDto input)
+    {
+        if (input.TravelDetails == null)
+        {
+            return;
+        }
+
+        var storedLegs = await _travelDetailRepository.GetAll()
+            .Where(d => d.TravelId == travel.Id)
+            .ToListAsync();
+        var storedLegIds = storedLegs.Select(l => l.Id).ToList();
+
+        var storedCosts = await _travelDetailCostRepository.GetAll()
+            .Where(c => storedLegIds.Contains(c.TravelDetailId))
+            .ToListAsync();
+
+        var postedLegIds = input.TravelDetails.Where(l => l.Id.HasValue).Select(l => l.Id.Value).ToList();
+        if (postedLegIds.Any(id => !storedLegIds.Contains(id)))
+        {
+            throw new UserFriendlyException(L("TravelDetailDoesNotBelongToThisTravel"));
+        }
+
+        foreach (var removedLeg in storedLegs.Where(l => !postedLegIds.Contains(l.Id)))
+        {
+            foreach (var cost in storedCosts.Where(c => c.TravelDetailId == removedLeg.Id))
+            {
+                await _travelDetailCostRepository.DeleteAsync(cost.Id);
+            }
+
+            await _travelDetailRepository.DeleteAsync(removedLeg.Id);
+        }
+
+        var keptLegs = new List<TravelDetail>();
+        foreach (var legInput in input.TravelDetails)
+        {
+            if (!legInput.Id.HasValue)
+            {
+                var newLeg = ApplyLeg(legInput, new TravelDetail { TenantId = travel.TenantId, TravelId = travel.Id });
+                ValidateLeg(newLeg);
+
+                newLeg.TravelDetailCosts = (legInput.TravelDetailCosts ?? new List<CreateOrEditTravelDetailCostDto>())
+                    .Select(c => ApplyCost(c, new TravelDetailCost { TenantId = travel.TenantId }))
+                    .ToList();
+
+                // Legacy TravelDetail.SavePerDiemAmount: only a NEW leg gets the "PerDiem Expense" line, and
+                // it is not touched again afterwards.
+                await _perDiemService.AddPerDiemCostLinesAsync(travel.EmployeeId, new[] { newLeg }, travel.TenantId);
+
+                await _travelDetailRepository.InsertAsync(newLeg);
+                keptLegs.Add(newLeg);
+                continue;
+            }
+
+            var leg = ApplyLeg(legInput, storedLegs.First(l => l.Id == legInput.Id.Value));
+            ValidateLeg(leg);
+            await _travelDetailRepository.UpdateAsync(leg);
+            keptLegs.Add(leg);
+
+            if (legInput.TravelDetailCosts == null)
+            {
+                continue;
+            }
+
+            var legCosts = storedCosts.Where(c => c.TravelDetailId == leg.Id).ToList();
+            var postedCostIds = legInput.TravelDetailCosts.Where(c => c.Id.HasValue).Select(c => c.Id.Value).ToList();
+            if (postedCostIds.Any(id => legCosts.All(c => c.Id != id)))
+            {
+                throw new UserFriendlyException(L("TravelDetailCostDoesNotBelongToThisTravelDetail"));
+            }
+
+            foreach (var removedCost in legCosts.Where(c => !postedCostIds.Contains(c.Id)))
+            {
+                await _travelDetailCostRepository.DeleteAsync(removedCost.Id);
+            }
+
+            foreach (var costInput in legInput.TravelDetailCosts)
+            {
+                if (costInput.Id.HasValue)
+                {
+                    var cost = ApplyCost(costInput, legCosts.First(c => c.Id == costInput.Id.Value));
+                    await _travelDetailCostRepository.UpdateAsync(cost);
+                }
+                else
+                {
+                    var cost = ApplyCost(costInput, new TravelDetailCost { TenantId = travel.TenantId });
+                    cost.TravelDetailId = leg.Id;
+                    await _travelDetailCostRepository.InsertAsync(cost);
+                }
+            }
+        }
+
+        await CurrentUnitOfWork.SaveChangesAsync();
+
+        // Legacy TravelDetailCost.UpdateTotalAmount: leg = rounded sum of its cost lines.
+        foreach (var leg in keptLegs)
+        {
+            await _costRollupService.RecalculateTravelDetailTotalAsync(leg.Id);
+        }
+    }
+
+    /// <summary>
+    /// Legacy <c>TravelDetail.PerformValidation</c>: arrival not before departure, and "Per Diem Pay (%)
+    /// should between 0 and 100".
+    /// </summary>
+    private void ValidateLeg(TravelDetail leg)
+    {
+        if (leg.ArrivalDate.Date < leg.DepartureDate.Date)
+        {
+            throw new UserFriendlyException(L("ArrivalDateCannotBeEarlierThanDepartureDate"));
+        }
+
+        if (leg.PerDiemPayPercentage < 0 || leg.PerDiemPayPercentage > 100)
+        {
+            throw new UserFriendlyException(L("PerDiemPayPercentageMustBeBetween0And100"));
         }
     }
 
@@ -275,9 +528,9 @@ public class TravelsAppService : HCMv3AppServiceBase, ITravelsAppService
     }
 
     /// <summary>
-    /// The legs and their cost lines, built on create only. TravelId and TravelDetailId are left unset on
-    /// purpose -- EF fills them in from the graph, and a client-supplied parent id here would be a way to
-    /// attach a leg to somebody else's trip.
+    /// The legs and their cost lines for a new trip. TravelId and TravelDetailId are left unset on purpose --
+    /// EF fills them in from the graph, and a client-supplied parent id here would be a way to attach a leg
+    /// to somebody else's trip.
     /// </summary>
     private static List<TravelDetail> BuildDetails(CreateOrEditTravelDto input, int tenantId)
     {
@@ -286,43 +539,53 @@ public class TravelsAppService : HCMv3AppServiceBase, ITravelsAppService
             return new List<TravelDetail>();
         }
 
-        return input.TravelDetails.Select(leg =>
+        return input.TravelDetails.Select(legInput =>
         {
-            var costs = (leg.TravelDetailCosts ?? new List<CreateOrEditTravelDetailCostDto>())
-                .Select(cost => new TravelDetailCost
-                {
-                    TenantId = tenantId,
-                    ExpenseTypeId = cost.ExpenseTypeId,
-                    CurrencyId = cost.CurrencyId,
-                    Amount = cost.Amount,
-                    Comments = cost.Comments
-                }).ToList();
+            var leg = ApplyLeg(legInput, new TravelDetail { TenantId = tenantId });
 
-            return new TravelDetail
-            {
-                TenantId = tenantId,
-                DepartureId = leg.DepartureId,
-                ArrivalId = leg.ArrivalId,
-                DepartureDate = leg.DepartureDate,
-                DepartureTime = leg.DepartureTime,
-                ArrivalDate = leg.ArrivalDate,
-                ArrivalTime = leg.ArrivalTime,
-                HotelId = leg.HotelId,
-                TravelAirlineId = leg.TravelAirlineId,
-                NightStay = leg.NightStay,
-                TotalNights = leg.TotalNights,
-                PerDiemPayPercentage = leg.PerDiemPayPercentage,
-                IsVisaRequired = leg.IsVisaRequired,
-                VisaComments = leg.VisaComments,
-                IsHotelRequired = leg.IsHotelRequired,
-                HotelComments = leg.HotelComments,
-                AnyOtherExpense = leg.AnyOtherExpense,
-                OtherComments = leg.OtherComments,
-                Comments = leg.Comments,
-                // Set by ITravelCostRollupService.ApplyToNewTravelAsync once the graph is built.
-                TravelDetailCosts = costs
-            };
+            // Totalled by ITravelCostRollupService.ApplyToNewTravelAsync once the graph is built.
+            leg.TravelDetailCosts = (legInput.TravelDetailCosts ?? new List<CreateOrEditTravelDetailCostDto>())
+                .Select(cost => ApplyCost(cost, new TravelDetailCost { TenantId = tenantId }))
+                .ToList();
+
+            return leg;
         }).ToList();
+    }
+
+    /// <summary>The posted leg onto the entity. The parent id and the stored total are never taken from the client.</summary>
+    private static TravelDetail ApplyLeg(CreateOrEditTravelDetailDto input, TravelDetail leg)
+    {
+        leg.DepartureId = input.DepartureId;
+        leg.ArrivalId = input.ArrivalId;
+        leg.DepartureDate = input.DepartureDate;
+        leg.DepartureTime = input.DepartureTime;
+        leg.ArrivalDate = input.ArrivalDate;
+        leg.ArrivalTime = input.ArrivalTime;
+        leg.HotelId = input.HotelId;
+        leg.TravelAirlineId = input.TravelAirlineId;
+        leg.NightStay = input.NightStay;
+        leg.TotalNights = input.TotalNights;
+        leg.PerDiemPayPercentage = input.PerDiemPayPercentage;
+        leg.IsVisaRequired = input.IsVisaRequired;
+        leg.VisaComments = input.VisaComments;
+        leg.IsHotelRequired = input.IsHotelRequired;
+        leg.HotelComments = input.HotelComments;
+        leg.AnyOtherExpense = input.AnyOtherExpense;
+        leg.OtherComments = input.OtherComments;
+        leg.Comments = input.Comments;
+
+        return leg;
+    }
+
+    /// <summary>The posted cost line onto the entity. The parent id is never taken from the client.</summary>
+    private static TravelDetailCost ApplyCost(CreateOrEditTravelDetailCostDto input, TravelDetailCost cost)
+    {
+        cost.ExpenseTypeId = input.ExpenseTypeId;
+        cost.CurrencyId = input.CurrencyId;
+        cost.Amount = input.Amount;
+        cost.Comments = input.Comments;
+
+        return cost;
     }
 
     private static TravelDto ToDto(Travel entity)

@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, viewChild, signal } from '@angular/core';
-import { NgClass } from '@angular/common';
+import { DecimalPipe, NgClass } from '@angular/common';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
@@ -29,6 +29,7 @@ import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
         BusyIfDirective,
         FormsModule,
         NgClass,
+        DecimalPipe,
         TableModule,
         PaginatorModule,
         TieredMenu,

@@ -24,6 +24,9 @@ public class CreateOrEditTravelFeedbackDto
 
     public double ClaimAmount { get; set; }
 
+    /// <summary>The post-travel report text (legacy "Travel Feedback"). See <c>TravelFeedback.Feedback</c>.</summary>
+    public string Feedback { get; set; }
+
     [StringLength(500)]
     public string Comments { get; set; }
 

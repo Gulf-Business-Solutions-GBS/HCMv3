@@ -211,6 +211,10 @@ public class EssLookupAppService : HCMv3AppServiceBase, IEssLookupAppService
         },
         DocumentTypeEssRules.CanBeRequestedAsLetter);
 
+    /// <remarks>
+    /// Legacy ESS <c>TravelController</c> lines 264-267: the per-diem expense type is added by the system to
+    /// every leg, so the employee is not offered it.
+    /// </remarks>
     public Task<List<SimpleLookupDto>> GetExpenseTypes() =>
         ListAsync(_expenseTypeRepository, e => new SimpleLookupDto
         {
@@ -218,7 +222,8 @@ public class EssLookupAppService : HCMv3AppServiceBase, IEssLookupAppService
             Code = e.Code,
             NameEn = e.NameEn,
             NameAr = e.NameAr
-        });
+        },
+        e => !e.NameEn.Contains("PerDiem"));
 
     public Task<List<SimpleLookupDto>> GetHRServiceTypes() =>
         ListAsync(_hrServiceTypeRepository, e => new SimpleLookupDto

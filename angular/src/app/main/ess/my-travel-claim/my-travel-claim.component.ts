@@ -57,7 +57,7 @@ export class MyTravelClaimComponent extends MyRequestComponentBase<MyTravelClaim
         { key: 'status', label: 'Status', text: (row) => this.statusLabel(row), filter: 'select' },
     ]);
 
-    form = { claimDate: '', claimAmount: null as number | null, comments: '' };
+    form = { claimDate: '', claimAmount: null as number | null, comments: '', feedback: '' };
 
     ngOnInit(): void {
         this.reload();
@@ -73,7 +73,7 @@ export class MyTravelClaimComponent extends MyRequestComponentBase<MyTravelClaim
     }
 
     protected resetForm(): void {
-        this.form = { claimDate: '', claimAmount: null, comments: '' };
+        this.form = { claimDate: '', claimAmount: null, comments: '', feedback: '' };
     }
 
     submit(): void {
@@ -90,6 +90,7 @@ export class MyTravelClaimComponent extends MyRequestComponentBase<MyTravelClaim
         input.claimDate = DateTime.fromISO(this.form.claimDate);
         input.claimAmount = this.form.claimAmount;
         input.comments = this.form.comments;
+        input.feedback = this.form.feedback;
 
         this.saving.set(true);
 

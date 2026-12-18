@@ -10,17 +10,15 @@ namespace HCMv3.TravelManagement;
 /// Aggregated child of <see cref="Travel"/> (ported from legacy XAF
 /// <c>HCM10.Module.BusinessObjects.TravelManagement.TravelDetail</c>), linked back via <see cref="TravelId"/>.
 ///
-/// DELIBERATE SIMPLIFICATIONS:
+/// HOW THE LEGACY CALCULATED MEMBERS ARE PORTED:
 /// <list type="bullet">
 /// <item><description>The legacy non-persistent <c>PerDiemRate</c>/<c>PerDiemAmount</c> properties (a live
 /// cross-entity lookup: Employee -&gt; OrgAssignment -&gt; EmployeeGroup/SubGroup as of DepartureDate, then a
-/// <see cref="TravelPerDiem"/> query) are dropped as stored/computed entity properties. Instead,
-/// <c>TravelDetailsAppService.CalculateExpectedPerDiemAsync</c> exposes the same lookup as an on-demand
-/// app-service method (mirroring <c>ProjectManagement.EmployeeProjectDetailsAppService.CalculateWorkDaysAsync</c>).</description></item>
+/// <see cref="TravelPerDiem"/> query) are not stored, as in legacy. <see cref="ITravelPerDiemService"/>
+/// calculates them and the app services return them with every leg.</description></item>
 /// <item><description>The legacy <c>SavePerDiemAmount()</c> side effect (auto-creating a "PerDiem Expense"
-/// <see cref="ExpenseType"/> and a child <see cref="TravelDetailCost"/> row on first save) is NOT ported --
-/// that implicit side effect is out of scope; costs must be added explicitly via
-/// <c>TravelDetailCostsAppService</c>.</description></item>
+/// <see cref="ExpenseType"/> and a child <see cref="TravelDetailCost"/> row on the first save of a leg) is
+/// done by <see cref="ITravelPerDiemService"/> wherever a leg is created.</description></item>
 /// <item><description><see cref="TotalAmount"/> (legacy rollup of child <see cref="TravelDetailCost.Amount"/>
 /// rows) is stored, NOT client-editable, and recalculated by <see cref="ITravelCostRollupService"/> when a
 /// cost line is saved or deleted.</description></item>

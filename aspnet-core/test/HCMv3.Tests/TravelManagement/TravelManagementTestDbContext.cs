@@ -28,15 +28,31 @@ public class TravelManagementTestDbContext : DbContext
     public DbSet<TravelDetail> TravelDetails { get; set; }
     public DbSet<TravelDetailCost> TravelDetailCosts { get; set; }
     public DbSet<TravelFeedback> TravelFeedbacks { get; set; }
+    public DbSet<TravelCancellationRequest> TravelCancellationRequests { get; set; }
 
     public DbSet<HCMv3.PayrollManagement.WageType> WageTypes { get; set; }
     public DbSet<HCMv3.PayrollManagement.EmployeeGroup> EmployeeGroups { get; set; }
+    public DbSet<HCMv3.PayrollManagement.AbsenceType> AbsenceTypes { get; set; }
+    public DbSet<HCMv3.PayrollManagement.TicketType> TicketTypes { get; set; }
+    public DbSet<HCMv3.GeneralMasterInfo.OvertimeType> OvertimeTypes { get; set; }
+    public DbSet<HCMv3.GeneralMasterInfo.LoanType> LoanTypes { get; set; }
     public DbSet<HCMv3.PayrollManagement.EmployeeSubGroup> EmployeeSubGroups { get; set; }
 
     public DbSet<HCMv3.PersonnelAdministration.Employee> Employees { get; set; }
+    public DbSet<HCMv3.PersonnelAdministration.EmployeeOrgAssignment> EmployeeOrgAssignments { get; set; }
     public DbSet<HCMv3.GeneralMasterInfo.Nationality> Nationalities { get; set; }
 
     public TravelManagementTestDbContext(DbContextOptions<TravelManagementTestDbContext> options) : base(options)
     {
+    }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        // The fake repositories hard-delete, where the real ones soft-delete. With the navigation mapped, a
+        // cancelled (deleted) trip would cascade onto the cancellation request that removed it; the real
+        // context maps this relationship as Restrict and the trip row survives as a soft-deleted one.
+        modelBuilder.Entity<TravelCancellationRequest>().Ignore(e => e.Travel);
     }
 }

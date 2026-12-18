@@ -16,11 +16,9 @@ public interface ITravelDetailsAppService : IApplicationService
     Task Delete(EntityDto input);
 
     /// <summary>
-    /// Computes the on-demand expected per-diem rate/amount for a persisted <see cref="TravelDetail"/> by
-    /// querying <see cref="TravelPerDiem"/> for the given EmployeeGroup/EmployeeSubGroup (caller-supplied --
-    /// see <see cref="Dto.CalculateExpectedPerDiemInput"/> remarks for why this can't be auto-derived from
-    /// OrgAssignment in this codebase) -- see the implementation's XML doc for details/simplifications made
-    /// vs. the legacy XAF non-persistent properties.
+    /// The per-diem rate and amount of a saved leg (legacy <c>TravelDetail.PerDiemRate</c>/<c>PerDiemAmount</c>):
+    /// the rate for the leg's departure/arrival and the group/sub-group of the traveller's org assignment
+    /// covering the departure date.
     /// </summary>
     Task<CalculateExpectedPerDiemOutput> CalculateExpectedPerDiemAsync(CalculateExpectedPerDiemInput input);
 }

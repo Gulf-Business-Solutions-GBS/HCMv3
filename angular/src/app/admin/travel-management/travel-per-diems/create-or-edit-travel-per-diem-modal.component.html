@@ -67,7 +67,7 @@
                                     class="form-select"
                                     name="EmployeeGroupId"
                                     [ngModel]="record().employeeGroupId"
-                                    (ngModelChange)="updateField('employeeGroupId', $event)"
+                                    (ngModelChange)="onEmployeeGroupChange($event)"
                                     required>
                                     <option [ngValue]="undefined"></option>
                                     @for (item of employeeGroups(); track item.id) {
@@ -87,7 +87,7 @@
                                     (ngModelChange)="updateField('employeeSubGroupId', $event)"
                                     required>
                                     <option [ngValue]="undefined"></option>
-                                    @for (item of employeeSubGroups(); track item.id) {
+                                    @for (item of groupSubGroups(); track item.id) {
                                         <option [ngValue]="item.id">{{ item.nameEn }}</option>
                                     }
                                 </select>

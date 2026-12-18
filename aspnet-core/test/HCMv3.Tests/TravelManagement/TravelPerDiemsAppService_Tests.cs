@@ -70,4 +70,24 @@ public class TravelPerDiemsAppService_Tests : TravelManagementAppServiceTestBase
                 Amount = 200
             }));
     }
+
+    [Fact]
+    public async Task Should_Throw_When_Amount_Is_Zero()
+    {
+        // Legacy TravelPerDiem.PerformValidation: "Amount should not be blank or zero."
+        var from = CreateTravelDestination("Kuwait");
+        var to = CreateTravelDestination("Dubai");
+        var groupId = CreateEmployeeGroup();
+        var subGroupId = CreateEmployeeSubGroup(groupId);
+
+        await Should.ThrowAsync<Abp.UI.UserFriendlyException>(() =>
+            CreateAppService().CreateOrEdit(new CreateOrEditTravelPerDiemDto
+            {
+                FromDestinationId = from,
+                ToDestinationId = to,
+                EmployeeGroupId = groupId,
+                EmployeeSubGroupId = subGroupId,
+                Amount = 0
+            }));
+    }
 }

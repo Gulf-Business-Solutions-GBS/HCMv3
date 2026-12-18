@@ -40,6 +40,12 @@ public class TravelDetailDto : EntityDto<int>
 
     public double TotalAmount { get; set; }
 
+    /// <summary>Legacy <c>TravelDetail.PerDiemRate</c>, calculated, not stored.</summary>
+    public double PerDiemRate { get; set; }
+
+    /// <summary>Legacy <c>TravelDetail.PerDiemAmount</c>, calculated, not stored.</summary>
+    public double PerDiemAmount { get; set; }
+
     public double PerDiemPayPercentage { get; set; }
 
     public bool IsVisaRequired { get; set; }

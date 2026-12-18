@@ -8486,5 +8486,19 @@
     <text name="Overview">Overview</text>
     <text name="ProductName">Pinnacle HCM</text>
     <text name="ShowMoreCount">Show {0} more</text>
+    <text name="ArrivalDateCannotBeEarlierThanDepartureDate">Arrival date should be greater than or equal to departure date.</text>
+    <text name="TravelDetailDoesNotBelongToThisTravel">One of the travel details does not belong to this travel.</text>
+    <text name="TravelDetailCostDoesNotBelongToThisTravelDetail">One of the cost lines does not belong to this travel detail.</text>
+    <text name="TravelCancellationRequests">Travel Cancellation Requests</text>
+    <text name="TravelCancellationRequest">Travel Cancellation Request</text>
+    <text name="TravelCancelReason">Travel Cancellation Reason</text>
+    <text name="TravelIsRequired">Travel cannot be blank.</text>
+    <text name="OnlyAnApprovedTravelCanBeCancelled">Only an approved travel can be cancelled.</text>
+    <text name="ACancellationRequestAlreadyExistsForThisTravel">A cancellation request already exists for this travel.</text>
+    <text name="TheTravelOfACancellationRequestCannotBeChanged">The travel of a cancellation request cannot be changed.</text>
+    <text name="AnApprovedTravelCancellationCannotBeDeleted">An approved travel cancellation cannot be deleted.</text>
+    <text name="TravelFeedbackText">Travel Feedback</text>
+    <text name="TravelAirline">Airline</text>
+    <text name="Hotel">Hotel</text>
   </texts>
 </localizationDictionary>

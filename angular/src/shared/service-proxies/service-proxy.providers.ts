@@ -579,6 +579,7 @@ export const SERVICE_PROXY_PROVIDERS = [
     ApiServiceProxies.TravelDetailsServiceProxy,
     ApiServiceProxies.TravelDetailCostsServiceProxy,
     ApiServiceProxies.TravelFeedbacksServiceProxy,
+    ApiServiceProxies.TravelCancellationRequestsServiceProxy,
     ApiServiceProxies.BusinessRulesServiceProxy,
     ApiServiceProxies.ApiDictionaryServiceProxy,
     ApiServiceProxies.BackgroundJobsServiceProxy,

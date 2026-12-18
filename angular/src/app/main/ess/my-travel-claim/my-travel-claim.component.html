@@ -36,6 +36,13 @@
                                 <input type="text" class="form-control" [(ngModel)]="form.comments" />
                             </div>
                         </div>
+                        <!-- Legacy TravelFeedback.Feedback: what the employee reports back about the trip. -->
+                        <div class="form-row">
+                            <div class="form-group col-md-12">
+                                <label data-help-loc="TravelFeedbackText">{{ 'TravelFeedbackText' | localize }}</label>
+                                <textarea class="form-control" rows="3" [(ngModel)]="form.feedback"></textarea>
+                            </div>
+                        </div>
 
                         <button class="btn btn-primary me-2" [disabled]="saving()" (click)="submit()">
                             {{ submitLabel() }}

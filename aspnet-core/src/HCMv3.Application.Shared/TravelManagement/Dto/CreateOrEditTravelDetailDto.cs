@@ -62,10 +62,20 @@ public class CreateOrEditTravelDetailDto
     [StringLength(500)]
     public string Comments { get; set; }
 
+    /// <summary>Read-only, for display: legacy <c>TravelDetail.PerDiemRate</c>. Ignored when posted.</summary>
+    public double PerDiemRate { get; set; }
+
+    /// <summary>Read-only, for display: legacy <c>TravelDetail.PerDiemAmount</c>. Ignored when posted.</summary>
+    public double PerDiemAmount { get; set; }
+
+    /// <summary>Read-only, for display: the leg's stored total of its cost lines. Ignored when posted.</summary>
+    public double TotalAmount { get; set; }
+
     /// <summary>
-    /// The cost lines, on CREATE only, and only when this leg arrives as part of a whole trip via
-    /// <c>CreateOrEditTravelDto.TravelDetails</c>. Ignored otherwise; costs on an existing leg are edited
-    /// through <c>ITravelDetailCostsAppService</c>.
+    /// The cost lines, only when this leg arrives as part of a whole trip via
+    /// <c>CreateOrEditTravelDto.TravelDetails</c>. On update of the trip the list is the leg's complete set of
+    /// cost lines: a line with an Id is updated, one without is added, and a stored line that is missing is
+    /// deleted. Null leaves the leg's cost lines as they are. Ignored by <c>ITravelDetailsAppService</c>.
     /// </summary>
     public List<CreateOrEditTravelDetailCostDto> TravelDetailCosts { get; set; }
 }

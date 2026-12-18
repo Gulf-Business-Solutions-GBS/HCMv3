@@ -49,6 +49,12 @@ public class TravelFeedback : FullAuditedEntity, IMustHaveTenant, IHasEmployeeId
 
     public virtual double ClaimAmount { get; set; }
 
+    /// <summary>
+    /// The post-travel report text (legacy <c>TravelFeedbackRequest.Feedback</c>, the "Travel Feedback" box
+    /// of the self-service Post Travel Report). Unlimited length, as in legacy.
+    /// </summary>
+    public virtual string Feedback { get; set; }
+
     [StringLength(500)]
     public virtual string Comments { get; set; }
 

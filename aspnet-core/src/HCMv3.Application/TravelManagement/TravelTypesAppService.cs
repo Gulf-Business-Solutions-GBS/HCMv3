@@ -8,6 +8,8 @@ using Abp.Extensions;
 using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
+using HCMv3.GeneralMasterInfo;
+using HCMv3.PayrollManagement;
 using HCMv3.TravelManagement.Dto;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -25,11 +27,72 @@ namespace HCMv3.TravelManagement;
 [AbpAuthorize(AppPermissions.Pages_TravelManagement_TravelTypes)]
 public class TravelTypesAppService : HCMv3AppServiceBase, ITravelTypesAppService
 {
-    private readonly IRepository<TravelType> _repository;
+    /// <summary>Net pay. Legacy <c>TravelType.cs</c> line 75: <c>Code != "9000"</c>.</summary>
+    private const string NetPayWageTypeCode = "9000";
 
-    public TravelTypesAppService(IRepository<TravelType> repository)
+    private readonly IRepository<TravelType> _repository;
+    private readonly IRepository<WageType> _wageTypeRepository;
+    private readonly IRepository<OvertimeType> _overtimeTypeRepository;
+    private readonly IRepository<AbsenceType> _absenceTypeRepository;
+    private readonly IRepository<TicketType> _ticketTypeRepository;
+    private readonly IRepository<LoanType> _loanTypeRepository;
+
+    public TravelTypesAppService(
+        IRepository<TravelType> repository,
+        IRepository<WageType> wageTypeRepository,
+        IRepository<OvertimeType> overtimeTypeRepository,
+        IRepository<AbsenceType> absenceTypeRepository,
+        IRepository<TicketType> ticketTypeRepository,
+        IRepository<LoanType> loanTypeRepository)
     {
         _repository = repository;
+        _wageTypeRepository = wageTypeRepository;
+        _overtimeTypeRepository = overtimeTypeRepository;
+        _absenceTypeRepository = absenceTypeRepository;
+        _ticketTypeRepository = ticketTypeRepository;
+        _loanTypeRepository = loanTypeRepository;
+    }
+
+    /// <summary>
+    /// Legacy <c>TravelType.TravelTypeWageType</c> (<c>TravelType.cs</c> lines 59-91): active earning wage
+    /// types that are not part of basic, calculated or arrear pay, are not net pay (9000), and are not already
+    /// the wage type of an overtime, absence, ticket or loan type. <paramref name="input"/> is the wage type
+    /// the travel type being edited already has, which stays in the list whatever it is.
+    /// </summary>
+    public async Task<ListResultDto<TravelTypeWageTypeLookupDto>> GetWageTypesForLookup(NullableIdDto input)
+    {
+        var overtimeWageTypeIds = _overtimeTypeRepository.GetAll()
+            .Where(t => t.WageTypeId != null).Select(t => t.WageTypeId.Value);
+        var absenceWageTypeIds = _absenceTypeRepository.GetAll()
+            .Where(t => t.WageTypeId != null).Select(t => t.WageTypeId.Value);
+        var ticketWageTypeIds = _ticketTypeRepository.GetAll()
+            .Where(t => t.WageTypeId != null).Select(t => t.WageTypeId.Value);
+        var loanWageTypeIds = _loanTypeRepository.GetAll()
+            .Where(t => t.WageTypeId != null).Select(t => t.WageTypeId.Value);
+
+        var items = await _wageTypeRepository.GetAll()
+            .Where(w => w.Id == input.Id
+                        || (w.Status
+                            && w.BillingType == BillingType.Earning
+                            && !w.IncludeInBasicPay
+                            && !w.IncludeInCalculatedPay
+                            && !w.IncludeInArrearPay
+                            && w.Code != NetPayWageTypeCode
+                            && !overtimeWageTypeIds.Contains(w.Id)
+                            && !absenceWageTypeIds.Contains(w.Id)
+                            && !ticketWageTypeIds.Contains(w.Id)
+                            && !loanWageTypeIds.Contains(w.Id)))
+            .OrderBy(w => w.Code)
+            .Select(w => new TravelTypeWageTypeLookupDto
+            {
+                Id = w.Id,
+                Code = w.Code,
+                NameEn = w.NameEn,
+                NameAr = w.NameAr
+            })
+            .ToListAsync();
+
+        return new ListResultDto<TravelTypeWageTypeLookupDto>(items);
     }
 
     [HttpPost]

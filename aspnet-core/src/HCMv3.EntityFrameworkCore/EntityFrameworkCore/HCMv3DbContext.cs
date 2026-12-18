@@ -789,6 +789,8 @@ public class HCMv3DbContext : AbpZeroDbContext<Tenant, Role, User, HCMv3DbContex
 
     public virtual DbSet<TravelFeedback> TravelFeedbacks { get; set; }
 
+    public virtual DbSet<TravelCancellationRequest> TravelCancellationRequests { get; set; }
+
     public virtual DbSet<WorkflowRole> WorkflowRoles { get; set; }
 
     public virtual DbSet<WorkflowGroup> WorkflowGroups { get; set; }
@@ -2450,6 +2452,16 @@ public class HCMv3DbContext : AbpZeroDbContext<Tenant, Role, User, HCMv3DbContex
             b.HasIndex(e => new { e.TenantId, e.ApplicantId });
             b.ToTable(t => t.HasCheckConstraint("CK_TravelFeedbacks_EmployeeOrApplicant",
                 "([EmployeeId] IS NOT NULL AND [ApplicantId] IS NULL) OR ([EmployeeId] IS NULL AND [ApplicantId] IS NOT NULL)"));
+        });
+
+        modelBuilder.Entity<TravelCancellationRequest>(b =>
+        {
+            // Restrict throughout: the trip is soft-deleted when the cancellation is approved, and the
+            // request must survive it as the record of why the trip is gone.
+            b.HasOne(e => e.Travel).WithMany().HasForeignKey(e => e.TravelId).OnDelete(DeleteBehavior.Restrict);
+            b.HasOne(e => e.Employee).WithMany().HasForeignKey(e => e.EmployeeId).OnDelete(DeleteBehavior.Restrict);
+            b.HasOne(e => e.TravelCancelReason).WithMany().HasForeignKey(e => e.TravelCancelReasonId).OnDelete(DeleteBehavior.Restrict);
+            b.HasIndex(e => new { e.TenantId, e.TravelId });
         });
 
         modelBuilder.Entity<TravelDetail>(b =>

@@ -30,5 +30,8 @@ public class TravelFeedbackDto : EntityDto<int>
 
     public double ClaimAmount { get; set; }
 
+    /// <summary>The post-travel report text (legacy "Travel Feedback"). See <c>TravelFeedback.Feedback</c>.</summary>
+    public string Feedback { get; set; }
+
     public string Comments { get; set; }
 }

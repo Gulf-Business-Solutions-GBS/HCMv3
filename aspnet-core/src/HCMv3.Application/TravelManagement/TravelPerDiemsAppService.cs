@@ -109,6 +109,12 @@ public class TravelPerDiemsAppService : HCMv3AppServiceBase, ITravelPerDiemsAppS
     /// </summary>
     private async Task ValidateUniquenessAsync(TravelPerDiem entity)
     {
+        // Legacy TravelPerDiem.PerformValidation: "Amount should not be blank or zero."
+        if (entity.Amount == 0)
+        {
+            throw new UserFriendlyException(L("AmountCannotBeZero"));
+        }
+
         var duplicate = await _repository.GetAll()
             .AnyAsync(p => p.Id != entity.Id &&
                            p.FromDestinationId == entity.FromDestinationId &&

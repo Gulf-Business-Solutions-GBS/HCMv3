@@ -129,6 +129,40 @@ public abstract class TravelManagementAppServiceTestBase : AppTestBase
         return entity.Id;
     }
 
+    /// <summary>
+    /// Puts the employee in a group and sub-group for a period -- what the per-diem rate is looked up by
+    /// (legacy <c>TravelDetail.PerDiemRate</c>: the org assignment covering the leg's departure date).
+    /// </summary>
+    protected void AssignEmployeeGroup(int employeeId, int employeeGroupId, int employeeSubGroupId,
+        DateTime? startDate = null, DateTime? endDate = null)
+    {
+        Context.EmployeeOrgAssignments.Add(new EmployeeOrgAssignment
+        {
+            TenantId = AbpSession.TenantId ?? 1,
+            EmployeeId = employeeId,
+            StartDate = startDate ?? new DateTime(2000, 1, 1),
+            EndDate = endDate ?? new DateTime(9999, 12, 31),
+            EmployeeGroupId = employeeGroupId,
+            EmployeeSubGroupId = employeeSubGroupId
+        });
+        Context.SaveChanges();
+    }
+
+    /// <summary>A per-diem rate row for a route and a group/sub-group.</summary>
+    protected void CreatePerDiemRate(int fromId, int toId, int employeeGroupId, int employeeSubGroupId, double amount)
+    {
+        Context.TravelPerDiems.Add(new HCMv3.TravelManagement.TravelPerDiem
+        {
+            TenantId = AbpSession.TenantId ?? 1,
+            FromDestinationId = fromId,
+            ToDestinationId = toId,
+            EmployeeGroupId = employeeGroupId,
+            EmployeeSubGroupId = employeeSubGroupId,
+            Amount = amount
+        });
+        Context.SaveChanges();
+    }
+
     protected int CreateTravelDestination(string nameEn)
     {
         var entity = new HCMv3.TravelManagement.TravelDestination

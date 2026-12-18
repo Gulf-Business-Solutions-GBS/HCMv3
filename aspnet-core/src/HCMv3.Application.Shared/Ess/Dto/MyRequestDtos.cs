@@ -363,6 +363,9 @@ public class MyTravelClaimDto : MyRequestDtoBase
 
     public double ClaimAmount { get; set; }
 
+    /// <summary>The post-travel report text (legacy "Travel Feedback"). See <c>TravelFeedback.Feedback</c>.</summary>
+    public string Feedback { get; set; }
+
     public string Comments { get; set; }
 }
 
@@ -479,6 +482,9 @@ public class RequestTravelClaimInput
     // the rule CLAUDE.md states as "do not use double.Max as a max attribute".
     [Range(0.01, 1_000_000_000)]
     public double ClaimAmount { get; set; }
+
+    /// <summary>The post-travel report text (legacy "Travel Feedback"). See <c>TravelFeedback.Feedback</c>.</summary>
+    public string Feedback { get; set; }
 
     public string Comments { get; set; }
 }

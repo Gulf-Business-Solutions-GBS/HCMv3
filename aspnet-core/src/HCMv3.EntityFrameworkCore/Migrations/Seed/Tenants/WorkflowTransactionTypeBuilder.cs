@@ -186,6 +186,11 @@ public class WorkflowTransactionTypeBuilder
         // else; the trip becoming visible is the trip being approved.
         ("Travel", "Travel Request", "طلب سفر", "TravelType", "/app/main/ess/travel", AppPermissions.Ess_MyTravel, "flaticon-airplane", 240),
 
+        // Cancelling an approved trip (legacy TravelDeskCancellationRequest). NOT self-service: legacy had
+        // this in the HRMS Workflow menu only, so EssRoute and EssPermissionName are null. Approving it
+        // removes the trip with its legs and cost lines.
+        ("TravelCancellationRequest", "Travel Cancellation Request", "طلب إلغاء سفر", null, null, null, "flaticon-airplane", 245),
+
         // Work assigned to an employee (legacy TaskRequest, legacy request code "17"). NOT self-service, and
         // for the plainest of reasons: a task is HANDED to somebody. Legacy keeps the creator (SysCreator)
         // and the subject (Employee) as different people and greys the subject, description and dates out

@@ -34327,6 +34327,70 @@ namespace HCMv3.Migrations
                     b.ToTable("TravelCancelReasons");
                 });
 
+            modelBuilder.Entity("HCMv3.TravelManagement.TravelCancellationRequest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("DeleterUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("DeletionTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("EmployeeId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("RequestComments")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("TravelCancelReasonId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TravelId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("WorkflowRequestId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("WorkflowStatus")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EmployeeId");
+
+                    b.HasIndex("TravelCancelReasonId");
+
+                    b.HasIndex("TravelId");
+
+                    b.HasIndex("TenantId", "TravelId");
+
+                    b.ToTable("TravelCancellationRequests");
+                });
+
             modelBuilder.Entity("HCMv3.TravelManagement.TravelDestination", b =>
                 {
                     b.Property<int>("Id")
@@ -34583,6 +34647,9 @@ namespace HCMv3.Migrations
 
                     b.Property<int?>("EmployeeId")
                         .HasColumnType("int");
+
+                    b.Property<string>("Feedback")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
@@ -42837,6 +42904,31 @@ namespace HCMv3.Migrations
                     b.Navigation("Employee");
 
                     b.Navigation("TravelType");
+                });
+
+            modelBuilder.Entity("HCMv3.TravelManagement.TravelCancellationRequest", b =>
+                {
+                    b.HasOne("HCMv3.PersonnelAdministration.Employee", "Employee")
+                        .WithMany()
+                        .HasForeignKey("EmployeeId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("HCMv3.TravelManagement.TravelCancelReason", "TravelCancelReason")
+                        .WithMany()
+                        .HasForeignKey("TravelCancelReasonId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("HCMv3.TravelManagement.Travel", "Travel")
+                        .WithMany()
+                        .HasForeignKey("TravelId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Employee");
+
+                    b.Navigation("Travel");
+
+                    b.Navigation("TravelCancelReason");
                 });
 
             modelBuilder.Entity("HCMv3.TravelManagement.TravelDetail", b =>

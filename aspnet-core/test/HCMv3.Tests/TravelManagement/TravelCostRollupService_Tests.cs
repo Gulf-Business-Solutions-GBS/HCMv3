@@ -29,15 +29,18 @@ public class TravelCostRollupService_Tests : TravelManagementAppServiceTestBase
             FakeRepository.For<Travel>(Context),
             new HCMv3.Tests.PerformanceManagement.FakeAdminTransactionSubmitter(),
             TravelCostRollupTestFactory.Create(Context, decimals),
-            FakeRepository.For<HCMv3.Recruitment.Applicant>(Context)));
+            FakeRepository.For<HCMv3.Recruitment.Applicant>(Context),
+            FakeRepository.For<TravelDetail>(Context),
+            FakeRepository.For<TravelDetailCost>(Context),
+            TravelPerDiemTestFactory.Create(Context)));
 
     private TravelDetailsAppService CreateDetailsService() =>
         CreateService(() => new TravelDetailsAppService(
             FakeRepository.For<TravelDetail>(Context),
             FakeRepository.For<TravelDetailCost>(Context),
-            FakeRepository.For<TravelPerDiem>(Context),
             FakeRepository.For<Travel>(Context),
-            TravelCostRollupTestFactory.Create(Context)));
+            TravelCostRollupTestFactory.Create(Context),
+            TravelPerDiemTestFactory.Create(Context)));
 
     private TravelDetailCostsAppService CreateCostsService(int? decimals = 3) =>
         CreateService(() => new TravelDetailCostsAppService(
@@ -283,9 +286,12 @@ public class TravelCostRollupService_Tests : TravelManagementAppServiceTestBase
     public async Task Should_Resum_The_Trip_When_The_Header_Is_Saved()
     {
         // Travel.OnSaving -> UpdateTotalAmount(0) (lines 155, 200-201), on every save of the header.
+        // The header now saves its legs and cost lines too, so each leg is re-summed from its own
+        // lines first (TravelDetailCost.cs line 118) and the trip from the legs.
         var travelId = CreateTrip();
-        AddLeg(travelId, totalAmount: 33.3333);
-        AddLeg(travelId, totalAmount: 10);
+        var costs = CreateCostsService();
+        await AddCostAsync(costs, AddLeg(travelId), 33.3333);
+        await AddCostAsync(costs, AddLeg(travelId), 10);
         var travels = CreateTravelsService();
         var edit = (await travels.GetTravelForEdit(new EntityDto(travelId))).Travel;
 

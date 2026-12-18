@@ -7,7 +7,7 @@
     role="dialog"
     aria-hidden="true"
     [config]="{ backdrop: 'static', keyboard: !saving() }">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-xl">
         <div class="modal-content">
             @if (active()) {
                 <form #recordForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
@@ -22,127 +22,141 @@
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
+                        <!-- Legacy Travel detail view: Code / Employee / Travel Type on the left,
+                             Start Date / End Date / Total Travel Cost on the right. -->
                         <div class="row">
-                            <!-- Legacy Travel.Employee / Travel.Applicant: exactly one. An applicant's trip is
-                                 recorded directly; only an employee's is sent for approval. -->
-                            <div class="col-md-12 mb-3">
-                                <label class="form-label">{{ 'EmployeeOrApplicant' | localize }}</label>
-                                <div>
-                                    <div class="form-check form-check-inline">
-                                        <input
-                                            id="Travel_PartyType_Employee"
-                                            class="form-check-input"
-                                            type="radio"
-                                            name="PartyType"
-                                            [checked]="partyType() === 'employee'"
-                                            (change)="setPartyType('employee')" />
-                                        <label class="form-check-label" for="Travel_PartyType_Employee">{{ 'Employee' | localize }}</label>
+                            <div class="col-md-6">
+                                <div class="mb-5">
+                                    <label class="form-label" for="Travel_Code">{{ 'Code' | localize }}</label>
+                                    <!-- Given by the server on save, so it is blank until then. -->
+                                    <input
+                                        id="Travel_Code"
+                                        class="form-control"
+                                        type="text"
+                                        name="Code"
+                                        [value]="record().code ?? ''"
+                                        readonly
+                                        disabled />
+                                </div>
+                                <!-- Legacy Travel.Employee / Travel.Applicant: exactly one. An applicant's trip is
+                                     recorded directly; only an employee's is sent for approval. -->
+                                <div class="mb-3">
+                                    <label class="form-label">{{ 'EmployeeOrApplicant' | localize }}</label>
+                                    <div>
+                                        <div class="form-check form-check-inline">
+                                            <input
+                                                id="Travel_PartyType_Employee"
+                                                class="form-check-input"
+                                                type="radio"
+                                                name="PartyType"
+                                                [checked]="partyType() === 'employee'"
+                                                (change)="setPartyType('employee')" />
+                                            <label class="form-check-label" for="Travel_PartyType_Employee">{{ 'Employee' | localize }}</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input
+                                                id="Travel_PartyType_Applicant"
+                                                class="form-check-input"
+                                                type="radio"
+                                                name="PartyType"
+                                                [checked]="partyType() === 'applicant'"
+                                                (change)="setPartyType('applicant')" />
+                                            <label class="form-check-label" for="Travel_PartyType_Applicant">{{ 'Applicant' | localize }}</label>
+                                        </div>
                                     </div>
-                                    <div class="form-check form-check-inline">
-                                        <input
-                                            id="Travel_PartyType_Applicant"
-                                            class="form-check-input"
-                                            type="radio"
-                                            name="PartyType"
-                                            [checked]="partyType() === 'applicant'"
-                                            (change)="setPartyType('applicant')" />
-                                        <label class="form-check-label" for="Travel_PartyType_Applicant">{{ 'Applicant' | localize }}</label>
+                                </div>
+                                @if (partyType() === 'employee') {
+                                    <div class="mb-5">
+                                        <label class="form-label required" for="Travel_EmployeeId">{{ 'Employee' | localize }}</label>
+                                        <select
+                                            id="Travel_EmployeeId"
+                                            #employeeIdInput="ngModel"
+                                            class="form-select"
+                                            name="EmployeeId"
+                                            [ngModel]="record().employeeId"
+                                            (ngModelChange)="updateField('employeeId', $event)"
+                                            required>
+                                            <option [ngValue]="undefined"></option>
+                                            @for (employee of employees(); track employee.id) {
+                                                <option [ngValue]="employee.id">{{ employeeLabel(employee) }}</option>
+                                            }
+                                        </select>
+                                        <validation-messages [formCtrl]="employeeIdInput" />
                                     </div>
+                                } @else {
+                                    <div class="mb-5">
+                                        <label class="form-label required" for="Travel_ApplicantId">{{ 'Applicant' | localize }}</label>
+                                        <select
+                                            id="Travel_ApplicantId"
+                                            #applicantIdInput="ngModel"
+                                            class="form-select"
+                                            name="ApplicantId"
+                                            [ngModel]="record().applicantId"
+                                            (ngModelChange)="updateField('applicantId', $event)"
+                                            required>
+                                            <option [ngValue]="undefined"></option>
+                                            @for (applicant of applicants(); track applicant.id) {
+                                                <option [ngValue]="applicant.id">{{ applicantLabel(applicant) }}</option>
+                                            }
+                                        </select>
+                                        <validation-messages [formCtrl]="applicantIdInput" />
+                                    </div>
+                                }
+                                <div class="mb-5">
+                                    <label class="form-label required" for="Travel_TravelTypeId">{{ 'TravelType' | localize }}</label>
+                                    <select
+                                        id="Travel_TravelTypeId"
+                                        #travelTypeIdInput="ngModel"
+                                        class="form-select"
+                                        name="TravelTypeId"
+                                        [ngModel]="record().travelTypeId"
+                                        (ngModelChange)="updateField('travelTypeId', $event)"
+                                        required>
+                                        <option [ngValue]="undefined"></option>
+                                        @for (item of travelTypes(); track item.id) {
+                                            <option [ngValue]="item.id">{{ item.nameEn }}</option>
+                                        }
+                                    </select>
+                                    <validation-messages [formCtrl]="travelTypeIdInput" />
                                 </div>
                             </div>
-                        </div>
-                        <div class="row">
-                            @if (partyType() === 'employee') {
-                                <div class="col-md-6 mb-5">
-                                    <label class="form-label required" for="Travel_EmployeeId">{{ 'Employee' | localize }}</label>
-                                    <select
-                                        id="Travel_EmployeeId"
-                                        #employeeIdInput="ngModel"
-                                        class="form-select"
-                                        name="EmployeeId"
-                                        [ngModel]="record().employeeId"
-                                        (ngModelChange)="updateField('employeeId', $event)"
-                                        required>
-                                        <option [ngValue]="undefined"></option>
-                                        @for (employee of employees(); track employee.id) {
-                                            <option [ngValue]="employee.id">{{ employeeLabel(employee) }}</option>
-                                        }
-                                    </select>
-                                    <validation-messages [formCtrl]="employeeIdInput" />
+                            <div class="col-md-6">
+                                <div class="mb-5">
+                                    <label class="form-label required" for="Travel_StartDate">{{ 'StartDate' | localize }}</label>
+                                    <input
+                                        id="Travel_StartDate"
+                                        #startDateInput="ngModel"
+                                        type="date"
+                                        class="form-control"
+                                        name="StartDate"
+                                        [ngModel]="record().startDate?.toISODate()"
+                                        (ngModelChange)="updateDateField('startDate', $event)"
+                                        required />
+                                    <validation-messages [formCtrl]="startDateInput" />
                                 </div>
-                            } @else {
-                                <div class="col-md-6 mb-5">
-                                    <label class="form-label required" for="Travel_ApplicantId">{{ 'Applicant' | localize }}</label>
-                                    <select
-                                        id="Travel_ApplicantId"
-                                        #applicantIdInput="ngModel"
-                                        class="form-select"
-                                        name="ApplicantId"
-                                        [ngModel]="record().applicantId"
-                                        (ngModelChange)="updateField('applicantId', $event)"
-                                        required>
-                                        <option [ngValue]="undefined"></option>
-                                        @for (applicant of applicants(); track applicant.id) {
-                                            <option [ngValue]="applicant.id">{{ applicantLabel(applicant) }}</option>
-                                        }
-                                    </select>
-                                    <validation-messages [formCtrl]="applicantIdInput" />
-                                </div>
-                            }
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="Travel_TravelTypeId">{{ 'TravelType' | localize }}</label>
-                                <select
-                                    id="Travel_TravelTypeId"
-                                    #travelTypeIdInput="ngModel"
-                                    class="form-select"
-                                    name="TravelTypeId"
-                                    [ngModel]="record().travelTypeId"
-                                    (ngModelChange)="updateField('travelTypeId', $event)"
-                                    required>
-                                    <option [ngValue]="undefined"></option>
-                                    @for (item of travelTypes(); track item.id) {
-                                        <option [ngValue]="item.id">{{ item.nameEn }}</option>
+                                <div class="mb-5">
+                                    <label class="form-label required" for="Travel_EndDate">{{ 'EndDate' | localize }}</label>
+                                    <input
+                                        id="Travel_EndDate"
+                                        #endDateInput="ngModel"
+                                        type="date"
+                                        class="form-control"
+                                        [class.is-invalid]="endDateBeforeStartDate()"
+                                        name="EndDate"
+                                        [ngModel]="record().endDate?.toISODate()"
+                                        (ngModelChange)="updateDateField('endDate', $event)"
+                                        required />
+                                    <validation-messages [formCtrl]="endDateInput" />
+                                    @if (endDateBeforeStartDate()) {
+                                        <div class="form-text text-danger">{{ 'EndDateCannotBeEarlierThanStartDate' | localize }}</div>
                                     }
-                                </select>
-                                <validation-messages [formCtrl]="travelTypeIdInput" />
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="Travel_StartDate">{{ 'StartDate' | localize }}</label>
-                                <input
-                                    id="Travel_StartDate"
-                                    #startDateInput="ngModel"
-                                    type="date"
-                                    class="form-control"
-                                    name="StartDate"
-                                    [ngModel]="record().startDate?.toISODate()"
-                                    (ngModelChange)="updateDateField('startDate', $event)"
-                                    required />
-                                <validation-messages [formCtrl]="startDateInput" />
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="Travel_EndDate">{{ 'EndDate' | localize }}</label>
-                                <input
-                                    id="Travel_EndDate"
-                                    #endDateInput="ngModel"
-                                    type="date"
-                                    class="form-control"
-                                    name="EndDate"
-                                    [ngModel]="record().endDate?.toISODate()"
-                                    (ngModelChange)="updateDateField('endDate', $event)"
-                                    required />
-                                <validation-messages [formCtrl]="endDateInput" />
-                            </div>
-                        </div>
-                        @if (record().id) {
-                            <!-- Read-only: the server totals it from the legs and their costs, never posted back. -->
-                            <div class="row">
-                                <div class="col-md-6 mb-5">
+                                </div>
+                                <!-- Read-only: the sum of the legs' totals, worked out again by the server on save. -->
+                                <div class="mb-5">
                                     <label class="form-label" for="Travel_TotalTravelCost">{{ 'TotalTravelCost' | localize }}</label>
                                     <input
                                         id="Travel_TotalTravelCost"
-                                        class="form-control"
+                                        class="form-control text-end"
                                         type="text"
                                         name="TotalTravelCost"
                                         [value]="totalTravelCost() | number: '1.3-3'"
@@ -150,7 +164,516 @@
                                         disabled />
                                 </div>
                             </div>
+                        </div>
+
+                        <!-- Legacy Travel Detail grid. -->
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <h5 class="mb-0">
+                                {{ 'TravelLegs' | localize }}
+                                @if (pendingPerDiemCalls() > 0) {
+                                    <i class="fa fa-spinner fa-spin ms-2 text-muted"></i>
+                                }
+                            </h5>
+                            <button
+                                type="button"
+                                class="btn btn-light-primary btn-sm"
+                                [disabled]="editingLegInvalid()"
+                                (click)="addLeg()">
+                                <i class="fa fa-plus"></i>
+                                {{ 'AddLeg' | localize }}
+                            </button>
+                        </div>
+                        <div class="table-responsive mb-5">
+                            <table class="table align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th style="min-width: 140px">{{ 'Departure' | localize }}</th>
+                                        <th style="min-width: 140px">{{ 'Arrival' | localize }}</th>
+                                        <th style="min-width: 120px">{{ 'DepartureDate' | localize }}</th>
+                                        <th style="min-width: 110px">{{ 'DepartureTime' | localize }}</th>
+                                        <th style="min-width: 120px">{{ 'ArrivalDate' | localize }}</th>
+                                        <th style="min-width: 130px">{{ 'TravelAirline' | localize }}</th>
+                                        <th style="min-width: 90px">{{ 'NightStay' | localize }}</th>
+                                        <th class="text-end" style="min-width: 100px">{{ 'TotalNights' | localize }}</th>
+                                        <th class="text-end" style="min-width: 110px">{{ 'PerDiemRate' | localize }}</th>
+                                        <th class="text-end" style="min-width: 120px">{{ 'PerDiemAmount' | localize }}</th>
+                                        <th class="text-end" style="min-width: 120px">{{ 'TotalAmount' | localize }}</th>
+                                        <th style="width: 100px"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (leg of legs(); track leg.key) {
+                                        <tr [class.table-active]="leg.key === editingKey()">
+                                            <td>{{ destinationName(leg.departureId) }}</td>
+                                            <td>{{ destinationName(leg.arrivalId) }}</td>
+                                            <td>{{ leg.departureDate?.toFormat('dd/MM/yyyy') }}</td>
+                                            <td>{{ leg.departureTime }}</td>
+                                            <td>{{ leg.arrivalDate?.toFormat('dd/MM/yyyy') }}</td>
+                                            <td>{{ airlineName(leg.travelAirlineId) }}</td>
+                                            <td>{{ (leg.nightStay ? 'Yes' : 'No') | localize }}</td>
+                                            <td class="text-end">{{ leg.totalNights }}</td>
+                                            <td class="text-end">{{ leg.perDiemRate | number: '1.3-3' }}</td>
+                                            <td class="text-end">{{ leg.perDiemAmount | number: '1.3-3' }}</td>
+                                            <td class="text-end">{{ legTotal(leg) | number: '1.3-3' }}</td>
+                                            <td class="text-end text-nowrap">
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-icon btn-sm btn-light-primary me-1"
+                                                    [title]="'Edit' | localize"
+                                                    [attr.aria-label]="'Edit' | localize"
+                                                    [disabled]="editingLegInvalid() && leg.key !== editingKey()"
+                                                    (click)="editLeg(leg.key)">
+                                                    <i class="fa fa-pen"></i>
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-icon btn-sm btn-light-danger"
+                                                    [title]="'Delete' | localize"
+                                                    [attr.aria-label]="'Delete' | localize"
+                                                    (click)="removeLeg(leg.key)">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    } @empty {
+                                        <tr>
+                                            @if (legRequired()) {
+                                                <td colspan="12" class="text-center text-danger">
+                                                    {{ 'ATravelRequestMustHaveAtLeastOneLeg' | localize }}
+                                                </td>
+                                            } @else {
+                                                <td colspan="12" class="text-center text-muted">{{ 'NoData' | localize }}</td>
+                                            }
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- The leg open for editing (legacy Travel Detail view, with its Travel Detail Cost grid).
+                             Rendered per leg so that opening another one starts from clean fields. -->
+                        @for (leg of legs(); track leg.key) {
+                            @if (leg.key === editingKey()) {
+                                <div class="border rounded p-5 mb-5">
+                                    <div class="d-flex align-items-center justify-content-between mb-5">
+                                        <h5 class="mb-0">{{ 'TravelDetail' | localize }}</h5>
+                                        <button
+                                            type="button"
+                                            class="btn btn-light-primary btn-sm"
+                                            [disabled]="legInvalid(leg)"
+                                            (click)="closeLegEditor()">
+                                            <i class="fa fa-check"></i>
+                                            {{ 'Done' | localize }}
+                                        </button>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="row">
+                                                <div class="col-md-6 mb-5">
+                                                    <label class="form-label required" for="TravelLeg_DepartureId">{{ 'Departure' | localize }}</label>
+                                                    <select
+                                                        id="TravelLeg_DepartureId"
+                                                        #legDepartureIdInput="ngModel"
+                                                        class="form-select"
+                                                        name="LegDepartureId"
+                                                        [ngModel]="leg.departureId"
+                                                        (ngModelChange)="updateLeg(leg.key, { departureId: $event }, true)"
+                                                        required>
+                                                        <option [ngValue]="undefined"></option>
+                                                        @for (item of destinations(); track item.id) {
+                                                            <option [ngValue]="item.id">{{ item.nameEn }}</option>
+                                                        }
+                                                    </select>
+                                                    <validation-messages [formCtrl]="legDepartureIdInput" />
+                                                </div>
+                                                <div class="col-md-6 mb-5">
+                                                    <label class="form-label required" for="TravelLeg_ArrivalId">{{ 'Arrival' | localize }}</label>
+                                                    <select
+                                                        id="TravelLeg_ArrivalId"
+                                                        #legArrivalIdInput="ngModel"
+                                                        class="form-select"
+                                                        name="LegArrivalId"
+                                                        [ngModel]="leg.arrivalId"
+                                                        (ngModelChange)="updateLeg(leg.key, { arrivalId: $event }, true)"
+                                                        required>
+                                                        <option [ngValue]="undefined"></option>
+                                                        @for (item of destinations(); track item.id) {
+                                                            <option [ngValue]="item.id">{{ item.nameEn }}</option>
+                                                        }
+                                                    </select>
+                                                    <validation-messages [formCtrl]="legArrivalIdInput" />
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6 mb-5">
+                                                    <label class="form-label required" for="TravelLeg_DepartureDate">{{ 'DepartureDate' | localize }}</label>
+                                                    <input
+                                                        id="TravelLeg_DepartureDate"
+                                                        #legDepartureDateInput="ngModel"
+                                                        type="date"
+                                                        class="form-control"
+                                                        name="LegDepartureDate"
+                                                        [ngModel]="leg.departureDate?.toISODate()"
+                                                        (ngModelChange)="updateLegDate(leg.key, 'departureDate', $event)"
+                                                        required />
+                                                    <validation-messages [formCtrl]="legDepartureDateInput" />
+                                                </div>
+                                                <div class="col-md-6 mb-5">
+                                                    <label class="form-label required" for="TravelLeg_ArrivalDate">{{ 'ArrivalDate' | localize }}</label>
+                                                    <input
+                                                        id="TravelLeg_ArrivalDate"
+                                                        #legArrivalDateInput="ngModel"
+                                                        type="date"
+                                                        class="form-control"
+                                                        [class.is-invalid]="arrivalBeforeDeparture(leg)"
+                                                        name="LegArrivalDate"
+                                                        [ngModel]="leg.arrivalDate?.toISODate()"
+                                                        (ngModelChange)="updateLegDate(leg.key, 'arrivalDate', $event)"
+                                                        required />
+                                                    <validation-messages [formCtrl]="legArrivalDateInput" />
+                                                    @if (arrivalBeforeDeparture(leg)) {
+                                                        <div class="form-text text-danger">
+                                                            {{ 'ArrivalDateCannotBeEarlierThanDepartureDate' | localize }}
+                                                        </div>
+                                                    }
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6 mb-5">
+                                                    <label class="form-label" for="TravelLeg_DepartureTime">{{ 'DepartureTime' | localize }}</label>
+                                                    <input
+                                                        id="TravelLeg_DepartureTime"
+                                                        type="time"
+                                                        class="form-control"
+                                                        name="LegDepartureTime"
+                                                        [ngModel]="leg.departureTime"
+                                                        (ngModelChange)="updateLeg(leg.key, { departureTime: $event ?? '' })" />
+                                                </div>
+                                                <div class="col-md-6 mb-5">
+                                                    <label class="form-label" for="TravelLeg_ArrivalTime">{{ 'ArrivalTime' | localize }}</label>
+                                                    <input
+                                                        id="TravelLeg_ArrivalTime"
+                                                        type="time"
+                                                        class="form-control"
+                                                        name="LegArrivalTime"
+                                                        [ngModel]="leg.arrivalTime"
+                                                        (ngModelChange)="updateLeg(leg.key, { arrivalTime: $event ?? '' })" />
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6 mb-5">
+                                                    <label class="form-label" for="TravelLeg_HotelId">{{ 'Hotel' | localize }}</label>
+                                                    <select
+                                                        id="TravelLeg_HotelId"
+                                                        class="form-select"
+                                                        name="LegHotelId"
+                                                        [ngModel]="leg.hotelId"
+                                                        (ngModelChange)="updateLeg(leg.key, { hotelId: $event })">
+                                                        <option [ngValue]="undefined"></option>
+                                                        @for (item of hotels(); track item.id) {
+                                                            <option [ngValue]="item.id">{{ item.nameEn }}</option>
+                                                        }
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6 mb-5">
+                                                    <label class="form-label" for="TravelLeg_TravelAirlineId">{{ 'TravelAirline' | localize }}</label>
+                                                    <select
+                                                        id="TravelLeg_TravelAirlineId"
+                                                        class="form-select"
+                                                        name="LegTravelAirlineId"
+                                                        [ngModel]="leg.travelAirlineId"
+                                                        (ngModelChange)="updateLeg(leg.key, { travelAirlineId: $event })">
+                                                        <option [ngValue]="undefined"></option>
+                                                        @for (item of travelAirlines(); track item.id) {
+                                                            <option [ngValue]="item.id">{{ item.nameEn }}</option>
+                                                        }
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row">
+                                                <div class="col-md-6 mb-5">
+                                                    <label class="form-label" for="TravelLeg_TotalNights">{{ 'TotalNights' | localize }}</label>
+                                                    <!-- Typed, as in legacy: never worked out from the dates. -->
+                                                    <input
+                                                        id="TravelLeg_TotalNights"
+                                                        #legTotalNightsInput="ngModel"
+                                                        class="form-control text-end"
+                                                        type="number"
+                                                        min="0"
+                                                        step="1"
+                                                        name="LegTotalNights"
+                                                        [ngModel]="leg.totalNights"
+                                                        (ngModelChange)="updateLeg(leg.key, { totalNights: $event }, true)"
+                                                        required />
+                                                    <validation-messages [formCtrl]="legTotalNightsInput" />
+                                                </div>
+                                                <div class="col-md-6 mb-5 d-flex align-items-end">
+                                                    <div class="form-check mb-3">
+                                                        <input
+                                                            id="TravelLeg_NightStay"
+                                                            class="form-check-input"
+                                                            type="checkbox"
+                                                            name="LegNightStay"
+                                                            [ngModel]="leg.nightStay"
+                                                            (ngModelChange)="updateLeg(leg.key, { nightStay: !!$event })" />
+                                                        <label class="form-check-label" for="TravelLeg_NightStay">{{ 'NightStay' | localize }}</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6 mb-5">
+                                                    <label class="form-label" for="TravelLeg_PerDiemPayPercentage">{{ 'PerDiemPayPercentage' | localize }}</label>
+                                                    <input
+                                                        id="TravelLeg_PerDiemPayPercentage"
+                                                        #legPerDiemPayPercentageInput="ngModel"
+                                                        class="form-control text-end"
+                                                        type="number"
+                                                        min="0"
+                                                        max="100"
+                                                        step="any"
+                                                        name="LegPerDiemPayPercentage"
+                                                        [ngModel]="leg.perDiemPayPercentage"
+                                                        (ngModelChange)="updateLeg(leg.key, { perDiemPayPercentage: $event })"
+                                                        required />
+                                                    <validation-messages [formCtrl]="legPerDiemPayPercentageInput" />
+                                                </div>
+                                                <div class="col-md-6 mb-5">
+                                                    <label class="form-label" for="TravelLeg_PerDiemRate">{{ 'PerDiemRate' | localize }}</label>
+                                                    <input
+                                                        id="TravelLeg_PerDiemRate"
+                                                        class="form-control text-end"
+                                                        type="text"
+                                                        name="LegPerDiemRate"
+                                                        [value]="leg.perDiemRate | number: '1.3-3'"
+                                                        readonly
+                                                        disabled />
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6 mb-5">
+                                                    <label class="form-label" for="TravelLeg_PerDiemAmount">{{ 'PerDiemAmount' | localize }}</label>
+                                                    <input
+                                                        id="TravelLeg_PerDiemAmount"
+                                                        class="form-control text-end"
+                                                        type="text"
+                                                        name="LegPerDiemAmount"
+                                                        [value]="leg.perDiemAmount | number: '1.3-3'"
+                                                        readonly
+                                                        disabled />
+                                                </div>
+                                                <div class="col-md-6 mb-5">
+                                                    <label class="form-label" for="TravelLeg_TotalAmount">{{ 'TotalAmount' | localize }}</label>
+                                                    <input
+                                                        id="TravelLeg_TotalAmount"
+                                                        class="form-control text-end"
+                                                        type="text"
+                                                        name="LegTotalAmount"
+                                                        [value]="legTotal(leg) | number: '1.3-3'"
+                                                        readonly
+                                                        disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- HCMv3 additions to the leg: what has to be arranged for it. -->
+                                    <div class="row">
+                                        <div class="col-md-4 mb-5">
+                                            <div class="form-check mb-2">
+                                                <input
+                                                    id="TravelLeg_IsVisaRequired"
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    name="LegIsVisaRequired"
+                                                    [ngModel]="leg.isVisaRequired"
+                                                    (ngModelChange)="updateLeg(leg.key, { isVisaRequired: !!$event })" />
+                                                <label class="form-check-label" for="TravelLeg_IsVisaRequired">{{ 'VisaRequired' | localize }}</label>
+                                            </div>
+                                            @if (leg.isVisaRequired) {
+                                                <input
+                                                    type="text"
+                                                    class="form-control"
+                                                    maxlength="500"
+                                                    name="LegVisaComments"
+                                                    [placeholder]="'VisaComments' | localize"
+                                                    [attr.aria-label]="'VisaComments' | localize"
+                                                    [ngModel]="leg.visaComments"
+                                                    (ngModelChange)="updateLeg(leg.key, { visaComments: $event })" />
+                                            }
+                                        </div>
+                                        <div class="col-md-4 mb-5">
+                                            <div class="form-check mb-2">
+                                                <input
+                                                    id="TravelLeg_IsHotelRequired"
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    name="LegIsHotelRequired"
+                                                    [ngModel]="leg.isHotelRequired"
+                                                    (ngModelChange)="updateLeg(leg.key, { isHotelRequired: !!$event })" />
+                                                <label class="form-check-label" for="TravelLeg_IsHotelRequired">{{ 'HotelRequired' | localize }}</label>
+                                            </div>
+                                            @if (leg.isHotelRequired) {
+                                                <input
+                                                    type="text"
+                                                    class="form-control"
+                                                    maxlength="500"
+                                                    name="LegHotelComments"
+                                                    [placeholder]="'HotelComments' | localize"
+                                                    [attr.aria-label]="'HotelComments' | localize"
+                                                    [ngModel]="leg.hotelComments"
+                                                    (ngModelChange)="updateLeg(leg.key, { hotelComments: $event })" />
+                                            }
+                                        </div>
+                                        <div class="col-md-4 mb-5">
+                                            <div class="form-check mb-2">
+                                                <input
+                                                    id="TravelLeg_AnyOtherExpense"
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    name="LegAnyOtherExpense"
+                                                    [ngModel]="leg.anyOtherExpense"
+                                                    (ngModelChange)="updateLeg(leg.key, { anyOtherExpense: !!$event })" />
+                                                <label class="form-check-label" for="TravelLeg_AnyOtherExpense">{{ 'AnyOtherExpense' | localize }}</label>
+                                            </div>
+                                            @if (leg.anyOtherExpense) {
+                                                <input
+                                                    type="text"
+                                                    class="form-control"
+                                                    maxlength="500"
+                                                    name="LegOtherComments"
+                                                    [placeholder]="'OtherComments' | localize"
+                                                    [attr.aria-label]="'OtherComments' | localize"
+                                                    [ngModel]="leg.otherComments"
+                                                    (ngModelChange)="updateLeg(leg.key, { otherComments: $event })" />
+                                            }
+                                        </div>
+                                    </div>
+
+                                    <!-- Legacy Travel Detail Cost grid, edited in place. -->
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <h6 class="mb-0">{{ 'TravelCosts' | localize }}</h6>
+                                        <button type="button" class="btn btn-light-primary btn-sm" (click)="addCost(leg.key)">
+                                            <i class="fa fa-plus"></i>
+                                            {{ 'AddCost' | localize }}
+                                        </button>
+                                    </div>
+                                    <div class="table-responsive mb-5">
+                                        <table class="table align-middle mb-0">
+                                            <thead>
+                                                <tr>
+                                                    <th style="min-width: 220px">{{ 'ExpenseType' | localize }} *</th>
+                                                    <th style="min-width: 140px">{{ 'Currency' | localize }}</th>
+                                                    <th class="text-end" style="min-width: 150px">{{ 'Amount' | localize }} *</th>
+                                                    <th style="min-width: 220px">{{ 'Comments' | localize }}</th>
+                                                    <th style="width: 60px"></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @for (cost of leg.costs; track cost.key) {
+                                                    <tr>
+                                                        <td>
+                                                            <select
+                                                                class="form-select"
+                                                                [name]="'CostExpenseType_' + cost.key"
+                                                                [attr.aria-label]="'ExpenseType' | localize"
+                                                                [ngModel]="cost.expenseTypeId"
+                                                                (ngModelChange)="updateCost(leg.key, cost.key, { expenseTypeId: $event })"
+                                                                required>
+                                                                <option [ngValue]="undefined"></option>
+                                                                @for (item of expenseTypes(); track item.id) {
+                                                                    <option [ngValue]="item.id">{{ item.nameEn }}</option>
+                                                                }
+                                                            </select>
+                                                        </td>
+                                                        <td>
+                                                            <select
+                                                                class="form-select"
+                                                                [name]="'CostCurrency_' + cost.key"
+                                                                [attr.aria-label]="'Currency' | localize"
+                                                                [ngModel]="cost.currencyId"
+                                                                (ngModelChange)="updateCost(leg.key, cost.key, { currencyId: $event })">
+                                                                <option [ngValue]="undefined"></option>
+                                                                @for (item of currencies(); track item.id) {
+                                                                    <option [ngValue]="item.id">{{ currencyLabel(item) }}</option>
+                                                                }
+                                                            </select>
+                                                        </td>
+                                                        <td>
+                                                            <input
+                                                                class="form-control text-end"
+                                                                type="number"
+                                                                step="0.001"
+                                                                min="0"
+                                                                [name]="'CostAmount_' + cost.key"
+                                                                [attr.aria-label]="'Amount' | localize"
+                                                                [ngModel]="cost.amount"
+                                                                (ngModelChange)="updateCost(leg.key, cost.key, { amount: $event })"
+                                                                required />
+                                                        </td>
+                                                        <td>
+                                                            <input
+                                                                class="form-control"
+                                                                type="text"
+                                                                maxlength="500"
+                                                                [name]="'CostComments_' + cost.key"
+                                                                [attr.aria-label]="'Comments' | localize"
+                                                                [ngModel]="cost.comments"
+                                                                (ngModelChange)="updateCost(leg.key, cost.key, { comments: $event })" />
+                                                        </td>
+                                                        <td class="text-end">
+                                                            <button
+                                                                type="button"
+                                                                class="btn btn-icon btn-sm btn-light-danger"
+                                                                [title]="'Delete' | localize"
+                                                                [attr.aria-label]="'Delete' | localize"
+                                                                (click)="removeCost(leg.key, cost.key)">
+                                                                <i class="fa fa-trash"></i>
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                } @empty {
+                                                    <tr>
+                                                        <td colspan="5" class="text-center text-muted">{{ 'NoData' | localize }}</td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label class="form-label" for="TravelLeg_Comments">{{ 'Comments' | localize }}</label>
+                                            <textarea
+                                                id="TravelLeg_Comments"
+                                                class="form-control"
+                                                rows="2"
+                                                name="LegComments"
+                                                maxlength="500"
+                                                [ngModel]="leg.comments"
+                                                (ngModelChange)="updateLeg(leg.key, { comments: $event })"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
                         }
+
+                        <div class="row">
+                            <div class="col-md-12 mb-5">
+                                <label class="form-label" for="Travel_TravelPurpose">{{ 'TravelPurpose' | localize }}</label>
+                                <textarea
+                                    id="Travel_TravelPurpose"
+                                    #travelPurposeInput="ngModel"
+                                    class="form-control"
+                                    rows="3"
+                                    name="TravelPurpose"
+                                    maxlength="4000"
+                                    [ngModel]="record().travelPurpose"
+                                    (ngModelChange)="updateField('travelPurpose', $event)"></textarea>
+                                <validation-messages [formCtrl]="travelPurposeInput" />
+                            </div>
+                        </div>
                         <div class="row">
                             <div class="col-md-12 mb-5">
                                 <label class="form-label" for="Travel_Comments">{{ 'Comments' | localize }}</label>
@@ -160,7 +683,7 @@
                                     class="form-control"
                                     rows="3"
                                     name="Comments"
-                                    maxlength="1000"
+                                    maxlength="500"
                                     [ngModel]="record().comments"
                                     (ngModelChange)="updateField('comments', $event)"></textarea>
                                 <validation-messages [formCtrl]="commentsInput" />
@@ -174,7 +697,7 @@
                         <button
                             type="submit"
                             class="btn btn-primary fw-bold"
-                            [disabled]="!recordForm.form.valid"
+                            [disabled]="!recordForm.form.valid || !canSave()"
                             [buttonBusy]="saving()"
                             [busyText]="l('SavingWithThreeDot')">
                             <i class="fa fa-save"></i>

@@ -1,0 +1,150 @@
+<div
+    appBsModal
+    #createOrEditModal="bs-modal"
+    (onShown)="onShown()"
+    class="modal fade"
+    tabindex="-1"
+    role="dialog"
+    aria-hidden="true"
+    [config]="{ backdrop: 'static', keyboard: !saving() }">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            @if (active()) {
+                <form #recordForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                    <div class="modal-header">
+                        <h4 class="modal-title">
+                            @if (record().id) {
+                                <span>{{ 'EditItem' | localize }}: {{ 'TravelCancellationRequest' | localize }}</span>
+                            } @else {
+                                <span>{{ 'CreateNewItem' | localize }}: {{ 'TravelCancellationRequest' | localize }}</span>
+                            }
+                        </h4>
+                        <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-12 mb-5">
+                                <label class="form-label required" for="TravelCancellationRequest_TravelId">{{ 'Travel' | localize }}</label>
+                                <select
+                                    id="TravelCancellationRequest_TravelId"
+                                    #travelIdInput="ngModel"
+                                    class="form-select"
+                                    name="TravelId"
+                                    [ngModel]="record().travelId"
+                                    (ngModelChange)="updateField('travelId', $event)"
+                                    [disabled]="!!record().id"
+                                    required>
+                                    <option [ngValue]="undefined"></option>
+                                    @for (travel of travels(); track travel.id) {
+                                        <option [ngValue]="travel.id">{{ travelLabel(travel) }}</option>
+                                    }
+                                </select>
+                                <validation-messages [formCtrl]="travelIdInput" />
+                            </div>
+                        </div>
+                        <!-- Read-only, copied from the trip (legacy RequestEmployee, Applicant, TravelType,
+                             StartDate, EndDate). -->
+                        <div class="row">
+                            <div class="col-md-6 mb-5">
+                                <label class="form-label" for="TravelCancellationRequest_Employee">{{ 'Employee' | localize }}</label>
+                                <input
+                                    id="TravelCancellationRequest_Employee"
+                                    class="form-control"
+                                    type="text"
+                                    [value]="employeeText()"
+                                    disabled />
+                            </div>
+                            <div class="col-md-6 mb-5">
+                                <label class="form-label" for="TravelCancellationRequest_Applicant">{{ 'Applicant' | localize }}</label>
+                                <input
+                                    id="TravelCancellationRequest_Applicant"
+                                    class="form-control"
+                                    type="text"
+                                    [value]="selectedTravel()?.applicantFullNameEn ?? ''"
+                                    disabled />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-5">
+                                <label class="form-label" for="TravelCancellationRequest_TravelType">{{ 'TravelType' | localize }}</label>
+                                <input
+                                    id="TravelCancellationRequest_TravelType"
+                                    class="form-control"
+                                    type="text"
+                                    [value]="selectedTravel()?.travelTypeNameEn ?? ''"
+                                    disabled />
+                            </div>
+                            <div class="col-md-4 mb-5">
+                                <label class="form-label" for="TravelCancellationRequest_StartDate">{{ 'StartDate' | localize }}</label>
+                                <input
+                                    id="TravelCancellationRequest_StartDate"
+                                    class="form-control"
+                                    type="text"
+                                    [value]="(selectedTravel()?.startDate | luxonFormat: 'yyyy-MM-dd') ?? ''"
+                                    disabled />
+                            </div>
+                            <div class="col-md-4 mb-5">
+                                <label class="form-label" for="TravelCancellationRequest_EndDate">{{ 'EndDate' | localize }}</label>
+                                <input
+                                    id="TravelCancellationRequest_EndDate"
+                                    class="form-control"
+                                    type="text"
+                                    [value]="(selectedTravel()?.endDate | luxonFormat: 'yyyy-MM-dd') ?? ''"
+                                    disabled />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 mb-5">
+                                <label class="form-label" for="TravelCancellationRequest_TravelCancelReasonId">{{ 'TravelCancelReason' | localize }}</label>
+                                <select
+                                    id="TravelCancellationRequest_TravelCancelReasonId"
+                                    class="form-select"
+                                    name="TravelCancelReasonId"
+                                    [ngModel]="record().travelCancelReasonId"
+                                    (ngModelChange)="updateField('travelCancelReasonId', $event)">
+                                    <option [ngValue]="undefined"></option>
+                                    @for (item of cancelReasons(); track item.id) {
+                                        <option [ngValue]="item.id">{{ item.nameEn }}</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 mb-5">
+                                <label class="form-label" for="TravelCancellationRequest_RequestComments">{{ 'RequestComments' | localize }}</label>
+                                <textarea
+                                    id="TravelCancellationRequest_RequestComments"
+                                    class="form-control"
+                                    rows="3"
+                                    name="RequestComments"
+                                    maxlength="1000"
+                                    [ngModel]="record().requestComments"
+                                    (ngModelChange)="updateField('requestComments', $event)"></textarea>
+                            </div>
+                        </div>
+                        @if (!record().id) {
+                            <record-directly-check
+                                requestType="TravelCancellationRequest"
+                                [value]="record().recordDirectly"
+                                (valueChange)="updateField('recordDirectly', $event)" />
+                        }
+                    </div>
+                    <div class="modal-footer">
+                        <button [disabled]="saving()" type="button" class="btn btn-light-primary fw-bold" (click)="close()">
+                            {{ 'Cancel' | localize }}
+                        </button>
+                        <button
+                            type="submit"
+                            class="btn btn-primary fw-bold"
+                            [disabled]="!recordForm.form.valid"
+                            [buttonBusy]="saving()"
+                            [busyText]="l('SavingWithThreeDot')">
+                            <i class="fa fa-save"></i>
+                            <span>{{ 'Save' | localize }}</span>
+                        </button>
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+</div>
