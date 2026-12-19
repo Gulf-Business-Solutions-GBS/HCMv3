@@ -33,12 +33,12 @@
                             {{ 'Actions' | localize }}
                         </th>
                         <th style="min-width: 160px">{{ 'Company' | localize }}</th>
-                        <th style="min-width: 160px">{{ 'Position' | localize }}</th>
                         <th style="min-width: 140px" pSortableColumn="startDate">
                             {{ 'StartDate' | localize }}
                             <p-sortIcon field="startDate" />
                         </th>
                         <th style="min-width: 140px">{{ 'EndDate' | localize }}</th>
+                        <th style="min-width: 160px">{{ 'Position' | localize }}</th>
                         <th style="min-width: 200px">{{ 'Responsibilities' | localize }}</th>
                     </tr>
                 </ng-template>
@@ -59,9 +59,9 @@
                             </button>
                         </td>
                         <td>{{ record.company }}</td>
-                        <td>{{ record.position }}</td>
                         <td>{{ record.startDate | luxonFormat: 'yyyy-MM-dd' }}</td>
                         <td>{{ record.endDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                        <td>{{ record.position }}</td>
                         <td>{{ record.responsibilities }}</td>
                     </tr>
                 </ng-template>

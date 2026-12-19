@@ -29,4 +29,18 @@ public class ApplicantCV : FullAuditedEntity, IMustHaveTenant
     public virtual string CVName { get; set; }
 
     public virtual DateTime UploadDate { get; set; }
+
+    /// <summary>
+    /// Legacy computed <c>EmailCVName</c>: the CV name alone when the applicant has no email, the email alone
+    /// when the CV has no name, otherwise "email-CVName".
+    /// </summary>
+    public static string BuildEmailCVName(string email, string cvName)
+    {
+        if (string.IsNullOrWhiteSpace(email))
+        {
+            return cvName ?? "";
+        }
+
+        return string.IsNullOrWhiteSpace(cvName) ? email : $"{email}-{cvName}";
+    }
 }

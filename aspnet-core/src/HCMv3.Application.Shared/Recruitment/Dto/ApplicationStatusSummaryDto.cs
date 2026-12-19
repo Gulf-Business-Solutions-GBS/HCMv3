@@ -21,6 +21,10 @@ public class ApplicationStatusSummaryDto : EntityDto<int>
 
     public string VacancyTitle { get; set; }
 
+    public string VacancyJobTitleNameEn { get; set; }
+
+    public string VacancyJobTitleNameAr { get; set; }
+
     public int? ApplicantCVId { get; set; }
 
     public string CVName { get; set; }

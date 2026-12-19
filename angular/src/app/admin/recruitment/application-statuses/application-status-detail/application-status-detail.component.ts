@@ -15,7 +15,7 @@ import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { CreateOrEditApplicationStatusModalComponent } from '../create-or-edit-application-status-modal.component';
 import { InterviewDetailsComponent } from '../../interview-details/interview-details.component';
 import { ApplicationStatusHistoryTabComponent } from './application-status-history-tab.component';
-import { APP_STATUS_KEYS } from './app-status-names';
+import { appStatusKey } from './app-status-names';
 
 interface RecordTab {
     /** Goes in the URL fragment (`/application-statuses/12#interviews`), so a refresh keeps the tab. */
@@ -125,7 +125,7 @@ export class ApplicationStatusDetailComponent extends AppComponentBase implement
     }
 
     statusKey(value: number | undefined): string {
-        return value === undefined || value === null ? '' : (APP_STATUS_KEYS[value] ?? String(value));
+        return appStatusKey(value);
     }
 
     genderKey(value: Gender | undefined): string {

@@ -109,8 +109,7 @@ public class VacancyStatusReportQueryHelper : ITransientDependency
                 ? dept
                 : string.Empty;
 
-            row.StatusCounts = System.Enum.GetValues(typeof(AppStatus))
-                .Cast<AppStatus>()
+            row.StatusCounts = AppStatusOrder.Display
                 .Select(status => new VacancyStatusCountDto
                 {
                     Status = status,
@@ -118,6 +117,38 @@ public class VacancyStatusReportQueryHelper : ITransientDependency
                 })
                 .ToList();
         }
+    }
+
+    /// <summary>
+    /// Legacy <c>Table2(vacancyId)</c>, the drill-down opened by double-clicking a vacancy row: every
+    /// application on the vacancy that has a CV, with the applicant's first, second and last name (legacy
+    /// leaves the third name out here).
+    /// </summary>
+    public async Task<List<VacancyApplicantRowDto>> GetApplicantsAsync(int vacancyId, bool useArabicNames)
+    {
+        var rows = await _applicationStatusRepository.GetAll()
+            .Where(r => r.VacancyId == vacancyId && r.ApplicantCVId != null)
+            .OrderBy(r => r.Id)
+            .Select(r => new
+            {
+                ApplicantCVId = r.ApplicantCVId.Value,
+                r.ApplicantCV.ApplicantId,
+                r.AppStatus,
+                First = useArabicNames ? r.ApplicantCV.Applicant.FirstNameAr : r.ApplicantCV.Applicant.FirstNameEn,
+                Second = useArabicNames ? r.ApplicantCV.Applicant.SecondNameAr : r.ApplicantCV.Applicant.SecondNameEn,
+                Last = useArabicNames ? r.ApplicantCV.Applicant.LastNameAr : r.ApplicantCV.Applicant.LastNameEn
+            })
+            .ToListAsync();
+
+        return rows
+            .Select(r => new VacancyApplicantRowDto
+            {
+                ApplicantCVId = r.ApplicantCVId,
+                ApplicantId = r.ApplicantId,
+                AppStatus = r.AppStatus,
+                ApplicantName = string.Join(" ", new[] { r.First, r.Second, r.Last }.Where(p => !string.IsNullOrWhiteSpace(p)))
+            })
+            .ToList();
     }
 
     public class VacancyRow

@@ -131,28 +131,15 @@ public class ApplicantCVsAppService : HCMv3AppServiceBase, IApplicantCVsAppServi
 
     private static ApplicantCVDto ToDto(ApplicantCV entity)
     {
-        var email = entity.Applicant?.Email;
-        var cvName = entity.CVName;
-        string emailCvName;
-        if (email.IsNullOrWhiteSpace())
-        {
-            emailCvName = cvName ?? "";
-        }
-        else if (cvName.IsNullOrWhiteSpace())
-        {
-            emailCvName = email;
-        }
-        else
-        {
-            emailCvName = $"{email}-{cvName}";
-        }
+        var emailCvName = ApplicantCV.BuildEmailCVName(entity.Applicant?.Email, entity.CVName);
 
         return new ApplicantCVDto
         {
             Id = entity.Id,
             ApplicantId = entity.ApplicantId,
             ApplicantFullNameEn = entity.Applicant != null
-                ? $"{entity.Applicant.FirstNameEn} {entity.Applicant.LastNameEn}"
+                ? string.Join(" ", new[] { entity.Applicant.FirstNameEn, entity.Applicant.SecondNameEn, entity.Applicant.ThirdNameEn, entity.Applicant.LastNameEn }
+                    .Where(p => !string.IsNullOrWhiteSpace(p)).Select(p => p.Trim()))
                 : null,
             JobTitleId = entity.JobTitleId,
             JobTitleNameEn = entity.JobTitle?.NameEn,

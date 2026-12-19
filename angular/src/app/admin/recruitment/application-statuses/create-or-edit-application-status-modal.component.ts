@@ -1,4 +1,4 @@
-import { Component, inject, output, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, output, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     ApplicantCVDto,
@@ -18,6 +18,7 @@ import { FormsModule } from '@angular/forms';
 import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { APP_STATUS_OPTIONS } from './application-status-detail/app-status-names';
 
 @Component({
     selector: 'createOrEditApplicationStatusModal',
@@ -39,15 +40,14 @@ export class CreateOrEditApplicationStatusModalComponent extends AppComponentBas
     readonly vacancies = signal<VacancyDto[]>([]);
     readonly applicantCVs = signal<ApplicantCVDto[]>([]);
 
-    readonly appStatuses = [
-        { value: AppStatus.Applied, name: 'Applied' },
-        { value: AppStatus.Shortlisted, name: 'Shortlisted' },
-        { value: AppStatus.Interviewed, name: 'Interviewed' },
-        { value: AppStatus.JobOffer, name: 'JobOffer' },
-        { value: AppStatus.Hired, name: 'Hired' },
-        { value: AppStatus.Rejected, name: 'Rejected' },
-        { value: AppStatus.Joined, name: 'Joined' },
-    ];
+    /** All legacy statuses, in legacy (pipeline) order. */
+    readonly appStatuses = APP_STATUS_OPTIONS;
+
+    /** Legacy display-only "Applicant FullNameEn": follows the chosen CV. */
+    readonly applicantFullName = computed(() => {
+        const cvId = this.record().applicantCVId;
+        return this.applicantCVs().find((c) => c.id === cvId)?.applicantFullNameEn ?? '';
+    });
 
     show(id?: number): void {
         this.active.set(true);

@@ -14,33 +14,43 @@
                     [exporting]="exporting()"
                     (search)="reloadPage()"
                     (exportExcel)="exportToExcel()">
-                    <div class="form-group mr-2">
-                        <label>{{ 'FirstName' | localize }}</label>
+                    <div class="col-md-3">
+                        <label class="form-label">{{ 'FirstName' | localize }}</label>
                         <input type="text" class="form-control" [(ngModel)]="firstName" />
                     </div>
-                    <div class="form-group mr-2">
-                        <label>{{ 'LastName' | localize }}</label>
+                    <div class="col-md-3">
+                        <label class="form-label">{{ 'LastName' | localize }}</label>
                         <input type="text" class="form-control" [(ngModel)]="lastName" />
                     </div>
-                    <div class="form-group mr-2">
-                        <label>{{ 'Gender' | localize }}</label>
-                        <p-select [options]="genderOptions" [(ngModel)]="gender" [showClear]="true" />
-                    </div>
-                    <div class="form-group mr-2">
-                        <label>{{ 'Nationality' | localize }}</label>
-                        <input type="number" class="form-control" [(ngModel)]="nationalityId" />
-                    </div>
-                    <div class="form-group mr-2">
-                        <label>{{ 'MaritalStatus' | localize }}</label>
-                        <input type="number" class="form-control" [(ngModel)]="maritalStatusId" />
-                    </div>
-                    <div class="form-group mr-2">
-                        <label>{{ 'AgeFrom' | localize }}</label>
+                    <div class="col-md-3">
+                        <label class="form-label">{{ 'AgeFrom' | localize }}</label>
                         <input type="number" class="form-control" [(ngModel)]="ageFrom" />
                     </div>
-                    <div class="form-group mr-2">
-                        <label>{{ 'AgeTo' | localize }}</label>
+                    <div class="col-md-3">
+                        <label class="form-label">{{ 'AgeTo' | localize }}</label>
                         <input type="number" class="form-control" [(ngModel)]="ageTo" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">{{ 'Nationality' | localize }}</label>
+                        <p-select class="w-100"
+                            [options]="nationalityOptions()"
+                            [(ngModel)]="nationalityId"
+                            [showClear]="true"
+                            [filter]="true"
+                            appendTo="body" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">{{ 'Gender' | localize }}</label>
+                        <p-select class="w-100" [options]="genderOptions" [(ngModel)]="gender" [showClear]="true" appendTo="body" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">{{ 'MaritalStatus' | localize }}</label>
+                        <p-select class="w-100"
+                            [options]="maritalStatusOptions()"
+                            [(ngModel)]="maritalStatusId"
+                            [showClear]="true"
+                            [filter]="true"
+                            appendTo="body" />
                     </div>
                 </grid-report-filter>
 
@@ -71,11 +81,11 @@
                                     <th style="min-width: 140px">{{ 'MaritalStatus' | localize }}</th>
                                     <th style="min-width: 100px">{{ 'Gender' | localize }}</th>
                                     <th style="min-width: 90px">{{ 'Age' | localize }}</th>
-                                    <th style="min-width: 140px">{{ 'Phone' | localize }}</th>
+                                    <th style="min-width: 140px">{{ 'Mobile' | localize }}</th>
                                 </tr>
                             </ng-template>
                             <ng-template #body let-record="$implicit">
-                                <tr>
+                                <tr class="cursor-pointer" (dblclick)="openApplicant(record)">
                                     <td style="min-width: 120px">
                                         <span pTooltip="{{ record.code }}" class="hide-overflown">
                                             {{ record.code }}
@@ -86,7 +96,7 @@
                                     <td style="min-width: 200px">{{ record.email }}</td>
                                     <td style="min-width: 140px">{{ record.nationalityName }}</td>
                                     <td style="min-width: 140px">{{ record.maritalStatusName }}</td>
-                                    <td style="min-width: 100px">{{ record.gender }}</td>
+                                    <td style="min-width: 100px">{{ record.gender ? (record.gender | localize) : '' }}</td>
                                     <td style="min-width: 90px">{{ record.age }}</td>
                                     <td style="min-width: 140px">{{ record.mobile }}</td>
                                 </tr>

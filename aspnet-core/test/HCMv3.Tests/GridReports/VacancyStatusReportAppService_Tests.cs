@@ -136,6 +136,36 @@ public class VacancyStatusReportAppService_Tests : AppTestBase
     }
 
     [Fact]
+    public async Task Should_List_The_Applicants_Of_A_Vacancy_For_The_Drill_Down()
+    {
+        var vacancy = CreateVacancy("VAC-DRILL");
+        var other = CreateVacancy("VAC-OTHER");
+        AddApplication(vacancy, AppStatus.Interview2);
+        AddApplication(vacancy, AppStatus.OnHold);
+        AddApplication(other, AppStatus.Applied);
+
+        var result = await _appService.GetVacancyApplicants(new GetVacancyApplicantsInput { VacancyId = vacancy.Id });
+
+        result.Items.Count.ShouldBe(2);
+        result.Items.Select(r => r.AppStatus).ShouldBe(new[] { AppStatus.Interview2, AppStatus.OnHold });
+        result.Items[0].ApplicantName.ShouldBe("F L");
+        result.Items[0].ApplicantId.ShouldBeGreaterThan(0);
+        result.Items[0].ApplicantCVId.ShouldBeGreaterThan(0);
+    }
+
+    [Fact]
+    public async Task Should_Return_Status_Counts_In_The_Legacy_Display_Order()
+    {
+        var vacancy = CreateVacancy("VAC-ORDER");
+        AddApplication(vacancy, AppStatus.Interview3);
+
+        var row = (await _appService.GetVacancyStatusReport(new GetVacancyStatusReportInput { VacancyId = vacancy.Id })).Items.Single();
+
+        row.StatusCounts.Select(c => c.Status).ShouldBe(AppStatusOrder.Display);
+        row.StatusCounts.Single(c => c.Status == AppStatus.Interview3).Count.ShouldBe(1);
+    }
+
+    [Fact]
     public async Task Should_Export_With_One_Column_Header_Per_AppStatus_Value()
     {
         var vacancy = CreateVacancy("VAC-EXP");

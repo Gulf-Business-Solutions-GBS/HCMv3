@@ -156,6 +156,12 @@ public class ApplicantsAppService : HCMv3AppServiceBase, IApplicantsAppService
             throw new UserFriendlyException(L("DuplicateCodeFound"));
         }
 
+        // Legacy [RuleRequiredField] + "must not be 0" on CivilID: a long is never null, so 0 is "blank".
+        if (entity.CivilID == 0)
+        {
+            throw new UserFriendlyException(L("Recruitment_CivilIdCannotBeBlank"));
+        }
+
         if (entity.BirthDate == default || entity.BirthDate.Date >= DateTime.Now.Date)
         {
             throw new UserFriendlyException(L("Recruitment_BirthDateCannotBeFutureOrToday"));

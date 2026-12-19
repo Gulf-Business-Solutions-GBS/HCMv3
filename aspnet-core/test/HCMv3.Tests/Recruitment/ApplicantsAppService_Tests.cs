@@ -58,6 +58,17 @@ public class ApplicantsAppService_Tests : RecruitmentAppServiceTestBase
     }
 
     [Fact]
+    public async Task Should_Throw_When_Civil_Id_Is_Zero()
+    {
+        var service = CreateAppService();
+
+        var dto = ValidDto(CreateNationality());
+        dto.CivilID = 0;
+
+        await Should.ThrowAsync<UserFriendlyException>(() => service.CreateOrEdit(dto));
+    }
+
+    [Fact]
     public async Task Should_Throw_When_BirthDate_Is_Today_Or_Future()
     {
         var nationalityId = CreateNationality();

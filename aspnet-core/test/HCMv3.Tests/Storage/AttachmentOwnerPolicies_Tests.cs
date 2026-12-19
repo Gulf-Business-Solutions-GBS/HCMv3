@@ -177,6 +177,7 @@ public class AttachmentOwnerPolicies_Tests : AppTestBase
     [InlineData("EmployeeHealthReimburse")]
     [InlineData("ApplicantCV")]
     [InlineData("Vacancy")]
+    [InlineData("InterviewDetails")]
     [InlineData("TravelFeedback")]
     [InlineData("OrganizationDocument")]
     [InlineData("Asset")]

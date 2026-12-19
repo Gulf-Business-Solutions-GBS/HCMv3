@@ -29,7 +29,7 @@
                                     required>
                                     <option [ngValue]="undefined"></option>
                                     @for (item of applicationStatuses(); track item.id) {
-                                        <option [ngValue]="item.id">{{ item.applicantFullNameEn }} - {{ item.vacancyTitle }}</option>
+                                        <option [ngValue]="item.id">{{ item.applicantFullNameEn }} - {{ item.vacancyJobTitleNameEn || item.vacancyTitle }}</option>
                                     }
                                 </select>
                                 <validation-messages [formCtrl]="applicationStatusInput" />
@@ -37,24 +37,30 @@
                         }
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label class="form-label" for="InterviewDetails_InterviewDate">{{ 'InterviewDate' | localize }}</label>
+                                <label class="form-label required" for="InterviewDetails_InterviewDate">{{ 'InterviewDate' | localize }}</label>
                                 <input
                                     id="InterviewDetails_InterviewDate"
+                                    #interviewDateInput="ngModel"
+                                    required
                                     type="date"
                                     class="form-control"
                                     name="InterviewDate"
                                     [ngModel]="record().interviewDate?.toISODate()"
                                     (ngModelChange)="updateDateField('interviewDate', $event)" />
+                                <validation-messages [formCtrl]="interviewDateInput" />
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label class="form-label" for="InterviewDetails_InterviewTime">{{ 'InterviewTime' | localize }}</label>
+                                <label class="form-label required" for="InterviewDetails_InterviewTime">{{ 'InterviewTime' | localize }}</label>
                                 <input
                                     id="InterviewDetails_InterviewTime"
+                                    #interviewTimeInput="ngModel"
+                                    required
                                     type="time"
                                     class="form-control"
                                     name="InterviewTime"
                                     [ngModel]="record().interviewTime?.toFormat('HH:mm')"
                                     (ngModelChange)="updateTimeField('interviewTime', $event)" />
+                                <validation-messages [formCtrl]="interviewTimeInput" />
                             </div>
                         </div>
                         <div class="mb-3">
@@ -68,73 +74,96 @@
                                 (ngModelChange)="updateField('place', $event)"
                                 maxlength="200" />
                         </div>
-                        <div class="row">
-                            <div class="col-md-4 mb-3">
+                        <div class="border rounded p-4 mb-3">
+                            <h6 class="mb-3">{{ 'Interviewer1' | localize }}</h6>
+                            <div class="mb-3">
                                 <label class="form-label required" for="InterviewDetails_Interviewer1Id">{{ 'Interviewer1' | localize }}</label>
-                                <input
+                                <select
                                     id="InterviewDetails_Interviewer1Id"
                                     #interviewer1Input="ngModel"
-                                    type="number"
-                                    class="form-control"
+                                    class="form-select"
                                     name="Interviewer1Id"
                                     [ngModel]="record().interviewer1Id"
                                     (ngModelChange)="updateField('interviewer1Id', $event)"
-                                    required />
+                                    required>
+                                    <option [ngValue]="undefined"></option>
+                                    @for (item of employees(); track item.id) {
+                                        <option [ngValue]="item.id">{{ employeeLabel(item) }}</option>
+                                    }
+                                </select>
                                 <validation-messages [formCtrl]="interviewer1Input" />
                             </div>
-                            <div class="col-md-4 mb-3">
-                                <label class="form-label" for="InterviewDetails_Interviewer2Id">{{ 'Interviewer2' | localize }}</label>
-                                <input
-                                    id="InterviewDetails_Interviewer2Id"
-                                    type="number"
-                                    class="form-control"
-                                    name="Interviewer2Id"
-                                    [ngModel]="record().interviewer2Id"
-                                    (ngModelChange)="updateField('interviewer2Id', $event)" />
-                            </div>
-                            <div class="col-md-4 mb-3">
-                                <label class="form-label" for="InterviewDetails_Interviewer3Id">{{ 'Interviewer3' | localize }}</label>
-                                <input
-                                    id="InterviewDetails_Interviewer3Id"
-                                    type="number"
-                                    class="form-control"
-                                    name="Interviewer3Id"
-                                    [ngModel]="record().interviewer3Id"
-                                    (ngModelChange)="updateField('interviewer3Id', $event)" />
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-4 mb-3">
+                            <div>
                                 <label class="form-label" for="InterviewDetails_Comments1">{{ 'Comments1' | localize }}</label>
                                 <textarea
                                     id="InterviewDetails_Comments1"
                                     class="form-control"
                                     name="Comments1"
-                                    rows="2"
+                                    rows="5"
                                     [ngModel]="record().comments1"
                                     (ngModelChange)="updateField('comments1', $event)"></textarea>
                             </div>
-                            <div class="col-md-4 mb-3">
+                        </div>
+                        <div class="border rounded p-4 mb-3">
+                            <h6 class="mb-3">{{ 'Interviewer2' | localize }}</h6>
+                            <div class="mb-3">
+                                <label class="form-label" for="InterviewDetails_Interviewer2Id">{{ 'Interviewer2' | localize }}</label>
+                                <select
+                                    id="InterviewDetails_Interviewer2Id"
+                                    class="form-select"
+                                    name="Interviewer2Id"
+                                    [ngModel]="record().interviewer2Id"
+                                    (ngModelChange)="updateField('interviewer2Id', $event)">
+                                    <option [ngValue]="undefined"></option>
+                                    @for (item of employees(); track item.id) {
+                                        <option [ngValue]="item.id">{{ employeeLabel(item) }}</option>
+                                    }
+                                </select>
+                            </div>
+                            <div>
                                 <label class="form-label" for="InterviewDetails_Comments2">{{ 'Comments2' | localize }}</label>
                                 <textarea
                                     id="InterviewDetails_Comments2"
                                     class="form-control"
                                     name="Comments2"
-                                    rows="2"
+                                    rows="5"
                                     [ngModel]="record().comments2"
                                     (ngModelChange)="updateField('comments2', $event)"></textarea>
                             </div>
-                            <div class="col-md-4 mb-3">
+                        </div>
+                        <div class="border rounded p-4 mb-3">
+                            <h6 class="mb-3">{{ 'Interviewer3' | localize }}</h6>
+                            <div class="mb-3">
+                                <label class="form-label" for="InterviewDetails_Interviewer3Id">{{ 'Interviewer3' | localize }}</label>
+                                <select
+                                    id="InterviewDetails_Interviewer3Id"
+                                    class="form-select"
+                                    name="Interviewer3Id"
+                                    [ngModel]="record().interviewer3Id"
+                                    (ngModelChange)="updateField('interviewer3Id', $event)">
+                                    <option [ngValue]="undefined"></option>
+                                    @for (item of employees(); track item.id) {
+                                        <option [ngValue]="item.id">{{ employeeLabel(item) }}</option>
+                                    }
+                                </select>
+                            </div>
+                            <div>
                                 <label class="form-label" for="InterviewDetails_Comments3">{{ 'Comments3' | localize }}</label>
                                 <textarea
                                     id="InterviewDetails_Comments3"
                                     class="form-control"
                                     name="Comments3"
-                                    rows="2"
+                                    rows="5"
                                     [ngModel]="record().comments3"
                                     (ngModelChange)="updateField('comments3', $event)"></textarea>
                             </div>
                         </div>
+                        @if (record().id) {
+                            <div class="mb-3">
+                                <label class="form-label">{{ 'Attachments' | localize }}</label>
+                                <app-attachments entityType="InterviewDetails" [entityId]="record().id" />
+                            </div>
+                        }
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" (click)="close()" [disabled]="saving()">

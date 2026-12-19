@@ -564,6 +564,23 @@ public class ApplicantCVAttachmentOwnerPolicy : ScreenPermissionAttachmentOwnerP
     protected override string EditPermission => AppPermissions.Pages_Recruitment_ApplicantCVs_Edit;
 }
 
+/// <summary>Papers of an interview (assessment sheets, the interviewers' notes).</summary>
+public class InterviewDetailsAttachmentOwnerPolicy : ScreenPermissionAttachmentOwnerPolicy<InterviewDetails>
+{
+    public const string Type = "InterviewDetails";
+
+    public InterviewDetailsAttachmentOwnerPolicy(IRepository<InterviewDetails> repository, IPermissionChecker permissionChecker)
+        : base(repository, permissionChecker)
+    {
+    }
+
+    public override string EntityType => Type;
+
+    protected override string ViewPermission => AppPermissions.Pages_Recruitment_InterviewDetails;
+
+    protected override string EditPermission => AppPermissions.Pages_Recruitment_InterviewDetails_Edit;
+}
+
 /// <summary>Job description and approval papers on a vacancy.</summary>
 public class VacancyAttachmentOwnerPolicy : ScreenPermissionAttachmentOwnerPolicy<Vacancy>
 {

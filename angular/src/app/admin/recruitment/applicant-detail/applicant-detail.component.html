@@ -6,7 +6,7 @@
                 <h3 class="card-title align-items-start flex-column">
                     <span class="fw-bolder text-gray-900">
                         @if (applicant()) {
-                            <span>{{ applicant().code }} - {{ applicant().firstNameEn }} {{ applicant().lastNameEn }}</span>
+                            <span>{{ applicant().code }} - {{ fullNameEn() }}</span>
                         }
                     </span>
                 </h3>

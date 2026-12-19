@@ -17,7 +17,9 @@ public class VacancyDto : EntityDto<int>
 
     public int? JobTitleId { get; set; }
 
+    public string JobTitleCode { get; set; }
     public string JobTitleNameEn { get; set; }
+    public string JobTitleNameAr { get; set; }
 
     public DateTime PublishOn { get; set; }
 

@@ -1,4 +1,60 @@
-@if (record()) {
+<div class="d-flex justify-content-end mb-3">
+    @if ('Pages.Recruitment.ApplicantCVs.Create' | permission) {
+        <button type="button" class="btn btn-primary btn-sm" (click)="createCv()">
+            <i class="fa fa-plus"></i>
+            {{ 'CreateNew' | localize }}
+        </button>
+    }
+</div>
+
+<div class="table-responsive mb-5" [busyIf]="loading()">
+    <table class="table table-row-dashed table-hover align-middle">
+        <thead>
+            <tr class="fw-bold text-muted">
+                <th style="width: 150px">{{ 'Actions' | localize }}</th>
+                <th style="min-width: 220px">{{ 'CvName' | localize }}</th>
+                <th style="min-width: 180px">{{ 'JobTitle' | localize }}</th>
+                <th style="min-width: 140px">{{ 'UploadDate' | localize }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (cv of cvs(); track cv.id) {
+                <tr [class.table-active]="record()?.id === cv.id">
+                    <td>
+                        <button
+                            type="button"
+                            class="btn btn-icon btn-light-primary btn-sm me-2"
+                            [title]="'Details' | localize"
+                            (click)="openCv(cv.id)">
+                            <i class="fa fa-folder-open"></i>
+                        </button>
+                        @if ('Pages.Recruitment.ApplicantCVs.Delete' | permission) {
+                            <button
+                                type="button"
+                                class="btn btn-icon btn-light-danger btn-sm"
+                                [title]="'Delete' | localize"
+                                (click)="deleteCv(cv)">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        }
+                    </td>
+                    <td>
+                        <a href="javascript:;" (click)="openCv(cv.id)">{{ cv.cvName || '-' }}</a>
+                    </td>
+                    <td>{{ cv.jobTitleNameEn }}</td>
+                    <td>{{ cv.uploadDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    @if (cvs().length === 0 && !loading()) {
+        <div class="primeng-no-data">{{ 'NoData' | localize }}</div>
+    }
+</div>
+
+@if (record(); as cv) {
+    <div class="separator separator-dashed mb-5"></div>
+    <h6 class="mb-4">{{ 'ApplicantCV' | localize }}</h6>
     <form #cvForm="ngForm" (ngSubmit)="save()">
         <div class="row">
             <div class="col-md-4 mb-3">
@@ -7,7 +63,7 @@
                     id="ApplicantCV_JobTitleId"
                     class="form-select"
                     name="JobTitleId"
-                    [ngModel]="record().jobTitleId"
+                    [ngModel]="cv.jobTitleId"
                     (ngModelChange)="updateField('jobTitleId', $event)">
                     <option [ngValue]="undefined"></option>
                     @for (item of jobTitles(); track item.id) {
@@ -22,7 +78,7 @@
                     type="text"
                     class="form-control"
                     name="CvName"
-                    [ngModel]="record().cvName"
+                    [ngModel]="cv.cvName"
                     (ngModelChange)="updateField('cvName', $event)"
                     maxlength="256" />
             </div>
@@ -33,36 +89,41 @@
                     type="date"
                     class="form-control"
                     name="UploadDate"
-                    [ngModel]="record().uploadDate?.toISODate()"
+                    [ngModel]="cv.uploadDate?.toISODate()"
                     (ngModelChange)="updateDateField('uploadDate', $event)" />
             </div>
         </div>
-        <div class="mb-3">
-            <button type="submit" class="btn btn-primary" [buttonBusy]="saving()" [disabled]="saving()">
-                <i class="fa fa-save"></i>
-                {{ 'Save' | localize }}
-            </button>
-        </div>
+        @if (canSave()) {
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary" [buttonBusy]="saving()" [disabled]="saving()">
+                    <i class="fa fa-save"></i>
+                    {{ 'Save' | localize }}
+                </button>
+            </div>
+        }
     </form>
 
-    @if (record().id) {
-        <div class="mb-5">
-            <app-attachments entityType="ApplicantCV" [entityId]="record().id" />
-        </div>
-        <tabset class="tab-container">
-            <tab heading="{{ 'CVQualifications' | localize }}" [active]="true">
-                <cv-qualifications [applicantCVId]="record().id" />
-            </tab>
-            <tab heading="{{ 'CVWorkExps' | localize }}">
-                <cv-work-exps [applicantCVId]="record().id" />
-            </tab>
-            <tab heading="{{ 'CVSkills' | localize }}">
-                <cv-skills [applicantCVId]="record().id" />
-            </tab>
-            <tab heading="{{ 'CVLanguages' | localize }}">
-                <cv-languages [applicantCVId]="record().id" />
-            </tab>
-        </tabset>
+    @if (cv.id) {
+        <!-- Keyed on the CV id so the files and the four grids are rebuilt when another CV is opened. -->
+        @for (cvId of [cv.id]; track cvId) {
+            <div class="mb-5">
+                <app-attachments entityType="ApplicantCV" [entityId]="cvId" />
+            </div>
+            <tabset class="tab-container">
+                <tab heading="{{ 'CVQualifications' | localize }}" [active]="true">
+                    <cv-qualifications [applicantCVId]="cvId" />
+                </tab>
+                <tab heading="{{ 'CVWorkExps' | localize }}">
+                    <cv-work-exps [applicantCVId]="cvId" />
+                </tab>
+                <tab heading="{{ 'CVSkills' | localize }}">
+                    <cv-skills [applicantCVId]="cvId" />
+                </tab>
+                <tab heading="{{ 'CVLanguages' | localize }}">
+                    <cv-languages [applicantCVId]="cvId" />
+                </tab>
+            </tabset>
+        }
     } @else {
         <div class="alert alert-info">{{ 'SaveCvBeforeAddingDetails' | localize }}</div>
     }

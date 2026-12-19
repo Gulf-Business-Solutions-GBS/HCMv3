@@ -1,5 +1,6 @@
-import { Component, inject, signal, viewChild } from '@angular/core';
+import { Component, OnInit, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { LazyLoadEvent } from 'primeng/api';
 import { Paginator, PaginatorModule } from 'primeng/paginator';
 import { Table, TableModule } from 'primeng/table';
@@ -14,7 +15,16 @@ import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { FileDownloadService } from '@shared/utils/file-download.service';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import {
+    APP_STATUS_OPTIONS,
+    appStatusKey,
+} from '@app/admin/recruitment/application-statuses/application-status-detail/app-status-names';
+import {
     AppStatus,
+    GetVacancyApplicantsInput,
+    VacancyApplicantRowDto,
+    VacancyStatusReportRowDto,
+    GetAllVacanciesInput,
+    VacanciesServiceProxy,
     GetVacancyStatusReportInput,
     VacancyStatusCountDto,
     VacancyStatusReportServiceProxy,
@@ -29,7 +39,7 @@ import { GridReportFilterComponent } from '../shared/grid-report-filter.componen
  * wave, AppStatus is a compile-time-fixed enum), built from the `statusCounts` block every row carries.
  *
  * NOT PORTED (DevExpress/WebForms UI plumbing with no data meaning): the drill-down/drill-up stack, the
- * ColumnChooser JSON persistence, and the commented-out Table2 applicant drill (dead code in legacy).
+ * ColumnChooser JSON persistence, the second-level drill.
  */
 @Component({
     templateUrl: './vacancy-status-report.component.html',
@@ -47,9 +57,16 @@ import { GridReportFilterComponent } from '../shared/grid-report-filter.componen
         LuxonFormatPipe,
     ],
 })
-export class VacancyStatusReportComponent extends AppComponentBase {
+export class VacancyStatusReportComponent extends AppComponentBase implements OnInit {
     private readonly _reportService = inject(VacancyStatusReportServiceProxy);
+    private readonly _vacanciesService = inject(VacanciesServiceProxy);
     private readonly _fileDownloadService = inject(FileDownloadService);
+    private readonly _router = inject(Router);
+
+    /** The vacancy row drilled into (legacy Table2: its applicants); undefined while the vacancy grid shows. */
+    readonly drillVacancy = signal<VacancyStatusReportRowDto | undefined>(undefined);
+    readonly drillRows = signal<VacancyApplicantRowDto[]>([]);
+    readonly drillLoading = signal<boolean>(false);
 
     readonly dataTable = viewChild<Table>('dataTable');
     readonly paginator = viewChild<Paginator>('paginator');
@@ -62,15 +79,28 @@ export class VacancyStatusReportComponent extends AppComponentBase {
     /** Dynamic per-AppStatus column list -- identical, and identically ordered, on every row. */
     readonly statusColumns = signal<VacancyStatusCountDto[]>([]);
 
-    readonly statusOptions = [
-        { label: 'Applied', value: AppStatus.Applied },
-        { label: 'Shortlisted', value: AppStatus.Shortlisted },
-        { label: 'Interviewed', value: AppStatus.Interviewed },
-        { label: 'JobOffer', value: AppStatus.JobOffer },
-        { label: 'Hired', value: AppStatus.Hired },
-        { label: 'Rejected', value: AppStatus.Rejected },
-        { label: 'Joined', value: AppStatus.Joined },
-    ];
+    /** All application statuses, in legacy order, with legacy captions. */
+    readonly statusOptions = APP_STATUS_OPTIONS.map((option) => ({ label: this.l(option.key), value: option.value }));
+
+    readonly vacancyOptions = signal<{ label: string; value: number }[]>([]);
+
+    readonly statusKey = appStatusKey;
+
+    ngOnInit(): void {
+        // Lookup only: the grid itself loads through the table's (onLazyLoad).
+        this._vacanciesService
+            .getAll(
+                new GetAllVacanciesInput({
+                    filter: undefined,
+                    sorting: 'Code',
+                    maxResultCount: 1000,
+                    skipCount: 0,
+                })
+            )
+            .subscribe((result) =>
+                this.vacancyOptions.set(result.items.map((v) => ({ label: v.jobTitleCode ? v.jobTitleCode + '-' + v.jobTitleNameEn : v.codeWithTitle, value: v.id })))
+            );
+    }
 
     getRecords(event?: LazyLoadEvent): void {
         if (this.primengTableHelper.shouldResetPaging(event)) {
@@ -97,7 +127,28 @@ export class VacancyStatusReportComponent extends AppComponentBase {
             });
     }
 
+    /** Legacy row double-click: list the applications on that vacancy. */
+    drillDown(record: VacancyStatusReportRowDto): void {
+        this.drillVacancy.set(record);
+        this.drillRows.set([]);
+        this.drillLoading.set(true);
+        this._reportService
+            .getVacancyApplicants(new GetVacancyApplicantsInput({ vacancyId: record.vacancyId }))
+            .pipe(finalize(() => this.drillLoading.set(false)))
+            .subscribe((result) => this.drillRows.set(result.items ?? []));
+    }
+
+    drillUp(): void {
+        this.drillVacancy.set(undefined);
+        this.drillRows.set([]);
+    }
+
+    openApplicant(applicantId: number): void {
+        this._router.navigate(['/app/admin/applicants', applicantId]);
+    }
+
     reloadPage(): void {
+        this.drillUp();
         const rows = this.paginator().rows || this.primengTableHelper.defaultRecordsCountPerPage;
         this.getRecords({ first: this.paginator().getPage() * rows, rows } as LazyLoadEvent);
     }

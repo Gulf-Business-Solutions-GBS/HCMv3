@@ -103,6 +103,14 @@ export class InterviewDetailsComponent extends AppComponentBase implements OnIni
             });
     }
 
+    private readonly isArabic = abp.localization.currentLanguage.name?.startsWith('ar') ?? false;
+
+    /** Legacy shows an interviewer as "code - full name" (Employee.CodeWithFullNameEn). */
+    interviewerLabel(code: string | undefined, nameEn: string | undefined, nameAr: string | undefined): string {
+        const name = this.isArabic ? nameAr || nameEn : nameEn;
+        return [code, name].filter((part) => !!part).join(' - ');
+    }
+
     reloadPage(): void {
         const rows = this.paginator().rows || this.primengTableHelper.defaultRecordsCountPerPage;
         this.getRecords({ first: this.paginator().getPage() * rows, rows } as LazyLoadEvent);

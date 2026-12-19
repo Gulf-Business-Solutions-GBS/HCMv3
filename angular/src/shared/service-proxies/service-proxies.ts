@@ -14000,6 +14000,62 @@ export class CandidateOnbInitReportServiceProxy {
         }
         return _observableOf(null as any);
     }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    getVacancyApplicants(body?: GetVacancyApplicantsInput | undefined): Observable<ListResultDtoOfVacancyApplicantRowDto> {
+        let url_ = this.baseUrl + "/api/services/app/CandidateOnbInitReport/GetVacancyApplicants";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetVacancyApplicants(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetVacancyApplicants(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ListResultDtoOfVacancyApplicantRowDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ListResultDtoOfVacancyApplicantRowDto>;
+        }));
+    }
+
+    protected processGetVacancyApplicants(response: HttpResponseBase): Observable<ListResultDtoOfVacancyApplicantRowDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ListResultDtoOfVacancyApplicantRowDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
 }
 
 @Injectable()
@@ -168866,6 +168922,62 @@ export class VacancyStatusReportServiceProxy {
         }
         return _observableOf(null as any);
     }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    getVacancyApplicants(body?: GetVacancyApplicantsInput | undefined): Observable<ListResultDtoOfVacancyApplicantRowDto> {
+        let url_ = this.baseUrl + "/api/services/app/VacancyStatusReport/GetVacancyApplicants";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetVacancyApplicants(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetVacancyApplicants(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ListResultDtoOfVacancyApplicantRowDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ListResultDtoOfVacancyApplicantRowDto>;
+        }));
+    }
+
+    protected processGetVacancyApplicants(response: HttpResponseBase): Observable<ListResultDtoOfVacancyApplicantRowDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ListResultDtoOfVacancyApplicantRowDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
 }
 
 @Injectable()
@@ -180462,6 +180574,13 @@ export enum AppStatus {
     Hired = 4,
     Rejected = 5,
     Joined = 6,
+    Interview2 = 7,
+    Interview3 = 8,
+    OfferAccepted = 9,
+    OfferAcceptedNoShow = 10,
+    RejectOffer = 11,
+    OnHold = 12,
+    InternalHire = 13,
 }
 
 export class ApplicantCVDto implements IApplicantCVDto {
@@ -181032,6 +181151,11 @@ export class ApplicationStatusDto implements IApplicationStatusDto {
     id!: number;
     vacancyId!: number | undefined;
     vacancyTitle!: string | undefined;
+    vacancyJobTitleNameEn!: string | undefined;
+    vacancyJobTitleNameAr!: string | undefined;
+    cvName!: string | undefined;
+    emailCVName!: string | undefined;
+    applicantFullNameAr!: string | undefined;
     applicantCVId!: number | undefined;
     applicantFullNameEn!: string | undefined;
     appStatus!: AppStatus;
@@ -181051,6 +181175,11 @@ export class ApplicationStatusDto implements IApplicationStatusDto {
             this.id = _data["id"];
             this.vacancyId = _data["vacancyId"];
             this.vacancyTitle = _data["vacancyTitle"];
+            this.vacancyJobTitleNameEn = _data["vacancyJobTitleNameEn"];
+            this.vacancyJobTitleNameAr = _data["vacancyJobTitleNameAr"];
+            this.cvName = _data["cvName"];
+            this.emailCVName = _data["emailCVName"];
+            this.applicantFullNameAr = _data["applicantFullNameAr"];
             this.applicantCVId = _data["applicantCVId"];
             this.applicantFullNameEn = _data["applicantFullNameEn"];
             this.appStatus = _data["appStatus"];
@@ -181070,6 +181199,11 @@ export class ApplicationStatusDto implements IApplicationStatusDto {
         data["id"] = this.id;
         data["vacancyId"] = this.vacancyId;
         data["vacancyTitle"] = this.vacancyTitle;
+        data["vacancyJobTitleNameEn"] = this.vacancyJobTitleNameEn;
+        data["vacancyJobTitleNameAr"] = this.vacancyJobTitleNameAr;
+        data["cvName"] = this.cvName;
+        data["emailCVName"] = this.emailCVName;
+        data["applicantFullNameAr"] = this.applicantFullNameAr;
         data["applicantCVId"] = this.applicantCVId;
         data["applicantFullNameEn"] = this.applicantFullNameEn;
         data["appStatus"] = this.appStatus;
@@ -181082,6 +181216,11 @@ export interface IApplicationStatusDto {
     id: number;
     vacancyId: number | undefined;
     vacancyTitle: string | undefined;
+    vacancyJobTitleNameEn: string | undefined;
+    vacancyJobTitleNameAr: string | undefined;
+    cvName: string | undefined;
+    emailCVName: string | undefined;
+    applicantFullNameAr: string | undefined;
     applicantCVId: number | undefined;
     applicantFullNameEn: string | undefined;
     appStatus: AppStatus;
@@ -181095,6 +181234,8 @@ export class ApplicationStatusSummaryDto implements IApplicationStatusSummaryDto
     vacancyId!: number | undefined;
     vacancyCode!: string | undefined;
     vacancyTitle!: string | undefined;
+    vacancyJobTitleNameEn!: string | undefined;
+    vacancyJobTitleNameAr!: string | undefined;
     applicantCVId!: number | undefined;
     cvName!: string | undefined;
     cvUploadDate!: DateTime | undefined;
@@ -181128,6 +181269,8 @@ export class ApplicationStatusSummaryDto implements IApplicationStatusSummaryDto
             this.vacancyId = _data["vacancyId"];
             this.vacancyCode = _data["vacancyCode"];
             this.vacancyTitle = _data["vacancyTitle"];
+            this.vacancyJobTitleNameEn = _data["vacancyJobTitleNameEn"];
+            this.vacancyJobTitleNameAr = _data["vacancyJobTitleNameAr"];
             this.applicantCVId = _data["applicantCVId"];
             this.cvName = _data["cvName"];
             this.cvUploadDate = _data["cvUploadDate"] ? DateTime.fromISO(_data["cvUploadDate"].toString()) : undefined as any;
@@ -181161,6 +181304,8 @@ export class ApplicationStatusSummaryDto implements IApplicationStatusSummaryDto
         data["vacancyId"] = this.vacancyId;
         data["vacancyCode"] = this.vacancyCode;
         data["vacancyTitle"] = this.vacancyTitle;
+        data["vacancyJobTitleNameEn"] = this.vacancyJobTitleNameEn;
+        data["vacancyJobTitleNameAr"] = this.vacancyJobTitleNameAr;
         data["applicantCVId"] = this.applicantCVId;
         data["cvName"] = this.cvName;
         data["cvUploadDate"] = this.cvUploadDate ? this.cvUploadDate.toString() : undefined as any;
@@ -181187,6 +181332,8 @@ export interface IApplicationStatusSummaryDto {
     vacancyId: number | undefined;
     vacancyCode: string | undefined;
     vacancyTitle: string | undefined;
+    vacancyJobTitleNameEn: string | undefined;
+    vacancyJobTitleNameAr: string | undefined;
     applicantCVId: number | undefined;
     cvName: string | undefined;
     cvUploadDate: DateTime | undefined;
@@ -290240,8 +290387,45 @@ export interface IGetUsersInput {
     onlyLockedUsers: boolean;
 }
 
+export class GetVacancyApplicantsInput implements IGetVacancyApplicantsInput {
+    vacancyId!: number;
+
+    constructor(data?: IGetVacancyApplicantsInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.vacancyId = _data["vacancyId"];
+        }
+    }
+
+    static fromJS(data: any): GetVacancyApplicantsInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetVacancyApplicantsInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["vacancyId"] = this.vacancyId;
+        return data;
+    }
+}
+
+export interface IGetVacancyApplicantsInput {
+    vacancyId: number;
+}
+
 export class GetVacancyForEditOutput implements IGetVacancyForEditOutput {
     vacancy!: CreateOrEditVacancyDto;
+    actualDaysToFill!: number;
 
     constructor(data?: IGetVacancyForEditOutput) {
         if (data) {
@@ -290255,6 +290439,7 @@ export class GetVacancyForEditOutput implements IGetVacancyForEditOutput {
     init(_data?: any) {
         if (_data) {
             this.vacancy = _data["vacancy"] ? CreateOrEditVacancyDto.fromJS(_data["vacancy"]) : undefined as any;
+            this.actualDaysToFill = _data["actualDaysToFill"];
         }
     }
 
@@ -290268,12 +290453,14 @@ export class GetVacancyForEditOutput implements IGetVacancyForEditOutput {
     toJSON(data?: any) {
         data = typeof data === 'object' ? data : {};
         data["vacancy"] = this.vacancy ? this.vacancy.toJSON() : undefined as any;
+        data["actualDaysToFill"] = this.actualDaysToFill;
         return data;
     }
 }
 
 export interface IGetVacancyForEditOutput {
     vacancy: CreateOrEditVacancyDto;
+    actualDaysToFill: number;
 }
 
 export class GetVacancyStatusReportInput implements IGetVacancyStatusReportInput {
@@ -297061,6 +297248,15 @@ export class InterviewDetailsDto implements IInterviewDetailsDto {
     interviewer1Id!: number | undefined;
     interviewer2Id!: number | undefined;
     interviewer3Id!: number | undefined;
+    interviewer1Code!: string | undefined;
+    interviewer1FullNameEn!: string | undefined;
+    interviewer1FullNameAr!: string | undefined;
+    interviewer2Code!: string | undefined;
+    interviewer2FullNameEn!: string | undefined;
+    interviewer2FullNameAr!: string | undefined;
+    interviewer3Code!: string | undefined;
+    interviewer3FullNameEn!: string | undefined;
+    interviewer3FullNameAr!: string | undefined;
     comments1!: string | undefined;
     comments2!: string | undefined;
     comments3!: string | undefined;
@@ -297084,6 +297280,15 @@ export class InterviewDetailsDto implements IInterviewDetailsDto {
             this.interviewer1Id = _data["interviewer1Id"];
             this.interviewer2Id = _data["interviewer2Id"];
             this.interviewer3Id = _data["interviewer3Id"];
+            this.interviewer1Code = _data["interviewer1Code"];
+            this.interviewer1FullNameEn = _data["interviewer1FullNameEn"];
+            this.interviewer1FullNameAr = _data["interviewer1FullNameAr"];
+            this.interviewer2Code = _data["interviewer2Code"];
+            this.interviewer2FullNameEn = _data["interviewer2FullNameEn"];
+            this.interviewer2FullNameAr = _data["interviewer2FullNameAr"];
+            this.interviewer3Code = _data["interviewer3Code"];
+            this.interviewer3FullNameEn = _data["interviewer3FullNameEn"];
+            this.interviewer3FullNameAr = _data["interviewer3FullNameAr"];
             this.comments1 = _data["comments1"];
             this.comments2 = _data["comments2"];
             this.comments3 = _data["comments3"];
@@ -297107,6 +297312,15 @@ export class InterviewDetailsDto implements IInterviewDetailsDto {
         data["interviewer1Id"] = this.interviewer1Id;
         data["interviewer2Id"] = this.interviewer2Id;
         data["interviewer3Id"] = this.interviewer3Id;
+        data["interviewer1Code"] = this.interviewer1Code;
+        data["interviewer1FullNameEn"] = this.interviewer1FullNameEn;
+        data["interviewer1FullNameAr"] = this.interviewer1FullNameAr;
+        data["interviewer2Code"] = this.interviewer2Code;
+        data["interviewer2FullNameEn"] = this.interviewer2FullNameEn;
+        data["interviewer2FullNameAr"] = this.interviewer2FullNameAr;
+        data["interviewer3Code"] = this.interviewer3Code;
+        data["interviewer3FullNameEn"] = this.interviewer3FullNameEn;
+        data["interviewer3FullNameAr"] = this.interviewer3FullNameAr;
         data["comments1"] = this.comments1;
         data["comments2"] = this.comments2;
         data["comments3"] = this.comments3;
@@ -297123,6 +297337,15 @@ export interface IInterviewDetailsDto {
     interviewer1Id: number | undefined;
     interviewer2Id: number | undefined;
     interviewer3Id: number | undefined;
+    interviewer1Code: string | undefined;
+    interviewer1FullNameEn: string | undefined;
+    interviewer1FullNameAr: string | undefined;
+    interviewer2Code: string | undefined;
+    interviewer2FullNameEn: string | undefined;
+    interviewer2FullNameAr: string | undefined;
+    interviewer3Code: string | undefined;
+    interviewer3FullNameEn: string | undefined;
+    interviewer3FullNameAr: string | undefined;
     comments1: string | undefined;
     comments2: string | undefined;
     comments3: string | undefined;
@@ -303956,6 +304179,50 @@ export class ListResultDtoOfUserSessionDto implements IListResultDtoOfUserSessio
 
 export interface IListResultDtoOfUserSessionDto {
     items: UserSessionDto[] | undefined;
+}
+
+export class ListResultDtoOfVacancyApplicantRowDto implements IListResultDtoOfVacancyApplicantRowDto {
+    items!: VacancyApplicantRowDto[] | undefined;
+
+    constructor(data?: IListResultDtoOfVacancyApplicantRowDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            if (Array.isArray(_data["items"])) {
+                this.items = [] as any;
+                for (let item of _data["items"])
+                    this.items!.push(VacancyApplicantRowDto.fromJS(item));
+            }
+        }
+    }
+
+    static fromJS(data: any): ListResultDtoOfVacancyApplicantRowDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new ListResultDtoOfVacancyApplicantRowDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        if (Array.isArray(this.items)) {
+            data["items"] = [];
+            for (let item of this.items)
+                data["items"].push(item ? item.toJSON() : undefined as any);
+        }
+        return data;
+    }
+}
+
+export interface IListResultDtoOfVacancyApplicantRowDto {
+    items: VacancyApplicantRowDto[] | undefined;
 }
 
 export class ListResultDtoOfViolationWageTypeDto implements IListResultDtoOfViolationWageTypeDto {
@@ -376613,13 +376880,63 @@ export interface IUsersToOrganizationUnitInput {
     organizationUnitId: number;
 }
 
+export class VacancyApplicantRowDto implements IVacancyApplicantRowDto {
+    applicantCVId!: number;
+    applicantId!: number;
+    applicantName!: string | undefined;
+    appStatus!: AppStatus;
+
+    constructor(data?: IVacancyApplicantRowDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.applicantCVId = _data["applicantCVId"];
+            this.applicantId = _data["applicantId"];
+            this.applicantName = _data["applicantName"];
+            this.appStatus = _data["appStatus"];
+        }
+    }
+
+    static fromJS(data: any): VacancyApplicantRowDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new VacancyApplicantRowDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["applicantCVId"] = this.applicantCVId;
+        data["applicantId"] = this.applicantId;
+        data["applicantName"] = this.applicantName;
+        data["appStatus"] = this.appStatus;
+        return data;
+    }
+}
+
+export interface IVacancyApplicantRowDto {
+    applicantCVId: number;
+    applicantId: number;
+    applicantName: string | undefined;
+    appStatus: AppStatus;
+}
+
 export class VacancyDto implements IVacancyDto {
     id!: number;
     code!: string | undefined;
     codeWithTitle!: string | undefined;
     requestionDate!: DateTime;
     jobTitleId!: number | undefined;
+    jobTitleCode!: string | undefined;
     jobTitleNameEn!: string | undefined;
+    jobTitleNameAr!: string | undefined;
     publishOn!: DateTime;
     closingDate!: DateTime;
     recruiterId!: number | undefined;
@@ -376661,7 +376978,9 @@ export class VacancyDto implements IVacancyDto {
             this.codeWithTitle = _data["codeWithTitle"];
             this.requestionDate = _data["requestionDate"] ? DateTime.fromISO(_data["requestionDate"].toString()) : undefined as any;
             this.jobTitleId = _data["jobTitleId"];
+            this.jobTitleCode = _data["jobTitleCode"];
             this.jobTitleNameEn = _data["jobTitleNameEn"];
+            this.jobTitleNameAr = _data["jobTitleNameAr"];
             this.publishOn = _data["publishOn"] ? DateTime.fromISO(_data["publishOn"].toString()) : undefined as any;
             this.closingDate = _data["closingDate"] ? DateTime.fromISO(_data["closingDate"].toString()) : undefined as any;
             this.recruiterId = _data["recruiterId"];
@@ -376703,7 +377022,9 @@ export class VacancyDto implements IVacancyDto {
         data["codeWithTitle"] = this.codeWithTitle;
         data["requestionDate"] = this.requestionDate ? this.requestionDate.toString() : undefined as any;
         data["jobTitleId"] = this.jobTitleId;
+        data["jobTitleCode"] = this.jobTitleCode;
         data["jobTitleNameEn"] = this.jobTitleNameEn;
+        data["jobTitleNameAr"] = this.jobTitleNameAr;
         data["publishOn"] = this.publishOn ? this.publishOn.toString() : undefined as any;
         data["closingDate"] = this.closingDate ? this.closingDate.toString() : undefined as any;
         data["recruiterId"] = this.recruiterId;
@@ -376738,7 +377059,9 @@ export interface IVacancyDto {
     codeWithTitle: string | undefined;
     requestionDate: DateTime;
     jobTitleId: number | undefined;
+    jobTitleCode: string | undefined;
     jobTitleNameEn: string | undefined;
+    jobTitleNameAr: string | undefined;
     publishOn: DateTime;
     closingDate: DateTime;
     recruiterId: number | undefined;

@@ -27,17 +27,6 @@
                                 (ngModelChange)="updateField('company', $event)"
                                 maxlength="200" />
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label" for="CVWorkExp_Position">{{ 'Position' | localize }}</label>
-                            <input
-                                id="CVWorkExp_Position"
-                                type="text"
-                                class="form-control"
-                                name="Position"
-                                [ngModel]="record().position"
-                                (ngModelChange)="updateField('position', $event)"
-                                maxlength="200" />
-                        </div>
                         <div class="row">
                             <div class="col-md-6 mb-3">
                                 <label class="form-label" for="CVWorkExp_StartDate">{{ 'StartDate' | localize }}</label>
@@ -59,6 +48,17 @@
                                     [ngModel]="record().endDate?.toISODate()"
                                     (ngModelChange)="updateDateField('endDate', $event)" />
                             </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="CVWorkExp_Position">{{ 'Position' | localize }}</label>
+                            <input
+                                id="CVWorkExp_Position"
+                                type="text"
+                                class="form-control"
+                                name="Position"
+                                [ngModel]="record().position"
+                                (ngModelChange)="updateField('position', $event)"
+                                maxlength="200" />
                         </div>
                         <div class="mb-3">
                             <label class="form-label" for="CVWorkExp_Responsibilities">{{ 'Responsibilities' | localize }}</label>

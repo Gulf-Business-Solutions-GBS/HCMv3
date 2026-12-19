@@ -4,7 +4,10 @@ import {
     ApplicationStatusDto,
     ApplicationStatusesServiceProxy,
     CreateOrEditInterviewDetailsDto,
+    EmployeeDto,
+    EmployeesServiceProxy,
     GetAllApplicationStatusesInput,
+    GetAllEmployeesInput,
     InterviewDetailsServiceProxy,
 } from '@shared/service-proxies/service-proxies';
 import { ModalDirective } from 'ngx-bootstrap/modal';
@@ -16,6 +19,7 @@ import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
+import { AttachmentsComponent } from '@app/shared/common/attachments/attachments.component';
 
 @Component({
     selector: 'createOrEditInterviewDetailModal',
@@ -27,11 +31,13 @@ import { DateInputDirective } from '@shared/common/dates/date-input.directive';
         ValidationMessagesComponent,
         ButtonBusyDirective,
         LocalizePipe,
+        AttachmentsComponent,
     ],
 })
 export class CreateOrEditInterviewDetailModalComponent extends AppComponentBase {
     private _service = inject(InterviewDetailsServiceProxy);
     private _applicationStatusesService = inject(ApplicationStatusesServiceProxy);
+    private _employeesService = inject(EmployeesServiceProxy);
 
     readonly modal = viewChild<ModalDirective>('createOrEditModal');
     readonly modalSave = output<void>();
@@ -41,6 +47,8 @@ export class CreateOrEditInterviewDetailModalComponent extends AppComponentBase 
     readonly record = signal<CreateOrEditInterviewDetailsDto>(new CreateOrEditInterviewDetailsDto());
 
     readonly applicationStatuses = signal<ApplicationStatusDto[]>([]);
+    /** Interviewer 1/2/3 lookups (legacy: Employee lookups). */
+    readonly employees = signal<EmployeeDto[]>([]);
 
     /** Set when opened from an application's page: the interview belongs to that application and the choice is not offered. */
     readonly fixedApplicationStatusId = signal<number | undefined>(undefined);
@@ -62,9 +70,17 @@ export class CreateOrEditInterviewDetailModalComponent extends AppComponentBase 
                 .subscribe((result) => this.applicationStatuses.set(result.items));
         }
 
+        this._employeesService
+            .getAll(
+                new GetAllEmployeesInput({ maxResultCount: 1000, skipCount: 0, sorting: undefined, filter: undefined })
+            )
+            .subscribe((result) => this.employees.set(result.items));
+
         if (!id) {
             const record = new CreateOrEditInterviewDetailsDto();
             record.applicationStatusId = applicationStatusId;
+            // Legacy default: the interview date starts as today.
+            record.interviewDate = DateTime.local().startOf('day');
             this.record.set(record);
             this.modal().show();
         } else {
@@ -100,6 +116,10 @@ export class CreateOrEditInterviewDetailModalComponent extends AppComponentBase 
     close(): void {
         this.active.set(false);
         this.modal().hide();
+    }
+
+    employeeLabel(employee: EmployeeDto): string {
+        return `${employee.code} - ${employee.fullNameEn}`;
     }
 
     updateField(field: keyof CreateOrEditInterviewDetailsDto, value: any): void {

@@ -15,4 +15,6 @@ public interface IVacancyStatusReportAppService : IApplicationService
     Task<PagedResultDto<VacancyStatusReportRowDto>> GetVacancyStatusReport(GetVacancyStatusReportInput input);
 
     Task<FileDto> GetVacancyStatusReportToExcel(GetVacancyStatusReportInput input);
+
+    Task<ListResultDto<VacancyApplicantRowDto>> GetVacancyApplicants(GetVacancyApplicantsInput input);
 }

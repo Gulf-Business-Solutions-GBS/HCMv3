@@ -1,4 +1,5 @@
-import { Component, inject, signal, viewChild } from '@angular/core';
+import { Component, OnInit, inject, signal, viewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { LazyLoadEvent } from 'primeng/api';
 import { Paginator, PaginatorModule } from 'primeng/paginator';
@@ -14,8 +15,13 @@ import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { FileDownloadService } from '@shared/utils/file-download.service';
 import {
     ApplicantSearchReportServiceProxy,
+    ApplicantSearchReportRowDto,
     Gender,
+    GetAllNationalitiesInput,
+    GetAllSimpleLookupsInput,
     GetApplicantSearchReportInput,
+    MaritalStatusesServiceProxy,
+    NationalitiesServiceProxy,
 } from '@shared/service-proxies/service-proxies';
 import { GridReportFilterComponent } from '../shared/grid-report-filter.component';
 
@@ -26,8 +32,10 @@ import { GridReportFilterComponent } from '../shared/grid-report-filter.componen
  * Legacy's filter panel is entirely applicant-specific (no employee-code/status/date-range controls), so
  * the shared filter panel's common fields are hidden.
  *
- * NOT PORTED (DevExpress/WebForms UI plumbing with no data meaning): the drill-down/drill-up stack, the
- * ColumnChooser JSON persistence, and the commented-out Table2 (dead code in legacy).
+ * Double-clicking a row opens that applicant, as legacy does (.ascx.cs:195-214).
+ *
+ * NOT PORTED (DevExpress/WebForms UI plumbing with no data meaning): the ColumnChooser JSON persistence and
+ * the commented-out Table2 (dead code in legacy).
  */
 @Component({
     templateUrl: './applicant-search-report.component.html',
@@ -44,8 +52,11 @@ import { GridReportFilterComponent } from '../shared/grid-report-filter.componen
         LocalizePipe,
     ],
 })
-export class ApplicantSearchReportComponent extends AppComponentBase {
+export class ApplicantSearchReportComponent extends AppComponentBase implements OnInit {
     private readonly _reportService = inject(ApplicantSearchReportServiceProxy);
+    private readonly _nationalitiesService = inject(NationalitiesServiceProxy);
+    private readonly _maritalStatusesService = inject(MaritalStatusesServiceProxy);
+    private readonly _router = inject(Router);
     private readonly _fileDownloadService = inject(FileDownloadService);
 
     readonly dataTable = viewChild<Table>('dataTable');
@@ -65,6 +76,47 @@ export class ApplicantSearchReportComponent extends AppComponentBase {
         { label: this.l('Male'), value: Gender.Male },
         { label: this.l('Female'), value: Gender.Female },
     ];
+
+    readonly nationalityOptions = signal<{ label: string; value: number }[]>([]);
+    readonly maritalStatusOptions = signal<{ label: string; value: number }[]>([]);
+
+    ngOnInit(): void {
+        // Lookups only: the grid itself loads through the table's (onLazyLoad).
+        const arabic = abp.localization.currentLanguage?.name?.startsWith('ar');
+        const toOption = (item: { id?: number; nameEn?: string; nameAr?: string }) => ({
+            label: (arabic ? item.nameAr : item.nameEn) || item.nameEn || '',
+            value: item.id,
+        });
+
+        this._nationalitiesService
+            .getAll(
+                new GetAllNationalitiesInput({
+                    maxResultCount: 1000,
+                    skipCount: 0,
+                    sorting: undefined,
+                    filter: undefined,
+                })
+            )
+            .subscribe((result) => this.nationalityOptions.set(result.items.map(toOption)));
+
+        this._maritalStatusesService
+            .getAll(
+                new GetAllSimpleLookupsInput({
+                    maxResultCount: 1000,
+                    skipCount: 0,
+                    sorting: undefined,
+                    filter: undefined,
+                })
+            )
+            .subscribe((result) => this.maritalStatusOptions.set(result.items.map(toOption)));
+    }
+
+    /** Legacy: double-clicking a row opens the applicant. */
+    openApplicant(record: ApplicantSearchReportRowDto): void {
+        if (record?.id) {
+            this._router.navigate(['/app/admin/applicants', record.id]);
+        }
+    }
 
     getRecords(event?: LazyLoadEvent): void {
         if (this.primengTableHelper.shouldResetPaging(event)) {

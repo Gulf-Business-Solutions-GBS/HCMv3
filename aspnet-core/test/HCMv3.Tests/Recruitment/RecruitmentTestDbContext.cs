@@ -52,6 +52,9 @@ public class RecruitmentTestDbContext : DbContext
     public DbSet<HCMv3.ManpowerPlanningManagement.Position> Positions { get; set; }
     public DbSet<HCMv3.GeneralMasterInfo.NumberSeries> NumberSeries { get; set; }
 
+    // Matched against Applicant.PlaceOfBirth on the Joined hand-off (Employee.BirthPlace).
+    public DbSet<HCMv3.GeneralMasterInfo.City> Cities { get; set; }
+
     public RecruitmentTestDbContext(DbContextOptions<RecruitmentTestDbContext> options) : base(options)
     {
     }

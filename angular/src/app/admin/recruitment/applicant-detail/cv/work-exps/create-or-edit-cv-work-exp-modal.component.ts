@@ -39,6 +39,9 @@ export class CreateOrEditCvWorkExpModalComponent extends AppComponentBase {
         if (!id) {
             const record = new CreateOrEditCVWorkExpDto();
             record.applicantCVId = applicantCVId;
+            // Legacy CVWorkExp.AfterConstruction: both dates start as today.
+            record.startDate = DateTime.now().startOf('day');
+            record.endDate = DateTime.now().startOf('day');
             this.record.set(record);
             this.modal().show();
         } else {

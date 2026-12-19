@@ -700,11 +700,13 @@ export const appRoutes: Routes = [
                     simpleLookupRoute('passport-types', 'PassportTypes', 'PassportTypes', PassportTypesServiceProxy),
                     simpleLookupRoute('posting-groups', 'PostingGroups', 'PostingGroups', PostingGroupsServiceProxy),
                     simpleLookupRoute('qualifications', 'Qualifications', 'Qualifications', QualificationsServiceProxy),
-                    simpleLookupRoute(
-                        'recruitment-types',
-                        'RecruitmentTypes',
-                        'RecruitmentTypes',
-                        RecruitmentTypesServiceProxy
+                    withNameArFromNameEn(
+                        simpleLookupRoute(
+                            'recruitment-types',
+                            'RecruitmentTypes',
+                            'RecruitmentTypes',
+                            RecruitmentTypesServiceProxy
+                        )
                     ),
                     simpleLookupRoute(
                         'relationship-types',

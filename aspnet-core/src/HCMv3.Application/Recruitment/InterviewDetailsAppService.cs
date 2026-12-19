@@ -7,6 +7,7 @@ using Abp.Domain.Repositories;
 using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
+using HCMv3.PersonnelAdministration;
 using HCMv3.Recruitment.Dto;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -26,9 +27,14 @@ public class InterviewDetailsAppService : HCMv3AppServiceBase, IInterviewDetails
 {
     private readonly IRepository<InterviewDetails> _interviewDetailsRepository;
 
-    public InterviewDetailsAppService(IRepository<InterviewDetails> interviewDetailsRepository)
+    private readonly IRepository<Employee> _employeeRepository;
+
+    public InterviewDetailsAppService(
+        IRepository<InterviewDetails> interviewDetailsRepository,
+        IRepository<Employee> employeeRepository)
     {
         _interviewDetailsRepository = interviewDetailsRepository;
+        _employeeRepository = employeeRepository;
     }
 
     [HttpPost]
@@ -46,9 +52,10 @@ public class InterviewDetailsAppService : HCMv3AppServiceBase, IInterviewDetails
             .PageBy(input)
             .ToListAsync();
 
-        return new PagedResultDto<InterviewDetailsDto>(
-            totalCount,
-            items.Select(ToDto).ToList());
+        var dtos = items.Select(ToDto).ToList();
+        await StampInterviewersAsync(dtos);
+
+        return new PagedResultDto<InterviewDetailsDto>(totalCount, dtos);
     }
 
     public async Task<GetInterviewDetailsForEditOutput> GetInterviewDetailsForEdit(EntityDto input)
@@ -115,6 +122,54 @@ public class InterviewDetailsAppService : HCMv3AppServiceBase, IInterviewDetails
         if (input.InterviewTime == default)
         {
             throw new UserFriendlyException(L("Recruitment_InterviewTimeCannotBeBlank"));
+        }
+    }
+
+    /// <summary>
+    /// Fills in the code and names of the three interviewers -- one employee query for the whole page (the
+    /// entity keeps bare ids, as legacy's three Employee references carry no behaviour).
+    /// </summary>
+    private async Task StampInterviewersAsync(System.Collections.Generic.List<InterviewDetailsDto> dtos)
+    {
+        var ids = dtos
+            .SelectMany(d => new[] { d.Interviewer1Id, d.Interviewer2Id, d.Interviewer3Id })
+            .Where(id => id.HasValue)
+            .Select(id => id.Value)
+            .Distinct()
+            .ToList();
+        if (ids.Count == 0)
+        {
+            return;
+        }
+
+        var employees = (await _employeeRepository.GetAll()
+                .Where(e => ids.Contains(e.Id))
+                .Select(e => new { e.Id, e.Code, e.FullNameEn, e.FullNameAr })
+                .ToListAsync())
+            .ToDictionary(e => e.Id);
+
+        foreach (var dto in dtos)
+        {
+            if (dto.Interviewer1Id.HasValue && employees.TryGetValue(dto.Interviewer1Id.Value, out var first))
+            {
+                dto.Interviewer1Code = first.Code;
+                dto.Interviewer1FullNameEn = first.FullNameEn;
+                dto.Interviewer1FullNameAr = first.FullNameAr;
+            }
+
+            if (dto.Interviewer2Id.HasValue && employees.TryGetValue(dto.Interviewer2Id.Value, out var second))
+            {
+                dto.Interviewer2Code = second.Code;
+                dto.Interviewer2FullNameEn = second.FullNameEn;
+                dto.Interviewer2FullNameAr = second.FullNameAr;
+            }
+
+            if (dto.Interviewer3Id.HasValue && employees.TryGetValue(dto.Interviewer3Id.Value, out var third))
+            {
+                dto.Interviewer3Code = third.Code;
+                dto.Interviewer3FullNameEn = third.FullNameEn;
+                dto.Interviewer3FullNameAr = third.FullNameAr;
+            }
         }
     }
 

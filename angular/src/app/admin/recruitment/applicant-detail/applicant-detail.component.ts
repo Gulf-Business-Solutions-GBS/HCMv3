@@ -53,6 +53,15 @@ export class ApplicantDetailComponent extends AppComponentBase implements OnInit
         return employee ? `${employee.code} - ${employee.fullNameEn}` : '-';
     }
 
+    /** Legacy calculated Applicant.FullNameEn: the four name parts joined by spaces. */
+    fullNameEn(): string {
+        const a = this.applicant();
+        return [a?.firstNameEn, a?.secondNameEn, a?.thirdNameEn, a?.lastNameEn]
+            .map((p) => (p ?? '').trim())
+            .filter((p) => p)
+            .join(' ');
+    }
+
     private loadApplicant(id: number): void {
         this._applicantsService.getApplicantForEdit(id).subscribe((result) => {
             this.applicant.set(result.applicant);

@@ -29,13 +29,17 @@
                         </div>
                         <div class="col-md-4 mb-5">
                             <label class="form-label">{{ 'Vacancy' | localize }}</label>
-                            <div class="form-control-plaintext fw-bold">{{ summary.vacancyTitle }}</div>
+                            <div class="form-control-plaintext fw-bold">{{ summary.vacancyJobTitleNameEn || summary.vacancyTitle }}</div>
                         </div>
                         <div class="col-md-4 mb-5">
                             <label class="form-label">{{ 'AppStatus' | localize }}</label>
                             <div class="form-control-plaintext">
                                 <span class="badge badge-light-primary fw-bold fs-7">{{ statusKey(summary.appStatus) | localize }}</span>
                             </div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">{{ 'CoverLetter' | localize }}</label>
+                            <div class="form-control-plaintext" style="white-space: pre-wrap">{{ summary.coverLetter }}</div>
                         </div>
                     </div>
                 }
@@ -115,10 +119,6 @@
                                                 <div class="col-md-4 mb-5">
                                                     <label class="form-label">{{ 'UploadDate' | localize }}</label>
                                                     <div class="form-control-plaintext">{{ summary.cvUploadDate | luxonFormat: 'yyyy-MM-dd' }}</div>
-                                                </div>
-                                                <div class="col-12 mb-5">
-                                                    <label class="form-label">{{ 'CoverLetter' | localize }}</label>
-                                                    <div class="form-control-plaintext" style="white-space: pre-wrap">{{ summary.coverLetter }}</div>
                                                 </div>
                                             </div>
                                         } @else {

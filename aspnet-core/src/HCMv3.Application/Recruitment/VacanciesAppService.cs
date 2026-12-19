@@ -113,9 +113,14 @@ public class VacanciesAppService : HCMv3AppServiceBase, IVacanciesAppService
     {
         var entity = await _vacancyRepository.GetAsync(input.Id);
 
+        var lastJoiningDates = await GetLastJoiningDatesAsync(new System.Collections.Generic.List<int> { entity.Id });
+
         return new GetVacancyForEditOutput
         {
-            Vacancy = ToCreateOrEditDto(entity)
+            Vacancy = ToCreateOrEditDto(entity),
+            ActualDaysToFill = CalculateActualDaysToFill(
+                entity.PublishOn,
+                lastJoiningDates.TryGetValue(entity.Id, out var lastJoining) ? lastJoining : (System.DateTime?)null)
         };
     }
 
@@ -233,7 +238,9 @@ public class VacanciesAppService : HCMv3AppServiceBase, IVacanciesAppService
             CodeWithTitle = $"{entity.Code}-{entity.VacancyTitle}",
             RequestionDate = entity.RequestionDate,
             JobTitleId = entity.JobTitleId,
+            JobTitleCode = entity.JobTitle?.Code,
             JobTitleNameEn = entity.JobTitle?.NameEn,
+            JobTitleNameAr = entity.JobTitle?.NameAr,
             PublishOn = entity.PublishOn,
             ClosingDate = entity.ClosingDate,
             RecruiterId = entity.RecruiterId,

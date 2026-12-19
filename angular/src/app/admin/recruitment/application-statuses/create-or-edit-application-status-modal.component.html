@@ -26,12 +26,12 @@
                                 (ngModelChange)="updateField('vacancyId', $event)">
                                 <option [ngValue]="undefined"></option>
                                 @for (item of vacancies(); track item.id) {
-                                    <option [ngValue]="item.id">{{ item.vacancyTitle }}</option>
+                                    <option [ngValue]="item.id">{{ item.jobTitleNameEn || item.vacancyTitle }}</option>
                                 }
                             </select>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label" for="ApplicationStatus_ApplicantCVId">{{ 'ApplicantCVs' | localize }}</label>
+                            <label class="form-label" for="ApplicationStatus_ApplicantCVId">{{ 'ApplicantCV' | localize }}</label>
                             <select
                                 id="ApplicationStatus_ApplicantCVId"
                                 class="form-select"
@@ -40,7 +40,7 @@
                                 (ngModelChange)="updateField('applicantCVId', $event)">
                                 <option [ngValue]="undefined"></option>
                                 @for (item of applicantCVs(); track item.id) {
-                                    <option [ngValue]="item.id">{{ item.applicantFullNameEn }} - {{ item.cvName }}</option>
+                                    <option [ngValue]="item.id">{{ item.emailCVName }}</option>
                                 }
                             </select>
                         </div>
@@ -53,9 +53,20 @@
                                 [ngModel]="record().appStatus"
                                 (ngModelChange)="updateField('appStatus', $event)">
                                 @for (item of appStatuses; track item.value) {
-                                    <option [ngValue]="item.value">{{ item.name | localize }}</option>
+                                    <option [ngValue]="item.value">{{ item.key | localize }}</option>
                                 }
                             </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="ApplicationStatus_ApplicantFullNameEn">{{ 'FullNameEn' | localize }}</label>
+                            <input
+                                id="ApplicationStatus_ApplicantFullNameEn"
+                                type="text"
+                                class="form-control form-control-solid"
+                                name="ApplicantFullNameEn"
+                                [value]="applicantFullName()"
+                                readonly
+                                tabindex="-1" />
                         </div>
                         <div class="mb-3">
                             <label class="form-label" for="ApplicationStatus_CoverLetter">{{ 'CoverLetter' | localize }}</label>

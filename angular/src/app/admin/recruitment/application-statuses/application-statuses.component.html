@@ -24,7 +24,7 @@
                                 (ngModelChange)="vacancyIdFilter.set($event); getRecords()">
                                 <option [ngValue]="undefined">{{ 'AllVacancies' | localize }}</option>
                                 @for (item of vacancies(); track item.id) {
-                                    <option [ngValue]="item.id">{{ item.vacancyTitle }}</option>
+                                    <option [ngValue]="item.id">{{ item.jobTitleNameEn || item.vacancyTitle }}</option>
                                 }
                             </select>
                         </div>
@@ -60,9 +60,9 @@
                                         {{ 'Actions' | localize }}
                                     </th>
                                     <th style="min-width: 200px">{{ 'Vacancy' | localize }}</th>
-                                    <th style="min-width: 200px">{{ 'Applicant' | localize }}</th>
-                                    <th style="min-width: 140px">{{ 'AppStatus' | localize }}</th>
-                                    <th style="min-width: 240px">{{ 'CoverLetter' | localize }}</th>
+                                    <th style="min-width: 200px">{{ 'ApplicantCV' | localize }}</th>
+                                    <th style="min-width: 220px">{{ 'FullNameEn' | localize }}</th>
+                                    <th style="min-width: 160px">{{ 'AppStatus' | localize }}</th>
                                 </tr>
                             </ng-template>
                             <ng-template #body let-record="$implicit">
@@ -85,12 +85,12 @@
                                             {{ 'Actions' | localize }}
                                         </button>
                                     </td>
-                                    <td style="min-width: 200px">{{ record.vacancyTitle }}</td>
-                                    <td style="min-width: 200px">
-                                        <a [routerLink]="['/app/admin/application-statuses', record.id]">{{ record.applicantFullNameEn || ('Details' | localize) }}</a>
+                                    <td style="min-width: 200px">{{ vacancyName(record) }}</td>
+                                    <td style="min-width: 200px">{{ record.emailCVName }}</td>
+                                    <td style="min-width: 220px">
+                                        <a [routerLink]="['/app/admin/application-statuses', record.id]">{{ applicantName(record) || ('Details' | localize) }}</a>
                                     </td>
-                                    <td style="min-width: 140px">{{ record.appStatus }}</td>
-                                    <td style="min-width: 240px">{{ record.coverLetter }}</td>
+                                    <td style="min-width: 160px">{{ statusKey(record.appStatus) | localize }}</td>
                                 </tr>
                             </ng-template>
                         </p-table>

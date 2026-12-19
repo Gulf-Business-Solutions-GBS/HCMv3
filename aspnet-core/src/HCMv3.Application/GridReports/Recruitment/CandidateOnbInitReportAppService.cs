@@ -23,8 +23,8 @@ namespace HCMv3.GridReports.Recruitment;
 /// Kept as a separate app service/permission/route because it is a separate legacy screen.
 ///
 /// NOT PORTED -- DevExpress/WebForms UI plumbing with no data meaning: the drill-up/drill-down session
-/// stack, the ColumnChooser JSON persistence, the callback-panel state machine, and the commented-out
-/// <c>Table2</c> applicant drill (dead code in legacy).
+/// stack, the ColumnChooser JSON persistence and the callback-panel state machine. The applicant drill-down
+/// itself (legacy <c>Table2</c>, opened by double-clicking a vacancy row) is <see cref="GetVacancyApplicants"/>.
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_Reports_Analysis_CandidateOnbInit)]
 public class CandidateOnbInitReportAppService : GridReportAppServiceBase, ICandidateOnbInitReportAppService
@@ -83,6 +83,14 @@ public class CandidateOnbInitReportAppService : GridReportAppServiceBase, ICandi
             BuildParameterString(input));
     }
 
+    /// <summary>The drill-down under a vacancy row: its applications and applicants (legacy <c>Table2</c>).</summary>
+    [HttpPost]
+    public async Task<ListResultDto<VacancyApplicantRowDto>> GetVacancyApplicants(GetVacancyApplicantsInput input)
+    {
+        return new ListResultDto<VacancyApplicantRowDto>(
+            await _queryHelper.GetApplicantsAsync(input.VacancyId, UseArabicNames));
+    }
+
     private static VacancyStatusReportRowDto ToRow(VacancyStatusReportQueryHelper.VacancyRow source)
     {
         return new VacancyStatusReportRowDto
@@ -109,11 +117,11 @@ public class CandidateOnbInitReportAppService : GridReportAppServiceBase, ICandi
             new("ClosedOn", r => r.ClosedOn)
         };
 
-        foreach (var status in System.Enum.GetValues(typeof(HCMv3.Recruitment.AppStatus)).Cast<HCMv3.Recruitment.AppStatus>())
+        foreach (var status in HCMv3.Recruitment.AppStatusOrder.Display)
         {
             var s = status;
-            columns.Add(GridReportColumn<VacancyStatusReportRowDto>.FromLiteralHeader(
-                s.ToString(),
+            columns.Add(new GridReportColumn<VacancyStatusReportRowDto>(
+                "AppStatus_" + s,
                 r => r.StatusCounts.FirstOrDefault(c => c.Status == s)?.Count ?? 0));
         }
 

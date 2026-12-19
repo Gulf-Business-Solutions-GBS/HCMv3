@@ -5,14 +5,13 @@ import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
 import { AppBsModalDirective } from '@shared/common/appBsModal/app-bs-modal.directive';
 import { FormsModule } from '@angular/forms';
-import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 
 @Component({
     selector: 'createOrEditCvSkillModal',
     templateUrl: './create-or-edit-cv-skill-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [AppBsModalDirective, FormsModule, ButtonBusyDirective, LocalizePipe],
 })
 export class CreateOrEditCvSkillModalComponent extends AppComponentBase {
     private _service = inject(CVSkillsServiceProxy);

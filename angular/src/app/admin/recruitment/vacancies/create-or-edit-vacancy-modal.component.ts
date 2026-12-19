@@ -34,12 +34,15 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 import { AttachmentsComponent } from '@app/shared/common/attachments/attachments.component';
+import { EditorModule } from 'primeng/editor';
+import { VACANCY_EMPLOYMENT_TYPE_OPTIONS, VACANCY_STATUS_OPTIONS } from './vacancy-enum-keys';
 
 @Component({
     selector: 'createOrEditVacancyModal',
     templateUrl: './create-or-edit-vacancy-modal.component.html',
     imports: [
         AttachmentsComponent,
+        EditorModule,
         DateInputDirective,
         AppBsModalDirective,
         FormsModule,
@@ -73,17 +76,14 @@ export class CreateOrEditVacancyModalComponent extends AppComponentBase {
     readonly employees = signal<EmployeeDto[]>([]);
     readonly workLocations = signal<WorkLocationDto[]>([]);
 
-    readonly vacancyStatuses = [
-        { value: VacancyStatus.Open, name: 'Open' },
-        { value: VacancyStatus.Filled, name: 'Filled' },
-        { value: VacancyStatus.OnHold, name: 'OnHold' },
-        { value: VacancyStatus.Dropped, name: 'Dropped' },
-    ];
+    /**
+     * Legacy computed Vacancy.ActualDaysToFill (publish date to the latest joining date among Joined
+     * applicants), worked out by the server and shown read-only. 0 for a vacancy not saved yet.
+     */
+    readonly actualDaysToFill = signal<number>(0);
 
-    readonly employmentTypes = [
-        { value: VacancyEmploymentType.FullTime, name: 'FullTime' },
-        { value: VacancyEmploymentType.PartTime, name: 'PartTime' },
-    ];
+    readonly vacancyStatuses = VACANCY_STATUS_OPTIONS;
+    readonly employmentTypes = VACANCY_EMPLOYMENT_TYPE_OPTIONS;
 
     show(id?: number): void {
         this.active.set(true);
@@ -94,10 +94,12 @@ export class CreateOrEditVacancyModalComponent extends AppComponentBase {
             record.vacancyStatus = VacancyStatus.Open;
             record.employmentType = VacancyEmploymentType.FullTime;
             this.record.set(record);
+            this.actualDaysToFill.set(0);
             this.modal().show();
         } else {
             this._service.getVacancyForEdit(id).subscribe((result) => {
                 this.record.set(result.vacancy);
+                this.actualDaysToFill.set(result.actualDaysToFill ?? 0);
                 this.modal().show();
             });
         }

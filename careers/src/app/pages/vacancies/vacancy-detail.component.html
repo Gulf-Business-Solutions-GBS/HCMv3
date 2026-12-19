@@ -65,7 +65,8 @@
                 <section class="card">
                     <h2>{{ 'JobDescription' | localize }}</h2>
                     @if (job.jobDescription) {
-                        <p class="detail__description">{{ job.jobDescription }}</p>
+                        <!-- Rich text from the recruiter's editor; Angular sanitizes innerHTML. -->
+                        <div class="detail__description" [innerHTML]="job.jobDescription"></div>
                     } @else {
                         <p class="muted">{{ 'CareersNotSpecified' | localize }}</p>
                     }

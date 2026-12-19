@@ -7,6 +7,7 @@ using Abp.Domain.Repositories;
 using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
+using HCMv3.GeneralMasterInfo;
 using HCMv3.PersonnelAdministration;
 using HCMv3.PersonnelAdministration.Services;
 using HCMv3.Recruitment.Dto;
@@ -31,19 +32,22 @@ public class ApplicationStatusesAppService : HCMv3AppServiceBase, IApplicationSt
     private readonly IRepository<Employee> _employeeRepository;
     private readonly IEmployeeCodeGenerator _employeeCodeGenerator;
     private readonly IEmployeeValidator _employeeValidator;
+    private readonly IRepository<City> _cityRepository;
 
     public ApplicationStatusesAppService(
         IRepository<ApplicationStatus> applicationStatusRepository,
         IRepository<ApplicantCV> applicantCVRepository,
         IRepository<Employee> employeeRepository,
         IEmployeeCodeGenerator employeeCodeGenerator,
-        IEmployeeValidator employeeValidator)
+        IEmployeeValidator employeeValidator,
+        IRepository<City> cityRepository)
     {
         _applicationStatusRepository = applicationStatusRepository;
         _applicantCVRepository = applicantCVRepository;
         _employeeRepository = employeeRepository;
         _employeeCodeGenerator = employeeCodeGenerator;
         _employeeValidator = employeeValidator;
+        _cityRepository = cityRepository;
     }
 
     [HttpPost]
@@ -52,7 +56,7 @@ public class ApplicationStatusesAppService : HCMv3AppServiceBase, IApplicationSt
         input.Normalize();
 
         var query = _applicationStatusRepository.GetAll()
-            .Include(a => a.Vacancy)
+            .Include(a => a.Vacancy).ThenInclude(v => v.JobTitle)
             .Include(a => a.ApplicantCV).ThenInclude(c => c.Applicant)
             .WhereIf(input.VacancyId.HasValue, a => a.VacancyId == input.VacancyId);
 
@@ -75,7 +79,7 @@ public class ApplicationStatusesAppService : HCMv3AppServiceBase, IApplicationSt
     public async Task<ApplicationStatusSummaryDto> GetApplicationStatusSummary(EntityDto input)
     {
         var entity = await _applicationStatusRepository.GetAll()
-            .Include(a => a.Vacancy)
+            .Include(a => a.Vacancy).ThenInclude(v => v.JobTitle)
             .Include(a => a.ApplicantCV).ThenInclude(c => c.Applicant).ThenInclude(p => p.Nationality)
             .Include(a => a.ApplicantCV).ThenInclude(c => c.Applicant).ThenInclude(p => p.JobTitle)
             .FirstOrDefaultAsync(a => a.Id == input.Id)
@@ -92,6 +96,8 @@ public class ApplicationStatusesAppService : HCMv3AppServiceBase, IApplicationSt
             VacancyId = entity.VacancyId,
             VacancyCode = entity.Vacancy?.Code,
             VacancyTitle = entity.Vacancy?.VacancyTitle,
+            VacancyJobTitleNameEn = entity.Vacancy?.JobTitle?.NameEn,
+            VacancyJobTitleNameAr = entity.Vacancy?.JobTitle?.NameAr,
             ApplicantCVId = entity.ApplicantCVId,
             CVName = cv?.CVName,
             CVUploadDate = cv?.UploadDate,
@@ -251,6 +257,17 @@ public class ApplicationStatusesAppService : HCMv3AppServiceBase, IApplicationSt
             Email = applicant.Email
         };
 
+        // Legacy: BirthPlace = the City whose English name equals the applicant's free-text place of birth
+        // (left empty when no city matches).
+        if (!string.IsNullOrWhiteSpace(applicant.PlaceOfBirth))
+        {
+            var placeOfBirth = applicant.PlaceOfBirth.Trim();
+            employee.BirthPlaceId = await _cityRepository.GetAll()
+                .Where(c => c.NameEn == placeOfBirth)
+                .Select(c => (int?)c.Id)
+                .FirstOrDefaultAsync();
+        }
+
         // Legacy set FullNameEn/Ar to the first name only here, but its emp.Save() then ran Employee.OnSaving,
         // which rebuilt both full names and generated the code. Inserting directly skips EmployeesAppService,
         // so both are applied here -- otherwise the employee has a first-name-only name and a blank code.
@@ -277,15 +294,21 @@ public class ApplicationStatusesAppService : HCMv3AppServiceBase, IApplicationSt
 
     private static ApplicationStatusDto ToDto(ApplicationStatus entity)
     {
+        var cv = entity.ApplicantCV;
+        var applicant = cv?.Applicant;
+
         return new ApplicationStatusDto
         {
             Id = entity.Id,
             VacancyId = entity.VacancyId,
             VacancyTitle = entity.Vacancy?.VacancyTitle,
+            VacancyJobTitleNameEn = entity.Vacancy?.JobTitle?.NameEn,
+            VacancyJobTitleNameAr = entity.Vacancy?.JobTitle?.NameAr,
             ApplicantCVId = entity.ApplicantCVId,
-            ApplicantFullNameEn = entity.ApplicantCV?.Applicant != null
-                ? $"{entity.ApplicantCV.Applicant.FirstNameEn} {entity.ApplicantCV.Applicant.LastNameEn}"
-                : null,
+            CVName = cv?.CVName,
+            EmailCVName = cv == null ? null : ApplicantCV.BuildEmailCVName(applicant?.Email, cv.CVName),
+            ApplicantFullNameEn = applicant == null ? null : JoinName(applicant.FirstNameEn, applicant.SecondNameEn, applicant.ThirdNameEn, applicant.LastNameEn),
+            ApplicantFullNameAr = applicant == null ? null : JoinName(applicant.FirstNameAr, applicant.SecondNameAr, applicant.ThirdNameAr, applicant.LastNameAr),
             AppStatus = entity.AppStatus,
             CoverLetter = entity.CoverLetter
         };

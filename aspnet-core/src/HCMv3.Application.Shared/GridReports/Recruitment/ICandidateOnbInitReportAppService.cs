@@ -22,4 +22,6 @@ public interface ICandidateOnbInitReportAppService : IApplicationService
     Task<PagedResultDto<VacancyStatusReportRowDto>> GetCandidateOnbInitReport(GetVacancyStatusReportInput input);
 
     Task<FileDto> GetCandidateOnbInitReportToExcel(GetVacancyStatusReportInput input);
+
+    Task<ListResultDto<VacancyApplicantRowDto>> GetVacancyApplicants(GetVacancyApplicantsInput input);
 }

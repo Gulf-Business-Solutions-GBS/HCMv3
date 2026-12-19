@@ -16,6 +16,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
+import { vacancyEmploymentTypeKey, vacancyStatusKey } from './vacancy-enum-keys';
 
 @Component({
     templateUrl: './vacancies.component.html',
@@ -44,6 +45,9 @@ export class VacanciesComponent extends AppComponentBase implements OnInit {
 
     readonly filterText = signal<string>('');
     readonly activeMenuItems = signal<MenuItem[]>([]);
+
+    readonly vacancyStatusKey = vacancyStatusKey;
+    readonly vacancyEmploymentTypeKey = vacancyEmploymentTypeKey;
 
     ngOnInit(): void {
         // Intentionally empty: the PrimeNG table's (onLazyLoad) triggers the first getVacancies().

@@ -36,17 +36,15 @@ interface StatusHistoryRow {
                     <table class="table table-row-dashed align-middle">
                         <thead>
                             <tr class="fw-bold text-muted">
-                                <th style="min-width: 170px">{{ 'Time' | localize }}</th>
-                                <th style="min-width: 150px">{{ 'UserName' | localize }}</th>
-                                <th style="min-width: 150px">{{ 'OldValue' | localize }}</th>
-                                <th style="min-width: 150px">{{ 'NewValue' | localize }}</th>
+                                <th style="min-width: 150px">{{ 'PreviousStatus' | localize }}</th>
+                                <th style="min-width: 150px">{{ 'NewStatus' | localize }}</th>
+                                <th style="min-width: 150px">{{ 'ChangedBy' | localize }}</th>
+                                <th style="min-width: 170px">{{ 'ChangedOn' | localize }}</th>
                             </tr>
                         </thead>
                         <tbody>
                             @for (row of rows(); track $index) {
                                 <tr>
-                                    <td>{{ row.changeTime | luxonFormat: 'yyyy-MM-dd HH:mm' }}</td>
-                                    <td>{{ row.userName }}</td>
                                     <td>
                                         @if (row.fromKey) {
                                             <span class="text-muted text-decoration-line-through">
@@ -59,6 +57,8 @@ interface StatusHistoryRow {
                                             {{ row.toKey | localize }}
                                         </span>
                                     </td>
+                                    <td>{{ row.userName }}</td>
+                                    <td>{{ row.changeTime | luxonFormat: 'dd/MM/yyyy hh:mm a' }}</td>
                                 </tr>
                             }
                         </tbody>
@@ -119,6 +119,8 @@ export class ApplicationStatusHistoryTabComponent extends AppComponentBase {
                         toKey,
                     });
                 }
+                // Legacy sorts the history newest first; do not rely on the service's order.
+                rows.sort((a, b) => (b.changeTime?.toMillis() ?? 0) - (a.changeTime?.toMillis() ?? 0));
                 this.rows.set(rows);
             });
     }

@@ -14,17 +14,59 @@
                     [exporting]="exporting()"
                     (search)="reloadPage()"
                     (exportExcel)="exportToExcel()">
-                    <div class="form-group mr-2">
-                        <label>{{ 'Vacancy' | localize }}</label>
-                        <input type="number" class="form-control" [(ngModel)]="vacancyId" />
+                    <div class="col-md-3">
+                        <label class="form-label">{{ 'Vacancy' | localize }}</label>
+                        <p-select class="w-100"
+                            [options]="vacancyOptions()"
+                            [(ngModel)]="vacancyId"
+                            [showClear]="true"
+                            [filter]="true"
+                            appendTo="body" />
                     </div>
-                    <div class="form-group mr-2">
-                        <label>{{ 'VacancyStatus' | localize }}</label>
-                        <p-select [options]="statusOptions" [(ngModel)]="vacancyStatus" [showClear]="true" />
+                    <div class="col-md-3">
+                        <label class="form-label">{{ 'ApplicationStatus' | localize }}</label>
+                        <p-select class="w-100"
+                            [options]="statusOptions"
+                            [(ngModel)]="vacancyStatus"
+                            [showClear]="true"
+                            appendTo="body" />
                     </div>
                 </grid-report-filter>
 
-                <div class="row align-items-center">
+                @if (drillVacancy(); as vacancy) {
+                    <div class="d-flex align-items-center mb-4">
+                        <button type="button" class="btn btn-sm btn-light-primary me-3" (click)="drillUp()">
+                            <i class="fa fa-arrow-up"></i>
+                            {{ 'DrillUp' | localize }}
+                        </button>
+                        <span class="fw-bold">{{ vacancy.code }} - {{ vacancy.vacancyName }}</span>
+                    </div>
+                    <div class="primeng-datatable-container" [busyIf]="drillLoading()">
+                        <p-table [value]="drillRows()" [scrollable]="true" [tableStyle]="{ 'min-width': '50rem' }">
+                            <ng-template #header>
+                                <tr>
+                                    <th style="min-width: 140px">{{ 'ApplicantCVId' | localize }}</th>
+                                    <th style="min-width: 140px">{{ 'ApplicantId' | localize }}</th>
+                                    <th style="min-width: 240px">{{ 'ApplicantName' | localize }}</th>
+                                    <th style="min-width: 200px">{{ 'ApplicationStatus' | localize }}</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template #body let-row="$implicit">
+                                <tr style="cursor: pointer" (dblclick)="openApplicant(row.applicantId)">
+                                    <td style="min-width: 140px">{{ row.applicantCVId }}</td>
+                                    <td style="min-width: 140px">{{ row.applicantId }}</td>
+                                    <td style="min-width: 240px">{{ row.applicantName }}</td>
+                                    <td style="min-width: 200px">{{ statusKey(row.appStatus) | localize }}</td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
+                        @if (drillRows().length === 0 && !drillLoading()) {
+                            <div class="primeng-no-data">{{ 'NoData' | localize }}</div>
+                        }
+                    </div>
+                }
+
+                <div class="row align-items-center" [hidden]="drillVacancy()">
                     <div class="primeng-datatable-container" [busyIf]="primengTableHelper.isLoading()">
                         <p-table
                             #dataTable
@@ -51,12 +93,12 @@
                                     <th style="min-width: 140px">{{ 'PublishOn' | localize }}</th>
                                     <th style="min-width: 140px">{{ 'ClosedOn' | localize }}</th>
                                     @for (col of statusColumns(); track col.status) {
-                                        <th style="min-width: 120px">{{ col.status }}</th>
+                                        <th style="min-width: 120px">{{ statusKey(col.status) | localize }}</th>
                                     }
                                 </tr>
                             </ng-template>
                             <ng-template #body let-record="$implicit">
-                                <tr>
+                                <tr style="cursor: pointer" (dblclick)="drillDown(record)">
                                     <td style="min-width: 120px">{{ record.code }}</td>
                                     <td style="min-width: 100px">{{ record.vacancyId }}</td>
                                     <td style="min-width: 180px">{{ record.vacancyName }}</td>

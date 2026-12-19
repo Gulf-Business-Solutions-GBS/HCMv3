@@ -67,6 +67,28 @@ public class VacancyStatusReportRowDto : EntityDto<int>
 }
 
 /// <summary>One (AppStatus, count-of-applications) cell of <see cref="VacancyStatusReportRowDto.StatusCounts"/>.</summary>
+/// <summary>Input of the drill-down: the vacancy whose applicants to list.</summary>
+public class GetVacancyApplicantsInput
+{
+    public int VacancyId { get; set; }
+}
+
+/// <summary>
+/// One row of the drill-down under a vacancy (legacy <c>Table2</c>, uscRptVacancyStatus.ascx.cs:699-761):
+/// an application on that vacancy and the applicant behind its CV.
+/// </summary>
+public class VacancyApplicantRowDto
+{
+    public int ApplicantCVId { get; set; }
+
+    public int ApplicantId { get; set; }
+
+    /// <summary>Legacy: first + second + last name (no third name), in the reader's language.</summary>
+    public string ApplicantName { get; set; }
+
+    public AppStatus AppStatus { get; set; }
+}
+
 public class VacancyStatusCountDto
 {
     public AppStatus Status { get; set; }

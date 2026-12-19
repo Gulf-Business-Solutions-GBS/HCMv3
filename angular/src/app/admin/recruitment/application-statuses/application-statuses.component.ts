@@ -22,6 +22,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { Router, RouterLink } from '@angular/router';
+import { appStatusKey } from './application-status-detail/app-status-names';
 
 @Component({
     templateUrl: './application-statuses.component.html',
@@ -84,6 +85,26 @@ export class ApplicationStatusesComponent extends AppComponentBase implements On
                 this.primengTableHelper.records.set(result.items);
                 this.primengTableHelper.hideLoadingIndicator();
             });
+    }
+
+    private readonly isArabic = abp.localization.currentLanguage.name?.startsWith('ar') ?? false;
+
+    /** Legacy shows the vacancy by its job title on this screen; the vacancy title is the fallback. */
+    vacancyName(record: ApplicationStatusDto): string {
+        const jobTitle = this.isArabic
+            ? record.vacancyJobTitleNameAr || record.vacancyJobTitleNameEn
+            : record.vacancyJobTitleNameEn;
+        return jobTitle || record.vacancyTitle || '';
+    }
+
+    applicantName(record: ApplicationStatusDto): string {
+        return this.isArabic
+            ? record.applicantFullNameAr || record.applicantFullNameEn || ''
+            : record.applicantFullNameEn || '';
+    }
+
+    statusKey(value: number | undefined): string {
+        return appStatusKey(value);
     }
 
     reloadPage(): void {

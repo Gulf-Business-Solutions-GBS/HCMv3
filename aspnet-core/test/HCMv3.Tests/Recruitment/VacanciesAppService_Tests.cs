@@ -179,6 +179,18 @@ public class VacanciesAppService_Tests : RecruitmentAppServiceTestBase
     }
 
     [Fact]
+    public async Task Should_Return_ActualDaysToFill_When_A_Vacancy_Is_Opened_For_Edit()
+    {
+        var service = CreateAppService();
+        var vacancyId = await CreateVacancyAsync(service, new DateTime(2026, 1, 1));
+        AddApplication(vacancyId, AppStatus.Joined, new DateTime(2026, 1, 21));
+
+        var result = await service.GetVacancyForEdit(new EntityDto(vacancyId));
+
+        result.ActualDaysToFill.ShouldBe(20);
+    }
+
+    [Fact]
     public async Task Should_Ignore_Applications_That_Are_Not_Joined_When_Computing_ActualDaysToFill()
     {
         var service = CreateAppService();

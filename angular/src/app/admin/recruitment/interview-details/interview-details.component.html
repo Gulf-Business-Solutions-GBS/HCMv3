@@ -66,7 +66,7 @@
                 [lazy]="true"
                 [scrollable]="true"
                 scrollDirection="horizontal"
-                [tableStyle]="{ 'min-width': '80rem' }">
+                [tableStyle]="{ 'min-width': '120rem' }">
                 <ng-template #header>
                     <tr>
                         <th
@@ -80,7 +80,12 @@
                         </th>
                         <th style="min-width: 120px">{{ 'InterviewTime' | localize }}</th>
                         <th style="min-width: 160px">{{ 'Place' | localize }}</th>
+                        <th style="min-width: 220px">{{ 'Interviewer1' | localize }}</th>
+                        <th style="min-width: 220px">{{ 'Interviewer2' | localize }}</th>
+                        <th style="min-width: 220px">{{ 'Interviewer3' | localize }}</th>
                         <th style="min-width: 200px">{{ 'Comments1' | localize }}</th>
+                        <th style="min-width: 200px">{{ 'Comments2' | localize }}</th>
+                        <th style="min-width: 200px">{{ 'Comments3' | localize }}</th>
                     </tr>
                 </ng-template>
                 <ng-template #body let-record="$implicit">
@@ -96,7 +101,12 @@
                         <td style="min-width: 140px">{{ record.interviewDate | luxonFormat: 'yyyy-MM-dd' }}</td>
                         <td style="min-width: 120px">{{ record.interviewTime | luxonFormat: 'HH:mm' }}</td>
                         <td style="min-width: 160px">{{ record.place }}</td>
+                        <td style="min-width: 220px">{{ interviewerLabel(record.interviewer1Code, record.interviewer1FullNameEn, record.interviewer1FullNameAr) }}</td>
+                        <td style="min-width: 220px">{{ interviewerLabel(record.interviewer2Code, record.interviewer2FullNameEn, record.interviewer2FullNameAr) }}</td>
+                        <td style="min-width: 220px">{{ interviewerLabel(record.interviewer3Code, record.interviewer3FullNameEn, record.interviewer3FullNameAr) }}</td>
                         <td style="min-width: 200px">{{ record.comments1 }}</td>
+                        <td style="min-width: 200px">{{ record.comments2 }}</td>
+                        <td style="min-width: 200px">{{ record.comments3 }}</td>
                     </tr>
                 </ng-template>
             </p-table>

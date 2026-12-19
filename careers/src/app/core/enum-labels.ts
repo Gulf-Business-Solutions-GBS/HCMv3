@@ -15,6 +15,13 @@ export const APP_STATUS_LABELS: Record<AppStatus, string> = {
     [AppStatus.Hired]: 'CareersAppStatusHired',
     [AppStatus.Rejected]: 'CareersAppStatusRejected',
     [AppStatus.Joined]: 'CareersAppStatusJoined',
+    [AppStatus.Interview2]: 'CareersAppStatusInterview2',
+    [AppStatus.Interview3]: 'CareersAppStatusInterview3',
+    [AppStatus.OfferAccepted]: 'CareersAppStatusOfferAccepted',
+    [AppStatus.OfferAcceptedNoShow]: 'CareersAppStatusOfferAcceptedNoShow',
+    [AppStatus.RejectOffer]: 'CareersAppStatusRejectOffer',
+    [AppStatus.OnHold]: 'CareersAppStatusOnHold',
+    [AppStatus.InternalHire]: 'CareersAppStatusInternalHire',
 };
 
 /** Drives the colour of the status chip on "my applications". */
@@ -26,6 +33,13 @@ export const APP_STATUS_TONE: Record<AppStatus, 'neutral' | 'progress' | 'positi
     [AppStatus.Hired]: 'positive',
     [AppStatus.Rejected]: 'negative',
     [AppStatus.Joined]: 'positive',
+    [AppStatus.Interview2]: 'progress',
+    [AppStatus.Interview3]: 'progress',
+    [AppStatus.OfferAccepted]: 'positive',
+    [AppStatus.OfferAcceptedNoShow]: 'negative',
+    [AppStatus.RejectOffer]: 'negative',
+    [AppStatus.OnHold]: 'neutral',
+    [AppStatus.InternalHire]: 'positive',
 };
 
 export const EMPLOYMENT_TYPE_LABELS: Record<VacancyEmploymentType, string> = {

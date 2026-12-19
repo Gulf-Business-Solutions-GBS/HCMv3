@@ -1,4 +1,4 @@
-import { Component, inject, output, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, output, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     ApplicantsServiceProxy,
@@ -72,6 +72,16 @@ export class CreateOrEditApplicantModalComponent extends AppComponentBase {
     readonly jobTitles = signal<SimpleLookupDto[]>([]);
     /** Onboarding coordinator and buddy are employees. */
     readonly employees = signal<EmployeeDto[]>([]);
+
+    /** Legacy calculated Applicant.FullNameEn / FullNameAr: the four name parts joined by spaces, shown live. */
+    readonly fullNameEn = computed(() => {
+        const r = this.record();
+        return this.joinNames(r.firstNameEn, r.secondNameEn, r.thirdNameEn, r.lastNameEn);
+    });
+    readonly fullNameAr = computed(() => {
+        const r = this.record();
+        return this.joinNames(r.firstNameAr, r.secondNameAr, r.thirdNameAr, r.lastNameAr);
+    });
 
     readonly genders = [
         { value: Gender.Male, name: 'Male' },
@@ -185,7 +195,8 @@ export class CreateOrEditApplicantModalComponent extends AppComponentBase {
     }
 
     onShown(): void {
-        document.getElementById('Applicant_FirstNameEn')?.focus();
+        // Legacy opens the form with the focus on Gender.
+        document.getElementById('Applicant_Gender')?.focus();
     }
 
     save(): void {
@@ -211,6 +222,33 @@ export class CreateOrEditApplicantModalComponent extends AppComponentBase {
         const next = new CreateOrEditApplicantDto();
         Object.assign(next, current);
         this.record.set(next);
+    }
+
+    /**
+     * Legacy rule on each English name part: when it is left and its Arabic counterpart is still empty, the
+     * Arabic part takes the English text. An Arabic part already filled in is never overwritten.
+     */
+    copyToArabicIfEmpty(
+        englishField: 'firstNameEn' | 'secondNameEn' | 'thirdNameEn' | 'lastNameEn',
+        arabicField: 'firstNameAr' | 'secondNameAr' | 'thirdNameAr' | 'lastNameAr'
+    ): void {
+        const record = this.record();
+        const english = (record[englishField] ?? '').trim();
+        if (english && !(record[arabicField] ?? '').trim()) {
+            this.updateField(arabicField, english);
+        }
+    }
+
+    /** A date for a date input; the server's "no date" (0001-01-01) shows as empty. */
+    dateValue(value: DateTime | undefined): string | undefined {
+        return value && value.year > 1 ? value.toISODate() : undefined;
+    }
+
+    private joinNames(...parts: (string | undefined)[]): string {
+        return parts
+            .map((p) => (p ?? '').trim())
+            .filter((p) => p)
+            .join(' ');
     }
 
     updateDateField(field: 'birthDate' | 'joiningDate' | 'probationEndDate', value: string): void {
