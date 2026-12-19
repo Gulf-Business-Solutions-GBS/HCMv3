@@ -23,6 +23,7 @@ import { FooterComponent } from '../../footer.component';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { ModuleMenuBurgerComponent } from '../../nav/module-menu/module-menu-burger.component';
 import { ModuleMenuTopComponent } from '../../nav/module-menu/module-menu-top.component';
+import { ModuleNavigationService } from '../../nav/module-navigation.service';
 import { MenuSearchBarComponent } from '../../nav/menu-search-bar/menu-search-bar.component';
 
 @Component({
@@ -53,6 +54,7 @@ import { MenuSearchBarComponent } from '../../nav/menu-search-bar/menu-search-ba
 export class DefaultLayoutComponent extends ThemesLayoutBaseComponent implements OnInit {
     private document = inject<Document>(DOCUMENT);
     private router = inject(Router);
+    private _moduleNavigation = inject(ModuleNavigationService);
 
     /** Where the module is picked: 'burger' (the default) or 'top'. Chosen in Visual Settings. */
     readonly moduleMenuStyle = this.currentTheme.baseSettings.menu.moduleMenuStyle === 'top' ? 'top' : 'burger';
@@ -82,6 +84,10 @@ export class DefaultLayoutComponent extends ThemesLayoutBaseComponent implements
         this.router.events
             .pipe(
                 filter((event) => event instanceof NavigationEnd),
+                // Choosing a module in the open menu lands on its overview, and the menu has to stay: it has only
+                // just been filled with that module's sub-menus, and one of those is what the tap was for.
+                // Tapping Overview itself still closes it, through onSidebarClick.
+                filter((event: NavigationEnd) => !this._moduleNavigation.isOverview(event.urlAfterRedirects)),
                 takeUntilDestroyed()
             )
             .subscribe(() => this.closeMobileSidebar());

@@ -17,6 +17,8 @@ export interface MenuModuleLayout {
  * WHERE EACH SCREEN STANDS in the burger menu, the top menu and the left menu: module, sub-menu, screen.
  *
  * Modules, sub-menus and their order are those of the approved "Pinnacle HRMS Proposed Menu Structure" sheet.
+ * The ten modules after Administration are the exception: they are menus of their own, as in the legacy HRMS,
+ * holding the screens that menu holds there, in its order, with the screens only V3 has at the end.
  * Sub-menus that V3 has no screen for yet are left out; V3 screens the sheet does not know stand at the end of the
  * closest sub-menu, or in one of their own before Settings.
  *
@@ -130,80 +132,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                 ],
             },
             {
-                name: 'AccommodationManagement',
-                screens: [
-                    '/app/admin/employee-accommodations',
-                    '/app/admin/accommodation-types',
-                    '/app/admin/accommodation-service-types',
-                    '/app/admin/locations',
-                    '/app/admin/buildings',
-                    '/app/admin/floors',
-                    '/app/admin/flats',
-                    '/app/admin/rooms',
-                    '/app/admin/beds',
-                ],
-            },
-            {
-                name: 'TravelManagement',
-                screens: [
-                    '/app/admin/travels',
-                    '/app/admin/travel-details',
-                    '/app/admin/travel-detail-costs',
-                    '/app/admin/travel-feedbacks',
-                    '/app/admin/travel-cancellation-requests',
-                    '/app/admin/travel-types',
-                    '/app/admin/travel-per-diems',
-                    '/app/admin/travel-destinations',
-                    '/app/admin/hotels',
-                    '/app/admin/expense-types',
-                    '/app/admin/travel-airlines',
-                    '/app/admin/travel-cancel-reasons',
-                ],
-            },
-            {
-                name: 'GatePassManagement',
-                screens: [
-                    '/app/admin/gate-passes',
-                    '/app/admin/gate-pass-movements',
-                    '/app/admin/pool-cars',
-                    '/app/admin/employee-pool-cars',
-                    '/app/admin/gate-pass-types',
-                    '/app/admin/gate-pass-statuses',
-                    '/app/admin/person-types',
-                    '/app/admin/vehicle-types',
-                    '/app/admin/vehicle-brands',
-                    '/app/admin/vehicle-models',
-                    '/app/admin/gate-pass-vendors',
-                ],
-            },
-            {
-                name: 'HealthAndSafety',
-                screens: [
-                    '/app/admin/action-registers',
-                    '/app/admin/first-aid-boxes',
-                    '/app/admin/incident-claims',
-                    '/app/admin/incident-investigations',
-                    '/app/admin/incident-registers',
-                    '/app/admin/risk-registers',
-                    '/app/admin/safety-checklists',
-                    '/app/admin/site-audits',
-                    '/app/admin/action-statuses',
-                    '/app/admin/first-aid-medicines',
-                    '/app/admin/incident-claim-statuses',
-                    '/app/admin/incident-natures',
-                    '/app/admin/incident-severities',
-                    '/app/admin/incident-statuses',
-                    '/app/admin/incident-types',
-                    '/app/admin/investigation-root-causes',
-                    '/app/admin/risk-actions',
-                    '/app/admin/risk-impacts',
-                    '/app/admin/risk-possibilities',
-                    '/app/admin/risk-statuses',
-                    '/app/admin/risk-types',
-                    '/app/admin/safety-area-assets',
-                ],
-            },
-            {
                 name: 'Settings',
                 screens: [
                     '/app/admin/assets',
@@ -252,19 +180,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                 screens: [
                     '/app/admin/job-titles',
                     '/app/admin/job-title-details',
-                    '/app/admin/positions',
-                    '/app/admin/org-charts/position',
-                    '/app/admin/position-relationships',
-                    '/app/admin/manpower-planning-periods',
-                    '/app/admin/manpower-plannings',
-                    '/app/admin/job-families',
-                    '/app/admin/job-functions',
-                    '/app/admin/job-responsibilities',
-                    '/app/admin/job-descriptions',
-                    '/app/admin/job-description-acknowledgements',
-                    '/app/admin/skills',
-                    '/app/admin/education-certificates',
-                    '/app/admin/education-degrees',
                 ],
             },
             {
@@ -286,18 +201,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                 name: 'CompanyInformation',
                 screens: [
                     '/app/admin/organization-bank-infos',
-                ],
-            },
-            {
-                name: 'ProjectManagement',
-                screens: [
-                    '/app/admin/project-registers',
-                    '/app/admin/project-register-details',
-                    '/app/admin/employee-projects',
-                    '/app/admin/projects',
-                    '/app/admin/project-types',
-                    '/app/admin/project-logs',
-                    '/app/admin/project-cost-engine',
                 ],
             },
         ],
@@ -558,7 +461,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                 name: 'Settings',
                 screens: [
                     '/app/admin/recruitment-types',
-                    '/app/admin/interview-questions',
                 ],
             },
         ],
@@ -594,32 +496,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                 ],
             },
             {
-                name: 'CompetencyDevelopment',
-                screens: [
-                    '/app/admin/competencies',
-                    '/app/admin/competency-by-job-titles',
-                    '/app/admin/competency-by-job-title-details',
-                    '/app/admin/cd-periods',
-                    '/app/admin/cd-forms',
-                ],
-            },
-            {
-                name: 'SuccessionManagement',
-                screens: [
-                    '/app/admin/talent-pools',
-                    '/app/admin/nine-box-mappings',
-                    '/app/admin/successor-nominees',
-                ],
-            },
-            {
-                name: 'TrainingManagement',
-                screens: [
-                    '/app/admin/employee-trainings',
-                    '/app/admin/training-schedules',
-                    '/app/admin/training-courses',
-                ],
-            },
-            {
                 name: 'Settings',
                 screens: [
                     '/app/admin/appraisal-step-settings',
@@ -627,15 +503,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                     '/app/admin/kpi-categories',
                     '/app/admin/kpi-infos',
                     '/app/admin/pa-ratings',
-                    '/app/admin/competency-types',
-                    '/app/admin/cd-ratings',
-                    '/app/admin/impact-of-losses',
-                    '/app/admin/nine-box-ratings',
-                    '/app/admin/rankings',
-                    '/app/admin/readinesses',
-                    '/app/admin/reason-for-leavings',
-                    '/app/admin/risk-of-losses',
-                    '/app/admin/succession-ratings',
                 ],
             },
         ],
@@ -1025,6 +892,210 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                     '/app/admin/editions',
                     '/app/admin/sys-tenant-configs',
                     '/app/admin/hostSettings',
+                ],
+            },
+        ],
+    },
+    {
+        name: 'AccommodationManagement',
+        icon: 'flaticon-home',
+        groups: [
+            {
+                name: '',
+                screens: [
+                    '/app/admin/employee-accommodations',
+                    '/app/admin/accommodation-types',
+                    '/app/admin/accommodation-service-types',
+                    '/app/admin/locations',
+                    '/app/admin/buildings',
+                    '/app/admin/floors',
+                    '/app/admin/flats',
+                    '/app/admin/rooms',
+                    '/app/admin/beds',
+                ],
+            },
+        ],
+    },
+    {
+        name: 'TrainingManagement',
+        icon: 'flaticon-book',
+        groups: [
+            {
+                name: '',
+                screens: [
+                    '/app/admin/employee-trainings',
+                    '/app/admin/training-schedules',
+                    '/app/admin/training-courses',
+                ],
+            },
+        ],
+    },
+    {
+        name: 'CompetencyDevelopment',
+        icon: 'flaticon-medal',
+        groups: [
+            {
+                name: '',
+                screens: [
+                    '/app/admin/cd-forms',
+                    '/app/admin/competencies',
+                    '/app/admin/competency-by-job-titles',
+                    '/app/admin/competency-types',
+                    '/app/admin/cd-periods',
+                    '/app/admin/competency-by-job-title-details',
+                    '/app/admin/cd-ratings',
+                ],
+            },
+        ],
+    },
+    {
+        name: 'TravelManagement',
+        icon: 'flaticon-airplane',
+        groups: [
+            {
+                name: '',
+                screens: [
+                    '/app/admin/travels',
+                    '/app/admin/travel-feedbacks',
+                    '/app/admin/travel-types',
+                    '/app/admin/travel-per-diems',
+                    '/app/admin/travel-destinations',
+                    '/app/admin/hotels',
+                    '/app/admin/expense-types',
+                    '/app/admin/travel-airlines',
+                    '/app/admin/travel-cancel-reasons',
+                    '/app/admin/travel-details',
+                    '/app/admin/travel-detail-costs',
+                    '/app/admin/travel-cancellation-requests',
+                ],
+            },
+        ],
+    },
+    {
+        name: 'ProjectManagement',
+        icon: 'flaticon-folder-1',
+        groups: [
+            {
+                name: '',
+                screens: [
+                    '/app/admin/project-registers',
+                    '/app/admin/employee-projects',
+                    '/app/admin/projects',
+                    '/app/admin/project-types',
+                    '/app/admin/project-logs',
+                    '/app/admin/project-cost-engine',
+                ],
+            },
+        ],
+    },
+    {
+        name: 'SuccessionManagement',
+        icon: 'flaticon-network',
+        groups: [
+            {
+                name: '',
+                screens: [
+                    '/app/admin/successor-nominees',
+                    '/app/admin/impact-of-losses',
+                    '/app/admin/rankings',
+                    '/app/admin/readinesses',
+                    '/app/admin/reason-for-leavings',
+                    '/app/admin/risk-of-losses',
+                    '/app/admin/talent-pools',
+                    '/app/admin/nine-box-mappings',
+                    '/app/admin/succession-ratings',
+                    '/app/admin/nine-box-ratings',
+                ],
+            },
+        ],
+    },
+    {
+        name: 'ManpowerPlanningManagement',
+        icon: 'flaticon-map',
+        groups: [
+            {
+                name: '',
+                screens: [
+                    '/app/admin/manpower-planning-periods',
+                    '/app/admin/positions',
+                    '/app/admin/org-charts/position',
+                    '/app/admin/position-relationships',
+                    '/app/admin/manpower-plannings',
+                ],
+            },
+        ],
+    },
+    {
+        name: 'HealthAndSafetyManagement',
+        icon: 'flaticon-safe-shield-protection',
+        groups: [
+            {
+                name: '',
+                screens: [
+                    '/app/admin/action-registers',
+                    '/app/admin/action-statuses',
+                    '/app/admin/first-aid-boxes',
+                    '/app/admin/first-aid-medicines',
+                    '/app/admin/incident-claims',
+                    '/app/admin/incident-claim-statuses',
+                    '/app/admin/incident-investigations',
+                    '/app/admin/incident-natures',
+                    '/app/admin/incident-registers',
+                    '/app/admin/incident-severities',
+                    '/app/admin/incident-statuses',
+                    '/app/admin/incident-types',
+                    '/app/admin/investigation-root-causes',
+                    '/app/admin/risk-actions',
+                    '/app/admin/risk-impacts',
+                    '/app/admin/risk-possibilities',
+                    '/app/admin/risk-registers',
+                    '/app/admin/risk-statuses',
+                    '/app/admin/risk-types',
+                    '/app/admin/safety-area-assets',
+                    '/app/admin/safety-checklists',
+                    '/app/admin/site-audits',
+                ],
+            },
+        ],
+    },
+    {
+        name: 'GatePassManagement',
+        icon: 'flaticon-security',
+        groups: [
+            {
+                name: '',
+                screens: [
+                    '/app/admin/employee-pool-cars',
+                    '/app/admin/gate-passes',
+                    '/app/admin/gate-pass-movements',
+                    '/app/admin/gate-pass-statuses',
+                    '/app/admin/gate-pass-types',
+                    '/app/admin/gate-pass-vendors',
+                    '/app/admin/person-types',
+                    '/app/admin/pool-cars',
+                    '/app/admin/vehicle-brands',
+                    '/app/admin/vehicle-models',
+                    '/app/admin/vehicle-types',
+                ],
+            },
+        ],
+    },
+    {
+        name: 'JobProfileManagement',
+        icon: 'flaticon-suitcase',
+        groups: [
+            {
+                name: '',
+                screens: [
+                    '/app/admin/education-certificates',
+                    '/app/admin/education-degrees',
+                    '/app/admin/interview-questions',
+                    '/app/admin/job-description-acknowledgements',
+                    '/app/admin/job-descriptions',
+                    '/app/admin/job-families',
+                    '/app/admin/job-functions',
+                    '/app/admin/job-responsibilities',
+                    '/app/admin/skills',
                 ],
             },
         ],
