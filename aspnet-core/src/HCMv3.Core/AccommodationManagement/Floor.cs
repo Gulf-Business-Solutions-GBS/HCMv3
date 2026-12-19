@@ -26,7 +26,7 @@ public class Floor : FullAuditedEntity, IMustHaveTenant
     [StringLength(SimpleLookupConsts.MaxNameLength)]
     public virtual string NameAr { get; set; }
 
-    public virtual int BuildingId { get; set; }
+    public virtual int? BuildingId { get; set; }
 
     public virtual Building Building { get; set; }
 

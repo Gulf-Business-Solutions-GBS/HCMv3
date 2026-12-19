@@ -17,12 +17,10 @@ public class CreateOrEditBedDto
     [StringLength(SimpleLookupConsts.MaxNameLength)]
     public string NameEn { get; set; }
 
-    [Required]
     [StringLength(SimpleLookupConsts.MaxNameLength)]
     public string NameAr { get; set; }
 
-    [Required]
-    public int RoomId { get; set; }
+    public int? RoomId { get; set; }
 
     public string Comments { get; set; }
 }

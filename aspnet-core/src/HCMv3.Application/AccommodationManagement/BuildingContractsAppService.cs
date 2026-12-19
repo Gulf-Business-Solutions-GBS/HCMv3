@@ -102,8 +102,8 @@ public class BuildingContractsAppService : HCMv3AppServiceBase, IBuildingContrac
     private static BuildingContract MapToEntity(CreateOrEditBuildingContractDto input, BuildingContract entity)
     {
         entity.BuildingId = input.BuildingId;
-        entity.StartDate = input.StartDate;
-        entity.EndDate = input.EndDate;
+        entity.StartDate = input.StartDate.Date;
+        entity.EndDate = input.EndDate.Date;
         entity.Comments = input.Comments;
 
         return entity;

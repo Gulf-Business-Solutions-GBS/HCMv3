@@ -13,7 +13,7 @@ public class FloorDto : EntityDto<int>
 
     public string NameAr { get; set; }
 
-    public int BuildingId { get; set; }
+    public int? BuildingId { get; set; }
 
     public string BuildingName { get; set; }
 

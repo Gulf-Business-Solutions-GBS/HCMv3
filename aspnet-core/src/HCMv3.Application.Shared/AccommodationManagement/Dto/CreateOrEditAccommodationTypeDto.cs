@@ -18,7 +18,6 @@ public class CreateOrEditAccommodationTypeDto
     [StringLength(SimpleLookupConsts.MaxNameLength)]
     public string NameEn { get; set; }
 
-    [Required]
     [StringLength(SimpleLookupConsts.MaxNameLength)]
     public string NameAr { get; set; }
 

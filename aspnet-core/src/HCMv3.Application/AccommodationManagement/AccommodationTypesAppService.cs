@@ -108,7 +108,8 @@ public class AccommodationTypesAppService : HCMv3AppServiceBase, IAccommodationT
     {
         entity.Code = input.Code;
         entity.NameEn = input.NameEn;
-        entity.NameAr = input.NameAr;
+        // Legacy parity: a blank Arabic name takes the English name.
+        entity.NameAr = input.NameAr.IsNullOrWhiteSpace() ? input.NameEn : input.NameAr;
         entity.Comments = input.Comments;
 
         return entity;

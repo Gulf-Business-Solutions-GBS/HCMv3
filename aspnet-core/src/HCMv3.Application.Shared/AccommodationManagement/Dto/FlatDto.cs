@@ -13,7 +13,7 @@ public class FlatDto : EntityDto<int>
 
     public string NameAr { get; set; }
 
-    public int FloorId { get; set; }
+    public int? FloorId { get; set; }
 
     public string FloorName { get; set; }
 

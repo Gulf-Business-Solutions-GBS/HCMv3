@@ -72,7 +72,11 @@ export class CreateOrEditAccommodationServiceModalComponent extends AppComponent
             .subscribe((result) => this.accommodationServiceTypes.set(result.items));
 
         if (!id) {
-            this.record.set(new CreateOrEditAccommodationServicesDto());
+            // Legacy parity: a new service starts and ends today.
+            const record = new CreateOrEditAccommodationServicesDto();
+            record.startDate = DateTime.fromISO(DateTime.now().toISODate());
+            record.endDate = record.startDate;
+            this.record.set(record);
             this.modal().show();
         } else {
             this._service.getAccommodationServicesForEdit(id).subscribe((result) => {

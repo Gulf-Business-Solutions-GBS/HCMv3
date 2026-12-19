@@ -45,6 +45,9 @@
                                         ">
                                         {{ 'Actions' | localize }}
                                     </th>
+                                    <th style="min-width: 90px">
+                                        {{ 'EmpCode' | localize }}
+                                    </th>
                                     <th style="min-width: 200px">
                                         {{ 'Employee' | localize }}
                                     </th>
@@ -106,8 +109,11 @@
                                             {{ 'Actions' | localize }}
                                         </button>
                                     </td>
+                                    <td style="min-width: 90px">
+                                        {{ record.employeeCode }}
+                                    </td>
                                     <td style="min-width: 200px">
-                                        <span pTooltip="{{ record.employeeFullNameEn }}" class="hide-overflown">{{ record.employeeCode }} - {{ record.employeeFullNameEn }}</span>
+                                        <span pTooltip="{{ record.employeeFullNameEn }}" class="hide-overflown">{{ record.employeeFullNameEn }}</span>
                                     </td>
                                     <td style="min-width: 130px">
                                         {{ record.startDate | luxonFormat:'yyyy-MM-dd' }}

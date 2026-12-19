@@ -184881,7 +184881,7 @@ export class BedDto implements IBedDto {
     code!: string | undefined;
     nameEn!: string | undefined;
     nameAr!: string | undefined;
-    roomId!: number;
+    roomId!: number | undefined;
     roomName!: string | undefined;
     comments!: string | undefined;
 
@@ -184931,7 +184931,7 @@ export interface IBedDto {
     code: string | undefined;
     nameEn: string | undefined;
     nameAr: string | undefined;
-    roomId: number;
+    roomId: number | undefined;
     roomName: string | undefined;
     comments: string | undefined;
 }
@@ -185343,7 +185343,7 @@ export class BuildingDto implements IBuildingDto {
     code!: string | undefined;
     nameEn!: string | undefined;
     nameAr!: string | undefined;
-    locationId!: number;
+    locationId!: number | undefined;
     locationName!: string | undefined;
     comments!: string | undefined;
 
@@ -185393,7 +185393,7 @@ export interface IBuildingDto {
     code: string | undefined;
     nameEn: string | undefined;
     nameAr: string | undefined;
-    locationId: number;
+    locationId: number | undefined;
     locationName: string | undefined;
     comments: string | undefined;
 }
@@ -191579,7 +191579,7 @@ export class CreateOrEditAccommodationServiceTypeDto implements ICreateOrEditAcc
     id!: number | undefined;
     code!: string | undefined;
     nameEn!: string;
-    nameAr!: string;
+    nameAr!: string | undefined;
     comments!: string | undefined;
 
     constructor(data?: ICreateOrEditAccommodationServiceTypeDto) {
@@ -191623,7 +191623,7 @@ export interface ICreateOrEditAccommodationServiceTypeDto {
     id: number | undefined;
     code: string | undefined;
     nameEn: string;
-    nameAr: string;
+    nameAr: string | undefined;
     comments: string | undefined;
 }
 
@@ -191687,7 +191687,7 @@ export class CreateOrEditAccommodationTypeDto implements ICreateOrEditAccommodat
     id!: number | undefined;
     code!: string | undefined;
     nameEn!: string;
-    nameAr!: string;
+    nameAr!: string | undefined;
     comments!: string | undefined;
 
     constructor(data?: ICreateOrEditAccommodationTypeDto) {
@@ -191731,7 +191731,7 @@ export interface ICreateOrEditAccommodationTypeDto {
     id: number | undefined;
     code: string | undefined;
     nameEn: string;
-    nameAr: string;
+    nameAr: string | undefined;
     comments: string | undefined;
 }
 
@@ -192571,8 +192571,8 @@ export class CreateOrEditBedDto implements ICreateOrEditBedDto {
     id!: number | undefined;
     code!: string | undefined;
     nameEn!: string;
-    nameAr!: string;
-    roomId!: number;
+    nameAr!: string | undefined;
+    roomId!: number | undefined;
     comments!: string | undefined;
 
     constructor(data?: ICreateOrEditBedDto) {
@@ -192618,8 +192618,8 @@ export interface ICreateOrEditBedDto {
     id: number | undefined;
     code: string | undefined;
     nameEn: string;
-    nameAr: string;
-    roomId: number;
+    nameAr: string | undefined;
+    roomId: number | undefined;
     comments: string | undefined;
 }
 
@@ -192807,9 +192807,10 @@ export class CreateOrEditBuildingDto implements ICreateOrEditBuildingDto {
     id!: number | undefined;
     code!: string | undefined;
     nameEn!: string;
-    nameAr!: string;
-    locationId!: number;
+    nameAr!: string | undefined;
+    locationId!: number | undefined;
     comments!: string | undefined;
+    contracts!: CreateOrEditBuildingContractDto[] | undefined;
 
     constructor(data?: ICreateOrEditBuildingDto) {
         if (data) {
@@ -192828,6 +192829,11 @@ export class CreateOrEditBuildingDto implements ICreateOrEditBuildingDto {
             this.nameAr = _data["nameAr"];
             this.locationId = _data["locationId"];
             this.comments = _data["comments"];
+            if (Array.isArray(_data["contracts"])) {
+                this.contracts = [] as any;
+                for (let item of _data["contracts"])
+                    this.contracts!.push(CreateOrEditBuildingContractDto.fromJS(item));
+            }
         }
     }
 
@@ -192846,6 +192852,11 @@ export class CreateOrEditBuildingDto implements ICreateOrEditBuildingDto {
         data["nameAr"] = this.nameAr;
         data["locationId"] = this.locationId;
         data["comments"] = this.comments;
+        if (Array.isArray(this.contracts)) {
+            data["contracts"] = [];
+            for (let item of this.contracts)
+                data["contracts"].push(item ? item.toJSON() : undefined as any);
+        }
         return data;
     }
 }
@@ -192854,9 +192865,10 @@ export interface ICreateOrEditBuildingDto {
     id: number | undefined;
     code: string | undefined;
     nameEn: string;
-    nameAr: string;
-    locationId: number;
+    nameAr: string | undefined;
+    locationId: number | undefined;
     comments: string | undefined;
+    contracts: CreateOrEditBuildingContractDto[] | undefined;
 }
 
 export class CreateOrEditBulkUploadLogDto implements ICreateOrEditBulkUploadLogDto {
@@ -195838,13 +195850,14 @@ export class CreateOrEditEmployeeAccommodationDto implements ICreateOrEditEmploy
     endDate!: DateTime;
     accommodationTypeId!: number;
     deductionAmount!: number;
-    locationId!: number;
-    buildingId!: number;
-    floorId!: number;
-    flatId!: number;
-    roomId!: number;
-    bedId!: number;
+    locationId!: number | undefined;
+    buildingId!: number | undefined;
+    floorId!: number | undefined;
+    flatId!: number | undefined;
+    roomId!: number | undefined;
+    bedId!: number | undefined;
     comments!: string | undefined;
+    services!: CreateOrEditAccommodationServicesDto[] | undefined;
 
     constructor(data?: ICreateOrEditEmployeeAccommodationDto) {
         if (data) {
@@ -195870,6 +195883,11 @@ export class CreateOrEditEmployeeAccommodationDto implements ICreateOrEditEmploy
             this.roomId = _data["roomId"];
             this.bedId = _data["bedId"];
             this.comments = _data["comments"];
+            if (Array.isArray(_data["services"])) {
+                this.services = [] as any;
+                for (let item of _data["services"])
+                    this.services!.push(CreateOrEditAccommodationServicesDto.fromJS(item));
+            }
         }
     }
 
@@ -195895,6 +195913,11 @@ export class CreateOrEditEmployeeAccommodationDto implements ICreateOrEditEmploy
         data["roomId"] = this.roomId;
         data["bedId"] = this.bedId;
         data["comments"] = this.comments;
+        if (Array.isArray(this.services)) {
+            data["services"] = [];
+            for (let item of this.services)
+                data["services"].push(item ? item.toJSON() : undefined as any);
+        }
         return data;
     }
 }
@@ -195906,13 +195929,14 @@ export interface ICreateOrEditEmployeeAccommodationDto {
     endDate: DateTime;
     accommodationTypeId: number;
     deductionAmount: number;
-    locationId: number;
-    buildingId: number;
-    floorId: number;
-    flatId: number;
-    roomId: number;
-    bedId: number;
+    locationId: number | undefined;
+    buildingId: number | undefined;
+    floorId: number | undefined;
+    flatId: number | undefined;
+    roomId: number | undefined;
+    bedId: number | undefined;
     comments: string | undefined;
+    services: CreateOrEditAccommodationServicesDto[] | undefined;
 }
 
 export class CreateOrEditEmployeeAccountAssignmentDto implements ICreateOrEditEmployeeAccountAssignmentDto {
@@ -202799,8 +202823,8 @@ export class CreateOrEditFlatDto implements ICreateOrEditFlatDto {
     id!: number | undefined;
     code!: string | undefined;
     nameEn!: string;
-    nameAr!: string;
-    floorId!: number;
+    nameAr!: string | undefined;
+    floorId!: number | undefined;
     comments!: string | undefined;
 
     constructor(data?: ICreateOrEditFlatDto) {
@@ -202846,8 +202870,8 @@ export interface ICreateOrEditFlatDto {
     id: number | undefined;
     code: string | undefined;
     nameEn: string;
-    nameAr: string;
-    floorId: number;
+    nameAr: string | undefined;
+    floorId: number | undefined;
     comments: string | undefined;
 }
 
@@ -202855,8 +202879,8 @@ export class CreateOrEditFloorDto implements ICreateOrEditFloorDto {
     id!: number | undefined;
     code!: string | undefined;
     nameEn!: string;
-    nameAr!: string;
-    buildingId!: number;
+    nameAr!: string | undefined;
+    buildingId!: number | undefined;
     comments!: string | undefined;
 
     constructor(data?: ICreateOrEditFloorDto) {
@@ -202902,8 +202926,8 @@ export interface ICreateOrEditFloorDto {
     id: number | undefined;
     code: string | undefined;
     nameEn: string;
-    nameAr: string;
-    buildingId: number;
+    nameAr: string | undefined;
+    buildingId: number | undefined;
     comments: string | undefined;
 }
 
@@ -204999,7 +205023,7 @@ export class CreateOrEditLocationDto implements ICreateOrEditLocationDto {
     id!: number | undefined;
     code!: string | undefined;
     nameEn!: string;
-    nameAr!: string;
+    nameAr!: string | undefined;
     comments!: string | undefined;
 
     constructor(data?: ICreateOrEditLocationDto) {
@@ -205043,7 +205067,7 @@ export interface ICreateOrEditLocationDto {
     id: number | undefined;
     code: string | undefined;
     nameEn: string;
-    nameAr: string;
+    nameAr: string | undefined;
     comments: string | undefined;
 }
 
@@ -210167,8 +210191,8 @@ export class CreateOrEditRoomDto implements ICreateOrEditRoomDto {
     id!: number | undefined;
     code!: string | undefined;
     nameEn!: string;
-    nameAr!: string;
-    flatId!: number;
+    nameAr!: string | undefined;
+    flatId!: number | undefined;
     comments!: string | undefined;
 
     constructor(data?: ICreateOrEditRoomDto) {
@@ -210214,8 +210238,8 @@ export interface ICreateOrEditRoomDto {
     id: number | undefined;
     code: string | undefined;
     nameEn: string;
-    nameAr: string;
-    flatId: number;
+    nameAr: string | undefined;
+    flatId: number | undefined;
     comments: string | undefined;
 }
 
@@ -221230,17 +221254,17 @@ export class EmployeeAccommodationDto implements IEmployeeAccommodationDto {
     accommodationTypeId!: number;
     accommodationTypeName!: string | undefined;
     deductionAmount!: number;
-    locationId!: number;
+    locationId!: number | undefined;
     locationName!: string | undefined;
-    buildingId!: number;
+    buildingId!: number | undefined;
     buildingName!: string | undefined;
-    floorId!: number;
+    floorId!: number | undefined;
     floorName!: string | undefined;
-    flatId!: number;
+    flatId!: number | undefined;
     flatName!: string | undefined;
-    roomId!: number;
+    roomId!: number | undefined;
     roomName!: string | undefined;
-    bedId!: number;
+    bedId!: number | undefined;
     bedName!: string | undefined;
     comments!: string | undefined;
 
@@ -221325,17 +221349,17 @@ export interface IEmployeeAccommodationDto {
     accommodationTypeId: number;
     accommodationTypeName: string | undefined;
     deductionAmount: number;
-    locationId: number;
+    locationId: number | undefined;
     locationName: string | undefined;
-    buildingId: number;
+    buildingId: number | undefined;
     buildingName: string | undefined;
-    floorId: number;
+    floorId: number | undefined;
     floorName: string | undefined;
-    flatId: number;
+    flatId: number | undefined;
     flatName: string | undefined;
-    roomId: number;
+    roomId: number | undefined;
     roomName: string | undefined;
-    bedId: number;
+    bedId: number | undefined;
     bedName: string | undefined;
     comments: string | undefined;
 }
@@ -240208,7 +240232,7 @@ export class FlatDto implements IFlatDto {
     code!: string | undefined;
     nameEn!: string | undefined;
     nameAr!: string | undefined;
-    floorId!: number;
+    floorId!: number | undefined;
     floorName!: string | undefined;
     comments!: string | undefined;
 
@@ -240258,7 +240282,7 @@ export interface IFlatDto {
     code: string | undefined;
     nameEn: string | undefined;
     nameAr: string | undefined;
-    floorId: number;
+    floorId: number | undefined;
     floorName: string | undefined;
     comments: string | undefined;
 }
@@ -240492,7 +240516,7 @@ export class FloorDto implements IFloorDto {
     code!: string | undefined;
     nameEn!: string | undefined;
     nameAr!: string | undefined;
-    buildingId!: number;
+    buildingId!: number | undefined;
     buildingName!: string | undefined;
     comments!: string | undefined;
 
@@ -240542,7 +240566,7 @@ export interface IFloorDto {
     code: string | undefined;
     nameEn: string | undefined;
     nameAr: string | undefined;
-    buildingId: number;
+    buildingId: number | undefined;
     buildingName: string | undefined;
     comments: string | undefined;
 }
@@ -359870,7 +359894,7 @@ export class RoomDto implements IRoomDto {
     code!: string | undefined;
     nameEn!: string | undefined;
     nameAr!: string | undefined;
-    flatId!: number;
+    flatId!: number | undefined;
     flatName!: string | undefined;
     comments!: string | undefined;
 
@@ -359920,7 +359944,7 @@ export interface IRoomDto {
     code: string | undefined;
     nameEn: string | undefined;
     nameAr: string | undefined;
-    flatId: number;
+    flatId: number | undefined;
     flatName: string | undefined;
     comments: string | undefined;
 }

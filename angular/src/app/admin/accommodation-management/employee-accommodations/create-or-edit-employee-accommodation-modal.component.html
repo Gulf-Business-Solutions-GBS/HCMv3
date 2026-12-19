@@ -7,7 +7,7 @@
     role="dialog"
     aria-hidden="true"
     [config]="{ backdrop: 'static', keyboard: !saving() }">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-xl">
         <div class="modal-content">
             @if (active()) {
                 <form #recordForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
@@ -105,15 +105,14 @@
                         <hr />
                         <div class="row">
                             <div class="col-md-4 mb-5">
-                                <label class="form-label required" for="EmployeeAccommodation_LocationId">{{ 'Location' | localize }}</label>
+                                <label class="form-label" for="EmployeeAccommodation_LocationId">{{ 'Location' | localize }}</label>
                                 <select
                                     id="EmployeeAccommodation_LocationId"
                                     #locationIdInput="ngModel"
                                     class="form-select"
                                     name="LocationId"
                                     [ngModel]="record().locationId"
-                                    (ngModelChange)="updateLocation($event)"
-                                    required>
+                                    (ngModelChange)="updateLocation($event)">
                                     <option [ngValue]="undefined"></option>
                                     @for (item of allLocations(); track item.id) {
                                         <option [ngValue]="item.id">{{ item.nameEn }}</option>
@@ -122,15 +121,14 @@
                                 <validation-messages [formCtrl]="locationIdInput" />
                             </div>
                             <div class="col-md-4 mb-5">
-                                <label class="form-label required" for="EmployeeAccommodation_BuildingId">{{ 'Building' | localize }}</label>
+                                <label class="form-label" for="EmployeeAccommodation_BuildingId">{{ 'Building' | localize }}</label>
                                 <select
                                     id="EmployeeAccommodation_BuildingId"
                                     #buildingIdInput="ngModel"
                                     class="form-select"
                                     name="BuildingId"
                                     [ngModel]="record().buildingId"
-                                    (ngModelChange)="updateBuilding($event)"
-                                    required>
+                                    (ngModelChange)="updateBuilding($event)">
                                     <option [ngValue]="undefined"></option>
                                     @for (item of buildings(); track item.id) {
                                         <option [ngValue]="item.id">{{ item.nameEn }}</option>
@@ -139,15 +137,14 @@
                                 <validation-messages [formCtrl]="buildingIdInput" />
                             </div>
                             <div class="col-md-4 mb-5">
-                                <label class="form-label required" for="EmployeeAccommodation_FloorId">{{ 'Floor' | localize }}</label>
+                                <label class="form-label" for="EmployeeAccommodation_FloorId">{{ 'Floor' | localize }}</label>
                                 <select
                                     id="EmployeeAccommodation_FloorId"
                                     #floorIdInput="ngModel"
                                     class="form-select"
                                     name="FloorId"
                                     [ngModel]="record().floorId"
-                                    (ngModelChange)="updateFloor($event)"
-                                    required>
+                                    (ngModelChange)="updateFloor($event)">
                                     <option [ngValue]="undefined"></option>
                                     @for (item of floors(); track item.id) {
                                         <option [ngValue]="item.id">{{ item.nameEn }}</option>
@@ -158,15 +155,14 @@
                         </div>
                         <div class="row">
                             <div class="col-md-4 mb-5">
-                                <label class="form-label required" for="EmployeeAccommodation_FlatId">{{ 'Flat' | localize }}</label>
+                                <label class="form-label" for="EmployeeAccommodation_FlatId">{{ 'Flat' | localize }}</label>
                                 <select
                                     id="EmployeeAccommodation_FlatId"
                                     #flatIdInput="ngModel"
                                     class="form-select"
                                     name="FlatId"
                                     [ngModel]="record().flatId"
-                                    (ngModelChange)="updateFlat($event)"
-                                    required>
+                                    (ngModelChange)="updateFlat($event)">
                                     <option [ngValue]="undefined"></option>
                                     @for (item of flats(); track item.id) {
                                         <option [ngValue]="item.id">{{ item.nameEn }}</option>
@@ -175,15 +171,14 @@
                                 <validation-messages [formCtrl]="flatIdInput" />
                             </div>
                             <div class="col-md-4 mb-5">
-                                <label class="form-label required" for="EmployeeAccommodation_RoomId">{{ 'Room' | localize }}</label>
+                                <label class="form-label" for="EmployeeAccommodation_RoomId">{{ 'Room' | localize }}</label>
                                 <select
                                     id="EmployeeAccommodation_RoomId"
                                     #roomIdInput="ngModel"
                                     class="form-select"
                                     name="RoomId"
                                     [ngModel]="record().roomId"
-                                    (ngModelChange)="updateRoom($event)"
-                                    required>
+                                    (ngModelChange)="updateRoom($event)">
                                     <option [ngValue]="undefined"></option>
                                     @for (item of rooms(); track item.id) {
                                         <option [ngValue]="item.id">{{ item.nameEn }}</option>
@@ -192,15 +187,14 @@
                                 <validation-messages [formCtrl]="roomIdInput" />
                             </div>
                             <div class="col-md-4 mb-5">
-                                <label class="form-label required" for="EmployeeAccommodation_BedId">{{ 'Bed' | localize }}</label>
+                                <label class="form-label" for="EmployeeAccommodation_BedId">{{ 'Bed' | localize }}</label>
                                 <select
                                     id="EmployeeAccommodation_BedId"
                                     #bedIdInput="ngModel"
                                     class="form-select"
                                     name="BedId"
                                     [ngModel]="record().bedId"
-                                    (ngModelChange)="updateField('bedId', $event)"
-                                    required>
+                                    (ngModelChange)="updateField('bedId', $event)">
                                     <option [ngValue]="undefined"></option>
                                     @for (item of beds(); track item.id) {
                                         <option [ngValue]="item.id">{{ item.nameEn }}</option>
@@ -208,6 +202,86 @@
                                 </select>
                                 <validation-messages [formCtrl]="bedIdInput" />
                             </div>
+                        </div>
+                        <hr />
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0">{{ 'AccommodationServices' | localize }}</h5>
+                            <button type="button" class="btn btn-sm btn-light-primary" (click)="addService()">
+                                <i class="fa fa-plus"></i>
+                                {{ 'AddRow' | localize }}
+                            </button>
+                        </div>
+                        <div class="table-responsive mb-5">
+                            <table class="table table-bordered align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th style="min-width: 200px">{{ 'AccommodationServiceType' | localize }}</th>
+                                        <th style="min-width: 150px">{{ 'StartDate' | localize }}</th>
+                                        <th style="min-width: 150px">{{ 'EndDate' | localize }}</th>
+                                        <th style="min-width: 200px">{{ 'Comments' | localize }}</th>
+                                        <th style="width: 60px"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (row of services(); track $index; let i = $index) {
+                                        <tr>
+                                            <td>
+                                                <select
+                                                    class="form-select form-select-sm"
+                                                    [name]="'Service_Type_' + i"
+                                                    [ngModel]="row.accommodationServiceTypeId"
+                                                    (ngModelChange)="updateService(i, 'accommodationServiceTypeId', $event)"
+                                                    required>
+                                                    <option [ngValue]="undefined"></option>
+                                                    @for (item of accommodationServiceTypes(); track item.id) {
+                                                        <option [ngValue]="item.id">{{ item.nameEn }}</option>
+                                                    }
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <input
+                                                    type="date"
+                                                    class="form-control form-control-sm"
+                                                    [name]="'Service_StartDate_' + i"
+                                                    [ngModel]="row.startDate?.toISODate()"
+                                                    (ngModelChange)="updateServiceDate(i, 'startDate', $event)"
+                                                    required />
+                                            </td>
+                                            <td>
+                                                <input
+                                                    type="date"
+                                                    class="form-control form-control-sm"
+                                                    [name]="'Service_EndDate_' + i"
+                                                    [ngModel]="row.endDate?.toISODate()"
+                                                    (ngModelChange)="updateServiceDate(i, 'endDate', $event)"
+                                                    required />
+                                            </td>
+                                            <td>
+                                                <input
+                                                    type="text"
+                                                    class="form-control form-control-sm"
+                                                    [name]="'Service_Comments_' + i"
+                                                    [ngModel]="row.comments"
+                                                    (ngModelChange)="updateService(i, 'comments', $event)"
+                                                    maxlength="1000" />
+                                            </td>
+                                            <td class="text-center">
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-sm btn-icon btn-light-danger"
+                                                    [attr.aria-label]="l('Remove')"
+                                                    (click)="removeService(i)">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    } @empty {
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted">{{ 'NoData' | localize }}</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
                         </div>
                         <div class="row">
                             <div class="col-md-12 mb-5">

@@ -13,7 +13,7 @@ public class BedDto : EntityDto<int>
 
     public string NameAr { get; set; }
 
-    public int RoomId { get; set; }
+    public int? RoomId { get; set; }
 
     public string RoomName { get; set; }
 

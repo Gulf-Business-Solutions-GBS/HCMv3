@@ -1,7 +1,8 @@
-import { Component, inject, output, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, output, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     BuildingsServiceProxy,
+    CreateOrEditBuildingContractDto,
     CreateOrEditBuildingDto,
     GetAllLocationsInput,
     LocationDto,
@@ -14,11 +15,20 @@ import { FormsModule } from '@angular/forms';
 import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { DateTime } from 'luxon';
+import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 
 @Component({
     selector: 'createOrEditBuildingModal',
     templateUrl: './create-or-edit-building-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [
+        DateInputDirective,
+        AppBsModalDirective,
+        FormsModule,
+        ValidationMessagesComponent,
+        ButtonBusyDirective,
+        LocalizePipe,
+    ],
 })
 export class CreateOrEditBuildingModalComponent extends AppComponentBase {
     private _service = inject(BuildingsServiceProxy);
@@ -32,6 +42,9 @@ export class CreateOrEditBuildingModalComponent extends AppComponentBase {
     readonly record = signal<CreateOrEditBuildingDto>(new CreateOrEditBuildingDto());
     readonly locations = signal<LocationDto[]>([]);
 
+    /** The contracts of this building, edited in the grid and saved with it (legacy Contract list). */
+    readonly contracts = computed(() => this.record().contracts ?? []);
+
     show(id?: number): void {
         this.active.set(true);
 
@@ -42,7 +55,9 @@ export class CreateOrEditBuildingModalComponent extends AppComponentBase {
             .subscribe((result) => this.locations.set(result.items));
 
         if (!id) {
-            this.record.set(new CreateOrEditBuildingDto());
+            const record = new CreateOrEditBuildingDto();
+            record.contracts = [];
+            this.record.set(record);
             this.modal().show();
         } else {
             this._service.getBuildingForEdit(id).subscribe((result) => {
@@ -50,6 +65,36 @@ export class CreateOrEditBuildingModalComponent extends AppComponentBase {
                 this.modal().show();
             });
         }
+    }
+
+    /** Legacy parity: a new contract row starts and ends today. */
+    addContract(): void {
+        const today = DateTime.fromISO(DateTime.now().toISODate());
+        const row = new CreateOrEditBuildingContractDto();
+        row.buildingId = this.record().id ?? 0;
+        row.startDate = today;
+        row.endDate = today;
+        this.updateField('contracts', [...this.contracts(), row]);
+    }
+
+    removeContract(index: number): void {
+        this.updateField(
+            'contracts',
+            this.contracts().filter((_, i) => i !== index)
+        );
+    }
+
+    updateContract(index: number, field: keyof CreateOrEditBuildingContractDto, value: any): void {
+        const rows = [...this.contracts()];
+        const row = new CreateOrEditBuildingContractDto();
+        Object.assign(row, rows[index]);
+        (row as any)[field] = value;
+        rows[index] = row;
+        this.updateField('contracts', rows);
+    }
+
+    updateContractDate(index: number, field: 'startDate' | 'endDate', value: string): void {
+        this.updateContract(index, field, value ? DateTime.fromISO(value) : undefined);
     }
 
     onShown(): void {
@@ -71,6 +116,14 @@ export class CreateOrEditBuildingModalComponent extends AppComponentBase {
     close(): void {
         this.active.set(false);
         this.modal().hide();
+    }
+
+    /** Legacy parity: leaving the English name fills a blank Arabic name with it. */
+    defaultNameAr(): void {
+        const record = this.record();
+        if (record.nameEn && !record.nameAr) {
+            this.updateField('nameAr', record.nameEn);
+        }
     }
 
     updateField(field: keyof CreateOrEditBuildingDto, value: any): void {

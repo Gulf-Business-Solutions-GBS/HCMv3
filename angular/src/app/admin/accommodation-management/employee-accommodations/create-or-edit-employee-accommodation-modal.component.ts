@@ -1,12 +1,15 @@
 import { Component, computed, inject, output, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
+    AccommodationServiceTypeDto,
+    AccommodationServiceTypesServiceProxy,
     AccommodationTypeDto,
     AccommodationTypesServiceProxy,
     BedDto,
     BedsServiceProxy,
     BuildingDto,
     BuildingsServiceProxy,
+    CreateOrEditAccommodationServicesDto,
     CreateOrEditEmployeeAccommodationDto,
     EmployeeAccommodationsServiceProxy,
     EmployeeDto,
@@ -15,6 +18,7 @@ import {
     FlatsServiceProxy,
     FloorDto,
     FloorsServiceProxy,
+    GetAllAccommodationServiceTypesInput,
     GetAllAccommodationTypesInput,
     GetAllBedsInput,
     GetAllBuildingsInput,
@@ -55,6 +59,7 @@ export class CreateOrEditEmployeeAccommodationModalComponent extends AppComponen
     private _service = inject(EmployeeAccommodationsServiceProxy);
     private _employeesService = inject(EmployeesServiceProxy);
     private _accommodationTypesService = inject(AccommodationTypesServiceProxy);
+    private _accommodationServiceTypesService = inject(AccommodationServiceTypesServiceProxy);
     private _locationsService = inject(LocationsServiceProxy);
     private _buildingsService = inject(BuildingsServiceProxy);
     private _floorsService = inject(FloorsServiceProxy);
@@ -86,6 +91,10 @@ export class CreateOrEditEmployeeAccommodationModalComponent extends AppComponen
 
     readonly employees = signal<EmployeeDto[]>([]);
     readonly accommodationTypes = signal<AccommodationTypeDto[]>([]);
+    readonly accommodationServiceTypes = signal<AccommodationServiceTypeDto[]>([]);
+
+    /** The services of this accommodation, edited in the grid and saved with it (legacy Services list). */
+    readonly services = computed(() => this.record().services ?? []);
 
     // NOTE: No established cascading-dropdown pattern was found elsewhere in this codebase
     // (e.g. no reusable "parent -> filtered child list" utility). This implementation loads
@@ -144,6 +153,17 @@ export class CreateOrEditEmployeeAccommodationModalComponent extends AppComponen
                 })
             )
             .subscribe((result) => this.accommodationTypes.set(result.items));
+
+        this._accommodationServiceTypesService
+            .getAll(
+                new GetAllAccommodationServiceTypesInput({
+                    maxResultCount: 1000,
+                    skipCount: 0,
+                    sorting: undefined,
+                    filter: undefined,
+                })
+            )
+            .subscribe((result) => this.accommodationServiceTypes.set(result.items));
 
         this._locationsService
             .getAll(
@@ -212,7 +232,7 @@ export class CreateOrEditEmployeeAccommodationModalComponent extends AppComponen
             .subscribe((result) => this.allBeds.set(result.items));
 
         if (!id) {
-            this.record.set(new CreateOrEditEmployeeAccommodationDto());
+            this.record.set(this.newRecord());
             this.modal().show();
         } else {
             this._service.getEmployeeAccommodationForEdit(id).subscribe((result) => {
@@ -220,6 +240,50 @@ export class CreateOrEditEmployeeAccommodationModalComponent extends AppComponen
                 this.modal().show();
             });
         }
+    }
+
+    /** Legacy parity: a new accommodation starts and ends today, with no deduction and no services. */
+    private newRecord(): CreateOrEditEmployeeAccommodationDto {
+        const record = new CreateOrEditEmployeeAccommodationDto();
+        record.startDate = this.today();
+        record.endDate = this.today();
+        record.deductionAmount = 0;
+        record.services = [];
+        return record;
+    }
+
+    private today(): DateTime {
+        return DateTime.fromISO(DateTime.now().toISODate());
+    }
+
+    /** Legacy parity: a new service row starts and ends today. */
+    addService(): void {
+        const row = new CreateOrEditAccommodationServicesDto();
+        row.employeeAccommodationId = this.record().id ?? 0;
+        row.startDate = this.today();
+        row.endDate = this.today();
+        this.setServices([...this.services(), row]);
+    }
+
+    removeService(index: number): void {
+        this.setServices(this.services().filter((_, i) => i !== index));
+    }
+
+    updateService(index: number, field: keyof CreateOrEditAccommodationServicesDto, value: any): void {
+        const rows = [...this.services()];
+        const row = new CreateOrEditAccommodationServicesDto();
+        Object.assign(row, rows[index]);
+        (row as any)[field] = value;
+        rows[index] = row;
+        this.setServices(rows);
+    }
+
+    updateServiceDate(index: number, field: 'startDate' | 'endDate', value: string): void {
+        this.updateService(index, field, value ? DateTime.fromISO(value) : undefined);
+    }
+
+    private setServices(rows: CreateOrEditAccommodationServicesDto[]): void {
+        this.updateField('services', rows);
     }
 
     onShown(): void {

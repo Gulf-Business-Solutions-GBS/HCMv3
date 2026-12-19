@@ -8545,5 +8545,7 @@
     <text name="ImportExcelSelectValidFile">Please select a valid Excel file before importing.</text>
     <text name="ImportExcelExistingSkipped">{0} of the successful records already existed and were left unchanged.</text>
     <text name="ImportExcelTemplateHint">The file must be an .xlsx workbook whose first row holds the column names from the template.</text>
+    <text name="AccommodationConflictForEmployee">Conflict found with other Accommodation for Employee : {0}</text>
+    <text name="AccommodationServiceTypeCannotBeBlank">Accommodation Service Type cannot be blank.</text>
   </texts>
 </localizationDictionary>

@@ -8380,5 +8380,7 @@
     <text name="ImportExcelSelectValidFile">يرجى اختيار ملف Excel صالح قبل الاستيراد.</text>
     <text name="ImportExcelExistingSkipped">{0} من السجلات الناجحة كانت موجودة مسبقاً ولم يتم تغييرها.</text>
     <text name="ImportExcelTemplateHint">يجب أن يكون الملف مصنف ‎.xlsx‎ يحتوي صفه الأول على أسماء الأعمدة الموجودة في القالب.</text>
+    <text name="AccommodationConflictForEmployee">يوجد تعارض مع سكن آخر للموظف : {0}</text>
+    <text name="AccommodationServiceTypeCannotBeBlank">نوع خدمة السكن لا يمكن أن يكون فارغاً.</text>
   </texts>
 </localizationDictionary>

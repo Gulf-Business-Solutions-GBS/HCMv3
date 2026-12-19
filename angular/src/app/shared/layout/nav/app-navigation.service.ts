@@ -2862,12 +2862,6 @@ export class AppNavigationService {
                         '/app/admin/buildings'
                     ),
                     new AppMenuItem(
-                        'BuildingContracts',
-                        'Pages.AccommodationManagement.BuildingContracts',
-                        'flaticon-list-3',
-                        '/app/admin/building-contracts'
-                    ),
-                    new AppMenuItem(
                         'Floors',
                         'Pages.AccommodationManagement.Floors',
                         'flaticon-list-3',
@@ -2903,12 +2897,6 @@ export class AppNavigationService {
                         'Pages.AccommodationManagement.EmployeeAccommodations',
                         'flaticon-list-3',
                         '/app/admin/employee-accommodations'
-                    ),
-                    new AppMenuItem(
-                        'AccommodationServices',
-                        'Pages.AccommodationManagement.AccommodationServices',
-                        'flaticon-list-3',
-                        '/app/admin/accommodation-services'
                     ),
                 ]
             ),

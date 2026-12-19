@@ -26,7 +26,7 @@ public class Bed : FullAuditedEntity, IMustHaveTenant
     [StringLength(SimpleLookupConsts.MaxNameLength)]
     public virtual string NameAr { get; set; }
 
-    public virtual int RoomId { get; set; }
+    public virtual int? RoomId { get; set; }
 
     public virtual Room Room { get; set; }
 

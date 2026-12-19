@@ -141,8 +141,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                     '/app/admin/flats',
                     '/app/admin/rooms',
                     '/app/admin/beds',
-                    '/app/admin/building-contracts',
-                    '/app/admin/accommodation-services',
                 ],
             },
             {

@@ -28,7 +28,7 @@ public class Building : FullAuditedEntity, IMustHaveTenant
     [StringLength(SimpleLookupConsts.MaxNameLength)]
     public virtual string NameAr { get; set; }
 
-    public virtual int LocationId { get; set; }
+    public virtual int? LocationId { get; set; }
 
     public virtual Location Location { get; set; }
 

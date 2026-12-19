@@ -17,12 +17,10 @@ public class CreateOrEditRoomDto
     [StringLength(SimpleLookupConsts.MaxNameLength)]
     public string NameEn { get; set; }
 
-    [Required]
     [StringLength(SimpleLookupConsts.MaxNameLength)]
     public string NameAr { get; set; }
 
-    [Required]
-    public int FlatId { get; set; }
+    public int? FlatId { get; set; }
 
     public string Comments { get; set; }
 }

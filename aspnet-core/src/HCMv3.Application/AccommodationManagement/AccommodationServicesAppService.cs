@@ -103,8 +103,8 @@ public class AccommodationServicesAppService : HCMv3AppServiceBase, IAccommodati
     {
         entity.EmployeeAccommodationId = input.EmployeeAccommodationId;
         entity.AccommodationServiceTypeId = input.AccommodationServiceTypeId;
-        entity.StartDate = input.StartDate;
-        entity.EndDate = input.EndDate;
+        entity.StartDate = input.StartDate.Date;
+        entity.EndDate = input.EndDate.Date;
         entity.Comments = input.Comments;
 
         return entity;

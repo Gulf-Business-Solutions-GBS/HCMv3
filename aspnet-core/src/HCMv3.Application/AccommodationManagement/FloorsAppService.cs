@@ -108,7 +108,8 @@ public class FloorsAppService : HCMv3AppServiceBase, IFloorsAppService
     {
         entity.Code = input.Code;
         entity.NameEn = input.NameEn;
-        entity.NameAr = input.NameAr;
+        // Legacy parity: a blank Arabic name takes the English name.
+        entity.NameAr = input.NameAr.IsNullOrWhiteSpace() ? input.NameEn : input.NameAr;
         entity.BuildingId = input.BuildingId;
         entity.Comments = input.Comments;
 

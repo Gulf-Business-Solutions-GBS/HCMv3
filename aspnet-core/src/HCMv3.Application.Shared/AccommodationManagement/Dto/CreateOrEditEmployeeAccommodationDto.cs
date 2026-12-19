@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace HCMv3.AccommodationManagement.Dto;
@@ -25,23 +26,24 @@ public class CreateOrEditEmployeeAccommodationDto
 
     public double DeductionAmount { get; set; }
 
-    [Required]
-    public int LocationId { get; set; }
+    public int? LocationId { get; set; }
 
-    [Required]
-    public int BuildingId { get; set; }
+    public int? BuildingId { get; set; }
 
-    [Required]
-    public int FloorId { get; set; }
+    public int? FloorId { get; set; }
 
-    [Required]
-    public int FlatId { get; set; }
+    public int? FlatId { get; set; }
 
-    [Required]
-    public int RoomId { get; set; }
+    public int? RoomId { get; set; }
 
-    [Required]
-    public int BedId { get; set; }
+    public int? BedId { get; set; }
 
     public string Comments { get; set; }
+
+    /// <summary>
+    /// The services of this accommodation, saved with it (legacy aggregated <c>Services</c> collection).
+    /// <c>null</c> leaves the stored services untouched. A list replaces them: rows without an Id are added,
+    /// rows with an Id are updated, and stored rows missing from the list are deleted.
+    /// </summary>
+    public List<CreateOrEditAccommodationServicesDto> Services { get; set; }
 }

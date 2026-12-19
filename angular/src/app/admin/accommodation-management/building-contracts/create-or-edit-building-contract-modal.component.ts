@@ -74,7 +74,11 @@ export class CreateOrEditBuildingContractModalComponent extends AppComponentBase
             .subscribe((result) => this.buildings.set(result.items));
 
         if (!id) {
-            this.record.set(new CreateOrEditBuildingContractDto());
+            // Legacy parity: a new contract starts and ends today.
+            const record = new CreateOrEditBuildingContractDto();
+            record.startDate = DateTime.fromISO(DateTime.now().toISODate());
+            record.endDate = record.startDate;
+            this.record.set(record);
             this.modal().show();
         } else {
             this._service.getBuildingContractForEdit(id).subscribe((result) => {

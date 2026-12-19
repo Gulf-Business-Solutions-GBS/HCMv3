@@ -47,6 +47,7 @@
                                     name="NameEn"
                                     [ngModel]="record().nameEn"
                                     (ngModelChange)="updateField('nameEn', $event)"
+                                    (blur)="defaultNameAr()"
                                     required
                                     maxlength="200" />
                                 <validation-messages [formCtrl]="nameEnInput" />

@@ -79,6 +79,14 @@ export class CreateOrEditFloorModalComponent extends AppComponentBase {
         this.modal().hide();
     }
 
+    /** Legacy parity: leaving the English name fills a blank Arabic name with it. */
+    defaultNameAr(): void {
+        const record = this.record();
+        if (record.nameEn && !record.nameAr) {
+            this.updateField('nameAr', record.nameEn);
+        }
+    }
+
     updateField(field: keyof CreateOrEditFloorDto, value: any): void {
         const current = this.record();
         (current as any)[field] = value;

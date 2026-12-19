@@ -17,12 +17,10 @@ public class CreateOrEditFloorDto
     [StringLength(SimpleLookupConsts.MaxNameLength)]
     public string NameEn { get; set; }
 
-    [Required]
     [StringLength(SimpleLookupConsts.MaxNameLength)]
     public string NameAr { get; set; }
 
-    [Required]
-    public int BuildingId { get; set; }
+    public int? BuildingId { get; set; }
 
     public string Comments { get; set; }
 }

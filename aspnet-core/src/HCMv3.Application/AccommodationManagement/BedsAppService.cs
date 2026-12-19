@@ -108,7 +108,8 @@ public class BedsAppService : HCMv3AppServiceBase, IBedsAppService
     {
         entity.Code = input.Code;
         entity.NameEn = input.NameEn;
-        entity.NameAr = input.NameAr;
+        // Legacy parity: a blank Arabic name takes the English name.
+        entity.NameAr = input.NameAr.IsNullOrWhiteSpace() ? input.NameEn : input.NameAr;
         entity.RoomId = input.RoomId;
         entity.Comments = input.Comments;
 

@@ -30,27 +30,27 @@ public class EmployeeAccommodation : FullAuditedEntity, IMustHaveTenant
 
     public virtual double DeductionAmount { get; set; }
 
-    public virtual int LocationId { get; set; }
+    public virtual int? LocationId { get; set; }
 
     public virtual Location Location { get; set; }
 
-    public virtual int BuildingId { get; set; }
+    public virtual int? BuildingId { get; set; }
 
     public virtual Building Building { get; set; }
 
-    public virtual int FloorId { get; set; }
+    public virtual int? FloorId { get; set; }
 
     public virtual Floor Floor { get; set; }
 
-    public virtual int FlatId { get; set; }
+    public virtual int? FlatId { get; set; }
 
     public virtual Flat Flat { get; set; }
 
-    public virtual int RoomId { get; set; }
+    public virtual int? RoomId { get; set; }
 
     public virtual Room Room { get; set; }
 
-    public virtual int BedId { get; set; }
+    public virtual int? BedId { get; set; }
 
     public virtual Bed Bed { get; set; }
 

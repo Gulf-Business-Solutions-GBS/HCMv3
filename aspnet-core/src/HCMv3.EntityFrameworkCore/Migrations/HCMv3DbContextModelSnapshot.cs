@@ -1876,7 +1876,7 @@ namespace HCMv3.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
-                    b.Property<int>("RoomId")
+                    b.Property<int?>("RoomId")
                         .HasColumnType("int");
 
                     b.Property<int>("TenantId")
@@ -1925,7 +1925,7 @@ namespace HCMv3.Migrations
                     b.Property<long?>("LastModifierUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<int>("LocationId")
+                    b.Property<int?>("LocationId")
                         .HasColumnType("int");
 
                     b.Property<string>("NameAr")
@@ -2010,10 +2010,10 @@ namespace HCMv3.Migrations
                     b.Property<int>("AccommodationTypeId")
                         .HasColumnType("int");
 
-                    b.Property<int>("BedId")
+                    b.Property<int?>("BedId")
                         .HasColumnType("int");
 
-                    b.Property<int>("BuildingId")
+                    b.Property<int?>("BuildingId")
                         .HasColumnType("int");
 
                     b.Property<string>("Comments")
@@ -2040,10 +2040,10 @@ namespace HCMv3.Migrations
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("FlatId")
+                    b.Property<int?>("FlatId")
                         .HasColumnType("int");
 
-                    b.Property<int>("FloorId")
+                    b.Property<int?>("FloorId")
                         .HasColumnType("int");
 
                     b.Property<bool>("IsDeleted")
@@ -2055,10 +2055,10 @@ namespace HCMv3.Migrations
                     b.Property<long?>("LastModifierUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<int>("LocationId")
+                    b.Property<int?>("LocationId")
                         .HasColumnType("int");
 
-                    b.Property<int>("RoomId")
+                    b.Property<int?>("RoomId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("StartDate")
@@ -2115,7 +2115,7 @@ namespace HCMv3.Migrations
                     b.Property<DateTime?>("DeletionTime")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("FloorId")
+                    b.Property<int?>("FloorId")
                         .HasColumnType("int");
 
                     b.Property<bool>("IsDeleted")
@@ -2155,7 +2155,7 @@ namespace HCMv3.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("BuildingId")
+                    b.Property<int?>("BuildingId")
                         .HasColumnType("int");
 
                     b.Property<string>("Code")
@@ -2287,7 +2287,7 @@ namespace HCMv3.Migrations
                     b.Property<DateTime?>("DeletionTime")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("FlatId")
+                    b.Property<int?>("FlatId")
                         .HasColumnType("int");
 
                     b.Property<bool>("IsDeleted")
@@ -36174,9 +36174,7 @@ namespace HCMv3.Migrations
                 {
                     b.HasOne("HCMv3.AccommodationManagement.Room", "Room")
                         .WithMany()
-                        .HasForeignKey("RoomId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("RoomId");
 
                     b.Navigation("Room");
                 });
@@ -36185,9 +36183,7 @@ namespace HCMv3.Migrations
                 {
                     b.HasOne("HCMv3.AccommodationManagement.Location", "Location")
                         .WithMany()
-                        .HasForeignKey("LocationId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("LocationId");
 
                     b.Navigation("Location");
                 });
@@ -36214,14 +36210,12 @@ namespace HCMv3.Migrations
                     b.HasOne("HCMv3.AccommodationManagement.Bed", "Bed")
                         .WithMany()
                         .HasForeignKey("BedId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("HCMv3.AccommodationManagement.Building", "Building")
                         .WithMany()
                         .HasForeignKey("BuildingId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("HCMv3.PersonnelAdministration.Employee", "Employee")
                         .WithMany()
@@ -36232,26 +36226,22 @@ namespace HCMv3.Migrations
                     b.HasOne("HCMv3.AccommodationManagement.Flat", "Flat")
                         .WithMany()
                         .HasForeignKey("FlatId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("HCMv3.AccommodationManagement.Floor", "Floor")
                         .WithMany()
                         .HasForeignKey("FloorId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("HCMv3.AccommodationManagement.Location", "Location")
                         .WithMany()
                         .HasForeignKey("LocationId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("HCMv3.AccommodationManagement.Room", "Room")
                         .WithMany()
                         .HasForeignKey("RoomId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("AccommodationType");
 
@@ -36274,9 +36264,7 @@ namespace HCMv3.Migrations
                 {
                     b.HasOne("HCMv3.AccommodationManagement.Floor", "Floor")
                         .WithMany()
-                        .HasForeignKey("FloorId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("FloorId");
 
                     b.Navigation("Floor");
                 });
@@ -36285,9 +36273,7 @@ namespace HCMv3.Migrations
                 {
                     b.HasOne("HCMv3.AccommodationManagement.Building", "Building")
                         .WithMany()
-                        .HasForeignKey("BuildingId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("BuildingId");
 
                     b.Navigation("Building");
                 });
@@ -36296,9 +36282,7 @@ namespace HCMv3.Migrations
                 {
                     b.HasOne("HCMv3.AccommodationManagement.Flat", "Flat")
                         .WithMany()
-                        .HasForeignKey("FlatId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("FlatId");
 
                     b.Navigation("Flat");
                 });

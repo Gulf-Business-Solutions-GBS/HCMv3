@@ -17,12 +17,10 @@ public class CreateOrEditFlatDto
     [StringLength(SimpleLookupConsts.MaxNameLength)]
     public string NameEn { get; set; }
 
-    [Required]
     [StringLength(SimpleLookupConsts.MaxNameLength)]
     public string NameAr { get; set; }
 
-    [Required]
-    public int FloorId { get; set; }
+    public int? FloorId { get; set; }
 
     public string Comments { get; set; }
 }
