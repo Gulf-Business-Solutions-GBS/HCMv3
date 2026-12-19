@@ -37,7 +37,7 @@ describe('ModuleNavigationService', () => {
     const named = (service: ModuleNavigationService, name: string) => service.modules().find((m) => m.name === name);
     const groups = (service: ModuleNavigationService, name: string) => named(service, name).items.map((i) => i.name);
 
-    it('has the ten modules of the approved sheet in its order, then self service', () => {
+    it('has the modules of the approved sheet in its order, the ten legacy menus, then self service', () => {
         expect(build().modules().map((m) => m.name)).toEqual([
             'Home',
             'PeopleManagement',
@@ -49,6 +49,16 @@ describe('ModuleNavigationService', () => {
             'PerformanceManagement',
             'ReportsAndAnalytics',
             'Administration',
+            'AccommodationManagement',
+            'TrainingManagement',
+            'CompetencyDevelopment',
+            'TravelManagement',
+            'ProjectManagement',
+            'SuccessionManagement',
+            'ManpowerPlanningManagement',
+            'HealthAndSafetyManagement',
+            'GatePassManagement',
+            'JobProfileManagement',
             'EmployeeSelfService',
         ]);
     });
@@ -137,8 +147,25 @@ describe('ModuleNavigationService', () => {
         expect(navigate.calls.mostRecent().args[0]).toEqual(['/app/main/home']);
     });
 
+    it('tells an overview from a screen', () => {
+        const service = build();
+
+        expect(service.isOverview('/app/main/module/Recruitment')).toBeTrue();
+        expect(service.isOverview('/app/admin/users')).toBeFalse();
+    });
+
     it('opens the module an overview belongs to', () => {
         expect(build('/app/main/module/Recruitment').activeModule().name).toBe('Recruitment');
+    });
+
+    it('shows a legacy menu as a module of its own, its screens directly under it', () => {
+        const service = build();
+
+        expect(named(service, 'GatePassManagement').items.map((i) => i.route).slice(0, 2)).toEqual([
+            '/app/admin/employee-pool-cars',
+            '/app/admin/gate-passes',
+        ]);
+        expect(groups(service, 'PeopleManagement')).not.toContain('GatePassManagement');
     });
 
     it('lists the screens of one module with their sub-menu', () => {

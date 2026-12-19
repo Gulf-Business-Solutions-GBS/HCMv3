@@ -87,6 +87,11 @@ export class ModuleNavigationService {
             : ModuleNavigationService.OverviewPath + module.name;
     }
 
+    /** True for a module's overview page: the page a module opens on, not one somebody chose from its menu. */
+    isOverview(url: string): boolean {
+        return url.startsWith(ModuleNavigationService.OverviewPath);
+    }
+
     /** Opens a module: its left menu, and its overview beside it. */
     select(module: AppModule): void {
         this._activeName.set(module.name);
