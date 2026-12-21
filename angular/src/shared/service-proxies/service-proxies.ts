@@ -174135,6 +174135,186 @@ export class WorkflowGroupDetailsServiceProxy {
     }
 
     /**
+     * @return OK
+     */
+    getRequestTypes(): Observable<WorkflowGroupRequestTypeDto[]> {
+        let url_ = this.baseUrl + "/api/services/app/WorkflowGroupDetails/GetRequestTypes";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetRequestTypes(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetRequestTypes(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<WorkflowGroupRequestTypeDto[]>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<WorkflowGroupRequestTypeDto[]>;
+        }));
+    }
+
+    protected processGetRequestTypes(response: HttpResponseBase): Observable<WorkflowGroupRequestTypeDto[]> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (Array.isArray(resultData200)) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200!.push(WorkflowGroupRequestTypeDto.fromJS(item));
+            }
+            else {
+                result200 = null as any;
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param requestTypeName (optional) 
+     * @return OK
+     */
+    getRequestSubTypeOptions(requestTypeName?: string | null | undefined): Observable<WorkflowSubTypeOptionDto[]> {
+        let url_ = this.baseUrl + "/api/services/app/WorkflowGroupDetails/GetRequestSubTypeOptions?";
+        if (requestTypeName !== undefined && requestTypeName !== null)
+            url_ += "requestTypeName=" + encodeURIComponent("" + requestTypeName) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetRequestSubTypeOptions(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetRequestSubTypeOptions(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<WorkflowSubTypeOptionDto[]>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<WorkflowSubTypeOptionDto[]>;
+        }));
+    }
+
+    protected processGetRequestSubTypeOptions(response: HttpResponseBase): Observable<WorkflowSubTypeOptionDto[]> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (Array.isArray(resultData200)) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200!.push(WorkflowSubTypeOptionDto.fromJS(item));
+            }
+            else {
+                result200 = null as any;
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param requestTypeName (optional) 
+     * @return OK
+     */
+    getCustomSubTypeOptions(requestTypeName?: string | null | undefined): Observable<WorkflowSubTypeOptionDto[]> {
+        let url_ = this.baseUrl + "/api/services/app/WorkflowGroupDetails/GetCustomSubTypeOptions?";
+        if (requestTypeName !== undefined && requestTypeName !== null)
+            url_ += "requestTypeName=" + encodeURIComponent("" + requestTypeName) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetCustomSubTypeOptions(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetCustomSubTypeOptions(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<WorkflowSubTypeOptionDto[]>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<WorkflowSubTypeOptionDto[]>;
+        }));
+    }
+
+    protected processGetCustomSubTypeOptions(response: HttpResponseBase): Observable<WorkflowSubTypeOptionDto[]> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (Array.isArray(resultData200)) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200!.push(WorkflowSubTypeOptionDto.fromJS(item));
+            }
+            else {
+                result200 = null as any;
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
      * @param body (optional) 
      * @return OK
      */
@@ -174685,6 +174865,62 @@ export class WorkflowGroupsServiceProxy {
         if (status === 200) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
             return _observableOf(null as any);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    copy(body?: CopyWorkflowGroupInput | undefined): Observable<EntityDto> {
+        let url_ = this.baseUrl + "/api/services/app/WorkflowGroups/Copy";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processCopy(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processCopy(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<EntityDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<EntityDto>;
+        }));
+    }
+
+    protected processCopy(response: HttpResponseBase): Observable<EntityDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = EntityDto.fromJS(resultData200);
+            return _observableOf(result200);
             }));
         } else if (status !== 200 && status !== 204) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
@@ -189833,6 +190069,50 @@ export class CopyTimePolicyInput implements ICopyTimePolicyInput {
 
 export interface ICopyTimePolicyInput {
     timePolicyId: number;
+    nameEn: string;
+    nameAr: string | undefined;
+}
+
+export class CopyWorkflowGroupInput implements ICopyWorkflowGroupInput {
+    workflowGroupId!: number;
+    nameEn!: string;
+    nameAr!: string | undefined;
+
+    constructor(data?: ICopyWorkflowGroupInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.workflowGroupId = _data["workflowGroupId"];
+            this.nameEn = _data["nameEn"];
+            this.nameAr = _data["nameAr"];
+        }
+    }
+
+    static fromJS(data: any): CopyWorkflowGroupInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new CopyWorkflowGroupInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["workflowGroupId"] = this.workflowGroupId;
+        data["nameEn"] = this.nameEn;
+        data["nameAr"] = this.nameAr;
+        return data;
+    }
+}
+
+export interface ICopyWorkflowGroupInput {
+    workflowGroupId: number;
     nameEn: string;
     nameAr: string | undefined;
 }
@@ -215581,7 +215861,7 @@ export class CreateOrEditWorkflowGroupDto implements ICreateOrEditWorkflowGroupD
     id!: number | undefined;
     code!: string | undefined;
     nameEn!: string;
-    nameAr!: string;
+    nameAr!: string | undefined;
     isDefault!: boolean;
 
     constructor(data?: ICreateOrEditWorkflowGroupDto) {
@@ -215625,7 +215905,7 @@ export interface ICreateOrEditWorkflowGroupDto {
     id: number | undefined;
     code: string | undefined;
     nameEn: string;
-    nameAr: string;
+    nameAr: string | undefined;
     isDefault: boolean;
 }
 
@@ -379636,8 +379916,12 @@ export class WorkflowGroupDetailDto implements IWorkflowGroupDetailDto {
     requestMasterId!: number;
     requestMasterNameEn!: string | undefined;
     requestTypeName!: string | undefined;
+    requestTypeNameEn!: string | undefined;
+    requestTypeNameAr!: string | undefined;
     requestSubTypeId!: number | undefined;
+    requestSubTypeName!: string | undefined;
     customSubTypeId!: number | undefined;
+    customSubTypeName!: string | undefined;
     requestAction!: WorkflowRequestAction;
 
     constructor(data?: IWorkflowGroupDetailDto) {
@@ -379656,8 +379940,12 @@ export class WorkflowGroupDetailDto implements IWorkflowGroupDetailDto {
             this.requestMasterId = _data["requestMasterId"];
             this.requestMasterNameEn = _data["requestMasterNameEn"];
             this.requestTypeName = _data["requestTypeName"];
+            this.requestTypeNameEn = _data["requestTypeNameEn"];
+            this.requestTypeNameAr = _data["requestTypeNameAr"];
             this.requestSubTypeId = _data["requestSubTypeId"];
+            this.requestSubTypeName = _data["requestSubTypeName"];
             this.customSubTypeId = _data["customSubTypeId"];
+            this.customSubTypeName = _data["customSubTypeName"];
             this.requestAction = _data["requestAction"];
         }
     }
@@ -379676,8 +379964,12 @@ export class WorkflowGroupDetailDto implements IWorkflowGroupDetailDto {
         data["requestMasterId"] = this.requestMasterId;
         data["requestMasterNameEn"] = this.requestMasterNameEn;
         data["requestTypeName"] = this.requestTypeName;
+        data["requestTypeNameEn"] = this.requestTypeNameEn;
+        data["requestTypeNameAr"] = this.requestTypeNameAr;
         data["requestSubTypeId"] = this.requestSubTypeId;
+        data["requestSubTypeName"] = this.requestSubTypeName;
         data["customSubTypeId"] = this.customSubTypeId;
+        data["customSubTypeName"] = this.customSubTypeName;
         data["requestAction"] = this.requestAction;
         return data;
     }
@@ -379689,8 +379981,12 @@ export interface IWorkflowGroupDetailDto {
     requestMasterId: number;
     requestMasterNameEn: string | undefined;
     requestTypeName: string | undefined;
+    requestTypeNameEn: string | undefined;
+    requestTypeNameAr: string | undefined;
     requestSubTypeId: number | undefined;
+    requestSubTypeName: string | undefined;
     customSubTypeId: number | undefined;
+    customSubTypeName: string | undefined;
     requestAction: WorkflowRequestAction;
 }
 
@@ -379804,6 +380100,62 @@ export interface IWorkflowGroupFieldAccessDto {
     isVisible: boolean;
     isEditable: boolean;
     isRequired: boolean;
+}
+
+export class WorkflowGroupRequestTypeDto implements IWorkflowGroupRequestTypeDto {
+    code!: string | undefined;
+    nameEn!: string | undefined;
+    nameAr!: string | undefined;
+    subTypeSource!: string | undefined;
+    subTypeCaptionKey!: string | undefined;
+    customSubTypeSource!: string | undefined;
+
+    constructor(data?: IWorkflowGroupRequestTypeDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.code = _data["code"];
+            this.nameEn = _data["nameEn"];
+            this.nameAr = _data["nameAr"];
+            this.subTypeSource = _data["subTypeSource"];
+            this.subTypeCaptionKey = _data["subTypeCaptionKey"];
+            this.customSubTypeSource = _data["customSubTypeSource"];
+        }
+    }
+
+    static fromJS(data: any): WorkflowGroupRequestTypeDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new WorkflowGroupRequestTypeDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["code"] = this.code;
+        data["nameEn"] = this.nameEn;
+        data["nameAr"] = this.nameAr;
+        data["subTypeSource"] = this.subTypeSource;
+        data["subTypeCaptionKey"] = this.subTypeCaptionKey;
+        data["customSubTypeSource"] = this.customSubTypeSource;
+        return data;
+    }
+}
+
+export interface IWorkflowGroupRequestTypeDto {
+    code: string | undefined;
+    nameEn: string | undefined;
+    nameAr: string | undefined;
+    subTypeSource: string | undefined;
+    subTypeCaptionKey: string | undefined;
+    customSubTypeSource: string | undefined;
 }
 
 export class WorkflowKpisDto implements IWorkflowKpisDto {

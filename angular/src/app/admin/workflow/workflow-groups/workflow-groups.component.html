@@ -2,6 +2,12 @@
     <sub-header [title]="'WorkflowGroups' | localize" [description]="'Workflow' | localize">
         <div role="actions">
             @if ('Pages.Workflow.WorkflowGroups.Create' | permission) {
+                <button (click)="copyRecord()" class="btn btn-light-primary float-end ms-2">
+                    <i class="fa fa-copy btn-md-icon"></i>
+                    <span class="d-none d-md-inline-block">
+                        {{ 'CopyWorkflowGroup' | localize }}
+                    </span>
+                </button>
                 <button (click)="createRecord()" class="btn btn-primary float-end">
                     <i class="fa fa-plus btn-md-icon"></i>
                     <span class="d-none d-md-inline-block">
@@ -54,8 +60,7 @@
                             [resizableColumns]="primengTableHelper.resizableColumns">
                             <ng-template #header>
                                 <tr>
-                                    <th
-                                        style="width: 130px">
+                                    <th style="width: 130px">
                                         {{ 'Actions' | localize }}
                                     </th>
                                     <th style="min-width: 120px" pSortableColumn="code">
@@ -75,8 +80,7 @@
                             </ng-template>
                             <ng-template #body let-record="$implicit">
                                 <tr>
-                                    <td
-                                        style="width: 130px">
+                                    <td style="width: 130px">
                                         <button
                                             type="button"
                                             class="btn btn-primary btn-sm dropdown-toggle"
@@ -86,14 +90,20 @@
                                         </button>
                                     </td>
                                     <td style="min-width: 120px">
-                                        <span pTooltip="{{ record.code }}" class="hide-overflown">{{ record.code }}</span>
+                                        <span pTooltip="{{ record.code }}" class="hide-overflown">
+                                            {{ record.code }}
+                                        </span>
                                     </td>
                                     <td style="min-width: 200px">
                                         <a href="javascript:;" (click)="viewDetails(record)">{{ record.nameEn }}</a>
                                     </td>
                                     <td style="min-width: 200px">{{ record.nameAr }}</td>
                                     <td style="min-width: 120px">
-                                        <i class="fa" [ngClass]="record.isDefault ? 'fa-check text-success' : 'fa-times text-muted'"></i>
+                                        <i
+                                            class="fa"
+                                            [ngClass]="
+                                                record.isDefault ? 'fa-check text-success' : 'fa-times text-muted'
+                                            "></i>
                                     </td>
                                 </tr>
                             </ng-template>
@@ -111,7 +121,9 @@
                                 [totalRecords]="primengTableHelper.totalRecordsCount()"
                                 [rowsPerPageOptions]="primengTableHelper.predefinedRecordsCountPerPage"
                                 [showCurrentPageReport]="true"
-                                [currentPageReportTemplate]="'TotalRecordsCount' | localize: primengTableHelper.totalRecordsCount()" />
+                                [currentPageReportTemplate]="
+                                    'TotalRecordsCount' | localize: primengTableHelper.totalRecordsCount()
+                                " />
                         </div>
                     </div>
                     <!--<Primeng-TurboTable-End>-->
@@ -121,4 +133,5 @@
     </div>
 
     <createOrEditWorkflowGroupModal #createOrEditModal (modalSave)="reloadPage()" />
+    <copyWorkflowGroupModal #copyModal (modalSave)="reloadPage()" />
 </div>

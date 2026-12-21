@@ -161,55 +161,7 @@ public class WorkflowTransactionTypesAppService : HCMv3AppServiceBase, IWorkflow
     /// </summary>
     public async Task<List<WorkflowSubTypeOptionDto>> GetSubTypeOptions(string source)
     {
-        return source switch
-        {
-            WorkflowSubTypeSources.AbsenceType => await OptionsOf<HCMv3.PayrollManagement.AbsenceType>(),
-            WorkflowSubTypeSources.AttendanceType => await OptionsOf<HCMv3.PayrollManagement.AttendanceType>(),
-            WorkflowSubTypeSources.ClearanceRequestType => await OptionsOf<HCMv3.GeneralMasterInfo.ClearanceRequestType>(),
-            WorkflowSubTypeSources.DisciplinaryType => await OptionsOf<HCMv3.GeneralMasterInfo.DisciplinaryType>(),
-            WorkflowSubTypeSources.DocumentType => await OptionsOf<HCMv3.GeneralMasterInfo.DocumentType>(),
-            WorkflowSubTypeSources.Duty => await OptionsOf<HCMv3.TimeManagement.Duty>(),
-            WorkflowSubTypeSources.FormType => await OptionsOf<HCMv3.PerformanceManagement.FormType>(),
-            WorkflowSubTypeSources.HRServiceType => await OptionsOf<HCMv3.GeneralMasterInfo.HRServiceType>(),
-            WorkflowSubTypeSources.ITServiceType => await OptionsOf<HCMv3.GeneralMasterInfo.ITServiceType>(),
-            WorkflowSubTypeSources.LoanType => await OptionsOf<HCMv3.GeneralMasterInfo.LoanType>(),
-            WorkflowSubTypeSources.PersonalAction => await OptionsOf<HCMv3.GeneralMasterInfo.PersonalAction>(),
-            WorkflowSubTypeSources.TransType => await OptionsOf<HCMv3.TimeManagement.TransType>(),
-            WorkflowSubTypeSources.TravelType => await OptionsOf<HCMv3.TravelManagement.TravelType>(),
-            _ => new List<WorkflowSubTypeOptionDto>()
-        };
-    }
-
-    /// <summary>
-    /// Id, Code and names of any sub type table. Every source has those columns but they share no
-    /// interface, so the projection is built from the property names instead of being written thirteen times.
-    /// </summary>
-    private async Task<List<WorkflowSubTypeOptionDto>> OptionsOf<T>() where T : class, IEntity<int>
-    {
-        var repository = _iocResolver.Resolve<IRepository<T>>();
-
-        try
-        {
-            var row = Expression.Parameter(typeof(T), "row");
-            var dto = typeof(WorkflowSubTypeOptionDto);
-            var projection = Expression.Lambda<Func<T, WorkflowSubTypeOptionDto>>(
-                Expression.MemberInit(
-                    Expression.New(dto),
-                    Expression.Bind(dto.GetProperty(nameof(WorkflowSubTypeOptionDto.Id))!, Expression.Property(row, "Id")),
-                    Expression.Bind(dto.GetProperty(nameof(WorkflowSubTypeOptionDto.Code))!, Expression.Property(row, "Code")),
-                    Expression.Bind(dto.GetProperty(nameof(WorkflowSubTypeOptionDto.NameEn))!, Expression.Property(row, "NameEn")),
-                    Expression.Bind(dto.GetProperty(nameof(WorkflowSubTypeOptionDto.NameAr))!, Expression.Property(row, "NameAr"))),
-                row);
-
-            return await repository.GetAll()
-                .Select(projection)
-                .OrderBy(o => o.NameEn)
-                .ToListAsync();
-        }
-        finally
-        {
-            _iocResolver.Release(repository);
-        }
+        return await WorkflowSubTypeOptionsReader.ReadAsync(_iocResolver, source);
     }
 
     /// <summary>

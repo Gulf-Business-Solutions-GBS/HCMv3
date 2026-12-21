@@ -13,7 +13,7 @@ public class CreateOrEditWorkflowGroupDto
     [StringLength(GeneralMasterInfo.SimpleLookupConsts.MaxNameLength)]
     public string NameEn { get; set; }
 
-    [Required]
+    /// <summary>Left empty it takes the English name.</summary>
     [StringLength(GeneralMasterInfo.SimpleLookupConsts.MaxNameLength)]
     public string NameAr { get; set; }
 

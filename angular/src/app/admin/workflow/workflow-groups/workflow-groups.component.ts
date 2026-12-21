@@ -16,6 +16,7 @@ import { Tooltip } from 'primeng/tooltip';
 import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs/operators';
 import { CreateOrEditWorkflowGroupModalComponent } from './create-or-edit-workflow-group-modal.component';
+import { CopyWorkflowGroupModalComponent } from './copy-workflow-group-modal.component';
 import { SubHeaderComponent } from '@app/shared/common/sub-header/sub-header.component';
 import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
@@ -34,6 +35,7 @@ import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
         TieredMenu,
         Tooltip,
         CreateOrEditWorkflowGroupModalComponent,
+        CopyWorkflowGroupModalComponent,
         LocalizePipe,
         PermissionPipe,
     ],
@@ -43,6 +45,7 @@ export class WorkflowGroupsComponent extends AppComponentBase implements OnInit 
     private _router = inject(Router);
 
     readonly createOrEditModal = viewChild<CreateOrEditWorkflowGroupModalComponent>('createOrEditModal');
+    readonly copyModal = viewChild<CopyWorkflowGroupModalComponent>('copyModal');
     readonly dataTable = viewChild<Table>('dataTable');
     readonly paginator = viewChild<Paginator>('paginator');
 
@@ -87,6 +90,11 @@ export class WorkflowGroupsComponent extends AppComponentBase implements OnInit 
         this.createOrEditModal().show();
     }
 
+    /** LHRMS "Copy Workflow Group": a new group with the source's detail lines and their field access. */
+    copyRecord(record?: WorkflowGroupDto): void {
+        this.copyModal().show(record?.id);
+    }
+
     viewDetails(record: WorkflowGroupDto): void {
         this._router.navigate(['/app/admin/workflow-groups', record.id]);
     }
@@ -110,6 +118,14 @@ export class WorkflowGroupsComponent extends AppComponentBase implements OnInit 
                 label: this.l('Edit'),
                 icon: 'pi pi-pencil',
                 command: () => this.createOrEditModal().show(record.id),
+            });
+        }
+
+        if (this.permission.isGranted('Pages.Workflow.WorkflowGroups.Create')) {
+            items.push({
+                label: this.l('Copy'),
+                icon: 'pi pi-copy',
+                command: () => this.copyRecord(record),
             });
         }
 

@@ -17,17 +17,25 @@ namespace HCMv3.Workflow;
 /// <summary>
 /// Application service for <see cref="WorkflowGroup"/> (ported from legacy XAF
 /// <c>HCM10.Module.BusinessObjects.Workflow.WorkflowSetup.WorkflowGroup</c>). Legacy
-/// <c>PerformValidation</c> parity (auto Code, duplicate Code/Name checks, single-default enforcement)
-/// is ported here.
+/// <c>PerformValidation</c> parity (auto Code, Arabic name defaulting to the English one, duplicate
+/// Code/Name checks, single-default enforcement) is ported here, and so is the legacy Copy Workflow Group
+/// action (<c>ObjectCopyController.pwsaCopyWorkflowGroup_Execute</c>).
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_Workflow_WorkflowGroups)]
 public class WorkflowGroupsAppService : HCMv3AppServiceBase, IWorkflowGroupsAppService
 {
     private readonly IRepository<WorkflowGroup> _repository;
+    private readonly IRepository<WorkflowGroupDetail> _detailRepository;
+    private readonly IRepository<WorkflowGroupFieldAccess> _fieldAccessRepository;
 
-    public WorkflowGroupsAppService(IRepository<WorkflowGroup> repository)
+    public WorkflowGroupsAppService(
+        IRepository<WorkflowGroup> repository,
+        IRepository<WorkflowGroupDetail> detailRepository,
+        IRepository<WorkflowGroupFieldAccess> fieldAccessRepository)
     {
         _repository = repository;
+        _detailRepository = detailRepository;
+        _fieldAccessRepository = fieldAccessRepository;
     }
 
     [HttpPost]
@@ -73,6 +81,80 @@ public class WorkflowGroupsAppService : HCMv3AppServiceBase, IWorkflowGroupsAppS
     public async Task Delete(EntityDto input)
     {
         await _repository.DeleteAsync(input.Id);
+    }
+
+    /// <summary>
+    /// Copies a group under new names: the header, every detail line, and each line's field access. The
+    /// copy gets its own automatic code and is never the default group, as in legacy.
+    /// </summary>
+    [AbpAuthorize(AppPermissions.Pages_Workflow_WorkflowGroups_Create)]
+    public async Task<EntityDto> Copy(CopyWorkflowGroupInput input)
+    {
+        var source = await _repository.GetAsync(input.WorkflowGroupId);
+
+        var nameEn = input.NameEn?.Trim();
+        if (nameEn.IsNullOrWhiteSpace())
+        {
+            throw new UserFriendlyException(L("NameEnCannotBeBlank"));
+        }
+
+        if (await _repository.GetAll().AnyAsync(g => g.NameEn == nameEn))
+        {
+            throw new UserFriendlyException(L("DuplicateRecordFoundForWorkflowGroup", nameEn));
+        }
+
+        var copy = new WorkflowGroup
+        {
+            TenantId = AbpSession.TenantId ?? 0,
+            NameEn = nameEn,
+            NameAr = input.NameAr.IsNullOrWhiteSpace() ? nameEn : input.NameAr.Trim(),
+            IsDefault = false
+        };
+
+        await AssignCodeIfEmptyAsync(copy);
+        await ValidateUniquenessAsync(copy);
+
+        var copyId = await _repository.InsertAndGetIdAsync(copy);
+
+        var details = await _detailRepository.GetAll()
+            .Where(d => d.WorkflowGroupId == source.Id)
+            .OrderBy(d => d.Id)
+            .ToListAsync();
+
+        foreach (var detail in details)
+        {
+            var detailCopyId = await _detailRepository.InsertAndGetIdAsync(new WorkflowGroupDetail
+            {
+                TenantId = copy.TenantId,
+                WorkflowGroupId = copyId,
+                RequestTypeName = detail.RequestTypeName,
+                RequestSubTypeId = detail.RequestSubTypeId,
+                CustomSubTypeId = detail.CustomSubTypeId,
+                RequestAction = detail.RequestAction,
+                RequestMasterId = detail.RequestMasterId
+            });
+
+            var fieldAccesses = await _fieldAccessRepository.GetAll()
+                .Where(f => f.WorkflowGroupDetailId == detail.Id)
+                .OrderBy(f => f.Id)
+                .ToListAsync();
+
+            foreach (var fieldAccess in fieldAccesses)
+            {
+                await _fieldAccessRepository.InsertAsync(new WorkflowGroupFieldAccess
+                {
+                    TenantId = copy.TenantId,
+                    WorkflowGroupDetailId = detailCopyId,
+                    Step = fieldAccess.Step,
+                    Field = fieldAccess.Field,
+                    IsVisible = fieldAccess.IsVisible,
+                    IsEditable = fieldAccess.IsEditable,
+                    IsRequired = fieldAccess.IsRequired
+                });
+            }
+        }
+
+        return new EntityDto(copyId);
     }
 
     [AbpAuthorize(AppPermissions.Pages_Workflow_WorkflowGroups_Create)]
@@ -137,11 +219,14 @@ public class WorkflowGroupsAppService : HCMv3AppServiceBase, IWorkflowGroupsAppS
 
         if (entity.IsDefault)
         {
-            var anotherDefaultExists = await _repository.GetAll()
-                .AnyAsync(g => g.Id != entity.Id && g.IsDefault);
-            if (anotherDefaultExists)
+            // Legacy names the group that already holds the default, so it can be found and unticked.
+            var currentDefault = await _repository.GetAll()
+                .Where(g => g.Id != entity.Id && g.IsDefault)
+                .Select(g => g.NameEn)
+                .FirstOrDefaultAsync();
+            if (currentDefault != null)
             {
-                throw new UserFriendlyException(L("RequestMasterAlreadySetAsDefault"));
+                throw new UserFriendlyException(L("WorkflowGroupAlreadySetAsDefault", currentDefault));
             }
         }
     }
@@ -150,7 +235,8 @@ public class WorkflowGroupsAppService : HCMv3AppServiceBase, IWorkflowGroupsAppS
     {
         entity.Code = input.Code;
         entity.NameEn = input.NameEn;
-        entity.NameAr = input.NameAr;
+        // Legacy: an empty Arabic name takes the English one.
+        entity.NameAr = input.NameAr.IsNullOrWhiteSpace() ? input.NameEn : input.NameAr;
         entity.IsDefault = input.IsDefault;
         return entity;
     }

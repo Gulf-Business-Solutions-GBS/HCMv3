@@ -1,10 +1,7 @@
 import { Component, effect, inject, input, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
-    GetAllWorkflowGroupDetailsInput,
     GetAllWorkflowGroupFieldAccessesInput,
-    WorkflowGroupDetailDto,
-    WorkflowGroupDetailsServiceProxy,
     WorkflowGroupFieldAccessDto,
     WorkflowGroupFieldAccessesServiceProxy,
 } from '@shared/service-proxies/service-proxies';
@@ -13,7 +10,6 @@ import { Paginator, PaginatorModule } from 'primeng/paginator';
 import { Table, TableModule } from 'primeng/table';
 import { TieredMenu } from 'primeng/tieredmenu';
 import { finalize } from 'rxjs/operators';
-import { FormsModule } from '@angular/forms';
 import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
@@ -24,7 +20,6 @@ import { CreateOrEditWorkflowGroupFieldAccessModalComponent } from './create-or-
     selector: 'workflow-group-field-accesses',
     templateUrl: './workflow-group-field-accesses.component.html',
     imports: [
-        FormsModule,
         BusyIfDirective,
         TableModule,
         PaginatorModule,
@@ -37,43 +32,28 @@ import { CreateOrEditWorkflowGroupFieldAccessModalComponent } from './create-or-
 })
 export class WorkflowGroupFieldAccessesComponent extends AppComponentBase {
     private _service = inject(WorkflowGroupFieldAccessesServiceProxy);
-    private _groupDetailsService = inject(WorkflowGroupDetailsServiceProxy);
 
-    readonly workflowGroupId = input<number>();
+    /** The detail line whose field access is shown: as in LHRMS, field access belongs to one line. */
+    readonly workflowGroupDetailId = input<number>();
 
     readonly createOrEditModal = viewChild<CreateOrEditWorkflowGroupFieldAccessModalComponent>('createOrEditModal');
     readonly dataTable = viewChild<Table>('dataTable');
     readonly paginator = viewChild<Paginator>('paginator');
 
     readonly activeMenuItems = signal<MenuItem[]>([]);
-    readonly groupDetails = signal<WorkflowGroupDetailDto[]>([]);
-    readonly selectedGroupDetailId = signal<number | undefined>(undefined);
 
     constructor() {
         super();
+        // The table loads itself when it first appears; this reloads it when another line is chosen.
         effect(() => {
-            if (this.workflowGroupId()) {
-                this._groupDetailsService
-                    .getAll(
-                        new GetAllWorkflowGroupDetailsInput({
-                            workflowGroupId: this.workflowGroupId(),
-                            maxResultCount: 1000,
-                            skipCount: 0,
-                            sorting: undefined,
-                        })
-                    )
-                    .subscribe((result) => this.groupDetails.set(result.items));
+            if (this.workflowGroupDetailId() && this.paginator()) {
+                this.reloadPage();
             }
         });
     }
 
-    onGroupDetailChange(id: number | undefined): void {
-        this.selectedGroupDetailId.set(id);
-        this.reloadPage();
-    }
-
     getRecords(event?: LazyLoadEvent): void {
-        if (!this.selectedGroupDetailId()) {
+        if (!this.workflowGroupDetailId()) {
             return;
         }
 
@@ -87,7 +67,7 @@ export class WorkflowGroupFieldAccessesComponent extends AppComponentBase {
         this._service
             .getAll(
                 new GetAllWorkflowGroupFieldAccessesInput({
-                    workflowGroupDetailId: this.selectedGroupDetailId(),
+                    workflowGroupDetailId: this.workflowGroupDetailId(),
                     sorting: this.primengTableHelper.getSorting(this.dataTable()),
                     maxResultCount: this.primengTableHelper.getMaxResultCount(this.paginator(), event),
                     skipCount: this.primengTableHelper.getSkipCount(this.paginator(), event),
@@ -109,7 +89,7 @@ export class WorkflowGroupFieldAccessesComponent extends AppComponentBase {
     }
 
     createRecord(): void {
-        this.createOrEditModal().show(this.selectedGroupDetailId());
+        this.createOrEditModal().show(this.workflowGroupDetailId());
     }
 
     showMenu(event: Event, record: WorkflowGroupFieldAccessDto, menu: any): void {
@@ -124,7 +104,7 @@ export class WorkflowGroupFieldAccessesComponent extends AppComponentBase {
             items.push({
                 label: this.l('Edit'),
                 icon: 'pi pi-pencil',
-                command: () => this.createOrEditModal().show(this.selectedGroupDetailId(), record.id),
+                command: () => this.createOrEditModal().show(this.workflowGroupDetailId(), record.id),
             });
         }
 

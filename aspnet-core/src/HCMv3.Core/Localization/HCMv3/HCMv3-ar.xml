@@ -3554,6 +3554,12 @@
     <text name="WorkflowRoleCannotBeBlank">لا يمكن ترك دور سير العمل فارغاً.</text>
     <text name="RequestMasterAlreadySetAsDefault">توجد مجموعة سير عمل افتراضية مسبقاً.</text>
     <text name="RequestTypeAlreadyAssignedToRequestMaster">نوع الطلب هذا مخصص لطلب أساسي آخر ضمن مجموعة سير العمل هذه.</text>
+    <text name="WorkflowGroupDetailDuplicate">نوع الطلب : {0} مخصص مسبقاً للطلب الأساسي : {1}. الرجاء اختيار طلب أساسي آخر.</text>
+    <text name="WorkflowGroupAlreadySetAsDefault">توجد مجموعة سير عمل معينة كافتراضية مسبقاً. الرجاء التحقق من: {0}</text>
+    <text name="DuplicateRecordFoundForWorkflowGroup">تم العثور على سجل مكرر لمجموعة سير العمل : {0}.</text>
+    <text name="NameEnCannotBeBlank">الاسم (بالإنجليزية) لا يمكن أن يكون فارغاً.</text>
+    <text name="CopyWorkflowGroup">نسخ مجموعة سير العمل</text>
+    <text name="ViolationType">نوع المخالفة</text>
     <text name="FieldAlreadyAssignedOnStep">هذا الحقل مخصص مسبقاً في الخطوة المحددة.</text>
     <text name="RequestMasterHasNoSuchStep">لا توجد هذه الخطوة في الطلب الأساسي المحدد.</text>
     <text name="SubmittingWorkflowRequest">جارٍ إرسال طلب سير العمل</text>

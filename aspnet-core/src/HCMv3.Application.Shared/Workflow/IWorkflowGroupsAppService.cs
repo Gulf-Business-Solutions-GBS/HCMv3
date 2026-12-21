@@ -14,4 +14,7 @@ public interface IWorkflowGroupsAppService : IApplicationService
     Task CreateOrEdit(CreateOrEditWorkflowGroupDto input);
 
     Task Delete(EntityDto input);
+
+    /// <summary>Copies a group with its detail lines and their field access under new names.</summary>
+    Task<EntityDto> Copy(CopyWorkflowGroupInput input);
 }

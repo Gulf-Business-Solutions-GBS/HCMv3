@@ -39,7 +39,15 @@ export class CreateOrEditWorkflowGroupModalComponent extends AppComponentBase {
     }
 
     onShown(): void {
-        document.getElementById('WorkflowGroup_Code')?.focus();
+        document.getElementById('WorkflowGroup_NameEn')?.focus();
+    }
+
+    /** As in LHRMS: an empty Arabic name takes the English one once the English name is entered. */
+    fillNameAr(): void {
+        const record = this.record();
+        if (record.nameEn && !record.nameAr) {
+            this.updateField('nameAr', record.nameEn);
+        }
     }
 
     save(): void {

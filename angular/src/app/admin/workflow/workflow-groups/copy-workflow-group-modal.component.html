@@ -1,0 +1,94 @@
+<div
+    appBsModal
+    #copyModal="bs-modal"
+    (onShown)="onShown()"
+    class="modal fade"
+    tabindex="-1"
+    role="dialog"
+    aria-hidden="true"
+    [config]="{ backdrop: 'static', keyboard: !saving() }">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            @if (active()) {
+                <form #copyForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                    <div class="modal-header">
+                        <h4 class="modal-title">{{ 'CopyWorkflowGroup' | localize }}</h4>
+                        <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-5">
+                            <label class="form-label required" for="CopyWorkflowGroup_Source">
+                                {{ 'WorkflowGroup' | localize }}
+                            </label>
+                            <select
+                                id="CopyWorkflowGroup_Source"
+                                #sourceInput="ngModel"
+                                class="form-select"
+                                name="WorkflowGroupId"
+                                [ngModel]="workflowGroupId()"
+                                (ngModelChange)="workflowGroupId.set($event)"
+                                required>
+                                <option [ngValue]="undefined"></option>
+                                @for (workflowGroup of workflowGroups(); track workflowGroup.id) {
+                                    <option [ngValue]="workflowGroup.id">{{ workflowGroup.nameEn }}</option>
+                                }
+                            </select>
+                            <validation-messages [formCtrl]="sourceInput" />
+                        </div>
+                        <div class="mb-5">
+                            <label class="form-label required" for="CopyWorkflowGroup_NameEn">
+                                {{ 'NameEn' | localize }}
+                            </label>
+                            <input
+                                id="CopyWorkflowGroup_NameEn"
+                                #nameEnInput="ngModel"
+                                type="text"
+                                class="form-control"
+                                name="NameEn"
+                                maxlength="256"
+                                [ngModel]="nameEn()"
+                                (ngModelChange)="nameEn.set($event)"
+                                (blur)="fillNameAr()"
+                                required />
+                            <validation-messages [formCtrl]="nameEnInput" />
+                        </div>
+                        <div class="mb-5">
+                            <label class="form-label required" for="CopyWorkflowGroup_NameAr">
+                                {{ 'NameAr' | localize }}
+                            </label>
+                            <input
+                                id="CopyWorkflowGroup_NameAr"
+                                #nameArInput="ngModel"
+                                type="text"
+                                class="form-control"
+                                name="NameAr"
+                                maxlength="256"
+                                [ngModel]="nameAr()"
+                                (ngModelChange)="nameAr.set($event)"
+                                required />
+                            <validation-messages [formCtrl]="nameArInput" />
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button
+                            [disabled]="saving()"
+                            type="button"
+                            class="btn btn-light-primary fw-bold"
+                            (click)="close()">
+                            {{ 'Cancel' | localize }}
+                        </button>
+                        <button
+                            type="submit"
+                            class="btn btn-primary fw-bold"
+                            [disabled]="!copyForm.form.valid"
+                            [buttonBusy]="saving()"
+                            [busyText]="l('SavingWithThreeDot')">
+                            <i class="fa fa-copy"></i>
+                            <span>{{ 'CopyWorkflowGroup' | localize }}</span>
+                        </button>
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+</div>

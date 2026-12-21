@@ -1,28 +1,91 @@
 <div [@routerTransition]>
-    <sub-header [title]="'WorkflowGroups' | localize" [description]="'Workflow' | localize" />
+    <sub-header [title]="'WorkflowGroups' | localize" [description]="'Workflow' | localize">
+        <div role="actions">
+            <button (click)="goBack()" class="btn btn-light-primary float-end">
+                <i class="fa fa-arrow-left btn-md-icon"></i>
+                <span class="d-none d-md-inline-block">{{ 'Back' | localize }}</span>
+            </button>
+            @if (workflowGroup() && ('Pages.Workflow.WorkflowGroups.Edit' | permission)) {
+                <button (click)="editGroup()" class="btn btn-primary float-end me-2">
+                    <i class="fa fa-edit btn-md-icon"></i>
+                    <span class="d-none d-md-inline-block">{{ 'Edit' | localize }}</span>
+                </button>
+            }
+        </div>
+    </sub-header>
     <div [class]="containerClass">
-        <div class="card card-custom gutter-b">
-            <div class="card-header align-items-center border-0">
-                <h3 class="card-title align-items-start flex-column">
-                    <span class="fw-bolder text-gray-900">
-                        @if (workflowGroup()) {
-                            <span>{{ workflowGroup().code }} - {{ workflowGroup().nameEn }}</span>
-                        }
-                    </span>
-                </h3>
-            </div>
+        <div class="card card-custom gutter-b mb-5">
             <div class="card-body">
-                @if (workflowGroupId()) {
-                    <tabset class="tab-container">
-                        <tab heading="{{ 'WorkflowGroupDetails' | localize }}" [active]="true">
-                            <workflow-group-details [workflowGroupId]="workflowGroupId()" />
-                        </tab>
-                        <tab heading="{{ 'WorkflowGroupFieldAccesses' | localize }}">
-                            <workflow-group-field-accesses [workflowGroupId]="workflowGroupId()" />
-                        </tab>
-                    </tabset>
+                @if (workflowGroup(); as group) {
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-5">
+                                <label class="form-label">{{ 'Code' | localize }}</label>
+                                <input type="text" class="form-control" [value]="group.code ?? ''" readonly />
+                            </div>
+                            <div class="mb-5">
+                                <label class="form-label">{{ 'NameEn' | localize }}</label>
+                                <input type="text" class="form-control" [value]="group.nameEn ?? ''" readonly />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-5">
+                                <label class="form-label">{{ 'NameAr' | localize }}</label>
+                                <input type="text" class="form-control" [value]="group.nameAr ?? ''" readonly />
+                            </div>
+                            <div class="mb-5 pt-8">
+                                <div class="form-check form-switch">
+                                    <input
+                                        id="WorkflowGroupDetailPage_IsDefault"
+                                        type="checkbox"
+                                        class="form-check-input"
+                                        [checked]="group.isDefault"
+                                        disabled />
+                                    <label class="form-check-label" for="WorkflowGroupDetailPage_IsDefault">
+                                        {{ 'IsDefault' | localize }}
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 }
             </div>
         </div>
+
+        <div class="card card-custom gutter-b mb-5">
+            <div class="card-header align-items-center border-0">
+                <h3 class="card-title fw-bolder text-gray-900">{{ 'WorkflowGroupDetails' | localize }}</h3>
+            </div>
+            <div class="card-body pt-0">
+                @if (workflowGroupId()) {
+                    <workflow-group-details
+                        [workflowGroupId]="workflowGroupId()"
+                        (fieldAccessRequested)="showFieldAccess($event)"
+                        (lineDeleted)="onLineDeleted($event)" />
+                }
+            </div>
+        </div>
+
+        @if (fieldAccessLine(); as line) {
+            <div class="card card-custom gutter-b" id="WorkflowGroupFieldAccessCard">
+                <div class="card-header align-items-center border-0">
+                    <h3 class="card-title fw-bolder text-gray-900">
+                        {{ 'WorkflowGroupFieldAccesses' | localize }}: {{ line.requestTypeNameEn }}
+                        @if (line.requestSubTypeName) {
+                            / {{ line.requestSubTypeName }}
+                        }
+                        ({{ line.requestMasterNameEn }})
+                    </h3>
+                    <div class="card-toolbar">
+                        <button type="button" class="btn-close" (click)="fieldAccessLine.set(undefined)"></button>
+                    </div>
+                </div>
+                <div class="card-body pt-0">
+                    <workflow-group-field-accesses [workflowGroupDetailId]="line.id" />
+                </div>
+            </div>
+        }
     </div>
+
+    <createOrEditWorkflowGroupModal #editGroupModal (modalSave)="reloadGroup()" />
 </div>

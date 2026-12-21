@@ -1,21 +1,5 @@
 <div>
-    <div class="row align-items-center mb-4">
-        <div class="col-md-6">
-            <label class="form-label required">{{ 'RequestType' | localize }}</label>
-            <select
-                class="form-select"
-                name="GroupDetailSelector"
-                [ngModel]="selectedGroupDetailId()"
-                (ngModelChange)="onGroupDetailChange($event)">
-                <option [ngValue]="undefined"></option>
-                @for (groupDetail of groupDetails(); track groupDetail.id) {
-                    <option [ngValue]="groupDetail.id">{{ groupDetail.requestTypeName }} ({{ groupDetail.requestMasterNameEn }})</option>
-                }
-            </select>
-        </div>
-    </div>
-
-    @if (selectedGroupDetailId()) {
+    @if (workflowGroupDetailId()) {
         @if ('Pages.Workflow.WorkflowGroupFieldAccesses.Create' | permission) {
             <div class="mb-4 text-end">
                 <button (click)="createRecord()" class="btn btn-primary">
@@ -40,7 +24,14 @@
                     <tr>
                         <th
                             style="width: 130px"
-                            [hidden]="!(['Pages.Workflow.WorkflowGroupFieldAccesses.Edit', 'Pages.Workflow.WorkflowGroupFieldAccesses.Delete'] | permissionAny)">
+                            [hidden]="
+                                !(
+                                    [
+                                        'Pages.Workflow.WorkflowGroupFieldAccesses.Edit',
+                                        'Pages.Workflow.WorkflowGroupFieldAccesses.Delete',
+                                    ] | permissionAny
+                                )
+                            ">
                             {{ 'Actions' | localize }}
                         </th>
                         <th style="min-width: 100px">{{ 'Step' | localize }}</th>
@@ -54,8 +45,18 @@
                     <tr>
                         <td
                             style="width: 130px"
-                            [hidden]="!(['Pages.Workflow.WorkflowGroupFieldAccesses.Edit', 'Pages.Workflow.WorkflowGroupFieldAccesses.Delete'] | permissionAny)">
-                            <button type="button" class="btn btn-primary btn-sm dropdown-toggle" (click)="showMenu($event, record, actionsMenu)">
+                            [hidden]="
+                                !(
+                                    [
+                                        'Pages.Workflow.WorkflowGroupFieldAccesses.Edit',
+                                        'Pages.Workflow.WorkflowGroupFieldAccesses.Delete',
+                                    ] | permissionAny
+                                )
+                            ">
+                            <button
+                                type="button"
+                                class="btn btn-primary btn-sm dropdown-toggle"
+                                (click)="showMenu($event, record, actionsMenu)">
                                 <i class="fa fa-cog"></i>
                                 {{ 'Actions' | localize }}
                             </button>
@@ -66,10 +67,16 @@
                             <i class="fa" [class.fa-check]="record.isVisible" [class.fa-times]="!record.isVisible"></i>
                         </td>
                         <td style="min-width: 100px">
-                            <i class="fa" [class.fa-check]="record.isEditable" [class.fa-times]="!record.isEditable"></i>
+                            <i
+                                class="fa"
+                                [class.fa-check]="record.isEditable"
+                                [class.fa-times]="!record.isEditable"></i>
                         </td>
                         <td style="min-width: 100px">
-                            <i class="fa" [class.fa-check]="record.isRequired" [class.fa-times]="!record.isRequired"></i>
+                            <i
+                                class="fa"
+                                [class.fa-check]="record.isRequired"
+                                [class.fa-times]="!record.isRequired"></i>
                         </td>
                     </tr>
                 </ng-template>
@@ -87,7 +94,9 @@
                     [totalRecords]="primengTableHelper.totalRecordsCount()"
                     [rowsPerPageOptions]="primengTableHelper.predefinedRecordsCountPerPage"
                     [showCurrentPageReport]="true"
-                    [currentPageReportTemplate]="'TotalRecordsCount' | localize: primengTableHelper.totalRecordsCount()" />
+                    [currentPageReportTemplate]="
+                        'TotalRecordsCount' | localize: primengTableHelper.totalRecordsCount()
+                    " />
             </div>
         </div>
 

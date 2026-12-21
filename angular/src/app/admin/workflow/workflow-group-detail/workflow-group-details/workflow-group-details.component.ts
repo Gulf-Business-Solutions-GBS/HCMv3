@@ -1,9 +1,10 @@
-import { Component, effect, inject, input, signal, viewChild } from '@angular/core';
+import { Component, effect, inject, input, output, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     GetAllWorkflowGroupDetailsInput,
     WorkflowGroupDetailDto,
     WorkflowGroupDetailsServiceProxy,
+    WorkflowRequestAction,
 } from '@shared/service-proxies/service-proxies';
 import { LazyLoadEvent, MenuItem } from 'primeng/api';
 import { Paginator, PaginatorModule } from 'primeng/paginator';
@@ -13,7 +14,6 @@ import { finalize } from 'rxjs/operators';
 import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
-import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { CreateOrEditWorkflowGroupDetailModalComponent } from './create-or-edit-workflow-group-detail-modal.component';
 
 @Component({
@@ -26,7 +26,6 @@ import { CreateOrEditWorkflowGroupDetailModalComponent } from './create-or-edit-
         TieredMenu,
         LocalizePipe,
         PermissionPipe,
-        PermissionAnyPipe,
         CreateOrEditWorkflowGroupDetailModalComponent,
     ],
 })
@@ -34,6 +33,11 @@ export class WorkflowGroupDetailsComponent extends AppComponentBase {
     private _service = inject(WorkflowGroupDetailsServiceProxy);
 
     readonly workflowGroupId = input<number>();
+
+    /** Asks the page to show a line's field access; as in LHRMS it is reached from the line. */
+    readonly fieldAccessRequested = output<WorkflowGroupDetailDto>();
+    /** Tells the page a line is gone, so it can stop showing that line's field access. */
+    readonly lineDeleted = output<number>();
 
     readonly createOrEditModal = viewChild<CreateOrEditWorkflowGroupDetailModalComponent>('createOrEditModal');
     readonly dataTable = viewChild<Table>('dataTable');
@@ -86,6 +90,13 @@ export class WorkflowGroupDetailsComponent extends AppComponentBase {
         this.getRecords({ first: (this.paginator() ? this.paginator().getPage() : 0) * rows, rows } as LazyLoadEvent);
     }
 
+    /** The action a line applies to; a line with none applies to every action. */
+    actionName(record: WorkflowGroupDetailDto): string {
+        return record.requestAction === undefined || record.requestAction === null
+            ? this.l('AllActions')
+            : this.l('WorkflowRequestAction_' + WorkflowRequestAction[record.requestAction]);
+    }
+
     createRecord(): void {
         this.createOrEditModal().show(this.workflowGroupId());
     }
@@ -106,6 +117,14 @@ export class WorkflowGroupDetailsComponent extends AppComponentBase {
             });
         }
 
+        if (this.permission.isGranted('Pages.Workflow.WorkflowGroupFieldAccesses')) {
+            items.push({
+                label: this.l('WorkflowGroupFieldAccesses'),
+                icon: 'pi pi-lock',
+                command: () => this.fieldAccessRequested.emit(record),
+            });
+        }
+
         if (this.permission.isGranted('Pages.Workflow.WorkflowGroupDetails.Delete')) {
             items.push({
                 label: this.l('Delete'),
@@ -121,6 +140,7 @@ export class WorkflowGroupDetailsComponent extends AppComponentBase {
         this.message.confirm(this.l('AreYouSure'), this.l('AreYouSure'), (isConfirmed) => {
             if (isConfirmed) {
                 this._service.delete(record.id).subscribe(() => {
+                    this.lineDeleted.emit(record.id);
                     this.reloadPage();
                     this.notify.success(this.l('SuccessfullyDeleted'));
                 });

@@ -3603,6 +3603,12 @@
     <text name="WorkflowRoleCannotBeBlank">WorkflowRole cannot be blank.</text>
     <text name="RequestMasterAlreadySetAsDefault">A default workflow group already exists.</text>
     <text name="RequestTypeAlreadyAssignedToRequestMaster">This request type is already assigned to another request master for this workflow group.</text>
+    <text name="WorkflowGroupDetailDuplicate">Request Type : {0} is already assigned Request Master : {1}. Please select another Request Master.</text>
+    <text name="WorkflowGroupAlreadySetAsDefault">A workflow group is already set as default. Please check: {0}</text>
+    <text name="DuplicateRecordFoundForWorkflowGroup">Duplicate record found for Workflow Group : {0}.</text>
+    <text name="NameEnCannotBeBlank">Name (English) cannot be blank.</text>
+    <text name="CopyWorkflowGroup">Copy Workflow Group</text>
+    <text name="ViolationType">Violation Type</text>
     <text name="FieldAlreadyAssignedOnStep">This field is already assigned on the given step.</text>
     <text name="RequestMasterHasNoSuchStep">The selected request master has no such step.</text>
 
