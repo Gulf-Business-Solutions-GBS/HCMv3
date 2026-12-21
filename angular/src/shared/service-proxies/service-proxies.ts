@@ -60771,6 +60771,57 @@ export class EmployeeSurveyResponseServiceProxy {
     /**
      * @return OK
      */
+    getSurveyEmployees(): Observable<SurveyEmployeeLookupOutput> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeSurveyResponse/GetSurveyEmployees";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetSurveyEmployees(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetSurveyEmployees(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<SurveyEmployeeLookupOutput>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<SurveyEmployeeLookupOutput>;
+        }));
+    }
+
+    protected processGetSurveyEmployees(response: HttpResponseBase): Observable<SurveyEmployeeLookupOutput> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = SurveyEmployeeLookupOutput.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @return OK
+     */
     getActiveSurveys(): Observable<ActiveSurveyLookupDto[]> {
         let url_ = this.baseUrl + "/api/services/app/EmployeeSurveyResponse/GetActiveSurveys";
         url_ = url_.replace(/[?&]$/, "");
@@ -61048,6 +61099,69 @@ export class EmployeeSurveysServiceProxy {
             let result200: any = null;
             let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
             result200 = GetEmployeeSurveyForEditOutput.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param id (optional) 
+     * @return OK
+     */
+    getSurveyQuestions(id?: number | undefined): Observable<SurveyDetailDto[]> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeSurveys/GetSurveyQuestions?";
+        if (id === null)
+            throw new globalThis.Error("The parameter 'id' cannot be null.");
+        else if (id !== undefined)
+            url_ += "Id=" + encodeURIComponent("" + id) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetSurveyQuestions(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetSurveyQuestions(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<SurveyDetailDto[]>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<SurveyDetailDto[]>;
+        }));
+    }
+
+    protected processGetSurveyQuestions(response: HttpResponseBase): Observable<SurveyDetailDto[]> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (Array.isArray(resultData200)) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200!.push(SurveyDetailDto.fromJS(item));
+            }
+            else {
+                result200 = null as any;
+            }
             return _observableOf(result200);
             }));
         } else if (status !== 200 && status !== 204) {
@@ -201471,6 +201585,7 @@ export class CreateOrEditEmployeeSurveyDto implements ICreateOrEditEmployeeSurve
     id!: number | undefined;
     employeeId!: number;
     surveyId!: number;
+    answers!: CreateOrEditEmployeeSurveyDetailDto[] | undefined;
 
     constructor(data?: ICreateOrEditEmployeeSurveyDto) {
         if (data) {
@@ -201486,6 +201601,11 @@ export class CreateOrEditEmployeeSurveyDto implements ICreateOrEditEmployeeSurve
             this.id = _data["id"];
             this.employeeId = _data["employeeId"];
             this.surveyId = _data["surveyId"];
+            if (Array.isArray(_data["answers"])) {
+                this.answers = [] as any;
+                for (let item of _data["answers"])
+                    this.answers!.push(CreateOrEditEmployeeSurveyDetailDto.fromJS(item));
+            }
         }
     }
 
@@ -201501,6 +201621,11 @@ export class CreateOrEditEmployeeSurveyDto implements ICreateOrEditEmployeeSurve
         data["id"] = this.id;
         data["employeeId"] = this.employeeId;
         data["surveyId"] = this.surveyId;
+        if (Array.isArray(this.answers)) {
+            data["answers"] = [];
+            for (let item of this.answers)
+                data["answers"].push(item ? item.toJSON() : undefined as any);
+        }
         return data;
     }
 }
@@ -201509,6 +201634,7 @@ export interface ICreateOrEditEmployeeSurveyDto {
     id: number | undefined;
     employeeId: number;
     surveyId: number;
+    answers: CreateOrEditEmployeeSurveyDetailDto[] | undefined;
 }
 
 export class CreateOrEditEmployeeTalentFlagDto implements ICreateOrEditEmployeeTalentFlagDto {
@@ -212270,6 +212396,7 @@ export class CreateOrEditSurveyDto implements ICreateOrEditSurveyDto {
     nameAr!: string;
     startDate!: DateTime;
     endDate!: DateTime;
+    questions!: CreateOrEditSurveyDetailDto[] | undefined;
 
     constructor(data?: ICreateOrEditSurveyDto) {
         if (data) {
@@ -212288,6 +212415,11 @@ export class CreateOrEditSurveyDto implements ICreateOrEditSurveyDto {
             this.nameAr = _data["nameAr"];
             this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
             this.endDate = _data["endDate"] ? DateTime.fromISO(_data["endDate"].toString()) : undefined as any;
+            if (Array.isArray(_data["questions"])) {
+                this.questions = [] as any;
+                for (let item of _data["questions"])
+                    this.questions!.push(CreateOrEditSurveyDetailDto.fromJS(item));
+            }
         }
     }
 
@@ -212306,6 +212438,11 @@ export class CreateOrEditSurveyDto implements ICreateOrEditSurveyDto {
         data["nameAr"] = this.nameAr;
         data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
         data["endDate"] = this.endDate ? this.endDate.toString() : undefined as any;
+        if (Array.isArray(this.questions)) {
+            data["questions"] = [];
+            for (let item of this.questions)
+                data["questions"].push(item ? item.toJSON() : undefined as any);
+        }
         return data;
     }
 }
@@ -212317,6 +212454,7 @@ export interface ICreateOrEditSurveyDto {
     nameAr: string;
     startDate: DateTime;
     endDate: DateTime;
+    questions: CreateOrEditSurveyDetailDto[] | undefined;
 }
 
 export class CreateOrEditSysObjectDto implements ICreateOrEditSysObjectDto {
@@ -234253,6 +234391,7 @@ export class EmployeeSurveyDto implements IEmployeeSurveyDto {
     id!: number;
     employeeId!: number;
     employeeCode!: string | undefined;
+    employeeName!: string | undefined;
     surveyId!: number;
     surveyNameEn!: string | undefined;
 
@@ -234270,6 +234409,7 @@ export class EmployeeSurveyDto implements IEmployeeSurveyDto {
             this.id = _data["id"];
             this.employeeId = _data["employeeId"];
             this.employeeCode = _data["employeeCode"];
+            this.employeeName = _data["employeeName"];
             this.surveyId = _data["surveyId"];
             this.surveyNameEn = _data["surveyNameEn"];
         }
@@ -234287,6 +234427,7 @@ export class EmployeeSurveyDto implements IEmployeeSurveyDto {
         data["id"] = this.id;
         data["employeeId"] = this.employeeId;
         data["employeeCode"] = this.employeeCode;
+        data["employeeName"] = this.employeeName;
         data["surveyId"] = this.surveyId;
         data["surveyNameEn"] = this.surveyNameEn;
         return data;
@@ -234297,6 +234438,7 @@ export interface IEmployeeSurveyDto {
     id: number;
     employeeId: number;
     employeeCode: string | undefined;
+    employeeName: string | undefined;
     surveyId: number;
     surveyNameEn: string | undefined;
 }
@@ -369378,6 +369520,94 @@ export interface ISurveyDto {
     nameAr: string | undefined;
     startDate: DateTime;
     endDate: DateTime;
+}
+
+export class SurveyEmployeeLookupDto implements ISurveyEmployeeLookupDto {
+    id!: number;
+    codeWithName!: string | undefined;
+
+    constructor(data?: ISurveyEmployeeLookupDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.id = _data["id"];
+            this.codeWithName = _data["codeWithName"];
+        }
+    }
+
+    static fromJS(data: any): SurveyEmployeeLookupDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new SurveyEmployeeLookupDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["codeWithName"] = this.codeWithName;
+        return data;
+    }
+}
+
+export interface ISurveyEmployeeLookupDto {
+    id: number;
+    codeWithName: string | undefined;
+}
+
+export class SurveyEmployeeLookupOutput implements ISurveyEmployeeLookupOutput {
+    currentEmployeeId!: number | undefined;
+    employees!: SurveyEmployeeLookupDto[] | undefined;
+
+    constructor(data?: ISurveyEmployeeLookupOutput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.currentEmployeeId = _data["currentEmployeeId"];
+            if (Array.isArray(_data["employees"])) {
+                this.employees = [] as any;
+                for (let item of _data["employees"])
+                    this.employees!.push(SurveyEmployeeLookupDto.fromJS(item));
+            }
+        }
+    }
+
+    static fromJS(data: any): SurveyEmployeeLookupOutput {
+        data = typeof data === 'object' ? data : {};
+        let result = new SurveyEmployeeLookupOutput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["currentEmployeeId"] = this.currentEmployeeId;
+        if (Array.isArray(this.employees)) {
+            data["employees"] = [];
+            for (let item of this.employees)
+                data["employees"].push(item ? item.toJSON() : undefined as any);
+        }
+        return data;
+    }
+}
+
+export interface ISurveyEmployeeLookupOutput {
+    currentEmployeeId: number | undefined;
+    employees: SurveyEmployeeLookupDto[] | undefined;
 }
 
 export class SurveyStatusReportRowDto implements ISurveyStatusReportRowDto {

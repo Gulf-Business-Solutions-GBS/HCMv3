@@ -79,6 +79,34 @@ public class EmployeeSurveyResponseAppService_Tests
         return service;
     }
 
+    /// <summary>Legacy lines 157-167: a linked user gets only their own employee, pre-selected and locked.</summary>
+    [Fact]
+    public async Task Should_Return_Only_The_Current_Employee_When_The_User_Is_Linked()
+    {
+        _employees.Add(new Employee { Id = 8, TenantId = 1, Code = "E8", FullNameEn = "Eight" });
+        var service = CreateService();
+
+        var result = await service.GetSurveyEmployees();
+
+        result.CurrentEmployeeId.ShouldBe(EmployeeId);
+        result.Employees.Count.ShouldBe(1);
+        result.Employees[0].CodeWithName.ShouldBe("E7 - Seven");
+    }
+
+    /// <summary>Legacy lines 143-148: a user with no linked employee picks from every employee.</summary>
+    [Fact]
+    public async Task Should_Return_Every_Employee_When_The_User_Is_Not_Linked()
+    {
+        _employees.Add(new Employee { Id = 8, TenantId = 1, Code = "E8", FullNameEn = "Eight" });
+        _employeeSessionService.GetCurrentEmployeeAsync().Returns(Task.FromResult<Employee>(null));
+        var service = CreateService();
+
+        var result = await service.GetSurveyEmployees();
+
+        result.CurrentEmployeeId.ShouldBeNull();
+        result.Employees.Select(e => e.CodeWithName).ShouldBe(new[] { "E7 - Seven", "E8 - Eight" });
+    }
+
     /// <summary>Legacy lines 178-179: only surveys whose date range spans "now".</summary>
     [Fact]
     public async Task Should_Only_Return_Surveys_Open_Right_Now()

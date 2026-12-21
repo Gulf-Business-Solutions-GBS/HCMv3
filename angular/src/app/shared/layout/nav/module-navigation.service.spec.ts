@@ -37,7 +37,7 @@ describe('ModuleNavigationService', () => {
     const named = (service: ModuleNavigationService, name: string) => service.modules().find((m) => m.name === name);
     const groups = (service: ModuleNavigationService, name: string) => named(service, name).items.map((i) => i.name);
 
-    it('has the modules of the approved sheet in its order, the ten legacy menus, then self service', () => {
+    it('has the modules of the approved sheet in its order, the eleven legacy menus, then self service', () => {
         expect(build().modules().map((m) => m.name)).toEqual([
             'Home',
             'PeopleManagement',
@@ -58,6 +58,7 @@ describe('ModuleNavigationService', () => {
             'ManpowerPlanningManagement',
             'HealthAndSafetyManagement',
             'GatePassManagement',
+            'SurveyManagement',
             'JobProfileManagement',
             'EmployeeSelfService',
         ]);

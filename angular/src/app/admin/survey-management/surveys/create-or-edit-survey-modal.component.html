@@ -8,7 +8,7 @@
     aria-labelledby="createOrEditModal"
     aria-hidden="true"
     [config]="{ backdrop: 'static', keyboard: !saving() }">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-xl">
         <div class="modal-content">
             @if (active()) {
                 <form #surveyForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
@@ -51,6 +51,7 @@
                                     name="NameEn"
                                     [ngModel]="survey().nameEn"
                                     (ngModelChange)="updateField('nameEn', $event)"
+                                    (blur)="defaultNameAr()"
                                     required
                                     maxlength="256" />
                                 <validation-messages [formCtrl]="nameEnInput" />
@@ -97,6 +98,87 @@
                                     required />
                                 <validation-messages [formCtrl]="endDateInput" />
                             </div>
+                        </div>
+                        <hr />
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0">{{ 'SurveyDetails' | localize }}</h5>
+                            <button type="button" class="btn btn-sm btn-light-primary" (click)="addQuestion()">
+                                <i class="fa fa-plus"></i>
+                                {{ 'AddRow' | localize }}
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-bordered align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th style="min-width: 90px; width: 90px">{{ 'OrderNo' | localize }}</th>
+                                        <th style="min-width: 240px">{{ 'Question' | localize }}</th>
+                                        <th style="min-width: 160px; width: 160px">{{ 'QuestionType' | localize }}</th>
+                                        <th style="min-width: 240px">{{ 'Options' | localize }}</th>
+                                        <th style="width: 60px"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (row of questions(); track $index; let i = $index) {
+                                        <tr>
+                                            <td>
+                                                <input
+                                                    type="number"
+                                                    class="form-control form-control-sm"
+                                                    [name]="'Question_OrderNo_' + i"
+                                                    [ngModel]="row.orderNo"
+                                                    (ngModelChange)="updateQuestion(i, 'orderNo', $event || 0)"
+                                                    min="0" />
+                                            </td>
+                                            <td>
+                                                <textarea
+                                                    class="form-control form-control-sm"
+                                                    rows="2"
+                                                    [name]="'Question_Question_' + i"
+                                                    [ngModel]="row.question"
+                                                    (ngModelChange)="updateQuestion(i, 'question', $event)"
+                                                    required
+                                                    maxlength="1000"></textarea>
+                                            </td>
+                                            <td>
+                                                <select
+                                                    class="form-select form-select-sm"
+                                                    [name]="'Question_QuestionType_' + i"
+                                                    [ngModel]="row.questionType"
+                                                    (ngModelChange)="updateQuestion(i, 'questionType', $event)">
+                                                    @for (type of questionTypes; track type.value) {
+                                                        <option [ngValue]="type.value">{{ type.name | localize }}</option>
+                                                    }
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <textarea
+                                                    class="form-control form-control-sm"
+                                                    rows="2"
+                                                    [name]="'Question_Options_' + i"
+                                                    [ngModel]="row.options"
+                                                    (ngModelChange)="updateQuestion(i, 'options', $event)"
+                                                    [required]="optionsRequired(row)"
+                                                    [placeholder]="l('SurveyOptionsHint')"
+                                                    maxlength="2000"></textarea>
+                                            </td>
+                                            <td class="text-center">
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-sm btn-icon btn-light-danger"
+                                                    [attr.aria-label]="l('Remove')"
+                                                    (click)="removeQuestion(i)">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    } @empty {
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted">{{ 'NoData' | localize }}</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                     <div class="modal-footer">

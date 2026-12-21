@@ -14,4 +14,7 @@ public interface IEmployeeSurveysAppService : IApplicationService
     Task CreateOrEdit(CreateOrEditEmployeeSurveyDto input);
 
     Task Delete(EntityDto input);
+
+    /// <summary>The questions of one survey, in OrderNo order, for the answers grid's Question column.</summary>
+    Task<System.Collections.Generic.List<SurveyDetailDto>> GetSurveyQuestions(EntityDto input);
 }

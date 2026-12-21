@@ -11,6 +11,8 @@ public class EmployeeSurveyDto : EntityDto<int>
 
     public string EmployeeCode { get; set; }
 
+    public string EmployeeName { get; set; }
+
     public int SurveyId { get; set; }
 
     public string SurveyNameEn { get; set; }

@@ -20,6 +20,26 @@ public class ActiveSurveyLookupDto
     public DateTime EndDate { get; set; }
 }
 
+/// <summary>One entry of the employee combo (legacy text <c>CodeWithFullNameEn</c>, value <c>OID</c>).</summary>
+public class SurveyEmployeeLookupDto
+{
+    public int Id { get; set; }
+
+    public string CodeWithName { get; set; }
+}
+
+/// <summary>Output of <c>GetSurveyEmployees</c> (legacy <c>BindEmployee</c>, lines 139-173).</summary>
+public class SurveyEmployeeLookupOutput
+{
+    /// <summary>
+    /// The logged-in user's own employee. When set, legacy selected it and DISABLED the combo; when null
+    /// the user picks any employee and answers on their behalf.
+    /// </summary>
+    public int? CurrentEmployeeId { get; set; }
+
+    public List<SurveyEmployeeLookupDto> Employees { get; set; } = new List<SurveyEmployeeLookupDto>();
+}
+
 /// <summary>Input for loading a questionnaire (legacy <c>GetData</c>, lines 197-272).</summary>
 public class GetEmployeeSurveyQuestionnaireInput
 {

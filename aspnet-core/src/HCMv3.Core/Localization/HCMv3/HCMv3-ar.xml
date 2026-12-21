@@ -3950,9 +3950,9 @@
     <text name="InsurancePlanId">خطة التأمين</text>
     <text name="InsuranceProviderId">شركة التأمين</text>
     <text name="SurveyManagement">إدارة الاستبيانات</text>
-    <text name="Surveys">الاستبيانات</text>
+    <text name="Surveys">الاستبيان</text>
     <text name="SurveyDetails">أسئلة الاستبيان</text>
-    <text name="EmployeeSurveys">استبيانات الموظفين</text>
+    <text name="EmployeeSurveys">استبيان الموظف</text>
     <text name="EmployeeSurveyDetails">إجابات استبيانات الموظفين</text>
     <text name="QuestionCannotBeBlank">لا يمكن ترك السؤال فارغاً.</text>
     <text name="OptionsRequiredForChoiceQuestion">لا يمكن ترك الخيارات فارغة في سؤال قائمة الاختيار أو مربعات الاختيار.</text>
@@ -4447,7 +4447,10 @@
     <text name="SurveyQuestionDoesNotBelongToSurvey">إحدى الإجابات المرسلة لا تخص الاستبيان المختار.</text>
     <text name="EmployeeSurveySubmitted">تم إرسال الاستبيان بنجاح.</text>
     <text name="NoSurveyDataFoundToSave">لا توجد بيانات استبيان لحفظها.</text>
-    <text name="TakeSurvey">تعبئة الاستبيان</text>
+    <text name="TakeSurvey">قائمة الاستبيانات</text>
+    <text name="SurveyReports">تقارير الاستبيانات</text>
+    <text name="SurveySubmittedForEmployee">تم إرسال الاستبيان : '{0}' للموظف : '{1}' بنجاح.</text>
+    <text name="SurveyOptionsHint">افصل بين الخيارات بالعلامة ;</text>
     <text name="Survey">الاستبيان</text>
     <text name="Completed">مكتمل</text>
     <text name="SelectSurvey">اختر الاستبيان</text>

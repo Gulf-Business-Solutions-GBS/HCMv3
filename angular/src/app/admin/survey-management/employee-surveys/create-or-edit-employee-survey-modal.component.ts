@@ -1,12 +1,14 @@
-import { Component, inject, output, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, output, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
+    CreateOrEditEmployeeSurveyDetailDto,
     CreateOrEditEmployeeSurveyDto,
     EmployeeDto,
     EmployeeSurveysServiceProxy,
     EmployeesServiceProxy,
     GetAllEmployeesInput,
     GetAllSurveysInput,
+    SurveyDetailDto,
     SurveyDto,
     SurveysServiceProxy,
 } from '@shared/service-proxies/service-proxies';
@@ -37,6 +39,12 @@ export class CreateOrEditEmployeeSurveyModalComponent extends AppComponentBase {
     readonly employees = signal<EmployeeDto[]>([]);
     readonly surveys = signal<SurveyDto[]>([]);
 
+    /** The questions of the selected survey, offered in the answers grid's Question column. */
+    readonly surveyQuestions = signal<SurveyDetailDto[]>([]);
+
+    /** The answers of this employee survey, edited in the grid and saved with it (legacy Employee Survey Detail list). */
+    readonly answers = computed(() => this.employeeSurvey().answers ?? []);
+
     show(employeeSurveyId?: number): void {
         this.active.set(true);
 
@@ -53,11 +61,15 @@ export class CreateOrEditEmployeeSurveyModalComponent extends AppComponentBase {
             .subscribe((result) => this.surveys.set(result.items));
 
         if (!employeeSurveyId) {
-            this.employeeSurvey.set(new CreateOrEditEmployeeSurveyDto());
+            const employeeSurvey = new CreateOrEditEmployeeSurveyDto();
+            employeeSurvey.answers = [];
+            this.employeeSurvey.set(employeeSurvey);
+            this.surveyQuestions.set([]);
             this.modal().show();
         } else {
             this._employeeSurveysService.getEmployeeSurveyForEdit(employeeSurveyId).subscribe((result) => {
                 this.employeeSurvey.set(result.employeeSurvey);
+                this.loadSurveyQuestions(result.employeeSurvey.surveyId);
                 this.modal().show();
             });
         }
@@ -65,6 +77,43 @@ export class CreateOrEditEmployeeSurveyModalComponent extends AppComponentBase {
 
     onShown(): void {
         document.getElementById('EmployeeSurvey_EmployeeId')?.focus();
+    }
+
+    onSurveyChange(surveyId: number): void {
+        this.updateField('surveyId', surveyId);
+        this.loadSurveyQuestions(surveyId);
+    }
+
+    private loadSurveyQuestions(surveyId: number): void {
+        if (!surveyId) {
+            this.surveyQuestions.set([]);
+            return;
+        }
+        this._employeeSurveysService
+            .getSurveyQuestions(surveyId)
+            .subscribe((result) => this.surveyQuestions.set(result));
+    }
+
+    addAnswer(): void {
+        const row = new CreateOrEditEmployeeSurveyDetailDto();
+        row.employeeSurveyId = this.employeeSurvey().id ?? 0;
+        this.updateField('answers', [...this.answers(), row]);
+    }
+
+    removeAnswer(index: number): void {
+        this.updateField(
+            'answers',
+            this.answers().filter((_, i) => i !== index)
+        );
+    }
+
+    updateAnswer(index: number, field: keyof CreateOrEditEmployeeSurveyDetailDto, value: any): void {
+        const rows = [...this.answers()];
+        const row = new CreateOrEditEmployeeSurveyDetailDto();
+        Object.assign(row, rows[index]);
+        (row as any)[field] = value;
+        rows[index] = row;
+        this.updateField('answers', rows);
     }
 
     employeeLabel(employee: EmployeeDto): string {

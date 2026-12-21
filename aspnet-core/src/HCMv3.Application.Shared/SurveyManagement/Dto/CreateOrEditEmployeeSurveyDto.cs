@@ -15,4 +15,11 @@ public class CreateOrEditEmployeeSurveyDto
 
     [Required]
     public int SurveyId { get; set; }
+
+    /// <summary>
+    /// The employee's answers, edited inside the employee survey form as in legacy
+    /// (<c>EmployeeSurvey_EmployeeSurveyDetail_ListView</c>). <c>null</c> means the caller did not send the
+    /// list, so the stored answers are left alone.
+    /// </summary>
+    public System.Collections.Generic.List<CreateOrEditEmployeeSurveyDetailDto> Answers { get; set; }
 }

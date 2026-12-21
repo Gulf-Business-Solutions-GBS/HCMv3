@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Dynamic.Core;
 using System.Threading.Tasks;
@@ -20,15 +21,22 @@ namespace HCMv3.SurveyManagement;
 /// (auto Code, duplicate Code/Name checks, StartDate/EndDate required, EndDate &gt;= StartDate) is ported
 /// here, same pattern as <c>ProjectManagement.ProjectsAppService</c> -- not reused directly because
 /// <see cref="Survey"/> lacks a type FK and adds the EndDate&gt;=StartDate rule that Project does not have.
+/// Its <c>SurveyDetail</c> aggregated child collection (the questions) is loaded, saved and deleted together
+/// with the survey here, as in legacy; <see cref="SurveyDetailsAppService"/> still serves the standalone
+/// list.
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_SurveyManagement_Surveys)]
 public class SurveysAppService : HCMv3AppServiceBase, ISurveysAppService
 {
     private readonly IRepository<Survey> _surveyRepository;
+    private readonly IRepository<SurveyDetail> _surveyDetailRepository;
 
-    public SurveysAppService(IRepository<Survey> surveyRepository)
+    public SurveysAppService(
+        IRepository<Survey> surveyRepository,
+        IRepository<SurveyDetail> surveyDetailRepository)
     {
         _surveyRepository = surveyRepository;
+        _surveyDetailRepository = surveyDetailRepository;
     }
 
     [HttpPost]
@@ -58,9 +66,17 @@ public class SurveysAppService : HCMv3AppServiceBase, ISurveysAppService
     {
         var entity = await _surveyRepository.GetAsync(input.Id);
 
+        var dto = ToCreateOrEditDto(entity);
+        var questions = await _surveyDetailRepository.GetAll()
+            .Where(d => d.SurveyId == entity.Id)
+            .OrderBy(d => d.OrderNo)
+            .ThenBy(d => d.Id)
+            .ToListAsync();
+        dto.Questions = questions.Select(ToQuestionDto).ToList();
+
         return new GetSurveyForEditOutput
         {
-            Survey = ToCreateOrEditDto(entity)
+            Survey = dto
         };
     }
 
@@ -79,6 +95,16 @@ public class SurveysAppService : HCMv3AppServiceBase, ISurveysAppService
     [AbpAuthorize(AppPermissions.Pages_SurveyManagement_Surveys_Delete)]
     public async Task Delete(EntityDto input)
     {
+        // Legacy parity: SurveyDetail is an aggregated collection, so its rows go with the survey.
+        var questionIds = await _surveyDetailRepository.GetAll()
+            .Where(d => d.SurveyId == input.Id)
+            .Select(d => d.Id)
+            .ToListAsync();
+        foreach (var questionId in questionIds)
+        {
+            await _surveyDetailRepository.DeleteAsync(questionId);
+        }
+
         await _surveyRepository.DeleteAsync(input.Id);
     }
 
@@ -90,8 +116,10 @@ public class SurveysAppService : HCMv3AppServiceBase, ISurveysAppService
 
         await AssignCodeIfEmptyAsync(entity);
         await ValidateAsync(entity);
+        ValidateQuestions(input.Questions);
 
         await _surveyRepository.InsertAsync(entity);
+        await SaveQuestionsAsync(entity, input.Questions);
     }
 
     [AbpAuthorize(AppPermissions.Pages_SurveyManagement_Surveys_Edit)]
@@ -102,8 +130,10 @@ public class SurveysAppService : HCMv3AppServiceBase, ISurveysAppService
 
         await AssignCodeIfEmptyAsync(entity);
         await ValidateAsync(entity);
+        ValidateQuestions(input.Questions);
 
         await _surveyRepository.UpdateAsync(entity);
+        await SaveQuestionsAsync(entity, input.Questions);
     }
 
     /// <summary>
@@ -156,6 +186,85 @@ public class SurveysAppService : HCMv3AppServiceBase, ISurveysAppService
         }
     }
 
+    /// <summary>
+    /// Legacy <c>SurveyDetail.PerformValidation</c> parity for the rows sent with the survey: Question
+    /// required, Options required when QuestionType is RadioList/CheckboxList.
+    /// </summary>
+    private void ValidateQuestions(List<CreateOrEditSurveyDetailDto> questions)
+    {
+        if (questions == null)
+        {
+            return;
+        }
+
+        foreach (var question in questions)
+        {
+            if (question.Question.IsNullOrWhiteSpace())
+            {
+                throw new UserFriendlyException(L("QuestionCannotBeBlank"));
+            }
+
+            if ((question.QuestionType == QuestionType.RadioList || question.QuestionType == QuestionType.CheckboxList) &&
+                question.Options.IsNullOrWhiteSpace())
+            {
+                throw new UserFriendlyException(L("OptionsRequiredForChoiceQuestion"));
+            }
+        }
+    }
+
+    /// <summary>
+    /// Brings the stored questions in line with the rows sent with the survey. <c>null</c> means the caller
+    /// did not send the list, so the stored rows are left alone. A row whose OrderNo is 0 takes the highest
+    /// OrderNo among its siblings + 1 (legacy <c>SurveyDetail.PerformValidation</c>), rows being numbered in
+    /// the order they were sent.
+    /// </summary>
+    private async Task SaveQuestionsAsync(Survey entity, List<CreateOrEditSurveyDetailDto> questions)
+    {
+        if (questions == null)
+        {
+            return;
+        }
+
+        var existing = entity.Id == 0
+            ? new List<SurveyDetail>()
+            : await _surveyDetailRepository.GetAll()
+                .Where(d => d.SurveyId == entity.Id)
+                .ToListAsync();
+
+        var keptIds = questions.Where(q => q.Id.HasValue).Select(q => q.Id.Value).ToHashSet();
+        foreach (var removed in existing.Where(d => !keptIds.Contains(d.Id)))
+        {
+            await _surveyDetailRepository.DeleteAsync(removed.Id);
+        }
+
+        var maxOrderNo = questions.Select(q => q.OrderNo).DefaultIfEmpty(0).Max();
+
+        foreach (var question in questions)
+        {
+            var row = question.Id.HasValue ? existing.FirstOrDefault(d => d.Id == question.Id.Value) : null;
+            var isNew = row == null;
+            if (isNew)
+            {
+                // The navigation, not the id: a new survey has no id until the unit of work saves.
+                row = new SurveyDetail { TenantId = entity.TenantId, Survey = entity };
+            }
+
+            row.OrderNo = question.OrderNo != 0 ? question.OrderNo : ++maxOrderNo;
+            row.Question = question.Question;
+            row.QuestionType = question.QuestionType;
+            row.Options = question.Options;
+
+            if (isNew)
+            {
+                await _surveyDetailRepository.InsertAsync(row);
+            }
+            else
+            {
+                await _surveyDetailRepository.UpdateAsync(row);
+            }
+        }
+    }
+
     private static Survey MapToEntity(CreateOrEditSurveyDto input, Survey entity)
     {
         entity.Code = input.Code;
@@ -177,6 +286,19 @@ public class SurveysAppService : HCMv3AppServiceBase, ISurveysAppService
             NameAr = entity.NameAr,
             StartDate = entity.StartDate,
             EndDate = entity.EndDate
+        };
+    }
+
+    private static CreateOrEditSurveyDetailDto ToQuestionDto(SurveyDetail entity)
+    {
+        return new CreateOrEditSurveyDetailDto
+        {
+            Id = entity.Id,
+            SurveyId = entity.SurveyId,
+            OrderNo = entity.OrderNo,
+            Question = entity.Question,
+            QuestionType = entity.QuestionType,
+            Options = entity.Options
         };
     }
 

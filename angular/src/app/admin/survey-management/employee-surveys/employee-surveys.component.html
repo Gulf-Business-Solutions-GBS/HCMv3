@@ -43,11 +43,14 @@
                                         ">
                                         {{ 'Actions' | localize }}
                                     </th>
-                                    <th style="min-width: 200px">
-                                        {{ 'Employees' | localize }}
+                                    <th style="width: 120px">
+                                        {{ 'EmpCode' | localize }}
                                     </th>
                                     <th style="min-width: 250px">
-                                        {{ 'Surveys' | localize }}
+                                        {{ 'Employee' | localize }}
+                                    </th>
+                                    <th style="min-width: 250px">
+                                        {{ 'Survey' | localize }}
                                     </th>
                                 </tr>
                             </ng-template>
@@ -69,8 +72,11 @@
                                             {{ 'Actions' | localize }}
                                         </button>
                                     </td>
-                                    <td style="min-width: 200px">
+                                    <td style="width: 120px">
                                         <span pTooltip="{{ record.employeeCode }}" class="hide-overflown">{{ record.employeeCode }}</span>
+                                    </td>
+                                    <td style="min-width: 250px">
+                                        <span pTooltip="{{ record.employeeName }}" class="hide-overflown">{{ record.employeeName }}</span>
                                     </td>
                                     <td style="min-width: 250px">
                                         <span pTooltip="{{ record.surveyNameEn }}" class="hide-overflown">{{ record.surveyNameEn }}</span>

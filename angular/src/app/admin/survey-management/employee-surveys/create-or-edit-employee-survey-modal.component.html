@@ -8,7 +8,7 @@
     aria-labelledby="createOrEditModal"
     aria-hidden="true"
     [config]="{ backdrop: 'static', keyboard: !saving() }">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-xl">
         <div class="modal-content">
             @if (active()) {
                 <form #employeeSurveyForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
@@ -30,7 +30,7 @@
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="EmployeeSurvey_EmployeeId">{{ 'Employees' | localize }}</label>
+                                <label class="form-label required" for="EmployeeSurvey_EmployeeId">{{ 'Employee' | localize }}</label>
                                 <select
                                     id="EmployeeSurvey_EmployeeId"
                                     #employeeIdInput="ngModel"
@@ -47,14 +47,14 @@
                                 <validation-messages [formCtrl]="employeeIdInput" />
                             </div>
                             <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="EmployeeSurvey_SurveyId">{{ 'Surveys' | localize }}</label>
+                                <label class="form-label required" for="EmployeeSurvey_SurveyId">{{ 'Survey' | localize }}</label>
                                 <select
                                     id="EmployeeSurvey_SurveyId"
                                     #surveyIdInput="ngModel"
                                     class="form-select"
                                     name="SurveyId"
                                     [ngModel]="employeeSurvey().surveyId"
-                                    (ngModelChange)="updateField('surveyId', $event)"
+                                    (ngModelChange)="onSurveyChange($event)"
                                     required>
                                     <option [ngValue]="undefined"></option>
                                     @for (survey of surveys(); track survey.id) {
@@ -63,6 +63,66 @@
                                 </select>
                                 <validation-messages [formCtrl]="surveyIdInput" />
                             </div>
+                        </div>
+                        <hr />
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0">{{ 'EmployeeSurveyDetails' | localize }}</h5>
+                            <button type="button" class="btn btn-sm btn-light-primary" (click)="addAnswer()">
+                                <i class="fa fa-plus"></i>
+                                {{ 'AddRow' | localize }}
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-bordered align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th style="min-width: 320px">{{ 'Question' | localize }}</th>
+                                        <th style="min-width: 320px">{{ 'Answer' | localize }}</th>
+                                        <th style="width: 60px"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (row of answers(); track $index; let i = $index) {
+                                        <tr>
+                                            <td>
+                                                <select
+                                                    class="form-select form-select-sm"
+                                                    [name]="'Answer_QuestionId_' + i"
+                                                    [ngModel]="row.questionId"
+                                                    (ngModelChange)="updateAnswer(i, 'questionId', $event)"
+                                                    required>
+                                                    <option [ngValue]="undefined"></option>
+                                                    @for (question of surveyQuestions(); track question.id) {
+                                                        <option [ngValue]="question.id">{{ question.question }}</option>
+                                                    }
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <input
+                                                    type="text"
+                                                    class="form-control form-control-sm"
+                                                    [name]="'Answer_Answer_' + i"
+                                                    [ngModel]="row.answer"
+                                                    (ngModelChange)="updateAnswer(i, 'answer', $event)"
+                                                    maxlength="2000" />
+                                            </td>
+                                            <td class="text-center">
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-sm btn-icon btn-light-danger"
+                                                    [attr.aria-label]="l('Remove')"
+                                                    (click)="removeAnswer(i)">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    } @empty {
+                                        <tr>
+                                            <td colspan="3" class="text-center text-muted">{{ 'NoData' | localize }}</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                     <div class="modal-footer">

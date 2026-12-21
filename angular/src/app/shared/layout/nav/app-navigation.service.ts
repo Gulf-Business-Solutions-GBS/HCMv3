@@ -2908,10 +2908,22 @@ export class AppNavigationService {
                 [],
                 [
                     new AppMenuItem(
+                        'EmployeeSurveys',
+                        'Pages.SurveyManagement.EmployeeSurveys',
+                        'flaticon-list-3',
+                        '/app/admin/employee-surveys'
+                    ),
+                    new AppMenuItem(
                         'Surveys',
                         'Pages.SurveyManagement.Surveys',
                         'flaticon-list-3',
                         '/app/admin/surveys'
+                    ),
+                    new AppMenuItem(
+                        'TakeSurvey',
+                        'Pages.SurveyManagement.EmployeeSurveys',
+                        'flaticon-edit',
+                        '/app/admin/take-survey'
                     ),
                     new AppMenuItem(
                         'SurveyDetails',
@@ -2920,22 +2932,10 @@ export class AppNavigationService {
                         '/app/admin/survey-details'
                     ),
                     new AppMenuItem(
-                        'EmployeeSurveys',
-                        'Pages.SurveyManagement.EmployeeSurveys',
-                        'flaticon-list-3',
-                        '/app/admin/employee-surveys'
-                    ),
-                    new AppMenuItem(
                         'EmployeeSurveyDetails',
                         'Pages.SurveyManagement.EmployeeSurveyDetails',
                         'flaticon-list-3',
                         '/app/admin/employee-survey-details'
-                    ),
-                    new AppMenuItem(
-                        'TakeSurvey',
-                        'Pages.SurveyManagement.EmployeeSurveys',
-                        'flaticon-edit',
-                        '/app/admin/take-survey'
                     ),
                 ]
             ),

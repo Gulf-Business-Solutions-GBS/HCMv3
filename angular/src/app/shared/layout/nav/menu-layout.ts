@@ -108,11 +108,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                 name: 'Communications',
                 screens: [
                     '/app/admin/announcements',
-                    '/app/admin/surveys',
-                    '/app/admin/survey-details',
-                    '/app/admin/employee-surveys',
-                    '/app/admin/employee-survey-details',
-                    '/app/admin/take-survey',
                 ],
             },
             {
@@ -557,13 +552,19 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                     '/app/admin/reports/analysis/sponsor-job-title-quota',
                     '/app/admin/reports/analysis/asset',
                     '/app/admin/reports/analysis/employee-accommodation',
-                    '/app/admin/reports/analysis/employee-survey',
-                    '/app/admin/reports/analysis/survey-status',
                     '/app/admin/reports/analysis/employee-training',
                     '/app/admin/reports/analysis/training-course',
                     '/app/admin/reports/analysis/training-schedule',
                     '/app/admin/reports/analysis/employee-travel',
                     '/app/admin/reports/analysis/organization-document',
+                ],
+            },
+            {
+                // Legacy Reports > Analysis > "Survey Reports".
+                name: 'SurveyReports',
+                screens: [
+                    '/app/admin/reports/analysis/employee-survey',
+                    '/app/admin/reports/analysis/survey-status',
                 ],
             },
             {
@@ -1076,6 +1077,24 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                     '/app/admin/vehicle-brands',
                     '/app/admin/vehicle-models',
                     '/app/admin/vehicle-types',
+                ],
+            },
+        ],
+    },
+    {
+        // Legacy "Survey Management" menu, in legacy order (Employee Survey, Survey, Survey List), followed
+        // by the two standalone line screens this port adds.
+        name: 'SurveyManagement',
+        icon: 'flaticon-notepad',
+        groups: [
+            {
+                name: '',
+                screens: [
+                    '/app/admin/employee-surveys',
+                    '/app/admin/surveys',
+                    '/app/admin/take-survey',
+                    '/app/admin/survey-details',
+                    '/app/admin/employee-survey-details',
                 ],
             },
         ],

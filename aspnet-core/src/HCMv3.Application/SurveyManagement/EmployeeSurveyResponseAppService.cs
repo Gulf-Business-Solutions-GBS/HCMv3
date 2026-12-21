@@ -54,6 +54,44 @@ public class EmployeeSurveyResponseAppService : HCMv3AppServiceBase, IEmployeeSu
     }
 
     /// <summary>
+    /// Legacy <c>BindEmployee</c> (lines 139-173): every employee, text <c>CodeWithFullNameEn</c>. When the
+    /// logged-in user is linked to an employee, legacy selected it and disabled the combo, so only that
+    /// one employee is returned; otherwise (HR answering on someone's behalf) the whole list is.
+    /// </summary>
+    [AbpAuthorize(AppPermissions.Pages_SurveyManagement_EmployeeSurveys)]
+    public async Task<SurveyEmployeeLookupOutput> GetSurveyEmployees()
+    {
+        var currentEmployee = await _employeeSessionService.GetCurrentEmployeeAsync();
+        if (currentEmployee != null)
+        {
+            return new SurveyEmployeeLookupOutput
+            {
+                CurrentEmployeeId = currentEmployee.Id,
+                Employees = new List<SurveyEmployeeLookupDto>
+                {
+                    new SurveyEmployeeLookupDto
+                    {
+                        Id = currentEmployee.Id,
+                        CodeWithName = currentEmployee.Code + " - " + currentEmployee.FullNameEn
+                    }
+                }
+            };
+        }
+
+        return new SurveyEmployeeLookupOutput
+        {
+            Employees = _employeeRepository.GetAll()
+                .OrderBy(e => e.Code)
+                .Select(e => new SurveyEmployeeLookupDto
+                {
+                    Id = e.Id,
+                    CodeWithName = e.Code + " - " + e.FullNameEn
+                })
+                .ToList()
+        };
+    }
+
+    /// <summary>
     /// Legacy <c>BindSurvey</c> (lines 178-179): <c>StartDate &lt;= now &amp;&amp; EndDate &gt;= now</c>.
     /// Legacy compared against <c>DateTime.Now</c> (with its time component); preserved via
     /// <see cref="Clock.Now"/>.

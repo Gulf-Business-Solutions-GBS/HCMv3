@@ -4008,9 +4008,9 @@
     <text name="InsuranceProviderId">Insurance Provider</text>
 
     <text name="SurveyManagement">Survey Management</text>
-    <text name="Surveys">Surveys</text>
+    <text name="Surveys">Survey</text>
     <text name="SurveyDetails">Survey Questions</text>
-    <text name="EmployeeSurveys">Employee Surveys</text>
+    <text name="EmployeeSurveys">Employee Survey</text>
     <text name="EmployeeSurveyDetails">Employee Survey Answers</text>
     <text name="QuestionCannotBeBlank">Question can't be blank.</text>
     <text name="OptionsRequiredForChoiceQuestion">Options can't be blank for a Radio List or Checkbox List question.</text>
@@ -4510,7 +4510,10 @@
     <text name="SurveyQuestionDoesNotBelongToSurvey">One of the submitted answers does not belong to the selected survey.</text>
     <text name="EmployeeSurveySubmitted">Survey submitted successfully.</text>
     <text name="NoSurveyDataFoundToSave">No Survey data found to save.</text>
-    <text name="TakeSurvey">Take Survey</text>
+    <text name="TakeSurvey">Survey List</text>
+    <text name="SurveyReports">Survey Reports</text>
+    <text name="SurveySubmittedForEmployee">Survey : '{0}' for Employee : '{1}' submitted successfully.</text>
+    <text name="SurveyOptionsHint">Separate the options with ;</text>
     <text name="Survey">Survey</text>
     <text name="Completed">Completed</text>
     <text name="SelectSurvey">Select Survey</text>

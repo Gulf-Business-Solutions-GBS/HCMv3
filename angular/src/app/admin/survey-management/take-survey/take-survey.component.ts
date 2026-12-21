@@ -14,8 +14,10 @@ import {
     GetEmployeeSurveyQuestionnaireInput,
     QuestionType,
     SubmitEmployeeSurveyInput,
+    SurveyEmployeeLookupDto,
 } from '@shared/service-proxies/service-proxies';
 import { BusyIfDirective } from '@shared/utils/busy-if.directive';
+import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { SubHeaderComponent } from '@app/shared/common/sub-header/sub-header.component';
 
 /**
@@ -34,10 +36,19 @@ import { SubHeaderComponent } from '@app/shared/common/sub-header/sub-header.com
 @Component({
     templateUrl: './take-survey.component.html',
     animations: [appModuleAnimation()],
-    imports: [SubHeaderComponent, BusyIfDirective, FormsModule, LocalizePipe],
+    imports: [SubHeaderComponent, BusyIfDirective, ButtonBusyDirective, FormsModule, LocalizePipe],
 })
 export class TakeSurveyComponent extends AppComponentBase implements OnInit {
     private _service = inject(EmployeeSurveyResponseServiceProxy);
+
+    /** Legacy cmbEmployee: every employee, or only the user's own one (then the box is locked). */
+    readonly employees = signal<SurveyEmployeeLookupDto[]>([]);
+    readonly selectedEmployeeId = signal<number | undefined>(undefined);
+    readonly employeeLocked = signal<boolean>(false);
+
+    /** Legacy lbl_msg: the bold message line above the grid, green after a successful submit. */
+    readonly messageText = signal<string>('');
+    readonly messageIsSuccess = signal<boolean>(false);
 
     readonly surveys = signal<ActiveSurveyLookupDto[]>([]);
     readonly selectedSurveyId = signal<number | undefined>(undefined);
@@ -51,13 +62,30 @@ export class TakeSurveyComponent extends AppComponentBase implements OnInit {
     readonly QuestionType = QuestionType;
 
     ngOnInit(): void {
+        // Legacy BindEmployee (lines 139-173): the user's own employee is selected and the box disabled.
+        this._service.getSurveyEmployees().subscribe((result) => {
+            this.employees.set(result.employees || []);
+            if (result.currentEmployeeId) {
+                this.selectedEmployeeId.set(result.currentEmployeeId);
+                this.employeeLocked.set(true);
+                this.loadQuestionnaire();
+            }
+        });
+
         this._service.getActiveSurveys().subscribe((result) => this.surveys.set(result));
+    }
+
+    /** Legacy: changing either box reloads the grid (callback GetSurveyDetail). */
+    onSelectionChange(): void {
+        this.messageText.set('');
+        this.loadQuestionnaire();
     }
 
     /** Legacy GetData (lines 197-272). */
     loadQuestionnaire(): void {
         const surveyId = this.selectedSurveyId();
-        if (!surveyId) {
+        const employeeId = this.selectedEmployeeId();
+        if (!surveyId || !employeeId) {
             this.questionnaire.set(undefined);
             return;
         }
@@ -65,7 +93,7 @@ export class TakeSurveyComponent extends AppComponentBase implements OnInit {
         this.loading.set(true);
         this._service
             .getEmployeeSurveyQuestionnaire(
-                new GetEmployeeSurveyQuestionnaireInput({ surveyId, employeeId: undefined })
+                new GetEmployeeSurveyQuestionnaireInput({ surveyId, employeeId })
             )
             .pipe(finalize(() => this.loading.set(false)))
             .subscribe((result) => {
@@ -131,7 +159,8 @@ export class TakeSurveyComponent extends AppComponentBase implements OnInit {
 
         if (!questionnaire.questions || questionnaire.questions.length === 0) {
             // Legacy lines 123-127.
-            this.message.info(this.l('NoSurveyDataFoundToSave'));
+            this.messageIsSuccess.set(false);
+            this.messageText.set(this.l('NoSurveyDataFoundToSave'));
             return;
         }
 
@@ -155,7 +184,11 @@ export class TakeSurveyComponent extends AppComponentBase implements OnInit {
             )
             .pipe(finalize(() => this.saving.set(false)))
             .subscribe(() => {
-                this.notify.info(this.l('EmployeeSurveySubmitted'));
+                // Legacy line 120: "Survey : '<survey>' for Employee : '<employee>' submitted successfully."
+                this.messageIsSuccess.set(true);
+                this.messageText.set(
+                    this.l('SurveySubmittedForEmployee', questionnaire.surveyNameEn, questionnaire.employeeCodeWithName)
+                );
                 this.loadQuestionnaire();
             });
     }

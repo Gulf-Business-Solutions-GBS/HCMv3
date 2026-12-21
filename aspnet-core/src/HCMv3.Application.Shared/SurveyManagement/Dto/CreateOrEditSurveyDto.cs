@@ -26,4 +26,11 @@ public class CreateOrEditSurveyDto
 
     [Required]
     public DateTime EndDate { get; set; }
+
+    /// <summary>
+    /// The survey's questions, edited inside the survey form as in legacy
+    /// (<c>Survey_SurveyDetail_ListView</c>). <c>null</c> means the caller did not send the list, so the
+    /// stored questions are left alone.
+    /// </summary>
+    public System.Collections.Generic.List<CreateOrEditSurveyDetailDto> Questions { get; set; }
 }

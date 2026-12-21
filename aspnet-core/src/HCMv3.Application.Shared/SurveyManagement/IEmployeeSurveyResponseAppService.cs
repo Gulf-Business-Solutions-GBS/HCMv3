@@ -16,6 +16,12 @@ namespace HCMv3.SurveyManagement;
 /// </summary>
 public interface IEmployeeSurveyResponseAppService : IApplicationService
 {
+    /// <summary>
+    /// Legacy <c>BindEmployee</c> (lines 139-173): the employee combo, with the logged-in user's own
+    /// employee pre-selected and locked when there is one.
+    /// </summary>
+    Task<SurveyEmployeeLookupOutput> GetSurveyEmployees();
+
     /// <summary>Legacy <c>BindSurvey</c> (lines 174-196): surveys whose date range spans "now".</summary>
     Task<List<ActiveSurveyLookupDto>> GetActiveSurveys();
 
