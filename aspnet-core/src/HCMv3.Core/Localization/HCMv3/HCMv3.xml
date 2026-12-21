@@ -2509,6 +2509,12 @@
     <text name="CannotDeleteTimeTransferType">You can't delete this record. Please contact the administrator.</text>
     <text name="StartTimeCannotBeAfterEndTime">Start time '{0}' cannot be after end time '{1}'.</text>
     <text name="HolidayPeriodAlreadyExists">A holiday period already exists for this holiday on '{0}'.</text>
+    <text name="HolidayPeriodAlreadyExistsInCalendar">Holiday date already exists. Holiday Date: {0} | Holiday: {1} | Holiday Calendar: {2}</text>
+    <text name="HolidayCannotBeBlank">Holiday cannot be blank.</text>
+    <text name="HolidayPeriodUnpaidLeaveTypeMissing">The unpaid leave type (code {0}) is not set up, so the leave covering this day cannot be split. Create it under Leave Types and try again.</text>
+    <text name="HolidayDates">Holiday Dates</text>
+    <text name="SaveHolidayFirst">Save the holiday first, then add its dates.</text>
+    <text name="SaveHolidayCalendarFirst">Save the holiday calendar first, then add its holidays.</text>
 
     <!-- TimeManagement (Wave 1) - Angular UI additions -->
     <text name="BreakShift">Break Shift</text>

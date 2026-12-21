@@ -289,8 +289,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                     '/app/admin/duties',
                     '/app/admin/duty-periods',
                     '/app/admin/holiday-calendars',
-                    '/app/admin/holidays',
-                    '/app/admin/holiday-periods',
                     '/app/admin/time-policies',
                     '/app/admin/time-transfer-types',
                     '/app/admin/time-types',

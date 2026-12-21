@@ -881,22 +881,10 @@ export const appRoutes: Routes = [
                             ),
                         data: { permission: 'Pages.TimeManagement.HolidayCalendars' },
                     },
-                    {
-                        path: 'holidays',
-                        loadComponent: () =>
-                            import('./admin/time-management/holidays/holidays.component').then(
-                                (m) => m.HolidaysComponent
-                            ),
-                        data: { permission: 'Pages.TimeManagement.Holidays' },
-                    },
-                    {
-                        path: 'holiday-periods',
-                        loadComponent: () =>
-                            import('./admin/time-management/holiday-periods/holiday-periods.component').then(
-                                (m) => m.HolidayPeriodsComponent
-                            ),
-                        data: { permission: 'Pages.TimeManagement.HolidayPeriods' },
-                    },
+                    // Holidays and their dates are edited inside the Holiday Calendar form (legacy: one nested screen).
+                    // The old addresses stay as redirects for saved shortcuts and already-seeded screen rows.
+                    { path: 'holidays', redirectTo: 'holiday-calendars' },
+                    { path: 'holiday-periods', redirectTo: 'holiday-calendars' },
                     {
                         path: 'time-policies',
                         loadComponent: () =>

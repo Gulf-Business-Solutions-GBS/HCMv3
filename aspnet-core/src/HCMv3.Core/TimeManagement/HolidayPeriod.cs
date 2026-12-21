@@ -8,11 +8,10 @@ namespace HCMv3.TimeManagement;
 /// Holiday Period (dated occurrence of a <see cref="Holiday"/>) — ported from legacy XAF
 /// <c>HCM10.Module.BusinessObjects.TimeManagement.HolidayPeriod</c>.
 ///
-/// DELIBERATE SIMPLIFICATION: the legacy entity's <c>OnSaving</c>/<c>OnDeleting</c> pipeline walks
-/// <c>EmployeeAbsence</c>, adjusts <c>EmployeeAbsenceQuota</c>, and triggers <c>EmployeePayrollStatus</c>
-/// retro-calculation and <c>Employee.ProbationEndDate</c> recalculation. None of that cascade is ported —
-/// those entities are out of scope for this wave (leave/quota/payroll modules not yet ported). Only the
-/// basic shape (FK + date) and its uniqueness validation are ported here.
+/// The legacy <c>PerformValidations</c>/<c>OnSaving</c>/<c>OnDeleting</c> rules (a date is unique within its
+/// holiday calendar; adding, moving or removing one reworks leave, leave quota, attendance, payroll
+/// recalculation dates and probation end dates) live in <c>Services.HolidayPeriodManager</c>, which every
+/// change to a holiday date must go through.
 /// </summary>
 public class HolidayPeriod : FullAuditedEntity, IMustHaveTenant
 {

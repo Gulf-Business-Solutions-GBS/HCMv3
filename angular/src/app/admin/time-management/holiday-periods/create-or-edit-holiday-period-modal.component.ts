@@ -41,8 +41,12 @@ export class CreateOrEditHolidayPeriodModalComponent extends AppComponentBase {
     readonly holidayPeriod = signal<CreateOrEditHolidayPeriodDto>(new CreateOrEditHolidayPeriodDto());
     readonly holidays = signal<HolidayDto[]>([]);
 
-    show(holidayPeriodId?: number): void {
+    /** Opened from the Holiday Calendar form: the holiday is the selected one and cannot be changed. */
+    readonly holidayLocked = signal<boolean>(false);
+
+    show(holidayPeriodId?: number, presetHolidayId?: number): void {
         this.active.set(true);
+        this.holidayLocked.set(!!presetHolidayId);
 
         this._holidaysService
             .getAll(
@@ -59,7 +63,9 @@ export class CreateOrEditHolidayPeriodModalComponent extends AppComponentBase {
             });
 
         if (!holidayPeriodId) {
-            this.holidayPeriod.set(new CreateOrEditHolidayPeriodDto());
+            const holidayPeriod = new CreateOrEditHolidayPeriodDto();
+            holidayPeriod.holidayId = presetHolidayId;
+            this.holidayPeriod.set(holidayPeriod);
             this.modal().show();
         } else {
             this._holidayPeriodsService.getHolidayPeriodForEdit(holidayPeriodId).subscribe((result) => {
@@ -70,7 +76,7 @@ export class CreateOrEditHolidayPeriodModalComponent extends AppComponentBase {
     }
 
     onShown(): void {
-        document.getElementById('HolidayPeriod_HolidayId')?.focus();
+        document.getElementById(this.holidayLocked() ? 'HolidayPeriod_HolidayDate' : 'HolidayPeriod_HolidayId')?.focus();
     }
 
     save(): void {

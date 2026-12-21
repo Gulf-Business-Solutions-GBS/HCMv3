@@ -37,6 +37,7 @@
                                 name="HolidayId"
                                 [ngModel]="holidayPeriod().holidayId"
                                 (ngModelChange)="updateField('holidayId', $event)"
+                                [disabled]="holidayLocked()"
                                 required>
                                 <option [ngValue]="undefined"></option>
                                 @for (holiday of holidays(); track holiday.id) {

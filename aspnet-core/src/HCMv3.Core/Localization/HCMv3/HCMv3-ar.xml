@@ -2482,6 +2482,12 @@
     <text name="CannotDeleteTimeTransferType">لا يمكن حذف هذا السجل. الرجاء مراجعة المشرف.</text>
     <text name="StartTimeCannotBeAfterEndTime">لا يمكن أن يكون وقت البداية '{0}' بعد وقت النهاية '{1}'.</text>
     <text name="HolidayPeriodAlreadyExists">توجد فترة عطلة مسجلة لهذه العطلة بتاريخ '{0}'.</text>
+    <text name="HolidayPeriodAlreadyExistsInCalendar">تاريخ العطلة موجود مسبقاً. تاريخ العطلة: {0} | العطلة: {1} | تقويم العطلات: {2}</text>
+    <text name="HolidayCannotBeBlank">العطلة لا يمكن أن تكون فارغة.</text>
+    <text name="HolidayPeriodUnpaidLeaveTypeMissing">نوع الإجازة غير المدفوعة (الرمز {0}) غير معرّف، لذلك لا يمكن تقسيم الإجازة التي تغطي هذا اليوم. أنشئه ضمن أنواع الإجازات ثم حاول مرة أخرى.</text>
+    <text name="HolidayDates">تواريخ العطلة</text>
+    <text name="SaveHolidayFirst">احفظ العطلة أولاً، ثم أضف تواريخها.</text>
+    <text name="SaveHolidayCalendarFirst">احفظ تقويم العطلات أولاً ثم أضف عطلاته.</text>
     <text name="BreakShift">استراحة الوردية</text>
     <text name="Duty">الدوام</text>
     <text name="DailyDuty">الدوام اليومي</text>

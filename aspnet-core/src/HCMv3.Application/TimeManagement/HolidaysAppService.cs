@@ -9,6 +9,7 @@ using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
 using HCMv3.TimeManagement.Dto;
+using HCMv3.TimeManagement.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -24,10 +25,17 @@ namespace HCMv3.TimeManagement;
 public class HolidaysAppService : HCMv3AppServiceBase, IHolidaysAppService
 {
     private readonly IRepository<Holiday> _holidayRepository;
+    private readonly IRepository<HolidayPeriod> _holidayPeriodRepository;
+    private readonly IHolidayPeriodManager _holidayPeriodManager;
 
-    public HolidaysAppService(IRepository<Holiday> holidayRepository)
+    public HolidaysAppService(
+        IRepository<Holiday> holidayRepository,
+        IRepository<HolidayPeriod> holidayPeriodRepository,
+        IHolidayPeriodManager holidayPeriodManager)
     {
         _holidayRepository = holidayRepository;
+        _holidayPeriodRepository = holidayPeriodRepository;
+        _holidayPeriodManager = holidayPeriodManager;
     }
 
     [HttpPost]
@@ -81,6 +89,18 @@ public class HolidaysAppService : HCMv3AppServiceBase, IHolidaysAppService
     [AbpAuthorize(AppPermissions.Pages_TimeManagement_Holidays_Delete)]
     public async Task Delete(EntityDto input)
     {
+        // Legacy: HolidayPeriod is an aggregated child of Holiday, so deleting the holiday deletes its dates,
+        // and each date runs its own OnDeleting (leave, attendance and probation are reworked).
+        var periods = await _holidayPeriodRepository.GetAll()
+            .Where(p => p.HolidayId == input.Id)
+            .OrderBy(p => p.HolidayDate)
+            .ToListAsync();
+
+        foreach (var period in periods)
+        {
+            await _holidayPeriodManager.DeleteAsync(period);
+        }
+
         await _holidayRepository.DeleteAsync(input.Id);
     }
 

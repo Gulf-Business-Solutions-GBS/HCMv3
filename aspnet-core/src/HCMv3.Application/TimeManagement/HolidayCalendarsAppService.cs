@@ -9,6 +9,7 @@ using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
 using HCMv3.TimeManagement.Dto;
+using HCMv3.TimeManagement.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -23,10 +24,26 @@ namespace HCMv3.TimeManagement;
 public class HolidayCalendarsAppService : HCMv3AppServiceBase, IHolidayCalendarsAppService
 {
     private readonly IRepository<HolidayCalendar> _holidayCalendarRepository;
+    private readonly IRepository<Holiday> _holidayRepository;
+    private readonly IRepository<HolidayPeriod> _holidayPeriodRepository;
+    private readonly IRepository<DutyPeriod> _dutyPeriodRepository;
+    private readonly IRepository<RosterDutySchedule> _rosterDutyScheduleRepository;
+    private readonly IHolidayPeriodManager _holidayPeriodManager;
 
-    public HolidayCalendarsAppService(IRepository<HolidayCalendar> holidayCalendarRepository)
+    public HolidayCalendarsAppService(
+        IRepository<HolidayCalendar> holidayCalendarRepository,
+        IRepository<Holiday> holidayRepository,
+        IRepository<HolidayPeriod> holidayPeriodRepository,
+        IRepository<DutyPeriod> dutyPeriodRepository,
+        IRepository<RosterDutySchedule> rosterDutyScheduleRepository,
+        IHolidayPeriodManager holidayPeriodManager)
     {
         _holidayCalendarRepository = holidayCalendarRepository;
+        _holidayRepository = holidayRepository;
+        _holidayPeriodRepository = holidayPeriodRepository;
+        _dutyPeriodRepository = dutyPeriodRepository;
+        _rosterDutyScheduleRepository = rosterDutyScheduleRepository;
+        _holidayPeriodManager = holidayPeriodManager;
     }
 
     [HttpPost]
@@ -77,6 +94,31 @@ public class HolidayCalendarsAppService : HCMv3AppServiceBase, IHolidayCalendars
     [AbpAuthorize(AppPermissions.Pages_TimeManagement_HolidayCalendars_Delete)]
     public async Task Delete(EntityDto input)
     {
+        // Legacy refused through the database: DutyPeriod and RosterDutySchedule hold a foreign key to the
+        // calendar. A soft delete would leave them pointing at a calendar the time engine can no longer find.
+        if (await _dutyPeriodRepository.GetAll().AnyAsync(d => d.HolidayCalendarId == input.Id))
+        {
+            throw new UserFriendlyException(L("CannotDeleteRecordLinkedWith", L("HolidayCalendar"), L("DutyPeriods")));
+        }
+
+        if (await _rosterDutyScheduleRepository.GetAll().AnyAsync(r => r.HolidayCalendarId == input.Id))
+        {
+            throw new UserFriendlyException(L("CannotDeleteRecordLinkedWith", L("HolidayCalendar"), L("RosterDutySchedules")));
+        }
+
+        // Legacy: Holiday is an aggregated child of the calendar and HolidayPeriod of the holiday, so the
+        // delete cascades, and each date runs its own OnDeleting (leave, attendance and probation are reworked).
+        var periods = await _holidayPeriodRepository.GetAll()
+            .Where(p => p.Holiday.HolidayCalendarId == input.Id)
+            .OrderBy(p => p.HolidayDate)
+            .ToListAsync();
+
+        foreach (var period in periods)
+        {
+            await _holidayPeriodManager.DeleteAsync(period);
+        }
+
+        await _holidayRepository.DeleteAsync(h => h.HolidayCalendarId == input.Id);
         await _holidayCalendarRepository.DeleteAsync(input.Id);
     }
 

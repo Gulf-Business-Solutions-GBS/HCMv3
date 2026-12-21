@@ -5,9 +5,9 @@ using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Domain.Repositories;
 using Abp.Linq.Extensions;
-using Abp.UI;
 using HCMv3.Authorization;
 using HCMv3.TimeManagement.Dto;
+using HCMv3.TimeManagement.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -17,22 +17,23 @@ namespace HCMv3.TimeManagement;
 /// Application service for the Holiday Period (dated occurrence of a Holiday) — ported from legacy XAF
 /// HolidayPeriod business object.
 ///
-/// DELIBERATE SIMPLIFICATION: only the basic shape (HolidayId FK + HolidayDate) and its uniqueness
-/// validation are ported. The legacy <c>OnSaving</c>/<c>OnDeleting</c> cascade (walking
-/// <c>EmployeeAbsence</c>, adjusting <c>EmployeeAbsenceQuota</c>, triggering <c>EmployeePayrollStatus</c>
-/// retro-calculation and <c>Employee.ProbationEndDate</c> recalculation) is entirely out of scope for this
-/// wave — those entities are not yet ported. Uniqueness here is scoped to the same Holiday (per the wave
-/// brief); note the legacy check was actually scoped to the whole HolidayCalendar (i.e. across all Holidays
-/// under the same calendar), which is broader than what's implemented here.
+/// Every change goes through <see cref="IHolidayPeriodManager"/>, which carries legacy's
+/// <c>PerformValidations</c> (a date is unique within its holiday calendar) and the
+/// <c>OnSaving</c>/<c>OnDeleting</c> cascade over leave, leave quota, attendance, payroll recalculation dates
+/// and probation end dates.
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_TimeManagement_HolidayPeriods)]
 public class HolidayPeriodsAppService : HCMv3AppServiceBase, IHolidayPeriodsAppService
 {
     private readonly IRepository<HolidayPeriod> _holidayPeriodRepository;
+    private readonly IHolidayPeriodManager _holidayPeriodManager;
 
-    public HolidayPeriodsAppService(IRepository<HolidayPeriod> holidayPeriodRepository)
+    public HolidayPeriodsAppService(
+        IRepository<HolidayPeriod> holidayPeriodRepository,
+        IHolidayPeriodManager holidayPeriodManager)
     {
         _holidayPeriodRepository = holidayPeriodRepository;
+        _holidayPeriodManager = holidayPeriodManager;
     }
 
     [HttpPost]
@@ -81,7 +82,13 @@ public class HolidayPeriodsAppService : HCMv3AppServiceBase, IHolidayPeriodsAppS
     [AbpAuthorize(AppPermissions.Pages_TimeManagement_HolidayPeriods_Delete)]
     public async Task Delete(EntityDto input)
     {
-        await _holidayPeriodRepository.DeleteAsync(input.Id);
+        var entity = await _holidayPeriodRepository.FirstOrDefaultAsync(input.Id);
+        if (entity == null)
+        {
+            return;
+        }
+
+        await _holidayPeriodManager.DeleteAsync(entity);
     }
 
     [AbpAuthorize(AppPermissions.Pages_TimeManagement_HolidayPeriods_Create)]
@@ -94,9 +101,7 @@ public class HolidayPeriodsAppService : HCMv3AppServiceBase, IHolidayPeriodsAppS
             TenantId = AbpSession.TenantId ?? 0
         };
 
-        await ValidateUniquenessAsync(entity);
-
-        await _holidayPeriodRepository.InsertAsync(entity);
+        await _holidayPeriodManager.CreateAsync(entity);
     }
 
     [AbpAuthorize(AppPermissions.Pages_TimeManagement_HolidayPeriods_Edit)]
@@ -104,29 +109,7 @@ public class HolidayPeriodsAppService : HCMv3AppServiceBase, IHolidayPeriodsAppS
     {
         var entity = await _holidayPeriodRepository.GetAsync(input.Id.Value);
 
-        entity.HolidayId = input.HolidayId;
-        entity.HolidayDate = input.HolidayDate;
-
-        await ValidateUniquenessAsync(entity);
-
-        await _holidayPeriodRepository.UpdateAsync(entity);
-    }
-
-    /// <summary>
-    /// Legacy <c>PerformValidations</c> parity (simplified scope — see class remarks): no two
-    /// HolidayPeriod rows for the same Holiday on the same date.
-    /// </summary>
-    private async Task ValidateUniquenessAsync(HolidayPeriod entity)
-    {
-        var duplicate = await _holidayPeriodRepository.GetAll()
-            .AnyAsync(p => p.Id != entity.Id &&
-                           p.HolidayId == entity.HolidayId &&
-                           p.HolidayDate == entity.HolidayDate);
-
-        if (duplicate)
-        {
-            throw new UserFriendlyException(L("HolidayPeriodAlreadyExists", entity.HolidayDate.ToString("yyyy-MM-dd")));
-        }
+        await _holidayPeriodManager.UpdateAsync(entity, input.HolidayId, input.HolidayDate);
     }
 
     private static HolidayPeriodDto ToDto(HolidayPeriod entity)

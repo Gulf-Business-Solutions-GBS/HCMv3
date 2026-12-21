@@ -1582,18 +1582,6 @@ export class AppNavigationService {
                         '/app/admin/holiday-calendars'
                     ),
                     new AppMenuItem(
-                        'Holidays',
-                        'Pages.TimeManagement.Holidays',
-                        'flaticon-list-3',
-                        '/app/admin/holidays'
-                    ),
-                    new AppMenuItem(
-                        'HolidayPeriods',
-                        'Pages.TimeManagement.HolidayPeriods',
-                        'flaticon-list-3',
-                        '/app/admin/holiday-periods'
-                    ),
-                    new AppMenuItem(
                         'TimePolicies',
                         'Pages.TimeManagement.TimePolicies',
                         'flaticon-list-3',

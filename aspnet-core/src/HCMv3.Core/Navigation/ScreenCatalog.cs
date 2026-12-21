@@ -601,8 +601,6 @@ public static class ScreenCatalog
         new("app.admin.duty-period-details", "STM004", "TimeManagement", "DutyPeriodDetails", "/app/admin/duty-period-details", "Pages.TimeManagement.DutyPeriodDetails"),
         new("app.admin.duty-periods", "STM005", "TimeManagement", "DutyPeriods", "/app/admin/duty-periods", "Pages.TimeManagement.DutyPeriods"),
         new("app.admin.holiday-calendars", "STM006", "TimeManagement", "HolidayCalendars", "/app/admin/holiday-calendars", "Pages.TimeManagement.HolidayCalendars"),
-        new("app.admin.holiday-periods", "STM007", "TimeManagement", "HolidayPeriods", "/app/admin/holiday-periods", "Pages.TimeManagement.HolidayPeriods"),
-        new("app.admin.holidays", "STM008", "TimeManagement", "Holidays", "/app/admin/holidays", "Pages.TimeManagement.Holidays"),
         new("app.admin.monthly-time-register-details", "STM009", "TimeManagement", "MonthlyTimeRegisterDetails", "/app/admin/monthly-time-register-details", "Pages.TimeManagement.MonthlyTimeRegisterDetails"),
         new("app.admin.monthly-time-registers", "STM010", "TimeManagement", "MonthlyTimeRegisters", "/app/admin/monthly-time-registers", "Pages.TimeManagement.MonthlyTimeRegisters"),
         new("app.admin.roster-daily-duties", "STM011", "TimeManagement", "RosterDailyDuties", "/app/admin/roster-daily-duties", "Pages.TimeManagement.RosterDailyDuties"),

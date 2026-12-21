@@ -51,6 +51,7 @@
                                 name="NameEn"
                                 [ngModel]="holiday().nameEn"
                                 (ngModelChange)="updateField('nameEn', $event)"
+                                (blur)="copyNameEnToNameAr()"
                                 required
                                 maxlength="200" />
                             <validation-messages [formCtrl]="nameEnInput" />
@@ -81,6 +82,7 @@
                                 name="HolidayCalendarId"
                                 [ngModel]="holiday().holidayCalendarId"
                                 (ngModelChange)="updateField('holidayCalendarId', $event)"
+                                [disabled]="calendarLocked()"
                                 required>
                                 <option [ngValue]="undefined"></option>
                                 @for (holidayCalendar of holidayCalendars(); track holidayCalendar.id) {
@@ -104,6 +106,71 @@
                                 }
                             </select>
                         </div>
+
+                        <!-- Dates of this holiday (legacy: Holiday-HolidayPeriod nested grid, "Holiday Date") -->
+                        @if (!holiday().id) {
+                            <div class="alert alert-light-primary mb-0" id="Holiday_SaveFirstHint">
+                                {{ 'SaveHolidayFirst' | localize }}
+                            </div>
+                        } @else {
+                            <div class="separator my-5"></div>
+                            <div [busyIf]="holidayPeriodsLoading()">
+                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                    <h5 class="mb-0">{{ 'HolidayDates' | localize }}</h5>
+                                    @if ('Pages.TimeManagement.HolidayPeriods.Create' | permission) {
+                                        <button
+                                            type="button"
+                                            id="Holiday_AddHolidayDate"
+                                            class="btn btn-sm btn-primary"
+                                            (click)="addHolidayPeriod()">
+                                            <i class="fa fa-plus"></i>
+                                            {{ 'Add' | localize }}
+                                        </button>
+                                    }
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-row-bordered align-middle gy-2" id="Holiday_HolidayDates">
+                                        <thead>
+                                            <tr class="fw-bold text-muted">
+                                                <th>{{ 'HolidayDate' | localize }}</th>
+                                                <th class="text-end" style="width: 90px">{{ 'Actions' | localize }}</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @for (holidayPeriod of holidayPeriods(); track holidayPeriod.id) {
+                                                <tr>
+                                                    <td>{{ holidayPeriod.holidayDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                                    <td class="text-end text-nowrap">
+                                                        @if ('Pages.TimeManagement.HolidayPeriods.Edit' | permission) {
+                                                            <button
+                                                                type="button"
+                                                                class="btn btn-icon btn-sm btn-light-primary me-1"
+                                                                [attr.aria-label]="l('Edit')"
+                                                                (click)="editHolidayPeriod(holidayPeriod)">
+                                                                <i class="fa fa-pen"></i>
+                                                            </button>
+                                                        }
+                                                        @if ('Pages.TimeManagement.HolidayPeriods.Delete' | permission) {
+                                                            <button
+                                                                type="button"
+                                                                class="btn btn-icon btn-sm btn-light-danger"
+                                                                [attr.aria-label]="l('Delete')"
+                                                                (click)="deleteHolidayPeriod(holidayPeriod)">
+                                                                <i class="fa fa-trash"></i>
+                                                            </button>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                            } @empty {
+                                                <tr>
+                                                    <td colspan="2" class="text-muted text-center">{{ 'NoData' | localize }}</td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        }
                     </div>
                     <div class="modal-footer">
                         <button
@@ -111,7 +178,7 @@
                             type="button"
                             class="btn btn-light-primary fw-bold"
                             (click)="close()">
-                            {{ 'Cancel' | localize }}
+                            {{ 'Close' | localize }}
                         </button>
                         <button
                             type="submit"
@@ -128,3 +195,5 @@
         </div>
     </div>
 </div>
+
+<createOrEditHolidayPeriodModal #holidayPeriodModal (modalSave)="loadHolidayPeriods()" />
