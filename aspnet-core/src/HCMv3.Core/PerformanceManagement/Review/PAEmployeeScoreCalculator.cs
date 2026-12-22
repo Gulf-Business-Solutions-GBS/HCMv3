@@ -21,14 +21,13 @@ public interface IPAEmployeeScoreCalculator : IDomainService
 }
 
 /// <summary>
-/// The scoring that <c>PAEmployeeRatingsAppService</c> has always done, moved here unchanged so the
-/// self-service review screen scores a rating exactly as the admin grid does. "No new scoring formulas" was
-/// an explicit condition of the appraisal review work: two copies of this would be two formulas the day one
-/// of them was edited.
+/// Legacy <c>PAEmployee.UpdateAverageRating</c>, in one place so the self-service review screen scores a
+/// rating exactly as the admin grid does: two copies of this would be two formulas the day one of them was
+/// edited.
 ///
 /// <para>
-/// All three <see cref="ManageAppraisalSettings"/> modes, as before: marks off (rating codes averaged),
-/// marks scored against ratings (weighted marks against the highest rating code), marks scored against KPI
+/// All three <see cref="ManageAppraisalSettings"/> modes: marks off (KPI-weighted rating codes), marks
+/// scored against ratings (weighted marks against the highest rating code), marks scored against KPI
 /// weight (marks summed).
 /// </para>
 /// </summary>
@@ -67,50 +66,64 @@ public class PAEmployeeScoreCalculator : HCMv3DomainServiceBase, IPAEmployeeScor
             .Where(r => r.PAEmployeeReviewerId == reviewerId)
             .ToListAsync();
 
+        var scale = await LoadRatingScaleAsync();
+
         var appraisalSettings = await _sysSettingsAccessor.GetAppraisalSettingsAsync();
         if (appraisalSettings != null && appraisalSettings.EnableMarksInPAReview)
         {
-            await UpdateMarksBasedAveragesAsync(reviewer, ratings, appraisalSettings.MarksOn);
+            // Legacy's "Marks enabled" branch stops at the reviewer: the appraisal's overall, peer and
+            // employee averages are written only while marks are off, and are hidden while they are on.
+            UpdateMarksBasedAverages(reviewer, ratings, appraisalSettings.MarksOn, scale);
             await _reviewerRepository.UpdateAsync(reviewer);
             await CurrentUnitOfWork.SaveChangesAsync();
-            await UpdatePAEmployeeAveragesAsync(reviewer.PAEmployeeId);
             return;
         }
 
-        var ratedLines = ratings.Where(r => r.RatingId != null).ToList();
-        if (ratedLines.Count > 0)
-        {
-            var ratingIds = ratedLines.Select(r => r.RatingId.Value).Distinct().ToList();
-            var paRatings = await _paRatingRepository.GetAll().Where(r => ratingIds.Contains(r.Id)).ToListAsync();
-
-            double totalRatingCodes = 0;
-            foreach (var line in ratedLines)
-            {
-                var rating = paRatings.FirstOrDefault(r => r.Id == line.RatingId);
-                if (rating != null && int.TryParse(rating.Code, out var code))
-                {
-                    totalRatingCodes += code;
-                }
-            }
-
-            var averageRating = Math.Round(totalRatingCodes / ratedLines.Count);
-            reviewer.AverageScore = Math.Round(averageRating, 2);
-            reviewer.AverageRating = paRatings
-                .Where(r => int.TryParse(r.Code, out var c) && c <= averageRating)
-                .OrderByDescending(r => int.Parse(r.Code))
-                .FirstOrDefault();
-            reviewer.AverageRatingId = reviewer.AverageRating?.Id;
-        }
-        else
-        {
-            reviewer.AverageScore = 0;
-            reviewer.AverageRatingId = null;
-        }
-
+        UpdateRatingBasedAverages(reviewer, ratings, scale);
         await _reviewerRepository.UpdateAsync(reviewer);
         await CurrentUnitOfWork.SaveChangesAsync();
 
-        await UpdatePAEmployeeAveragesAsync(reviewer.PAEmployeeId);
+        await UpdatePAEmployeeAveragesAsync(reviewer.PAEmployeeId, scale);
+    }
+
+    /// <summary>
+    /// Legacy "Marks not enabled" branch, per reviewer. The score is the KPI-weighted rating: each rated
+    /// line's weight over the highest rating code, times its own code, scaled back to the rating range (so
+    /// with weights adding to 100 it is the weighted average code). The average rating is the plain average
+    /// of the codes over ALL the reviewer's lines -- an unrated line counts as zero, as legacy -- rounded and
+    /// then matched to the highest rating at or below it.
+    /// </summary>
+    private static void UpdateRatingBasedAverages(
+        PAEmployeeReviewer reviewer,
+        List<PAEmployeeRating> ratings,
+        RatingScale scale)
+    {
+        if (ratings.Count == 0)
+        {
+            reviewer.AverageScore = 0;
+            reviewer.AverageRatingId = null;
+            return;
+        }
+
+        double totalRatingCodes = 0;
+        double calculatedScore = 0;
+        foreach (var line in ratings.Where(r => r.RatingId != null))
+        {
+            if (!scale.TryGetCode(line.RatingId.Value, out var code))
+            {
+                continue;
+            }
+
+            totalRatingCodes += code;
+            if (scale.MaxCode != 0)
+            {
+                calculatedScore += ((line.PAEmployeeDetail?.Weight ?? 0) / scale.MaxCode) * code;
+            }
+        }
+
+        var averageRating = Math.Round(totalRatingCodes / ratings.Count);
+        reviewer.AverageScore = Math.Round((calculatedScore / 100) * scale.MaxCode, 2);
+        reviewer.AverageRatingId = scale.HighestAtOrBelow(averageRating);
     }
 
     /// <summary>
@@ -119,10 +132,11 @@ public class PAEmployeeScoreCalculator : HCMv3DomainServiceBase, IPAEmployeeScor
     /// against weight: the reviewer's total marks are simply summed. Legacy set no average rating in either
     /// branch (that assignment was commented out), so it is left untouched here too.
     /// </summary>
-    private async Task UpdateMarksBasedAveragesAsync(
+    private static void UpdateMarksBasedAverages(
         PAEmployeeReviewer reviewer,
         List<PAEmployeeRating> ratings,
-        MarksOn marksOn)
+        MarksOn marksOn,
+        RatingScale scale)
     {
         var totalMarks = ratings.Sum(r => r.Marks);
         reviewer.TotalMarks = totalMarks;
@@ -139,21 +153,21 @@ public class PAEmployeeScoreCalculator : HCMv3DomainServiceBase, IPAEmployeeScor
             return;
         }
 
-        var maxRating = (await _paRatingRepository.GetAll().Select(r => r.Code).ToListAsync())
-            .Select(code => int.TryParse(code, out var c) ? c : 0)
-            .DefaultIfEmpty(0)
-            .Max();
-
         double calculatedScore = 0;
-        if (maxRating != 0)
+        if (scale.MaxCode != 0)
         {
-            calculatedScore = ratings.Sum(r => ((r.PAEmployeeDetail?.Weight ?? 0) / maxRating) * r.Marks);
+            calculatedScore = ratings.Sum(r => ((r.PAEmployeeDetail?.Weight ?? 0) / scale.MaxCode) * r.Marks);
         }
 
-        reviewer.AverageScore = Math.Round((calculatedScore / 100) * maxRating, 2);
+        reviewer.AverageScore = Math.Round((calculatedScore / 100) * scale.MaxCode, 2);
     }
 
-    private async Task UpdatePAEmployeeAveragesAsync(int paEmployeeId)
+    /// <summary>
+    /// Legacy overall, peer and employee averages. Overall is the mean of every reviewer's score, peer the
+    /// mean of everyone's but the appraisee's own, each with the highest rating at or below the rounded mean;
+    /// the employee's pair is copied from their own reviewer row.
+    /// </summary>
+    private async Task UpdatePAEmployeeAveragesAsync(int paEmployeeId, RatingScale scale)
     {
         // The appraisal is rated WHILE it is in flight, which is exactly when ApprovedOnly hides it. Without
         // this the averages of every appraisal still under review would silently never be written --
@@ -175,15 +189,28 @@ public class PAEmployeeScoreCalculator : HCMv3DomainServiceBase, IPAEmployeeScor
 
         if (reviewers.Count > 0)
         {
-            paEmployee.OverallAverageScore = Math.Round(reviewers.Average(r => r.AverageScore), 2);
+            var overall = reviewers.Sum(r => r.AverageScore) / reviewers.Count;
+            paEmployee.OverallAverageScore = Math.Round(overall, 2);
+            paEmployee.OverallAverageRatingId = scale.HighestAtOrBelow(Math.Round(overall));
         }
         else
         {
             paEmployee.OverallAverageScore = 0;
+            paEmployee.OverallAverageRatingId = null;
         }
 
         var peerReviewers = reviewers.Where(r => r.EmployeeId != paEmployee.EmployeeId).ToList();
-        paEmployee.PeerAverageScore = peerReviewers.Count > 0 ? Math.Round(peerReviewers.Average(r => r.AverageScore), 2) : 0;
+        if (peerReviewers.Count > 0)
+        {
+            var peer = peerReviewers.Sum(r => r.AverageScore) / peerReviewers.Count;
+            paEmployee.PeerAverageScore = Math.Round(peer, 2);
+            paEmployee.PeerAverageRatingId = scale.HighestAtOrBelow(Math.Round(peer));
+        }
+        else
+        {
+            paEmployee.PeerAverageScore = 0;
+            paEmployee.PeerAverageRatingId = null;
+        }
 
         var employeeReviewer = reviewers.FirstOrDefault(r => r.EmployeeId == paEmployee.EmployeeId);
         paEmployee.EmployeeAverageScore = employeeReviewer?.AverageScore ?? 0;
@@ -191,5 +218,43 @@ public class PAEmployeeScoreCalculator : HCMv3DomainServiceBase, IPAEmployeeScor
 
         await _paEmployeeRepository.UpdateAsync(paEmployee);
         await CurrentUnitOfWork.SaveChangesAsync();
+    }
+
+    /// <summary>Every rating with a numeric code; legacy read the whole rating table for both lookups.</summary>
+    private async Task<RatingScale> LoadRatingScaleAsync()
+    {
+        var rows = await _paRatingRepository.GetAll()
+            .Select(r => new { r.Id, r.Code })
+            .ToListAsync();
+
+        return new RatingScale(rows
+            .Where(r => int.TryParse(r.Code, out _))
+            .ToDictionary(r => r.Id, r => int.Parse(r.Code)));
+    }
+
+    private sealed class RatingScale
+    {
+        private readonly Dictionary<int, int> _codeById;
+
+        public RatingScale(Dictionary<int, int> codeById)
+        {
+            _codeById = codeById;
+            MaxCode = codeById.Count == 0 ? 0 : codeById.Values.Max();
+        }
+
+        /// <summary>The highest rating code, legacy's <c>maxRating</c>; 0 when no rating is defined.</summary>
+        public int MaxCode { get; }
+
+        public bool TryGetCode(int ratingId, out int code) => _codeById.TryGetValue(ratingId, out code);
+
+        /// <summary>The rating with the highest code that does not exceed <paramref name="value"/>.</summary>
+        public int? HighestAtOrBelow(double value)
+        {
+            return _codeById
+                .Where(r => r.Value <= value)
+                .OrderByDescending(r => r.Value)
+                .Select(r => (int?)r.Key)
+                .FirstOrDefault();
+        }
     }
 }

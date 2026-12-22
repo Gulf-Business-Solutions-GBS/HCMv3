@@ -9,6 +9,7 @@ using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
 using HCMv3.SystemSettings.Dto;
+using HCMv3.SystemSettings.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace HCMv3.SystemSettings;
@@ -17,19 +18,33 @@ namespace HCMv3.SystemSettings;
 /// Application service for <see cref="ManageAppraisalSettings"/>. Legacy <c>OnDeleting</c> unconditionally
 /// throws ("You can't delete record. Please contact administrator."), so <see cref="DeleteAppraisalSettings"/>
 /// always throws here too. Legacy <c>PerformValidation</c> was empty (no real business rule to replicate).
+///
+/// <para>
+/// ONE RECORD PER TENANT, as legacy: its screen had New and Delete switched off
+/// (<c>CustomizeAllActionController</c>) and <c>SysService.GetAppraisalSettings</c> created the record from
+/// the tenant's config keys the first time anything read it. So the list creates it through
+/// <see cref="ISysSettingsAccessor"/> when it is missing, and a second record is refused.
+/// </para>
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_SystemSettings_AppraisalSettings)]
 public class ManageAppraisalSettingsAppService : HCMv3AppServiceBase, IManageAppraisalSettingsAppService
 {
     private readonly IRepository<ManageAppraisalSettings> _repository;
+    private readonly ISysSettingsAccessor _sysSettingsAccessor;
 
-    public ManageAppraisalSettingsAppService(IRepository<ManageAppraisalSettings> repository)
+    public ManageAppraisalSettingsAppService(
+        IRepository<ManageAppraisalSettings> repository,
+        ISysSettingsAccessor sysSettingsAccessor)
     {
         _repository = repository;
+        _sysSettingsAccessor = sysSettingsAccessor;
     }
 
     public async Task<PagedResultDto<AppraisalSettingsListDto>> GetAppraisalSettingsList(PagedAndSortedResultRequestDto input)
     {
+        // Legacy GetAppraisalSettings: the first read creates the tenant's record from its config keys.
+        await _sysSettingsAccessor.GetAppraisalSettingsAsync();
+
         var query = _repository.GetAll();
 
         var totalCount = await query.CountAsync();
@@ -71,6 +86,11 @@ public class ManageAppraisalSettingsAppService : HCMv3AppServiceBase, IManageApp
     [AbpAuthorize(AppPermissions.Pages_SystemSettings_AppraisalSettings_Create)]
     protected virtual async Task CreateAsync(AppraisalSettingsEditDto input)
     {
+        if (await _repository.GetAll().AnyAsync())
+        {
+            throw new UserFriendlyException(L("SystemSettingsRecordAlreadyExists"));
+        }
+
         var entity = new ManageAppraisalSettings
         {
             AppraisalCycle = input.AppraisalCycle,

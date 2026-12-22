@@ -4185,6 +4185,7 @@
     <text name="CountryShouldNotBeBlank">لا يمكن ترك البلد فارغاً.</text>
     <text name="PayrollDriverRecordAlreadyExistsForCountry">يوجد سجل محرك رواتب لهذا البلد مسبقاً.</text>
     <text name="CannotDeleteSystemSettingsRecord">لا يمكن حذف هذا السجل. الرجاء مراجعة المشرف.</text>
+    <text name="SystemSettingsRecordAlreadyExists">هذه الإعدادات موجودة مسبقاً. قم بتعديل السجل الحالي بدلاً من إنشاء سجل جديد.</text>
     <text name="AppraisalCycle">دورة تقييم الأداء</text>
     <text name="HalfYearly">نصف سنوي</text>
     <text name="EnablePAPeerReview">تفعيل مراجعة الزملاء في تقييم الأداء</text>

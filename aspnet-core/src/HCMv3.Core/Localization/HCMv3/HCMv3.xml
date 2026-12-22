@@ -4246,6 +4246,7 @@
     <text name="CountryShouldNotBeBlank">Country should not be blank.</text>
     <text name="PayrollDriverRecordAlreadyExistsForCountry">Payroll driver record already exists for this country.</text>
     <text name="CannotDeleteSystemSettingsRecord">You can't delete this record. Please contact administrator.</text>
+    <text name="SystemSettingsRecordAlreadyExists">These settings already exist. Edit the existing record instead of creating a new one.</text>
     <text name="AppraisalCycle">Appraisal Cycle</text>
     <text name="HalfYearly">Half Yearly</text>
     <text name="EnablePAPeerReview">Enable PA Peer Review</text>

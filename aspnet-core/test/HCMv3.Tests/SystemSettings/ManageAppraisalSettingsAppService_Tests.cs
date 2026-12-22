@@ -3,6 +3,8 @@ using Abp.Application.Services.Dto;
 using Abp.UI;
 using HCMv3.SystemSettings;
 using HCMv3.SystemSettings.Dto;
+using HCMv3.SystemSettings.Services;
+using NSubstitute;
 using Shouldly;
 using Xunit;
 
@@ -11,11 +13,51 @@ namespace HCMv3.Tests.SystemSettings;
 public class ManageAppraisalSettingsAppService_Tests : SystemSettingsAppServiceTestBase
 {
     private readonly ManageAppraisalSettingsAppService _appService;
+    private readonly ISysSettingsAccessor _settingsAccessor = Substitute.For<ISysSettingsAccessor>();
 
     public ManageAppraisalSettingsAppService_Tests()
     {
         _appService = CreateService(() => new ManageAppraisalSettingsAppService(
-            FakeRepository.For<ManageAppraisalSettings>(Context)));
+            FakeRepository.For<ManageAppraisalSettings>(Context),
+            _settingsAccessor));
+    }
+
+    /// <summary>Legacy <c>SysService.GetAppraisalSettings</c>: the first read creates the tenant's record.</summary>
+    [Fact]
+    public async Task Should_Create_The_Record_On_First_List()
+    {
+        _settingsAccessor.GetAppraisalSettingsAsync().Returns(_ =>
+        {
+            var created = new ManageAppraisalSettings
+            {
+                TenantId = AbpSession.TenantId ?? 1,
+                AppraisalCycle = AppraisalCycle.Annually,
+                SetPeerMinLimit = 2,
+                SetPeerMaxLimit = 4
+            };
+            Context.Add(created);
+            Context.SaveChanges();
+            return Task.FromResult(created);
+        });
+
+        var list = await _appService.GetAppraisalSettingsList(new PagedAndSortedResultRequestDto());
+
+        list.TotalCount.ShouldBe(1);
+        list.Items[0].AppraisalCycle.ShouldBe(AppraisalCycle.Annually);
+        list.Items[0].SetPeerMaxLimit.ShouldBe(4);
+    }
+
+    /// <summary>Legacy switched New off for every settings screen: a tenant has one record.</summary>
+    [Fact]
+    public async Task Should_Not_Allow_A_Second_AppraisalSettings_Record()
+    {
+        await _appService.CreateOrEditAppraisalSettings(new AppraisalSettingsEditDto { Id = 0 });
+
+        await Should.ThrowAsync<UserFriendlyException>(() =>
+            _appService.CreateOrEditAppraisalSettings(new AppraisalSettingsEditDto { Id = 0 }));
+
+        var list = await _appService.GetAppraisalSettingsList(new PagedAndSortedResultRequestDto());
+        list.TotalCount.ShouldBe(1);
     }
 
     [Fact]

@@ -206,7 +206,8 @@ public class MyAppraisalAppService_Tests : AppraisalReviewTestBase
         var line = LineOf(peer);
         line.RatingId.ShouldBe(rating.Id);
         line.Comments.ShouldBe("Good work");
-        Context.PAEmployeeReviewers.AsNoTracking().Single(r => r.Id == peer.Id).AverageScore.ShouldBe(4);
+        // Legacy scores the KPI-weighted rating: the scenario's one KPI weighs 50, so a 4 scores 50 * 4 / 100.
+        Context.PAEmployeeReviewers.AsNoTracking().Single(r => r.Id == peer.Id).AverageScore.ShouldBe(2);
         Context.PAEmployeeReviewers.AsNoTracking().Single(r => r.Id == peer.Id).ReviewSubmitted.ShouldBeFalse();
     }
 
