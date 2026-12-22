@@ -163,6 +163,12 @@ export class UserNotificationHelper extends AppComponentBase {
     }
 
     show(userNotification: abp.notifications.IUserNotification): void {
+        // Legacy ManageNotificationSettings.DisableNotificationWindow (NotificationsModule.ShowNotificationsWindow):
+        // when on, nothing pops up by itself; the bell still counts and lists the notification.
+        if (this.appSession.tenant?.disableNotificationWindow) {
+            return;
+        }
+
         let url = this.getUrl(userNotification);
         //Application notification
         abp.notifications.showUiNotifyForUserNotification(userNotification, {

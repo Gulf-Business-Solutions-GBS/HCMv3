@@ -1,5 +1,6 @@
 ﻿using System.Threading.Tasks;
 using HCMv3.Sessions;
+using HCMv3.SystemSettings;
 using HCMv3.Test.Base;
 using Shouldly;
 using Xunit;
@@ -52,5 +53,40 @@ public class SessionAppService_Tests : AppTestBase
 
         output.Application.Version.ShouldBe(AppVersionHelper.Version);
         output.Application.ReleaseDate.ShouldBe(AppVersionHelper.ReleaseDate);
+    }
+
+    /// <summary>
+    /// Legacy <c>Module.cs</c> read <c>ManageNotificationSettings.DisableNotificationWindow</c> at logon to
+    /// decide whether notifications pop up by themselves; the client gets it with the session.
+    /// </summary>
+    [Fact]
+    public async Task Should_Send_DisableNotificationWindow_With_The_Tenant()
+    {
+        //Arrange
+        var tenantId = AbpSession.TenantId.Value;
+        UsingDbContext(context =>
+        {
+            context.ManageNotificationSettingses.Add(new ManageNotificationSettings
+            {
+                TenantId = tenantId,
+                DisableNotificationWindow = true
+            });
+        });
+
+        //Act
+        var output = await _sessionAppService.GetCurrentLoginInformations();
+
+        //Assert
+        output.Tenant.DisableNotificationWindow.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task Should_Leave_The_Notification_Window_On_By_Default()
+    {
+        //Act
+        var output = await _sessionAppService.GetCurrentLoginInformations();
+
+        //Assert
+        output.Tenant.DisableNotificationWindow.ShouldBeFalse();
     }
 }

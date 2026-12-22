@@ -152,6 +152,10 @@ public class SessionAppService : HCMv3AppServiceBase, ISessionAppService
         var generalSettings = await _sysSettingsAccessor.GetGeneralSettingsAsync();
         tenantLoginInfo.StartupDashboard = generalSettings?.StartupDashboard?.Trim();
 
+        // Legacy Module.cs set NotificationsModule.ShowNotificationsWindow from this setting at logon.
+        var notificationSettings = await _sysSettingsAccessor.GetNotificationSettingsAsync();
+        tenantLoginInfo.DisableNotificationWindow = notificationSettings?.DisableNotificationWindow ?? false;
+
         if (!tenant.EditionId.HasValue)
         {
             return tenantLoginInfo;

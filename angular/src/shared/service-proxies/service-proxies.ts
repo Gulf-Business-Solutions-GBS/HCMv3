@@ -370944,6 +370944,7 @@ export class TenantLoginInfoDto implements ITenantLoginInfoDto {
     subscriptionDateString!: string | undefined;
     creationTimeString!: string | undefined;
     startupDashboard!: string | undefined;
+    disableNotificationWindow!: boolean;
 
     constructor(data?: ITenantLoginInfoDto) {
         if (data) {
@@ -370982,6 +370983,7 @@ export class TenantLoginInfoDto implements ITenantLoginInfoDto {
             this.subscriptionDateString = _data["subscriptionDateString"];
             this.creationTimeString = _data["creationTimeString"];
             this.startupDashboard = _data["startupDashboard"];
+            this.disableNotificationWindow = _data["disableNotificationWindow"];
         }
     }
 
@@ -371020,6 +371022,7 @@ export class TenantLoginInfoDto implements ITenantLoginInfoDto {
         data["subscriptionDateString"] = this.subscriptionDateString;
         data["creationTimeString"] = this.creationTimeString;
         data["startupDashboard"] = this.startupDashboard;
+        data["disableNotificationWindow"] = this.disableNotificationWindow;
         return data;
     }
 }
@@ -371047,6 +371050,7 @@ export interface ITenantLoginInfoDto {
     subscriptionDateString: string | undefined;
     creationTimeString: string | undefined;
     startupDashboard: string | undefined;
+    disableNotificationWindow: boolean;
 }
 
 export class TenantManagementSettingsEditDto implements ITenantManagementSettingsEditDto {

@@ -7,7 +7,7 @@
     role="dialog"
     aria-hidden="true"
     [config]="{ backdrop: 'static', keyboard: !saving() }">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog">
         <div class="modal-content">
             @if (active()) {
                 <form #recordForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
@@ -24,32 +24,33 @@
                     <div class="modal-body">
                         <fieldset>
                             <legend>{{ 'NotificationSettings' | localize }}</legend>
-                            <div class="row">
-                                <div class="col-md-6 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="NotificationSettings_DisableNotificationWindow"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="DisableNotificationWindow"
-                                            [ngModel]="record().disableNotificationWindow"
-                                            (ngModelChange)="updateField('disableNotificationWindow', $event)" />
-                                        <label class="form-check-label" for="NotificationSettings_DisableNotificationWindow">{{ 'DisableNotificationWindow' | localize }}</label>
-                                    </div>
+                            <!-- One field per row, in the legacy detail view's order; the hints are the legacy tooltips. -->
+                            <div class="mb-5">
+                                <div class="form-check form-switch">
+                                    <input
+                                        id="NotificationSettings_DisableNotificationWindow"
+                                        type="checkbox"
+                                        class="form-check-input"
+                                        name="DisableNotificationWindow"
+                                        [ngModel]="record().disableNotificationWindow"
+                                        (ngModelChange)="updateField('disableNotificationWindow', $event)" />
+                                    <label class="form-check-label" for="NotificationSettings_DisableNotificationWindow">{{ 'DisableNotificationWindow' | localize }}</label>
                                 </div>
-                                <div class="col-md-6 mb-5">
-                                    <label class="form-label" for="NotificationSettings_AdvancePaymentReminderDateType">{{ 'AdvancePaymentReminderDateType' | localize }}</label>
-                                    <select
-                                        id="NotificationSettings_AdvancePaymentReminderDateType"
-                                        class="form-select"
-                                        name="AdvancePaymentReminderDateType"
-                                        [ngModel]="record().advancePaymentReminderDateType"
-                                        (ngModelChange)="updateField('advancePaymentReminderDateType', $event)">
-                                        @for (option of reminderDateTypes; track option.value) {
-                                            <option [ngValue]="option.value">{{ option.name | localize }}</option>
-                                        }
-                                    </select>
-                                </div>
+                                <small class="form-text text-muted">{{ 'DisableNotificationWindowHint' | localize }}</small>
+                            </div>
+                            <div class="mb-5">
+                                <label class="form-label" for="NotificationSettings_AdvancePaymentReminderDateType">{{ 'AdvancePaymentReminderDateType' | localize }}</label>
+                                <select
+                                    id="NotificationSettings_AdvancePaymentReminderDateType"
+                                    class="form-select"
+                                    name="AdvancePaymentReminderDateType"
+                                    [ngModel]="record().advancePaymentReminderDateType"
+                                    (ngModelChange)="updateField('advancePaymentReminderDateType', $event)">
+                                    @for (option of reminderDateTypes; track option.value) {
+                                        <option [ngValue]="option.value">{{ option.name | localize }}</option>
+                                    }
+                                </select>
+                                <small class="form-text text-muted">{{ 'AdvancePaymentReminderDateTypeHint' | localize }}</small>
                             </div>
                         </fieldset>
                     </div>

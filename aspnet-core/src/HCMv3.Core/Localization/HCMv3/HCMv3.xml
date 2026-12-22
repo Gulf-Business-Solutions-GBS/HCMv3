@@ -4302,6 +4302,8 @@
     <text name="AdvancePaymentReminderDateType">Advance Payment Reminder Date Type</text>
     <text name="LeaveStartDate">Leave Start Date</text>
     <text name="LeavePaymentDate">Leave Payment Date</text>
+    <text name="DisableNotificationWindowHint">To disable the notification pop-up window. Notifications are still listed under the bell.</text>
+    <text name="AdvancePaymentReminderDateTypeHint">Advance payment notification to be sent from the leave start date or the leave payment date.</text>
     <text name="EnablePostingGroup">Enable Posting Group</text>
     <text name="EnableBudgetingGroup">Enable Budgeting Group</text>
     <text name="EnablePosition">Enable Position</text>

@@ -55,6 +55,13 @@ public class TenantLoginInfoDto : EntityDto
     /// </summary>
     public string StartupDashboard { get; set; }
 
+    /// <summary>
+    /// Legacy <c>ManageNotificationSettings.DisableNotificationWindow</c>
+    /// (<c>NotificationsModule.ShowNotificationsWindow</c>, set at logon): when on, a new notification does
+    /// not pop up by itself; it is still counted and listed under the bell.
+    /// </summary>
+    public bool DisableNotificationWindow { get; set; }
+
     public TenantLoginInfoDto()
     {
         FeatureValues = new List<NameValueDto>();

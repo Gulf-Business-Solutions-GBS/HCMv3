@@ -4241,6 +4241,8 @@
     <text name="AdvancePaymentReminderDateType">نوع تاريخ التذكير بالدفع المقدم</text>
     <text name="LeaveStartDate">تاريخ بداية الإجازة</text>
     <text name="LeavePaymentDate">تاريخ دفع الإجازة</text>
+    <text name="DisableNotificationWindowHint">لتعطيل النافذة المنبثقة للإشعارات. تبقى الإشعارات مدرجة تحت أيقونة الجرس.</text>
+    <text name="AdvancePaymentReminderDateTypeHint">يُرسل إشعار الدفع المقدم اعتماداً على تاريخ بداية الإجازة أو تاريخ دفع الإجازة.</text>
     <text name="EnablePostingGroup">تفعيل مجموعة القيود المحاسبية</text>
     <text name="EnableBudgetingGroup">تفعيل مجموعة الموازنة</text>
     <text name="EnablePosition">تفعيل الوظائف</text>
