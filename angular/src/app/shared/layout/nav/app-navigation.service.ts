@@ -1666,6 +1666,12 @@ export class AppNavigationService {
                         '/app/admin/time-att-apis'
                     ),
                     new AppMenuItem(
+                        'TimeEventDataSources',
+                        'Pages.TimeManagement.TimeEventDataSources',
+                        'flaticon-list-3',
+                        '/app/admin/time-event-data-sources'
+                    ),
+                    new AppMenuItem(
                         'TimeLogs',
                         'Pages.TimeManagement.TimeLogs',
                         'flaticon-list-3',

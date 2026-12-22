@@ -2585,6 +2585,64 @@ export class AccessUnitsServiceProxy {
         }
         return _observableOf(null as any);
     }
+
+    /**
+     * @return OK
+     */
+    getTimeEventDataSourcesForLookup(): Observable<TimeEventDataSourceLookupDto[]> {
+        let url_ = this.baseUrl + "/api/services/app/AccessUnits/GetTimeEventDataSourcesForLookup";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetTimeEventDataSourcesForLookup(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetTimeEventDataSourcesForLookup(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<TimeEventDataSourceLookupDto[]>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<TimeEventDataSourceLookupDto[]>;
+        }));
+    }
+
+    protected processGetTimeEventDataSourcesForLookup(response: HttpResponseBase): Observable<TimeEventDataSourceLookupDto[]> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (Array.isArray(resultData200)) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200!.push(TimeEventDataSourceLookupDto.fromJS(item));
+            }
+            else {
+                result200 = null as any;
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
 }
 
 @Injectable()
@@ -159331,6 +159389,292 @@ export class TimeEngineServiceProxy {
 }
 
 @Injectable()
+export class TimeEventDataSourcesServiceProxy {
+    private http: HttpClient;
+    private baseUrl: string;
+    protected jsonParseReviver: ((key: string, value: any) => any) | undefined = undefined;
+
+    constructor(@Inject(HttpClient) http: HttpClient, @Optional() @Inject(API_BASE_URL) baseUrl?: string) {
+        this.http = http;
+        this.baseUrl = baseUrl ?? "";
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    getAll(body?: GetAllTimeEventDataSourcesInput | undefined): Observable<PagedResultDtoOfTimeEventDataSourceDto> {
+        let url_ = this.baseUrl + "/api/services/app/TimeEventDataSources/GetAll";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetAll(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetAll(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<PagedResultDtoOfTimeEventDataSourceDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<PagedResultDtoOfTimeEventDataSourceDto>;
+        }));
+    }
+
+    protected processGetAll(response: HttpResponseBase): Observable<PagedResultDtoOfTimeEventDataSourceDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = PagedResultDtoOfTimeEventDataSourceDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param id (optional) 
+     * @return OK
+     */
+    getTimeEventDataSourceForEdit(id?: number | undefined): Observable<GetTimeEventDataSourceForEditOutput> {
+        let url_ = this.baseUrl + "/api/services/app/TimeEventDataSources/GetTimeEventDataSourceForEdit?";
+        if (id === null)
+            throw new globalThis.Error("The parameter 'id' cannot be null.");
+        else if (id !== undefined)
+            url_ += "Id=" + encodeURIComponent("" + id) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetTimeEventDataSourceForEdit(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetTimeEventDataSourceForEdit(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<GetTimeEventDataSourceForEditOutput>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<GetTimeEventDataSourceForEditOutput>;
+        }));
+    }
+
+    protected processGetTimeEventDataSourceForEdit(response: HttpResponseBase): Observable<GetTimeEventDataSourceForEditOutput> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = GetTimeEventDataSourceForEditOutput.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    createOrEdit(body?: CreateOrEditTimeEventDataSourceDto | undefined): Observable<void> {
+        let url_ = this.baseUrl + "/api/services/app/TimeEventDataSources/CreateOrEdit";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processCreateOrEdit(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processCreateOrEdit(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<void>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<void>;
+        }));
+    }
+
+    protected processCreateOrEdit(response: HttpResponseBase): Observable<void> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return _observableOf(null as any);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param id (optional) 
+     * @return OK
+     */
+    delete(id?: number | undefined): Observable<void> {
+        let url_ = this.baseUrl + "/api/services/app/TimeEventDataSources/Delete?";
+        if (id === null)
+            throw new globalThis.Error("The parameter 'id' cannot be null.");
+        else if (id !== undefined)
+            url_ += "Id=" + encodeURIComponent("" + id) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+            })
+        };
+
+        return this.http.request("delete", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processDelete(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processDelete(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<void>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<void>;
+        }));
+    }
+
+    protected processDelete(response: HttpResponseBase): Observable<void> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return _observableOf(null as any);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @return OK
+     */
+    getTimeAttAPIsForLookup(): Observable<TimeAttAPILookupDto[]> {
+        let url_ = this.baseUrl + "/api/services/app/TimeEventDataSources/GetTimeAttAPIsForLookup";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetTimeAttAPIsForLookup(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetTimeAttAPIsForLookup(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<TimeAttAPILookupDto[]>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<TimeAttAPILookupDto[]>;
+        }));
+    }
+
+    protected processGetTimeAttAPIsForLookup(response: HttpResponseBase): Observable<TimeAttAPILookupDto[]> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (Array.isArray(resultData200)) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200!.push(TimeAttAPILookupDto.fromJS(item));
+            }
+            else {
+                result200 = null as any;
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+}
+
+@Injectable()
 export class TimeEventsServiceProxy {
     private http: HttpClient;
     private baseUrl: string;
@@ -179100,6 +179444,8 @@ export class AccessUnitDto implements IAccessUnitDto {
     nameEn!: string | undefined;
     nameAr!: string | undefined;
     ipAddress!: string | undefined;
+    timeEventDataSourceId!: number | undefined;
+    timeEventDataSourceName!: string | undefined;
     locked!: number;
 
     constructor(data?: IAccessUnitDto) {
@@ -179118,6 +179464,8 @@ export class AccessUnitDto implements IAccessUnitDto {
             this.nameEn = _data["nameEn"];
             this.nameAr = _data["nameAr"];
             this.ipAddress = _data["ipAddress"];
+            this.timeEventDataSourceId = _data["timeEventDataSourceId"];
+            this.timeEventDataSourceName = _data["timeEventDataSourceName"];
             this.locked = _data["locked"];
         }
     }
@@ -179136,6 +179484,8 @@ export class AccessUnitDto implements IAccessUnitDto {
         data["nameEn"] = this.nameEn;
         data["nameAr"] = this.nameAr;
         data["ipAddress"] = this.ipAddress;
+        data["timeEventDataSourceId"] = this.timeEventDataSourceId;
+        data["timeEventDataSourceName"] = this.timeEventDataSourceName;
         data["locked"] = this.locked;
         return data;
     }
@@ -179147,6 +179497,8 @@ export interface IAccessUnitDto {
     nameEn: string | undefined;
     nameAr: string | undefined;
     ipAddress: string | undefined;
+    timeEventDataSourceId: number | undefined;
+    timeEventDataSourceName: string | undefined;
     locked: number;
 }
 
@@ -191917,8 +192269,9 @@ export class CreateOrEditAccessUnitDto implements ICreateOrEditAccessUnitDto {
     id!: number | undefined;
     code!: string | undefined;
     nameEn!: string;
-    nameAr!: string;
+    nameAr!: string | undefined;
     ipAddress!: string | undefined;
+    timeEventDataSourceId!: number | undefined;
     locked!: number;
 
     constructor(data?: ICreateOrEditAccessUnitDto) {
@@ -191937,6 +192290,7 @@ export class CreateOrEditAccessUnitDto implements ICreateOrEditAccessUnitDto {
             this.nameEn = _data["nameEn"];
             this.nameAr = _data["nameAr"];
             this.ipAddress = _data["ipAddress"];
+            this.timeEventDataSourceId = _data["timeEventDataSourceId"];
             this.locked = _data["locked"];
         }
     }
@@ -191955,6 +192309,7 @@ export class CreateOrEditAccessUnitDto implements ICreateOrEditAccessUnitDto {
         data["nameEn"] = this.nameEn;
         data["nameAr"] = this.nameAr;
         data["ipAddress"] = this.ipAddress;
+        data["timeEventDataSourceId"] = this.timeEventDataSourceId;
         data["locked"] = this.locked;
         return data;
     }
@@ -191964,8 +192319,9 @@ export interface ICreateOrEditAccessUnitDto {
     id: number | undefined;
     code: string | undefined;
     nameEn: string;
-    nameAr: string;
+    nameAr: string | undefined;
     ipAddress: string | undefined;
+    timeEventDataSourceId: number | undefined;
     locked: number;
 }
 
@@ -213571,6 +213927,66 @@ export interface ICreateOrEditTimeAttAPIDto {
     breakInCode: string | undefined;
     email: string | undefined;
     company: string | undefined;
+}
+
+export class CreateOrEditTimeEventDataSourceDto implements ICreateOrEditTimeEventDataSourceDto {
+    id!: number | undefined;
+    code!: string;
+    nameEn!: string;
+    nameAr!: string | undefined;
+    isActive!: boolean;
+    sourceType!: TimeAttendanceSourceType;
+    timeAttAPIId!: number | undefined;
+
+    constructor(data?: ICreateOrEditTimeEventDataSourceDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.id = _data["id"];
+            this.code = _data["code"];
+            this.nameEn = _data["nameEn"];
+            this.nameAr = _data["nameAr"];
+            this.isActive = _data["isActive"];
+            this.sourceType = _data["sourceType"];
+            this.timeAttAPIId = _data["timeAttAPIId"];
+        }
+    }
+
+    static fromJS(data: any): CreateOrEditTimeEventDataSourceDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new CreateOrEditTimeEventDataSourceDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["code"] = this.code;
+        data["nameEn"] = this.nameEn;
+        data["nameAr"] = this.nameAr;
+        data["isActive"] = this.isActive;
+        data["sourceType"] = this.sourceType;
+        data["timeAttAPIId"] = this.timeAttAPIId;
+        return data;
+    }
+}
+
+export interface ICreateOrEditTimeEventDataSourceDto {
+    id: number | undefined;
+    code: string;
+    nameEn: string;
+    nameAr: string | undefined;
+    isActive: boolean;
+    sourceType: TimeAttendanceSourceType;
+    timeAttAPIId: number | undefined;
 }
 
 export class CreateOrEditTimeEventDto implements ICreateOrEditTimeEventDto {
@@ -260369,6 +260785,54 @@ export interface IGetAllTimeAttAPIsInput {
     sorting: string | undefined;
 }
 
+export class GetAllTimeEventDataSourcesInput implements IGetAllTimeEventDataSourcesInput {
+    maxResultCount!: number;
+    skipCount!: number;
+    sorting!: string | undefined;
+    filter!: string | undefined;
+
+    constructor(data?: IGetAllTimeEventDataSourcesInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.maxResultCount = _data["maxResultCount"];
+            this.skipCount = _data["skipCount"];
+            this.sorting = _data["sorting"];
+            this.filter = _data["filter"];
+        }
+    }
+
+    static fromJS(data: any): GetAllTimeEventDataSourcesInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetAllTimeEventDataSourcesInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["maxResultCount"] = this.maxResultCount;
+        data["skipCount"] = this.skipCount;
+        data["sorting"] = this.sorting;
+        data["filter"] = this.filter;
+        return data;
+    }
+}
+
+export interface IGetAllTimeEventDataSourcesInput {
+    maxResultCount: number;
+    skipCount: number;
+    sorting: string | undefined;
+    filter: string | undefined;
+}
+
 export class GetAllTimeEventsInput implements IGetAllTimeEventsInput {
     maxResultCount!: number;
     skipCount!: number;
@@ -289623,6 +290087,42 @@ export interface IGetTimeEngineRunLogToExcelInput {
     payrollAreaName: string | undefined;
     filter: string | undefined;
     onlyFailed: boolean | undefined;
+}
+
+export class GetTimeEventDataSourceForEditOutput implements IGetTimeEventDataSourceForEditOutput {
+    timeEventDataSource!: CreateOrEditTimeEventDataSourceDto;
+
+    constructor(data?: IGetTimeEventDataSourceForEditOutput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.timeEventDataSource = _data["timeEventDataSource"] ? CreateOrEditTimeEventDataSourceDto.fromJS(_data["timeEventDataSource"]) : undefined as any;
+        }
+    }
+
+    static fromJS(data: any): GetTimeEventDataSourceForEditOutput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetTimeEventDataSourceForEditOutput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["timeEventDataSource"] = this.timeEventDataSource ? this.timeEventDataSource.toJSON() : undefined as any;
+        return data;
+    }
+}
+
+export interface IGetTimeEventDataSourceForEditOutput {
+    timeEventDataSource: CreateOrEditTimeEventDataSourceDto;
 }
 
 export class GetTimeEventForEditOutput implements IGetTimeEventForEditOutput {
@@ -342972,6 +343472,54 @@ export interface IPagedResultDtoOfTimeAttAPIDto {
     totalCount: number;
 }
 
+export class PagedResultDtoOfTimeEventDataSourceDto implements IPagedResultDtoOfTimeEventDataSourceDto {
+    items!: TimeEventDataSourceDto[] | undefined;
+    totalCount!: number;
+
+    constructor(data?: IPagedResultDtoOfTimeEventDataSourceDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            if (Array.isArray(_data["items"])) {
+                this.items = [] as any;
+                for (let item of _data["items"])
+                    this.items!.push(TimeEventDataSourceDto.fromJS(item));
+            }
+            this.totalCount = _data["totalCount"];
+        }
+    }
+
+    static fromJS(data: any): PagedResultDtoOfTimeEventDataSourceDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new PagedResultDtoOfTimeEventDataSourceDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        if (Array.isArray(this.items)) {
+            data["items"] = [];
+            for (let item of this.items)
+                data["items"].push(item ? item.toJSON() : undefined as any);
+        }
+        data["totalCount"] = this.totalCount;
+        return data;
+    }
+}
+
+export interface IPagedResultDtoOfTimeEventDataSourceDto {
+    items: TimeEventDataSourceDto[] | undefined;
+    totalCount: number;
+}
+
 export class PagedResultDtoOfTimeEventDto implements IPagedResultDtoOfTimeEventDto {
     items!: TimeEventDto[] | undefined;
     totalCount!: number;
@@ -372422,6 +372970,51 @@ export interface ITimeAttAPIDto {
     company: string | undefined;
 }
 
+export class TimeAttAPILookupDto implements ITimeAttAPILookupDto {
+    id!: number;
+    tokenUrl!: string | undefined;
+
+    constructor(data?: ITimeAttAPILookupDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.id = _data["id"];
+            this.tokenUrl = _data["tokenUrl"];
+        }
+    }
+
+    static fromJS(data: any): TimeAttAPILookupDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new TimeAttAPILookupDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["tokenUrl"] = this.tokenUrl;
+        return data;
+    }
+}
+
+export interface ITimeAttAPILookupDto {
+    id: number;
+    tokenUrl: string | undefined;
+}
+
+export enum TimeAttendanceSourceType {
+    Database = 0,
+    BioTimeAPI = 1,
+}
+
 export class TimeEngineRunCandidatesOutput implements ITimeEngineRunCandidatesOutput {
     items!: PayrollRunCandidateDto[] | undefined;
     totalCount!: number;
@@ -372548,6 +373141,118 @@ export interface ITimeEngineRunDayDto {
     succeeded: boolean;
     message: string | undefined;
     runTimeStamp: DateTime;
+}
+
+export class TimeEventDataSourceDto implements ITimeEventDataSourceDto {
+    id!: number;
+    code!: string | undefined;
+    nameEn!: string | undefined;
+    nameAr!: string | undefined;
+    isActive!: boolean;
+    sourceType!: TimeAttendanceSourceType;
+    timeAttAPIId!: number | undefined;
+    timeAttAPITokenUrl!: string | undefined;
+
+    constructor(data?: ITimeEventDataSourceDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.id = _data["id"];
+            this.code = _data["code"];
+            this.nameEn = _data["nameEn"];
+            this.nameAr = _data["nameAr"];
+            this.isActive = _data["isActive"];
+            this.sourceType = _data["sourceType"];
+            this.timeAttAPIId = _data["timeAttAPIId"];
+            this.timeAttAPITokenUrl = _data["timeAttAPITokenUrl"];
+        }
+    }
+
+    static fromJS(data: any): TimeEventDataSourceDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new TimeEventDataSourceDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["code"] = this.code;
+        data["nameEn"] = this.nameEn;
+        data["nameAr"] = this.nameAr;
+        data["isActive"] = this.isActive;
+        data["sourceType"] = this.sourceType;
+        data["timeAttAPIId"] = this.timeAttAPIId;
+        data["timeAttAPITokenUrl"] = this.timeAttAPITokenUrl;
+        return data;
+    }
+}
+
+export interface ITimeEventDataSourceDto {
+    id: number;
+    code: string | undefined;
+    nameEn: string | undefined;
+    nameAr: string | undefined;
+    isActive: boolean;
+    sourceType: TimeAttendanceSourceType;
+    timeAttAPIId: number | undefined;
+    timeAttAPITokenUrl: string | undefined;
+}
+
+export class TimeEventDataSourceLookupDto implements ITimeEventDataSourceLookupDto {
+    id!: number;
+    code!: string | undefined;
+    nameEn!: string | undefined;
+    nameAr!: string | undefined;
+
+    constructor(data?: ITimeEventDataSourceLookupDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.id = _data["id"];
+            this.code = _data["code"];
+            this.nameEn = _data["nameEn"];
+            this.nameAr = _data["nameAr"];
+        }
+    }
+
+    static fromJS(data: any): TimeEventDataSourceLookupDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new TimeEventDataSourceLookupDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["code"] = this.code;
+        data["nameEn"] = this.nameEn;
+        data["nameAr"] = this.nameAr;
+        return data;
+    }
+}
+
+export interface ITimeEventDataSourceLookupDto {
+    id: number;
+    code: string | undefined;
+    nameEn: string | undefined;
+    nameAr: string | undefined;
 }
 
 export class TimeEventDto implements ITimeEventDto {

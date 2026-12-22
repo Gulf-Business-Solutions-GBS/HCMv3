@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Abp.Domain.Entities;
 using Abp.Domain.Entities.Auditing;
+using HCMv3.TimeManagement;
 
 namespace HCMv3.GeneralMasterInfo;
 
@@ -10,7 +11,7 @@ namespace HCMv3.GeneralMasterInfo;
 /// Legacy XAF/XPO mapping notes:
 ///  - <c>SysCreator/SysCreatedOn/SysModifier/SysModifiedOn</c>  -> handled by <see cref="FullAuditedEntity"/>.
 ///  - <c>SysTenant</c>                                          -> handled by <see cref="IMustHaveTenant.TenantId"/>.
-///  - <c>Code</c> auto-numbering + duplicate Code/Name checks   -> moved into the application service (out of the persistence lifecycle).
+///  - <c>Code</c> auto-numbering + duplicate checks             -> moved into the application service (out of the persistence lifecycle).
 /// </summary>
 public class AccessUnit : FullAuditedEntity, IMustHaveTenant
 {
@@ -32,6 +33,14 @@ public class AccessUnit : FullAuditedEntity, IMustHaveTenant
 
     [StringLength(AccessUnitConsts.MaxIPAddressLength)]
     public virtual string IPAddress { get; set; }
+
+    /// <summary>
+    /// The attendance source this device belongs to (legacy <c>TimeEventDataSource</c>). Optional. Part of the
+    /// duplicate rule: the same name and IP address may exist once per source.
+    /// </summary>
+    public virtual int? TimeEventDataSourceId { get; set; }
+
+    public virtual TimeEventDataSource TimeEventDataSource { get; set; }
 
     /// <summary>
     /// Legacy record-lock flag (0 = unlocked). Preserved as-is for parity with the legacy data model.

@@ -2691,6 +2691,23 @@
     <!-- TimeManagement (Wave 4 - raw event/log data + calculated register data) -->
     <text name="TimeEvents">Time Events</text>
     <text name="TimeAttAPIs">Time Attendance APIs</text>
+    <text name="TimeEventDataSources">Time Event Data Sources</text>
+    <text name="TimeEventDataSource">Time Event Data Source</text>
+    <text name="CreatingNewTimeEventDataSource">Creating new time event data source</text>
+    <text name="EditingTimeEventDataSource">Editing time event data source</text>
+    <text name="TimeEventDataSourceDeleteWarningMessage">Are you sure you want to delete the time event data source '{0}'?</text>
+    <text name="SourceType">Source Type</text>
+    <text name="TimeAttendanceSourceType_Database">Database</text>
+    <text name="TimeAttendanceSourceType_BioTimeAPI">BioTime API</text>
+    <text name="TimeEventDataSourceCodeRequired">Source Code is required (maximum 20 characters).</text>
+    <text name="TimeEventDataSourceCodeNoSpaces">Source Code cannot contain leading or trailing spaces.</text>
+    <text name="NameEnAlreadyExists">Name (English) already exists.</text>
+    <text name="NameArAlreadyExists">Name (Arabic) already exists.</text>
+    <text name="InvalidAttendanceSourceType">Invalid attendance source type.</text>
+    <text name="TimeEventDataSourceCodeAlreadyExists">Source Code already exists.</text>
+    <text name="BioTimeRequiresTimeAttAPI">BioTime requires a Time Attendance API.</text>
+    <text name="TimeEventDataSourceInUseByAccessUnits">This data source is used by one or more access units and cannot be deleted.</text>
+    <text name="AccessUnitAlreadyExists">An Access Unit already exists for the same Name (English), IP Address, and Time Event Data Source.</text>
     <text name="TimeLogs">Time Logs</text>
     <text name="TimeRegisters">Time Registers</text>
     <text name="MonthlyTimeRegisters">Monthly Time Registers</text>

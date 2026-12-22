@@ -383,6 +383,7 @@ export const SERVICE_PROXY_PROVIDERS = [
     ApiServiceProxies.EmployeeTimesheetsServiceProxy,
     ApiServiceProxies.TimeEventsServiceProxy,
     ApiServiceProxies.TimeAttAPIsServiceProxy,
+    ApiServiceProxies.TimeEventDataSourcesServiceProxy,
     ApiServiceProxies.TimeLogsServiceProxy,
     ApiServiceProxies.TimeEngineServiceProxy,
     ApiServiceProxies.TimeRegistersServiceProxy,

@@ -116,7 +116,7 @@ public class ExecutionLogReportAppService : GridReportAppServiceBase, IExecution
         });
     }
 
-    private static IReadOnlyList<GridReportColumn<ExecutionLogReportRowDto>> GetExportColumns()
+    private IReadOnlyList<GridReportColumn<ExecutionLogReportRowDto>> GetExportColumns()
     {
         return new List<GridReportColumn<ExecutionLogReportRowDto>>
         {
@@ -127,7 +127,8 @@ public class ExecutionLogReportAppService : GridReportAppServiceBase, IExecution
             new("Module", r => r.Module),
             new("ScreenCaption", r => r.ScreenCaption),
             new("Parameters", r => r.Parameters),
-            new("ExecutionStatus", r => r.ExecutionStatus),
+            // The enum name keeps legacy's "INPRECESS" misspelling; the localized text is what users should read.
+            new("ExecutionStatus", r => L(r.ExecutionStatus.ToString())),
             new("TotalRecords", r => r.TotalRecords),
             new("Successfull", r => r.Successfull),
             new("Failed", r => r.Failed)

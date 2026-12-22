@@ -959,6 +959,11 @@ public static class AppPermissions
     public const string Pages_TimeManagement_TimeAttAPIs_Edit = "Pages.TimeManagement.TimeAttAPIs.Edit";
     public const string Pages_TimeManagement_TimeAttAPIs_Delete = "Pages.TimeManagement.TimeAttAPIs.Delete";
 
+    public const string Pages_TimeManagement_TimeEventDataSources = "Pages.TimeManagement.TimeEventDataSources";
+    public const string Pages_TimeManagement_TimeEventDataSources_Create = "Pages.TimeManagement.TimeEventDataSources.Create";
+    public const string Pages_TimeManagement_TimeEventDataSources_Edit = "Pages.TimeManagement.TimeEventDataSources.Edit";
+    public const string Pages_TimeManagement_TimeEventDataSources_Delete = "Pages.TimeManagement.TimeEventDataSources.Delete";
+
     public const string Pages_TimeManagement_TimeLogs = "Pages.TimeManagement.TimeLogs";
     public const string Pages_TimeManagement_TimeLogs_Create = "Pages.TimeManagement.TimeLogs.Create";
     public const string Pages_TimeManagement_TimeLogs_Edit = "Pages.TimeManagement.TimeLogs.Edit";

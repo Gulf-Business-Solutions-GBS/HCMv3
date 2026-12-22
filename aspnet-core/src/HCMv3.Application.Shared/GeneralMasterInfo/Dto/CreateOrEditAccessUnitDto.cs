@@ -20,12 +20,16 @@ public class CreateOrEditAccessUnitDto
     [StringLength(AccessUnitConsts.MaxNameEnLength)]
     public string NameEn { get; set; }
 
-    [Required]
+    /// <summary>
+    /// Optional. Filled from <see cref="NameEn"/> when left blank (legacy <c>NameEn</c> setter parity).
+    /// </summary>
     [StringLength(AccessUnitConsts.MaxNameArLength)]
     public string NameAr { get; set; }
 
     [StringLength(AccessUnitConsts.MaxIPAddressLength)]
     public string IPAddress { get; set; }
+
+    public int? TimeEventDataSourceId { get; set; }
 
     public int Locked { get; set; }
 }

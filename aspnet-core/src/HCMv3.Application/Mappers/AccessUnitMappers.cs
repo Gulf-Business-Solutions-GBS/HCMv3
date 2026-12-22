@@ -8,7 +8,11 @@ namespace HCMv3.Mappers;
 [Mapper]
 public partial class AccessUnitToAccessUnitDtoMapper : MapperBase<AccessUnit, AccessUnitDto>
 {
+    // Filled by the app service from the linked time event data source.
+    [MapperIgnoreTarget(nameof(AccessUnitDto.TimeEventDataSourceName))]
     public override partial AccessUnitDto Map(AccessUnit source);
+
+    [MapperIgnoreTarget(nameof(AccessUnitDto.TimeEventDataSourceName))]
     public override partial void Map(AccessUnit source, AccessUnitDto destination);
 }
 
@@ -28,6 +32,7 @@ public partial class CreateOrEditAccessUnitDtoToAccessUnitMapper : MapperBase<Cr
 {
     [MapperIgnoreTarget(nameof(AccessUnit.Id))]
     [MapperIgnoreTarget(nameof(AccessUnit.TenantId))]
+    [MapperIgnoreTarget(nameof(AccessUnit.TimeEventDataSource))]
     [MapperIgnoreTarget(nameof(AccessUnit.CreatorUserId))]
     [MapperIgnoreTarget(nameof(AccessUnit.CreationTime))]
     [MapperIgnoreTarget(nameof(AccessUnit.LastModifierUserId))]
@@ -39,6 +44,7 @@ public partial class CreateOrEditAccessUnitDtoToAccessUnitMapper : MapperBase<Cr
 
     [MapperIgnoreTarget(nameof(AccessUnit.Id))]
     [MapperIgnoreTarget(nameof(AccessUnit.TenantId))]
+    [MapperIgnoreTarget(nameof(AccessUnit.TimeEventDataSource))]
     [MapperIgnoreTarget(nameof(AccessUnit.CreatorUserId))]
     [MapperIgnoreTarget(nameof(AccessUnit.CreationTime))]
     [MapperIgnoreTarget(nameof(AccessUnit.LastModifierUserId))]

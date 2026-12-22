@@ -337,6 +337,8 @@ public class HCMv3DbContext : AbpZeroDbContext<Tenant, Role, User, HCMv3DbContex
 
     public virtual DbSet<TimeAttAPI> TimeAttAPIs { get; set; }
 
+    public virtual DbSet<TimeEventDataSource> TimeEventDataSources { get; set; }
+
     public virtual DbSet<TimeLog> TimeLogs { get; set; }
 
     public virtual DbSet<TimeRegister> TimeRegisters { get; set; }
@@ -1801,6 +1803,19 @@ public class HCMv3DbContext : AbpZeroDbContext<Tenant, Role, User, HCMv3DbContex
         {
             b.HasIndex(e => new { e.TenantId, e.Code });
             b.HasIndex(e => new { e.TenantId, e.NameEn });
+            b.HasOne(e => e.TimeEventDataSource)
+                .WithMany()
+                .HasForeignKey(e => e.TimeEventDataSourceId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<TimeEventDataSource>(b =>
+        {
+            b.HasIndex(e => new { e.TenantId, e.Code });
+            b.HasOne(e => e.TimeAttAPI)
+                .WithMany()
+                .HasForeignKey(e => e.TimeAttAPIId)
+                .OnDelete(DeleteBehavior.Restrict);
         });
 
         modelBuilder.Entity<CurrencyConvertor>(b =>

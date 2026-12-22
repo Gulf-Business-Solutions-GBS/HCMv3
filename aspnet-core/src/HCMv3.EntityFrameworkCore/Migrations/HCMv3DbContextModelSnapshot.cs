@@ -5236,7 +5236,12 @@ namespace HCMv3.Migrations
                     b.Property<int>("TenantId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("TimeEventDataSourceId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("TimeEventDataSourceId");
 
                     b.HasIndex("TenantId", "Code");
 
@@ -32678,6 +32683,74 @@ namespace HCMv3.Migrations
                     b.ToTable("TimeEvents");
                 });
 
+            modelBuilder.Entity("HCMv3.TimeManagement.TimeEventDataSource", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("DeleterUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("DeletionTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Locked")
+                        .HasColumnType("int");
+
+                    b.Property<string>("NameAr")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("NameEn")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("SourceType")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("TimeAttAPIId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TimeAttAPIId");
+
+                    b.HasIndex("TenantId", "Code");
+
+                    b.ToTable("TimeEventDataSources");
+                });
+
             modelBuilder.Entity("HCMv3.TimeManagement.TimeLog", b =>
                 {
                     b.Property<int>("Id")
@@ -36702,6 +36775,16 @@ namespace HCMv3.Migrations
                     b.Navigation("VehicleModel");
 
                     b.Navigation("VehicleType");
+                });
+
+            modelBuilder.Entity("HCMv3.GeneralMasterInfo.AccessUnit", b =>
+                {
+                    b.HasOne("HCMv3.TimeManagement.TimeEventDataSource", "TimeEventDataSource")
+                        .WithMany()
+                        .HasForeignKey("TimeEventDataSourceId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("TimeEventDataSource");
                 });
 
             modelBuilder.Entity("HCMv3.GeneralMasterInfo.Asset", b =>
@@ -42624,6 +42707,16 @@ namespace HCMv3.Migrations
                     b.Navigation("TransType");
 
                     b.Navigation("WorkLocation");
+                });
+
+            modelBuilder.Entity("HCMv3.TimeManagement.TimeEventDataSource", b =>
+                {
+                    b.HasOne("HCMv3.TimeManagement.TimeAttAPI", "TimeAttAPI")
+                        .WithMany()
+                        .HasForeignKey("TimeAttAPIId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("TimeAttAPI");
                 });
 
             modelBuilder.Entity("HCMv3.TimeManagement.TimeLog", b =>

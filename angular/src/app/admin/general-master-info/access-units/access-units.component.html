@@ -1,5 +1,5 @@
 <div [@routerTransition]>
-    <sub-header [title]="'AccessUnits' | localize" [description]="'GeneralMasterInfo' | localize">
+    <sub-header [title]="'AccessUnits' | localize" [description]="'TimeAndAttendance' | localize">
         <div role="actions">
             @if ('Pages.GeneralMasterInfo.AccessUnits.Create' | permission) {
                 <button (click)="createAccessUnit()" class="btn btn-primary float-end">
@@ -82,6 +82,9 @@
                                         {{ 'IPAddress' | localize }}
                                         <p-sortIcon field="ipAddress" />
                                     </th>
+                                    <th style="min-width: 200px">
+                                        {{ 'TimeEventDataSource' | localize }}
+                                    </th>
                                 </tr>
                             </ng-template>
                             <ng-template #body let-record="$implicit">
@@ -115,6 +118,9 @@
                                     </td>
                                     <td style="min-width: 150px">
                                         {{ record.ipAddress }}
+                                    </td>
+                                    <td style="min-width: 200px">
+                                        <span pTooltip="{{ record.timeEventDataSourceName }}" class="hide-overflown">{{ record.timeEventDataSourceName }}</span>
                                     </td>
                                 </tr>
                             </ng-template>

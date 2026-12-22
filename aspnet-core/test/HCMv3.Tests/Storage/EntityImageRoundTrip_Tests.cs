@@ -57,7 +57,8 @@ public class EntityImageRoundTrip_Tests : AppTestBase
                 BirthDate = new DateTime(1990, 1, 1),
                 JoiningDate = new DateTime(2020, 1, 1),
                 ProbationEndDate = new DateTime(2020, 4, 1),
-                NationalityId = nationality.Id
+                NationalityId = nationality.Id,
+                CivilID = 290010100001
             }).Entity;
         });
 

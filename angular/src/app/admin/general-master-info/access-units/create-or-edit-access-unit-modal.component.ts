@@ -1,6 +1,10 @@
 import { Component, inject, output, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
-import { AccessUnitsServiceProxy, CreateOrEditAccessUnitDto } from '@shared/service-proxies/service-proxies';
+import {
+    AccessUnitsServiceProxy,
+    CreateOrEditAccessUnitDto,
+    TimeEventDataSourceLookupDto,
+} from '@shared/service-proxies/service-proxies';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
 import { AppBsModalDirective } from '../../../../shared/common/appBsModal/app-bs-modal.directive';
@@ -23,9 +27,13 @@ export class CreateOrEditAccessUnitModalComponent extends AppComponentBase {
     readonly active = signal<boolean>(false);
     readonly saving = signal<boolean>(false);
     readonly accessUnit = signal<CreateOrEditAccessUnitDto>(new CreateOrEditAccessUnitDto());
+    readonly timeEventDataSources = signal<TimeEventDataSourceLookupDto[]>([]);
 
     show(accessUnitId?: number): void {
         this.active.set(true);
+        this._accessUnitsService
+            .getTimeEventDataSourcesForLookup()
+            .subscribe((result) => this.timeEventDataSources.set(result));
 
         if (!accessUnitId) {
             this.accessUnit.set(new CreateOrEditAccessUnitDto());
@@ -40,6 +48,14 @@ export class CreateOrEditAccessUnitModalComponent extends AppComponentBase {
 
     onShown(): void {
         document.getElementById('AccessUnit_NameEn')?.focus();
+    }
+
+    /** LHRMS fills Name (Arabic) from Name (English) when it is still empty. */
+    fillNameArFromNameEn(): void {
+        const current = this.accessUnit();
+        if (!current.nameAr && current.nameEn) {
+            this.updateField('nameAr', current.nameEn);
+        }
     }
 
     save(): void {

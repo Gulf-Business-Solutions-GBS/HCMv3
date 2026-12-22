@@ -262,7 +262,7 @@ export class TimeEngineComponent extends AppComponentBase implements OnInit, OnD
     }
 
     statusText(status: ExecutionLogStatus): string {
-        return ExecutionLogStatus[status];
+        return this.l(ExecutionLogStatus[status]);
     }
 
     private startPolling(): void {

@@ -1009,6 +1009,11 @@ public class AppAuthorizationProvider : AuthorizationProvider
         timeAttAPIs.CreateChildPermission(AppPermissions.Pages_TimeManagement_TimeAttAPIs_Edit, L("EditItem"));
         timeAttAPIs.CreateChildPermission(AppPermissions.Pages_TimeManagement_TimeAttAPIs_Delete, L("DeleteItem"));
 
+        var timeEventDataSources = timeManagement.CreateChildPermission(AppPermissions.Pages_TimeManagement_TimeEventDataSources, L("TimeEventDataSources"));
+        timeEventDataSources.CreateChildPermission(AppPermissions.Pages_TimeManagement_TimeEventDataSources_Create, L("CreateNewItem"));
+        timeEventDataSources.CreateChildPermission(AppPermissions.Pages_TimeManagement_TimeEventDataSources_Edit, L("EditItem"));
+        timeEventDataSources.CreateChildPermission(AppPermissions.Pages_TimeManagement_TimeEventDataSources_Delete, L("DeleteItem"));
+
         var timeLogs = timeManagement.CreateChildPermission(AppPermissions.Pages_TimeManagement_TimeLogs, L("TimeLogs"));
         timeLogs.CreateChildPermission(AppPermissions.Pages_TimeManagement_TimeLogs_Create, L("CreateNewItem"));
         timeLogs.CreateChildPermission(AppPermissions.Pages_TimeManagement_TimeLogs_Edit, L("EditItem"));

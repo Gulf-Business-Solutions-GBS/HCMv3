@@ -28,7 +28,12 @@ public class ExecutionLogReportAppService_Tests : AppTestBase
 
     private int TenantId => AbpSession.TenantId ?? 1;
 
-    private void CreateLog(string userName, DateTime actionDateTime, string screenCaption, int totalRecords = 5)
+    private void CreateLog(
+        string userName,
+        DateTime actionDateTime,
+        string screenCaption,
+        int totalRecords = 5,
+        ExecutionLogStatus status = ExecutionLogStatus.SUCCESS)
     {
         UsingDbContext(context =>
         {
@@ -42,7 +47,7 @@ public class ExecutionLogReportAppService_Tests : AppTestBase
                 ScreenName = "uscTest",
                 ScreenCaption = screenCaption,
                 Parameters = "From Date : 01/01/2024",
-                ExecutionStatus = ExecutionLogStatus.SUCCESS,
+                ExecutionStatus = status,
                 TotalRecords = totalRecords,
                 Successfull = totalRecords,
                 Failed = 0
@@ -107,5 +112,29 @@ public class ExecutionLogReportAppService_Tests : AppTestBase
         {
             header.ShouldNotStartWith("[");
         }
+    }
+
+    [Theory]
+    [InlineData(ExecutionLogStatus.INPRECESS, "In Process")]
+    [InlineData(ExecutionLogStatus.SUCCESS, "Success")]
+    [InlineData(ExecutionLogStatus.FAILED, "Failed")]
+    [InlineData(ExecutionLogStatus.PARTIAL, "Partial")]
+    [InlineData(ExecutionLogStatus.ABORTED, "Aborted")]
+    public async Task Should_Export_The_Status_As_Readable_Text(ExecutionLogStatus status, string expected)
+    {
+        CreateLog("EL-STATUS", new DateTime(2024, 6, 1), "Status Test", status: status);
+
+        var file = await _appService.GetExecutionLogReportToExcel(new GetExecutionLogReportInput
+        {
+            FromDate = new DateTime(2024, 1, 1),
+            ToDate = new DateTime(2024, 12, 31),
+            LogUserName = "EL-STATUS",
+            MaxResultCount = 100
+        });
+
+        using var stream = new MemoryStream(_tempFileCacheManager.GetFile(file.FileToken));
+        var row = stream.Query(useHeaderRow: true).Cast<IDictionary<string, object>>().ShouldHaveSingleItem();
+
+        row.Values.ShouldContain(expected);
     }
 }

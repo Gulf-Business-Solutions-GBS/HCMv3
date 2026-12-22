@@ -12,7 +12,11 @@ import { SubHeaderComponent } from '@app/shared/common/sub-header/sub-header.com
 import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { FileDownloadService } from '@shared/utils/file-download.service';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
-import { ExecutionLogReportServiceProxy, GetExecutionLogReportInput } from '@shared/service-proxies/service-proxies';
+import {
+    ExecutionLogReportServiceProxy,
+    ExecutionLogStatus,
+    GetExecutionLogReportInput,
+} from '@shared/service-proxies/service-proxies';
 import { GridReportFilterComponent } from '../shared/grid-report-filter.component';
 
 /**
@@ -94,6 +98,10 @@ export class ExecutionLogReportComponent extends AppComponentBase {
             .subscribe((result) => {
                 this._fileDownloadService.downloadTempFile(result);
             });
+    }
+
+    statusText(status: ExecutionLogStatus): string {
+        return this.l(ExecutionLogStatus[status]);
     }
 
     private buildInput(sorting: string, maxResultCount: number, skipCount: number): GetExecutionLogReportInput {

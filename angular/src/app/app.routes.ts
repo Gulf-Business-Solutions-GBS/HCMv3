@@ -1006,6 +1006,14 @@ export const appRoutes: Routes = [
                         data: { permission: 'Pages.TimeManagement.TimeAttAPIs' },
                     },
                     {
+                        path: 'time-event-data-sources',
+                        loadComponent: () =>
+                            import(
+                                './admin/time-management/time-event-data-sources/time-event-data-sources.component'
+                            ).then((m) => m.TimeEventDataSourcesComponent),
+                        data: { permission: 'Pages.TimeManagement.TimeEventDataSources' },
+                    },
+                    {
                         path: 'time-logs',
                         loadComponent: () =>
                             import('./admin/time-management/time-logs/time-logs.component').then(

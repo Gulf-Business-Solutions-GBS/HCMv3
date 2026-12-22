@@ -15,5 +15,10 @@ public class AccessUnitDto : EntityDto<int>
 
     public string IPAddress { get; set; }
 
+    public int? TimeEventDataSourceId { get; set; }
+
+    /// <summary>English name of the linked time event data source, for the list.</summary>
+    public string TimeEventDataSourceName { get; set; }
+
     public int Locked { get; set; }
 }

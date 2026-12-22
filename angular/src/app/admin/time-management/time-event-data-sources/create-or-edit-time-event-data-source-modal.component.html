@@ -1,0 +1,139 @@
+<div
+    appBsModal
+    #createOrEditModal="bs-modal"
+    (onShown)="onShown()"
+    class="modal fade"
+    tabindex="-1"
+    role="dialog"
+    aria-labelledby="createOrEditModal"
+    aria-hidden="true"
+    [config]="{ backdrop: 'static', keyboard: !saving() }">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            @if (active()) {
+                <form #timeEventDataSourceForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                    <div class="modal-header">
+                        <h4 class="modal-title">
+                            @if (timeEventDataSource().id) {
+                                <span>{{ 'EditingTimeEventDataSource' | localize }}</span>
+                            } @else {
+                                <span>{{ 'CreatingNewTimeEventDataSource' | localize }}</span>
+                            }
+                        </h4>
+                        <button
+                            type="button"
+                            class="btn-close"
+                            (click)="close()"
+                            [attr.aria-label]="l('Close')"
+                            [disabled]="saving()"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-5">
+                                <label class="form-label required" for="TimeEventDataSource_Code">{{ 'Code' | localize }}</label>
+                                <input
+                                    id="TimeEventDataSource_Code"
+                                    #codeInput="ngModel"
+                                    class="form-control"
+                                    type="text"
+                                    name="Code"
+                                    [ngModel]="timeEventDataSource().code"
+                                    (ngModelChange)="updateField('code', $event)"
+                                    required
+                                    maxlength="20" />
+                                <validation-messages [formCtrl]="codeInput" />
+                            </div>
+                            <div class="col-md-6 mb-5 d-flex align-items-end">
+                                <div class="form-check mb-3">
+                                    <input
+                                        id="TimeEventDataSource_IsActive"
+                                        class="form-check-input"
+                                        type="checkbox"
+                                        name="IsActive"
+                                        [ngModel]="timeEventDataSource().isActive"
+                                        (ngModelChange)="updateField('isActive', $event)" />
+                                    <label class="form-check-label" for="TimeEventDataSource_IsActive">{{ 'IsActive' | localize }}</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-5">
+                            <label class="form-label required" for="TimeEventDataSource_NameEn">{{ 'NameEn' | localize }}</label>
+                            <input
+                                id="TimeEventDataSource_NameEn"
+                                #nameEnInput="ngModel"
+                                class="form-control"
+                                type="text"
+                                name="NameEn"
+                                [ngModel]="timeEventDataSource().nameEn"
+                                (ngModelChange)="updateField('nameEn', $event)"
+                                required
+                                maxlength="200" />
+                            <validation-messages [formCtrl]="nameEnInput" />
+                        </div>
+
+                        <div class="mb-5">
+                            <label class="form-label" for="TimeEventDataSource_NameAr">{{ 'NameAr' | localize }}</label>
+                            <input
+                                id="TimeEventDataSource_NameAr"
+                                class="form-control"
+                                type="text"
+                                name="NameAr"
+                                dir="rtl"
+                                [ngModel]="timeEventDataSource().nameAr"
+                                (ngModelChange)="updateField('nameAr', $event)"
+                                maxlength="200" />
+                        </div>
+
+                        <div class="mb-5">
+                            <label class="form-label" for="TimeEventDataSource_SourceType">{{ 'SourceType' | localize }}</label>
+                            <select
+                                id="TimeEventDataSource_SourceType"
+                                class="form-select"
+                                name="SourceType"
+                                [ngModel]="timeEventDataSource().sourceType"
+                                (ngModelChange)="updateField('sourceType', $event)">
+                                @for (sourceType of sourceTypes; track sourceType.value) {
+                                    <option [ngValue]="sourceType.value">{{ sourceType.name | localize }}</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-5">
+                            <label class="form-label" for="TimeEventDataSource_TimeAttAPIId">{{ 'TimeAttAPI' | localize }}</label>
+                            <select
+                                id="TimeEventDataSource_TimeAttAPIId"
+                                class="form-select"
+                                name="TimeAttAPIId"
+                                [ngModel]="timeEventDataSource().timeAttAPIId"
+                                (ngModelChange)="updateField('timeAttAPIId', $event)">
+                                <option [ngValue]="undefined"></option>
+                                @for (timeAttAPI of timeAttAPIs(); track timeAttAPI.id) {
+                                    <option [ngValue]="timeAttAPI.id">{{ timeAttAPI.tokenUrl }}</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button
+                            [disabled]="saving()"
+                            type="button"
+                            class="btn btn-light-primary fw-bold"
+                            (click)="close()">
+                            {{ 'Cancel' | localize }}
+                        </button>
+                        <button
+                            type="submit"
+                            class="btn btn-primary fw-bold"
+                            [disabled]="!timeEventDataSourceForm.form.valid"
+                            [buttonBusy]="saving()"
+                            [busyText]="l('SavingWithThreeDot')">
+                            <i class="fa fa-save"></i>
+                            <span>{{ 'Save' | localize }}</span>
+                        </button>
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+</div>

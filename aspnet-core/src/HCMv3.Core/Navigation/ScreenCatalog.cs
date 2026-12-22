@@ -615,6 +615,7 @@ public static class ScreenCatalog
         new("app.admin.simulation-time-register-details", "STM019", "TimeManagement", "SimulationTimeRegisterDetails", "/app/admin/simulation-time-register-details", "Pages.TimeManagement.SimulationTimeRegisterDetails"),
         new("app.admin.simulation-time-registers", "STM020", "TimeManagement", "SimulationTimeRegisters", "/app/admin/simulation-time-registers", "Pages.TimeManagement.SimulationTimeRegisters"),
         new("app.admin.time-att-apis", "STM021", "TimeManagement", "TimeAttAPIs", "/app/admin/time-att-apis", "Pages.TimeManagement.TimeAttAPIs"),
+        new("app.admin.time-event-data-sources", "STM035", "TimeManagement", "TimeEventDataSources", "/app/admin/time-event-data-sources", "Pages.TimeManagement.TimeEventDataSources"),
         new("app.admin.time-engine", "STM022", "TimeManagement", "TimeEngine", "/app/admin/time-engine", "Pages.TimeManagement.TimeEngine"),
         new("app.admin.time-events", "STM023", "TimeManagement", "TimeEvents", "/app/admin/time-events", "Pages.TimeManagement.TimeEvents"),
         new("app.admin.time-logs", "STM024", "TimeManagement", "TimeLogs", "/app/admin/time-logs", "Pages.TimeManagement.TimeLogs"),

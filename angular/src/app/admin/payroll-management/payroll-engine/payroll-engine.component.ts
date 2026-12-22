@@ -689,7 +689,7 @@ export class PayrollEngineComponent extends AppComponentBase implements OnInit, 
     }
 
     executionStatusText(status: ExecutionLogStatus): string {
-        return ExecutionLogStatus[status];
+        return this.l(ExecutionLogStatus[status]);
     }
 
     private startPolling(): void {

@@ -285,10 +285,12 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
             {
                 name: 'Settings',
                 screens: [
+                    '/app/admin/access-units',
                     '/app/admin/break-shifts',
                     '/app/admin/duties',
                     '/app/admin/duty-periods',
                     '/app/admin/holiday-calendars',
+                    '/app/admin/time-event-data-sources',
                     '/app/admin/time-policies',
                     '/app/admin/time-transfer-types',
                     '/app/admin/time-types',
@@ -754,7 +756,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                     '/app/admin/sys-objects',
                     '/app/admin/manage-security-settings',
                     '/app/admin/sys-user-org-unit-datas',
-                    '/app/admin/access-units',
                     '/app/admin/screen-codes',
                 ],
             },
