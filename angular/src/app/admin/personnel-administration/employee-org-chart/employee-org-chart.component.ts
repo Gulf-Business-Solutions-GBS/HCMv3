@@ -91,18 +91,25 @@ export class EmployeeOrgChartComponent extends AppComponentBase implements OnIni
 
     readonly managerCard = computed<OrgChartCard | null>(() => {
         const manager = this.node()?.manager;
-        return manager ? this.toCard(manager, true) : null;
+        return manager ? this.toCard(manager, this.canBrowse()) : null;
     });
 
     readonly directReportCards = computed<OrgChartCard[]>(() =>
-        (this.node()?.directReports ?? []).map((report) => this.toCard(report, true))
+        (this.node()?.directReports ?? []).map((report) => this.toCard(report, this.canBrowse()))
     );
 
     readonly zoomPercent = computed(() => this.viewport()?.zoomPercent() ?? 100);
     readonly isFullscreen = computed(() => this.viewport()?.isFullscreen() ?? false);
 
+    /**
+     * False only when Organization settings has "Enable Org Chart 3 Levels" on and the user is not an
+     * administrator: the chart then stays on their own manager / self / direct reports, with no search,
+     * no arrows and no re-centring on a clicked card. The server decides; this only hides the controls.
+     */
+    readonly canBrowse = computed(() => this.node()?.canBrowse ?? true);
+
     /** The up arrow is only meaningful when somebody sits above the person in focus. */
-    readonly canGoUp = computed(() => !!this.node()?.manager);
+    readonly canGoUp = computed(() => this.canBrowse() && !!this.node()?.manager);
 
     /**
      * Where the down arrow leads: the direct report with the most people beneath them.
@@ -113,7 +120,7 @@ export class EmployeeOrgChartComponent extends AppComponentBase implements OnIni
      */
     readonly descendTarget = computed<EmployeeOrgChartNodeDto | null>(() => {
         const reports = this.node()?.directReports ?? [];
-        if (!reports.length) {
+        if (!reports.length || !this.canBrowse()) {
             return null;
         }
 
@@ -174,6 +181,10 @@ export class EmployeeOrgChartComponent extends AppComponentBase implements OnIni
     }
 
     onCardClick(card: OrgChartCard): void {
+        if (!this.canBrowse()) {
+            return;
+        }
+
         this.loadNode(card.id);
     }
 

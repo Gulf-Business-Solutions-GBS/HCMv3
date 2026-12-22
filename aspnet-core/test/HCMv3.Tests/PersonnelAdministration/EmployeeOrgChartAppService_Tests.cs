@@ -1,10 +1,15 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Abp.Authorization.Users;
+using HCMv3.Authorization;
+using HCMv3.Authorization.Users;
 using HCMv3.GeneralMasterInfo;
 using HCMv3.OrganizationManagement;
 using HCMv3.PersonnelAdministration;
 using HCMv3.PersonnelAdministration.Dto;
+using HCMv3.SystemSettings;
 using Shouldly;
 using Xunit;
 
@@ -332,6 +337,147 @@ public class EmployeeOrgChartAppService_Tests : AppTestBase
         });
 
         results.Count.ShouldBeLessThanOrEqualTo(SearchEmployeeOrgChartNodesInput.MaxAllowedResultCount);
+    }
+
+    /// <summary>Switch off (the default): anyone may search and move around, as before.</summary>
+    [Fact]
+    public async Task Should_Allow_Browsing_When_Three_Levels_Is_Off()
+    {
+        CreateReportingTree();
+
+        var result = await _employeeOrgChartAppService.GetNode(new GetEmployeeOrgChartNodeInput());
+
+        result.CanBrowse.ShouldBeTrue();
+    }
+
+    /// <summary>
+    /// Legacy <c>OrgChartIFrame</c> with <c>EnableOrgChart3Levels</c> on: the chart is the signed-in
+    /// employee's own manager / self / subordinates.
+    /// </summary>
+    [Fact]
+    public async Task Should_Open_On_The_Signed_In_Employee_When_Three_Levels_Is_On()
+    {
+        var tree = CreateReportingTree();
+        EnableThreeLevels();
+        LoginAsEmployee(tree.WarehouseManagerId, "eoc.wm");
+
+        var result = await _employeeOrgChartAppService.GetNode(new GetEmployeeOrgChartNodeInput());
+
+        result.Focus.Id.ShouldBe(tree.WarehouseManagerId);
+        result.Manager.Id.ShouldBe(tree.SupplyManagerId);
+        result.DirectReports.Select(x => x.Id).ShouldBe(new[] { tree.WarehouseOfficerId });
+        result.CanBrowse.ShouldBeFalse();
+    }
+
+    /// <summary>Legacy gave the "select employee" box to administrators only.</summary>
+    [Fact]
+    public async Task Should_Keep_A_Non_Administrator_On_Their_Own_Chart_When_Three_Levels_Is_On()
+    {
+        var tree = CreateReportingTree();
+        EnableThreeLevels();
+        LoginAsEmployee(tree.WarehouseManagerId, "eoc.wm");
+
+        var result = await _employeeOrgChartAppService.GetNode(new GetEmployeeOrgChartNodeInput
+        {
+            EmployeeId = tree.GeneralManagerId
+        });
+        var search = await _employeeOrgChartAppService.SearchNodes(new SearchEmployeeOrgChartNodesInput
+        {
+            Filter = "Ahmed"
+        });
+
+        result.Focus.Id.ShouldBe(tree.WarehouseManagerId);
+        search.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task Should_Let_An_Administrator_Pick_Another_Employee_When_Three_Levels_Is_On()
+    {
+        var tree = CreateReportingTree();
+        EnableThreeLevels();
+
+        var result = await _employeeOrgChartAppService.GetNode(new GetEmployeeOrgChartNodeInput
+        {
+            EmployeeId = tree.WarehouseOfficerId
+        });
+        var search = await _employeeOrgChartAppService.SearchNodes(new SearchEmployeeOrgChartNodesInput
+        {
+            Filter = "Ahmed"
+        });
+
+        result.CanBrowse.ShouldBeTrue();
+        result.Focus.Id.ShouldBe(tree.WarehouseOfficerId);
+        search.ShouldNotBeEmpty();
+    }
+
+    [Fact]
+    public async Task Should_Open_An_Administrator_On_Their_Own_Employee_When_Three_Levels_Is_On()
+    {
+        var tree = CreateReportingTree();
+        EnableThreeLevels();
+        UsingDbContext(context =>
+        {
+            context.Set<Employee>().Single(e => e.Id == tree.SupplyManagerId).UserId = AbpSession.UserId;
+        });
+
+        var result = await _employeeOrgChartAppService.GetNode(new GetEmployeeOrgChartNodeInput());
+
+        result.Focus.Id.ShouldBe(tree.SupplyManagerId);
+        result.CanBrowse.ShouldBeTrue();
+    }
+
+    private void EnableThreeLevels()
+    {
+        UsingDbContext(context =>
+        {
+            var settings = context.Set<ManageOrgSettings>().FirstOrDefault();
+            if (settings == null)
+            {
+                settings = context.Set<ManageOrgSettings>().Add(new ManageOrgSettings
+                {
+                    TenantId = AbpSession.TenantId ?? 1
+                }).Entity;
+            }
+
+            settings.EnableOrgChart3Levels = true;
+        });
+    }
+
+    /// <summary>A plain user (no admin role) who may open the chart, linked to the given employee.</summary>
+    private void LoginAsEmployee(int employeeId, string userName)
+    {
+        User user = null;
+        UsingDbContext(context =>
+        {
+            user = new User
+            {
+                TenantId = AbpSession.TenantId,
+                UserName = userName,
+                Name = userName,
+                Surname = userName,
+                EmailAddress = userName + "@example.com",
+                IsEmailConfirmed = true,
+                Password = "AM4OLBpptxBYmM79lGOX9egzZk3vIQU3d/gFCJzaBjAPXzYIK3tQ2N7X4fcrHtElTw==",
+                Permissions = new List<UserPermissionSetting>
+                {
+                    new UserPermissionSetting
+                    {
+                        Name = AppPermissions.Pages_PersonnelAdministration_EmployeeOrgChart,
+                        IsGranted = true,
+                        TenantId = AbpSession.TenantId
+                    }
+                }
+            };
+            user.SetNormalizedNames();
+            context.Users.Add(user);
+        });
+
+        UsingDbContext(context =>
+        {
+            context.Set<Employee>().Single(e => e.Id == employeeId).UserId = user.Id;
+        });
+
+        AbpSession.UserId = user.Id;
     }
 
     /// <summary>

@@ -4247,6 +4247,10 @@
     <text name="EnableBudgetingGroup">تفعيل مجموعة الموازنة</text>
     <text name="EnablePosition">تفعيل الوظائف</text>
     <text name="EnableOrgChart3Levels">تفعيل ثلاثة مستويات للهيكل التنظيمي</text>
+    <text name="EnablePostingGroupHint">إظهار مجموعة القيود المحاسبية في التعيين التنظيمي للموظف.</text>
+    <text name="EnableBudgetingGroupHint">إظهار مجموعة الموازنة في التعيين التنظيمي للموظف.</text>
+    <text name="EnablePositionHint">إظهار الوظيفة في التعيين التنظيمي للموظف وجعلها إلزامية.</text>
+    <text name="EnableOrgChart3LevelsHint">عرض الهيكل التنظيمي للموظف الحالي مع مديره المباشر ومرؤوسيه المباشرين. يمكن للمسؤولين فقط البحث عن موظفين آخرين.</text>
     <text name="DefaultWorkingHours">ساعات العمل الافتراضية</text>
     <text name="PayslipSignature">توقيع قسيمة الراتب</text>
     <text name="LeaveAdvPaymentdateBefore15">تاريخ دفع الإجازة المقدم قبل 15</text>

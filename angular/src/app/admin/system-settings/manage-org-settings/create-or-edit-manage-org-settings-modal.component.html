@@ -7,7 +7,7 @@
     role="dialog"
     aria-hidden="true"
     [config]="{ backdrop: 'static', keyboard: !saving() }">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog">
         <div class="modal-content">
             @if (active()) {
                 <form #recordForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
@@ -24,57 +24,58 @@
                     <div class="modal-body">
                         <fieldset>
                             <legend>{{ 'OrgSettings' | localize }}</legend>
-                            <div class="row">
-                                <div class="col-md-6 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="OrgSettings_EnablePostingGroup"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="EnablePostingGroup"
-                                            [ngModel]="record().enablePostingGroup"
-                                            (ngModelChange)="updateField('enablePostingGroup', $event)" />
-                                        <label class="form-check-label" for="OrgSettings_EnablePostingGroup">{{ 'EnablePostingGroup' | localize }}</label>
-                                    </div>
+                            <!-- One field per row, in the legacy detail view's order; the hint is the legacy tooltip. -->
+                            <div class="mb-5">
+                                <div class="form-check form-switch">
+                                    <input
+                                        id="OrgSettings_EnablePostingGroup"
+                                        type="checkbox"
+                                        class="form-check-input"
+                                        name="EnablePostingGroup"
+                                        [ngModel]="record().enablePostingGroup"
+                                        (ngModelChange)="updateField('enablePostingGroup', $event)" />
+                                    <label class="form-check-label" for="OrgSettings_EnablePostingGroup">{{ 'EnablePostingGroup' | localize }}</label>
                                 </div>
-                                <div class="col-md-6 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="OrgSettings_EnableBudgetingGroup"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="EnableBudgetingGroup"
-                                            [ngModel]="record().enableBudgetingGroup"
-                                            (ngModelChange)="updateField('enableBudgetingGroup', $event)" />
-                                        <label class="form-check-label" for="OrgSettings_EnableBudgetingGroup">{{ 'EnableBudgetingGroup' | localize }}</label>
-                                    </div>
-                                </div>
+                                <small class="form-text text-muted">{{ 'EnablePostingGroupHint' | localize }}</small>
                             </div>
-                            <div class="row">
-                                <div class="col-md-6 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="OrgSettings_EnablePosition"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="EnablePosition"
-                                            [ngModel]="record().enablePosition"
-                                            (ngModelChange)="updateField('enablePosition', $event)" />
-                                        <label class="form-check-label" for="OrgSettings_EnablePosition">{{ 'EnablePosition' | localize }}</label>
-                                    </div>
+                            <div class="mb-5">
+                                <div class="form-check form-switch">
+                                    <input
+                                        id="OrgSettings_EnableBudgetingGroup"
+                                        type="checkbox"
+                                        class="form-check-input"
+                                        name="EnableBudgetingGroup"
+                                        [ngModel]="record().enableBudgetingGroup"
+                                        (ngModelChange)="updateField('enableBudgetingGroup', $event)" />
+                                    <label class="form-check-label" for="OrgSettings_EnableBudgetingGroup">{{ 'EnableBudgetingGroup' | localize }}</label>
                                 </div>
-                                <div class="col-md-6 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="OrgSettings_EnableOrgChart3Levels"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="EnableOrgChart3Levels"
-                                            [ngModel]="record().enableOrgChart3Levels"
-                                            (ngModelChange)="updateField('enableOrgChart3Levels', $event)" />
-                                        <label class="form-check-label" for="OrgSettings_EnableOrgChart3Levels">{{ 'EnableOrgChart3Levels' | localize }}</label>
-                                    </div>
+                                <small class="form-text text-muted">{{ 'EnableBudgetingGroupHint' | localize }}</small>
+                            </div>
+                            <div class="mb-5">
+                                <div class="form-check form-switch">
+                                    <input
+                                        id="OrgSettings_EnablePosition"
+                                        type="checkbox"
+                                        class="form-check-input"
+                                        name="EnablePosition"
+                                        [ngModel]="record().enablePosition"
+                                        (ngModelChange)="updateField('enablePosition', $event)" />
+                                    <label class="form-check-label" for="OrgSettings_EnablePosition">{{ 'EnablePosition' | localize }}</label>
                                 </div>
+                                <small class="form-text text-muted">{{ 'EnablePositionHint' | localize }}</small>
+                            </div>
+                            <div class="mb-5">
+                                <div class="form-check form-switch">
+                                    <input
+                                        id="OrgSettings_EnableOrgChart3Levels"
+                                        type="checkbox"
+                                        class="form-check-input"
+                                        name="EnableOrgChart3Levels"
+                                        [ngModel]="record().enableOrgChart3Levels"
+                                        (ngModelChange)="updateField('enableOrgChart3Levels', $event)" />
+                                    <label class="form-check-label" for="OrgSettings_EnableOrgChart3Levels">{{ 'EnableOrgChart3Levels' | localize }}</label>
+                                </div>
+                                <small class="form-text text-muted">{{ 'EnableOrgChart3LevelsHint' | localize }}</small>
                             </div>
                         </fieldset>
                     </div>

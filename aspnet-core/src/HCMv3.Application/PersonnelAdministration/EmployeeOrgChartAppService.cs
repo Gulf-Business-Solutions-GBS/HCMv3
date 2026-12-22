@@ -9,6 +9,8 @@ using Abp.Linq.Extensions;
 using HCMv3.Authorization;
 using HCMv3.OrganizationManagement;
 using HCMv3.PersonnelAdministration.Dto;
+using HCMv3.PersonnelAdministration.Services;
+using HCMv3.SystemSettings.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -37,6 +39,13 @@ namespace HCMv3.PersonnelAdministration;
 /// answers "who reports to whom now", and dating it silently emptied the whole chart whenever the
 /// underlying rows had lapsed.
 ///
+/// THREE LEVELS ONLY (legacy <c>ManageOrgSettings.EnableOrgChart3Levels</c>, <c>OrgChartIFrame.aspx</c>):
+/// with the switch off the chart opens at the top of the company and anyone may search and move around,
+/// as legacy drew the whole company with its search box on. With it on, the chart opens on the signed-in
+/// employee; an administrator may still pick another employee (legacy's "Select Employee to Search" box),
+/// everyone else stays on their own manager / self / subordinates and gets no search. See
+/// <see cref="ResolveBrowseScopeAsync"/>.
+///
 /// CYCLES: the data allows A to manage B while B manages A, and a cycle would otherwise hang the
 /// descendant count. That traversal carries a visited set and stops.
 /// </summary>
@@ -47,13 +56,19 @@ public class EmployeeOrgChartAppService : HCMv3AppServiceBase, IEmployeeOrgChart
     private readonly IRepository<EmployeeManager> _employeeManagerRepository;
     private readonly IRepository<EmployeeOrgAssignment> _employeeOrgAssignmentRepository;
     private readonly IRepository<JobTitle> _jobTitleRepository;
+    private readonly ISysSettingsAccessor _sysSettingsAccessor;
+    private readonly IEmployeeSessionService _employeeSessionService;
 
     public EmployeeOrgChartAppService(
         IRepository<Employee> employeeRepository,
         IRepository<EmployeeManager> employeeManagerRepository,
         IRepository<EmployeeOrgAssignment> employeeOrgAssignmentRepository,
-        IRepository<JobTitle> jobTitleRepository)
+        IRepository<JobTitle> jobTitleRepository,
+        ISysSettingsAccessor sysSettingsAccessor,
+        IEmployeeSessionService employeeSessionService)
     {
+        _sysSettingsAccessor = sysSettingsAccessor;
+        _employeeSessionService = employeeSessionService;
         _employeeRepository = employeeRepository;
         _employeeManagerRepository = employeeManagerRepository;
         _employeeOrgAssignmentRepository = employeeOrgAssignmentRepository;
@@ -69,13 +84,33 @@ public class EmployeeOrgChartAppService : HCMv3AppServiceBase, IEmployeeOrgChart
     public async Task<EmployeeOrgChartDto> GetNode(GetEmployeeOrgChartNodeInput input)
     {
         var reportingLines = await LoadReportingLinesAsync();
+        var scope = await ResolveBrowseScopeAsync();
 
-        var focusEmployeeId = ResolveFocusEmployeeId(input.EmployeeId, reportingLines);
+        int? focusEmployeeId;
+        if (!scope.ThreeLevelsOnly)
+        {
+            focusEmployeeId = ResolveFocusEmployeeId(input.EmployeeId, reportingLines);
+        }
+        else if (scope.CanBrowse)
+        {
+            // Administrator under three levels: whoever they picked, else themselves; one with no employee
+            // record of their own starts at the top rather than on an empty chart.
+            focusEmployeeId = input.EmployeeId
+                ?? scope.OwnEmployeeId
+                ?? ResolveFocusEmployeeId(null, reportingLines);
+        }
+        else
+        {
+            // Everyone else under three levels sees their own chart whatever was asked for.
+            focusEmployeeId = scope.OwnEmployeeId;
+        }
+
         if (focusEmployeeId == null)
         {
-            // Nobody has a reporting line at all and the caller named nobody. An empty result, not an
-            // error: the screen draws its own "nothing set up yet" state.
-            return new EmployeeOrgChartDto();
+            // Nobody has a reporting line at all and the caller named nobody (or, under three levels, the
+            // caller is not an employee). An empty result, not an error: the screen draws its own
+            // "nothing set up yet" state.
+            return new EmployeeOrgChartDto { CanBrowse = scope.CanBrowse };
         }
 
         var managerId = reportingLines.GetManager(focusEmployeeId.Value);
@@ -93,6 +128,7 @@ public class EmployeeOrgChartAppService : HCMv3AppServiceBase, IEmployeeOrgChart
 
         return new EmployeeOrgChartDto
         {
+            CanBrowse = scope.CanBrowse,
             Focus = cards.TryGetValue(focusEmployeeId.Value, out var focusCard) ? focusCard : null,
             Manager = managerId.HasValue && cards.TryGetValue(managerId.Value, out var managerCard)
                 ? managerCard
@@ -108,6 +144,12 @@ public class EmployeeOrgChartAppService : HCMv3AppServiceBase, IEmployeeOrgChart
     [HttpPost]
     public async Task<List<EmployeeOrgChartNodeDto>> SearchNodes(SearchEmployeeOrgChartNodesInput input)
     {
+        // Legacy switched the chart's search off under three levels for everyone but administrators.
+        if (!(await ResolveBrowseScopeAsync()).CanBrowse)
+        {
+            return new List<EmployeeOrgChartNodeDto>();
+        }
+
         var maxResultCount = input.MaxResultCount <= 0
             ? SearchEmployeeOrgChartNodesInput.DefaultResultCount
             : Math.Min(input.MaxResultCount, SearchEmployeeOrgChartNodesInput.MaxAllowedResultCount);
@@ -139,6 +181,36 @@ public class EmployeeOrgChartAppService : HCMv3AppServiceBase, IEmployeeOrgChart
             .Where(cards.ContainsKey)
             .Select(id => cards[id])
             .ToList();
+    }
+
+    /// <summary>
+    /// What legacy <c>ManageOrgSettings.EnableOrgChart3Levels</c> allows the caller. Off: no restriction.
+    /// On: the chart belongs to the signed-in employee, and only an administrator (legacy: a user holding
+    /// an administrative role) may move it to somebody else.
+    /// </summary>
+    private async Task<BrowseScope> ResolveBrowseScopeAsync()
+    {
+        var orgSettings = await _sysSettingsAccessor.GetOrgSettingsAsync();
+        if (orgSettings == null || !orgSettings.EnableOrgChart3Levels)
+        {
+            return new BrowseScope { ThreeLevelsOnly = false, CanBrowse = true };
+        }
+
+        return new BrowseScope
+        {
+            ThreeLevelsOnly = true,
+            CanBrowse = await _employeeSessionService.IsCurrentUserInAdminRoleAsync(),
+            OwnEmployeeId = await _employeeSessionService.GetCurrentEmployeeIdAsync()
+        };
+    }
+
+    private class BrowseScope
+    {
+        public bool ThreeLevelsOnly { get; set; }
+
+        public bool CanBrowse { get; set; }
+
+        public int? OwnEmployeeId { get; set; }
     }
 
     /// <summary>

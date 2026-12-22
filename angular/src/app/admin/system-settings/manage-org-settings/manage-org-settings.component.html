@@ -1,16 +1,5 @@
 <div [@routerTransition]>
-    <sub-header [title]="'OrgSettings' | localize" [description]="'SystemSettings' | localize">
-        <div role="actions">
-            @if ('Pages.SystemSettings.OrgSettings.Create' | permission) {
-                <button (click)="createRecord()" class="btn btn-primary float-end">
-                    <i class="fa fa-plus btn-md-icon"></i>
-                    <span class="d-none d-md-inline-block">
-                        {{ 'CreateNew' | localize }}
-                    </span>
-                </button>
-            }
-        </div>
-    </sub-header>
+    <sub-header [title]="'OrgSettings' | localize" [description]="'SystemSettings' | localize" />
 
     <div [class]="containerClass">
         <div class="card card-custom">
@@ -35,7 +24,7 @@
                                 <tr>
                                     <th
                                         style="width: 130px"
-                                        [hidden]="!(['Pages.SystemSettings.OrgSettings.Edit', 'Pages.SystemSettings.OrgSettings.Delete'] | permissionAny)">
+                                        [hidden]="!('Pages.SystemSettings.OrgSettings.Edit' | permission)">
                                         {{ 'Actions' | localize }}
                                     </th>
                                     <th style="min-width: 180px">{{ 'EnablePostingGroup' | localize }}</th>
@@ -48,7 +37,7 @@
                                 <tr>
                                     <td
                                         style="width: 130px"
-                                        [hidden]="!(['Pages.SystemSettings.OrgSettings.Edit', 'Pages.SystemSettings.OrgSettings.Delete'] | permissionAny)">
+                                        [hidden]="!('Pages.SystemSettings.OrgSettings.Edit' | permission)">
                                         <button
                                             type="button"
                                             class="btn btn-primary btn-sm dropdown-toggle"

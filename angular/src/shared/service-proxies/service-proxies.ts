@@ -230114,6 +230114,7 @@ export class EmployeeOrgChartDto implements IEmployeeOrgChartDto {
     focus!: EmployeeOrgChartNodeDto;
     manager!: EmployeeOrgChartNodeDto;
     directReports!: EmployeeOrgChartNodeDto[] | undefined;
+    canBrowse!: boolean;
 
     constructor(data?: IEmployeeOrgChartDto) {
         if (data) {
@@ -230133,6 +230134,7 @@ export class EmployeeOrgChartDto implements IEmployeeOrgChartDto {
                 for (let item of _data["directReports"])
                     this.directReports!.push(EmployeeOrgChartNodeDto.fromJS(item));
             }
+            this.canBrowse = _data["canBrowse"];
         }
     }
 
@@ -230152,6 +230154,7 @@ export class EmployeeOrgChartDto implements IEmployeeOrgChartDto {
             for (let item of this.directReports)
                 data["directReports"].push(item ? item.toJSON() : undefined as any);
         }
+        data["canBrowse"] = this.canBrowse;
         return data;
     }
 }
@@ -230160,6 +230163,7 @@ export interface IEmployeeOrgChartDto {
     focus: EmployeeOrgChartNodeDto;
     manager: EmployeeOrgChartNodeDto;
     directReports: EmployeeOrgChartNodeDto[] | undefined;
+    canBrowse: boolean;
 }
 
 export class EmployeeOrgChartNodeDto implements IEmployeeOrgChartNodeDto {

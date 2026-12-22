@@ -4308,6 +4308,10 @@
     <text name="EnableBudgetingGroup">Enable Budgeting Group</text>
     <text name="EnablePosition">Enable Position</text>
     <text name="EnableOrgChart3Levels">Enable Org Chart 3 Levels</text>
+    <text name="EnablePostingGroupHint">Show the posting group on the employee's organization assignment.</text>
+    <text name="EnableBudgetingGroupHint">Show the budgeting group on the employee's organization assignment.</text>
+    <text name="EnablePositionHint">Show the position on the employee's organization assignment and make it mandatory.</text>
+    <text name="EnableOrgChart3LevelsHint">Show the org chart with the current employee, their immediate manager and their immediate subordinates. Only administrators can look up other employees.</text>
     <text name="DefaultWorkingHours">Default Working Hours</text>
     <text name="PayslipSignature">Payslip Signature</text>
     <text name="LeaveAdvPaymentdateBefore15">Leave Advance Payment Date Before 15</text>

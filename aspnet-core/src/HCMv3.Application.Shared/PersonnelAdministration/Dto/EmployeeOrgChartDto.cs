@@ -27,4 +27,13 @@ public class EmployeeOrgChartDto
 
     /// <summary>People reporting directly to <see cref="Focus"/>, ordered by name.</summary>
     public List<EmployeeOrgChartNodeDto> DirectReports { get; set; } = new List<EmployeeOrgChartNodeDto>();
+
+    /// <summary>
+    /// Whether the caller may move the chart to another person (search, card click, up/down arrows).
+    ///
+    /// False only under legacy <c>ManageOrgSettings.EnableOrgChart3Levels</c> for a non-administrator: legacy
+    /// then drew the signed-in employee, their immediate manager and their immediate subordinates and
+    /// nothing else, with the search box off, and gave the "select employee" box to administrators alone.
+    /// </summary>
+    public bool CanBrowse { get; set; } = true;
 }
