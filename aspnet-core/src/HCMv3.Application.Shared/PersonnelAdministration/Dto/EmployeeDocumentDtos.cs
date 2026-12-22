@@ -11,6 +11,7 @@ public class EmployeeDocumentDto : EntityDto<int>
     public int EmployeeId { get; set; }
     public string EmployeeCode { get; set; }
     public string EmployeeFullNameEn { get; set; }
+    public EmployeeStatus EmployeeStatus { get; set; }
     public int DocumentTypeId { get; set; }
     public string DocumentTypeName { get; set; }
     public string DocumentNum { get; set; }
@@ -73,11 +74,29 @@ public class CreateOrEditEmployeeDocumentDto
 public class GetEmployeeDocumentForEditOutput
 {
     public CreateOrEditEmployeeDocumentDto EmployeeDocument { get; set; }
+
+    /// <summary>The employee the document belongs to, so the dialog can name them.</summary>
+    public string EmployeeCode { get; set; }
+    public string EmployeeFullNameEn { get; set; }
+}
+
+/// <summary>The employees the dialog's Employee lookup offers (legacy: every employee).</summary>
+public class GetEmployeeDocumentEmployeesInput
+{
+    /// <summary>Optional text matched against the employee's code and English and Arabic names.</summary>
+    public string Filter { get; set; }
 }
 
 public class GetAllEmployeeDocumentsInput : PagedAndSortedResultRequestDto, IShouldNormalize
 {
+    /// <summary>One employee's documents, or null for the all-employees list (which leaves out NEWS, as legacy did).</summary>
     public int? EmployeeId { get; set; }
+
+    /// <summary>
+    /// Optional text matched against the list columns: employee code and names, document type, document number,
+    /// description and document place.
+    /// </summary>
+    public string Filter { get; set; }
 
     public void Normalize()
     {

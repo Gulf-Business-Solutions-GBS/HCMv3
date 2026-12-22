@@ -23,7 +23,31 @@
                     </div>
                     <div class="modal-body">
                         <!-- Field order follows LHRMS (EmployeeDocument_DetailView): two columns,
-                             then Attachment, Comments, Description full width. -->
+                             then Attachment, Comments, Description full width. Employee shows only when
+                             opened from the all-employees list; inside a record it is already known. -->
+                        @if (choosesEmployee()) {
+                            <div class="mb-5">
+                                <label class="form-label required" for="EmployeeDocument_EmployeeId">{{ 'Employee' | localize }}</label>
+                                <p-select
+                                    inputId="EmployeeDocument_EmployeeId"
+                                    #employeeIdInput="ngModel"
+                                    name="EmployeeId"
+                                    styleClass="w-100"
+                                    [appendTo]="null"
+                                    [options]="employeeOptions()"
+                                    optionLabel="label"
+                                    optionValue="id"
+                                    [filter]="true"
+                                    filterBy="label"
+                                    [showClear]="true"
+                                    [virtualScroll]="true"
+                                    [virtualScrollItemSize]="38"
+                                    [ngModel]="record().employeeId"
+                                    (ngModelChange)="updateField('employeeId', $event)"
+                                    required />
+                                <validation-messages [formCtrl]="employeeIdInput" />
+                            </div>
+                        }
                         <div class="row">
                             <div class="col-md-6 mb-5">
                                 <label class="form-label required" for="EmployeeDocument_DocumentTypeId">{{ 'DocumentType' | localize }}</label>
@@ -94,11 +118,15 @@
                                 </select>
                             </div>
                         </div>
-                        @if (record().id) {
-                            <div class="mb-5">
+                        <!-- LHRMS lets files be attached before the first save, so a new document holds them here
+                             and attaches them once it is saved. -->
+                        <div class="mb-5">
+                            @if (record().id) {
                                 <app-attachments entityType="EmployeeDocument" [entityId]="record().id" />
-                            </div>
-                        }
+                            } @else {
+                                <app-attachments #pendingAttachments entityType="EmployeeDocument" [entityId]="null" />
+                            }
+                        </div>
                         <div class="mb-5">
                             <label class="form-label" for="EmployeeDocument_Comments">{{ 'Comments' | localize }}</label>
                             <textarea

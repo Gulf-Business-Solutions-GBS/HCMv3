@@ -40377,7 +40377,7 @@ export class EmployeeDocumentsServiceProxy {
      * @param body (optional) 
      * @return OK
      */
-    createOrEdit(body?: CreateOrEditEmployeeDocumentDto | undefined): Observable<void> {
+    createOrEdit(body?: CreateOrEditEmployeeDocumentDto | undefined): Observable<number> {
         let url_ = this.baseUrl + "/api/services/app/EmployeeDocuments/CreateOrEdit";
         url_ = url_.replace(/[?&]$/, "");
 
@@ -40389,6 +40389,7 @@ export class EmployeeDocumentsServiceProxy {
             responseType: "blob",
             headers: new HttpHeaders({
                 "Content-Type": "application/json",
+                "Accept": "application/json"
             })
         };
 
@@ -40399,14 +40400,14 @@ export class EmployeeDocumentsServiceProxy {
                 try {
                     return this.processCreateOrEdit(response_ as any);
                 } catch (e) {
-                    return _observableThrow(e) as any as Observable<void>;
+                    return _observableThrow(e) as any as Observable<number>;
                 }
             } else
-                return _observableThrow(response_) as any as Observable<void>;
+                return _observableThrow(response_) as any as Observable<number>;
         }));
     }
 
-    protected processCreateOrEdit(response: HttpResponseBase): Observable<void> {
+    protected processCreateOrEdit(response: HttpResponseBase): Observable<number> {
         const status = response.status;
         const responseBlob =
             response instanceof HttpResponse ? response.body :
@@ -40415,7 +40416,11 @@ export class EmployeeDocumentsServiceProxy {
         let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
         if (status === 200) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
-            return _observableOf(null as any);
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+                result200 = resultData200 !== undefined ? resultData200 : null as any;
+    
+            return _observableOf(result200);
             }));
         } else if (status !== 200 && status !== 204) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
@@ -40468,6 +40473,62 @@ export class EmployeeDocumentsServiceProxy {
         if (status === 200) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
             return _observableOf(null as any);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    getEmployeesForLookup(body?: GetEmployeeDocumentEmployeesInput | undefined): Observable<ListResultDtoOfSimpleLookupDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeDocuments/GetEmployeesForLookup";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetEmployeesForLookup(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetEmployeesForLookup(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<ListResultDtoOfSimpleLookupDto>;
+        }));
+    }
+
+    protected processGetEmployeesForLookup(response: HttpResponseBase): Observable<ListResultDtoOfSimpleLookupDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = ListResultDtoOfSimpleLookupDto.fromJS(resultData200);
+            return _observableOf(result200);
             }));
         } else if (status !== 200 && status !== 204) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
@@ -225979,6 +226040,7 @@ export class EmployeeDocumentDto implements IEmployeeDocumentDto {
     employeeId!: number;
     employeeCode!: string | undefined;
     employeeFullNameEn!: string | undefined;
+    employeeStatus!: EmployeeStatus;
     documentTypeId!: number;
     documentTypeName!: string | undefined;
     documentNum!: string | undefined;
@@ -226007,6 +226069,7 @@ export class EmployeeDocumentDto implements IEmployeeDocumentDto {
             this.employeeId = _data["employeeId"];
             this.employeeCode = _data["employeeCode"];
             this.employeeFullNameEn = _data["employeeFullNameEn"];
+            this.employeeStatus = _data["employeeStatus"];
             this.documentTypeId = _data["documentTypeId"];
             this.documentTypeName = _data["documentTypeName"];
             this.documentNum = _data["documentNum"];
@@ -226035,6 +226098,7 @@ export class EmployeeDocumentDto implements IEmployeeDocumentDto {
         data["employeeId"] = this.employeeId;
         data["employeeCode"] = this.employeeCode;
         data["employeeFullNameEn"] = this.employeeFullNameEn;
+        data["employeeStatus"] = this.employeeStatus;
         data["documentTypeId"] = this.documentTypeId;
         data["documentTypeName"] = this.documentTypeName;
         data["documentNum"] = this.documentNum;
@@ -226056,6 +226120,7 @@ export interface IEmployeeDocumentDto {
     employeeId: number;
     employeeCode: string | undefined;
     employeeFullNameEn: string | undefined;
+    employeeStatus: EmployeeStatus;
     documentTypeId: number;
     documentTypeName: string | undefined;
     documentNum: string | undefined;
@@ -248102,6 +248167,7 @@ export class GetAllEmployeeDocumentsInput implements IGetAllEmployeeDocumentsInp
     skipCount!: number;
     sorting!: string | undefined;
     employeeId!: number | undefined;
+    filter!: string | undefined;
 
     constructor(data?: IGetAllEmployeeDocumentsInput) {
         if (data) {
@@ -248118,6 +248184,7 @@ export class GetAllEmployeeDocumentsInput implements IGetAllEmployeeDocumentsInp
             this.skipCount = _data["skipCount"];
             this.sorting = _data["sorting"];
             this.employeeId = _data["employeeId"];
+            this.filter = _data["filter"];
         }
     }
 
@@ -248134,6 +248201,7 @@ export class GetAllEmployeeDocumentsInput implements IGetAllEmployeeDocumentsInp
         data["skipCount"] = this.skipCount;
         data["sorting"] = this.sorting;
         data["employeeId"] = this.employeeId;
+        data["filter"] = this.filter;
         return data;
     }
 }
@@ -248143,6 +248211,7 @@ export interface IGetAllEmployeeDocumentsInput {
     skipCount: number;
     sorting: string | undefined;
     employeeId: number | undefined;
+    filter: string | undefined;
 }
 
 export class GetAllEmployeeDottedLineManagersInput implements IGetAllEmployeeDottedLineManagersInput {
@@ -268793,8 +268862,46 @@ export interface IGetEmployeeDocumentCustom033ReportInput {
     documentTypeCode: string | undefined;
 }
 
+export class GetEmployeeDocumentEmployeesInput implements IGetEmployeeDocumentEmployeesInput {
+    filter!: string | undefined;
+
+    constructor(data?: IGetEmployeeDocumentEmployeesInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.filter = _data["filter"];
+        }
+    }
+
+    static fromJS(data: any): GetEmployeeDocumentEmployeesInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetEmployeeDocumentEmployeesInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["filter"] = this.filter;
+        return data;
+    }
+}
+
+export interface IGetEmployeeDocumentEmployeesInput {
+    filter: string | undefined;
+}
+
 export class GetEmployeeDocumentForEditOutput implements IGetEmployeeDocumentForEditOutput {
     employeeDocument!: CreateOrEditEmployeeDocumentDto;
+    employeeCode!: string | undefined;
+    employeeFullNameEn!: string | undefined;
 
     constructor(data?: IGetEmployeeDocumentForEditOutput) {
         if (data) {
@@ -268808,6 +268915,8 @@ export class GetEmployeeDocumentForEditOutput implements IGetEmployeeDocumentFor
     init(_data?: any) {
         if (_data) {
             this.employeeDocument = _data["employeeDocument"] ? CreateOrEditEmployeeDocumentDto.fromJS(_data["employeeDocument"]) : undefined as any;
+            this.employeeCode = _data["employeeCode"];
+            this.employeeFullNameEn = _data["employeeFullNameEn"];
         }
     }
 
@@ -268821,12 +268930,16 @@ export class GetEmployeeDocumentForEditOutput implements IGetEmployeeDocumentFor
     toJSON(data?: any) {
         data = typeof data === 'object' ? data : {};
         data["employeeDocument"] = this.employeeDocument ? this.employeeDocument.toJSON() : undefined as any;
+        data["employeeCode"] = this.employeeCode;
+        data["employeeFullNameEn"] = this.employeeFullNameEn;
         return data;
     }
 }
 
 export interface IGetEmployeeDocumentForEditOutput {
     employeeDocument: CreateOrEditEmployeeDocumentDto;
+    employeeCode: string | undefined;
+    employeeFullNameEn: string | undefined;
 }
 
 export class GetEmployeeDocumentMvmtForEditOutput implements IGetEmployeeDocumentMvmtForEditOutput {

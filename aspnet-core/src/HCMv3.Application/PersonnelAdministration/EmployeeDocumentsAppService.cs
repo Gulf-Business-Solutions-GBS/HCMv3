@@ -5,9 +5,12 @@ using System.Linq.Dynamic.Core;
 using System.Threading.Tasks;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
+using Abp.Domain.Entities;
 using Abp.Domain.Repositories;
+using Abp.Extensions;
 using Abp.Linq.Extensions;
 using HCMv3.Authorization;
+using HCMv3.GeneralMasterInfo.Dto;
 using HCMv3.PersonnelAdministration.Dto;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -27,7 +30,11 @@ namespace HCMv3.PersonnelAdministration;
 [AbpAuthorize(AppPermissions.Pages_PersonnelAdministration_EmployeeDocuments)]
 public class EmployeeDocumentsAppService : HCMv3AppServiceBase, IEmployeeDocumentsAppService
 {
+    /// <summary>Legacy keeps announcements as documents of this type; its Document list leaves them out.</summary>
+    private const string NewsDocumentTypeName = "NEWS";
+
     private readonly IRepository<EmployeeDocument> _repository;
+    private readonly IRepository<Employee> _employeeRepository;
     private readonly IAdminTransactionSubmitter _transactionSubmitter;
     private readonly IRepository<EmployeeDocumentMvmt> _movementRepository;
     private readonly HCMv3.PersonnelAdministration.Services.IEmployeeDocumentDateRules _dateRules;
@@ -35,6 +42,7 @@ public class EmployeeDocumentsAppService : HCMv3AppServiceBase, IEmployeeDocumen
     public EmployeeDocumentsAppService(
         IRepository<EmployeeDocument> repository,
         IRepository<EmployeeDocumentMvmt> movementRepository,
+        IRepository<Employee> employeeRepository,
         IAdminTransactionSubmitter transactionSubmitter,
         HCMv3.PersonnelAdministration.Services.IEmployeeDocumentDateRules dateRules)
     {
@@ -42,18 +50,29 @@ public class EmployeeDocumentsAppService : HCMv3AppServiceBase, IEmployeeDocumen
         _transactionSubmitter = transactionSubmitter;
         _repository = repository;
         _movementRepository = movementRepository;
+        _employeeRepository = employeeRepository;
     }
 
     [HttpPost]
     public async Task<PagedResultDto<EmployeeDocumentDto>> GetAll(GetAllEmployeeDocumentsInput input)
     {
         input.Normalize();
+        var filter = input.Filter?.Trim();
 
         var query = _repository.GetAll()
             .Include(d => d.Employee)
             .Include(d => d.DocumentType)
             .Include(d => d.DocPlace)
-            .WhereIf(input.EmployeeId.HasValue, d => d.EmployeeId == input.EmployeeId.Value);
+            .WhereIf(input.EmployeeId.HasValue, d => d.EmployeeId == input.EmployeeId.Value)
+            .WhereIf(!input.EmployeeId.HasValue, d => d.DocumentType.NameEn != NewsDocumentTypeName)
+            .WhereIf(!filter.IsNullOrWhiteSpace(), d =>
+                d.Employee.Code.Contains(filter) ||
+                d.Employee.FullNameEn.Contains(filter) ||
+                d.Employee.FullNameAr.Contains(filter) ||
+                d.DocumentType.NameEn.Contains(filter) ||
+                d.DocumentNum.Contains(filter) ||
+                d.Description.Contains(filter) ||
+                d.DocPlace.NameEn.Contains(filter));
 
         var totalCount = await query.CountAsync();
 
@@ -73,7 +92,10 @@ public class EmployeeDocumentsAppService : HCMv3AppServiceBase, IEmployeeDocumen
 
     public async Task<GetEmployeeDocumentForEditOutput> GetEmployeeDocumentForEdit(EntityDto input)
     {
-        var entity = await _repository.GetAsync(input.Id);
+        var entity = await _repository.GetAll()
+            .Include(d => d.Employee)
+            .FirstOrDefaultAsync(d => d.Id == input.Id)
+            ?? throw new EntityNotFoundException(typeof(EmployeeDocument), input.Id);
 
         return new GetEmployeeDocumentForEditOutput
         {
@@ -88,24 +110,25 @@ public class EmployeeDocumentsAppService : HCMv3AppServiceBase, IEmployeeDocumen
                 Comments = entity.Comments,
                 Description = entity.Description,
                 DocPlaceId = entity.DocPlaceId
-            }
+            },
+            EmployeeCode = entity.Employee?.Code,
+            EmployeeFullNameEn = entity.Employee?.FullNameEn
         };
     }
 
-    public async Task CreateOrEdit(CreateOrEditEmployeeDocumentDto input)
+    public async Task<int> CreateOrEdit(CreateOrEditEmployeeDocumentDto input)
     {
         if (input.Id.HasValue)
         {
             await UpdateAsync(input);
+            return input.Id.Value;
         }
-        else
-        {
-            await CreateAsync(input);
-        }
+
+        return await CreateAsync(input);
     }
 
     [AbpAuthorize(AppPermissions.Pages_PersonnelAdministration_EmployeeDocuments_Create)]
-    protected virtual async Task CreateAsync(CreateOrEditEmployeeDocumentDto input)
+    protected virtual async Task<int> CreateAsync(CreateOrEditEmployeeDocumentDto input)
     {
         // Against what was typed, before a blank expiry date becomes "never expires".
         await _dateRules.EnsureValidAsync(input.EmployeeId, input.DocumentTypeId, input.IssueDate, input.ExpiryDate, null);
@@ -115,7 +138,7 @@ public class EmployeeDocumentsAppService : HCMv3AppServiceBase, IEmployeeDocumen
         // Routed for approval when the catalog says so, and simply filed when it does not -- the same
         // question the self-service form asks, so the answer no longer depends on which screen was used.
         // recordDirectly is refused unless the type permits a bypass AND the user holds the permission.
-        await _transactionSubmitter.CreateAndSubmitAsync(
+        return await _transactionSubmitter.CreateAndSubmitAsync(
             _repository,
             entity,
             DocumentWorkflowTransactionHandler.DocumentRequestType,
@@ -138,6 +161,31 @@ public class EmployeeDocumentsAppService : HCMv3AppServiceBase, IEmployeeDocumen
     public async Task Delete(EntityDto input)
     {
         await _repository.DeleteAsync(input.Id);
+    }
+
+    /// <summary>Legacy's Employee lookup has no criteria: every employee of the tenant is offered.</summary>
+    [HttpPost]
+    public async Task<ListResultDto<SimpleLookupDto>> GetEmployeesForLookup(GetEmployeeDocumentEmployeesInput input)
+    {
+        var filter = input?.Filter?.Trim();
+
+        var items = await _employeeRepository.GetAll()
+            .WhereIf(!filter.IsNullOrWhiteSpace(), e =>
+                e.Code.Contains(filter) ||
+                e.FullNameEn.Contains(filter) ||
+                e.FullNameAr.Contains(filter))
+            .OrderBy(e => e.Code.Length)
+            .ThenBy(e => e.Code)
+            .Select(e => new SimpleLookupDto
+            {
+                Id = e.Id,
+                Code = e.Code,
+                NameEn = e.FullNameEn,
+                NameAr = e.FullNameAr
+            })
+            .ToListAsync();
+
+        return new ListResultDto<SimpleLookupDto>(items);
     }
 
     private static readonly DateTime InfiniteExpiryDate = EmployeeDocument.NoExpiryDate;
@@ -185,6 +233,7 @@ public class EmployeeDocumentsAppService : HCMv3AppServiceBase, IEmployeeDocumen
             EmployeeId = entity.EmployeeId,
             EmployeeCode = entity.Employee?.Code,
             EmployeeFullNameEn = entity.Employee?.FullNameEn,
+            EmployeeStatus = entity.Employee?.Status ?? default,
             DocumentTypeId = entity.DocumentTypeId,
             DocumentTypeName = entity.DocumentType?.NameEn,
             DocumentNum = entity.DocumentNum,

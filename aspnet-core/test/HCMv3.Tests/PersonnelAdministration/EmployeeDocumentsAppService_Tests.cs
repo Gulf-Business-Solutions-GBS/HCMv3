@@ -338,4 +338,137 @@ public class EmployeeDocumentsAppService_Tests : AppTestBase
         //Assert
         (await _appService.GetEmployeeDocumentForEdit(new EntityDto(id))).EmployeeDocument.DocPlaceId.ShouldBeNull();
     }
+
+    private async Task CreateTestDocumentAsync(Employee employee, DocumentType type, string number)
+    {
+        await _appService.CreateOrEdit(new CreateOrEditEmployeeDocumentDto
+        {
+            EmployeeId = employee.Id,
+            DocumentTypeId = type.Id,
+            DocumentNum = number,
+            IssueDate = new DateTime(2020, 1, 1),
+            ExpiryDate = new DateTime(2030, 1, 1)
+        });
+    }
+
+    [Fact]
+    public async Task Should_List_Documents_Of_Every_Employee_With_Employee_Columns()
+    {
+        //Arrange
+        var first = CreateTestEmployee("ED800");
+        var second = CreateTestEmployee("ED801");
+        var type = CreateTestDocumentType("DT800");
+        await CreateTestDocumentAsync(first, type, "DOC-800");
+        await CreateTestDocumentAsync(second, type, "DOC-801");
+
+        //Act
+        var result = await _appService.GetAll(new GetAllEmployeeDocumentsInput { Filter = "DT800", Sorting = "employee.code ASC" });
+
+        //Assert
+        result.Items.Select(d => d.EmployeeCode).ShouldBe(new[] { "ED800", "ED801" });
+        result.Items[0].EmployeeFullNameEn.ShouldBe("F L");
+        result.Items[0].EmployeeStatus.ShouldBe(first.Status);
+    }
+
+    [Theory]
+    [InlineData("ED811")]
+    [InlineData("DOC-811")]
+    public async Task Should_Filter_The_List_By_Employee_Code_Or_Document_Number(string filter)
+    {
+        //Arrange
+        var type = CreateTestDocumentType("DT810");
+        await CreateTestDocumentAsync(CreateTestEmployee("ED810"), type, "DOC-810");
+        await CreateTestDocumentAsync(CreateTestEmployee("ED811"), type, "DOC-811");
+
+        //Act
+        var result = await _appService.GetAll(new GetAllEmployeeDocumentsInput { Filter = filter });
+
+        //Assert
+        result.TotalCount.ShouldBe(1);
+        result.Items[0].DocumentNum.ShouldBe("DOC-811");
+    }
+
+    [Fact]
+    public async Task Should_Leave_News_Out_Of_The_All_Employees_List_Only()
+    {
+        //Arrange
+        var employee = CreateTestEmployee("ED820");
+        await CreateTestDocumentAsync(employee, CreateTestDocumentType("NEWS"), "DOC-820");
+
+        //Act
+        var all = await _appService.GetAll(new GetAllEmployeeDocumentsInput { Filter = "ED820" });
+        var own = await _appService.GetAll(new GetAllEmployeeDocumentsInput { EmployeeId = employee.Id });
+
+        //Assert
+        all.TotalCount.ShouldBe(0);
+        own.TotalCount.ShouldBe(1);
+    }
+
+    [Fact]
+    public async Task Should_Name_The_Employee_When_Editing()
+    {
+        //Arrange
+        var employee = CreateTestEmployee("ED830");
+        await CreateTestDocumentAsync(employee, CreateTestDocumentType("DT830"), "DOC-830");
+        var id = (await _appService.GetAll(new GetAllEmployeeDocumentsInput { EmployeeId = employee.Id })).Items[0].Id;
+
+        //Act
+        var output = await _appService.GetEmployeeDocumentForEdit(new EntityDto(id));
+
+        //Assert
+        output.EmployeeCode.ShouldBe("ED830");
+        output.EmployeeFullNameEn.ShouldBe("F L");
+    }
+
+    [Fact]
+    public async Task Should_Return_The_Document_Id_When_Creating_And_Updating()
+    {
+        //Arrange
+        var employee = CreateTestEmployee("ED850");
+        var input = new CreateOrEditEmployeeDocumentDto
+        {
+            EmployeeId = employee.Id,
+            DocumentTypeId = CreateTestDocumentType("DT850").Id,
+            DocumentNum = "DOC-850",
+            IssueDate = new DateTime(2020, 1, 1)
+        };
+
+        //Act
+        var createdId = await _appService.CreateOrEdit(input);
+        input.Id = createdId;
+        var updatedId = await _appService.CreateOrEdit(input);
+
+        //Assert
+        var stored = (await _appService.GetAll(new GetAllEmployeeDocumentsInput { EmployeeId = employee.Id })).Items.Single();
+        createdId.ShouldBe(stored.Id);
+        updatedId.ShouldBe(stored.Id);
+    }
+
+    [Fact]
+    public async Task Should_Offer_Employees_For_The_Lookup()
+    {
+        //Arrange
+        var employee = CreateTestEmployee("ED840");
+        CreateTestEmployee("ED841");
+
+        //Act
+        var result = await _appService.GetEmployeesForLookup(new GetEmployeeDocumentEmployeesInput { Filter = "ED840" });
+
+        //Assert
+        result.Items.Count.ShouldBe(1);
+        result.Items[0].Id.ShouldBe(employee.Id);
+    }
+
+    [Fact]
+    public void Should_Register_The_Documents_Screen_With_A_Unique_Code_And_Permission()
+    {
+        //Act
+        var screen = HCMv3.Navigation.ScreenCatalog.All.Single(s => s.Route == "/app/admin/employee-documents");
+
+        //Assert
+        HCMv3.Navigation.ScreenCatalog.All.Count(s => s.Code == screen.Code).ShouldBe(1);
+        Resolve<Abp.Authorization.IPermissionManager>()
+            .GetPermissionOrNull(HCMv3.Authorization.AppPermissions.Pages_PersonnelAdministration_EmployeeDocuments)
+            .ShouldNotBeNull();
+    }
 }

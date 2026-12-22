@@ -598,7 +598,7 @@ export const WORKBENCH_TILES: WorkbenchTile[] = [
                 load: (injector, employeeId) =>
                     injector
                         .get(EmployeeDocumentsServiceProxy)
-                        .getAll(new GetAllEmployeeDocumentsInput({ employeeId, ...lastRows }))
+                        .getAll(new GetAllEmployeeDocumentsInput({ employeeId, filter: undefined, ...lastRows }))
                         .pipe(map((r) => r.items)),
                 columns: documentColumns(),
                 form: documentForm,
@@ -614,7 +614,7 @@ function loadDocuments(injector: Injector, employeeId: number, sorting: string):
     return injector
         .get(EmployeeDocumentsServiceProxy)
         .getAll(
-            new GetAllEmployeeDocumentsInput({ employeeId, sorting, maxResultCount: DOCUMENT_SCAN_COUNT, skipCount: 0 })
+            new GetAllEmployeeDocumentsInput({ employeeId, filter: undefined, sorting, maxResultCount: DOCUMENT_SCAN_COUNT, skipCount: 0 })
         )
         .pipe(map((r) => r.items));
 }

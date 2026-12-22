@@ -64,6 +64,7 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                 screens: [
                     '/app/admin/employees',
                     '/app/admin/employee-workbench',
+                    '/app/admin/employee-documents',
                     '/app/admin/employee-dependants',
                     '/app/admin/employee-educations',
                     '/app/admin/employee-certifications',
