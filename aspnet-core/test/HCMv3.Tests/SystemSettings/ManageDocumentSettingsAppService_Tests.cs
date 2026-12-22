@@ -7,6 +7,8 @@ using Abp.UI;
 using HCMv3.Storage;
 using HCMv3.SystemSettings;
 using HCMv3.SystemSettings.Dto;
+using HCMv3.SystemSettings.Services;
+using NSubstitute;
 using Shouldly;
 using Xunit;
 
@@ -15,6 +17,7 @@ namespace HCMv3.Tests.SystemSettings;
 public class ManageDocumentSettingsAppService_Tests : SystemSettingsAppServiceTestBase
 {
     private readonly ManageDocumentSettingsAppService _appService;
+    private readonly ISysSettingsAccessor _settingsAccessor = Substitute.For<ISysSettingsAccessor>();
 
     /// <summary>A server offering one extra approved location, as appsettings.json would.</summary>
     private static readonly LocalFileStore FileStore = new(
@@ -24,7 +27,73 @@ public class ManageDocumentSettingsAppService_Tests : SystemSettingsAppServiceTe
     public ManageDocumentSettingsAppService_Tests()
     {
         _appService = CreateService(() => new ManageDocumentSettingsAppService(
-            FakeRepository.For<ManageDocumentSettings>(Context), FileStore));
+            FakeRepository.For<ManageDocumentSettings>(Context), FileStore, _settingsAccessor));
+    }
+
+    /// <summary>Legacy <c>SysService.GetDocumentSettings</c>: the first read creates the tenant's record.</summary>
+    [Fact]
+    public async Task Should_Create_The_Record_On_First_List()
+    {
+        _settingsAccessor.GetDocumentSettingsAsync().Returns(_ =>
+        {
+            var created = new ManageDocumentSettings
+            {
+                TenantId = AbpSession.TenantId ?? 1,
+                EnableDocSaveInFileSystem = true,
+                FileSystemAttachmentPath = @"D:\Docs"
+            };
+            Context.Add(created);
+            Context.SaveChanges();
+            return Task.FromResult(created);
+        });
+
+        var list = await _appService.GetDocumentSettingsList(new PagedAndSortedResultRequestDto());
+
+        list.TotalCount.ShouldBe(1);
+        list.Items[0].EnableDocSaveInFileSystem.ShouldBeTrue();
+        list.Items[0].FileSystemAttachmentPath.ShouldBe(@"D:\Docs");
+    }
+
+    /// <summary>Legacy switched New off for every settings screen: a tenant has one record.</summary>
+    [Fact]
+    public async Task Should_Not_Allow_A_Second_DocumentSettings_Record()
+    {
+        await _appService.CreateOrEditDocumentSettings(new DocumentSettingsEditDto { Id = 0 });
+
+        await Should.ThrowAsync<UserFriendlyException>(() =>
+            _appService.CreateOrEditDocumentSettings(new DocumentSettingsEditDto { Id = 0 }));
+
+        var list = await _appService.GetDocumentSettingsList(new PagedAndSortedResultRequestDto());
+        list.TotalCount.ShouldBe(1);
+    }
+
+    /// <summary>Every legacy field survives a save, in the MB units the legacy screen showed.</summary>
+    [Fact]
+    public async Task Should_Save_Every_Legacy_Field_On_Update()
+    {
+        await _appService.CreateOrEditDocumentSettings(new DocumentSettingsEditDto { Id = 0 });
+        var id = (await _appService.GetDocumentSettingsList(new PagedAndSortedResultRequestDto())).Items[0].Id;
+
+        await _appService.CreateOrEditDocumentSettings(new DocumentSettingsEditDto
+        {
+            Id = id,
+            EnableDocSaveInFileSystem = true,
+            FileSystemAttachmentPath = @"D:\Docs",
+            AllowedFileExtensions = ".pdf,.jpg",
+            MaxAttachmentsPerTransaction = 3,
+            MaxFileSizePerAttachmentMB = 5,
+            MaxStorageSizeMB = 2048,
+            StorageWarningThresholdMB = 1800
+        });
+
+        var saved = await _appService.GetDocumentSettingsForEdit(new EntityDto(id));
+        saved.EnableDocSaveInFileSystem.ShouldBeTrue();
+        saved.FileSystemAttachmentPath.ShouldBe(@"D:\Docs");
+        saved.AllowedFileExtensions.ShouldBe(".pdf,.jpg");
+        saved.MaxAttachmentsPerTransaction.ShouldBe(3);
+        saved.MaxFileSizePerAttachmentMB.ShouldBe(5);
+        saved.MaxStorageSizeMB.ShouldBe(2048);
+        saved.StorageWarningThresholdMB.ShouldBe(1800);
     }
 
     [Fact]

@@ -1,16 +1,5 @@
 <div [@routerTransition]>
-    <sub-header [title]="'DocumentSettings' | localize" [description]="'SystemSettings' | localize">
-        <div role="actions">
-            @if ('Pages.SystemSettings.DocumentSettings.Create' | permission) {
-                <button (click)="createRecord()" class="btn btn-primary float-end">
-                    <i class="fa fa-plus btn-md-icon"></i>
-                    <span class="d-none d-md-inline-block">
-                        {{ 'CreateNew' | localize }}
-                    </span>
-                </button>
-            }
-        </div>
-    </sub-header>
+    <sub-header [title]="'DocumentSettings' | localize" [description]="'SystemSettings' | localize" />
 
     <div [class]="containerClass">
         <div class="card card-custom">
@@ -35,7 +24,7 @@
                                 <tr>
                                     <th
                                         style="width: 130px"
-                                        [hidden]="!(['Pages.SystemSettings.DocumentSettings.Edit', 'Pages.SystemSettings.DocumentSettings.Delete'] | permissionAny)">
+                                        [hidden]="!('Pages.SystemSettings.DocumentSettings.Edit' | permission)">
                                         {{ 'Actions' | localize }}
                                     </th>
                                     <th style="min-width: 200px">{{ 'EnableDocSaveInFileSystem' | localize }}</th>
@@ -51,7 +40,7 @@
                                 <tr>
                                     <td
                                         style="width: 130px"
-                                        [hidden]="!(['Pages.SystemSettings.DocumentSettings.Edit', 'Pages.SystemSettings.DocumentSettings.Delete'] | permissionAny)">
+                                        [hidden]="!('Pages.SystemSettings.DocumentSettings.Edit' | permission)">
                                         <button
                                             type="button"
                                             class="btn btn-primary btn-sm dropdown-toggle"
@@ -63,7 +52,7 @@
                                     <td style="min-width: 200px">
                                         <i class="fa" [ngClass]="record.enableDocSaveInFileSystem ? 'fa-check text-success' : 'fa-times text-muted'"></i>
                                     </td>
-                                    <td style="min-width: 250px">
+                                    <td style="min-width: 150px">
                                         <span>{{ record.fileStorageRootName || ('FileStorageRootDefault' | localize) }}</span>
                                     </td>
                                     <td style="min-width: 180px">{{ record.maxAttachmentsPerTransaction }}</td>

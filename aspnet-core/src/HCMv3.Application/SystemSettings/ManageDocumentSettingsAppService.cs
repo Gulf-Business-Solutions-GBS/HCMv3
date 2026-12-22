@@ -12,6 +12,7 @@ using Abp.UI;
 using HCMv3.Authorization;
 using HCMv3.Storage;
 using HCMv3.SystemSettings.Dto;
+using HCMv3.SystemSettings.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace HCMv3.SystemSettings;
@@ -20,21 +21,36 @@ namespace HCMv3.SystemSettings;
 /// Application service for <see cref="ManageDocumentSettings"/>. Legacy <c>OnDeleting</c> unconditionally
 /// throws ("You can't delete record. Please contact administrator."), so <see cref="DeleteDocumentSettings"/>
 /// always throws here too. Legacy <c>PerformValidation</c> was empty (no real business rule to replicate).
+///
+/// <para>
+/// ONE RECORD PER TENANT, as legacy: its screen had New and Delete switched off
+/// (<c>CustomizeAllActionController</c>) and <c>SysService.GetDocumentSettings</c> created the record from
+/// the tenant's config keys the first time anything read it. So the list creates it through
+/// <see cref="ISysSettingsAccessor"/> when it is missing, and a second record is refused.
+/// </para>
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_SystemSettings_DocumentSettings)]
 public class ManageDocumentSettingsAppService : HCMv3AppServiceBase, IManageDocumentSettingsAppService
 {
     private readonly IRepository<ManageDocumentSettings> _repository;
     private readonly IFileStore _fileStore;
+    private readonly ISysSettingsAccessor _sysSettingsAccessor;
 
-    public ManageDocumentSettingsAppService(IRepository<ManageDocumentSettings> repository, IFileStore fileStore)
+    public ManageDocumentSettingsAppService(
+        IRepository<ManageDocumentSettings> repository,
+        IFileStore fileStore,
+        ISysSettingsAccessor sysSettingsAccessor)
     {
         _repository = repository;
         _fileStore = fileStore;
+        _sysSettingsAccessor = sysSettingsAccessor;
     }
 
     public async Task<PagedResultDto<DocumentSettingsListDto>> GetDocumentSettingsList(PagedAndSortedResultRequestDto input)
     {
+        // Legacy GetDocumentSettings: the first read creates the tenant's record from its config keys.
+        await _sysSettingsAccessor.GetDocumentSettingsAsync();
+
         var query = _repository.GetAll();
 
         var totalCount = await query.CountAsync();
@@ -115,6 +131,11 @@ public class ManageDocumentSettingsAppService : HCMv3AppServiceBase, IManageDocu
     [AbpAuthorize(AppPermissions.Pages_SystemSettings_DocumentSettings_Create)]
     protected virtual async Task CreateAsync(DocumentSettingsEditDto input)
     {
+        if (await _repository.GetAll().AnyAsync())
+        {
+            throw new UserFriendlyException(L("SystemSettingsRecordAlreadyExists"));
+        }
+
         var entity = new ManageDocumentSettings
         {
             EnableDocSaveInFileSystem = input.EnableDocSaveInFileSystem,

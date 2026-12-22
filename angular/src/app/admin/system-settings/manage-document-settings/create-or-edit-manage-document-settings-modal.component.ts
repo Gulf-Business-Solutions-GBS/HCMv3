@@ -47,6 +47,11 @@ export class CreateOrEditManageDocumentSettingsModalComponent extends AppCompone
             });
         } else {
             this._service.getDocumentSettingsForEdit(id).subscribe((result) => {
+                // A blank location means the default one; show it selected instead of an empty picker.
+                if (!result.fileStorageRootName) {
+                    const roots = result.availableRoots || [];
+                    result.fileStorageRootName = roots.find((r) => r.isDefault)?.name ?? roots[0]?.name;
+                }
                 this.record.set(result);
                 this.modal().show();
             });
