@@ -60,7 +60,7 @@ export class CreateOrEditManageGeneralSettingsModalComponent extends AppComponen
     }
 
     onShown(): void {
-        document.getElementById('GeneralSettings_DateEditMask')?.focus();
+        document.getElementById('GeneralSettings_StartupDashboard')?.focus();
     }
 
     save(): void {

@@ -22,58 +22,16 @@
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
-                        <fieldset class="mb-5">
+                        <fieldset>
                             <legend>{{ 'GeneralSettings' | localize }}</legend>
+                            <!--
+                                Two columns, row by row, as the legacy detail view lays them out:
+                                Startup Dashboard | Disable Auto Empcode, then the date fields and their
+                                switches on the left against the time fields, filter condition and Hangfire
+                                switch on the right.
+                            -->
                             <div class="row">
-                                <div class="col-md-6 mb-5">
-                                    <label class="form-label" for="GeneralSettings_DateEditMask">{{ 'DateEditMask' | localize }}</label>
-                                    <input
-                                        id="GeneralSettings_DateEditMask"
-                                        type="text"
-                                        class="form-control"
-                                        name="DateEditMask"
-                                        maxlength="64"
-                                        [ngModel]="record().dateEditMask"
-                                        (ngModelChange)="updateField('dateEditMask', $event)" />
-                                </div>
-                                <div class="col-md-6 mb-5">
-                                    <label class="form-label" for="GeneralSettings_DateDisplayFormat">{{ 'DateDisplayFormat' | localize }}</label>
-                                    <input
-                                        id="GeneralSettings_DateDisplayFormat"
-                                        type="text"
-                                        class="form-control"
-                                        name="DateDisplayFormat"
-                                        maxlength="64"
-                                        [ngModel]="record().dateDisplayFormat"
-                                        (ngModelChange)="updateField('dateDisplayFormat', $event)" />
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 mb-5">
-                                    <label class="form-label" for="GeneralSettings_TimeEditMask">{{ 'TimeEditMask' | localize }}</label>
-                                    <input
-                                        id="GeneralSettings_TimeEditMask"
-                                        type="text"
-                                        class="form-control"
-                                        name="TimeEditMask"
-                                        maxlength="64"
-                                        [ngModel]="record().timeEditMask"
-                                        (ngModelChange)="updateField('timeEditMask', $event)" />
-                                </div>
-                                <div class="col-md-6 mb-5">
-                                    <label class="form-label" for="GeneralSettings_TimeDisplayFormat">{{ 'TimeDisplayFormat' | localize }}</label>
-                                    <input
-                                        id="GeneralSettings_TimeDisplayFormat"
-                                        type="text"
-                                        class="form-control"
-                                        name="TimeDisplayFormat"
-                                        maxlength="64"
-                                        [ngModel]="record().timeDisplayFormat"
-                                        (ngModelChange)="updateField('timeDisplayFormat', $event)" />
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 mb-5">
+                                <div class="col-md-7 mb-5">
                                     <label class="form-label" for="GeneralSettings_StartupDashboard">{{ 'StartupDashboard' | localize }}</label>
                                     <input
                                         id="GeneralSettings_StartupDashboard"
@@ -83,8 +41,89 @@
                                         maxlength="256"
                                         [ngModel]="record().startupDashboard"
                                         (ngModelChange)="updateField('startupDashboard', $event)" />
+                                    <small class="form-text text-muted">{{ 'StartupDashboardHint' | localize }}</small>
                                 </div>
-                                <div class="col-md-6 mb-5">
+                                <div class="col-md-5 mb-5">
+                                    <div class="form-check form-switch mt-md-9">
+                                        <input
+                                            id="GeneralSettings_DisableAutoEmpcode"
+                                            type="checkbox"
+                                            class="form-check-input"
+                                            name="DisableAutoEmpcode"
+                                            [ngModel]="record().disableAutoEmpcode"
+                                            (ngModelChange)="updateField('disableAutoEmpcode', $event)" />
+                                        <label class="form-check-label" for="GeneralSettings_DisableAutoEmpcode">{{ 'DisableAutoEmpcode' | localize }}</label>
+                                    </div>
+                                    <small class="form-text text-muted">{{ 'DisableAutoEmpcodeHint' | localize }}</small>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-7 mb-5">
+                                    <label class="form-label" for="GeneralSettings_DateEditMask">{{ 'DateEditMask' | localize }}</label>
+                                    <input
+                                        id="GeneralSettings_DateEditMask"
+                                        type="text"
+                                        class="form-control"
+                                        name="DateEditMask"
+                                        maxlength="64"
+                                        [ngModel]="record().dateEditMask"
+                                        (ngModelChange)="updateField('dateEditMask', $event)" />
+                                    <small class="form-text text-muted">{{ 'DateEditMaskHint' | localize }}</small>
+                                </div>
+                                <div class="col-md-5 mb-5">
+                                    <label class="form-label" for="GeneralSettings_TimeEditMask">{{ 'TimeEditMask' | localize }}</label>
+                                    <input
+                                        id="GeneralSettings_TimeEditMask"
+                                        type="text"
+                                        class="form-control"
+                                        name="TimeEditMask"
+                                        maxlength="64"
+                                        [ngModel]="record().timeEditMask"
+                                        (ngModelChange)="updateField('timeEditMask', $event)" />
+                                    <small class="form-text text-muted">{{ 'TimeEditMaskHint' | localize }}</small>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-7 mb-5">
+                                    <label class="form-label" for="GeneralSettings_DateDisplayFormat">{{ 'DateDisplayFormat' | localize }}</label>
+                                    <input
+                                        id="GeneralSettings_DateDisplayFormat"
+                                        type="text"
+                                        class="form-control"
+                                        name="DateDisplayFormat"
+                                        maxlength="64"
+                                        [ngModel]="record().dateDisplayFormat"
+                                        (ngModelChange)="updateField('dateDisplayFormat', $event)" />
+                                    <small class="form-text text-muted">{{ 'DateDisplayFormatHint' | localize }}</small>
+                                </div>
+                                <div class="col-md-5 mb-5">
+                                    <label class="form-label" for="GeneralSettings_TimeDisplayFormat">{{ 'TimeDisplayFormat' | localize }}</label>
+                                    <input
+                                        id="GeneralSettings_TimeDisplayFormat"
+                                        type="text"
+                                        class="form-control"
+                                        name="TimeDisplayFormat"
+                                        maxlength="64"
+                                        [ngModel]="record().timeDisplayFormat"
+                                        (ngModelChange)="updateField('timeDisplayFormat', $event)" />
+                                    <small class="form-text text-muted">{{ 'TimeDisplayFormatHint' | localize }}</small>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-7 mb-5">
+                                    <div class="form-check form-switch mt-md-9">
+                                        <input
+                                            id="GeneralSettings_NoticePeriodDaysExcludingSubmissionDate"
+                                            type="checkbox"
+                                            class="form-check-input"
+                                            name="NoticePeriodDaysExcludingSubmissionDate"
+                                            [ngModel]="record().noticePeriodDaysExcludingSubmissionDate"
+                                            (ngModelChange)="updateField('noticePeriodDaysExcludingSubmissionDate', $event)" />
+                                        <label class="form-check-label" for="GeneralSettings_NoticePeriodDaysExcludingSubmissionDate">{{ 'NoticePeriodDaysExcludingSubmissionDate' | localize }}</label>
+                                    </div>
+                                    <small class="form-text text-muted">{{ 'NoticePeriodDaysExcludingSubmissionDateHint' | localize }}</small>
+                                </div>
+                                <div class="col-md-5 mb-5">
                                     <label class="form-label" for="GeneralSettings_AutoFilterColumnCondition">{{ 'AutoFilterColumnCondition' | localize }}</label>
                                     <select
                                         id="GeneralSettings_AutoFilterColumnCondition"
@@ -96,37 +135,11 @@
                                             <option [ngValue]="option.value">{{ option.name | localize }}</option>
                                         }
                                     </select>
+                                    <small class="form-text text-muted">{{ 'AutoFilterColumnConditionHint' | localize }}</small>
                                 </div>
                             </div>
-                        </fieldset>
-                        <fieldset>
-                            <legend>{{ 'Options' | localize }}</legend>
                             <div class="row">
-                                <div class="col-md-4 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="GeneralSettings_DisableAutoEmpcode"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="DisableAutoEmpcode"
-                                            [ngModel]="record().disableAutoEmpcode"
-                                            (ngModelChange)="updateField('disableAutoEmpcode', $event)" />
-                                        <label class="form-check-label" for="GeneralSettings_DisableAutoEmpcode">{{ 'DisableAutoEmpcode' | localize }}</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-4 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="GeneralSettings_NoticePeriodDaysExcludingSubmissionDate"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="NoticePeriodDaysExcludingSubmissionDate"
-                                            [ngModel]="record().noticePeriodDaysExcludingSubmissionDate"
-                                            (ngModelChange)="updateField('noticePeriodDaysExcludingSubmissionDate', $event)" />
-                                        <label class="form-check-label" for="GeneralSettings_NoticePeriodDaysExcludingSubmissionDate">{{ 'NoticePeriodDaysExcludingSubmissionDate' | localize }}</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-4 mb-5 d-flex align-items-end">
+                                <div class="col-md-7 mb-5">
                                     <div class="form-check form-switch">
                                         <input
                                             id="GeneralSettings_EnableGridDataAccessModeServer"
@@ -137,10 +150,9 @@
                                             (ngModelChange)="updateField('enableGridDataAccessModeServer', $event)" />
                                         <label class="form-check-label" for="GeneralSettings_EnableGridDataAccessModeServer">{{ 'EnableGridDataAccessModeServer' | localize }}</label>
                                     </div>
+                                    <small class="form-text text-muted">{{ 'EnableGridDataAccessModeServerHint' | localize }}</small>
                                 </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-4 mb-5 d-flex align-items-end">
+                                <div class="col-md-5 mb-5">
                                     <div class="form-check form-switch">
                                         <input
                                             id="GeneralSettings_StartHangfire"
@@ -151,6 +163,7 @@
                                             (ngModelChange)="updateField('startHangfire', $event)" />
                                         <label class="form-check-label" for="GeneralSettings_StartHangfire">{{ 'StartHangfire' | localize }}</label>
                                     </div>
+                                    <small class="form-text text-muted">{{ 'StartHangfireHint' | localize }}</small>
                                 </div>
                             </div>
                         </fieldset>

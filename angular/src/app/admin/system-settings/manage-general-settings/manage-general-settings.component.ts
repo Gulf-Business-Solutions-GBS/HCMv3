@@ -2,11 +2,7 @@ import { Component, OnInit, inject, viewChild, signal } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { AppComponentBase } from '@shared/common/app-component-base';
-import {
-    ManageGeneralSettingsListDto,
-    ManageGeneralSettingsServiceProxy,
-    AutoFilterColumnCondition,
-} from '@shared/service-proxies/service-proxies';
+import { ManageGeneralSettingsListDto, ManageGeneralSettingsServiceProxy } from '@shared/service-proxies/service-proxies';
 import { Table, TableModule } from 'primeng/table';
 import { Paginator, PaginatorModule } from 'primeng/paginator';
 import { LazyLoadEvent, MenuItem } from 'primeng/api';
@@ -19,7 +15,6 @@ import { SubHeaderComponent } from '@app/shared/common/sub-header/sub-header.com
 import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
-import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 
 @Component({
     templateUrl: './manage-general-settings.component.html',
@@ -36,7 +31,6 @@ import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
         CreateOrEditManageGeneralSettingsModalComponent,
         LocalizePipe,
         PermissionPipe,
-        PermissionAnyPipe,
     ],
 })
 export class ManageGeneralSettingsComponent extends AppComponentBase implements OnInit {
@@ -47,12 +41,6 @@ export class ManageGeneralSettingsComponent extends AppComponentBase implements 
     readonly paginator = viewChild<Paginator>('paginator');
 
     readonly activeMenuItems = signal<MenuItem[]>([]);
-
-    readonly autoFilterConditionLabels: Record<number, string> = {
-        [AutoFilterColumnCondition.BeginsWith]: 'BeginsWith',
-        [AutoFilterColumnCondition.Contains]: 'Contains',
-        [AutoFilterColumnCondition.Equals]: 'Equals',
-    };
 
     ngOnInit(): void {
         // Intentionally empty: the PrimeNG table's (onLazyLoad) triggers the first getRecords().
@@ -85,15 +73,12 @@ export class ManageGeneralSettingsComponent extends AppComponentBase implements 
         this.getRecords({ first: this.paginator().getPage() * rows, rows } as LazyLoadEvent);
     }
 
-    createRecord(): void {
-        this.createOrEditModal().show();
-    }
-
     showMenu(event: Event, record: ManageGeneralSettingsListDto, menu: any): void {
         this.activeMenuItems.set(this.getMenuItems(record));
         menu.toggle(event);
     }
 
+    /** Edit only: legacy keeps one settings record per tenant, with New and Delete switched off. */
     getMenuItems(record: ManageGeneralSettingsListDto): MenuItem[] {
         const items: MenuItem[] = [];
 
@@ -105,25 +90,6 @@ export class ManageGeneralSettingsComponent extends AppComponentBase implements 
             });
         }
 
-        if (this.permission.isGranted('Pages.SystemSettings.GeneralSettings.Delete')) {
-            items.push({
-                label: this.l('Delete'),
-                icon: 'pi pi-trash',
-                command: () => this.deleteRecord(record),
-            });
-        }
-
         return items;
-    }
-
-    deleteRecord(record: ManageGeneralSettingsListDto): void {
-        this.message.confirm(this.l('AreYouSure'), this.l('AreYouSure'), (isConfirmed) => {
-            if (isConfirmed) {
-                this._service.deleteGeneralSettings(record.id).subscribe(() => {
-                    this.reloadPage();
-                    this.notify.success(this.l('SuccessfullyDeleted'));
-                });
-            }
-        });
     }
 }

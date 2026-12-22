@@ -9,6 +9,7 @@ using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
 using HCMv3.SystemSettings.Dto;
+using HCMv3.SystemSettings.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace HCMv3.SystemSettings;
@@ -17,19 +18,47 @@ namespace HCMv3.SystemSettings;
 /// Application service for <see cref="ManageGeneralSettings"/>. Legacy <c>OnDeleting</c> unconditionally
 /// throws ("You can't delete record. Please contact administrator."), so <see cref="DeleteGeneralSettings"/>
 /// always throws here too. Legacy <c>PerformValidation</c> was empty (no real business rule to replicate).
+///
+/// <para>
+/// ONE RECORD PER TENANT, as legacy: its screen had New and Delete switched off
+/// (<c>CustomizeAllActionController</c>) and <c>SysService.GetGeneralSettings</c> created the record from
+/// the tenant's config keys the first time anything read it. So the list creates it through
+/// <see cref="ISysSettingsAccessor"/> when it is missing, and a second record is refused.
+/// </para>
+///
+/// <para>
+/// What each setting drives lives with its consumer, not here: <c>DisableAutoEmpcode</c> in
+/// <c>EmployeesAppService</c> (the employee code is typed in instead of generated),
+/// <c>DateEditMask</c> / <c>TimeEditMask</c> in <c>SysSettingsAccessor.GetSysDateFormatAsync</c> and
+/// <c>GetSysTimeFormatAsync</c> (blank falls back to <c>dd/MM/yyyy</c> and <c>HH:mm</c>),
+/// <c>StartupDashboard</c> in <c>SessionAppService</c> and the Angular <c>startupDashboardGuard</c> (the
+/// landing route), and <c>NoticePeriodDaysExcludingSubmissionDate</c> in
+/// <c>EmployeeSeparationExitService</c> (last day minus submission date, plus one day unless this is on).
+/// <c>DateDisplayFormat</c>, <c>TimeDisplayFormat</c>, <c>EnableGridDataAccessModeServer</c>,
+/// <c>StartHangfire</c> and <c>AutoFilterColumnCondition</c> configured the legacy XAF grids and web host;
+/// they are stored and edited as in legacy but nothing in this application reads them.
+/// </para>
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_SystemSettings_GeneralSettings)]
 public class ManageGeneralSettingsAppService : HCMv3AppServiceBase, IManageGeneralSettingsAppService
 {
     private readonly IRepository<ManageGeneralSettings> _repository;
 
-    public ManageGeneralSettingsAppService(IRepository<ManageGeneralSettings> repository)
+    private readonly ISysSettingsAccessor _sysSettingsAccessor;
+
+    public ManageGeneralSettingsAppService(
+        IRepository<ManageGeneralSettings> repository,
+        ISysSettingsAccessor sysSettingsAccessor)
     {
         _repository = repository;
+        _sysSettingsAccessor = sysSettingsAccessor;
     }
 
     public async Task<PagedResultDto<ManageGeneralSettingsListDto>> GetGeneralSettingsList(PagedAndSortedResultRequestDto input)
     {
+        // Legacy GetGeneralSettings: the first read creates the tenant's record from its config keys.
+        await _sysSettingsAccessor.GetGeneralSettingsAsync();
+
         var query = _repository.GetAll();
 
         var totalCount = await query.CountAsync();
@@ -71,6 +100,11 @@ public class ManageGeneralSettingsAppService : HCMv3AppServiceBase, IManageGener
     [AbpAuthorize(AppPermissions.Pages_SystemSettings_GeneralSettings_Create)]
     protected virtual async Task CreateAsync(ManageGeneralSettingsEditDto input)
     {
+        if (await _repository.GetAll().AnyAsync())
+        {
+            throw new UserFriendlyException(L("SystemSettingsRecordAlreadyExists"));
+        }
+
         var entity = new ManageGeneralSettings
         {
             DisableAutoEmpcode = input.DisableAutoEmpcode,

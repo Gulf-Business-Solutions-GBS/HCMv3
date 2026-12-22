@@ -1,16 +1,5 @@
 <div [@routerTransition]>
-    <sub-header [title]="'GeneralSettings' | localize" [description]="'SystemSettings' | localize">
-        <div role="actions">
-            @if ('Pages.SystemSettings.GeneralSettings.Create' | permission) {
-                <button (click)="createRecord()" class="btn btn-primary float-end">
-                    <i class="fa fa-plus btn-md-icon"></i>
-                    <span class="d-none d-md-inline-block">
-                        {{ 'CreateNew' | localize }}
-                    </span>
-                </button>
-            }
-        </div>
-    </sub-header>
+    <sub-header [title]="'GeneralSettings' | localize" [description]="'SystemSettings' | localize" />
 
     <div [class]="containerClass">
         <div class="card card-custom">
@@ -29,32 +18,31 @@
                             [lazy]="true"
                             [scrollable]="true"
                             scrollDirection="horizontal"
-                            [tableStyle]="{ 'min-width': '140rem' }"
+                            [tableStyle]="{ 'min-width': '100rem' }"
                             [resizableColumns]="primengTableHelper.resizableColumns">
                             <ng-template #header>
                                 <tr>
                                     <th
                                         style="width: 130px"
-                                        [hidden]="!(['Pages.SystemSettings.GeneralSettings.Edit', 'Pages.SystemSettings.GeneralSettings.Delete'] | permissionAny)">
+                                        [hidden]="!('Pages.SystemSettings.GeneralSettings.Edit' | permission)">
                                         {{ 'Actions' | localize }}
                                     </th>
+                                    <!-- The legacy list view's columns, in its order (it hides the notice period and filter condition). -->
                                     <th style="min-width: 180px">{{ 'DisableAutoEmpcode' | localize }}</th>
                                     <th style="min-width: 150px">{{ 'DateEditMask' | localize }}</th>
                                     <th style="min-width: 170px">{{ 'DateDisplayFormat' | localize }}</th>
                                     <th style="min-width: 150px">{{ 'TimeEditMask' | localize }}</th>
                                     <th style="min-width: 170px">{{ 'TimeDisplayFormat' | localize }}</th>
                                     <th style="min-width: 170px">{{ 'StartupDashboard' | localize }}</th>
-                                    <th style="min-width: 250px">{{ 'NoticePeriodDaysExcludingSubmissionDate' | localize }}</th>
                                     <th style="min-width: 230px">{{ 'EnableGridDataAccessModeServer' | localize }}</th>
                                     <th style="min-width: 150px">{{ 'StartHangfire' | localize }}</th>
-                                    <th style="min-width: 200px">{{ 'AutoFilterColumnCondition' | localize }}</th>
                                 </tr>
                             </ng-template>
                             <ng-template #body let-record="$implicit">
                                 <tr>
                                     <td
                                         style="width: 130px"
-                                        [hidden]="!(['Pages.SystemSettings.GeneralSettings.Edit', 'Pages.SystemSettings.GeneralSettings.Delete'] | permissionAny)">
+                                        [hidden]="!('Pages.SystemSettings.GeneralSettings.Edit' | permission)">
                                         <button
                                             type="button"
                                             class="btn btn-primary btn-sm dropdown-toggle"
@@ -71,16 +59,12 @@
                                     <td style="min-width: 150px">{{ record.timeEditMask }}</td>
                                     <td style="min-width: 170px">{{ record.timeDisplayFormat }}</td>
                                     <td style="min-width: 170px">{{ record.startupDashboard }}</td>
-                                    <td style="min-width: 250px">
-                                        <i class="fa" [ngClass]="record.noticePeriodDaysExcludingSubmissionDate ? 'fa-check text-success' : 'fa-times text-muted'"></i>
-                                    </td>
                                     <td style="min-width: 230px">
                                         <i class="fa" [ngClass]="record.enableGridDataAccessModeServer ? 'fa-check text-success' : 'fa-times text-muted'"></i>
                                     </td>
                                     <td style="min-width: 150px">
                                         <i class="fa" [ngClass]="record.startHangfire ? 'fa-check text-success' : 'fa-times text-muted'"></i>
                                     </td>
-                                    <td style="min-width: 200px">{{ autoFilterConditionLabels[record.autoFilterColumnCondition] | localize }}</td>
                                 </tr>
                             </ng-template>
                         </p-table>

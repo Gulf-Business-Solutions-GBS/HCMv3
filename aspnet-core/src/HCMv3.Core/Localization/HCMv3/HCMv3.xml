@@ -4285,6 +4285,16 @@
     <text name="EnableGridDataAccessModeServer">Enable Grid Data Access Mode Server</text>
     <text name="StartHangfire">Start Hangfire</text>
     <text name="AutoFilterColumnCondition">Auto Filter Column Condition</text>
+    <text name="StartupDashboardHint">The page users land on after signing in, as an application route such as /app/main/home. Leave empty for the standard start page.</text>
+    <text name="DisableAutoEmpcodeHint">The employee code is typed in on the employee profile instead of being generated automatically.</text>
+    <text name="DateEditMaskHint">The date format used in emails and generated messages. Left empty, dd/MM/yyyy is used.</text>
+    <text name="TimeEditMaskHint">The time format used in emails and generated messages. Left empty, HH:mm is used.</text>
+    <text name="DateDisplayFormatHint">The display date format of the previous system, for example {0:dd/MM/yyyy}. Kept for reference; screens here show dates in each user's own language format.</text>
+    <text name="TimeDisplayFormatHint">The display time format of the previous system, for example {0:HH\:mm}. Kept for reference; screens here show times in each user's own language format.</text>
+    <text name="NoticePeriodDaysExcludingSubmissionDateHint">On an employee separation, count the notice period from the day after the submission date. Switched off, the submission date itself counts as the first day.</text>
+    <text name="AutoFilterColumnConditionHint">How the column filters matched text in the previous system's lists. Kept for reference; lists here always search for text contained in the value.</text>
+    <text name="EnableGridDataAccessModeServerHint">Made the previous system's lists load from the server page by page. Kept for reference; lists here always do.</text>
+    <text name="StartHangfireHint">Started the background job server in the previous system. Kept for reference; background jobs here are switched on by whoever runs the server.</text>
     <text name="BeginsWith">Begins With</text>
     <text name="Contains">Contains</text>
     <text name="Equals">Equals</text>

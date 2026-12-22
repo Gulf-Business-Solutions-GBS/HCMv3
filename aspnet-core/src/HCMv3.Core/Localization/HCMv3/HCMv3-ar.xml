@@ -4224,6 +4224,16 @@
     <text name="EnableGridDataAccessModeServer">تفعيل جلب بيانات الجداول من الخادم</text>
     <text name="StartHangfire">تشغيل Hangfire</text>
     <text name="AutoFilterColumnCondition">شرط الترشيح التلقائي للأعمدة</text>
+    <text name="StartupDashboardHint">الصفحة التي تُفتح للمستخدم بعد تسجيل الدخول، وتُكتب كمسار داخل التطبيق مثل ‎/app/main/home. اتركه فارغاً لاستخدام صفحة البداية المعتادة.</text>
+    <text name="DisableAutoEmpcodeHint">يُكتب رقم الموظف يدوياً في ملف الموظف بدلاً من توليده تلقائياً.</text>
+    <text name="DateEditMaskHint">صيغة التاريخ المستخدمة في الرسائل البريدية والرسائل المولّدة. إذا تُرك فارغاً تُستخدم الصيغة dd/MM/yyyy.</text>
+    <text name="TimeEditMaskHint">صيغة الوقت المستخدمة في الرسائل البريدية والرسائل المولّدة. إذا تُرك فارغاً تُستخدم الصيغة HH:mm.</text>
+    <text name="DateDisplayFormatHint">صيغة عرض التاريخ في النظام السابق، مثل {0:dd/MM/yyyy}. محفوظة للمرجعية فقط؛ الشاشات هنا تعرض التاريخ بصيغة لغة كل مستخدم.</text>
+    <text name="TimeDisplayFormatHint">صيغة عرض الوقت في النظام السابق، مثل {0:HH\:mm}. محفوظة للمرجعية فقط؛ الشاشات هنا تعرض الوقت بصيغة لغة كل مستخدم.</text>
+    <text name="NoticePeriodDaysExcludingSubmissionDateHint">عند إنهاء خدمة الموظف، تُحسب فترة الإشعار ابتداءً من اليوم التالي لتاريخ التقديم. عند إيقافه يُحسب تاريخ التقديم نفسه يوماً أول.</text>
+    <text name="AutoFilterColumnConditionHint">طريقة مطابقة النص في ترشيح أعمدة القوائم في النظام السابق. محفوظة للمرجعية فقط؛ القوائم هنا تبحث دائماً عن النص ضمن القيمة.</text>
+    <text name="EnableGridDataAccessModeServerHint">كان يجعل قوائم النظام السابق تُحمَّل من الخادم صفحةً صفحة. محفوظ للمرجعية فقط؛ القوائم هنا تعمل بهذه الطريقة دائماً.</text>
+    <text name="StartHangfireHint">كان يشغّل خادم المهام الخلفية في النظام السابق. محفوظ للمرجعية فقط؛ المهام الخلفية هنا يفعّلها من يدير الخادم.</text>
     <text name="BeginsWith">يبدأ بـ</text>
     <text name="Contains">يحتوي على</text>
     <text name="Equals">يساوي</text>
