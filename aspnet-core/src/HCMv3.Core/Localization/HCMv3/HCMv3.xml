@@ -4271,6 +4271,10 @@
     <text name="EnableAutoWageAccountEntry">Enable Auto Wage Account Entry</text>
     <text name="AllowDuplicateCodeInCostElement">Allow Duplicate Code In Cost Element</text>
     <text name="FIPostingAfterPayrollExit">FI Posting After Payroll Exit</text>
+    <text name="SeparateProvisionPostingHint">Post provisions as a journal of their own, separate from the payroll/salary journal.</text>
+    <text name="EnableAutoWageAccountEntryHint">When an employee moves to another cost centre, copy their wage accounts onto the new assignment's dates with the Location cost element replaced.</text>
+    <text name="AllowDuplicateCodeInCostElementHint">Allow the same cost element code under different cost element types.</text>
+    <text name="FIPostingAfterPayrollExitHint">Limit the bank file export to the date the payroll area's control record allows.</text>
     <text name="DisableAutoEmpcode">Disable Auto Employee Code</text>
     <text name="DateEditMask">Date Edit Mask</text>
     <text name="DateDisplayFormat">Date Display Format</text>

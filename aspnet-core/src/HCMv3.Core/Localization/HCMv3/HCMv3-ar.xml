@@ -4210,6 +4210,10 @@
     <text name="EnableAutoWageAccountEntry">تفعيل القيد التلقائي لحسابات الأجور</text>
     <text name="AllowDuplicateCodeInCostElement">السماح بتكرار الرمز في عنصر التكلفة</text>
     <text name="FIPostingAfterPayrollExit">القيود المحاسبية بعد إقفال الرواتب</text>
+    <text name="SeparateProvisionPostingHint">ترحيل المخصصات في قيد مستقل عن قيد الرواتب.</text>
+    <text name="EnableAutoWageAccountEntryHint">عند نقل الموظف إلى مركز تكلفة آخر، تُنسخ حسابات الأجور الخاصة به على تواريخ التعيين الجديد مع استبدال عنصر تكلفة الموقع.</text>
+    <text name="AllowDuplicateCodeInCostElementHint">السماح باستخدام نفس رمز عنصر التكلفة ضمن أنواع مختلفة من عناصر التكلفة.</text>
+    <text name="FIPostingAfterPayrollExitHint">حصر تصدير ملف البنك حتى التاريخ الذي يسمح به سجل التحكم بالرواتب لمنطقة الرواتب.</text>
     <text name="DisableAutoEmpcode">تعطيل الترقيم التلقائي للموظفين</text>
     <text name="DateEditMask">قناع إدخال التاريخ</text>
     <text name="DateDisplayFormat">صيغة عرض التاريخ</text>
