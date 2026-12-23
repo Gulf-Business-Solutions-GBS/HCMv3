@@ -12,6 +12,7 @@ import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { EmployeeSubGroupsComponent } from '../../employee-sub-groups/employee-sub-groups.component';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 /**
  * One salary profile, laid out like the legacy EmployeeGroup detail view: its own fields edited in place
@@ -21,6 +22,7 @@ import { EmployeeSubGroupsComponent } from '../../employee-sub-groups/employee-s
     templateUrl: './employee-group-detail.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        NameArFromNameEnDirective,
         FormsModule,
         SubHeaderComponent,
         RecordBreadcrumbComponent,
@@ -106,14 +108,6 @@ export class EmployeeGroupDetailComponent extends AppComponentBase implements On
                     this.load(record.id);
                 }
             });
-    }
-
-    /** Legacy NameEn setter: a blank Arabic name takes the English name once it is typed. */
-    mirrorNameAr(): void {
-        const current = this.record();
-        if (current?.nameEn && !current.nameAr) {
-            this.updateField('nameAr', current.nameEn);
-        }
     }
 
     updateField(field: keyof CreateOrEditEmployeeGroupDto, value: any): void {

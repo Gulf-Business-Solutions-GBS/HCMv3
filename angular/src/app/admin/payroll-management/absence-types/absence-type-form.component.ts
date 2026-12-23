@@ -23,6 +23,7 @@ import {
 import { ValidationMessagesComponent } from '../../../../shared/utils/validation-messages.component';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { AttachmentsComponent } from '../../../shared/common/attachments/attachments.component';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 /**
  * The absence type's own fields, shared by the Create/Edit modal and the absence type detail page.
@@ -35,7 +36,7 @@ import { AttachmentsComponent } from '../../../shared/common/attachments/attachm
     selector: 'absenceTypeForm',
     templateUrl: './absence-type-form.component.html',
     viewProviders: [{ provide: ControlContainer, useExisting: NgForm }],
-    imports: [FormsModule, ValidationMessagesComponent, LocalizePipe, AttachmentsComponent],
+    imports: [NameArFromNameEnDirective, FormsModule, ValidationMessagesComponent, LocalizePipe, AttachmentsComponent],
 })
 export class AbsenceTypeFormComponent extends AppComponentBase implements OnInit {
     private _wageTypesService = inject(WageTypesServiceProxy);

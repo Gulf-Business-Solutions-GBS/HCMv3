@@ -15,11 +15,19 @@ import { FormsModule } from '@angular/forms';
 import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 @Component({
     selector: 'createOrEditWorkflowRoleModal',
     templateUrl: './create-or-edit-workflow-role-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [
+        NameArFromNameEnDirective,
+        AppBsModalDirective,
+        FormsModule,
+        ValidationMessagesComponent,
+        ButtonBusyDirective,
+        LocalizePipe,
+    ],
 })
 export class CreateOrEditWorkflowRoleModalComponent extends AppComponentBase {
     private _service = inject(WorkflowRolesServiceProxy);
@@ -85,17 +93,6 @@ export class CreateOrEditWorkflowRoleModalComponent extends AppComponentBase {
     close(): void {
         this.active.set(false);
         this.modal().hide();
-    }
-
-    /**
-     * Legacy WorkflowRole.NameEn setter (ImmediatePostData): once the English name is entered, an empty Arabic
-     * name takes it. Run on leaving the field, not per keystroke, or only the first letter would be copied.
-     */
-    onNameEnCommitted(): void {
-        const record = this.record();
-        if (record.nameEn?.trim() && !record.nameAr?.trim()) {
-            this.updateField('nameAr', record.nameEn);
-        }
     }
 
     updateField(field: keyof CreateOrEditWorkflowRoleDto, value: any): void {

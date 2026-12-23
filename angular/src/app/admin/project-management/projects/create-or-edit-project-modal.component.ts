@@ -19,6 +19,7 @@ import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 /** One row of the Project Wage Types grid; the key identifies it on screen. */
 interface WageTypeRow {
@@ -30,6 +31,7 @@ interface WageTypeRow {
     selector: 'createOrEditProjectModal',
     templateUrl: './create-or-edit-project-modal.component.html',
     imports: [
+        NameArFromNameEnDirective,
         DateInputDirective,
         AppBsModalDirective,
         FormsModule,

@@ -19,6 +19,7 @@ import { DateTime } from 'luxon';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 import { SelectModule } from 'primeng/select';
 import { EmployeeDependantExceptionsTabComponent } from './employee-dependant-exceptions-tab.component';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 /**
  * One dependant of an employee, laid out as legacy (LHRMS) EmployeeDependant: Employee, names, dependant type and
@@ -29,6 +30,7 @@ import { EmployeeDependantExceptionsTabComponent } from './employee-dependant-ex
     selector: 'createOrEditEmployeeDependantModal',
     templateUrl: './create-or-edit-employee-dependant-modal.component.html',
     imports: [
+        NameArFromNameEnDirective,
         DateInputDirective,
         AppBsModalDirective,
         FormsModule,
@@ -203,17 +205,6 @@ export class CreateOrEditEmployeeDependantModalComponent extends AppComponentBas
         if (this.detailsChanged()) {
             this.detailsChanged.set(false);
             this.modalSave.emit();
-        }
-    }
-
-    /**
-     * Legacy NameEn setter: once the English name is entered, Name (Ar) takes it if still empty. Done on leaving
-     * the field, as legacy did on commit -- per keystroke it would copy only the first letter.
-     */
-    copyNameEnToNameAr(): void {
-        const record = this.record();
-        if (!record.nameAr && record.nameEn) {
-            this.updateField('nameAr', record.nameEn);
         }
     }
 

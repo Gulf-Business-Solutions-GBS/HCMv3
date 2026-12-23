@@ -12,11 +12,19 @@ import { FormsModule } from '@angular/forms';
 import { ValidationMessagesComponent } from '../../../../shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '../../../../shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 @Component({
     selector: 'createOrEditAccessUnitModal',
     templateUrl: './create-or-edit-access-unit-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [
+        NameArFromNameEnDirective,
+        AppBsModalDirective,
+        FormsModule,
+        ValidationMessagesComponent,
+        ButtonBusyDirective,
+        LocalizePipe,
+    ],
 })
 export class CreateOrEditAccessUnitModalComponent extends AppComponentBase {
     private _accessUnitsService = inject(AccessUnitsServiceProxy);
@@ -48,14 +56,6 @@ export class CreateOrEditAccessUnitModalComponent extends AppComponentBase {
 
     onShown(): void {
         document.getElementById('AccessUnit_NameEn')?.focus();
-    }
-
-    /** LHRMS fills Name (Arabic) from Name (English) when it is still empty. */
-    fillNameArFromNameEn(): void {
-        const current = this.accessUnit();
-        if (!current.nameAr && current.nameEn) {
-            this.updateField('nameAr', current.nameEn);
-        }
     }
 
     save(): void {

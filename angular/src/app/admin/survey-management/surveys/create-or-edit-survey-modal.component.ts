@@ -15,11 +15,13 @@ import { ButtonBusyDirective } from '../../../../shared/utils/button-busy.direct
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 @Component({
     selector: 'createOrEditSurveyModal',
     templateUrl: './create-or-edit-survey-modal.component.html',
     imports: [
+        NameArFromNameEnDirective,
         DateInputDirective,
         AppBsModalDirective,
         FormsModule,
@@ -81,14 +83,6 @@ export class CreateOrEditSurveyModalComponent extends AppComponentBase {
                 this.close();
                 this.modalSave.emit();
             });
-    }
-
-    /** Legacy parity: leaving the English name fills a blank Arabic name with it. */
-    defaultNameAr(): void {
-        const survey = this.survey();
-        if (survey.nameEn && !survey.nameAr) {
-            this.updateField('nameAr', survey.nameEn);
-        }
     }
 
     /** Legacy parity: a new question is a Text Box; Order No 0 is numbered on save. */

@@ -22,6 +22,7 @@ import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 /** An attendance row being edited; the key identifies it on screen, as a new row has no id yet. */
 interface AttendanceRow {
@@ -40,6 +41,7 @@ interface AttendanceRow {
     selector: 'createOrEditTrainingScheduleModal',
     templateUrl: './create-or-edit-training-schedule-modal.component.html',
     imports: [
+        NameArFromNameEnDirective,
         DateInputDirective,
         AppBsModalDirective,
         FormsModule,

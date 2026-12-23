@@ -25,6 +25,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { LuxonFormatPipe } from '../../../../shared/utils/luxon-format.pipe';
 import { CreateOrEditHolidayPeriodModalComponent } from '../holiday-periods/create-or-edit-holiday-period-modal.component';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 /**
  * The Holiday detail form, as in legacy: the holiday's own fields on top and its dates ("Holiday Date" rows)
@@ -34,6 +35,7 @@ import { CreateOrEditHolidayPeriodModalComponent } from '../holiday-periods/crea
     selector: 'createOrEditHolidayModal',
     templateUrl: './create-or-edit-holiday-modal.component.html',
     imports: [
+        NameArFromNameEnDirective,
         AppBsModalDirective,
         FormsModule,
         ValidationMessagesComponent,
@@ -141,14 +143,6 @@ export class CreateOrEditHolidayModalComponent extends AppComponentBase {
     close(): void {
         this.active.set(false);
         this.modal().hide();
-    }
-
-    /** Legacy: a blank Arabic name takes the English name once the English name is entered. */
-    copyNameEnToNameAr(): void {
-        const current = this.holiday();
-        if (current.nameEn && !current.nameAr) {
-            this.updateField('nameAr', current.nameEn);
-        }
     }
 
     updateField(field: keyof CreateOrEditHolidayDto, value: any): void {

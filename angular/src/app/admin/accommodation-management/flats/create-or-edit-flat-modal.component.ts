@@ -14,11 +14,19 @@ import { FormsModule } from '@angular/forms';
 import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 @Component({
     selector: 'createOrEditFlatModal',
     templateUrl: './create-or-edit-flat-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [
+        NameArFromNameEnDirective,
+        AppBsModalDirective,
+        FormsModule,
+        ValidationMessagesComponent,
+        ButtonBusyDirective,
+        LocalizePipe,
+    ],
 })
 export class CreateOrEditFlatModalComponent extends AppComponentBase {
     private _service = inject(FlatsServiceProxy);
@@ -77,14 +85,6 @@ export class CreateOrEditFlatModalComponent extends AppComponentBase {
     close(): void {
         this.active.set(false);
         this.modal().hide();
-    }
-
-    /** Legacy parity: leaving the English name fills a blank Arabic name with it. */
-    defaultNameAr(): void {
-        const record = this.record();
-        if (record.nameEn && !record.nameAr) {
-            this.updateField('nameAr', record.nameEn);
-        }
     }
 
     updateField(field: keyof CreateOrEditFlatDto, value: any): void {

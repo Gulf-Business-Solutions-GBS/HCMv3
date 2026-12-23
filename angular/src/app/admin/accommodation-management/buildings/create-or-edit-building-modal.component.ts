@@ -17,11 +17,13 @@ import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 @Component({
     selector: 'createOrEditBuildingModal',
     templateUrl: './create-or-edit-building-modal.component.html',
     imports: [
+        NameArFromNameEnDirective,
         DateInputDirective,
         AppBsModalDirective,
         FormsModule,
@@ -116,14 +118,6 @@ export class CreateOrEditBuildingModalComponent extends AppComponentBase {
     close(): void {
         this.active.set(false);
         this.modal().hide();
-    }
-
-    /** Legacy parity: leaving the English name fills a blank Arabic name with it. */
-    defaultNameAr(): void {
-        const record = this.record();
-        if (record.nameEn && !record.nameAr) {
-            this.updateField('nameAr', record.nameEn);
-        }
     }
 
     updateField(field: keyof CreateOrEditBuildingDto, value: any): void {

@@ -14,11 +14,19 @@ import { FormsModule } from '@angular/forms';
 import { ValidationMessagesComponent } from '../../../../shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '../../../../shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 @Component({
     selector: 'createOrEditCostElementModal',
     templateUrl: './create-or-edit-cost-element-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [
+        NameArFromNameEnDirective,
+        AppBsModalDirective,
+        FormsModule,
+        ValidationMessagesComponent,
+        ButtonBusyDirective,
+        LocalizePipe,
+    ],
 })
 export class CreateOrEditCostElementModalComponent extends AppComponentBase {
     private _costElementsService = inject(CostElementsServiceProxy);
@@ -86,13 +94,5 @@ export class CreateOrEditCostElementModalComponent extends AppComponentBase {
         const next = new CreateOrEditCostElementDto();
         Object.assign(next, current);
         this.costElement.set(next);
-    }
-
-    /** Legacy NameEn setter: leaving Name (En) fills an empty Name (Ar) with the same text. */
-    onNameEnLeft(): void {
-        const item = this.costElement();
-        if (!item.nameAr && item.nameEn) {
-            this.updateField('nameAr', item.nameEn);
-        }
     }
 }

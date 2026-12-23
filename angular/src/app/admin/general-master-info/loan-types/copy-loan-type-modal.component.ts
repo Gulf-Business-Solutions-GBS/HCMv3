@@ -13,12 +13,20 @@ import { FormsModule } from '@angular/forms';
 import { ValidationMessagesComponent } from '../../../../shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '../../../../shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 /** Copy Loan Type (legacy "Copy LoanType" popup): new names, and whether to reuse or copy the wage type. */
 @Component({
     selector: 'copyLoanTypeModal',
     templateUrl: './copy-loan-type-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [
+        NameArFromNameEnDirective,
+        AppBsModalDirective,
+        FormsModule,
+        ValidationMessagesComponent,
+        ButtonBusyDirective,
+        LocalizePipe,
+    ],
 })
 export class CopyLoanTypeModalComponent extends AppComponentBase {
     private _loanTypeService = inject(LoanTypesServiceProxy);

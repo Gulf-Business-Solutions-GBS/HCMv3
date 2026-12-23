@@ -14,11 +14,19 @@ import { FormsModule } from '@angular/forms';
 import { ValidationMessagesComponent } from '../../../../shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '../../../../shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 @Component({
     selector: 'createOrEditAccountInfoModal',
     templateUrl: './create-or-edit-account-info-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [
+        NameArFromNameEnDirective,
+        AppBsModalDirective,
+        FormsModule,
+        ValidationMessagesComponent,
+        ButtonBusyDirective,
+        LocalizePipe,
+    ],
 })
 export class CreateOrEditAccountInfoModalComponent extends AppComponentBase {
     private _accountInfosService = inject(AccountInfosServiceProxy);
@@ -84,13 +92,5 @@ export class CreateOrEditAccountInfoModalComponent extends AppComponentBase {
         const next = new CreateOrEditAccountInfoDto();
         Object.assign(next, current);
         this.accountInfo.set(next);
-    }
-
-    /** Legacy NameEn setter: leaving Name (En) fills an empty Name (Ar) with the same text. */
-    onNameEnLeft(): void {
-        const item = this.accountInfo();
-        if (!item.nameAr && item.nameEn) {
-            this.updateField('nameAr', item.nameEn);
-        }
     }
 }

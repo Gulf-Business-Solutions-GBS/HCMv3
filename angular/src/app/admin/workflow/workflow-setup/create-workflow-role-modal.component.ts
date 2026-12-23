@@ -19,6 +19,7 @@ import {
 } from '@shared/service-proxies/service-proxies';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 /**
  * Creates a workflow role and puts people in it without leaving the setup grid.
@@ -34,7 +35,14 @@ import { finalize } from 'rxjs/operators';
     selector: 'createWorkflowRoleModal',
     templateUrl: './create-workflow-role-modal.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [
+        NameArFromNameEnDirective,
+        AppBsModalDirective,
+        FormsModule,
+        ValidationMessagesComponent,
+        ButtonBusyDirective,
+        LocalizePipe,
+    ],
 })
 export class CreateWorkflowRoleModalComponent extends AppComponentBase {
     private _service = inject(WorkflowSetupServiceProxy);

@@ -18,6 +18,7 @@ import { BusyIfDirective } from '../../../../shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { CreateOrEditHolidayModalComponent } from '../holidays/create-or-edit-holiday-modal.component';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 /**
  * The Holiday Calendar form, laid out as legacy's single nested screen: the calendar on top, its holidays in a
@@ -28,6 +29,7 @@ import { CreateOrEditHolidayModalComponent } from '../holidays/create-or-edit-ho
     selector: 'createOrEditHolidayCalendarModal',
     templateUrl: './create-or-edit-holiday-calendar-modal.component.html',
     imports: [
+        NameArFromNameEnDirective,
         AppBsModalDirective,
         FormsModule,
         ValidationMessagesComponent,
@@ -104,14 +106,6 @@ export class CreateOrEditHolidayCalendarModalComponent extends AppComponentBase 
 
         if (this.changed) {
             this.modalSave.emit();
-        }
-    }
-
-    /** Legacy: a blank Arabic name takes the English name once the English name is entered. */
-    copyNameEnToNameAr(): void {
-        const current = this.holidayCalendar();
-        if (current.nameEn && !current.nameAr) {
-            this.updateField('nameAr', current.nameEn);
         }
     }
 

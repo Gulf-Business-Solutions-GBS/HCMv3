@@ -54,7 +54,6 @@ export class SimpleLookupComponent extends AppComponentBase implements OnInit {
 
     flag: SimpleLookupFlag | undefined;
     detailRoute: string | undefined;
-    copyNameEnToNameAr = false;
     descriptionKey = 'GeneralMasterInfo';
     readonly flaggedIds = signal<ReadonlySet<number>>(new Set());
 
@@ -74,7 +73,6 @@ export class SimpleLookupComponent extends AppComponentBase implements OnInit {
         this._service = this._injector.get(data.serviceProxyType);
         this.flag = data.flag;
         this.detailRoute = data.detailRoute;
-        this.copyNameEnToNameAr = !!data.copyNameEnToNameAr;
         this.descriptionKey = data.descriptionKey ?? 'GeneralMasterInfo';
     }
 

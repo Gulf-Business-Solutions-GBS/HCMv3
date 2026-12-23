@@ -15,6 +15,7 @@ import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DisciplinaryTypeStepsTabComponent } from './disciplinary-type-steps-tab.component';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 /**
  * One violation type, laid out as in LHRMS: its own fields, with its escalation steps (Detail) as a tab below
@@ -26,6 +27,7 @@ import { DisciplinaryTypeStepsTabComponent } from './disciplinary-type-steps-tab
         '../../payroll-management/absence-deduction-rules/absence-deduction-rule-detail/absence-deduction-rule-detail.component.css',
     animations: [appModuleAnimation()],
     imports: [
+        NameArFromNameEnDirective,
         SubHeaderComponent,
         BusyIfDirective,
         ButtonBusyDirective,

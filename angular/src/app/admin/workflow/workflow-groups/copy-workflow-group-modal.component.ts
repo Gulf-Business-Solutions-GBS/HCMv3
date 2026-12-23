@@ -13,6 +13,7 @@ import { FormsModule } from '@angular/forms';
 import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 /**
  * LHRMS "Copy Workflow Group" popup: pick the group to copy and name the new one. The copy takes the
@@ -21,7 +22,14 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 @Component({
     selector: 'copyWorkflowGroupModal',
     templateUrl: './copy-workflow-group-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [
+        NameArFromNameEnDirective,
+        AppBsModalDirective,
+        FormsModule,
+        ValidationMessagesComponent,
+        ButtonBusyDirective,
+        LocalizePipe,
+    ],
 })
 export class CopyWorkflowGroupModalComponent extends AppComponentBase {
     private _service = inject(WorkflowGroupsServiceProxy);
@@ -61,13 +69,6 @@ export class CopyWorkflowGroupModalComponent extends AppComponentBase {
         document
             .getElementById(this.workflowGroupId() ? 'CopyWorkflowGroup_NameEn' : 'CopyWorkflowGroup_Source')
             ?.focus();
-    }
-
-    /** As on the group itself: an empty Arabic name takes the English one. */
-    fillNameAr(): void {
-        if (this.nameEn() && !this.nameAr()) {
-            this.nameAr.set(this.nameEn());
-        }
     }
 
     save(): void {

@@ -45,10 +45,10 @@
                                 type="text"
                                 class="form-control"
                                 name="NameEn"
+                                nameArFromNameEn
                                 maxlength="256"
                                 [ngModel]="nameEn()"
                                 (ngModelChange)="nameEn.set($event)"
-                                (blur)="fillNameAr()"
                                 required />
                             <validation-messages [formCtrl]="nameEnInput" />
                         </div>

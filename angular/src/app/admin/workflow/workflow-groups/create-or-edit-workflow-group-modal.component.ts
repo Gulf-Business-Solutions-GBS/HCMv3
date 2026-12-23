@@ -8,11 +8,19 @@ import { FormsModule } from '@angular/forms';
 import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 @Component({
     selector: 'createOrEditWorkflowGroupModal',
     templateUrl: './create-or-edit-workflow-group-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [
+        NameArFromNameEnDirective,
+        AppBsModalDirective,
+        FormsModule,
+        ValidationMessagesComponent,
+        ButtonBusyDirective,
+        LocalizePipe,
+    ],
 })
 export class CreateOrEditWorkflowGroupModalComponent extends AppComponentBase {
     private _service = inject(WorkflowGroupsServiceProxy);
@@ -40,14 +48,6 @@ export class CreateOrEditWorkflowGroupModalComponent extends AppComponentBase {
 
     onShown(): void {
         document.getElementById('WorkflowGroup_NameEn')?.focus();
-    }
-
-    /** As in LHRMS: an empty Arabic name takes the English one once the English name is entered. */
-    fillNameAr(): void {
-        const record = this.record();
-        if (record.nameEn && !record.nameAr) {
-            this.updateField('nameAr', record.nameEn);
-        }
     }
 
     save(): void {

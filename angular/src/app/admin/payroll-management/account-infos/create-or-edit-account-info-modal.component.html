@@ -49,9 +49,9 @@
                                     class="form-control"
                                     type="text"
                                     name="NameEn"
+                                    nameArFromNameEn
                                     [ngModel]="accountInfo().nameEn"
                                     (ngModelChange)="updateField('nameEn', $event)"
-                                    (blur)="onNameEnLeft()"
                                     required
                                     maxlength="200" />
                                 <validation-messages [formCtrl]="nameEnInput" />

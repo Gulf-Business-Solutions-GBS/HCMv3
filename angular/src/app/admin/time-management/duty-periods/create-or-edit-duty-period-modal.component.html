@@ -41,9 +41,9 @@
                                         class="form-control"
                                         type="text"
                                         name="NameEn"
+                                        nameArFromNameEn
                                         [ngModel]="dutyPeriod().nameEn"
                                         (ngModelChange)="updateField('nameEn', $event)"
-                                        (blur)="fillNameArFromNameEn()"
                                         required
                                         maxlength="200" />
                                     <validation-messages [formCtrl]="copyNameEnInput" />
@@ -85,9 +85,9 @@
                                             class="form-control"
                                             type="text"
                                             name="NameEn"
+                                            nameArFromNameEn
                                             [ngModel]="dutyPeriod().nameEn"
                                             (ngModelChange)="updateField('nameEn', $event)"
-                                            (blur)="fillNameArFromNameEn()"
                                             required
                                             maxlength="200" />
                                         <validation-messages [formCtrl]="nameEnInput" />

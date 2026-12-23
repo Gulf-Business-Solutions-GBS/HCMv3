@@ -2,6 +2,7 @@ using System;
 using System.Linq.Expressions;
 using System.Threading;
 using System.Threading.Tasks;
+using Abp.Events.Bus.Entities;
 using Abp.Json;
 using Abp.UI;
 using HCMv3.BusinessRules.AfterSave;
@@ -22,6 +23,7 @@ using HCMv3.Authorization.Session;
 using HCMv3.Authorization.Users;
 using HCMv3.BenefitsManagement;
 using HCMv3.Chat;
+using HCMv3.Common;
 using HCMv3.CompetencyDevelopment;
 using HCMv3.Editions;
 using HCMv3.EngineRuns;
@@ -1196,6 +1198,22 @@ public class HCMv3DbContext : AbpZeroDbContext<Tenant, Role, User, HCMv3DbContex
         NullBusinessRuleAfterSaveDispatcher.Instance;
 
     private bool _isRunningAfterSaveRules;
+
+    /// <summary>
+    /// A record saved with an empty Arabic name takes its English name -- the legacy NameEn setter. The rule
+    /// itself lives in Core (<see cref="NameArFromNameEn"/>); this is only where every insert and update passes.
+    /// </summary>
+    protected override void ApplyAbpConceptsForAddedEntity(EntityEntry entry, long? userId, EntityChangeReport changeReport)
+    {
+        NameArFromNameEn.Apply(entry.Entity);
+        base.ApplyAbpConceptsForAddedEntity(entry, userId, changeReport);
+    }
+
+    protected override void ApplyAbpConceptsForModifiedEntity(EntityEntry entry, long? userId, EntityChangeReport changeReport)
+    {
+        NameArFromNameEn.Apply(entry.Entity);
+        base.ApplyAbpConceptsForModifiedEntity(entry, userId, changeReport);
+    }
 
     public override int SaveChanges()
     {

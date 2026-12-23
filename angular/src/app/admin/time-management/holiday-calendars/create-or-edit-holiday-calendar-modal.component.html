@@ -52,9 +52,9 @@
                                     class="form-control"
                                     type="text"
                                     name="NameEn"
+                                    nameArFromNameEn
                                     [ngModel]="holidayCalendar().nameEn"
                                     (ngModelChange)="updateField('nameEn', $event)"
-                                    (blur)="copyNameEnToNameAr()"
                                     required
                                     maxlength="200" />
                                 <validation-messages [formCtrl]="nameEnInput" />

@@ -9,24 +9,23 @@ import { ValidationMessagesComponent } from '../../../../shared/utils/validation
 import { ButtonBusyDirective } from '../../../../shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { ISimpleLookupServiceProxy } from './simple-lookup.types';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 @Component({
     selector: 'simpleLookupModal',
     templateUrl: './simple-lookup-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [
+        NameArFromNameEnDirective,
+        AppBsModalDirective,
+        FormsModule,
+        ValidationMessagesComponent,
+        ButtonBusyDirective,
+        LocalizePipe,
+    ],
 })
 export class SimpleLookupModalComponent extends AppComponentBase {
     readonly service = input.required<ISimpleLookupServiceProxy>();
     readonly titleKey = input.required<string>();
-    /** Legacy NameEn setter: leaving Name (En) fills an empty Name (Ar) with the same text. */
-    readonly copyNameEnToNameAr = input<boolean>(false);
-
-    onNameEnLeft(): void {
-        const item = this.item();
-        if (this.copyNameEnToNameAr() && !item.nameAr && item.nameEn) {
-            this.updateField('nameAr', item.nameEn);
-        }
-    }
 
     readonly modalSave = output<void>();
 

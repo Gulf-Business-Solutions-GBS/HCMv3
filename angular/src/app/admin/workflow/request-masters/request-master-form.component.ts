@@ -10,6 +10,7 @@ import {
 } from '@shared/service-proxies/service-proxies';
 import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 /**
  * The chain's own fields, shared by the Create modal and the chain detail page.
@@ -22,7 +23,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
     selector: 'requestMasterForm',
     templateUrl: './request-master-form.component.html',
     viewProviders: [{ provide: ControlContainer, useExisting: NgForm }],
-    imports: [FormsModule, ValidationMessagesComponent, LocalizePipe],
+    imports: [NameArFromNameEnDirective, FormsModule, ValidationMessagesComponent, LocalizePipe],
 })
 export class RequestMasterFormComponent extends AppComponentBase implements OnInit {
     private _employeesService = inject(EmployeesServiceProxy);

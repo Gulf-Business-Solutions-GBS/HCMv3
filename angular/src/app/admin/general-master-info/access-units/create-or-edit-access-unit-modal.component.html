@@ -50,9 +50,9 @@
                                 class="form-control"
                                 type="text"
                                 name="NameEn"
+                                nameArFromNameEn
                                 [ngModel]="accessUnit().nameEn"
                                 (ngModelChange)="updateField('nameEn', $event)"
-                                (blur)="fillNameArFromNameEn()"
                                 required
                                 maxlength="200" />
                             <validation-messages [formCtrl]="nameEnInput" />

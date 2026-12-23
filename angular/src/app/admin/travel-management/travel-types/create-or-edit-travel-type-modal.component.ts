@@ -12,11 +12,19 @@ import { FormsModule } from '@angular/forms';
 import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 @Component({
     selector: 'createOrEditTravelTypeModal',
     templateUrl: './create-or-edit-travel-type-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [
+        NameArFromNameEnDirective,
+        AppBsModalDirective,
+        FormsModule,
+        ValidationMessagesComponent,
+        ButtonBusyDirective,
+        LocalizePipe,
+    ],
 })
 export class CreateOrEditTravelTypeModalComponent extends AppComponentBase {
     private _service = inject(TravelTypesServiceProxy);
@@ -44,14 +52,6 @@ export class CreateOrEditTravelTypeModalComponent extends AppComponentBase {
                 this.record.set(result.travelType);
                 this.modal().show();
             });
-        }
-    }
-
-    /** Legacy TravelType.NameEn setter: leaving Name (En) fills an empty Name (Ar) with the same text. */
-    onNameEnLeft(): void {
-        const record = this.record();
-        if (!record.nameAr && record.nameEn) {
-            this.updateField('nameAr', record.nameEn);
         }
     }
 

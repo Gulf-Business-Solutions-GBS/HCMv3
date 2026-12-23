@@ -19,11 +19,19 @@ import { FormsModule } from '@angular/forms';
 import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 @Component({
     selector: 'createOrEditEmployeeSubGroupModal',
     templateUrl: './create-or-edit-employee-sub-group-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [
+        NameArFromNameEnDirective,
+        AppBsModalDirective,
+        FormsModule,
+        ValidationMessagesComponent,
+        ButtonBusyDirective,
+        LocalizePipe,
+    ],
 })
 export class CreateOrEditEmployeeSubGroupModalComponent extends AppComponentBase {
     private _service = inject(EmployeeSubGroupsServiceProxy);
@@ -120,14 +128,6 @@ export class CreateOrEditEmployeeSubGroupModalComponent extends AppComponentBase
     close(): void {
         this.active.set(false);
         this.modal().hide();
-    }
-
-    /** Legacy NameEn setter: a blank Arabic name takes the English name once it is typed. */
-    mirrorNameAr(): void {
-        const current = this.record();
-        if (current.nameEn && !current.nameAr) {
-            this.updateField('nameAr', current.nameEn);
-        }
     }
 
     updateField(field: keyof CreateOrEditEmployeeSubGroupDto, value: any): void {

@@ -63,9 +63,9 @@
                                         type="text"
                                         class="form-control"
                                         name="NameEn"
+                                        nameArFromNameEn
                                         [ngModel]="record().nameEn"
                                         (ngModelChange)="updateField('nameEn', $event)"
-                                        (blur)="copyNameEnToNameAr()"
                                         required
                                         maxlength="256" />
                                     <validation-messages [formCtrl]="nameEnInput" />

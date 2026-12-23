@@ -60,9 +60,9 @@
                                             class="form-control"
                                             type="text"
                                             name="NameEn"
+                                            nameArFromNameEn
                                             [ngModel]="group.nameEn"
                                             (ngModelChange)="updateField('nameEn', $event)"
-                                            (blur)="mirrorNameAr()"
                                             required
                                             maxlength="200" />
                                         <validation-messages [formCtrl]="nameEnInput" />

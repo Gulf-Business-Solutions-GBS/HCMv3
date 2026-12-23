@@ -12,6 +12,7 @@ import { ValidationMessagesComponent } from '@shared/utils/validation-messages.c
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { AbsenceViolationRuleDetailsTabComponent } from './absence-violation-rule-details-tab.component';
 import { AbsenceViolationRuleExceptionsTabComponent } from './absence-violation-rule-exceptions-tab.component';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 interface AbsenceViolationRuleTab {
     /** Goes in the URL fragment (`/absence-violation-rules/12#exceptions`), so a refresh keeps the tab. */
@@ -35,6 +36,7 @@ const ABSENCE_VIOLATION_RULE_TABS: AbsenceViolationRuleTab[] = [
     styleUrl: '../absence-deduction-rules/absence-deduction-rule-detail/absence-deduction-rule-detail.component.css',
     animations: [appModuleAnimation()],
     imports: [
+        NameArFromNameEnDirective,
         SubHeaderComponent,
         BusyIfDirective,
         ButtonBusyDirective,

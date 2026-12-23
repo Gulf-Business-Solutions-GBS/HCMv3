@@ -49,9 +49,9 @@
                                     class="form-control"
                                     type="text"
                                     name="NameEn"
+                                    nameArFromNameEn
                                     [ngModel]="survey().nameEn"
                                     (ngModelChange)="updateField('nameEn', $event)"
-                                    (blur)="defaultNameAr()"
                                     required
                                     maxlength="256" />
                                 <validation-messages [formCtrl]="nameEnInput" />

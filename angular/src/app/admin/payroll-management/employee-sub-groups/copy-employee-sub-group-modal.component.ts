@@ -16,6 +16,7 @@ import { FormsModule } from '@angular/forms';
 import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 type CopyFlag =
     | 'copyLeave'
@@ -39,7 +40,7 @@ type CopyFlag =
 @Component({
     selector: 'copyEmployeeSubGroupModal',
     templateUrl: './copy-employee-sub-group-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [NameArFromNameEnDirective, AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
 })
 export class CopyEmployeeSubGroupModalComponent extends AppComponentBase {
     private _service = inject(EmployeeSubGroupsServiceProxy);
@@ -116,14 +117,6 @@ export class CopyEmployeeSubGroupModalComponent extends AppComponentBase {
                 })
             )
             .subscribe((result) => this.sourceGrades.set(result.items));
-    }
-
-    /** Legacy NameEn setter: a blank Arabic name takes the English name once it is typed. */
-    mirrorNameAr(): void {
-        const current = this.record();
-        if (current.nameEn && !current.nameAr) {
-            this.updateField('nameAr', current.nameEn);
-        }
     }
 
     setAllFlags(value: boolean): void {

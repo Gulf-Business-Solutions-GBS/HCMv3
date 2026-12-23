@@ -21,11 +21,13 @@ import { ButtonBusyDirective } from '../../../../shared/utils/button-busy.direct
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 @Component({
     selector: 'createOrEditDutyModal',
     templateUrl: './create-or-edit-duty-modal.component.html',
     imports: [
+        NameArFromNameEnDirective,
         DateInputDirective,
         AppBsModalDirective,
         FormsModule,
@@ -108,14 +110,6 @@ export class CreateOrEditDutyModalComponent extends AppComponentBase {
 
     onShown(): void {
         document.getElementById('Duty_NameEn')?.focus();
-    }
-
-    /** Legacy NameEn setter: an empty Name Ar takes the Name En. */
-    fillNameArFromNameEn(): void {
-        const current = this.duty();
-        if (current.nameEn && !current.nameAr) {
-            this.updateField('nameAr', current.nameEn);
-        }
     }
 
     save(): void {

@@ -23,11 +23,13 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 import { DutyPeriodDetailsGridComponent } from './duty-period-details-grid.component';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 @Component({
     selector: 'createOrEditDutyPeriodModal',
     templateUrl: './create-or-edit-duty-period-modal.component.html',
     imports: [
+        NameArFromNameEnDirective,
         DateInputDirective,
         AppBsModalDirective,
         FormsModule,
@@ -131,14 +133,6 @@ export class CreateOrEditDutyPeriodModalComponent extends AppComponentBase {
 
     onShown(): void {
         document.getElementById('DutyPeriod_NameEn')?.focus();
-    }
-
-    /** Legacy NameEn setter: an empty Name Ar takes the Name En. */
-    fillNameArFromNameEn(): void {
-        const current = this.dutyPeriod();
-        if (current.nameEn && !current.nameAr) {
-            this.updateField('nameAr', current.nameEn);
-        }
     }
 
     save(): void {

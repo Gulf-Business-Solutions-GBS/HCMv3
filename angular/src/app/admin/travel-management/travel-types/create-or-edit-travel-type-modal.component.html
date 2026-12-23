@@ -63,10 +63,10 @@
                                     type="text"
                                     class="form-control"
                                     name="NameEn"
+                                    nameArFromNameEn
                                     maxlength="256"
                                     [ngModel]="record().nameEn"
                                     (ngModelChange)="updateField('nameEn', $event)"
-                                    (blur)="onNameEnLeft()"
                                     required />
                                 <validation-messages [formCtrl]="nameEnInput" />
                             </div>

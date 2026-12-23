@@ -15,11 +15,19 @@ import { FormsModule } from '@angular/forms';
 import { ValidationMessagesComponent } from '../../../../shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '../../../../shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 @Component({
     selector: 'createOrEditInstitutionModal',
     templateUrl: './create-or-edit-institution-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [
+        NameArFromNameEnDirective,
+        AppBsModalDirective,
+        FormsModule,
+        ValidationMessagesComponent,
+        ButtonBusyDirective,
+        LocalizePipe,
+    ],
 })
 export class CreateOrEditInstitutionModalComponent extends AppComponentBase {
     private _institutionsService = inject(InstitutionsServiceProxy);
@@ -92,14 +100,6 @@ export class CreateOrEditInstitutionModalComponent extends AppComponentBase {
     close(): void {
         this.active.set(false);
         this.modal().hide();
-    }
-
-    /** Legacy NameEn setter: a blank Arabic name takes the English name once it is typed. */
-    mirrorNameAr(): void {
-        const current = this.institution();
-        if (current.nameEn && !current.nameAr) {
-            this.updateField('nameAr', current.nameEn);
-        }
     }
 
     // Signal-friendly field updaters (keep template bindings immutable).

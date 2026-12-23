@@ -14,6 +14,7 @@ import { FormsModule } from '@angular/forms';
 import { ValidationMessagesComponent } from '../../../../shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '../../../../shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 type TimePolicyField = keyof CreateOrEditTimePolicyDto;
 
@@ -21,6 +22,7 @@ type TimePolicyField = keyof CreateOrEditTimePolicyDto;
     selector: 'createOrEditTimePolicyModal',
     templateUrl: './create-or-edit-time-policy-modal.component.html',
     imports: [
+        NameArFromNameEnDirective,
         AppBsModalDirective,
         FormsModule,
         NgTemplateOutlet,
@@ -95,14 +97,6 @@ export class CreateOrEditTimePolicyModalComponent extends AppComponentBase {
     /** Localization key of a field: its name with the first letter capitalised. */
     label(field: string): string {
         return field.charAt(0).toUpperCase() + field.slice(1);
-    }
-
-    /** Legacy NameEn setter: an empty Name Ar takes the Name En. */
-    fillNameArFromNameEn(): void {
-        const current = this.timePolicy();
-        if (current.nameEn && !current.nameAr) {
-            this.updateField('nameAr', current.nameEn);
-        }
     }
 
     save(): void {

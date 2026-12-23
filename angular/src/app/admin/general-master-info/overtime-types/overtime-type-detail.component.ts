@@ -17,6 +17,7 @@ import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { OvertimeTypeDetailsTabComponent } from './overtime-type-details-tab.component';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 /**
  * One overtime type, laid out as in LHRMS: its own fields, with its dated rate rows (Detail) as a tab below
@@ -28,6 +29,7 @@ import { OvertimeTypeDetailsTabComponent } from './overtime-type-details-tab.com
         '../../payroll-management/absence-deduction-rules/absence-deduction-rule-detail/absence-deduction-rule-detail.component.css',
     animations: [appModuleAnimation()],
     imports: [
+        NameArFromNameEnDirective,
         SubHeaderComponent,
         BusyIfDirective,
         ButtonBusyDirective,

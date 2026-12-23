@@ -125,11 +125,6 @@ function simpleLookupRoute(
     };
 }
 
-/** Legacy NameEn setter on this lookup: leaving Name (En) fills an empty Name (Ar) with the same text. */
-function withNameArFromNameEn(route: Route): Route {
-    return { ...route, data: { ...route.data, copyNameEnToNameAr: true } };
-}
-
 /** Lookup listed under the Finance Posting Management menu: its sub-header names that group. */
 function inFinancePosting(route: Route): Route {
     return { ...route, data: { ...route.data, descriptionKey: 'FinancePostingManagement' } };
@@ -700,13 +695,11 @@ export const appRoutes: Routes = [
                     simpleLookupRoute('passport-types', 'PassportTypes', 'PassportTypes', PassportTypesServiceProxy),
                     simpleLookupRoute('posting-groups', 'PostingGroups', 'PostingGroups', PostingGroupsServiceProxy),
                     simpleLookupRoute('qualifications', 'Qualifications', 'Qualifications', QualificationsServiceProxy),
-                    withNameArFromNameEn(
-                        simpleLookupRoute(
-                            'recruitment-types',
-                            'RecruitmentTypes',
-                            'RecruitmentTypes',
-                            RecruitmentTypesServiceProxy
-                        )
+                    simpleLookupRoute(
+                        'recruitment-types',
+                        'RecruitmentTypes',
+                        'RecruitmentTypes',
+                        RecruitmentTypesServiceProxy
                     ),
                     simpleLookupRoute(
                         'relationship-types',
@@ -730,7 +723,7 @@ export const appRoutes: Routes = [
                         'OrganizationManagement'
                     ),
                     // Finance Posting Management > Cost Element Type (legacy caption).
-                    inFinancePosting(withNameArFromNameEn(
+                    inFinancePosting(
                         simpleLookupRoute(
                             'cost-element-types',
                             'CostElementTypes',
@@ -738,7 +731,7 @@ export const appRoutes: Routes = [
                             CostElementTypesServiceProxy,
                             'OrganizationManagement'
                         )
-                    )),
+                    ),
                     simpleLookupRoute(
                         'job-titles',
                         'JobTitles',
@@ -1102,7 +1095,7 @@ export const appRoutes: Routes = [
                         data: { permission: 'Pages.PayrollManagement.PayrollEngine' },
                     },
                     // Finance Posting Management > Account Type (legacy caption).
-                    inFinancePosting(withNameArFromNameEn(
+                    inFinancePosting(
                         simpleLookupRoute(
                             'account-types',
                             'AccountTypes',
@@ -1110,7 +1103,7 @@ export const appRoutes: Routes = [
                             AccountTypesServiceProxy,
                             'PayrollManagement'
                         )
-                    )),
+                    ),
                     simpleLookupRoute(
                         'payroll-reason-types',
                         'PayrollReasonTypes',
@@ -3827,44 +3820,34 @@ export const appRoutes: Routes = [
                             ),
                         data: { permission: 'Pages.ProjectManagement.ProjectCostEngine' },
                     },
-                    withNameArFromNameEn(
-                        simpleLookupRoute(
-                            'expense-types',
-                            'ExpenseTypes',
-                            'ExpenseTypes',
-                            ExpenseTypesServiceProxy,
-                            'TravelManagement'
-                        )
+                    simpleLookupRoute(
+                        'expense-types',
+                        'ExpenseTypes',
+                        'ExpenseTypes',
+                        ExpenseTypesServiceProxy,
+                        'TravelManagement'
                     ),
-                    withNameArFromNameEn(
-                        simpleLookupRoute('hotels', 'Hotels', 'Hotels', HotelsServiceProxy, 'TravelManagement')
+                    simpleLookupRoute('hotels', 'Hotels', 'Hotels', HotelsServiceProxy, 'TravelManagement'),
+                    simpleLookupRoute(
+                        'travel-airlines',
+                        'TravelAirlines',
+                        'TravelAirlines',
+                        TravelAirlinesServiceProxy,
+                        'TravelManagement'
                     ),
-                    withNameArFromNameEn(
-                        simpleLookupRoute(
-                            'travel-airlines',
-                            'TravelAirlines',
-                            'TravelAirlines',
-                            TravelAirlinesServiceProxy,
-                            'TravelManagement'
-                        )
+                    simpleLookupRoute(
+                        'travel-cancel-reasons',
+                        'TravelCancelReasons',
+                        'TravelCancelReasons',
+                        TravelCancelReasonsServiceProxy,
+                        'TravelManagement'
                     ),
-                    withNameArFromNameEn(
-                        simpleLookupRoute(
-                            'travel-cancel-reasons',
-                            'TravelCancelReasons',
-                            'TravelCancelReasons',
-                            TravelCancelReasonsServiceProxy,
-                            'TravelManagement'
-                        )
-                    ),
-                    withNameArFromNameEn(
-                        simpleLookupRoute(
-                            'travel-destinations',
-                            'TravelDestinations',
-                            'TravelDestinations',
-                            TravelDestinationsServiceProxy,
-                            'TravelManagement'
-                        )
+                    simpleLookupRoute(
+                        'travel-destinations',
+                        'TravelDestinations',
+                        'TravelDestinations',
+                        TravelDestinationsServiceProxy,
+                        'TravelManagement'
                     ),
                     {
                         path: 'travel-types',

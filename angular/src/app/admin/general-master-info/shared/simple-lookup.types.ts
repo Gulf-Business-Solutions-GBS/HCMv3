@@ -34,8 +34,6 @@ export interface SimpleLookupRouteData {
      * the code links to `<detailRoute>/<id>` and Edit opens that page instead of the pop-up.
      */
     detailRoute?: string;
-    /** Legacy NameEn setter: leaving Name (En) fills an empty Name (Ar) with the same text. */
-    copyNameEnToNameAr?: boolean;
     /** Sub-header description (localization key) naming the menu group; defaults to GeneralMasterInfo. */
     descriptionKey?: string;
 }

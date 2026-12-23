@@ -13,11 +13,13 @@ import { ValidationMessagesComponent } from '../../../../shared/utils/validation
 import { ButtonBusyDirective } from '../../../../shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { LoanTypeDetailListComponent } from '../loan-type-details/loan-type-detail-list.component';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 
 @Component({
     selector: 'createOrEditLoanTypeModal',
     templateUrl: './create-or-edit-loan-type-modal.component.html',
     imports: [
+        NameArFromNameEnDirective,
         AppBsModalDirective,
         FormsModule,
         ValidationMessagesComponent,
