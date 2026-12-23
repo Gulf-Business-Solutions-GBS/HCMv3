@@ -47,3 +47,10 @@ Maintained under Payroll Management → Leave Types.
 **Example.** 3
 
 **Rules.** Optional. Number.
+
+## DontUpdateQuotaBalance {#EmployeeAbsQuotaForfeit.DontUpdateQuotaBalance}
+<!-- alias: loc:DontUpdateQuotaBalance, dom:EmployeeAbsQuotaForfeit_DontUpdateQuotaBalance -->
+
+**What it is.** Tick to record the forfeit without changing the employee's leave balance. Left empty, the days are taken off the balance and refused if they exceed it.
+
+**Why it matters.** The tick is not remembered, so the box is empty again when you reopen the record. Deleting the record gives the days back even if it was ticked, which would add days that were never taken.

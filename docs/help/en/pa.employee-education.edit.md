@@ -37,17 +37,6 @@ The education and branch are matched against the social security education allow
 
 **Rules.** Required. Chosen from Education Branch master data.
 
-## University {#EmployeeEducation.UniversityId}
-<!-- alias: loc:University, dom:EmployeeEducation_UniversityId -->
-
-**What it is.** The university.
-
-**Example.** Kuwait University
-
-**Why it matters.** Recorded for reference; no calculation or report reads it at present.
-
-**Rules.** Optional. Chosen from University master data.
-
 ## Institution {#EmployeeEducation.InstitutionId}
 <!-- alias: loc:Institution, dom:EmployeeEducation_InstitutionId -->
 
@@ -59,6 +48,26 @@ The education and branch are matched against the social security education allow
 
 **Rules.** Optional. Chosen from Institution master data.
 
+## University {#EmployeeEducation.UniversityId}
+<!-- alias: loc:University, dom:EmployeeEducation_UniversityId -->
+
+**What it is.** The university.
+
+**Example.** Kuwait University
+
+**Why it matters.** Recorded for reference; no calculation or report reads it at present.
+
+**Rules.** Optional. Chosen from University master data.
+
+## Location {#EmployeeEducation.Location}
+<!-- alias: loc:Location, dom:EmployeeEducation_Location -->
+
+**What it is.** Where the study took place, as free text.
+
+**Example.** Shuwaikh
+
+**Rules.** Optional. Maximum 256 characters.
+
 ## Country {#EmployeeEducation.CountryId}
 <!-- alias: loc:Country, dom:EmployeeEducation_CountryId -->
 
@@ -69,15 +78,6 @@ The education and branch are matched against the social security education allow
 **Why it matters.** Recorded for reference; no calculation or report reads it at present.
 
 **Rules.** Optional. Chosen from Country master data.
-
-## Location {#EmployeeEducation.Location}
-<!-- alias: loc:Location, dom:EmployeeEducation_Location -->
-
-**What it is.** Where the study took place, as free text.
-
-**Example.** Shuwaikh
-
-**Rules.** Optional. Maximum 256 characters.
 
 ## DurationOfCourse {#EmployeeEducation.DurationOfCourse}
 <!-- alias: loc:DurationOfCourse, dom:EmployeeEducation_DurationOfCourse -->

@@ -26,17 +26,6 @@ permissions: [Pages.PayrollManagement.EmployeeSubGroups.Create]
 
 **القواعد.** إلزامي. يُختار من قائمة.
 
-## TicketClass {#EmployeeSubGroup.TicketClassId}
-<!-- alias: loc:TicketClass, dom:EmployeeSubGroup_TicketClassId -->
-
-**ما هو.** درجة السفر الجوي التي تستحقها الدرجة.
-
-**مثال.** الدرجة السياحية
-
-**لماذا يهم.** إذا كان نوع دفع تذكرة الطيران *FareAmount*، تُسعَّر التذكرة من أجرة هذه الدرجة على مسار تذكرة الموظف. وإذا تُركت فارغة كانت قيمة التذكرة المسعَّرة بالأجرة صفراً.
-
-**القواعد.** اختياري. يُختار من قائمة.
-
 ## PayOvertime {#EmployeeSubGroup.PayOvertime}
 <!-- alias: loc:PayOvertime, dom:EmployeeSubGroup_PayOvertime -->
 
@@ -59,20 +48,18 @@ permissions: [Pages.PayrollManagement.EmployeeSubGroups.Create]
 
 **لماذا يهم.** *FareAmount* يسعّر التذكرة من جدول الأجور بحسب درجة التذكرة ومسار الموظف. و*مبلغ ثابت* يستخدم المبلغ الثابت في قاعدة التذاكر للمجموعة الفرعية. و*المبلغ الفعلي* يقسم ما دُفع فعلاً على عدد التذاكر، ويعود إلى الحد الأقصى في القاعدة إذا لم يُدفع شيء. و*ActualAmountWithinMaxlimit* يجري القسمة نفسها دون أن يتجاوز الحد الأقصى في القاعدة. وبهذه الطريقة يُسعَّر نوع أجر متوسط التذكرة.
 
-**القواعد.** إلزامي. إحدى القيم: FareAmount، مبلغ ثابت، المبلغ الفعلي، ActualAmountWithinMaxlimit.
+**القواعد.** إلزامي. إحدى القيم: قيمة الأجرة، مبلغ ثابت، المبلغ الفعلي، المبلغ الفعلي ضمن الحد الأقصى.
 
-## AutoPayAirTicket {#EmployeeSubGroup.AutoPayAirTicket}
-<!-- alias: loc:AutoPayAirTicket, dom:EmployeeSubGroup_AutoPayAirTicket -->
+## HealthInsurancePeriod {#EmployeeSubGroup.HealthInsurancePeriod}
+<!-- alias: loc:HealthInsurancePeriod, dom:EmployeeSubGroup_HealthInsurancePeriod -->
 
-**ما هو.** ما إذا كانت تذاكر الطيران تُصرف تلقائياً عند استحقاقها.
+**ما هو.** الشهر الذي تبدأ فيه سنة التأمين الصحي.
 
-**لماذا يهم.** إذا أُشِّر عليها يضيف محرك الوقت تذكرة للموظف لكل نوع تذكرة في أول يوم من فترة استحقاقها -- تذكرة الموظف نفسه وتذاكر العائلين -- دون أن يُدخلها أحد. ويُراعى استثناء المزايا للموظف أو للعائل، والاستثناء بمبلغ صفر يعني عدم الاستحقاق.
+**مثال.** يناير
 
-**القواعد.** نعم أو لا.
+**لماذا يهم.** يُعاد رصيد الاسترداد كل سنة من أول يوم في هذا الشهر. واختيار *لا شيء* يجعل سنة كل موظف تبدأ من تاريخ التحاقه بدلاً من ذلك.
 
-:::admin
-نوع التذكرة الذي ليس له قاعدة تذاكر في الدرجة لا يُصرف تلقائياً إلا إذا كان للموظف استثناء له.
-:::
+**القواعد.** إلزامي. إحدى القيم: لا شيء، يناير، فبراير، مارس، أبريل، مايو، يونيو، يوليو، أغسطس، سبتمبر، أكتوبر، نوفمبر، ديسمبر.
 
 ## MaxDependantAirTicketCount {#EmployeeSubGroup.MaxDependantAirTicketCount}
 <!-- alias: loc:MaxDependantAirTicketCount, dom:EmployeeSubGroup_MaxDependantAirTicketCount -->
@@ -96,16 +83,29 @@ permissions: [Pages.PayrollManagement.EmployeeSubGroups.Create]
 
 **القواعد.** اختياري. رقم.
 
-## HealthInsurancePeriod {#EmployeeSubGroup.HealthInsurancePeriod}
-<!-- alias: loc:HealthInsurancePeriod, dom:EmployeeSubGroup_HealthInsurancePeriod -->
+## AutoPayAirTicket {#EmployeeSubGroup.AutoPayAirTicket}
+<!-- alias: loc:AutoPayAirTicket, dom:EmployeeSubGroup_AutoPayAirTicket -->
 
-**ما هو.** الشهر الذي تبدأ فيه سنة التأمين الصحي.
+**ما هو.** ما إذا كانت تذاكر الطيران تُصرف تلقائياً عند استحقاقها.
 
-**مثال.** يناير
+**لماذا يهم.** إذا أُشِّر عليها يضيف محرك الوقت تذكرة للموظف لكل نوع تذكرة في أول يوم من فترة استحقاقها -- تذكرة الموظف نفسه وتذاكر العائلين -- دون أن يُدخلها أحد. ويُراعى استثناء المزايا للموظف أو للعائل، والاستثناء بمبلغ صفر يعني عدم الاستحقاق.
 
-**لماذا يهم.** يُعاد رصيد الاسترداد كل سنة من أول يوم في هذا الشهر. واختيار *لا شيء* يجعل سنة كل موظف تبدأ من تاريخ التحاقه بدلاً من ذلك.
+**القواعد.** نعم أو لا.
 
-**القواعد.** إلزامي. إحدى القيم: لا شيء، يناير، فبراير، مارس، أبريل، مايو، يونيو، يوليو، أغسطس، سبتمبر، أكتوبر، نوفمبر، ديسمبر.
+:::admin
+نوع التذكرة الذي ليس له قاعدة تذاكر في الدرجة لا يُصرف تلقائياً إلا إذا كان للموظف استثناء له.
+:::
+
+## TicketClass {#EmployeeSubGroup.TicketClassId}
+<!-- alias: loc:TicketClass, dom:EmployeeSubGroup_TicketClassId -->
+
+**ما هو.** درجة السفر الجوي التي تستحقها الدرجة.
+
+**مثال.** الدرجة السياحية
+
+**لماذا يهم.** إذا كان نوع دفع تذكرة الطيران *FareAmount*، تُسعَّر التذكرة من أجرة هذه الدرجة على مسار تذكرة الموظف. وإذا تُركت فارغة كانت قيمة التذكرة المسعَّرة بالأجرة صفراً.
+
+**القواعد.** اختياري. يُختار من قائمة.
 
 ## MaxDependantHealthReimburseCount {#EmployeeSubGroup.MaxDependantHealthReimburseCount}
 <!-- alias: loc:MaxDependantHealthReimburseCount, dom:EmployeeSubGroup_MaxDependantHealthReimburseCount -->

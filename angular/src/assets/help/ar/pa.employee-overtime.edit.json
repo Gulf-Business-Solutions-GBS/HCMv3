@@ -5,6 +5,8 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeOvertime",
   "overviewHtml": "<p>العمل الإضافي للموظف في تاريخ واحد: الساعات المطلوبة، والساعات التي قاسها محرك الوقت، والساعات المعتمدة. سجل عمل إضافي واحد لكل موظف في كل تاريخ.</p><p>تصرف الرواتب الساعات المعتمدة مضروبة في معدل نوع العمل الإضافي. وينشئ محرك الوقت هذه السجلات بنفسه عندما يجد عملاً إضافياً، ويملأ الساعات المعتمدة من الساعات المقاسة إن لم تُعتمد ساعات.</p><p>وبعد حفظ السجل يعرض النموذج أيضاً <strong>مبلغ العمل الإضافي المتوقع</strong> (للقراءة فقط ولا يُحفظ، ويظهر كذلك عموداً في قائمة العمل الإضافي وفي تقريري العمل الإضافي ومعاملات الرواتب الشهرية). وهو الساعات المعتمدة مضروبة في معدل نوع العمل الإضافي، ثم في أجر الساعة. وأجر الساعة هو المعدل الثابت في تفاصيل نوع العمل الإضافي التي تغطي التاريخ؛ وفيما عدا ذلك، أو إذا لم تغطِّ أي تفاصيل التاريخ، فهو الراتب الأساسي للموظف مقسوماً على أيام الشهر — الأيام الثابتة أو الأيام التقويمية أو أيام العمل، حسب طريقة احتساب نوع الأجر المرتبط بنوع العمل الإضافي — ثم على أساس ساعات العمل الإضافي في إعدادات الرواتب (ساعات العمل الافتراضية، أو ساعات دوام الموظف في ذلك اليوم). وإذا لم يكن لنوع العمل الإضافي نوع أجر كان المبلغ صفراً. وهو مبلغ تقديري: إذ تحتسب الرواتب أجر الساعة بنفسها من كشف الراتب، فقد يختلف المبلغ المصروف.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeOvertime.EmployeeId",
+    "dom:EmployeeOvertime_EmployeeId": "EmployeeOvertime.EmployeeId",
     "loc:EffectiveDate": "EmployeeOvertime.EffectiveDate",
     "dom:EmployeeOvertime_EffectiveDate": "EmployeeOvertime.EffectiveDate",
     "loc:OvertimeTypeId": "EmployeeOvertime.OvertimeTypeId",
@@ -16,9 +18,25 @@
     "loc:ApprovedOvertimeHours": "EmployeeOvertime.ApprovedOvertimeHours",
     "dom:EmployeeOvertime_ApprovedOvertimeHours": "EmployeeOvertime.ApprovedOvertimeHours",
     "loc:Comments": "EmployeeOvertime.Comments",
-    "dom:EmployeeOvertime_Comments": "EmployeeOvertime.Comments"
+    "dom:EmployeeOvertime_Comments": "EmployeeOvertime.Comments",
+    "loc:ExpectedOvertimeAmount": "EmployeeOvertime.ExpectedOvertimeAmount",
+    "dom:EmployeeOvertime_ExpectedOvertimeAmount": "EmployeeOvertime.ExpectedOvertimeAmount"
   },
   "fields": [
+    {
+      "id": "EmployeeOvertime.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeOvertimes",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeOvertime_EmployeeId"
+      ],
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يعود إليه هذا السجل. عند فتح النموذج من ملف الموظف نفسه يكون الموظف محدداً مسبقاً ولا يمكن تغييره.</p><p><strong>مثال.</strong> E-1042 - أحمد السالم</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeeOvertime.EffectiveDate",
       "label": "EffectiveDate",
@@ -100,6 +118,21 @@
       "rules": "اختياري. الحد الأقصى 500 حرف.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> ملاحظات نصية حرة عن هذا السجل.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeOvertime.ExpectedOvertimeAmount",
+      "label": "ExpectedOvertimeAmount",
+      "section": "EmployeeOvertimes",
+      "aliases": [
+        "loc:ExpectedOvertimeAmount",
+        "dom:EmployeeOvertime_ExpectedOvertimeAmount"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> تقدير لأجر الساعات المعتمدة: الساعات مضروبة في معدل العمل الإضافي وفي أجر الموظف بالساعة.</p><p><strong>مثال.</strong> 3 ساعات بمعدل 1.25</p><p><strong>لماذا يهم.</strong> تقدير فقط ولا يُحفظ، والمبلغ الفعلي يُحتسب عند تشغيل الرواتب. يظهر صفراً إذا لم يكن لنوع العمل الإضافي نوع أجر.</p>",
       "adminHtml": "",
       "stub": false
     }

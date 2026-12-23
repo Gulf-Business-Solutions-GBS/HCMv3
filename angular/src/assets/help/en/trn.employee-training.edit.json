@@ -57,7 +57,7 @@
         "loc:TrainingScheduleId",
         "dom:EmployeeTraining_TrainingScheduleId"
       ],
-      "rules": "Required. Chosen from Training Schedule master data.",
+      "rules": "Optional. Chosen from Training Schedule master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The run of the course.</p>",
       "adminHtml": "",

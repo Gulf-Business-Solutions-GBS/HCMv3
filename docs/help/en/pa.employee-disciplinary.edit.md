@@ -92,16 +92,12 @@ Maintained under General Master Info → Violation Types.
 
 **Example.** Low
 
-**Rules.** Required. One of: Low, High.
+**Rules.** Required. One of: Minor, Moderate, Serious, Critical.
 
 ## DisciplinaryDeductionTypeId {#EmployeeDisciplinary.DisciplinaryDeductionTypeId}
 <!-- alias: loc:DisciplinaryDeductionTypeId, dom:EmployeeDisciplinary_DisciplinaryDeductionTypeId -->
 
-**What it is.** The penalty applied.
-
-**Example.** One day's pay
-
-**Why it matters.** Set from the violation type's tiers on approval when the record is routed. Not deducted in payroll at present.
+**What it is.** The deduction that applies to this violation, worked out from the violation type's escalation steps. View only and not saved.
 
 **Rules.** Optional. Chosen from Violation Deduction Type master data.
 

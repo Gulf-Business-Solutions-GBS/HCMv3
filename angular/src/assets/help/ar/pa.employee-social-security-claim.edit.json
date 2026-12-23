@@ -5,6 +5,8 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeSocialSecurityClaim",
   "overviewHtml": "<p>مطالبة أو استرداد تأمينات اجتماعية مسجل للموظف. ويجب إدخال أحد مبلغي الاشتراك على الأقل.</p><p>يُسجَّل للرجوع إليه، ولا تقرؤه الرواتب حالياً.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeSocialSecurityClaim.EmployeeId",
+    "dom:EmployeeSocialSecurityClaim_EmployeeId": "EmployeeSocialSecurityClaim.EmployeeId",
     "loc:ClaimDate": "EmployeeSocialSecurityClaim.ClaimDate",
     "dom:EmployeeSocialSecurityClaim_ClaimDate": "EmployeeSocialSecurityClaim.ClaimDate",
     "loc:EmployeeContributionAmount": "EmployeeSocialSecurityClaim.EmployeeContributionAmount",
@@ -13,6 +15,20 @@
     "dom:EmployeeSocialSecurityClaim_EmployerContributionAmount": "EmployeeSocialSecurityClaim.EmployerContributionAmount"
   },
   "fields": [
+    {
+      "id": "EmployeeSocialSecurityClaim.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeSocialSecurityClaims",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeSocialSecurityClaim_EmployeeId"
+      ],
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يعود إليه هذا السجل. عند فتح النموذج من ملف الموظف نفسه يكون الموظف محدداً مسبقاً ولا يمكن تغييره.</p><p><strong>مثال.</strong> E-1042 - أحمد السالم</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeeSocialSecurityClaim.ClaimDate",
       "label": "ClaimDate",

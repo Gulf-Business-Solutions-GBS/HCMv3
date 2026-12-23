@@ -14,15 +14,15 @@ permissions: [Pages.SurveyManagement.EmployeeSurveys.Create]
 استجابة موظف لاستبيان. تُنشأ في أول مرة تُقدَّم فيها الإجابات في شاشة تعبئة الاستبيان، وتُحدِّث التقديمات اللاحقة الإجابات نفسها.
 
 ## Employees {#EmployeeSurvey.EmployeeId}
-<!-- alias: loc:Employees, dom:EmployeeSurvey_EmployeeId -->
+<!-- alias: loc:Employee, dom:EmployeeSurvey_EmployeeId -->
 
 **ما هو.** الموظف المجيب.
 
 **القواعد.** إلزامي. يُختار من قائمة الموظفين.
 
 ## Surveys {#EmployeeSurvey.SurveyId}
-<!-- alias: loc:Surveys, dom:EmployeeSurvey_SurveyId -->
+<!-- alias: loc:Survey, dom:EmployeeSurvey_SurveyId -->
 
 **ما هو.** الاستبيان.
 
-**القواعد.** إلزامي. يُختار من قائمة الاستبيانات.
+**القواعد.** إلزامي. يُختار من قائمة الاستبيان.

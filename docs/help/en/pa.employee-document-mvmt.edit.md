@@ -24,16 +24,12 @@ While a movement has no actual return date, the document shows as out. Employees
 
 **Rules.** Required. Date value.
 
-## ActualReturnDate {#EmployeeDocumentMvmt.ActualReturnDate}
-<!-- alias: loc:ActualReturnDate, dom:Mvmt_ActualReturnDate -->
+## ActualReturnDate {#EmployeeDocumentMvmt.RecordReturnDate}
+<!-- alias: loc:ActualReturnDate, dom:Mvmt_RecordReturnDate -->
 
-**What it is.** The date the document actually came back.
+**What it is.** The day the document came back. It starts as today and cannot be in the future or before the document was handed over.
 
-**Example.** 18 Jul 2026
-
-**Why it matters.** Leave it empty while the document is still out.
-
-**Rules.** Optional. Date value.
+**Why it matters.** Once it is saved, reminders about the overdue document stop. It cannot be saved while a return request is waiting for approval.
 
 ## ReturnRemarks {#EmployeeDocumentMvmt.ReturnRemarks}
 <!-- alias: loc:ReturnRemarks, dom:Mvmt_ReturnRemarks -->
@@ -63,3 +59,14 @@ While a movement has no actual return date, the document shows as out. Employees
 **Example.** 20 Jul 2026
 
 **Rules.** Required. Date value.
+
+## ActualReturnDate {#EmployeeDocumentMvmt.ActualReturnDate}
+<!-- alias: loc:ActualReturnDate, dom:Mvmt_ActualReturnDate -->
+
+**What it is.** The date the document actually came back.
+
+**Example.** 18 Jul 2026
+
+**Why it matters.** Leave it empty while the document is still out.
+
+**Rules.** Optional. Date value.

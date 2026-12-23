@@ -37,6 +37,8 @@
     "dom:PAForm_AppraiserSignedOff": "PAForm.AppraiserSignedOff",
     "loc:AppraiseeSignedOff": "PAForm.AppraiseeSignedOff",
     "dom:PAForm_AppraiseeSignedOff": "PAForm.AppraiseeSignedOff",
+    "loc:Submitted": "PAForm.PeerSubmitted",
+    "dom:PAForm_PeerSubmitted": "PAForm.PeerSubmitted",
     "loc:AppraiseeStrength": "PAForm.AppraiseeStrength",
     "dom:PAForm_AppraiseeStrength": "PAForm.AppraiseeStrength",
     "loc:AreasOfImprovement": "PAForm.AreasOfImprovement",
@@ -272,6 +274,21 @@
       "rules": "Yes or no.",
       "when": null,
       "html": "<p><strong>What it is.</strong> Whether the appraisee has signed off the form.</p><p><strong>Why it matters.</strong> Not read at present.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "PAForm.PeerSubmitted",
+      "label": "Submitted",
+      "section": "PAForms",
+      "aliases": [
+        "loc:Submitted",
+        "dom:PAForm_PeerSubmitted"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> For a nominated peer reviewer: tick it to say that your review of this employee is finished. It can be ticked only while the end-of-year review is open.</p><p><strong>Why it matters.</strong> Ticking it saves at once and cannot be undone here, so complete your ratings first.</p>",
       "adminHtml": "",
       "stub": false
     },

@@ -29,7 +29,7 @@ permissions: [Pages.TimeManagement.DutyPeriods.Create]
 **القواعد.** اختياري. يُختار من قائمة تقاويم العطلات.
 
 ## Sunday {#DutyPeriod.SundayDutyId}
-<!-- alias: loc:Sunday, dom:DutyPeriod_SundayDutyId -->
+<!-- alias: loc:SundayDuty, dom:DutyPeriod_SundayDutyId -->
 
 **ما هو.** الدوام يوم الأحد.
 
@@ -37,10 +37,10 @@ permissions: [Pages.TimeManagement.DutyPeriods.Create]
 
 **لماذا يهم.** إذا تُرك فارغاً لا يكون للموظف دوام في ذلك اليوم.
 
-**القواعد.** اختياري. يُختار من قائمة الدوامات.
+**القواعد.** إلزامي. يُختار من قائمة الدوامات.
 
 ## Monday {#DutyPeriod.MondayDutyId}
-<!-- alias: loc:Monday, dom:DutyPeriod_MondayDutyId -->
+<!-- alias: loc:MondayDuty, dom:DutyPeriod_MondayDutyId -->
 
 **ما هو.** الدوام يوم الاثنين.
 
@@ -48,10 +48,10 @@ permissions: [Pages.TimeManagement.DutyPeriods.Create]
 
 **لماذا يهم.** إذا تُرك فارغاً لا يكون للموظف دوام في ذلك اليوم.
 
-**القواعد.** اختياري. يُختار من قائمة الدوامات.
+**القواعد.** إلزامي. يُختار من قائمة الدوامات.
 
 ## Tuesday {#DutyPeriod.TuesdayDutyId}
-<!-- alias: loc:Tuesday, dom:DutyPeriod_TuesdayDutyId -->
+<!-- alias: loc:TuesdayDuty, dom:DutyPeriod_TuesdayDutyId -->
 
 **ما هو.** الدوام يوم الثلاثاء.
 
@@ -59,10 +59,10 @@ permissions: [Pages.TimeManagement.DutyPeriods.Create]
 
 **لماذا يهم.** إذا تُرك فارغاً لا يكون للموظف دوام في ذلك اليوم.
 
-**القواعد.** اختياري. يُختار من قائمة الدوامات.
+**القواعد.** إلزامي. يُختار من قائمة الدوامات.
 
 ## Wednesday {#DutyPeriod.WednesdayDutyId}
-<!-- alias: loc:Wednesday, dom:DutyPeriod_WednesdayDutyId -->
+<!-- alias: loc:WednesdayDuty, dom:DutyPeriod_WednesdayDutyId -->
 
 **ما هو.** الدوام يوم الأربعاء.
 
@@ -70,10 +70,10 @@ permissions: [Pages.TimeManagement.DutyPeriods.Create]
 
 **لماذا يهم.** إذا تُرك فارغاً لا يكون للموظف دوام في ذلك اليوم.
 
-**القواعد.** اختياري. يُختار من قائمة الدوامات.
+**القواعد.** إلزامي. يُختار من قائمة الدوامات.
 
 ## Thursday {#DutyPeriod.ThursdayDutyId}
-<!-- alias: loc:Thursday, dom:DutyPeriod_ThursdayDutyId -->
+<!-- alias: loc:ThursdayDuty, dom:DutyPeriod_ThursdayDutyId -->
 
 **ما هو.** الدوام يوم الخميس.
 
@@ -81,10 +81,10 @@ permissions: [Pages.TimeManagement.DutyPeriods.Create]
 
 **لماذا يهم.** إذا تُرك فارغاً لا يكون للموظف دوام في ذلك اليوم.
 
-**القواعد.** اختياري. يُختار من قائمة الدوامات.
+**القواعد.** إلزامي. يُختار من قائمة الدوامات.
 
 ## Friday {#DutyPeriod.FridayDutyId}
-<!-- alias: loc:Friday, dom:DutyPeriod_FridayDutyId -->
+<!-- alias: loc:FridayDuty, dom:DutyPeriod_FridayDutyId -->
 
 **ما هو.** الدوام يوم الجمعة.
 
@@ -92,10 +92,10 @@ permissions: [Pages.TimeManagement.DutyPeriods.Create]
 
 **لماذا يهم.** إذا تُرك فارغاً لا يكون للموظف دوام في ذلك اليوم.
 
-**القواعد.** اختياري. يُختار من قائمة الدوامات.
+**القواعد.** إلزامي. يُختار من قائمة الدوامات.
 
 ## Saturday {#DutyPeriod.SaturdayDutyId}
-<!-- alias: loc:Saturday, dom:DutyPeriod_SaturdayDutyId -->
+<!-- alias: loc:SaturdayDuty, dom:DutyPeriod_SaturdayDutyId -->
 
 **ما هو.** الدوام يوم السبت.
 
@@ -103,4 +103,4 @@ permissions: [Pages.TimeManagement.DutyPeriods.Create]
 
 **لماذا يهم.** إذا تُرك فارغاً لا يكون للموظف دوام في ذلك اليوم.
 
-**القواعد.** اختياري. يُختار من قائمة الدوامات.
+**القواعد.** إلزامي. يُختار من قائمة الدوامات.

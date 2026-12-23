@@ -13,6 +13,15 @@ permissions: [Pages.OrganizationManagement.OrgUnits]
 
 A unit of the organisation tree -- company, division, department and so on -- with its English and Arabic names and its parent unit. The tree can be at most 10 levels deep. Leave the code blank to have the next number given. Employees are placed in a unit on their organisation assignment; reports find an employee's unit at each level by walking up from that unit.
 
+## ParentOrgUnit {#OrgUnitProfile.ParentId}
+<!-- alias: loc:ParentOrgUnit, dom:OrgUnit_ParentId -->
+
+**What it is.** The unit this one sits under. Leave it empty for a unit at the top.
+
+**Example.** Finance
+
+**Why it matters.** Changing it moves the unit, with everything below it, to a new place in the organization. The structure can be at most 10 levels deep.
+
 ## OrganizationUnitType {#OrgUnitProfile.OrganizationUnitTypeId}
 <!-- alias: loc:OrganizationUnitType, dom:OrgUnit_OrganizationUnitTypeId -->
 

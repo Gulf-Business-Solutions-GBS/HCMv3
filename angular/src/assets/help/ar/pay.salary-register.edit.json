@@ -5,7 +5,8 @@
   "entity": "HCMv3.PayrollManagement.SalaryRegister",
   "overviewHtml": "<p>كشف راتب الموظف لشهر واحد وتشغيل واحد، كما احتسبه نظام الرواتب. يكتبه محرك الرواتب، وأسطره هي تفاصيل سجل الرواتب.</p><p>ولا يمكن تعديل كشف الراتب <strong>المقفل</strong> ولا حذفه. وإذا كان إعداد الرواتب <em>إقفال سجل الرواتب عند إقفال الرواتب</em> مفعّلاً، فإن إقفال الفترة يُقفل كشوف الرواتب العادية لذلك الشهر، وفتحها لتشغيل الرواتب يُقفل كشوفه خارج الدورة.</p>",
   "aliasIndex": {
-    "loc:EmployeeId": "SalaryRegister.EmployeeId",
+    "loc:Employee": "SalaryRegister.EmployeeId",
+    "dom:SalaryRegister_Employee": "SalaryRegister.EmployeeId",
     "dom:SalaryRegister_EmployeeId": "SalaryRegister.EmployeeId",
     "loc:ForPeriod": "SalaryRegister.ForPeriod",
     "dom:SalaryRegister_ForPeriod": "SalaryRegister.ForPeriod",
@@ -25,13 +26,14 @@
   "fields": [
     {
       "id": "SalaryRegister.EmployeeId",
-      "label": "EmployeeId",
+      "label": "Employee",
       "section": "SalaryRegisters",
       "aliases": [
-        "loc:EmployeeId",
+        "loc:Employee",
+        "dom:SalaryRegister_Employee",
         "dom:SalaryRegister_EmployeeId"
       ],
-      "rules": "إلزامي. يُختار من قائمة الموظفين.",
+      "rules": "اختياري. يُختار من قائمة الموظفين.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الموظف الذي يخصه كشف الراتب.</p>",
       "adminHtml": "",
@@ -101,7 +103,7 @@
         "loc:PayrollReasonTypeId",
         "dom:SalaryRegister_PayrollReasonTypeId"
       ],
-      "rules": "إلزامي. يُختار من قائمة أنواع أسباب الرواتب.",
+      "rules": "اختياري. يُختار من قائمة أنواع أسباب الرواتب.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> سبب التشغيل خارج الدورة، لكشف الراتب خارج الدورة.</p><p><strong>مثال.</strong> نهاية الخدمة</p><p><strong>لماذا يهم.</strong> فارغ في كشوف الرواتب العادية.</p>",
       "adminHtml": "",

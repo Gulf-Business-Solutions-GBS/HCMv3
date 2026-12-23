@@ -30,3 +30,19 @@ Which projects an employee works on over a period, and how their pay is split be
 **Why it matters.** Percentage: each pay line is split by the percentages given on the projects. Actual Days: each line is split by the working days on each project's date range, taken from the time register, while leave is split equally. Actual Hours produces no project cost at all, as in the old system.
 
 **Rules.** Required. One of: Actual Hours, Actual Days, Percentage.
+
+## CalendarDays {#EmployeeProjectDetail.CalendarDays}
+<!-- alias: loc:CalendarDays -->
+
+**What it is.** Every day from the start date to the end date, both included.
+
+**Example.** 31
+
+## WorkDays {#EmployeeProjectDetail.WorkDays}
+<!-- alias: loc:WorkDays -->
+
+**What it is.** The days counted from the employee's time register in this period: worked days, public holidays and rest days.
+
+**Example.** 26
+
+**Why it matters.** Days with no time register count as zero, so run the time engine first.

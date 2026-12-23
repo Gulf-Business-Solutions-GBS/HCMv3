@@ -28,7 +28,8 @@
     "loc:Bed": "EmployeeAccommodation.BedId",
     "dom:EmployeeAccommodation_BedId": "EmployeeAccommodation.BedId",
     "loc:Comments": "EmployeeAccommodation.Comments",
-    "dom:EmployeeAccommodation_Comments": "EmployeeAccommodation.Comments"
+    "dom:EmployeeAccommodation_Comments": "EmployeeAccommodation.Comments",
+    "loc:AccommodationServiceType": "AccommodationServices.AccommodationServiceTypeId"
   },
   "fields": [
     {
@@ -67,7 +68,7 @@
         "loc:StartDate",
         "dom:EmployeeAccommodation_StartDate"
       ],
-      "rules": "Required. Date value. Its dates cannot overlap another record for the same employee.",
+      "rules": "Required. Date value.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The first day this record applies.</p>",
       "adminHtml": "",
@@ -109,7 +110,7 @@
         "loc:Location",
         "dom:EmployeeAccommodation_LocationId"
       ],
-      "rules": "Required. Chosen from Location master data.",
+      "rules": "Optional. Chosen from Location master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The location.</p>",
       "adminHtml": "",
@@ -123,7 +124,7 @@
         "loc:Building",
         "dom:EmployeeAccommodation_BuildingId"
       ],
-      "rules": "Required. Chosen from Building master data.",
+      "rules": "Optional. Chosen from Building master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The building.</p>",
       "adminHtml": "",
@@ -137,7 +138,7 @@
         "loc:Floor",
         "dom:EmployeeAccommodation_FloorId"
       ],
-      "rules": "Required. Chosen from Floor master data.",
+      "rules": "Optional. Chosen from Floor master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The floor.</p>",
       "adminHtml": "",
@@ -151,7 +152,7 @@
         "loc:Flat",
         "dom:EmployeeAccommodation_FlatId"
       ],
-      "rules": "Required. Chosen from Flat master data.",
+      "rules": "Optional. Chosen from Flat master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The flat.</p>",
       "adminHtml": "",
@@ -165,7 +166,7 @@
         "loc:Room",
         "dom:EmployeeAccommodation_RoomId"
       ],
-      "rules": "Required. Chosen from Room master data.",
+      "rules": "Optional. Chosen from Room master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The room.</p>",
       "adminHtml": "",
@@ -179,7 +180,7 @@
         "loc:Bed",
         "dom:EmployeeAccommodation_BedId"
       ],
-      "rules": "Required. Chosen from Bed master data.",
+      "rules": "Optional. Chosen from Bed master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The bed.</p>",
       "adminHtml": "",
@@ -194,6 +195,74 @@
         "dom:EmployeeAccommodation_Comments"
       ],
       "rules": "Optional.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Free-text notes about this record.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "AccommodationServices.AccommodationServiceTypeId",
+      "label": "AccommodationServiceType",
+      "section": "AccommodationServices",
+      "aliases": [
+        "loc:AccommodationServiceType"
+      ],
+      "rules": "Required. Chosen from Accommodation Service Type master data.",
+      "column": {
+        "entity": "HCMv3.AccommodationManagement.AccommodationServices",
+        "property": "AccommodationServiceTypeId"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The service.</p><p><strong>Example.</strong> Laundry</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "AccommodationServices.StartDate",
+      "label": "StartDate",
+      "section": "AccommodationServices",
+      "aliases": [
+        "loc:StartDate"
+      ],
+      "rules": "Required. Date value.",
+      "column": {
+        "entity": "HCMv3.AccommodationManagement.AccommodationServices",
+        "property": "StartDate"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The first day this record applies.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "AccommodationServices.EndDate",
+      "label": "EndDate",
+      "section": "AccommodationServices",
+      "aliases": [
+        "loc:EndDate"
+      ],
+      "rules": "Required. Date value.",
+      "column": {
+        "entity": "HCMv3.AccommodationManagement.AccommodationServices",
+        "property": "EndDate"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The last day this record applies.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "AccommodationServices.Comments",
+      "label": "Comments",
+      "section": "AccommodationServices",
+      "aliases": [
+        "loc:Comments"
+      ],
+      "rules": "Optional.",
+      "column": {
+        "entity": "HCMv3.AccommodationManagement.AccommodationServices",
+        "property": "Comments"
+      },
       "when": null,
       "html": "<p><strong>What it is.</strong> Free-text notes about this record.</p>",
       "adminHtml": "",

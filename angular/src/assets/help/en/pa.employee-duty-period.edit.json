@@ -5,23 +5,27 @@
   "entity": "HCMv3.TimeManagement.EmployeeDutyPeriod",
   "overviewHtml": "<p>The duty pattern the employee works from a given date. Saving a new one closes the previous one on the day before the new start date.</p><p>For each day, the employee's duty comes from a substitute duty for that exact date if there is one, otherwise from the duty period in force. It decides working days for leave, the time engine's expected shift, and payroll day counts.</p>",
   "aliasIndex": {
-    "loc:StartDate": "EmployeeDutyPeriod.StartDate",
-    "dom:EmployeeDutyPeriod_StartDate": "EmployeeDutyPeriod.StartDate",
+    "loc:Employee": "EmployeeDutyPeriod.EmployeeId",
+    "dom:EmployeeDutyPeriod_EmployeeId": "EmployeeDutyPeriod.EmployeeId",
     "loc:DutyPeriod": "EmployeeDutyPeriod.DutyPeriodId",
-    "dom:EmployeeDutyPeriod_DutyPeriodId": "EmployeeDutyPeriod.DutyPeriodId"
+    "dom:EmployeeDutyPeriod_DutyPeriodId": "EmployeeDutyPeriod.DutyPeriodId",
+    "loc:EffectiveDate": "EmployeeDutyPeriod.StartDate",
+    "dom:EmployeeDutyPeriod_StartDate": "EmployeeDutyPeriod.StartDate",
+    "loc:StartPoint": "EmployeeDutyPeriod.StartPoint",
+    "dom:EmployeeDutyPeriod_StartPoint": "EmployeeDutyPeriod.StartPoint"
   },
   "fields": [
     {
-      "id": "EmployeeDutyPeriod.StartDate",
-      "label": "StartDate",
+      "id": "EmployeeDutyPeriod.EmployeeId",
+      "label": "Employee",
       "section": "EmployeeDutyPeriods",
       "aliases": [
-        "loc:StartDate",
-        "dom:EmployeeDutyPeriod_StartDate"
+        "loc:Employee",
+        "dom:EmployeeDutyPeriod_EmployeeId"
       ],
-      "rules": "Required. Date value. No two records for the same employee can start on the same date. Saving closes the previous record for the same employee on the day before this date; the latest record stays open.",
+      "rules": "Required. Chosen from the employee list.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> The first day this record applies.</p>",
+      "html": "<p><strong>What it is.</strong> The employee this record belongs to. Opened from an employee's own file, the employee is already filled in and cannot be changed.</p><p><strong>Example.</strong> E-1042 - Ahmad Al-Salem</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -37,6 +41,34 @@
       "when": null,
       "html": "<p><strong>What it is.</strong> The duty period — the weekly pattern of duties — assigned from this date.</p><p><strong>Example.</strong> Sunday–Thursday 8:00–16:00</p><p><strong>Why it matters.</strong> The duty for each day is taken from this period's pattern for that day of the week.</p>",
       "adminHtml": "<p>Rotating patterns need a rotation start point, which this form does not set; an assignment saved here always uses the day-of-week pattern. Duty periods are maintained under Time Management → Duty Periods.</p>",
+      "stub": false
+    },
+    {
+      "id": "EmployeeDutyPeriod.StartDate",
+      "label": "EffectiveDate",
+      "section": "EmployeeDutyPeriods",
+      "aliases": [
+        "loc:EffectiveDate",
+        "dom:EmployeeDutyPeriod_StartDate"
+      ],
+      "rules": "Required. Date value. No two records for the same employee can start on the same date. Saving closes the previous record for the same employee on the day before this date; the latest record stays open.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The first day this record applies.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeDutyPeriod.StartPoint",
+      "label": "StartPoint",
+      "section": "EmployeeDutyPeriods",
+      "aliases": [
+        "loc:StartPoint",
+        "dom:EmployeeDutyPeriod_StartPoint"
+      ],
+      "rules": "Required. Whole number.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The day of the shift rotation on which the employee begins, counted from the effective date. Day 1 is the first day of week 1. Shown only when roster duty is on in Time Settings.</p><p><strong>Example.</strong> 8 = first day of week 2</p><p><strong>Why it matters.</strong> Zero means no rotation: the employee follows the ordinary weekly duties. Give each crew a different start point so they rotate one after another.</p>",
+      "adminHtml": "",
       "stub": false
     }
   ]

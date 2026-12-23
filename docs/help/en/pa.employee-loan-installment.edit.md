@@ -28,7 +28,7 @@ When **Auto Update Loan Recovery End Date** is on in Payroll Settings, adding, c
 
 **Why it matters.** The amount applies from the first day of this month until the next row's month starts. It cannot be before the month of the loan's recovery start date, and a loan can have only one row per month.
 
-**Rules.** Required. A month.
+**Rules.** Required. Date value.
 
 ## InstallmentAmount {#EmployeeLoanInstallment.Amount}
 <!-- alias: loc:InstallmentAmount, dom:EmployeeLoanInstallment_Amount -->

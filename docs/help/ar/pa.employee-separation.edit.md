@@ -30,28 +30,6 @@ permissions: [Pages.PersonnelAdministration.EmployeeSeparations.Create]
 
 **القواعد.** إلزامي. تاريخ.
 
-## LastDayInService {#EmployeeSeparation.LastDayInService}
-<!-- alias: loc:LastDayInService, dom:EmployeeSeparation_LastDayInService -->
-
-**ما هو.** آخر يوم عمل للموظف.
-
-**مثال.** 31 أغسطس 2026
-
-**لماذا يهم.** لا تحتسب الرواتب أنواع الأجور لتواريخ دفع بعد نهاية هذا الشهر، وتتوقف اقتطاعات الصندوق، وتُحتسب مكافأة نهاية الخدمة كما في هذا التاريخ.
-
-**القواعد.** إلزامي. تاريخ.
-
-## NoticePeriodDays {#EmployeeSeparation.NoticePeriodDays}
-<!-- alias: loc:NoticePeriodDays, dom:EmployeeSeparation_NoticePeriodDays -->
-
-**ما هو.** مدة فترة الإشعار بالأيام.
-
-**مثال.** 30
-
-**لماذا يهم.** يظهر في تقرير الفصل، ولا تُعاد حساب التواريخ منه.
-
-**القواعد.** إلزامي. رقم صحيح.
-
 ## PlannedLastDayInService {#EmployeeSeparation.PlannedLastDayInService}
 <!-- alias: loc:PlannedLastDayInService, dom:EmployeeSeparation_PlannedLastDayInService -->
 
@@ -60,6 +38,17 @@ permissions: [Pages.PersonnelAdministration.EmployeeSeparations.Create]
 **مثال.** 31 أغسطس 2026
 
 **لماذا يهم.** يظهر في تقرير الفصل.
+
+**القواعد.** اختياري. تاريخ.
+
+## LastDayInService {#EmployeeSeparation.LastDayInService}
+<!-- alias: loc:LastDayInService, dom:EmployeeSeparation_LastDayInService -->
+
+**ما هو.** آخر يوم عمل للموظف.
+
+**مثال.** 31 أغسطس 2026
+
+**لماذا يهم.** لا تحتسب الرواتب أنواع الأجور لتواريخ دفع بعد نهاية هذا الشهر، وتتوقف اقتطاعات الصندوق، وتُحتسب مكافأة نهاية الخدمة كما في هذا التاريخ.
 
 **القواعد.** إلزامي. تاريخ.
 
@@ -74,6 +63,17 @@ permissions: [Pages.PersonnelAdministration.EmployeeSeparations.Create]
 
 **القواعد.** إلزامي. إحدى القيم: استقالة، إنهاء خدمة.
 
+## NoticePeriodDays {#EmployeeSeparation.NoticePeriodDays}
+<!-- alias: loc:NoticePeriodDays, dom:EmployeeSeparation_NoticePeriodDays -->
+
+**ما هو.** مدة فترة الإشعار بالأيام.
+
+**مثال.** 30
+
+**لماذا يهم.** يظهر في تقرير الفصل، ولا تُعاد حساب التواريخ منه.
+
+**القواعد.** اختياري. رقم صحيح.
+
 ## SeparationReason {#EmployeeSeparation.SeparationReasonId}
 <!-- alias: loc:SeparationReason, dom:EmployeeSeparation_SeparationReasonId -->
 
@@ -86,28 +86,6 @@ permissions: [Pages.PersonnelAdministration.EmployeeSeparations.Create]
 :::admin
 تُدار من البيانات الأساسية العامة ← أسباب الفصل.
 :::
-
-## RevokeDate {#EmployeeSeparation.RevokeDate}
-<!-- alias: loc:RevokeDate, dom:EmployeeSeparation_RevokeDate -->
-
-**ما هو.** تاريخ سحب الفصل، إن سُحب.
-
-**مثال.** 10 أغسطس 2026
-
-**لماذا يهم.** بعد تحديده، تتجاهل الرواتب واحتساب مكافأة نهاية الخدمة هذا الفصل.
-
-**القواعد.** اختياري. تاريخ.
-
-## RevokeComments {#EmployeeSeparation.RevokeComments}
-<!-- alias: loc:RevokeComments, dom:EmployeeSeparation_RevokeComments -->
-
-**ما هو.** سبب إلغاء الفصل، في جملة أو جملتين.
-
-**مثال.** تراجع الموظف عن استقالته بعد عرض مضاد.
-
-**لماذا يهم.** يُسجَّل مع الفصل فقط، ولا يعرضه أي تقرير حالياً.
-
-**القواعد.** اختياري. الحد الأقصى 500 حرف.
 
 ## OnHoldFromDate {#EmployeeSeparation.OnHoldFromDate}
 <!-- alias: loc:OnHoldFromDate, dom:EmployeeSeparation_OnHoldFromDate -->
@@ -160,15 +138,6 @@ permissions: [Pages.PersonnelAdministration.EmployeeSeparations.Create]
 
 **القواعد.** نعم أو لا.
 
-## OnHoldLeavePay {#EmployeeSeparation.OnHoldLeavePay}
-<!-- alias: loc:OnHoldLeavePay, dom:EmployeeSeparation_onHoldLeavePay -->
-
-**ما هو.** يوقف صرف بدل الإجازة خلال فترة الإيقاف.
-
-**لماذا يهم.** يُنسخ إلى سجل إيقاف الصرف.
-
-**القواعد.** نعم أو لا.
-
 ## OnHoldIndemnityPay {#EmployeeSeparation.OnHoldIndemnityPay}
 <!-- alias: loc:OnHoldIndemnityPay, dom:EmployeeSeparation_onHoldIndemnityPay -->
 
@@ -196,6 +165,15 @@ permissions: [Pages.PersonnelAdministration.EmployeeSeparations.Create]
 
 **القواعد.** نعم أو لا.
 
+## OnHoldLeavePay {#EmployeeSeparation.OnHoldLeavePay}
+<!-- alias: loc:OnHoldLeavePay, dom:EmployeeSeparation_onHoldLeavePay -->
+
+**ما هو.** يوقف صرف بدل الإجازة خلال فترة الإيقاف.
+
+**لماذا يهم.** يُنسخ إلى سجل إيقاف الصرف.
+
+**القواعد.** نعم أو لا.
+
 ## OnHoldAllEarnings {#EmployeeSeparation.OnHoldAllEarnings}
 <!-- alias: loc:OnHoldAllEarnings, dom:EmployeeSeparation_onHoldAllEarnings -->
 
@@ -213,3 +191,25 @@ permissions: [Pages.PersonnelAdministration.EmployeeSeparations.Create]
 **لماذا يهم.** يُنسخ إلى سجل إيقاف الصرف.
 
 **القواعد.** نعم أو لا.
+
+## RevokeDate {#EmployeeSeparation.RevokeDate}
+<!-- alias: loc:RevokeDate, dom:EmployeeSeparation_RevokeDate -->
+
+**ما هو.** تاريخ سحب الفصل، إن سُحب.
+
+**مثال.** 10 أغسطس 2026
+
+**لماذا يهم.** بعد تحديده، تتجاهل الرواتب واحتساب مكافأة نهاية الخدمة هذا الفصل.
+
+**القواعد.** اختياري. تاريخ.
+
+## RevokeComments {#EmployeeSeparation.RevokeComments}
+<!-- alias: loc:RevokeComments, dom:EmployeeSeparation_RevokeComments -->
+
+**ما هو.** سبب إلغاء الفصل، في جملة أو جملتين.
+
+**مثال.** تراجع الموظف عن استقالته بعد عرض مضاد.
+
+**لماذا يهم.** يُسجَّل مع الفصل فقط، ولا يعرضه أي تقرير حالياً.
+
+**القواعد.** اختياري. الحد الأقصى 500 حرف.

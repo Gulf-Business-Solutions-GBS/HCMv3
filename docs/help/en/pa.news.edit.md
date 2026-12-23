@@ -22,7 +22,7 @@ Employees see an announcement on their self-service dashboard between the issue 
 
 **Example.** General
 
-**Rules.** Required. Chosen from Announcement Types.
+**Rules.** Required. Chosen from News Type master data.
 
 ## OrganizationUnitType {#News.OrganizationUnitTypeId}
 <!-- alias: loc:OrganizationUnitType, dom:Announcement_OrganizationUnitTypeId -->
@@ -33,7 +33,7 @@ Employees see an announcement on their self-service dashboard between the issue 
 
 **Why it matters.** Decides which units can be chosen under Organization Unit.
 
-**Rules.** Required.
+**Rules.** Required. Chosen from Organization Unit Type master data.
 
 ## AnnouncementTitle {#News.Title}
 <!-- alias: loc:AnnouncementTitle, dom:Announcement_Title -->
@@ -64,7 +64,7 @@ Employees see an announcement on their self-service dashboard between the issue 
 
 **Why it matters.** Everyone in the unit and in the units below it receives it. Choose the company itself to reach everyone.
 
-**Rules.** Required. Must be of the chosen organization unit type.
+**Rules.** Required. Chosen from Organization Unit master data.
 
 ## IssueDate {#News.IssueDate}
 <!-- alias: loc:IssueDate, dom:Announcement_IssueDate -->
@@ -75,7 +75,7 @@ Employees see an announcement on their self-service dashboard between the issue 
 
 **Why it matters.** Cannot be after the expiry date.
 
-**Rules.** Required. Starts as today.
+**Rules.** Required. Date value.
 
 ## SendEmail {#News.SendEmail}
 <!-- alias: loc:SendEmail, dom:Announcement_SendEmail -->
@@ -93,7 +93,7 @@ Employees see an announcement on their self-service dashboard between the issue 
 
 **Example.** 27 Feb 2027
 
-**Rules.** Required. Starts as 31 Dec 9999, meaning no end.
+**Rules.** Required. Date value.
 
 ## SendNotification {#News.SendNotification}
 <!-- alias: loc:SendNotification, dom:Announcement_SendNotification -->
@@ -103,6 +103,13 @@ Employees see an announcement on their self-service dashboard between the issue 
 **Why it matters.** Sent once. An employee's delegate is notified too.
 
 **Rules.** Yes or no.
+
+## EmailSetup {#News.EmailSetup}
+<!-- alias: loc:EmailSetup, dom:Announcement_EmailSetup -->
+
+**What it is.** The sender address and mail server that announcement emails go out from, taken from the company's email settings. It is for information; there is nothing to choose here.
+
+**Why it matters.** If it reads "Not set up", complete the email settings first.
 
 ## CommentEn {#News.Comments}
 <!-- alias: loc:CommentEn, dom:Announcement_Comments -->

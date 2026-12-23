@@ -47,7 +47,7 @@
     "dom:Sponsor_SocialSecurityNum": "Sponsor.SocialSecurityNum",
     "loc:Fax": "Sponsor.Fax",
     "dom:Sponsor_Fax": "Sponsor.Fax",
-    "loc:POBox": "Sponsor.POBox",
+    "loc:PACINumber": "Sponsor.POBox",
     "dom:Sponsor_POBox": "Sponsor.POBox"
   },
   "fields": [
@@ -347,10 +347,10 @@
     },
     {
       "id": "Sponsor.POBox",
-      "label": "POBox",
+      "label": "PACINumber",
       "section": "Sponsors",
       "aliases": [
-        "loc:POBox",
+        "loc:PACINumber",
         "dom:Sponsor_POBox"
       ],
       "rules": "اختياري. الحد الأقصى 50 حرفاً.",

@@ -15,17 +15,6 @@ Days or hours to be paid for the employee on a date, for employees paid by the d
 
 When the employee's basic pay interval is Daily or Hourly, payroll adds up the days or hours recorded here in the month and pays them at the basic pay rate.
 
-## WageTypeId {#EmployeeRemuneration.WageTypeId}
-<!-- alias: loc:WageTypeId, dom:EmployeeRemuneration_WageTypeId -->
-
-**What it is.** A wagetype recorded with the entry.
-
-**Example.** Basic Salary
-
-**Why it matters.** The daily and hourly calculation counts every entry in the month, whatever its wagetype.
-
-**Rules.** Optional. Chosen from Wage Type master data.
-
 ## PaymentDate {#EmployeeRemuneration.PaymentDate}
 <!-- alias: loc:PaymentDate, dom:EmployeeRemuneration_PaymentDate -->
 
@@ -37,6 +26,15 @@ When the employee's basic pay interval is Daily or Hourly, payroll adds up the d
 
 **Rules.** Required. Date value.
 
+## PaymentUnit {#EmployeeRemuneration.PaymentUnit}
+<!-- alias: loc:PaymentUnit, dom:EmployeeRemuneration_PaymentUnit -->
+
+**What it is.** Whether the number is days or hours.
+
+**Example.** Days
+
+**Rules.** Required. One of: Days, Hours.
+
 ## PaymentNumber {#EmployeeRemuneration.PaymentNumber}
 <!-- alias: loc:PaymentNumber, dom:EmployeeRemuneration_PaymentNumber -->
 
@@ -47,12 +45,3 @@ When the employee's basic pay interval is Daily or Hourly, payroll adds up the d
 **Why it matters.** Cannot be zero. Hours are converted to days using the employee's hours for the day.
 
 **Rules.** Required. Number.
-
-## PaymentUnit {#EmployeeRemuneration.PaymentUnit}
-<!-- alias: loc:PaymentUnit, dom:EmployeeRemuneration_PaymentUnit -->
-
-**What it is.** Whether the number is days or hours.
-
-**Example.** Days
-
-**Rules.** Required. One of: Days, Hours.

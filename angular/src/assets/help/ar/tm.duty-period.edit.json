@@ -5,48 +5,34 @@
   "entity": "HCMv3.TimeManagement.DutyPeriod",
   "overviewHtml": "<p>نمط عمل مكوّن من دوامات، مع تقويم العطلات المرافق له. ويحصل الموظفون على فترة الدوام مباشرة (فترات دوام الموظف) أو عبر مجموعة المناوبة.</p><p>ويعمل بإحدى طريقتين: فبدون نقطة بداية في تعيين الموظف يأخذ كل يوم من أيام الأسبوع الدوام المحدد له هنا — دوام الأحد في كل أحد. ومع نقطة بداية يكون النمط دورة الأسابيع المحددة في <strong>تفاصيل</strong> فترة الدوام، ولا تُستخدم دوامات أيام الأسبوع هنا.</p><p>ولا تنطبق الدورات ومجموعات المناوبة إلا إذا كان إعداد الوقت <em>EnableRosterDuty</em> مفعّلاً، وإلا فيحصل كل موظف على دوامات أيام الأسبوع في فترة دوامه.</p>",
   "aliasIndex": {
-    "loc:Code": "DutyPeriod.Code",
-    "dom:DutyPeriod_Code": "DutyPeriod.Code",
     "loc:NameEn": "DutyPeriod.NameEn",
     "dom:DutyPeriod_NameEn": "DutyPeriod.NameEn",
     "loc:NameAr": "DutyPeriod.NameAr",
     "dom:DutyPeriod_NameAr": "DutyPeriod.NameAr",
+    "loc:Code": "DutyPeriod.Code",
+    "dom:DutyPeriod_Code": "DutyPeriod.Code",
     "loc:StartDate": "DutyPeriod.StartDate",
     "dom:DutyPeriod_StartDate": "DutyPeriod.StartDate",
     "loc:EndDate": "DutyPeriod.EndDate",
     "dom:DutyPeriod_EndDate": "DutyPeriod.EndDate",
     "loc:HolidayCalendar": "DutyPeriod.HolidayCalendarId",
     "dom:DutyPeriod_HolidayCalendarId": "DutyPeriod.HolidayCalendarId",
-    "loc:Sunday": "DutyPeriod.SundayDutyId",
+    "loc:SundayDuty": "DutyPeriod.SundayDutyId",
     "dom:DutyPeriod_SundayDutyId": "DutyPeriod.SundayDutyId",
-    "loc:Monday": "DutyPeriod.MondayDutyId",
+    "loc:MondayDuty": "DutyPeriod.MondayDutyId",
     "dom:DutyPeriod_MondayDutyId": "DutyPeriod.MondayDutyId",
-    "loc:Tuesday": "DutyPeriod.TuesdayDutyId",
+    "loc:TuesdayDuty": "DutyPeriod.TuesdayDutyId",
     "dom:DutyPeriod_TuesdayDutyId": "DutyPeriod.TuesdayDutyId",
-    "loc:Wednesday": "DutyPeriod.WednesdayDutyId",
+    "loc:WednesdayDuty": "DutyPeriod.WednesdayDutyId",
     "dom:DutyPeriod_WednesdayDutyId": "DutyPeriod.WednesdayDutyId",
-    "loc:Thursday": "DutyPeriod.ThursdayDutyId",
+    "loc:ThursdayDuty": "DutyPeriod.ThursdayDutyId",
     "dom:DutyPeriod_ThursdayDutyId": "DutyPeriod.ThursdayDutyId",
-    "loc:Friday": "DutyPeriod.FridayDutyId",
+    "loc:FridayDuty": "DutyPeriod.FridayDutyId",
     "dom:DutyPeriod_FridayDutyId": "DutyPeriod.FridayDutyId",
-    "loc:Saturday": "DutyPeriod.SaturdayDutyId",
+    "loc:SaturdayDuty": "DutyPeriod.SaturdayDutyId",
     "dom:DutyPeriod_SaturdayDutyId": "DutyPeriod.SaturdayDutyId"
   },
   "fields": [
-    {
-      "id": "DutyPeriod.Code",
-      "label": "Code",
-      "section": "DutyPeriods",
-      "aliases": [
-        "loc:Code",
-        "dom:DutyPeriod_Code"
-      ],
-      "rules": "اختياري. إذا تُرك فارغاً، يُمنح الرقم التالي عند حفظ السجل. يجب ألا يتكرر في هذه القائمة.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> رمز قصير يعرّف هذا البند في قائمته.</p><p><strong>مثال.</strong> <code>001</code></p>",
-      "adminHtml": "",
-      "stub": false
-    },
     {
       "id": "DutyPeriod.NameEn",
       "label": "NameEn",
@@ -72,6 +58,20 @@
       "rules": "إلزامي. يجب ألا يتكرر في هذه القائمة.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> اسم البند بالعربية.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "DutyPeriod.Code",
+      "label": "Code",
+      "section": "DutyPeriods",
+      "aliases": [
+        "loc:Code",
+        "dom:DutyPeriod_Code"
+      ],
+      "rules": "اختياري. إذا تُرك فارغاً، يُمنح الرقم التالي عند حفظ السجل. يجب ألا يتكرر في هذه القائمة.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> رمز قصير يعرّف هذا البند في قائمته.</p><p><strong>مثال.</strong> <code>001</code></p>",
       "adminHtml": "",
       "stub": false
     },
@@ -119,13 +119,13 @@
     },
     {
       "id": "DutyPeriod.SundayDutyId",
-      "label": "Sunday",
+      "label": "SundayDuty",
       "section": "DutyPeriods",
       "aliases": [
-        "loc:Sunday",
+        "loc:SundayDuty",
         "dom:DutyPeriod_SundayDutyId"
       ],
-      "rules": "اختياري. يُختار من قائمة الدوامات.",
+      "rules": "إلزامي. يُختار من قائمة الدوامات.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الدوام يوم الأحد.</p><p><strong>مثال.</strong> الدوام الصباحي</p><p><strong>لماذا يهم.</strong> إذا تُرك فارغاً لا يكون للموظف دوام في ذلك اليوم.</p>",
       "adminHtml": "",
@@ -133,13 +133,13 @@
     },
     {
       "id": "DutyPeriod.MondayDutyId",
-      "label": "Monday",
+      "label": "MondayDuty",
       "section": "DutyPeriods",
       "aliases": [
-        "loc:Monday",
+        "loc:MondayDuty",
         "dom:DutyPeriod_MondayDutyId"
       ],
-      "rules": "اختياري. يُختار من قائمة الدوامات.",
+      "rules": "إلزامي. يُختار من قائمة الدوامات.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الدوام يوم الاثنين.</p><p><strong>مثال.</strong> الدوام الصباحي</p><p><strong>لماذا يهم.</strong> إذا تُرك فارغاً لا يكون للموظف دوام في ذلك اليوم.</p>",
       "adminHtml": "",
@@ -147,13 +147,13 @@
     },
     {
       "id": "DutyPeriod.TuesdayDutyId",
-      "label": "Tuesday",
+      "label": "TuesdayDuty",
       "section": "DutyPeriods",
       "aliases": [
-        "loc:Tuesday",
+        "loc:TuesdayDuty",
         "dom:DutyPeriod_TuesdayDutyId"
       ],
-      "rules": "اختياري. يُختار من قائمة الدوامات.",
+      "rules": "إلزامي. يُختار من قائمة الدوامات.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الدوام يوم الثلاثاء.</p><p><strong>مثال.</strong> الدوام الصباحي</p><p><strong>لماذا يهم.</strong> إذا تُرك فارغاً لا يكون للموظف دوام في ذلك اليوم.</p>",
       "adminHtml": "",
@@ -161,13 +161,13 @@
     },
     {
       "id": "DutyPeriod.WednesdayDutyId",
-      "label": "Wednesday",
+      "label": "WednesdayDuty",
       "section": "DutyPeriods",
       "aliases": [
-        "loc:Wednesday",
+        "loc:WednesdayDuty",
         "dom:DutyPeriod_WednesdayDutyId"
       ],
-      "rules": "اختياري. يُختار من قائمة الدوامات.",
+      "rules": "إلزامي. يُختار من قائمة الدوامات.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الدوام يوم الأربعاء.</p><p><strong>مثال.</strong> الدوام الصباحي</p><p><strong>لماذا يهم.</strong> إذا تُرك فارغاً لا يكون للموظف دوام في ذلك اليوم.</p>",
       "adminHtml": "",
@@ -175,13 +175,13 @@
     },
     {
       "id": "DutyPeriod.ThursdayDutyId",
-      "label": "Thursday",
+      "label": "ThursdayDuty",
       "section": "DutyPeriods",
       "aliases": [
-        "loc:Thursday",
+        "loc:ThursdayDuty",
         "dom:DutyPeriod_ThursdayDutyId"
       ],
-      "rules": "اختياري. يُختار من قائمة الدوامات.",
+      "rules": "إلزامي. يُختار من قائمة الدوامات.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الدوام يوم الخميس.</p><p><strong>مثال.</strong> الدوام الصباحي</p><p><strong>لماذا يهم.</strong> إذا تُرك فارغاً لا يكون للموظف دوام في ذلك اليوم.</p>",
       "adminHtml": "",
@@ -189,13 +189,13 @@
     },
     {
       "id": "DutyPeriod.FridayDutyId",
-      "label": "Friday",
+      "label": "FridayDuty",
       "section": "DutyPeriods",
       "aliases": [
-        "loc:Friday",
+        "loc:FridayDuty",
         "dom:DutyPeriod_FridayDutyId"
       ],
-      "rules": "اختياري. يُختار من قائمة الدوامات.",
+      "rules": "إلزامي. يُختار من قائمة الدوامات.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الدوام يوم الجمعة.</p><p><strong>مثال.</strong> الدوام الصباحي</p><p><strong>لماذا يهم.</strong> إذا تُرك فارغاً لا يكون للموظف دوام في ذلك اليوم.</p>",
       "adminHtml": "",
@@ -203,13 +203,13 @@
     },
     {
       "id": "DutyPeriod.SaturdayDutyId",
-      "label": "Saturday",
+      "label": "SaturdayDuty",
       "section": "DutyPeriods",
       "aliases": [
-        "loc:Saturday",
+        "loc:SaturdayDuty",
         "dom:DutyPeriod_SaturdayDutyId"
       ],
-      "rules": "اختياري. يُختار من قائمة الدوامات.",
+      "rules": "إلزامي. يُختار من قائمة الدوامات.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الدوام يوم السبت.</p><p><strong>مثال.</strong> الدوام الصباحي</p><p><strong>لماذا يهم.</strong> إذا تُرك فارغاً لا يكون للموظف دوام في ذلك اليوم.</p>",
       "adminHtml": "",

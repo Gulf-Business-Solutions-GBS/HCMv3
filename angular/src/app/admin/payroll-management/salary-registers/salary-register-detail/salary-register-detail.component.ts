@@ -11,6 +11,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { CreateOrEditSalaryRegisterModalComponent } from '../create-or-edit-salary-register-modal.component';
 import { SalaryRegisterLinesComponent } from './salary-register-lines.component';
+import { HelpPageDirective } from '@app/shared/help/help-page.directive';
 
 /**
  * One salary register, as the legacy SalaryRegister detail view showed it: the header read-only (Edit opens
@@ -20,6 +21,7 @@ import { SalaryRegisterLinesComponent } from './salary-register-lines.component'
     templateUrl: './salary-register-detail.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        HelpPageDirective,
         SubHeaderComponent,
         BusyIfDirective,
         CreateOrEditSalaryRegisterModalComponent,

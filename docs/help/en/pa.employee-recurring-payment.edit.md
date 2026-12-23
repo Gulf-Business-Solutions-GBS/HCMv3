@@ -32,17 +32,6 @@ The amount must be more than zero, and two payments of the same wage type for th
 Maintained under Payroll Management → Wage Types.
 :::
 
-## PayInterval {#EmployeeRecurringPayment.PayInterval}
-<!-- alias: loc:PayInterval, dom:EmployeeRecurringPayment_PayInterval -->
-
-**What it is.** How often the amount is paid.
-
-**Example.** Monthly
-
-**Why it matters.** Monthly pays every month of the period; Yearly pays once a year, in the start date's month. Payroll does not pay Daily, Hourly or End Of Service payments at present.
-
-**Rules.** Required. One of: Monthly, Daily, Hourly, End Of Service, Yearly.
-
 ## Amount {#EmployeeRecurringPayment.Amount}
 <!-- alias: loc:Amount, dom:EmployeeRecurringPayment_Amount -->
 
@@ -53,3 +42,14 @@ Maintained under Payroll Management → Wage Types.
 **Why it matters.** Paid in full for each month that qualifies; it is not reduced for a part month.
 
 **Rules.** Required. Number.
+
+## PayInterval {#EmployeeRecurringPayment.PayInterval}
+<!-- alias: loc:PayInterval, dom:EmployeeRecurringPayment_PayInterval -->
+
+**What it is.** How often the amount is paid.
+
+**Example.** Monthly
+
+**Why it matters.** Monthly pays every month of the period; Yearly pays once a year, in the start date's month. Payroll does not pay Daily, Hourly or End Of Service payments at present.
+
+**Rules.** Required. One of: Monthly, Yearly.

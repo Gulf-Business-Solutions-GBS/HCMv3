@@ -5,39 +5,25 @@
   "entity": "HCMv3.PayrollManagement.CostRegister",
   "overviewHtml": "<p>تكلفة رواتب الموظف لشهر واحد وتشغيل واحد، موزعة على الحسابات وعناصر التكلفة. يكتبها محرك التكلفة من كشف الراتب وحسابات الأجور للموظف، ويُبنى منها قيد اليومية.</p><p>يفتح خيار التفاصيل على أي سجل في القائمة صفحته الخاصة: الموظف والفترة ونوع التشغيل في الأعلى مع زر التحرير، وتحتها بنود التكلفة، مع عمود لكل نوع من أنواع عناصر التكلفة المستخدمة. ويمكن إضافة البنود وتعديلها وحذفها من هناك.</p>",
   "aliasIndex": {
-    "loc:EmployeeId": "CostRegister.EmployeeId",
+    "loc:Employee": "CostRegister.EmployeeId",
     "dom:CostRegister_EmployeeId": "CostRegister.EmployeeId",
-    "loc:Period": "CostRegister.Period",
-    "dom:CostRegister_Period": "CostRegister.Period",
     "loc:PayrollRunType": "CostRegister.PayrollRunType",
-    "dom:CostRegister_PayrollRunType": "CostRegister.PayrollRunType"
+    "dom:CostRegister_PayrollRunType": "CostRegister.PayrollRunType",
+    "loc:Period": "CostRegister.Period",
+    "dom:CostRegister_Period": "CostRegister.Period"
   },
   "fields": [
     {
       "id": "CostRegister.EmployeeId",
-      "label": "EmployeeId",
+      "label": "Employee",
       "section": "CostRegisters",
       "aliases": [
-        "loc:EmployeeId",
+        "loc:Employee",
         "dom:CostRegister_EmployeeId"
       ],
       "rules": "إلزامي. يُختار من قائمة الموظفين.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الموظف.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "CostRegister.Period",
-      "label": "Period",
-      "section": "CostRegisters",
-      "aliases": [
-        "loc:Period",
-        "dom:CostRegister_Period"
-      ],
-      "rules": "إلزامي. تاريخ.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> الشهر الذي تخصه التكلفة.</p><p><strong>مثال.</strong> <code>2026-04-30</code></p>",
       "adminHtml": "",
       "stub": false
     },
@@ -52,6 +38,20 @@
       "rules": "إلزامي. إحدى القيم: اعتيادي، خارج الدورة.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> ما إذا كانت التكلفة ناتجة عن تشغيل عادي أو خارج الدورة.</p><p><strong>مثال.</strong> عادي</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "CostRegister.Period",
+      "label": "Period",
+      "section": "CostRegisters",
+      "aliases": [
+        "loc:Period",
+        "dom:CostRegister_Period"
+      ],
+      "rules": "إلزامي. تاريخ.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الشهر الذي تخصه التكلفة.</p><p><strong>مثال.</strong> <code>2026-04-30</code></p>",
       "adminHtml": "",
       "stub": false
     }

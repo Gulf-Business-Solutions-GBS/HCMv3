@@ -13,13 +13,6 @@ permissions: [Pages.GeneralMasterInfo.PayeeBankDetails.Create]
 
 For a paying bank, the code it uses for each other bank in its salary transfer file. When the transfer file is produced for a paying bank, each employee's bank is looked up here to find the code to write.
 
-## Bank {#PayeeBankDetail.BankId}
-<!-- alias: loc:Bank, dom:PayeeBankDetail_BankId -->
-
-**What it is.** The paying bank.
-
-**Rules.** Optional. Chosen from Bank master data.
-
 ## PayeeBank {#PayeeBankDetail.PayeeBankId}
 <!-- alias: loc:PayeeBank, dom:PayeeBankDetail_PayeeBankId -->
 

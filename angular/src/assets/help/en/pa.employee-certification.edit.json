@@ -18,12 +18,12 @@
     "dom:EmployeeCertification_InstitutionId": "EmployeeCertification.InstitutionId",
     "loc:Duration": "EmployeeCertification.Duration",
     "dom:EmployeeCertification_Duration": "EmployeeCertification.Duration",
+    "loc:CertificationType": "EmployeeCertification.CertificationType",
+    "dom:EmployeeCertification_CertificationType": "EmployeeCertification.CertificationType",
     "loc:Certificate": "EmployeeCertification.Certificate",
     "dom:EmployeeCertification_Certificate": "EmployeeCertification.Certificate",
     "loc:Grade": "EmployeeCertification.Grade",
-    "dom:EmployeeCertification_Grade": "EmployeeCertification.Grade",
-    "loc:CertificationType": "EmployeeCertification.CertificationType",
-    "dom:EmployeeCertification_CertificationType": "EmployeeCertification.CertificationType"
+    "dom:EmployeeCertification_Grade": "EmployeeCertification.Grade"
   },
   "fields": [
     {
@@ -49,7 +49,7 @@
         "loc:StartDate",
         "dom:EmployeeCertification_StartDate"
       ],
-      "rules": "Required. Date value. Starts as today.",
+      "rules": "Required. Date value.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The first day this record applies.</p>",
       "adminHtml": "",
@@ -63,7 +63,7 @@
         "loc:EndDate",
         "dom:EmployeeCertification_EndDate"
       ],
-      "rules": "Required. Date value. Starts as 31/12/9999 (no end). Cannot be before the start date.",
+      "rules": "Required. Date value. Cannot be before the start date.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The last day this record applies.</p>",
       "adminHtml": "",
@@ -133,7 +133,7 @@
         "loc:Certificate",
         "dom:EmployeeCertification_Certificate"
       ],
-      "rules": "Required. Maximum 256 characters. An employee cannot have the same certificate twice.",
+      "rules": "Required. Maximum 256 characters.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The certificate awarded.</p><p><strong>Example.</strong> CPP</p>",
       "adminHtml": "",

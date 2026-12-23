@@ -70,3 +70,12 @@ permissions: [Pages.SystemSecurity.NotificationMasters.Create]
 **لماذا يهم.** لا تعمل إلا القواعد المفعّلة. وتعمل المعاينة و"اعتبارها مُرسلة" سواء كانت القاعدة مفعّلة أم لا، فيمكنك إعداد القاعدة كاملة قبل تشغيلها.
 
 **القواعد.** نعم أو لا.
+
+## NotificationSubType {#NotificationMaster.NotificationSubTypeId}
+<!-- alias: loc:NotificationSubType, dom:NotificationMaster_NotificationSubTypeId -->
+
+**ما هو.** يحصر الإشعار في نوع واحد ضمن المصدر المختار، مثل نوع معيّن من المستندات. ويتغير عنوان الحقل حسب المصدر. تركه فارغاً يعني جميع الأنواع.
+
+**مثال.** جواز السفر
+
+**لماذا يهم.** لا يمكن اختياره إلا إذا كان للمصدر أنواع فرعية.

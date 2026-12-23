@@ -28,6 +28,15 @@ Whether the document is in or out follows its movements: while a withdrawal has 
 Maintained under General Master Info → Document Types. Their reminder settings are not acted on at present, so no expiry reminders are sent.
 :::
 
+## IssueDate {#EmployeeDocument.IssueDate}
+<!-- alias: loc:IssueDate, dom:EmployeeDocument_IssueDate -->
+
+**What it is.** The date the document was issued.
+
+**Example.** 3 Mar 2022
+
+**Rules.** Required. Date value.
+
 ## DocumentNum {#EmployeeDocument.DocumentNum}
 <!-- alias: loc:DocumentNum, dom:EmployeeDocument_DocumentNum -->
 
@@ -38,15 +47,6 @@ Maintained under General Master Info → Document Types. Their reminder settings
 **Why it matters.** Required when the document is submitted through self-service.
 
 **Rules.** Optional. Maximum 128 characters.
-
-## IssueDate {#EmployeeDocument.IssueDate}
-<!-- alias: loc:IssueDate, dom:EmployeeDocument_IssueDate -->
-
-**What it is.** The date the document was issued.
-
-**Example.** 3 Mar 2022
-
-**Rules.** Required. Date value.
 
 ## ExpiryDate {#EmployeeDocument.ExpiryDate}
 <!-- alias: loc:ExpiryDate, dom:EmployeeDocument_ExpiryDate -->

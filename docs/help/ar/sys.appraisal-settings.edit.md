@@ -28,28 +28,10 @@ permissions: [Pages.SystemSettings.ManageAppraisalSettings]
 
 **القواعد.** إلزامي. إحدى القيم: ربع سنوي، نصف سنوي، سنوياً.
 
-## MarksOn {#ManageAppraisalSettings.MarksOn}
-<!-- alias: loc:MarksOn, dom:AppraisalSettings_MarksOn -->
-
-**ما هو.** ما إذا كانت درجات التقييم على أساس التقديرات أو الأوزان.
-
-**لماذا يهم.** لا يُقرأ حالياً -- تغييره لا أثر له.
-
-**القواعد.** إلزامي. إحدى القيم: التقديرات، الوزن.
-
 ## EnablePAPeerReview {#ManageAppraisalSettings.EnablePAPeerReview}
 <!-- alias: loc:EnablePAPeerReview, dom:AppraisalSettings_EnablePAPeerReview -->
 
 **ما هو.** ما إذا كان يمكن للزملاء تقييم بعضهم.
-
-**لماذا يهم.** لا يُقرأ حالياً -- تغييره لا أثر له.
-
-**القواعد.** نعم أو لا.
-
-## EnableMarksInPAReview {#ManageAppraisalSettings.EnableMarksInPAReview}
-<!-- alias: loc:EnableMarksInPAReview, dom:AppraisalSettings_EnableMarksInPAReview -->
-
-**ما هو.** ما إذا كانت الدرجات تُدخل في المراجعة.
 
 **لماذا يهم.** لا يُقرأ حالياً -- تغييره لا أثر له.
 
@@ -76,3 +58,21 @@ permissions: [Pages.SystemSettings.ManageAppraisalSettings]
 **لماذا يهم.** لا يُقرأ حالياً -- تغييره لا أثر له.
 
 **القواعد.** اختياري. رقم صحيح.
+
+## EnableMarksInPAReview {#ManageAppraisalSettings.EnableMarksInPAReview}
+<!-- alias: loc:EnableMarksInPAReview, dom:AppraisalSettings_EnableMarksInPAReview -->
+
+**ما هو.** ما إذا كانت الدرجات تُدخل في المراجعة.
+
+**لماذا يهم.** لا يُقرأ حالياً -- تغييره لا أثر له.
+
+**القواعد.** نعم أو لا.
+
+## MarksOn {#ManageAppraisalSettings.MarksOn}
+<!-- alias: loc:MarksOn, dom:AppraisalSettings_MarksOn -->
+
+**ما هو.** ما إذا كانت درجات التقييم على أساس التقديرات أو الأوزان.
+
+**لماذا يهم.** لا يُقرأ حالياً -- تغييره لا أثر له.
+
+**القواعد.** إلزامي. إحدى القيم: التقديرات، الوزن.

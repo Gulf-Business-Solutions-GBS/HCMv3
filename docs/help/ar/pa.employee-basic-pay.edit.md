@@ -28,6 +28,15 @@ permissions: [Pages.PersonnelAdministration.EmployeeBasicPays.Create]
 
 **القواعد.** إلزامي. إحدى القيم: لا شيء، اعتيادي.
 
+## TotalAmount {#EmployeeBasicPay.TotalAmount}
+<!-- alias: loc:TotalAmount, dom:EmployeeBasicPay_TotalAmount -->
+
+**ما هو.** مجموع بنود الراتب في هذا السجل. يُحتسب أثناء الإدخال.
+
+**مثال.** 1,250.000
+
+**لماذا يهم.** يُصرف الراتب بناءً على البنود وليس على هذا الإجمالي. ويكون فارغاً إذا لم تكن لديك صلاحية الاطلاع على البنود.
+
 ## PayInterval {#EmployeeBasicPay.PayInterval}
 <!-- alias: loc:PayInterval, dom:EmployeeBasicPay_PayInterval -->
 
@@ -42,14 +51,3 @@ permissions: [Pages.PersonnelAdministration.EmployeeBasicPays.Create]
 :::admin
 عند اختيار نهاية الخدمة أو سنوي، لا ينتج عن احتساب الأجر الأساسي أي مبلغ للبنود التفصيلية.
 :::
-
-## EmployeeActionId {#EmployeeBasicPay.EmployeeActionId}
-<!-- alias: loc:EmployeeActionId, dom:EmployeeBasicPay_EmployeeActionId -->
-
-**ما هو.** الإجراء الشخصي الذي ينتمي إليه هذا التغيير في الأجر، إن وُجد.
-
-**مثال.** ترقية — 1 يناير 2026
-
-**لماذا يهم.** يُسجَّل كرابط فقط، ولا تقرؤه الرواتب.
-
-**القواعد.** اختياري. يُختار من قائمة.

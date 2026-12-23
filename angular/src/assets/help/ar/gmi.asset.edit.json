@@ -15,6 +15,8 @@
     "dom:Asset_Brand": "Asset.Brand",
     "loc:Model": "Asset.Model",
     "dom:Asset_Model": "Asset.Model",
+    "loc:Year": "Asset.Year",
+    "dom:Asset_Year": "Asset.Year",
     "loc:Color": "Asset.Color",
     "dom:Asset_Color": "Asset.Color",
     "loc:VIN_Number": "Asset.VIN_Number",
@@ -25,22 +27,20 @@
     "dom:Asset_PlateNumber": "Asset.PlateNumber",
     "loc:Barcode": "Asset.Barcode",
     "dom:Asset_Barcode": "Asset.Barcode",
-    "loc:Year": "Asset.Year",
-    "dom:Asset_Year": "Asset.Year",
+    "loc:Status": "Asset.Status",
+    "dom:Asset_Status": "Asset.Status",
+    "loc:Earning": "Asset.EarningWageTypeId",
+    "dom:Asset_EarningWageTypeId": "Asset.EarningWageTypeId",
+    "loc:Deduction": "Asset.DeductionWageTypeId",
+    "dom:Asset_DeductionWageTypeId": "Asset.DeductionWageTypeId",
+    "loc:AssetType": "Asset.AssetTypeId",
+    "dom:Asset_AssetTypeId": "Asset.AssetTypeId",
     "loc:ExpiryDate": "Asset.ExpiryDate",
     "dom:Asset_ExpiryDate": "Asset.ExpiryDate",
     "loc:Value": "Asset.Value",
     "dom:Asset_Value": "Asset.Value",
-    "loc:AssetType": "Asset.AssetTypeId",
-    "dom:Asset_AssetTypeId": "Asset.AssetTypeId",
-    "loc:Status": "Asset.Status",
-    "dom:Asset_Status": "Asset.Status",
     "loc:AssetAllocationStatus": "Asset.AssetAllocationStatus",
-    "dom:Asset_AssetAllocationStatus": "Asset.AssetAllocationStatus",
-    "loc:Earning": "Asset.EarningWageTypeId",
-    "dom:Asset_EarningWageTypeId": "Asset.EarningWageTypeId",
-    "loc:Deduction": "Asset.DeductionWageTypeId",
-    "dom:Asset_DeductionWageTypeId": "Asset.DeductionWageTypeId"
+    "dom:Asset_AssetAllocationStatus": "Asset.AssetAllocationStatus"
   },
   "fields": [
     {
@@ -110,6 +110,20 @@
       "rules": "اختياري. الحد الأقصى 256 حرفاً.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> طراز العهدة.</p><p><strong>مثال.</strong> <code>Land Cruiser</code></p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Asset.Year",
+      "label": "Year",
+      "section": "Assets",
+      "aliases": [
+        "loc:Year",
+        "dom:Asset_Year"
+      ],
+      "rules": "اختياري. رقم صحيح.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> السنة المرتبطة بالعهدة، وهي عادةً سنة صنع المركبة.</p><p><strong>مثال.</strong> <code>2022</code></p>",
       "adminHtml": "",
       "stub": false
     },
@@ -184,17 +198,59 @@
       "stub": false
     },
     {
-      "id": "Asset.Year",
-      "label": "Year",
+      "id": "Asset.Status",
+      "label": "Status",
       "section": "Assets",
       "aliases": [
-        "loc:Year",
-        "dom:Asset_Year"
+        "loc:Status",
+        "dom:Asset_Status"
       ],
-      "rules": "اختياري. رقم صحيح.",
+      "rules": "إلزامي. إحدى القيم: مفعّل، غير مفعّل.",
       "when": null,
-      "html": "<p><strong>ما هو.</strong> السنة المرتبطة بالعهدة، وهي عادةً سنة صنع المركبة.</p><p><strong>مثال.</strong> <code>2022</code></p>",
+      "html": "<p><strong>ما هو.</strong> هل العهدة قيد الاستخدام.</p><p><strong>لماذا يهم.</strong> لا تُعرض إلا العهد المفعّلة عندما يطلب الموظفون عهدة من خلال الخدمة الذاتية.</p>",
       "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Asset.EarningWageTypeId",
+      "label": "Earning",
+      "section": "Assets",
+      "aliases": [
+        "loc:Earning",
+        "dom:Asset_EarningWageTypeId"
+      ],
+      "rules": "اختياري. يُختار من قائمة أنواع الأجور.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> نوع أجر الاستحقاق المخصص لما يُصرف بخصوص هذه العهدة، مثل بدل يُصرف للموظف الذي يتسلّمها.</p><p><strong>مثال.</strong> بدل سيارة</p><p><strong>لماذا يهم.</strong> يُسجَّل فقط، ولا تقرؤه الرواتب حالياً.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Asset.DeductionWageTypeId",
+      "label": "Deduction",
+      "section": "Assets",
+      "aliases": [
+        "loc:Deduction",
+        "dom:Asset_DeductionWageTypeId"
+      ],
+      "rules": "اختياري. يُختار من قائمة أنواع الأجور.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> نوع أجر الخصم المخصص لاسترداد ما يترتب على هذه العهدة من الموظف، مثل التلف أو الفقد.</p><p><strong>مثال.</strong> خصم استرداد عهدة</p><p><strong>لماذا يهم.</strong> يُسجَّل فقط، ولا تقرؤه الرواتب حالياً.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Asset.AssetTypeId",
+      "label": "AssetType",
+      "section": "Assets",
+      "aliases": [
+        "loc:AssetType",
+        "dom:Asset_AssetTypeId"
+      ],
+      "rules": "اختياري. يُختار من قائمة أنواع العهد.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> نوع العهدة، من قائمة أنواع العهد.</p>",
+      "adminHtml": "<p>تُدار أنواع العهد من البيانات الأساسية العامة ← أنواع العهد.</p>",
       "stub": false
     },
     {
@@ -226,34 +282,6 @@
       "stub": false
     },
     {
-      "id": "Asset.AssetTypeId",
-      "label": "AssetType",
-      "section": "Assets",
-      "aliases": [
-        "loc:AssetType",
-        "dom:Asset_AssetTypeId"
-      ],
-      "rules": "اختياري. يُختار من قائمة أنواع العهد.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> نوع العهدة، من قائمة أنواع العهد.</p>",
-      "adminHtml": "<p>تُدار أنواع العهد من البيانات الأساسية العامة ← أنواع العهد.</p>",
-      "stub": false
-    },
-    {
-      "id": "Asset.Status",
-      "label": "Status",
-      "section": "Assets",
-      "aliases": [
-        "loc:Status",
-        "dom:Asset_Status"
-      ],
-      "rules": "إلزامي. إحدى القيم: مفعّل، غير مفعّل.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> هل العهدة قيد الاستخدام.</p><p><strong>لماذا يهم.</strong> لا تُعرض إلا العهد المفعّلة عندما يطلب الموظفون عهدة من خلال الخدمة الذاتية.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "Asset.AssetAllocationStatus",
       "label": "AssetAllocationStatus",
       "section": "Assets",
@@ -264,34 +292,6 @@
       "rules": "إلزامي. إحدى القيم: مشغول، غير مشغول.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> هل العهدة مسلَّمة لأحد حالياً.</p><p><strong>لماذا يهم.</strong> تُضبط يدوياً — فتسليم العهدة لموظف لا يغيّرها. وتظهر في تقرير العهد.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "Asset.EarningWageTypeId",
-      "label": "Earning",
-      "section": "Assets",
-      "aliases": [
-        "loc:Earning",
-        "dom:Asset_EarningWageTypeId"
-      ],
-      "rules": "اختياري. يُختار من قائمة أنواع الأجور.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> نوع أجر الاستحقاق المخصص لما يُصرف بخصوص هذه العهدة، مثل بدل يُصرف للموظف الذي يتسلّمها.</p><p><strong>مثال.</strong> بدل سيارة</p><p><strong>لماذا يهم.</strong> يُسجَّل فقط، ولا تقرؤه الرواتب حالياً.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "Asset.DeductionWageTypeId",
-      "label": "Deduction",
-      "section": "Assets",
-      "aliases": [
-        "loc:Deduction",
-        "dom:Asset_DeductionWageTypeId"
-      ],
-      "rules": "اختياري. يُختار من قائمة أنواع الأجور.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> نوع أجر الخصم المخصص لاسترداد ما يترتب على هذه العهدة من الموظف، مثل التلف أو الفقد.</p><p><strong>مثال.</strong> خصم استرداد عهدة</p><p><strong>لماذا يهم.</strong> يُسجَّل فقط، ولا تقرؤه الرواتب حالياً.</p>",
       "adminHtml": "",
       "stub": false
     }

@@ -16,20 +16,11 @@ permissions: [Pages.PayrollManagement.CostRegisters.Create]
 يفتح خيار التفاصيل على أي سجل في القائمة صفحته الخاصة: الموظف والفترة ونوع التشغيل في الأعلى مع زر التحرير، وتحتها بنود التكلفة، مع عمود لكل نوع من أنواع عناصر التكلفة المستخدمة. ويمكن إضافة البنود وتعديلها وحذفها من هناك.
 
 ## EmployeeId {#CostRegister.EmployeeId}
-<!-- alias: loc:EmployeeId, dom:CostRegister_EmployeeId -->
+<!-- alias: loc:Employee, dom:CostRegister_EmployeeId -->
 
 **ما هو.** الموظف.
 
 **القواعد.** إلزامي. يُختار من قائمة الموظفين.
-
-## Period {#CostRegister.Period}
-<!-- alias: loc:Period, dom:CostRegister_Period -->
-
-**ما هو.** الشهر الذي تخصه التكلفة.
-
-**مثال.** `2026-04-30`
-
-**القواعد.** إلزامي. تاريخ.
 
 ## PayrollRunType {#CostRegister.PayrollRunType}
 <!-- alias: loc:PayrollRunType, dom:CostRegister_PayrollRunType -->
@@ -39,3 +30,12 @@ permissions: [Pages.PayrollManagement.CostRegisters.Create]
 **مثال.** عادي
 
 **القواعد.** إلزامي. إحدى القيم: اعتيادي، خارج الدورة.
+
+## Period {#CostRegister.Period}
+<!-- alias: loc:Period, dom:CostRegister_Period -->
+
+**ما هو.** الشهر الذي تخصه التكلفة.
+
+**مثال.** `2026-04-30`
+
+**القواعد.** إلزامي. تاريخ.

@@ -15,17 +15,6 @@ permissions: [Pages.PersonnelAdministration.EmployeeRemunerations.Create]
 
 عندما تكون دورية الأجر الأساسي للموظف يومية أو بالساعة، تجمع الرواتب الأيام أو الساعات المسجلة هنا خلال الشهر وتصرفها بمعدل الأجر الأساسي.
 
-## WageTypeId {#EmployeeRemuneration.WageTypeId}
-<!-- alias: loc:WageTypeId, dom:EmployeeRemuneration_WageTypeId -->
-
-**ما هو.** نوع أجر يُسجَّل مع القيد.
-
-**مثال.** الراتب الأساسي
-
-**لماذا يهم.** يحتسب الاحتساب اليومي وبالساعة كل قيود الشهر أياً كان نوع الأجر فيها.
-
-**القواعد.** اختياري. يُختار من قائمة أنواع الأجور.
-
 ## PaymentDate {#EmployeeRemuneration.PaymentDate}
 <!-- alias: loc:PaymentDate, dom:EmployeeRemuneration_PaymentDate -->
 
@@ -37,6 +26,15 @@ permissions: [Pages.PersonnelAdministration.EmployeeRemunerations.Create]
 
 **القواعد.** إلزامي. تاريخ.
 
+## PaymentUnit {#EmployeeRemuneration.PaymentUnit}
+<!-- alias: loc:PaymentUnit, dom:EmployeeRemuneration_PaymentUnit -->
+
+**ما هو.** هل العدد أيام أم ساعات.
+
+**مثال.** أيام
+
+**القواعد.** إلزامي. إحدى القيم: أيام، ساعات.
+
 ## PaymentNumber {#EmployeeRemuneration.PaymentNumber}
 <!-- alias: loc:PaymentNumber, dom:EmployeeRemuneration_PaymentNumber -->
 
@@ -47,12 +45,3 @@ permissions: [Pages.PersonnelAdministration.EmployeeRemunerations.Create]
 **لماذا يهم.** لا يجوز أن يكون صفراً. وتُحوَّل الساعات إلى أيام بحسب ساعات عمل الموظف في اليوم.
 
 **القواعد.** إلزامي. رقم.
-
-## PaymentUnit {#EmployeeRemuneration.PaymentUnit}
-<!-- alias: loc:PaymentUnit, dom:EmployeeRemuneration_PaymentUnit -->
-
-**ما هو.** هل العدد أيام أم ساعات.
-
-**مثال.** أيام
-
-**القواعد.** إلزامي. إحدى القيم: أيام، ساعات.

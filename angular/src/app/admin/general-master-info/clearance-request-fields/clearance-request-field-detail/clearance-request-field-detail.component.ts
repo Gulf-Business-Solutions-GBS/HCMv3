@@ -9,6 +9,7 @@ import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { CreateOrEditClearanceRequestFieldModalComponent } from '../create-or-edit-clearance-request-field-modal.component';
 import { ClearanceRequestFieldDetailsTabComponent } from './clearance-request-field-details-tab.component';
+import { HelpPageDirective } from '@app/shared/help/help-page.directive';
 
 interface RecordTab {
     /** Goes in the URL fragment (`/clearance-request-fields/12#details`), so a refresh keeps the tab. */
@@ -34,6 +35,7 @@ const CLEARANCE_REQUEST_FIELD_TABS: RecordTab[] = [
     styleUrl: '../../../../shared/common/detail-tabs/detail-tabs.css',
     animations: [appModuleAnimation()],
     imports: [
+        HelpPageDirective,
         SubHeaderComponent,
         BusyIfDirective,
         CreateOrEditClearanceRequestFieldModalComponent,

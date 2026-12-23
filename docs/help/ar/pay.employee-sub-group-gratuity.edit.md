@@ -29,7 +29,7 @@ permissions: [Pages.PayrollManagement.EmployeeSubGroupGratuities.Create]
 :::
 
 ## GratuityDays {#EmployeeSubGroupGratuity.GratuityDays}
-<!-- alias: loc:GratuityDays, dom:EmployeeSubGroupGratuity_GratuityDays -->
+<!-- alias: loc:IndemnityDays, dom:EmployeeSubGroupGratuity_GratuityDays -->
 
 **ما هو.** أيام الراتب المكتسبة عن كل سنة خدمة في هذه الشريحة.
 

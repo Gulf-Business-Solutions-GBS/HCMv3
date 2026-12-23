@@ -7,6 +7,7 @@
   "aliasIndex": {
     "loc:Employee": "EmployeeExtdWorkLocation.EmployeeId",
     "dom:EmployeeExtdWorkLocation_EmployeeId": "EmployeeExtdWorkLocation.EmployeeId",
+    "dom:EmployeeExtdWorkLocation_EmployeeName": "EmployeeExtdWorkLocation.EmployeeId",
     "loc:WorkLocation": "EmployeeExtdWorkLocation.WorkLocationId",
     "dom:EmployeeExtdWorkLocation_WorkLocationId": "EmployeeExtdWorkLocation.WorkLocationId",
     "loc:StartDate": "EmployeeExtdWorkLocation.StartDate",
@@ -21,7 +22,8 @@
       "section": "EmployeeExtdWorkLocations",
       "aliases": [
         "loc:Employee",
-        "dom:EmployeeExtdWorkLocation_EmployeeId"
+        "dom:EmployeeExtdWorkLocation_EmployeeId",
+        "dom:EmployeeExtdWorkLocation_EmployeeName"
       ],
       "rules": "إلزامي. يُختار من قائمة الموظفين.",
       "when": null,

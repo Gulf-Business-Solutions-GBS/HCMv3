@@ -58,6 +58,11 @@ Overtime batches are the "Overtime Batch" type under Workflow Transaction Types;
 
 **Rules.** Required. Date value.
 
+## OnlyOvertimeDays {#OvertimeBatch.OnlyOvertimeDays}
+<!-- alias: loc:OnlyOvertimeDays, dom:OvertimeBatch_OnlyOvertimeDays -->
+
+**What it is.** Ticked, Get Data loads only the days that have overtime. Unticked, it loads every day in the date range. The choice is not saved.
+
 ## RequestComments {#OvertimeBatch.Comments}
 <!-- alias: loc:RequestComments, dom:OvertimeBatch_Comments -->
 
@@ -66,3 +71,87 @@ Overtime batches are the "Overtime Batch" type under Workflow Transaction Types;
 **Example.** Stock count weekend, overtime agreed with the warehouse manager.
 
 **Rules.** Optional. Maximum 4000 characters.
+
+## Employee {#OvertimeBatchDetail.EmployeeId}
+<!-- alias: loc:Employee -->
+
+**What it is.** The employee the day belongs to. Active employees of the chosen department and the units below it are loaded.
+
+## Date {#OvertimeBatchDetail.Date}
+<!-- alias: loc:Date -->
+
+**What it is.** The working day. Days already in another batch are left out, and days that already have overtime are locked.
+
+## ShiftStart {#OvertimeBatchDetail.ShiftStart}
+<!-- alias: loc:ShiftStart -->
+
+**What it is.** When the employee's shift was due to start, from the time register.
+
+**Example.** 08:00
+
+## ShiftEnd {#OvertimeBatchDetail.ShiftEnd}
+<!-- alias: loc:ShiftEnd -->
+
+**What it is.** When the employee's shift was due to end, from the time register.
+
+**Example.** 16:00
+
+## SignIn {#OvertimeBatchDetail.SignIn}
+<!-- alias: loc:SignIn -->
+
+**What it is.** When the employee actually signed in. Blank if there was no punch.
+
+**Example.** 07:55
+
+## SignOut {#OvertimeBatchDetail.SignOut}
+<!-- alias: loc:SignOut -->
+
+**What it is.** When the employee actually signed out. Blank if there was no punch.
+
+**Example.** 18:30
+
+## PlannedHours {#OvertimeBatchDetail.PlannedHours}
+<!-- alias: loc:PlannedHours -->
+
+**What it is.** The hours the employee was due to work that day.
+
+**Example.** 8
+
+## OvertimeHours {#OvertimeBatchDetail.TotalHours}
+<!-- alias: loc:OvertimeHours -->
+
+**What it is.** The overtime hours calculated for the day from the time register.
+
+**Example.** 2.5
+
+**Why it matters.** Payroll pays from the approved hours, not from this figure.
+
+## LateIn {#OvertimeBatchDetail.LateIn}
+<!-- alias: loc:LateIn -->
+
+**What it is.** How late the employee arrived, in minutes.
+
+**Example.** 10
+
+## EarlyOut {#OvertimeBatchDetail.EarlyOut}
+<!-- alias: loc:EarlyOut -->
+
+**What it is.** How early the employee left, in minutes.
+
+**Example.** 0
+
+## OvertimeType {#OvertimeBatchDetail.OvertimeTypeId}
+<!-- alias: loc:OvertimeType -->
+
+**What it is.** The kind of overtime for the day. It starts from the time register.
+
+**Why it matters.** Kept on this line only. When the batch is approved, every line is recorded under the overtime type with code 4, whatever is chosen here, and approval fails if that type does not exist.
+
+## ApprovedHours {#OvertimeBatchDetail.ApprovedHours}
+<!-- alias: loc:ApprovedHours -->
+
+**What it is.** The overtime hours you agree to pay for the day, in quarter hours up to 24.
+
+**Example.** 2.25
+
+**Why it matters.** This is what payroll pays. Lines with no approved hours and no comment are not saved.

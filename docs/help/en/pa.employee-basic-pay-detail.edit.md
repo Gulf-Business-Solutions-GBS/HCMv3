@@ -23,7 +23,7 @@ A basic pay record can hold each wagetype only once.
 **Rules.** Required. Chosen from a list.
 
 ## WageTypeId {#EmployeeBasicPayDetail.WageTypeId}
-<!-- alias: loc:WageTypeId, dom:EmployeeBasicPayDetail_WageTypeId -->
+<!-- alias: loc:WageType, dom:EmployeeBasicPayDetail_WageTypeId -->
 
 **What it is.** The pay element this line pays.
 
@@ -49,7 +49,7 @@ Maintained under Payroll Management → Wagetypes.
 **Rules.** Optional. Number.
 
 ## CurrencyId {#EmployeeBasicPayDetail.CurrencyId}
-<!-- alias: loc:CurrencyId, dom:EmployeeBasicPayDetail_CurrencyId -->
+<!-- alias: loc:CurrencyId, dom:EmployeeBasicPayDetail_CurrencyId, loc:Currency -->
 
 **What it is.** The currency of the amount.
 
@@ -58,36 +58,3 @@ Maintained under Payroll Management → Wagetypes.
 **Why it matters.** The journal voucher export reads it to post the employee's pay in this currency.
 
 **Rules.** Required. Chosen from Currency master data.
-
-## DependantUnit {#EmployeeBasicPayDetail.DependantUnit}
-<!-- alias: loc:DependantUnit, dom:EmployeeBasicPayDetail_DependantUnit -->
-
-**What it is.** Whether this line depends on another wagetype, and how.
-
-**Example.** Percentage
-
-**Why it matters.** Used only when a dependent wagetype is chosen.
-
-**Rules.** Required. One of: None, Percentage.
-
-## DependantNumber {#EmployeeBasicPayDetail.DependantNumber}
-<!-- alias: loc:DependantNumber, dom:EmployeeBasicPayDetail_DependantNumber -->
-
-**What it is.** The percentage of the dependent wagetype's amount.
-
-**Example.** 25
-
-**Rules.** Optional. Number.
-
-## DependantWageTypeId {#EmployeeBasicPayDetail.DependantWageTypeId}
-<!-- alias: loc:DependantWageTypeId, dom:EmployeeBasicPayDetail_DependantWageTypeId -->
-
-**What it is.** Another wagetype this line is calculated from.
-
-**Example.** Basic Salary
-
-**Rules.** Optional. Chosen from Wage Type master data.
-
-:::admin
-When this is set, payroll calculates the percentage of that wagetype's amount but stores the result in the payroll line's number, not its amount -- behaviour carried over from the legacy system. The line does not currently pay the calculated percentage.
-:::

@@ -24,17 +24,6 @@ Several rows for the same leave type can step the entitlement up with service. E
 
 **Rules.** Optional. Chosen from Leave Type master data.
 
-## AbsenceDeductionRule {#EmployeeSubGroupAbsence.AbsenceDeductionRuleId}
-<!-- alias: loc:AbsenceDeductionRule, dom:EmployeeSubGroupAbsence_AbsenceDeductionRuleId -->
-
-**What it is.** For sick leave, the steps by which pay is reduced as sick days add up.
-
-**Example.** Kuwait Sick Leave Scale
-
-**Why it matters.** Read only on the grade's sick leave row -- the type with code 3, or quota type Sick Leave. Left blank, sick leave is paid in full.
-
-**Rules.** Optional. Chosen from Absence Deduction Rule master data.
-
 ## ChangeYear {#EmployeeSubGroupAbsence.ChangeYear}
 <!-- alias: loc:ChangeYear, dom:EmployeeSubGroupAbsence_ChangeYear -->
 
@@ -67,6 +56,17 @@ Several rows for the same leave type can step the entitlement up with service. E
 **Why it matters.** An annual leave balance above it is cut back to it as the time engine runs, when the time setting forfeit rule is *None*; balances worked out for payroll are capped at it too. 0 means no limit.
 
 **Rules.** Optional. Whole number.
+
+## AbsenceDeductionRule {#EmployeeSubGroupAbsence.AbsenceDeductionRuleId}
+<!-- alias: loc:AbsenceDeductionRule, dom:EmployeeSubGroupAbsence_AbsenceDeductionRuleId -->
+
+**What it is.** For sick leave, the steps by which pay is reduced as sick days add up.
+
+**Example.** Kuwait Sick Leave Scale
+
+**Why it matters.** Read only on the grade's sick leave row -- the type with code 3, or quota type Sick Leave. Left blank, sick leave is paid in full.
+
+**Rules.** Optional. Chosen from Absence Deduction Rule master data.
 
 ## MaxLimitReachNotificationInDays {#EmployeeSubGroupAbsence.MaxLimitReachNotificationInDays}
 <!-- alias: loc:MaxLimitReachNotificationInDays, dom:EmployeeSubGroupAbsence_MaxLimitReachNotificationInDays -->

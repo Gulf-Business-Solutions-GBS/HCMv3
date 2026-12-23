@@ -25,7 +25,7 @@ Only the annual leave type with code 1 and the ticket type with code 1 are carri
 :::
 
 ## RejoinDate {#EmployeeRejoin.RejoinDate}
-<!-- alias: loc:RejoinDate, dom:EmployeeRejoin_RejoinDate -->
+<!-- alias: loc:StartDate, dom:EmployeeRejoin_RejoinDate -->
 
 **What it is.** The date the employee rejoined.
 
@@ -59,7 +59,7 @@ Either way the save counts against your subscription's maximum number of active 
 **Rules.** Yes or no.
 
 ## CarryForwardLeaveBalance {#EmployeeRejoin.CarryForwardLeaveBalance}
-<!-- alias: loc:CarryForwardLeaveBalance, dom:EmployeeRejoin_CarryForwardLeaveBalance -->
+<!-- alias: loc:RejoinWithPrevLeaveAccrual, dom:EmployeeRejoin_CarryForwardLeaveBalance -->
 
 **What it is.** Whether the employee's annual leave balance comes back with them.
 
@@ -70,7 +70,7 @@ Either way the save counts against your subscription's maximum number of active 
 **Rules.** Yes or no.
 
 ## CarryForwardTicketBalance {#EmployeeRejoin.CarryForwardTicketBalance}
-<!-- alias: loc:CarryForwardTicketBalance, dom:EmployeeRejoin_CarryForwardTicketBalance -->
+<!-- alias: loc:RejoinWithPrevTicketAccrual, dom:EmployeeRejoin_CarryForwardTicketBalance -->
 
 **What it is.** Whether the employee's ticket balance comes back with them.
 
@@ -81,7 +81,7 @@ Either way the save counts against your subscription's maximum number of active 
 **Rules.** Yes or no.
 
 ## CarryForwardIndemnityBalance {#EmployeeRejoin.CarryForwardIndemnityBalance}
-<!-- alias: loc:CarryForwardIndemnityBalance, dom:EmployeeRejoin_CarryForwardIndemnityBalance -->
+<!-- alias: loc:RejoinWithPrevIndemnityAccrual, dom:EmployeeRejoin_CarryForwardIndemnityBalance -->
 
 **What it is.** Whether the indemnity (end of service) days the employee had built up come back with them.
 
@@ -92,7 +92,7 @@ Either way the save counts against your subscription's maximum number of active 
 **Rules.** Yes or no.
 
 ## CarryForwardLoanBalance {#EmployeeRejoin.CarryForwardLoanBalance}
-<!-- alias: loc:CarryForwardLoanBalance, dom:EmployeeRejoin_CarryForwardLoanBalance -->
+<!-- alias: loc:RejoinWithPrevLoan, dom:EmployeeRejoin_CarryForwardLoanBalance -->
 
 **What it is.** Whether loans still owed at separation are recovered after the employee returns.
 

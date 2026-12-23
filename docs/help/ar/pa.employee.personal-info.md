@@ -209,7 +209,7 @@ permissions: [Pages.PersonnelAdministration.Employees]
 
 **لماذا يهم.** يُطبع على النماذج الحكومية. ولا يجوز أن يشترك موظفان مفعّلان في رقم بطاقة مدنية واحد: يرفض النموذج رقماً مسجلاً لموظف مفعّل آخر.
 
-**القواعد.** اختياري. رقم صحيح.
+**القواعد.** إلزامي. رقم صحيح.
 
 ## PACINumber {#Employee.PACINumber}
 <!-- alias: loc:PACINumber, dom:Employee_PaciNumber, loc:PaciNumber -->
@@ -245,7 +245,7 @@ permissions: [Pages.PersonnelAdministration.Employees]
 **القواعد.** اختياري. رقم صحيح.
 
 ## ProbationEndDate {#Employee.ProbationEndDate}
-<!-- alias: loc:ProbationEndDate -->
+<!-- alias: loc:ProbationEndDate, dom:Employee_ProbationEndDate -->
 
 **ما هو.** تاريخ انتهاء فترة الاختبار.
 
@@ -253,7 +253,7 @@ permissions: [Pages.PersonnelAdministration.Employees]
 
 **لماذا يهم.** يُحتسب بإضافة أيام الاختبار إلى تاريخ الالتحاق في كل مرة يُحفظ فيها السجل. ولتغييره، غيّر أحد هذين الحقلين.
 
-**القواعد.** يحدده النظام عند حفظ السجل، ولا يُدخل في النموذج.
+**القواعد.** اختياري. تاريخ.
 
 ## RecruitmentType {#Employee.RecruitmentTypeId}
 <!-- alias: loc:RecruitmentType, dom:Employee_RecruitmentTypeId -->

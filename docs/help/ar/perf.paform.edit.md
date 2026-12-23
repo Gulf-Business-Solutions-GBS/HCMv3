@@ -159,6 +159,13 @@ permissions: [Pages.PerformanceManagement.PAForms.Create]
 
 **القواعد.** نعم أو لا.
 
+## Submitted {#PAForm.PeerSubmitted}
+<!-- alias: loc:Submitted, dom:PAForm_PeerSubmitted -->
+
+**ما هو.** للزميل المرشح للمراجعة: فعّله لتأكيد انتهائك من مراجعة هذا الموظف. لا يمكن تفعيله إلا أثناء فترة مراجعة نهاية السنة.
+
+**لماذا يهم.** يُحفظ فور تفعيله ولا يمكن التراجع عنه من هنا، لذا أكمل تقييماتك أولاً.
+
 ## AppraiseeStrength {#PAForm.AppraiseeStrength}
 <!-- alias: loc:AppraiseeStrength, dom:PAForm_AppraiseeStrength -->
 

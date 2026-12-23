@@ -21,7 +21,7 @@ permissions: [Pages.TrainingManagement.TrainingAttendances.Create]
 **القواعد.** إلزامي. يُختار من قائمة جداول التدريب.
 
 ## EmployeeId {#TrainingAttendance.EmployeeId}
-<!-- alias: loc:EmployeeId, dom:TrainingAttendance_EmployeeId -->
+<!-- alias: loc:EmployeeId, dom:TrainingAttendance_EmployeeId, loc:Employee -->
 
 **ما هو.** الموظف.
 

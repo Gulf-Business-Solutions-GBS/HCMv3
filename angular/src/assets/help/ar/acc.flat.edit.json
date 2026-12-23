@@ -39,7 +39,7 @@
         "loc:Floor",
         "dom:Flat_FloorId"
       ],
-      "rules": "إلزامي. يُختار من قائمة الطوابق.",
+      "rules": "اختياري. يُختار من قائمة الطوابق.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الطابق الذي تقع فيه الشقة.</p>",
       "adminHtml": "",

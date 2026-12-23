@@ -1,0 +1,273 @@
+{
+  "helpId": "wf.workflow-transaction-type.edit",
+  "lang": "en",
+  "title": "Workflow Transaction Types — Create / Edit",
+  "entity": "HCMv3.Workflow.WorkflowTransactionType",
+  "overviewHtml": "<p>One kind of request or HR entry, such as leave or a loan. Here you decide whether it needs approval, which approval chain it follows, and whether employees see it in self-service.</p>",
+  "aliasIndex": {
+    "loc:Code": "WorkflowTransactionType.Code",
+    "dom:WorkflowTransactionType_Code": "WorkflowTransactionType.Code",
+    "loc:DisplayOrder": "WorkflowTransactionType.DisplayOrder",
+    "dom:WorkflowTransactionType_DisplayOrder": "WorkflowTransactionType.DisplayOrder",
+    "loc:NameEn": "WorkflowTransactionType.NameEn",
+    "dom:WorkflowTransactionType_NameEn": "WorkflowTransactionType.NameEn",
+    "loc:NameAr": "WorkflowTransactionType.NameAr",
+    "dom:WorkflowTransactionType_NameAr": "WorkflowTransactionType.NameAr",
+    "loc:DefaultRequestMaster": "WorkflowTransactionType.DefaultRequestMasterId",
+    "dom:WorkflowTransactionType_DefaultRequestMasterId": "WorkflowTransactionType.DefaultRequestMasterId",
+    "loc:EssRoute": "WorkflowTransactionType.EssRoute",
+    "dom:WorkflowTransactionType_EssRoute": "WorkflowTransactionType.EssRoute",
+    "loc:EssPermissionName": "WorkflowTransactionType.EssPermissionName",
+    "dom:WorkflowTransactionType_EssPermissionName": "WorkflowTransactionType.EssPermissionName",
+    "loc:IconClass": "WorkflowTransactionType.IconClass",
+    "dom:WorkflowTransactionType_IconClass": "WorkflowTransactionType.IconClass",
+    "loc:SubTypeSource": "WorkflowTransactionType.SubTypeSource",
+    "dom:WorkflowTransactionType_SubTypeSource": "WorkflowTransactionType.SubTypeSource",
+    "loc:Active": "WorkflowTransactionType.IsActive",
+    "dom:WorkflowTransactionType_IsActive": "WorkflowTransactionType.IsActive",
+    "loc:WorkflowEnabled": "WorkflowTransactionType.IsWorkflowEnabled",
+    "dom:WorkflowTransactionType_IsWorkflowEnabled": "WorkflowTransactionType.IsWorkflowEnabled",
+    "loc:AllowDirectEntry": "WorkflowTransactionType.AllowDirectEntry",
+    "dom:WorkflowTransactionType_AllowDirectEntry": "WorkflowTransactionType.AllowDirectEntry",
+    "loc:EssEnabled": "WorkflowTransactionType.IsEssEnabled",
+    "dom:WorkflowTransactionType_IsEssEnabled": "WorkflowTransactionType.IsEssEnabled",
+    "loc:SubType": "WorkflowTransactionTypeRule.RequestSubTypeId",
+    "loc:Action": "WorkflowTransactionTypeRule.RequestAction",
+    "loc:ApprovalChain": "WorkflowTransactionTypeRule.RequestMasterId"
+  },
+  "fields": [
+    {
+      "id": "WorkflowTransactionType.Code",
+      "label": "Code",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:Code",
+        "dom:WorkflowTransactionType_Code"
+      ],
+      "rules": "Required. Maximum 256 characters. Must be unique in this list.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> A short code that identifies this item in its list.</p><p><strong>Example.</strong> <code>001</code></p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.DisplayOrder",
+      "label": "DisplayOrder",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:DisplayOrder",
+        "dom:WorkflowTransactionType_DisplayOrder"
+      ],
+      "rules": "Optional. Whole number.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The position of this transaction among the self-service home tiles and in the Workflow Setup grid. The lowest number comes first; equal numbers are sorted by code.</p><p><strong>Example.</strong> 10</p><p><strong>Why it matters.</strong> It does not reorder the self-service side menu, whose grouping is fixed.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.NameEn",
+      "label": "NameEn",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:NameEn",
+        "dom:WorkflowTransactionType_NameEn"
+      ],
+      "rules": "Required.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The item's name in English.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.NameAr",
+      "label": "NameAr",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:NameAr",
+        "dom:WorkflowTransactionType_NameAr"
+      ],
+      "rules": "Required.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The item's name in Arabic.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.DefaultRequestMasterId",
+      "label": "DefaultRequestMaster",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:DefaultRequestMaster",
+        "dom:WorkflowTransactionType_DefaultRequestMasterId"
+      ],
+      "rules": "Optional. Chosen from Request Master master data.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The approval chain a request follows when no rule below, routing rule or workflow group gives a more specific one.</p><p><strong>Example.</strong> Manager then HR</p><p><strong>Why it matters.</strong> With Workflow Enabled on, the record cannot be saved without it.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.EssRoute",
+      "label": "EssRoute",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:EssRoute",
+        "dom:WorkflowTransactionType_EssRoute"
+      ],
+      "rules": "Optional. Maximum 256 characters.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The address of the self-service page this transaction opens, both from its home tile and from My Requests.</p><p><strong>Example.</strong> /app/main/ess/my-leaves</p><p><strong>Why it matters.</strong> Required when Self-Service Enabled is on. A wrong address gives employees a tile that opens nothing.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.EssPermissionName",
+      "label": "EssPermissionName",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:EssPermissionName",
+        "dom:WorkflowTransactionType_EssPermissionName"
+      ],
+      "rules": "Optional. Maximum 256 characters.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The permission an employee must hold for this transaction to be offered to them in self-service. Leave it empty to add no extra check.</p><p><strong>Why it matters.</strong> The name is not checked when you save. If it is misspelled, no one holds it and the transaction disappears from self-service.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.IconClass",
+      "label": "IconClass",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:IconClass",
+        "dom:WorkflowTransactionType_IconClass"
+      ],
+      "rules": "Optional. Maximum 128 characters.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The style name of the icon shown on the self-service tile and beside the request in My Requests.</p><p><strong>Example.</strong> flaticon-file-2</p><p><strong>Why it matters.</strong> If it is empty, the tile uses a plain document icon.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.SubTypeSource",
+      "label": "SubTypeSource",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:SubTypeSource",
+        "dom:WorkflowTransactionType_SubTypeSource"
+      ],
+      "rules": "Optional. Maximum 128 characters.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The master list this transaction takes its sub types from, such as leave types for a leave request. It fills the Sub Type choices in the rules below and on Workflow Group lines.</p><p><strong>Example.</strong> AbsenceType</p><p><strong>Why it matters.</strong> Empty means the transaction has no sub types, so rules cannot use one. Changing it clears the sub type on every rule below.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.IsActive",
+      "label": "Active",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:Active",
+        "dom:WorkflowTransactionType_IsActive"
+      ],
+      "rules": "Yes or no.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Whether this transaction is in use.</p><p><strong>Why it matters.</strong> Switching it off removes the transaction from self-service and from Workflow Group choices, and HR entries then take effect without approval. Requests already waiting may fail when rejected or sent back, so finish them first.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.IsWorkflowEnabled",
+      "label": "WorkflowEnabled",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:WorkflowEnabled",
+        "dom:WorkflowTransactionType_IsWorkflowEnabled"
+      ],
+      "rules": "Yes or no.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> On: records HR enters are saved as a draft and go through approval. Off: they take effect as soon as they are saved.</p><p><strong>Why it matters.</strong> Changing an already approved record through a request also needs this on. Imported records never go through approval.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.AllowDirectEntry",
+      "label": "AllowDirectEntry",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:AllowDirectEntry",
+        "dom:WorkflowTransactionType_AllowDirectEntry"
+      ],
+      "rules": "Yes or no.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Lets HR users who hold the \"record without approval\" permission enter this transaction as final, skipping its approval chain. Shown only while Workflow Enabled is on.</p><p><strong>Why it matters.</strong> Such a record gets no request number; the log shows that it was recorded directly.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.IsEssEnabled",
+      "label": "EssEnabled",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:EssEnabled",
+        "dom:WorkflowTransactionType_IsEssEnabled"
+      ],
+      "rules": "Yes or no.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Whether employees see this transaction in self-service, both as a home tile and in the side menu.</p><p><strong>Why it matters.</strong> Employees already signed in may need to reload the page to see the change.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionTypeRule.RequestSubTypeId",
+      "label": "SubType",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:SubType"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.Workflow.WorkflowTransactionTypeRule",
+        "property": "RequestSubTypeId"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The sub type this rule is for. Empty means any sub type.</p><p><strong>Example.</strong> Sick Leave</p><p><strong>Why it matters.</strong> A rule naming only an action is tried before a rule naming only a sub type; a rule naming both is tried first.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionTypeRule.RequestAction",
+      "label": "Action",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:Action"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.Workflow.WorkflowTransactionTypeRule",
+        "property": "RequestAction"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> What is being requested: a new record, or an amendment, cancellation or return of an existing one. Only actions this transaction supports are offered. Empty means any action.</p><p><strong>Example.</strong> Cancellation</p><p><strong>Why it matters.</strong> Two rules with the same sub type and action are not accepted.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionTypeRule.RequestMasterId",
+      "label": "ApprovalChain",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:ApprovalChain"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.Workflow.WorkflowTransactionTypeRule",
+        "property": "RequestMasterId"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The approval chain used by requests that match this rule.</p><p><strong>Why it matters.</strong> Routing rules and the employee's workflow group are normally tried before these rules; the default chain is used last.</p>",
+      "adminHtml": "",
+      "stub": false
+    }
+  ]
+}

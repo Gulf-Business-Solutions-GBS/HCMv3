@@ -11,8 +11,23 @@
     "dom:OvertimeBatch_StartDate": "OvertimeBatch.StartDate",
     "loc:EndDate": "OvertimeBatch.EndDate",
     "dom:OvertimeBatch_EndDate": "OvertimeBatch.EndDate",
+    "loc:OnlyOvertimeDays": "OvertimeBatch.OnlyOvertimeDays",
+    "dom:OvertimeBatch_OnlyOvertimeDays": "OvertimeBatch.OnlyOvertimeDays",
     "loc:RequestComments": "OvertimeBatch.Comments",
-    "dom:OvertimeBatch_Comments": "OvertimeBatch.Comments"
+    "dom:OvertimeBatch_Comments": "OvertimeBatch.Comments",
+    "loc:Employee": "OvertimeBatchDetail.EmployeeId",
+    "loc:Date": "OvertimeBatchDetail.Date",
+    "loc:ShiftStart": "OvertimeBatchDetail.ShiftStart",
+    "loc:ShiftEnd": "OvertimeBatchDetail.ShiftEnd",
+    "loc:SignIn": "OvertimeBatchDetail.SignIn",
+    "loc:SignOut": "OvertimeBatchDetail.SignOut",
+    "loc:PlannedHours": "OvertimeBatchDetail.PlannedHours",
+    "loc:OvertimeHours": "OvertimeBatchDetail.TotalHours",
+    "loc:LateIn": "OvertimeBatchDetail.LateIn",
+    "loc:EarlyOut": "OvertimeBatchDetail.EarlyOut",
+    "loc:OvertimeType": "OvertimeBatchDetail.OvertimeTypeId",
+    "loc:ApprovedHours": "OvertimeBatchDetail.ApprovedHours",
+    "loc:Comments": "OvertimeBatchDetail.Comments"
   },
   "fields": [
     {
@@ -58,6 +73,21 @@
       "stub": false
     },
     {
+      "id": "OvertimeBatch.OnlyOvertimeDays",
+      "label": "OnlyOvertimeDays",
+      "section": "OvertimeBatches",
+      "aliases": [
+        "loc:OnlyOvertimeDays",
+        "dom:OvertimeBatch_OnlyOvertimeDays"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> عند تفعيله يجلب النظام الأيام التي فيها عمل إضافي فقط، وعند إلغائه يجلب جميع أيام الفترة. لا يُحفظ هذا الاختيار.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "OvertimeBatch.Comments",
       "label": "RequestComments",
       "section": "OvertimeBatches",
@@ -68,6 +98,227 @@
       "rules": "اختياري. الحد الأقصى 4000 حرف.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> ملاحظة للمعتمدين عن الدفعة كلها، ولكل سطر ملاحظته الخاصة أيضاً.</p><p><strong>مثال.</strong> عطلة نهاية أسبوع للجرد، والعمل الإضافي متفق عليه مع مدير المستودع.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.EmployeeId",
+      "label": "Employee",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:Employee"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "EmployeeId"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف صاحب اليوم. يُحمّل الموظفون الفعّالون في الإدارة المختارة والوحدات التابعة لها.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.Date",
+      "label": "Date",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:Date"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "Date"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> يوم العمل. لا تظهر الأيام الموجودة في دفعة أخرى، وتُقفل الأيام التي لها عمل إضافي مسجل.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.ShiftStart",
+      "label": "ShiftStart",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:ShiftStart"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "ShiftStart"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الوقت المقرر لبداية وردية الموظف، من سجل الوقت.</p><p><strong>مثال.</strong> 08:00</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.ShiftEnd",
+      "label": "ShiftEnd",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:ShiftEnd"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "ShiftEnd"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الوقت المقرر لنهاية وردية الموظف، من سجل الوقت.</p><p><strong>مثال.</strong> 16:00</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.SignIn",
+      "label": "SignIn",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:SignIn"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "SignIn"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> وقت حضور الموظف الفعلي. فارغ إذا لم توجد بصمة.</p><p><strong>مثال.</strong> 07:55</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.SignOut",
+      "label": "SignOut",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:SignOut"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "SignOut"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> وقت انصراف الموظف الفعلي. فارغ إذا لم توجد بصمة.</p><p><strong>مثال.</strong> 18:30</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.PlannedHours",
+      "label": "PlannedHours",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:PlannedHours"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "PlannedHours"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الساعات المقررة لعمل الموظف في ذلك اليوم.</p><p><strong>مثال.</strong> 8</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.TotalHours",
+      "label": "OvertimeHours",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:OvertimeHours"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "TotalHours"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> ساعات العمل الإضافي المحتسبة لليوم من سجل الوقت.</p><p><strong>مثال.</strong> 2.5</p><p><strong>لماذا يهم.</strong> يُصرف الأجر بناءً على الساعات المعتمدة وليس على هذا الرقم.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.LateIn",
+      "label": "LateIn",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:LateIn"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "LateIn"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> مدة تأخر الموظف في الحضور بالدقائق.</p><p><strong>مثال.</strong> 10</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.EarlyOut",
+      "label": "EarlyOut",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:EarlyOut"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "EarlyOut"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> مدة خروج الموظف المبكر بالدقائق.</p><p><strong>مثال.</strong> 0</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.OvertimeTypeId",
+      "label": "OvertimeType",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:OvertimeType"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "OvertimeTypeId"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> نوع العمل الإضافي لليوم. تؤخذ قيمته الأولى من سجل الوقت.</p><p><strong>لماذا يهم.</strong> يبقى في هذا السطر فقط. عند اعتماد الدفعة تُسجل جميع السطور تحت نوع العمل الإضافي ذي الرمز 4 أياً كان الاختيار هنا، ويفشل الاعتماد إذا لم يكن هذا النوع موجوداً.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.ApprovedHours",
+      "label": "ApprovedHours",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:ApprovedHours"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "ApprovedHours"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> ساعات العمل الإضافي التي توافق على صرفها عن اليوم، بأرباع الساعة وبحد أقصى 24.</p><p><strong>مثال.</strong> 2.25</p><p><strong>لماذا يهم.</strong> هذا ما يُصرف مع الراتب. ولا تُحفظ السطور التي ليس لها ساعات معتمدة ولا تعليق.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.Comments",
+      "label": "Comments",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:Comments"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "Comments"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> ملاحظات نصية حرة عن هذا السجل.</p>",
       "adminHtml": "",
       "stub": false
     }

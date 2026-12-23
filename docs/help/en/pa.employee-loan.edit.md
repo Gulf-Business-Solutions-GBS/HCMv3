@@ -34,6 +34,15 @@ When **Auto Update Loan Recovery End Date** is on in Payroll Settings, saving th
 Maintained under General Master Info → Loan Types. A loan type set to Variable deduction makes payroll stop with an error for the employee.
 :::
 
+## IncludeInLoanPay {#EmployeeLoan.IncludeInLoanPay}
+<!-- alias: loc:IncludeLoanPaymentInPayroll, dom:EmployeeLoan_IncludeInLoanPay -->
+
+**What it is.** Whether the loan is paid to the employee through payroll.
+
+**Why it matters.** When ticked, payroll pays the due amount in the payroll month in which the loan starts.
+
+**Rules.** Yes or no.
+
 ## RecoveryStartDate {#EmployeeLoan.RecoveryStartDate}
 <!-- alias: loc:RecoveryStartDate, dom:EmployeeLoan_RecoveryStartDate -->
 
@@ -67,14 +76,14 @@ Maintained under General Master Info → Loan Types. A loan type set to Variable
 
 **Rules.** Optional. Number.
 
-## FixedAmount {#EmployeeLoan.FixedAmount}
-<!-- alias: loc:FixedAmount, dom:EmployeeLoan_FixedAmount -->
+## BalanceDueAmount {#EmployeeLoan.BalanceDueAmount}
+<!-- alias: loc:BalanceDueAmount, dom:EmployeeLoan_BalanceDueAmount -->
 
-**What it is.** The loan's first monthly installment.
+**What it is.** What the employee still owes: the amount due less everything recovered so far.
 
-**Example.** 100.000
+**Example.** 600.000
 
-**Why it matters.** When the loan comes into force it becomes the first row of the installment schedule, from the month recovery starts. After that it cannot be changed here: change the installment by adding a row to the schedule. Payroll uses it directly only for a loan with no schedule. Payroll never deducts more than the balance still due, so the last installment can be smaller.
+**Why it matters.** Payroll stops deducting when it reaches zero. The final settlement asks for any amount still open to be settled.
 
 **Rules.** Optional. Number.
 
@@ -84,14 +93,5 @@ Maintained under General Master Info → Loan Types. A loan type set to Variable
 **What it is.** Whether a small remainder is added to the last instalment.
 
 **Why it matters.** When no later recovery is scheduled and the balance left after an instalment is smaller than the instalment, payroll adds it so the loan clears.
-
-**Rules.** Yes or no.
-
-## IncludeInLoanPay {#EmployeeLoan.IncludeInLoanPay}
-<!-- alias: loc:IncludeLoanPaymentInPayroll, dom:EmployeeLoan_IncludeInLoanPay -->
-
-**What it is.** Whether the loan is paid to the employee through payroll.
-
-**Why it matters.** When ticked, payroll pays the due amount in the payroll month in which the loan starts.
 
 **Rules.** Yes or no.

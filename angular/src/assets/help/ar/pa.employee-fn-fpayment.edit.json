@@ -5,36 +5,70 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeFnFPayment",
   "overviewHtml": "<p>التسوية النهائية الكاملة للموظف عند نهاية الخدمة.</p><p>تشمل مسيرة نهاية الخدمة الموظفين الذين يقع تاريخ تعويضهم في فترتها، وتحتاج إلى تسوية يساوي تاريخ تعويضها تاريخ دفع المسيرة. أما المبالغ والأيام والأعداد في هذا النموذج فتُسجَّل للرجوع إليها: إذ تحتسب الرواتب التسوية بنفسها ولا تقرؤها حالياً.</p><p>عندما يكون على الموظف رصيد قرض، يعرض النموذج <strong>تسوية القروض القائمة ضمن هذه المدفوعات</strong>. أشِّر عليه لاسترداد كامل رصيد القرض المتبقي في تاريخ التسوية؛ وبدونه لا يمكن إنهاء تسوية موظف لديه قرض قائم.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeFnFPayment.EmployeeId",
+    "dom:EmployeeFnFPayment_EmployeeId": "EmployeeFnFPayment.EmployeeId",
+    "dom:EmployeeFnFPayment_EmployeeName": "EmployeeFnFPayment.EmployeeId",
     "loc:CompensationDate": "EmployeeFnFPayment.CompensationDate",
     "dom:EmployeeFnFPayment_CompensationDate": "EmployeeFnFPayment.CompensationDate",
-    "loc:EmployeeActionId": "EmployeeFnFPayment.EmployeeActionId",
-    "dom:EmployeeFnFPayment_EmployeeActionId": "EmployeeFnFPayment.EmployeeActionId",
-    "loc:EmployeeBasicPayDetailId": "EmployeeFnFPayment.EmployeeBasicPayDetailId",
-    "dom:EmployeeFnFPayment_EmployeeBasicPayDetailId": "EmployeeFnFPayment.EmployeeBasicPayDetailId",
+    "loc:LeaveAccrualDays": "EmployeeFnFPayment.LeaveAccrualDays",
+    "dom:EmployeeFnFPayment_LeaveAccrualDays": "EmployeeFnFPayment.LeaveAccrualDays",
+    "loc:LeaveRemainingDays": "EmployeeFnFPayment.LeaveRemainingDays",
+    "dom:EmployeeFnFPayment_LeaveRemainingDays": "EmployeeFnFPayment.LeaveRemainingDays",
     "loc:LeaveCompensateDays": "EmployeeFnFPayment.LeaveCompensateDays",
     "dom:EmployeeFnFPayment_LeaveCompensateDays": "EmployeeFnFPayment.LeaveCompensateDays",
+    "loc:ExpectedLeaveAmount": "EmployeeFnFPayment.ExpectedLeaveAmount",
+    "dom:EmployeeFnFPayment_ExpectedLeaveAmount": "EmployeeFnFPayment.ExpectedLeaveAmount",
+    "loc:IndemnityAccrualDays": "EmployeeFnFPayment.GratuityAccrualDays",
+    "dom:EmployeeFnFPayment_GratuityAccrualDays": "EmployeeFnFPayment.GratuityAccrualDays",
+    "loc:IndemnityRemainingDays": "EmployeeFnFPayment.GratuityRemDays",
+    "dom:EmployeeFnFPayment_GratuityRemDays": "EmployeeFnFPayment.GratuityRemDays",
     "loc:GratuityCompensateDays": "EmployeeFnFPayment.GratuityCompensateDays",
     "dom:EmployeeFnFPayment_GratuityCompensateDays": "EmployeeFnFPayment.GratuityCompensateDays",
+    "loc:SuggestedCompensateDays": "EmployeeFnFPayment.SuggestedCompensateDays",
+    "dom:EmployeeFnFPayment_SuggestedCompensateDays": "EmployeeFnFPayment.SuggestedCompensateDays",
     "loc:IndemnityCompensateAmount": "EmployeeFnFPayment.IndemnityCompensateAmount",
     "dom:EmployeeFnFPayment_IndemnityCompensateAmount": "EmployeeFnFPayment.IndemnityCompensateAmount",
+    "loc:SuggestedCompensateAmount": "EmployeeFnFPayment.SuggestedCompensateAmount",
+    "dom:EmployeeFnFPayment_SuggestedCompensateAmount": "EmployeeFnFPayment.SuggestedCompensateAmount",
     "loc:IndemnityPayAdjustment": "EmployeeFnFPayment.IndemnityPayAdjustment",
     "dom:EmployeeFnFPayment_IndemnityPayAdjustment": "EmployeeFnFPayment.IndemnityPayAdjustment",
-    "loc:TicketCompensateCount": "EmployeeFnFPayment.TicketCompensateCount",
-    "dom:EmployeeFnFPayment_TicketCompensateCount": "EmployeeFnFPayment.TicketCompensateCount",
-    "loc:Dependant1TicketCompensateCount": "EmployeeFnFPayment.Dependant1TicketCompensateCount",
-    "dom:EmployeeFnFPayment_Dependant1TicketCompensateCount": "EmployeeFnFPayment.Dependant1TicketCompensateCount",
-    "loc:Dependant2TicketCompensateCount": "EmployeeFnFPayment.Dependant2TicketCompensateCount",
-    "dom:EmployeeFnFPayment_Dependant2TicketCompensateCount": "EmployeeFnFPayment.Dependant2TicketCompensateCount",
-    "loc:Dependant3TicketCompensateCount": "EmployeeFnFPayment.Dependant3TicketCompensateCount",
-    "dom:EmployeeFnFPayment_Dependant3TicketCompensateCount": "EmployeeFnFPayment.Dependant3TicketCompensateCount",
-    "loc:CompensateLoanAmount": "EmployeeFnFPayment.CompensateLoanAmount",
-    "dom:EmployeeFnFPayment_CompensateLoanAmount": "EmployeeFnFPayment.CompensateLoanAmount",
+    "loc:TotalIndemnityPay": "EmployeeFnFPayment.TotalIndemnityPay",
+    "dom:EmployeeFnFPayment_TotalIndemnityPay": "EmployeeFnFPayment.TotalIndemnityPay",
+    "loc:JoiningDate": "EmployeeFnFPayment.JoiningDate",
+    "dom:EmployeeFnFPayment_JoiningDate": "EmployeeFnFPayment.JoiningDate",
+    "loc:LastDayInService": "EmployeeFnFPayment.LastDayInService",
+    "dom:EmployeeFnFPayment_LastDayInService": "EmployeeFnFPayment.LastDayInService",
+    "loc:TotalUnpaidDays": "EmployeeFnFPayment.TotalUnpaidDays",
+    "dom:EmployeeFnFPayment_TotalUnpaidDays": "EmployeeFnFPayment.TotalUnpaidDays",
+    "loc:BasicPayStart": "EmployeeFnFPayment.BasicPayStart",
+    "dom:EmployeeFnFPayment_BasicPayStart": "EmployeeFnFPayment.BasicPayStart",
+    "loc:BasicPayEnd": "EmployeeFnFPayment.BasicPayEnd",
+    "dom:EmployeeFnFPayment_BasicPayEnd": "EmployeeFnFPayment.BasicPayEnd",
+    "loc:BasicTotal": "EmployeeFnFPayment.BasicTotal",
+    "dom:EmployeeFnFPayment_BasicTotal": "EmployeeFnFPayment.BasicTotal",
+    "loc:SuggestedBonusPay": "EmployeeFnFPayment.SuggestedBonusPay",
+    "dom:EmployeeFnFPayment_SuggestedBonusPay": "EmployeeFnFPayment.SuggestedBonusPay",
     "loc:CompensateBonusPay": "EmployeeFnFPayment.CompensateBonusPay",
     "dom:EmployeeFnFPayment_CompensateBonusPay": "EmployeeFnFPayment.CompensateBonusPay",
     "loc:Comments": "EmployeeFnFPayment.Comments",
     "dom:EmployeeFnFPayment_Comments": "EmployeeFnFPayment.Comments"
   },
   "fields": [
+    {
+      "id": "EmployeeFnFPayment.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeFnFPayments",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeFnFPayment_EmployeeId",
+        "dom:EmployeeFnFPayment_EmployeeName"
+      ],
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يعود إليه هذا السجل. عند فتح النموذج من ملف الموظف نفسه يكون الموظف محدداً مسبقاً ولا يمكن تغييره.</p><p><strong>مثال.</strong> E-1042 - أحمد السالم</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeeFnFPayment.CompensationDate",
       "label": "CompensationDate",
@@ -50,30 +84,32 @@
       "stub": false
     },
     {
-      "id": "EmployeeFnFPayment.EmployeeActionId",
-      "label": "EmployeeActionId",
+      "id": "EmployeeFnFPayment.LeaveAccrualDays",
+      "label": "LeaveAccrualDays",
       "section": "EmployeeFnFPayments",
       "aliases": [
-        "loc:EmployeeActionId",
-        "dom:EmployeeFnFPayment_EmployeeActionId"
+        "loc:LeaveAccrualDays",
+        "dom:EmployeeFnFPayment_LeaveAccrualDays"
       ],
-      "rules": "اختياري. يُختار من قائمة.",
+      "rules": null,
+      "column": null,
       "when": null,
-      "html": "<p><strong>ما هو.</strong> الإجراء الشخصي الذي تنتمي إليه هذه التسوية، إن وُجد.</p><p><strong>لماذا يهم.</strong> يُسجَّل فقط، ولا تقرؤه الرواتب ولا التقارير حالياً.</p>",
+      "html": "<p><strong>ما هو.</strong> جميع أيام الإجازة السنوية التي استحقها الموظف.</p><p><strong>مثال.</strong> 120.50</p>",
       "adminHtml": "",
       "stub": false
     },
     {
-      "id": "EmployeeFnFPayment.EmployeeBasicPayDetailId",
-      "label": "EmployeeBasicPayDetailId",
+      "id": "EmployeeFnFPayment.LeaveRemainingDays",
+      "label": "LeaveRemainingDays",
       "section": "EmployeeFnFPayments",
       "aliases": [
-        "loc:EmployeeBasicPayDetailId",
-        "dom:EmployeeFnFPayment_EmployeeBasicPayDetailId"
+        "loc:LeaveRemainingDays",
+        "dom:EmployeeFnFPayment_LeaveRemainingDays"
       ],
-      "rules": "اختياري. يُختار من قائمة.",
+      "rules": null,
+      "column": null,
       "when": null,
-      "html": "<p><strong>ما هو.</strong> بند الأجر الأساسي الذي تستند إليه التسوية، إن وُجد.</p><p><strong>لماذا يهم.</strong> يُسجَّل فقط، ولا تقرؤه الرواتب ولا التقارير حالياً.</p>",
+      "html": "<p><strong>ما هو.</strong> أيام الإجازة السنوية المتبقية: المستحق ناقص المستخدم والمعدّل والمُسقط.</p><p><strong>مثال.</strong> 18.50</p><p><strong>لماذا يهم.</strong> لا يمكن التعويض عن أيام إجازة تتجاوز هذا الرصيد.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -92,6 +128,51 @@
       "stub": false
     },
     {
+      "id": "EmployeeFnFPayment.ExpectedLeaveAmount",
+      "label": "ExpectedLeaveAmount",
+      "section": "EmployeeFnFPayments",
+      "aliases": [
+        "loc:ExpectedLeaveAmount",
+        "dom:EmployeeFnFPayment_ExpectedLeaveAmount"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> قيمة أيام الإجازة المراد تعويضها: عدد الأيام مضروباً في أجر الإجازة اليومي للموظف بتاريخ التعويض.</p><p><strong>مثال.</strong> 18.5 يوماً = 889.423</p><p><strong>لماذا يهم.</strong> يبقى صفراً حتى إدخال الأيام وتاريخ التعويض.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeFnFPayment.GratuityAccrualDays",
+      "label": "IndemnityAccrualDays",
+      "section": "EmployeeFnFPayments",
+      "aliases": [
+        "loc:IndemnityAccrualDays",
+        "dom:EmployeeFnFPayment_GratuityAccrualDays"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> جميع أيام مكافأة نهاية الخدمة المستحقة حتى آخر يوم عمل، بعد استبعاد الأيام غير المدفوعة. وهي الاستحقاق الكامل قبل أي تخفيض بسبب الاستقالة.</p><p><strong>مثال.</strong> 75</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeFnFPayment.GratuityRemDays",
+      "label": "IndemnityRemainingDays",
+      "section": "EmployeeFnFPayments",
+      "aliases": [
+        "loc:IndemnityRemainingDays",
+        "dom:EmployeeFnFPayment_GratuityRemDays"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> أيام مكافأة نهاية الخدمة في رصيد الموظف التي لم تُصرف بعد.</p><p><strong>مثال.</strong> 60</p><p><strong>لماذا يهم.</strong> لا يمكن التعويض عن أيام مكافأة تتجاوز هذا الرصيد.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "EmployeeFnFPayment.GratuityCompensateDays",
       "label": "GratuityCompensateDays",
       "section": "EmployeeFnFPayments",
@@ -102,6 +183,21 @@
       "rules": "اختياري. رقم.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> أيام مكافأة نهاية الخدمة المعوَّضة.</p><p><strong>مثال.</strong> 255</p><p><strong>لماذا يهم.</strong> يُسجَّل فقط، ولا تقرؤه الرواتب ولا التقارير حالياً.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeFnFPayment.SuggestedCompensateDays",
+      "label": "SuggestedCompensateDays",
+      "section": "EmployeeFnFPayments",
+      "aliases": [
+        "loc:SuggestedCompensateDays",
+        "dom:EmployeeFnFPayment_SuggestedCompensateDays"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> أيام المكافأة التي يقترح النظام صرفها: الأيام المستحقة مضروبة في النسبة المقررة لنوع انتهاء الخدمة ومدتها.</p><p><strong>مثال.</strong> 75 يوماً بنسبة 50% = 37.5</p><p><strong>لماذا يهم.</strong> تكون صفراً إذا لم تنطبق على الموظف أي قاعدة للمكافأة.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -120,6 +216,21 @@
       "stub": false
     },
     {
+      "id": "EmployeeFnFPayment.SuggestedCompensateAmount",
+      "label": "SuggestedCompensateAmount",
+      "section": "EmployeeFnFPayments",
+      "aliases": [
+        "loc:SuggestedCompensateAmount",
+        "dom:EmployeeFnFPayment_SuggestedCompensateAmount"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> قيمة أيام المكافأة المقترحة، باستخدام بنود الراتب التي تدخل في احتساب المكافأة.</p><p><strong>مثال.</strong> 1,802.885</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "EmployeeFnFPayment.IndemnityPayAdjustment",
       "label": "IndemnityPayAdjustment",
       "section": "EmployeeFnFPayments",
@@ -134,72 +245,122 @@
       "stub": false
     },
     {
-      "id": "EmployeeFnFPayment.TicketCompensateCount",
-      "label": "TicketCompensateCount",
+      "id": "EmployeeFnFPayment.TotalIndemnityPay",
+      "label": "TotalIndemnityPay",
       "section": "EmployeeFnFPayments",
       "aliases": [
-        "loc:TicketCompensateCount",
-        "dom:EmployeeFnFPayment_TicketCompensateCount"
+        "loc:TotalIndemnityPay",
+        "dom:EmployeeFnFPayment_TotalIndemnityPay"
       ],
-      "rules": "اختياري. رقم.",
+      "rules": null,
+      "column": null,
       "when": null,
-      "html": "<p><strong>ما هو.</strong> تذاكر الموظف المعوَّضة.</p><p><strong>مثال.</strong> 1</p><p><strong>لماذا يهم.</strong> يُسجَّل فقط، ولا تقرؤه الرواتب ولا التقارير حالياً.</p>",
+      "html": "<p><strong>ما هو.</strong> المكافأة التي ستُصرف: مبلغ التعويض مضافاً إليه أي تعديل تم إدخاله.</p><p><strong>مثال.</strong> 1,850.000</p>",
       "adminHtml": "",
       "stub": false
     },
     {
-      "id": "EmployeeFnFPayment.Dependant1TicketCompensateCount",
-      "label": "Dependant1TicketCompensateCount",
+      "id": "EmployeeFnFPayment.JoiningDate",
+      "label": "JoiningDate",
       "section": "EmployeeFnFPayments",
       "aliases": [
-        "loc:Dependant1TicketCompensateCount",
-        "dom:EmployeeFnFPayment_Dependant1TicketCompensateCount"
+        "loc:JoiningDate",
+        "dom:EmployeeFnFPayment_JoiningDate"
       ],
-      "rules": "اختياري. رقم.",
+      "rules": null,
+      "column": null,
       "when": null,
-      "html": "<p><strong>ما هو.</strong> التذاكر المعوَّضة للمعال الأول.</p><p><strong>مثال.</strong> 1</p><p><strong>لماذا يهم.</strong> يُسجَّل فقط، ولا تقرؤه الرواتب ولا التقارير حالياً.</p>",
+      "html": "<p><strong>ما هو.</strong> يوم التحاق الموظف بالعمل، من ملف الموظف.</p>",
       "adminHtml": "",
       "stub": false
     },
     {
-      "id": "EmployeeFnFPayment.Dependant2TicketCompensateCount",
-      "label": "Dependant2TicketCompensateCount",
+      "id": "EmployeeFnFPayment.LastDayInService",
+      "label": "LastDayInService",
       "section": "EmployeeFnFPayments",
       "aliases": [
-        "loc:Dependant2TicketCompensateCount",
-        "dom:EmployeeFnFPayment_Dependant2TicketCompensateCount"
+        "loc:LastDayInService",
+        "dom:EmployeeFnFPayment_LastDayInService"
       ],
-      "rules": "اختياري. رقم.",
+      "rules": null,
+      "column": null,
       "when": null,
-      "html": "<p><strong>ما هو.</strong> التذاكر المعوَّضة للمعال الثاني.</p><p><strong>مثال.</strong> 1</p><p><strong>لماذا يهم.</strong> يُسجَّل فقط، ولا تقرؤه الرواتب ولا التقارير حالياً.</p>",
+      "html": "<p><strong>ما هو.</strong> آخر يوم عمل للموظف، من آخر سجل انتهاء خدمة لم يتم التراجع عنه.</p><p><strong>لماذا يهم.</strong> إذا كان غير صحيح فصحّحه في سجل انتهاء الخدمة وليس في هذا النموذج.</p>",
       "adminHtml": "",
       "stub": false
     },
     {
-      "id": "EmployeeFnFPayment.Dependant3TicketCompensateCount",
-      "label": "Dependant3TicketCompensateCount",
+      "id": "EmployeeFnFPayment.TotalUnpaidDays",
+      "label": "TotalUnpaidDays",
       "section": "EmployeeFnFPayments",
       "aliases": [
-        "loc:Dependant3TicketCompensateCount",
-        "dom:EmployeeFnFPayment_Dependant3TicketCompensateCount"
+        "loc:TotalUnpaidDays",
+        "dom:EmployeeFnFPayment_TotalUnpaidDays"
       ],
-      "rules": "اختياري. رقم.",
+      "rules": null,
+      "column": null,
       "when": null,
-      "html": "<p><strong>ما هو.</strong> التذاكر المعوَّضة للمعال الثالث.</p><p><strong>مثال.</strong> 0</p><p><strong>لماذا يهم.</strong> يُسجَّل فقط، ولا تقرؤه الرواتب ولا التقارير حالياً.</p>",
+      "html": "<p><strong>ما هو.</strong> الأيام غير المدفوعة وأيام الغياب بين بداية أول عقد وآخر يوم عمل. وهي تقلل مدة الخدمة المحتسبة للمكافأة.</p><p><strong>مثال.</strong> 14</p>",
       "adminHtml": "",
       "stub": false
     },
     {
-      "id": "EmployeeFnFPayment.CompensateLoanAmount",
-      "label": "CompensateLoanAmount",
+      "id": "EmployeeFnFPayment.BasicPayStart",
+      "label": "BasicPayStart",
       "section": "EmployeeFnFPayments",
       "aliases": [
-        "loc:CompensateLoanAmount",
-        "dom:EmployeeFnFPayment_CompensateLoanAmount"
+        "loc:BasicPayStart",
+        "dom:EmployeeFnFPayment_BasicPayStart"
       ],
-      "rules": "اختياري. رقم.",
+      "rules": null,
+      "column": null,
       "when": null,
-      "html": "<p><strong>ما هو.</strong> مبلغ القرض المسوّى.</p><p><strong>مثال.</strong> 300.000</p><p><strong>لماذا يهم.</strong> يُسجَّل فقط، ولا تقرؤه الرواتب ولا التقارير حالياً.</p>",
+      "html": "<p><strong>ما هو.</strong> تاريخ بداية سجل الراتب الأساسي الساري اليوم.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeFnFPayment.BasicPayEnd",
+      "label": "BasicPayEnd",
+      "section": "EmployeeFnFPayments",
+      "aliases": [
+        "loc:BasicPayEnd",
+        "dom:EmployeeFnFPayment_BasicPayEnd"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> تاريخ نهاية سجل الراتب الأساسي الساري اليوم.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeFnFPayment.BasicTotal",
+      "label": "BasicTotal",
+      "section": "EmployeeFnFPayments",
+      "aliases": [
+        "loc:BasicTotal",
+        "dom:EmployeeFnFPayment_BasicTotal"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> إجمالي سجل الراتب الأساسي الساري اليوم.</p><p><strong>مثال.</strong> 1,250.000</p><p><strong>لماذا يهم.</strong> إذا تغيّر الراتب بعد تاريخ التعويض فقد يختلف عن الراتب المستخدم في التسوية.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeFnFPayment.SuggestedBonusPay",
+      "label": "SuggestedBonusPay",
+      "section": "EmployeeFnFPayments",
+      "aliases": [
+        "loc:SuggestedBonusPay",
+        "dom:EmployeeFnFPayment_SuggestedBonusPay"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الحد الأعلى للمكافأة التي يمكن تسويتها: متوسط دفعات المكافآت المسجلة للموظف خلال خدمته.</p><p><strong>مثال.</strong> 400.000</p><p><strong>لماذا يهم.</strong> لا يمكن أن يتجاوز تعويض المكافأة هذا المبلغ.</p>",
       "adminHtml": "",
       "stub": false
     },

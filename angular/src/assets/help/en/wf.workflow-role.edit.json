@@ -7,14 +7,18 @@
   "aliasIndex": {
     "loc:Code": "WorkflowRole.Code",
     "dom:WorkflowRole_Code": "WorkflowRole.Code",
-    "loc:WorkflowRoleGroup": "WorkflowRole.WorkflowRoleGroup",
-    "dom:WorkflowRole_WorkflowRoleGroup": "WorkflowRole.WorkflowRoleGroup",
     "loc:NameEn": "WorkflowRole.NameEn",
     "dom:WorkflowRole_NameEn": "WorkflowRole.NameEn",
     "loc:NameAr": "WorkflowRole.NameAr",
     "dom:WorkflowRole_NameAr": "WorkflowRole.NameAr",
+    "loc:WorkflowRoleGroup": "WorkflowRole.WorkflowRoleGroup",
+    "dom:WorkflowRole_WorkflowRoleGroup": "WorkflowRole.WorkflowRoleGroup",
+    "dom:WorkflowRole_Group": "WorkflowRole.WorkflowRoleGroup",
     "loc:OrgLevel": "WorkflowRole.WorkflowRoleOrgId",
-    "dom:WorkflowRole_WorkflowRoleOrgId": "WorkflowRole.WorkflowRoleOrgId"
+    "dom:WorkflowRole_WorkflowRoleOrgId": "WorkflowRole.WorkflowRoleOrgId",
+    "dom:WorkflowRole_OrgUnit": "WorkflowRole.WorkflowRoleOrgId",
+    "loc:WorkflowSetupWhoHoldsThisRole": "WorkflowRole.SetupMembers",
+    "dom:WorkflowRoleMember_#": "WorkflowRole.SetupMembers"
   },
   "fields": [
     {
@@ -25,23 +29,9 @@
         "loc:Code",
         "dom:WorkflowRole_Code"
       ],
-      "rules": "Required. Left blank, the next number is assigned when the record is saved. Must be unique in this list.",
+      "rules": "Optional. Left blank, the next number is assigned when the record is saved. Must be unique in this list.",
       "when": null,
       "html": "<p><strong>What it is.</strong> A short code that identifies this item in its list.</p><p><strong>Example.</strong> <code>001</code></p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "WorkflowRole.WorkflowRoleGroup",
-      "label": "WorkflowRoleGroup",
-      "section": "WorkflowRoles",
-      "aliases": [
-        "loc:WorkflowRoleGroup",
-        "dom:WorkflowRole_WorkflowRoleGroup"
-      ],
-      "rules": "Required. One of: None, Company, Department, Branch, CostCenter.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> A default organisation scope for the role.</p><p><strong>Why it matters.</strong> Not read at present. The scope that narrows approvers is the one on each step.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -74,16 +64,47 @@
       "stub": false
     },
     {
+      "id": "WorkflowRole.WorkflowRoleGroup",
+      "label": "WorkflowRoleGroup",
+      "section": "WorkflowRoles",
+      "aliases": [
+        "loc:WorkflowRoleGroup",
+        "dom:WorkflowRole_WorkflowRoleGroup",
+        "dom:WorkflowRole_Group"
+      ],
+      "rules": "Required. One of: None, Company, Department, Branch, CostCenter.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> A default organisation scope for the role.</p><p><strong>Why it matters.</strong> Not read at present. The scope that narrows approvers is the one on each step.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "WorkflowRole.WorkflowRoleOrgId",
       "label": "OrgLevel",
       "section": "WorkflowRoles",
       "aliases": [
         "loc:OrgLevel",
-        "dom:WorkflowRole_WorkflowRoleOrgId"
+        "dom:WorkflowRole_WorkflowRoleOrgId",
+        "dom:WorkflowRole_OrgUnit"
       ],
       "rules": "Optional. Chosen from Organization Unit Type master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> An organisation unit level for the role.</p><p><strong>Why it matters.</strong> Not read at present.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowRole.SetupMembers",
+      "label": "WorkflowSetupWhoHoldsThisRole",
+      "section": "WorkflowRoles",
+      "aliases": [
+        "loc:WorkflowSetupWhoHoldsThisRole",
+        "dom:WorkflowRoleMember_#"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employees who hold the new role. Each one ticked gets the role from today with no end date.</p><p><strong>Why it matters.</strong> You can tick no one and add holders later, but a step that relies on a role with no holder has no approver from it.</p>",
       "adminHtml": "",
       "stub": false
     }

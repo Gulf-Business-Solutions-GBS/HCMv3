@@ -89,3 +89,12 @@ The time engine creates a quota itself for any day no quota covers when the empl
 **Why it matters.** Recorded only; the indemnity calculation does not read it at present.
 
 **Rules.** Optional. Number.
+
+## QuotaBalance {#EmployeeGratuityQuota.QuotaBalance}
+<!-- alias: loc:QuotaBalance, dom:EmployeeGratuityQuota_QuotaBalance -->
+
+**What it is.** The indemnity days still available: accrued, less used and adjusted.
+
+**Example.** 45 accrued, 10 used = 35
+
+**Why it matters.** An indemnity payment for more days than this is refused.

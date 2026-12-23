@@ -25,7 +25,7 @@
         "loc:Surveys",
         "dom:SurveyDetail_SurveyId"
       ],
-      "rules": "إلزامي. يُختار من قائمة الاستبيانات.",
+      "rules": "إلزامي. يُختار من قائمة الاستبيان.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الاستبيان.</p>",
       "adminHtml": "",

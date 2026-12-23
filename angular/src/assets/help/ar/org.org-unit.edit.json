@@ -7,8 +7,12 @@
   "aliasIndex": {
     "loc:Code": "OrgUnitProfile.Code",
     "dom:OrgUnit_Code": "OrgUnitProfile.Code",
+    "loc:NameEn": "OrgUnitProfile.NameEn",
+    "dom:OrgUnit_NameEn": "OrgUnitProfile.NameEn",
     "loc:NameAr": "OrgUnitProfile.NameAr",
     "dom:OrgUnit_NameAr": "OrgUnitProfile.NameAr",
+    "loc:ParentOrgUnit": "OrgUnitProfile.ParentId",
+    "dom:OrgUnit_ParentId": "OrgUnitProfile.ParentId",
     "loc:OrganizationUnitType": "OrgUnitProfile.OrganizationUnitTypeId",
     "dom:OrgUnit_OrganizationUnitTypeId": "OrgUnitProfile.OrganizationUnitTypeId",
     "loc:Address": "OrgUnitProfile.Address",
@@ -36,6 +40,21 @@
       "stub": false
     },
     {
+      "id": "OrgUnitProfile.NameEn",
+      "label": "NameEn",
+      "section": "OrgUnits",
+      "aliases": [
+        "loc:NameEn",
+        "dom:OrgUnit_NameEn"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> اسم البند بالإنجليزية.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "OrgUnitProfile.NameAr",
       "label": "NameAr",
       "section": "OrgUnits",
@@ -46,6 +65,21 @@
       "rules": "إلزامي.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> اسم البند بالعربية.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OrgUnitProfile.ParentId",
+      "label": "ParentOrgUnit",
+      "section": "OrgUnits",
+      "aliases": [
+        "loc:ParentOrgUnit",
+        "dom:OrgUnit_ParentId"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الوحدة التي تتبعها هذه الوحدة. اتركها فارغة إذا كانت الوحدة في المستوى الأعلى.</p><p><strong>مثال.</strong> المالية</p><p><strong>لماذا يهم.</strong> تغييرها ينقل الوحدة مع كل ما يتبعها إلى موقع جديد في الهيكل. ولا يمكن أن يتجاوز الهيكل 10 مستويات.</p>",
       "adminHtml": "",
       "stub": false
     },

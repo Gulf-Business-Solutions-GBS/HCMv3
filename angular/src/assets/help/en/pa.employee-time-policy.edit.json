@@ -5,18 +5,34 @@
   "entity": "HCMv3.TimeManagement.EmployeeTimePolicy",
   "overviewHtml": "<p>The time policy that governs the employee's attendance from a given date. Saving a new one closes the previous one on the day before the new start date.</p><p>The time engine applies the policy in force on each day, and stops with \"Employee TimePolicy not found\" for a day no policy covers. Payroll day counts read the policy's time management status and monthly tolerance.</p>",
   "aliasIndex": {
-    "loc:StartDate": "EmployeeTimePolicy.StartDate",
+    "loc:Employee": "EmployeeTimePolicy.EmployeeId",
+    "dom:EmployeeTimePolicy_EmployeeId": "EmployeeTimePolicy.EmployeeId",
+    "loc:EffectiveDate": "EmployeeTimePolicy.StartDate",
     "dom:EmployeeTimePolicy_StartDate": "EmployeeTimePolicy.StartDate",
     "loc:TimePolicy": "EmployeeTimePolicy.TimePolicyId",
     "dom:EmployeeTimePolicy_TimePolicyId": "EmployeeTimePolicy.TimePolicyId"
   },
   "fields": [
     {
-      "id": "EmployeeTimePolicy.StartDate",
-      "label": "StartDate",
+      "id": "EmployeeTimePolicy.EmployeeId",
+      "label": "Employee",
       "section": "EmployeeTimePolicies",
       "aliases": [
-        "loc:StartDate",
+        "loc:Employee",
+        "dom:EmployeeTimePolicy_EmployeeId"
+      ],
+      "rules": "Required. Chosen from the employee list.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee this record belongs to. Opened from an employee's own file, the employee is already filled in and cannot be changed.</p><p><strong>Example.</strong> E-1042 - Ahmad Al-Salem</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeTimePolicy.StartDate",
+      "label": "EffectiveDate",
+      "section": "EmployeeTimePolicies",
+      "aliases": [
+        "loc:EffectiveDate",
         "dom:EmployeeTimePolicy_StartDate"
       ],
       "rules": "Required. Date value. No two records for the same employee can start on the same date. Saving closes the previous record for the same employee on the day before this date; the latest record stays open.",

@@ -1,0 +1,77 @@
+{
+  "helpId": "wf.employee-workflow-role.edit",
+  "lang": "en",
+  "title": "Employee Workflow Roles — Create / Edit",
+  "entity": "HCMv3.Workflow.EmployeeWorkflowRole",
+  "overviewHtml": "<p>Gives an employee an approval role for a period. Approval steps assigned to that role go to its current holders.</p>",
+  "aliasIndex": {
+    "loc:Employee": "EmployeeWorkflowRole.EmployeeId",
+    "dom:EmployeeWorkflowRole_EmployeeId": "EmployeeWorkflowRole.EmployeeId",
+    "dom:EmployeeWorkflowRole_EmployeeName": "EmployeeWorkflowRole.EmployeeId",
+    "loc:WorkflowRole": "EmployeeWorkflowRole.WorkflowRoleId",
+    "dom:EmployeeWorkflowRole_WorkflowRoleId": "EmployeeWorkflowRole.WorkflowRoleId",
+    "loc:StartDate": "EmployeeWorkflowRole.StartDate",
+    "dom:EmployeeWorkflowRole_StartDate": "EmployeeWorkflowRole.StartDate",
+    "loc:EndDate": "EmployeeWorkflowRole.EndDate",
+    "dom:EmployeeWorkflowRole_EndDate": "EmployeeWorkflowRole.EndDate"
+  },
+  "fields": [
+    {
+      "id": "EmployeeWorkflowRole.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeWorkflowRoles",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeWorkflowRole_EmployeeId",
+        "dom:EmployeeWorkflowRole_EmployeeName"
+      ],
+      "rules": "Required. Chosen from the employee list.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee this record belongs to. Opened from an employee's own file, the employee is already filled in and cannot be changed.</p><p><strong>Example.</strong> E-1042 - Ahmad Al-Salem</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeWorkflowRole.WorkflowRoleId",
+      "label": "WorkflowRole",
+      "section": "EmployeeWorkflowRoles",
+      "aliases": [
+        "loc:WorkflowRole",
+        "dom:EmployeeWorkflowRole_WorkflowRoleId"
+      ],
+      "rules": "Required. Chosen from Workflow Role master data.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The approval role this employee holds. Approval steps assigned to the role go to its holders, and so do escalations and clearance checklist items.</p><p><strong>Example.</strong> HR Officer</p><p><strong>Why it matters.</strong> An employee counts as a holder only when the day the step is assigned falls between the start and end dates, both included.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeWorkflowRole.StartDate",
+      "label": "StartDate",
+      "section": "EmployeeWorkflowRoles",
+      "aliases": [
+        "loc:StartDate",
+        "dom:EmployeeWorkflowRole_StartDate"
+      ],
+      "rules": "Required. Date value.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The first day this record applies.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeWorkflowRole.EndDate",
+      "label": "EndDate",
+      "section": "EmployeeWorkflowRoles",
+      "aliases": [
+        "loc:EndDate",
+        "dom:EmployeeWorkflowRole_EndDate"
+      ],
+      "rules": "Required. Date value. Cannot be before the start date.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The last day this record applies.</p>",
+      "adminHtml": "",
+      "stub": false
+    }
+  ]
+}

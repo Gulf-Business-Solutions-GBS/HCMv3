@@ -29,7 +29,7 @@ Saving an adjustment does not update the employee's leave quota record, so the s
 **Rules.** Required. Date value.
 
 ## AbsenceTypeId {#EmployeeAbsAdjustment.AbsenceTypeId}
-<!-- alias: loc:AbsenceTypeId, dom:EmployeeAbsAdjustment_AbsenceTypeId -->
+<!-- alias: loc:AbsenceType, dom:EmployeeAbsAdjustment_AbsenceTypeId -->
 
 **What it is.** The leave type being adjusted.
 
@@ -52,17 +52,6 @@ Maintained under Payroll Management → Leave Types.
 
 **Rules.** Required. One of: Encashment, Adjust, Fractional, No Impact On Quota.
 
-## AdjustmentPaymentType {#EmployeeAbsAdjustment.AdjustmentPaymentType}
-<!-- alias: loc:AdjustmentPaymentType, dom:EmployeeAbsAdjustment_AdjustmentPaymentType -->
-
-**What it is.** When an encashment is paid.
-
-**Example.** Pay With Payroll
-
-**Why it matters.** Pay In Advance adjustments are picked up by off-cycle payroll runs.
-
-**Rules.** Required. One of: Pay With Payroll, Pay In Advance.
-
 ## QuotaAdjusted {#EmployeeAbsAdjustment.QuotaAdjusted}
 <!-- alias: loc:QuotaAdjusted, dom:EmployeeAbsAdjustment_QuotaAdjusted -->
 
@@ -73,3 +62,14 @@ Maintained under Payroll Management → Leave Types.
 **Why it matters.** For encashment, the days payroll pays out.
 
 **Rules.** Optional. Number.
+
+## AdjustmentPaymentType {#EmployeeAbsAdjustment.AdjustmentPaymentType}
+<!-- alias: loc:AdjustmentPaymentType, dom:EmployeeAbsAdjustment_AdjustmentPaymentType -->
+
+**What it is.** When an encashment is paid.
+
+**Example.** Pay With Payroll
+
+**Why it matters.** Pay In Advance adjustments are picked up by off-cycle payroll runs.
+
+**Rules.** Required. One of: Pay With Payroll, Pay In Advance.

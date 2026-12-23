@@ -10,6 +10,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { CreateOrEditCostRegisterModalComponent } from '../create-or-edit-cost-register-modal.component';
 import { CostRegisterDetailsTabComponent } from './cost-register-details-tab.component';
+import { HelpPageDirective } from '@app/shared/help/help-page.directive';
 
 interface RecordTab {
     /** Goes in the URL fragment (`/cost-registers/12#details`), so a refresh keeps the tab. */
@@ -31,6 +32,7 @@ const COST_REGISTER_TABS: RecordTab[] = [
     styleUrl: '../../../../shared/common/detail-tabs/detail-tabs.css',
     animations: [appModuleAnimation()],
     imports: [
+        HelpPageDirective,
         SubHeaderComponent,
         BusyIfDirective,
         CreateOrEditCostRegisterModalComponent,

@@ -30,28 +30,6 @@ Once a later on-hold has been entered for the employee — one starting after th
 
 **Rules.** Required. Date value.
 
-## LastDayInService {#EmployeeSeparation.LastDayInService}
-<!-- alias: loc:LastDayInService, dom:EmployeeSeparation_LastDayInService -->
-
-**What it is.** The employee's final working day.
-
-**Example.** 31 Aug 2026
-
-**Why it matters.** Payroll does not calculate wagetypes for pay dates after the end of this month, fund deductions stop, and the indemnity calculation is worked out as at this date.
-
-**Rules.** Required. Date value.
-
-## NoticePeriodDays {#EmployeeSeparation.NoticePeriodDays}
-<!-- alias: loc:NoticePeriodDays, dom:EmployeeSeparation_NoticePeriodDays -->
-
-**What it is.** The length of the notice period in days.
-
-**Example.** 30
-
-**Why it matters.** Shown on the separation report; the dates are not recalculated from it.
-
-**Rules.** Required. Whole number.
-
 ## PlannedLastDayInService {#EmployeeSeparation.PlannedLastDayInService}
 <!-- alias: loc:PlannedLastDayInService, dom:EmployeeSeparation_PlannedLastDayInService -->
 
@@ -60,6 +38,17 @@ Once a later on-hold has been entered for the employee — one starting after th
 **Example.** 31 Aug 2026
 
 **Why it matters.** Shown on the separation report.
+
+**Rules.** Optional. Date value.
+
+## LastDayInService {#EmployeeSeparation.LastDayInService}
+<!-- alias: loc:LastDayInService, dom:EmployeeSeparation_LastDayInService -->
+
+**What it is.** The employee's final working day.
+
+**Example.** 31 Aug 2026
+
+**Why it matters.** Payroll does not calculate wagetypes for pay dates after the end of this month, fund deductions stop, and the indemnity calculation is worked out as at this date.
 
 **Rules.** Required. Date value.
 
@@ -74,6 +63,17 @@ Once a later on-hold has been entered for the employee — one starting after th
 
 **Rules.** Required. One of: Resignation, Termination.
 
+## NoticePeriodDays {#EmployeeSeparation.NoticePeriodDays}
+<!-- alias: loc:NoticePeriodDays, dom:EmployeeSeparation_NoticePeriodDays -->
+
+**What it is.** The length of the notice period in days.
+
+**Example.** 30
+
+**Why it matters.** Shown on the separation report; the dates are not recalculated from it.
+
+**Rules.** Optional. Whole number.
+
 ## SeparationReason {#EmployeeSeparation.SeparationReasonId}
 <!-- alias: loc:SeparationReason, dom:EmployeeSeparation_SeparationReasonId -->
 
@@ -86,28 +86,6 @@ Once a later on-hold has been entered for the employee — one starting after th
 :::admin
 Maintained under General Master Info → Separation Reasons.
 :::
-
-## RevokeDate {#EmployeeSeparation.RevokeDate}
-<!-- alias: loc:RevokeDate, dom:EmployeeSeparation_RevokeDate -->
-
-**What it is.** The date the separation was withdrawn, if it was.
-
-**Example.** 10 Aug 2026
-
-**Why it matters.** Once set, payroll and the indemnity calculation ignore this separation.
-
-**Rules.** Optional. Date value.
-
-## RevokeComments {#EmployeeSeparation.RevokeComments}
-<!-- alias: loc:RevokeComments, dom:EmployeeSeparation_RevokeComments -->
-
-**What it is.** Why the separation was revoked, in a sentence or two.
-
-**Example.** Employee withdrew the resignation after a counter-offer.
-
-**Why it matters.** Recorded with the separation only; no report shows it at present.
-
-**Rules.** Optional. Maximum 500 characters.
 
 ## OnHoldFromDate {#EmployeeSeparation.OnHoldFromDate}
 <!-- alias: loc:OnHoldFromDate, dom:EmployeeSeparation_OnHoldFromDate -->
@@ -160,15 +138,6 @@ Maintained under General Master Info → Separation Reasons.
 
 **Rules.** Yes or no.
 
-## OnHoldLeavePay {#EmployeeSeparation.OnHoldLeavePay}
-<!-- alias: loc:OnHoldLeavePay, dom:EmployeeSeparation_onHoldLeavePay -->
-
-**What it is.** Holds leave pay for the hold period.
-
-**Why it matters.** Copied to the on-hold record.
-
-**Rules.** Yes or no.
-
 ## OnHoldIndemnityPay {#EmployeeSeparation.OnHoldIndemnityPay}
 <!-- alias: loc:OnHoldIndemnityPay, dom:EmployeeSeparation_onHoldIndemnityPay -->
 
@@ -196,6 +165,15 @@ Maintained under General Master Info → Separation Reasons.
 
 **Rules.** Yes or no.
 
+## OnHoldLeavePay {#EmployeeSeparation.OnHoldLeavePay}
+<!-- alias: loc:OnHoldLeavePay, dom:EmployeeSeparation_onHoldLeavePay -->
+
+**What it is.** Holds leave pay for the hold period.
+
+**Why it matters.** Copied to the on-hold record.
+
+**Rules.** Yes or no.
+
 ## OnHoldAllEarnings {#EmployeeSeparation.OnHoldAllEarnings}
 <!-- alias: loc:OnHoldAllEarnings, dom:EmployeeSeparation_onHoldAllEarnings -->
 
@@ -213,3 +191,25 @@ Maintained under General Master Info → Separation Reasons.
 **Why it matters.** Copied to the on-hold record.
 
 **Rules.** Yes or no.
+
+## RevokeDate {#EmployeeSeparation.RevokeDate}
+<!-- alias: loc:RevokeDate, dom:EmployeeSeparation_RevokeDate -->
+
+**What it is.** The date the separation was withdrawn, if it was.
+
+**Example.** 10 Aug 2026
+
+**Why it matters.** Once set, payroll and the indemnity calculation ignore this separation.
+
+**Rules.** Optional. Date value.
+
+## RevokeComments {#EmployeeSeparation.RevokeComments}
+<!-- alias: loc:RevokeComments, dom:EmployeeSeparation_RevokeComments -->
+
+**What it is.** Why the separation was revoked, in a sentence or two.
+
+**Example.** Employee withdrew the resignation after a counter-offer.
+
+**Why it matters.** Recorded with the separation only; no report shows it at present.
+
+**Rules.** Optional. Maximum 500 characters.

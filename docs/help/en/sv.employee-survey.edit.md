@@ -14,14 +14,14 @@ permissions: [Pages.SurveyManagement.EmployeeSurveys.Create]
 An employee's response to a survey. It is created the first time answers are submitted on the Take Survey screen, and later submissions update the same answers.
 
 ## Employees {#EmployeeSurvey.EmployeeId}
-<!-- alias: loc:Employees, dom:EmployeeSurvey_EmployeeId -->
+<!-- alias: loc:Employee, dom:EmployeeSurvey_EmployeeId -->
 
 **What it is.** The employee answering.
 
 **Rules.** Required. Chosen from the employee list.
 
 ## Surveys {#EmployeeSurvey.SurveyId}
-<!-- alias: loc:Surveys, dom:EmployeeSurvey_SurveyId -->
+<!-- alias: loc:Survey, dom:EmployeeSurvey_SurveyId -->
 
 **What it is.** The survey.
 

@@ -92,16 +92,12 @@ permissions: [Pages.PersonnelAdministration.EmployeeDisciplinaries.Create]
 
 **مثال.** منخفضة
 
-**القواعد.** إلزامي. إحدى القيم: منخفض، مرتفع.
+**القواعد.** إلزامي. إحدى القيم: بسيطة، متوسطة، جسيمة، حرجة.
 
 ## DisciplinaryDeductionTypeId {#EmployeeDisciplinary.DisciplinaryDeductionTypeId}
 <!-- alias: loc:DisciplinaryDeductionTypeId, dom:EmployeeDisciplinary_DisciplinaryDeductionTypeId -->
 
-**ما هو.** الجزاء المطبَّق.
-
-**مثال.** خصم أجر يوم
-
-**لماذا يهم.** يُحدَّد من شرائح نوع المخالفة عند الاعتماد إذا وُجِّه السجل للاعتماد. ولا يُقتطع في الرواتب حالياً.
+**ما هو.** الخصم المترتب على هذه المخالفة، ويُحتسب من خطوات التصعيد لنوع المخالفة. للاطلاع فقط ولا يُحفظ.
 
 **القواعد.** اختياري. يُختار من قائمة أنواع خصم المخالفات.
 

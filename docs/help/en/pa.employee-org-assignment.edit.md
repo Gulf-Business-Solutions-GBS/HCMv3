@@ -17,6 +17,28 @@ Assignments form a history. Saving one closes the employee's previous assignment
 
 Approval routing, the time engine, reports and business rules all read the assignment in force on the date they need.
 
+## PayrollArea {#EmployeeOrgAssignment.PayrollAreaId}
+<!-- alias: loc:PayrollArea, dom:EmployeeOrgAssignment_PayrollAreaId -->
+
+**What it is.** The payroll area the employee is paid in for the dates of this assignment.
+
+**Example.** Kuwait Monthly
+
+**Why it matters.** Decides which payroll run picks the employee up, and which payroll calendar and lock apply. Left blank, the previous assignment's area is kept, or failing that the area set for the organisation unit.
+
+**Rules.** Required. Chosen from Payroll Area master data.
+
+## Position {#EmployeeOrgAssignment.PositionId}
+<!-- alias: loc:Position, dom:EmployeeOrgAssignment_PositionId -->
+
+**What it is.** The position the employee fills. Shown and required only when positions are turned on in Organization Settings. The list holds active positions with a vacancy.
+
+**Example.** Senior Accountant
+
+**Why it matters.** Choosing one fills in its job title, salary profile, grade, payroll area, work location, cost center and organization unit. Saving counts the employee against the position's headcount.
+
+**Rules.** Required. Chosen from HCMv3.Manpower Planning Management.Position master data.
+
 ## JobTitle {#EmployeeOrgAssignment.JobTitleId}
 <!-- alias: loc:JobTitle, dom:EmployeeOrgAssignment_JobTitleId -->
 
@@ -31,57 +53,6 @@ Approval routing, the time engine, reports and business rules all read the assig
 :::admin
 Maintained under Organization Management → Job Titles.
 :::
-
-## CostCenter {#EmployeeOrgAssignment.CostCenterId}
-<!-- alias: loc:CostCenter, dom:EmployeeOrgAssignment_CostCenterId -->
-
-**What it is.** The cost centre the employee is charged to from this date.
-
-**Example.** CC-100 Finance
-
-**Why it matters.** Approval steps assigned to a cost-centre role go to the approver for this cost centre. Left blank on a new assignment, it is copied from the previous one.
-
-**Rules.** Optional. Chosen from Cost Center master data.
-
-## WorkLocation {#EmployeeOrgAssignment.WorkLocationId}
-<!-- alias: loc:WorkLocation, dom:EmployeeOrgAssignment_WorkLocationId -->
-
-**What it is.** The employee's normal place of work from this date.
-
-**Example.** Head Office
-
-**Why it matters.** Approval steps assigned to a branch role go to the approver for this work location. Left blank on a new assignment, it is copied from the previous one.
-
-**Rules.** Optional. Chosen from Work Location master data.
-
-## PostingGroup {#EmployeeOrgAssignment.PostingGroupId}
-<!-- alias: loc:PostingGroup, dom:EmployeeOrgAssignment_PostingGroupId -->
-
-**What it is.** The posting group recorded for the employee from this date.
-
-**Why it matters.** Kept for reference; no calculation or posting reads it from the assignment at present.
-
-**Rules.** Optional. Chosen from Posting Group master data.
-
-## BudgetingGroup {#EmployeeOrgAssignment.BudgetingGroupId}
-<!-- alias: loc:BudgetingGroup, dom:EmployeeOrgAssignment_BudgetingGroupId -->
-
-**What it is.** The budgeting group recorded for the employee from this date.
-
-**Why it matters.** Kept for reference; no calculation reads it from the assignment at present.
-
-**Rules.** Optional. Chosen from Budgeting Group master data.
-
-## OrganizationUnit {#EmployeeOrgAssignment.OrganizationUnitId}
-<!-- alias: loc:OrganizationUnit, dom:EmployeeOrgAssignment_OrganizationUnitId -->
-
-**What it is.** The department or unit the employee belongs to from this date, chosen from the organisation tree.
-
-**Example.** Finance › Accounts Payable
-
-**Why it matters.** Decides the employee's place in the organisation structure, and approval steps assigned to a department role go to that department's approver. Payroll amounts for the employee are rounded to the decimal places of the currency on this unit's payroll area.
-
-**Rules.** Optional. Chosen from Organization Unit master data.
 
 ## EmployeeGroup {#EmployeeOrgAssignment.EmployeeGroupId}
 <!-- alias: loc:EmployeeGroup, dom:EmployeeOrgAssignment_EmployeeGroupId -->
@@ -105,16 +76,27 @@ Maintained under Organization Management → Job Titles.
 
 **Rules.** Optional. Chosen from a list.
 
-## PayrollArea {#EmployeeOrgAssignment.PayrollAreaId}
-<!-- alias: loc:PayrollArea, dom:EmployeeOrgAssignment_PayrollAreaId -->
+## WorkLocation {#EmployeeOrgAssignment.WorkLocationId}
+<!-- alias: loc:WorkLocation, dom:EmployeeOrgAssignment_WorkLocationId -->
 
-**What it is.** The payroll area the employee is paid in for the dates of this assignment.
+**What it is.** The employee's normal place of work from this date.
 
-**Example.** Kuwait Monthly
+**Example.** Head Office
 
-**Why it matters.** Decides which payroll run picks the employee up, and which payroll calendar and lock apply. Left blank, the previous assignment's area is kept, or failing that the area set for the organisation unit.
+**Why it matters.** Approval steps assigned to a branch role go to the approver for this work location. Left blank on a new assignment, it is copied from the previous one.
 
-**Rules.** Optional. Chosen from Payroll Area master data.
+**Rules.** Optional. Chosen from Work Location master data.
+
+## CostCenter {#EmployeeOrgAssignment.CostCenterId}
+<!-- alias: loc:CostCenter, dom:EmployeeOrgAssignment_CostCenterId -->
+
+**What it is.** The cost centre the employee is charged to from this date.
+
+**Example.** CC-100 Finance
+
+**Why it matters.** Approval steps assigned to a cost-centre role go to the approver for this cost centre. Left blank on a new assignment, it is copied from the previous one.
+
+**Rules.** Optional. Chosen from Cost Center master data.
 
 ## WorkflowGroup {#EmployeeOrgAssignment.WorkflowGroupId}
 <!-- alias: loc:WorkflowGroup, dom:EmployeeOrgAssignment_WorkflowGroupId -->
@@ -126,3 +108,32 @@ Maintained under Organization Management → Job Titles.
 **Why it matters.** When the employee submits a request, the chain is chosen from the workflow group on today's assignment. Left blank, the workflow group marked as default is used.
 
 **Rules.** Optional. Chosen from Workflow Group master data.
+
+## BudgetingGroup {#EmployeeOrgAssignment.BudgetingGroupId}
+<!-- alias: loc:BudgetingGroup, dom:EmployeeOrgAssignment_BudgetingGroupId -->
+
+**What it is.** The budgeting group recorded for the employee from this date.
+
+**Why it matters.** Kept for reference; no calculation reads it from the assignment at present.
+
+**Rules.** Optional. Chosen from Budgeting Group master data.
+
+## PostingGroup {#EmployeeOrgAssignment.PostingGroupId}
+<!-- alias: loc:PostingGroup, dom:EmployeeOrgAssignment_PostingGroupId -->
+
+**What it is.** The posting group recorded for the employee from this date.
+
+**Why it matters.** Kept for reference; no calculation or posting reads it from the assignment at present.
+
+**Rules.** Optional. Chosen from Posting Group master data.
+
+## OrganizationUnit {#EmployeeOrgAssignment.OrganizationUnitId}
+<!-- alias: loc:OrganizationUnit, dom:EmployeeOrgAssignment_OrgLevel# -->
+
+**What it is.** Where the employee sits in the organization. There is one list per level your company has defined, from the highest to the lowest.
+
+**Example.** Finance > Payroll
+
+**Why it matters.** Only the lowest unit you choose is saved; the levels above follow from it. Changing a level clears the ones below. It decides which department head approves requests, and it supplies the payroll area when that is left empty. Pay is rounded to the decimal places of the currency on the unit's payroll area.
+
+**Rules.** Optional. Chosen from Organization Unit master data.

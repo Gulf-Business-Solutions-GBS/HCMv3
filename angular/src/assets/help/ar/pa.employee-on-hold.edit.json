@@ -5,14 +5,15 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeOnHold",
   "overviewHtml": "<p>يوقف صرف جزء من أجر الموظف أو كله خلال فترة. ولا يجوز أن تتداخل فترات إيقاف الموظف نفسه.</p><p>تطبّق الرواتب الإيقاف الساري في تاريخ الدفع. وإيقاف الكل يفعّل كل خيارات الإيقاف دفعة واحدة.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeOnHold.EmployeeId",
+    "dom:EmployeeOnHold_EmployeeId": "EmployeeOnHold.EmployeeId",
+    "dom:EmployeeOnHold_EmployeeName": "EmployeeOnHold.EmployeeId",
     "loc:StartDate": "EmployeeOnHold.StartDate",
     "dom:EmployeeOnHold_StartDate": "EmployeeOnHold.StartDate",
     "loc:EndDate": "EmployeeOnHold.EndDate",
     "dom:EmployeeOnHold_EndDate": "EmployeeOnHold.EndDate",
     "loc:BankTransfer": "EmployeeOnHold.BankTransfer",
     "dom:EmployeeOnHold_BankTransfer": "EmployeeOnHold.BankTransfer",
-    "loc:EmployeeActionId": "EmployeeOnHold.EmployeeActionId",
-    "dom:EmployeeOnHold_EmployeeActionId": "EmployeeOnHold.EmployeeActionId",
     "loc:OnHold": "EmployeeOnHold.OnHold",
     "dom:EmployeeOnHold_OnHold": "EmployeeOnHold.OnHold",
     "loc:OnHoldBasicPay": "EmployeeOnHold.OnHoldBasicPay",
@@ -33,6 +34,21 @@
     "dom:EmployeeOnHold_Comments": "EmployeeOnHold.Comments"
   },
   "fields": [
+    {
+      "id": "EmployeeOnHold.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeOnHolds",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeOnHold_EmployeeId",
+        "dom:EmployeeOnHold_EmployeeName"
+      ],
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يعود إليه هذا السجل. عند فتح النموذج من ملف الموظف نفسه يكون الموظف محدداً مسبقاً ولا يمكن تغييره.</p><p><strong>مثال.</strong> E-1042 - أحمد السالم</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeeOnHold.StartDate",
       "label": "StartDate",
@@ -73,20 +89,6 @@
       "when": null,
       "html": "<p><strong>ما هو.</strong> هل يُوقف تحويل راتب الموظف.</p><p><strong>مثال.</strong> إيقاف</p>",
       "adminHtml": "<p>من بين صيغ ملفات البنك، لا تستبعد الموظفين الموقوف تحويلهم إلا صيغة البنك الأهلي الكويتي (ABK). أما الصيغ الأخرى فلا تتحقق منه حالياً.</p>",
-      "stub": false
-    },
-    {
-      "id": "EmployeeOnHold.EmployeeActionId",
-      "label": "EmployeeActionId",
-      "section": "EmployeeOnHolds",
-      "aliases": [
-        "loc:EmployeeActionId",
-        "dom:EmployeeOnHold_EmployeeActionId"
-      ],
-      "rules": "اختياري. يُختار من قائمة.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> الإجراء الشخصي الذي ينتمي إليه هذا الإيقاف، إن وُجد.</p><p><strong>لماذا يهم.</strong> يُسجَّل كرابط فقط، ولا تقرؤه الرواتب.</p>",
-      "adminHtml": "",
       "stub": false
     },
     {

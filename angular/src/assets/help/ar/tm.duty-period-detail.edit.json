@@ -9,19 +9,19 @@
     "dom:DutyPeriodDetail_DutyPeriodId": "DutyPeriodDetail.DutyPeriodId",
     "loc:Week": "DutyPeriodDetail.Week",
     "dom:DutyPeriodDetail_Week": "DutyPeriodDetail.Week",
-    "loc:Day1": "DutyPeriodDetail.Day1DutyId",
+    "loc:Day1Duty": "DutyPeriodDetail.Day1DutyId",
     "dom:DutyPeriodDetail_Day1DutyId": "DutyPeriodDetail.Day1DutyId",
-    "loc:Day2": "DutyPeriodDetail.Day2DutyId",
+    "loc:Day2Duty": "DutyPeriodDetail.Day2DutyId",
     "dom:DutyPeriodDetail_Day2DutyId": "DutyPeriodDetail.Day2DutyId",
-    "loc:Day3": "DutyPeriodDetail.Day3DutyId",
+    "loc:Day3Duty": "DutyPeriodDetail.Day3DutyId",
     "dom:DutyPeriodDetail_Day3DutyId": "DutyPeriodDetail.Day3DutyId",
-    "loc:Day4": "DutyPeriodDetail.Day4DutyId",
+    "loc:Day4Duty": "DutyPeriodDetail.Day4DutyId",
     "dom:DutyPeriodDetail_Day4DutyId": "DutyPeriodDetail.Day4DutyId",
-    "loc:Day5": "DutyPeriodDetail.Day5DutyId",
+    "loc:Day5Duty": "DutyPeriodDetail.Day5DutyId",
     "dom:DutyPeriodDetail_Day5DutyId": "DutyPeriodDetail.Day5DutyId",
-    "loc:Day6": "DutyPeriodDetail.Day6DutyId",
+    "loc:Day6Duty": "DutyPeriodDetail.Day6DutyId",
     "dom:DutyPeriodDetail_Day6DutyId": "DutyPeriodDetail.Day6DutyId",
-    "loc:Day7": "DutyPeriodDetail.Day7DutyId",
+    "loc:Day7Duty": "DutyPeriodDetail.Day7DutyId",
     "dom:DutyPeriodDetail_Day7DutyId": "DutyPeriodDetail.Day7DutyId"
   },
   "fields": [
@@ -55,13 +55,13 @@
     },
     {
       "id": "DutyPeriodDetail.Day1DutyId",
-      "label": "Day1",
+      "label": "Day1Duty",
       "section": "DutyPeriodDetails",
       "aliases": [
-        "loc:Day1",
+        "loc:Day1Duty",
         "dom:DutyPeriodDetail_Day1DutyId"
       ],
-      "rules": "اختياري. يُختار من قائمة الدوامات.",
+      "rules": "إلزامي. يُختار من قائمة الدوامات.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الدوام في اليوم 1 من هذا الأسبوع في الدورة.</p><p><strong>مثال.</strong> الدوام الليلي</p>",
       "adminHtml": "",
@@ -69,13 +69,13 @@
     },
     {
       "id": "DutyPeriodDetail.Day2DutyId",
-      "label": "Day2",
+      "label": "Day2Duty",
       "section": "DutyPeriodDetails",
       "aliases": [
-        "loc:Day2",
+        "loc:Day2Duty",
         "dom:DutyPeriodDetail_Day2DutyId"
       ],
-      "rules": "اختياري. يُختار من قائمة الدوامات.",
+      "rules": "إلزامي. يُختار من قائمة الدوامات.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الدوام في اليوم 2 من هذا الأسبوع في الدورة.</p><p><strong>مثال.</strong> الدوام الليلي</p>",
       "adminHtml": "",
@@ -83,13 +83,13 @@
     },
     {
       "id": "DutyPeriodDetail.Day3DutyId",
-      "label": "Day3",
+      "label": "Day3Duty",
       "section": "DutyPeriodDetails",
       "aliases": [
-        "loc:Day3",
+        "loc:Day3Duty",
         "dom:DutyPeriodDetail_Day3DutyId"
       ],
-      "rules": "اختياري. يُختار من قائمة الدوامات.",
+      "rules": "إلزامي. يُختار من قائمة الدوامات.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الدوام في اليوم 3 من هذا الأسبوع في الدورة.</p><p><strong>مثال.</strong> الدوام الليلي</p>",
       "adminHtml": "",
@@ -97,13 +97,13 @@
     },
     {
       "id": "DutyPeriodDetail.Day4DutyId",
-      "label": "Day4",
+      "label": "Day4Duty",
       "section": "DutyPeriodDetails",
       "aliases": [
-        "loc:Day4",
+        "loc:Day4Duty",
         "dom:DutyPeriodDetail_Day4DutyId"
       ],
-      "rules": "اختياري. يُختار من قائمة الدوامات.",
+      "rules": "إلزامي. يُختار من قائمة الدوامات.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الدوام في اليوم 4 من هذا الأسبوع في الدورة.</p><p><strong>مثال.</strong> الدوام الليلي</p>",
       "adminHtml": "",
@@ -111,13 +111,13 @@
     },
     {
       "id": "DutyPeriodDetail.Day5DutyId",
-      "label": "Day5",
+      "label": "Day5Duty",
       "section": "DutyPeriodDetails",
       "aliases": [
-        "loc:Day5",
+        "loc:Day5Duty",
         "dom:DutyPeriodDetail_Day5DutyId"
       ],
-      "rules": "اختياري. يُختار من قائمة الدوامات.",
+      "rules": "إلزامي. يُختار من قائمة الدوامات.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الدوام في اليوم 5 من هذا الأسبوع في الدورة.</p><p><strong>مثال.</strong> الدوام الليلي</p>",
       "adminHtml": "",
@@ -125,13 +125,13 @@
     },
     {
       "id": "DutyPeriodDetail.Day6DutyId",
-      "label": "Day6",
+      "label": "Day6Duty",
       "section": "DutyPeriodDetails",
       "aliases": [
-        "loc:Day6",
+        "loc:Day6Duty",
         "dom:DutyPeriodDetail_Day6DutyId"
       ],
-      "rules": "اختياري. يُختار من قائمة الدوامات.",
+      "rules": "إلزامي. يُختار من قائمة الدوامات.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الدوام في اليوم 6 من هذا الأسبوع في الدورة.</p><p><strong>مثال.</strong> راحة أسبوعية</p>",
       "adminHtml": "",
@@ -139,13 +139,13 @@
     },
     {
       "id": "DutyPeriodDetail.Day7DutyId",
-      "label": "Day7",
+      "label": "Day7Duty",
       "section": "DutyPeriodDetails",
       "aliases": [
-        "loc:Day7",
+        "loc:Day7Duty",
         "dom:DutyPeriodDetail_Day7DutyId"
       ],
-      "rules": "اختياري. يُختار من قائمة الدوامات.",
+      "rules": "إلزامي. يُختار من قائمة الدوامات.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الدوام في اليوم 7 من هذا الأسبوع في الدورة.</p><p><strong>مثال.</strong> راحة أسبوعية</p>",
       "adminHtml": "",

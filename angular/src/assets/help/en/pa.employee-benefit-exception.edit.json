@@ -7,6 +7,7 @@
   "aliasIndex": {
     "loc:Employee": "EmployeeBenefitException.EmployeeId",
     "dom:EmployeeBenefitException_EmployeeId": "EmployeeBenefitException.EmployeeId",
+    "dom:EmployeeBenefitException_EmployeeName": "EmployeeBenefitException.EmployeeId",
     "loc:ExceptionBenefitType": "EmployeeBenefitException.ExceptionBenefitType",
     "dom:EmployeeBenefitException_ExceptionBenefitType": "EmployeeBenefitException.ExceptionBenefitType",
     "loc:StartDate": "EmployeeBenefitException.StartDate",
@@ -25,7 +26,8 @@
       "section": "EmployeeBenefitExceptions",
       "aliases": [
         "loc:Employee",
-        "dom:EmployeeBenefitException_EmployeeId"
+        "dom:EmployeeBenefitException_EmployeeId",
+        "dom:EmployeeBenefitException_EmployeeName"
       ],
       "rules": "Required. Chosen from the employee list.",
       "when": null,

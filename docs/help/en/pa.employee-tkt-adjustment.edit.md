@@ -15,15 +15,6 @@ A manual adjustment to the employee's air ticket entitlement.
 
 It is recorded for reference: saving it does not update the employee's ticket quota, and neither payroll nor the time engine reads it at present.
 
-## EffectiveDate {#EmployeeTktAdjustment.EffectiveDate}
-<!-- alias: loc:EffectiveDate, dom:EmployeeTktAdjustment_EffectiveDate -->
-
-**What it is.** The date the adjustment takes effect.
-
-**Example.** 30 Jun 2026
-
-**Rules.** Required. Date value.
-
 ## TicketTypeId {#EmployeeTktAdjustment.TicketTypeId}
 <!-- alias: loc:TicketTypeId, dom:EmployeeTktAdjustment_TicketTypeId -->
 
@@ -40,16 +31,16 @@ It is recorded for reference: saving it does not update the employee's ticket qu
 
 **Example.** Encashment
 
-**Rules.** Required. One of: Encashment, Adjust, Fractional, No Impact On Quota.
+**Rules.** Required. One of: Encashment, Adjust, Fractional, NoImpactOnQuota.
 
-## TicketPaymentType {#EmployeeTktAdjustment.TicketPaymentType}
-<!-- alias: loc:TicketPaymentType, dom:EmployeeTktAdjustment_TicketPaymentType -->
+## EffectiveDate {#EmployeeTktAdjustment.EffectiveDate}
+<!-- alias: loc:EffectiveDate, dom:EmployeeTktAdjustment_EffectiveDate -->
 
-**What it is.** When an encashment would be paid.
+**What it is.** The date the adjustment takes effect.
 
-**Example.** Pay With Payroll
+**Example.** 30 Jun 2026
 
-**Rules.** Required. One of: Pay With Payroll, Pay In Advance.
+**Rules.** Required. Date value.
 
 ## QuotaAccrued {#EmployeeTktAdjustment.QuotaAccrued}
 <!-- alias: loc:QuotaAccrued, dom:EmployeeTktAdjustment_QuotaAccrued -->
@@ -68,3 +59,12 @@ It is recorded for reference: saving it does not update the employee's ticket qu
 **Example.** 1
 
 **Rules.** Optional. Number.
+
+## TicketPaymentType {#EmployeeTktAdjustment.TicketPaymentType}
+<!-- alias: loc:TicketPaymentType, dom:EmployeeTktAdjustment_TicketPaymentType -->
+
+**What it is.** When an encashment would be paid.
+
+**Example.** Pay With Payroll
+
+**Rules.** Required. One of: PayWithPayroll, PayInAdvance.

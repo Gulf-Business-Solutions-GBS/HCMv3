@@ -16,7 +16,7 @@ permissions: [Pages.PersonnelAdministration.EmployeeRelationships.Create]
 لا تحتسب شيئاً. ويقرؤها تقييم الأداء: فخطوة التقييم التي تضيف المقيّمين حسب صلة القرابة تضيف الموظفين ذوي الصلة الذين تشمل فترتهم تاريخ اليوم.
 
 ## Employee {#EmployeeRelationship.EmployeeId}
-<!-- alias: loc:Employee, dom:EmployeeRelationship_EmployeeId -->
+<!-- alias: loc:Employee, dom:EmployeeRelationship_EmployeeId, dom:EmployeeRelationship_EmployeeName -->
 
 **ما هو.** الموظف صاحب الصلة. يُختار من قائمة الموظفين عند فتح السجل من شاشة تفاصيل صلة القرابة، ويكون ثابتاً عند فتحه من سجل الموظف نفسه.
 

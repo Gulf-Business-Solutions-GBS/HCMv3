@@ -29,7 +29,7 @@ With three or more slabs, check the result on a long-serving employee: a middle 
 :::
 
 ## GratuityDays {#EmployeeSubGroupGratuity.GratuityDays}
-<!-- alias: loc:GratuityDays, dom:EmployeeSubGroupGratuity_GratuityDays -->
+<!-- alias: loc:IndemnityDays, dom:EmployeeSubGroupGratuity_GratuityDays -->
 
 **What it is.** The days' pay earned for each year of service in this slab.
 

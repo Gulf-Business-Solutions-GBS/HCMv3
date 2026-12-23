@@ -37,6 +37,8 @@
     "dom:PAForm_AppraiserSignedOff": "PAForm.AppraiserSignedOff",
     "loc:AppraiseeSignedOff": "PAForm.AppraiseeSignedOff",
     "dom:PAForm_AppraiseeSignedOff": "PAForm.AppraiseeSignedOff",
+    "loc:Submitted": "PAForm.PeerSubmitted",
+    "dom:PAForm_PeerSubmitted": "PAForm.PeerSubmitted",
     "loc:AppraiseeStrength": "PAForm.AppraiseeStrength",
     "dom:PAForm_AppraiseeStrength": "PAForm.AppraiseeStrength",
     "loc:AreasOfImprovement": "PAForm.AreasOfImprovement",
@@ -272,6 +274,21 @@
       "rules": "نعم أو لا.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> ما إذا كان الموظف المُقيَّم قد اعتمد النموذج نهائياً.</p><p><strong>لماذا يهم.</strong> لا يُقرأ حالياً.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "PAForm.PeerSubmitted",
+      "label": "Submitted",
+      "section": "PAForms",
+      "aliases": [
+        "loc:Submitted",
+        "dom:PAForm_PeerSubmitted"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> للزميل المرشح للمراجعة: فعّله لتأكيد انتهائك من مراجعة هذا الموظف. لا يمكن تفعيله إلا أثناء فترة مراجعة نهاية السنة.</p><p><strong>لماذا يهم.</strong> يُحفظ فور تفعيله ولا يمكن التراجع عنه من هنا، لذا أكمل تقييماتك أولاً.</p>",
       "adminHtml": "",
       "stub": false
     },

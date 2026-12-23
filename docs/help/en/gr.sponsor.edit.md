@@ -182,7 +182,7 @@ A sponsor: a licensed company or owner that employees are sponsored under for re
 **Rules.** Optional. Maximum 50 characters.
 
 ## POBox {#Sponsor.POBox}
-<!-- alias: loc:POBox, dom:Sponsor_POBox -->
+<!-- alias: loc:PACINumber, dom:Sponsor_POBox -->
 
 **What it is.** The post office box.
 

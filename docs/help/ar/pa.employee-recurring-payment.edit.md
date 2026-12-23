@@ -32,17 +32,6 @@ permissions: [Pages.PersonnelAdministration.EmployeeRecurringPayments.Create]
 تُدار من إدارة الرواتب ← أنواع الأجور.
 :::
 
-## PayInterval {#EmployeeRecurringPayment.PayInterval}
-<!-- alias: loc:PayInterval, dom:EmployeeRecurringPayment_PayInterval -->
-
-**ما هو.** عدد مرات صرف المبلغ.
-
-**مثال.** شهري
-
-**لماذا يهم.** الشهري يُصرف في كل شهر من الفترة، والسنوي يُصرف مرة في السنة في شهر تاريخ البداية. ولا تصرف الرواتب حالياً الدفعات اليومية أو بالساعة أو نهاية الخدمة.
-
-**القواعد.** إلزامي. إحدى القيم: شهري، يومي، بالساعة، نهاية الخدمة، سنوي.
-
 ## Amount {#EmployeeRecurringPayment.Amount}
 <!-- alias: loc:Amount, dom:EmployeeRecurringPayment_Amount -->
 
@@ -53,3 +42,14 @@ permissions: [Pages.PersonnelAdministration.EmployeeRecurringPayments.Create]
 **لماذا يهم.** يُصرف كاملاً عن كل شهر مستحق، ولا يُنقص عن جزء الشهر.
 
 **القواعد.** إلزامي. رقم.
+
+## PayInterval {#EmployeeRecurringPayment.PayInterval}
+<!-- alias: loc:PayInterval, dom:EmployeeRecurringPayment_PayInterval -->
+
+**ما هو.** عدد مرات صرف المبلغ.
+
+**مثال.** شهري
+
+**لماذا يهم.** الشهري يُصرف في كل شهر من الفترة، والسنوي يُصرف مرة في السنة في شهر تاريخ البداية. ولا تصرف الرواتب حالياً الدفعات اليومية أو بالساعة أو نهاية الخدمة.
+
+**القواعد.** إلزامي. إحدى القيم: شهري، سنوي.

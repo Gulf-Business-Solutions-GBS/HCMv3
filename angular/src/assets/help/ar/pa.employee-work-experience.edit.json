@@ -7,10 +7,13 @@
   "aliasIndex": {
     "loc:Employee": "EmployeeWorkExperience.EmployeeId",
     "dom:EmployeeWorkExperience_EmployeeId": "EmployeeWorkExperience.EmployeeId",
+    "dom:EmployeeWorkExperience_EmployeeName": "EmployeeWorkExperience.EmployeeId",
     "loc:StartDate": "EmployeeWorkExperience.StartDate",
     "dom:EmployeeWorkExperience_StartDate": "EmployeeWorkExperience.StartDate",
     "loc:EndDate": "EmployeeWorkExperience.EndDate",
     "dom:EmployeeWorkExperience_EndDate": "EmployeeWorkExperience.EndDate",
+    "loc:TotalExperience": "EmployeeWorkExperience.TotalExperience",
+    "dom:EmployeeWorkExperience_TotalExperience": "EmployeeWorkExperience.TotalExperience",
     "loc:Company": "EmployeeWorkExperience.Company",
     "dom:EmployeeWorkExperience_Company": "EmployeeWorkExperience.Company",
     "loc:Position": "EmployeeWorkExperience.Position",
@@ -27,7 +30,8 @@
       "section": "EmployeeWorkExperiences",
       "aliases": [
         "loc:Employee",
-        "dom:EmployeeWorkExperience_EmployeeId"
+        "dom:EmployeeWorkExperience_EmployeeId",
+        "dom:EmployeeWorkExperience_EmployeeName"
       ],
       "rules": "إلزامي. يُختار من قائمة الموظفين.",
       "when": null,
@@ -60,6 +64,21 @@
       "rules": "إلزامي. تاريخ. لا يجوز أن يسبق تاريخ البداية.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> آخر يوم يسري فيه هذا السجل.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeWorkExperience.TotalExperience",
+      "label": "TotalExperience",
+      "section": "EmployeeWorkExperiences",
+      "aliases": [
+        "loc:TotalExperience",
+        "dom:EmployeeWorkExperience_TotalExperience"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> عدد السنوات والأشهر الكاملة بين تاريخي البداية والنهاية. يحتسبه النظام.</p><p><strong>مثال.</strong> 3 سنوات و4 أشهر</p>",
       "adminHtml": "",
       "stub": false
     },

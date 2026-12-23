@@ -5,14 +5,15 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeOnHold",
   "overviewHtml": "<p>Holds some or all of the employee's pay for a period. Hold periods for the same employee cannot overlap.</p><p>Payroll applies the hold in force on the pay date. Holding everything sets every individual hold at once.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeOnHold.EmployeeId",
+    "dom:EmployeeOnHold_EmployeeId": "EmployeeOnHold.EmployeeId",
+    "dom:EmployeeOnHold_EmployeeName": "EmployeeOnHold.EmployeeId",
     "loc:StartDate": "EmployeeOnHold.StartDate",
     "dom:EmployeeOnHold_StartDate": "EmployeeOnHold.StartDate",
     "loc:EndDate": "EmployeeOnHold.EndDate",
     "dom:EmployeeOnHold_EndDate": "EmployeeOnHold.EndDate",
     "loc:BankTransfer": "EmployeeOnHold.BankTransfer",
     "dom:EmployeeOnHold_BankTransfer": "EmployeeOnHold.BankTransfer",
-    "loc:EmployeeActionId": "EmployeeOnHold.EmployeeActionId",
-    "dom:EmployeeOnHold_EmployeeActionId": "EmployeeOnHold.EmployeeActionId",
     "loc:OnHold": "EmployeeOnHold.OnHold",
     "dom:EmployeeOnHold_OnHold": "EmployeeOnHold.OnHold",
     "loc:OnHoldBasicPay": "EmployeeOnHold.OnHoldBasicPay",
@@ -33,6 +34,21 @@
     "dom:EmployeeOnHold_Comments": "EmployeeOnHold.Comments"
   },
   "fields": [
+    {
+      "id": "EmployeeOnHold.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeOnHolds",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeOnHold_EmployeeId",
+        "dom:EmployeeOnHold_EmployeeName"
+      ],
+      "rules": "Required. Chosen from the employee list.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee this record belongs to. Opened from an employee's own file, the employee is already filled in and cannot be changed.</p><p><strong>Example.</strong> E-1042 - Ahmad Al-Salem</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeeOnHold.StartDate",
       "label": "StartDate",
@@ -73,20 +89,6 @@
       "when": null,
       "html": "<p><strong>What it is.</strong> Whether the employee's salary transfer is held.</p><p><strong>Example.</strong> Hold</p>",
       "adminHtml": "<p>Of the bank file formats, only ABK leaves out employees whose transfer is held. The other formats do not check it at present.</p>",
-      "stub": false
-    },
-    {
-      "id": "EmployeeOnHold.EmployeeActionId",
-      "label": "EmployeeActionId",
-      "section": "EmployeeOnHolds",
-      "aliases": [
-        "loc:EmployeeActionId",
-        "dom:EmployeeOnHold_EmployeeActionId"
-      ],
-      "rules": "Optional. Chosen from a list.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The personnel action this hold belongs to, if any.</p><p><strong>Why it matters.</strong> Recorded as a link only; payroll does not read it.</p>",
-      "adminHtml": "",
       "stub": false
     },
     {

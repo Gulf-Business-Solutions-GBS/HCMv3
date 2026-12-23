@@ -29,7 +29,7 @@ While the form is filled in, a **Leave Calculation** panel shows figures the ser
 **Late return.** When a return date is entered, four more fields appear: **Paid Leave Start Date** / **Paid Leave End Date** and **Unpaid Leave Start Date** / **Unpaid Leave End Date**. They split the days between the leave's last day and the return date into further paid leave of the same type and unpaid leave (the leave type with code 2). They are used only when a return date is first entered and is later than the leave's end. The paid part must start the day after the leave ends, the unpaid part must end the day before the return date, the two must not overlap, and together they must cover exactly the days missed, or the save is refused.
 
 ## AbsenceTypeId {#EmployeeAbsence.AbsenceTypeId}
-<!-- alias: loc:AbsenceTypeId, dom:EmployeeAbsence_AbsenceTypeId -->
+<!-- alias: loc:LeaveType, dom:EmployeeAbsence_AbsenceTypeId -->
 
 **What it is.** The kind of leave.
 
@@ -42,6 +42,77 @@ While the form is filled in, a **Leave Calculation** panel shows figures the ser
 :::admin
 Maintained under Payroll Management → Leave Types.
 :::
+
+## CalendarDays {#EmployeeAbsence.CalendarDays}
+<!-- alias: loc:CalendarDays, dom:EmployeeAbsence_CalendarDays -->
+
+**What it is.** Every day from the start date to the end date, both included, whatever kind of day it is. Worked out by the system.
+
+**Example.** 01/03 to 10/03 = 10
+
+**Why it matters.** This is not the figure taken from the balance; that is Total Leave Days.
+
+**Rules.** Optional. Number.
+
+## LeavePaymentType {#EmployeeAbsence.LeavePaymentType}
+<!-- alias: loc:LeavePaymentType, dom:EmployeeAbsence_LeavePaymentType -->
+
+**What it is.** When the leave is paid.
+
+**Example.** Pay In Advance
+
+**Why it matters.** Pay In Advance is paid in an off-cycle payroll on the payment date. Pay Full With Payroll pays leave that runs into later months in the payroll whose pay date matches the payment date.
+
+**Rules.** Required. One of: None, PayWithPayroll, PayInAdvance, PayFullWithPayroll.
+
+## TotalLeaveDays {#EmployeeAbsence.TotalLeaveDays}
+<!-- alias: loc:TotalLeaveDays, dom:EmployeeAbsence_TotalLeaveDays -->
+
+**What it is.** The days this leave really uses: calendar days without the weekly offs, public holidays and rest days that the leave type does not count. Hourly leave shows as part of a day.
+
+**Example.** 8
+
+**Why it matters.** This figure is checked against the balance and deducted from it. When the leave needs approval, it is deducted on approval.
+
+**Rules.** Optional. Number.
+
+## PaymentDate {#EmployeeAbsence.PaymentDate}
+<!-- alias: loc:PaymentDate, dom:EmployeeAbsence_PaymentDate -->
+
+**What it is.** The date the leave pay is due.
+
+**Example.** 25 Jun 2026
+
+**Why it matters.** Payroll matches it against the pay date of the run that should pay this leave. Advance-payment reminders can also be timed from it.
+
+**Rules.** Optional. Date value.
+
+## IsTravelling {#EmployeeAbsence.IsTravelling}
+<!-- alias: loc:IsTravelling, dom:EmployeeAbsence_IsTravelling -->
+
+**What it is.** Whether the employee is travelling during the leave.
+
+**Why it matters.** Available to business rules.
+
+**Rules.** Yes or no.
+
+## CurrentBalance {#EmployeeAbsence.CurrentBalance}
+<!-- alias: loc:CurrentBalance, dom:EmployeeAbsence_CurrentBalance -->
+
+**What it is.** The balance the employee has now for this leave type. Worked out by the system.
+
+**Example.** 12.35
+
+**Why it matters.** For leave that builds up over time, the days being entered are not yet taken off this figure. Compare it with Total Leave Days.
+
+## SettleFractionalBalance {#EmployeeAbsence.SettleFractionalBalance}
+<!-- alias: loc:SettleFractionalBalance, dom:EmployeeAbsence_SettleFractionalBalance -->
+
+**What it is.** Writes off the part-day left in the leave balance when this leave is saved. Shown only when Time Settings allow it.
+
+**Example.** A balance of 12.35 loses 0.35
+
+**Why it matters.** It works only when the leave takes effect on saving, not when it is sent for approval. The part-day is recorded as a leave adjustment dated the last day of the leave.
 
 ## HalfdayType {#EmployeeAbsence.HalfdayType}
 <!-- alias: loc:HalfdayType, dom:EmployeeAbsence_HalfdayType -->
@@ -76,27 +147,57 @@ The time and payroll engines treat an absence as hourly only when its absence ho
 
 **Rules.** Optional. Date value.
 
-## LeavePaymentType {#EmployeeAbsence.LeavePaymentType}
-<!-- alias: loc:LeavePaymentType, dom:EmployeeAbsence_LeavePaymentType -->
+## AbsenceHours {#EmployeeAbsence.AbsenceHours}
+<!-- alias: loc:AbsenceHours, dom:EmployeeAbsence_AbsenceHours -->
 
-**What it is.** When the leave is paid.
+**What it is.** The hours between the start and end times, for leave taken by the hour or half day. Zero means full days.
 
-**Example.** Pay In Advance
+**Example.** 2.5
 
-**Why it matters.** Pay In Advance is paid in an off-cycle payroll on the payment date. Pay Full With Payroll pays leave that runs into later months in the payroll whose pay date matches the payment date.
+**Why it matters.** The times can be entered only if the leave type allows part-day leave. For half-day leave they come from the employee's duty.
 
-**Rules.** Required. One of: None, Pay With Payroll, Pay In Advance, Pay Full With Payroll.
+**Rules.** Optional. Number.
 
-## PaymentDate {#EmployeeAbsence.PaymentDate}
-<!-- alias: loc:PaymentDate, dom:EmployeeAbsence_PaymentDate -->
+## LeaveType {#EmployeeAbsence.ExtAbsenceTypeName}
+<!-- alias: loc:LeaveType, dom:EmployeeAbsence_ExtAbsenceTypeName -->
 
-**What it is.** The date the leave pay is due.
+**What it is.** The unpaid leave type used for the days that go beyond the balance. The system chooses it.
 
-**Example.** 25 Jun 2026
+**Why it matters.** When a leave is longer than the days available, saving offers to split it. The extra days are then saved as a separate unpaid leave record.
 
-**Why it matters.** Payroll matches it against the pay date of the run that should pay this leave. Advance-payment reminders can also be timed from it.
+## ExtStartDate {#EmployeeAbsence.ExtStartDate}
+<!-- alias: loc:StartDate, dom:EmployeeAbsence_ExtStartDate -->
+
+**What it is.** The first day of the extension.
+
+**Example.** 11 Jul 2026
 
 **Rules.** Optional. Date value.
+
+## ExtEndDate {#EmployeeAbsence.ExtEndDate}
+<!-- alias: loc:EndDate, dom:EmployeeAbsence_ExtEndDate -->
+
+**What it is.** The last day of the extension.
+
+**Example.** 15 Jul 2026
+
+**Rules.** Optional. Date value.
+
+## TotalLeaveDays {#EmployeeAbsence.ExtTotalLeaveDays}
+<!-- alias: loc:TotalLeaveDays, dom:EmployeeAbsence_ExtTotalLeaveDays -->
+
+**What it is.** The unpaid days beyond the balance, without the off days and holidays that the main leave type does not count. This is the length saved on the unpaid leave record.
+
+**Example.** 4
+
+**Rules.** Optional. Number.
+
+## CalendarDays {#EmployeeAbsence.ExtCalendarDays}
+<!-- alias: loc:CalendarDays, dom:EmployeeAbsence_ExtCalendarDays -->
+
+**What it is.** Every day of the extra unpaid period, first and last included.
+
+**Example.** 5
 
 ## ReturnDate {#EmployeeAbsence.ReturnDate}
 <!-- alias: loc:ReturnDate, dom:EmployeeAbsence_ReturnDate -->
@@ -109,24 +210,6 @@ The time and payroll engines treat an absence as hourly only when its absence ho
 
 **Rules.** Optional. Date value.
 
-## IsTravelling {#EmployeeAbsence.IsTravelling}
-<!-- alias: loc:IsTravelling, dom:EmployeeAbsence_IsTravelling -->
-
-**What it is.** Whether the employee is travelling during the leave.
-
-**Why it matters.** Available to business rules.
-
-**Rules.** Yes or no.
-
-## AdvanceLeavePaid {#EmployeeAbsence.AdvanceLeavePaid}
-<!-- alias: loc:AdvanceLeavePaid, dom:EmployeeAbsence_AdvanceLeavePaid -->
-
-**What it is.** Whether the advance leave pay has already been paid.
-
-**Why it matters.** Payroll ticks it when it pays the advance. Advance-payment reminders are sent only while it is not ticked.
-
-**Rules.** Yes or no.
-
 ## IsReturned {#EmployeeAbsence.IsReturned}
 <!-- alias: loc:IsReturned, dom:EmployeeAbsence_IsReturned -->
 
@@ -138,31 +221,69 @@ The time and payroll engines treat an absence as hourly only when its absence ho
 For leave types that require a return date, an absence that has ended with neither a return date nor this box ticked is treated as not returned from leave: return reminders are sent, and payroll handles the employee as not returned when that payroll setting is on.
 :::
 
-## ExtAbsenceTypeId {#EmployeeAbsence.ExtAbsenceTypeId}
-<!-- alias: loc:ExtAbsenceTypeId, dom:EmployeeAbsence_ExtAbsenceTypeId -->
+## DaysDifference {#EmployeeAbsence.DaysDifference}
+<!-- alias: loc:DaysDifference, dom:EmployeeAbsence_DaysDifference -->
 
-**What it is.** The leave type an extension of this absence is converted to -- for example excess annual leave taken as unpaid.
+**What it is.** How many days late or early the employee came back, measured from the end of the leave. Above zero is late, below zero is early. Shown once the return date is entered.
 
-**Example.** Unpaid Leave
+**Example.** 3
 
-**Why it matters.** Recorded only; no calculation reads the extension at present.
+**Why it matters.** Late days must be booked as paid or unpaid below. An early return shortens the leave and gives the unused days back.
 
-**Rules.** Optional. Chosen from Leave Type master data.
+## PaidLeaveStartDate {#EmployeeAbsence.PaidStartDate}
+<!-- alias: loc:PaidLeaveStartDate, dom:EmployeeAbsence_PaidStartDate -->
 
-## ExtStartDate {#EmployeeAbsence.ExtStartDate}
-<!-- alias: loc:ExtStartDate, dom:EmployeeAbsence_ExtStartDate -->
+**What it is.** For a late return: the first late day to be booked as paid leave. It must be the day after the leave ended.
 
-**What it is.** The first day of the extension.
+**Why it matters.** The paid range is saved as a new leave of the same type and is taken from the balance.
 
-**Example.** 11 Jul 2026
+## PaidLeaveEndDate {#EmployeeAbsence.PaidEndDate}
+<!-- alias: loc:PaidLeaveEndDate, dom:EmployeeAbsence_PaidEndDate -->
 
-**Rules.** Optional. Date value.
+**What it is.** For a late return: the last late day to be booked as paid leave.
 
-## ExtEndDate {#EmployeeAbsence.ExtEndDate}
-<!-- alias: loc:ExtEndDate, dom:EmployeeAbsence_ExtEndDate -->
+**Why it matters.** The paid and unpaid ranges together must cover every late day, without overlapping, up to the day before the return.
 
-**What it is.** The last day of the extension.
+## CalendarDays {#EmployeeAbsence.PaidCalendarDays}
+<!-- alias: loc:CalendarDays, dom:EmployeeAbsence_PaidCalendarDays -->
 
-**Example.** 15 Jul 2026
+**What it is.** Every day of the paid late period, first and last included.
 
-**Rules.** Optional. Date value.
+**Example.** 2
+
+## DeductFromQuota {#EmployeeAbsence.DeductFromQuota}
+<!-- alias: loc:DeductFromQuota, dom:EmployeeAbsence_DeductFromQuota -->
+
+**What it is.** The days the paid late period takes from the leave balance, without the off days and holidays that annual leave does not count.
+
+**Example.** 2
+
+**Why it matters.** Shown once the return date is entered.
+
+## UnpaidLeaveStartDate {#EmployeeAbsence.UnpaidStartDate}
+<!-- alias: loc:UnpaidLeaveStartDate, dom:EmployeeAbsence_UnpaidStartDate -->
+
+**What it is.** For a late return: the first late day to be booked as unpaid leave.
+
+**Why it matters.** The unpaid range is saved as a separate unpaid leave record.
+
+## UnpaidLeaveEndDate {#EmployeeAbsence.UnpaidEndDate}
+<!-- alias: loc:UnpaidLeaveEndDate, dom:EmployeeAbsence_UnpaidEndDate -->
+
+**What it is.** For a late return: the last late day to be booked as unpaid leave. When it is the later range, it ends the day before the return.
+
+## CalendarDays {#EmployeeAbsence.UnpaidCalendarDays}
+<!-- alias: loc:CalendarDays, dom:EmployeeAbsence_UnpaidCalendarDays -->
+
+**What it is.** Every day of the unpaid late period, first and last included.
+
+**Example.** 1
+
+## UnpaidDays {#EmployeeAbsence.UnpaidDays}
+<!-- alias: loc:UnpaidDays, dom:EmployeeAbsence_UnpaidDays -->
+
+**What it is.** The unpaid late days, without the off days and holidays that unpaid leave does not count.
+
+**Example.** 1
+
+**Why it matters.** Shown once the return date is entered.

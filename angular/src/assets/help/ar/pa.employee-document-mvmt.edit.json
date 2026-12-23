@@ -7,14 +7,15 @@
   "aliasIndex": {
     "loc:HandedOverOn": "EmployeeDocumentMvmt.ActualWithdrawDate",
     "dom:Mvmt_HandOverDate": "EmployeeDocumentMvmt.ActualWithdrawDate",
-    "loc:ActualReturnDate": "EmployeeDocumentMvmt.ActualReturnDate",
-    "dom:Mvmt_ActualReturnDate": "EmployeeDocumentMvmt.ActualReturnDate",
+    "loc:ActualReturnDate": "EmployeeDocumentMvmt.RecordReturnDate",
+    "dom:Mvmt_RecordReturnDate": "EmployeeDocumentMvmt.RecordReturnDate",
     "loc:ReturnRemarks": "EmployeeDocumentMvmt.ReturnRemarks",
     "dom:Mvmt_ReturnRemarks": "EmployeeDocumentMvmt.ReturnRemarks",
     "loc:WithdrawDate": "EmployeeDocumentMvmt.WithdrawDate",
     "dom:Mvmt_WithdrawDate": "EmployeeDocumentMvmt.WithdrawDate",
     "loc:ReturnDate": "EmployeeDocumentMvmt.ReturnDate",
     "dom:Mvmt_ReturnDate": "EmployeeDocumentMvmt.ReturnDate",
+    "dom:Mvmt_ActualReturnDate": "EmployeeDocumentMvmt.ActualReturnDate",
     "loc:Comments": "EmployeeDocumentMvmt.Comments",
     "dom:Mvmt_Comments": "EmployeeDocumentMvmt.Comments"
   },
@@ -34,16 +35,17 @@
       "stub": false
     },
     {
-      "id": "EmployeeDocumentMvmt.ActualReturnDate",
+      "id": "EmployeeDocumentMvmt.RecordReturnDate",
       "label": "ActualReturnDate",
       "section": "DocumentMovements",
       "aliases": [
         "loc:ActualReturnDate",
-        "dom:Mvmt_ActualReturnDate"
+        "dom:Mvmt_RecordReturnDate"
       ],
-      "rules": "اختياري. تاريخ.",
+      "rules": null,
+      "column": null,
       "when": null,
-      "html": "<p><strong>ما هو.</strong> التاريخ الذي أُرجعت فيه الوثيقة فعلياً.</p><p><strong>مثال.</strong> 18 يوليو 2026</p><p><strong>لماذا يهم.</strong> اتركه فارغاً ما دامت الوثيقة خارجة.</p>",
+      "html": "<p><strong>ما هو.</strong> اليوم الذي أُعيد فيه المستند. يبدأ بتاريخ اليوم ولا يمكن أن يكون في المستقبل أو قبل تسليم المستند.</p><p><strong>لماذا يهم.</strong> بعد حفظه تتوقف التذكيرات بتأخر المستند. ولا يمكن حفظه أثناء وجود طلب إعادة بانتظار الاعتماد.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -86,6 +88,20 @@
       "rules": "إلزامي. تاريخ.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> التاريخ المتوقع لإرجاع الوثيقة.</p><p><strong>مثال.</strong> 20 يوليو 2026</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeDocumentMvmt.ActualReturnDate",
+      "label": "ActualReturnDate",
+      "section": "DocumentMovements",
+      "aliases": [
+        "loc:ActualReturnDate",
+        "dom:Mvmt_ActualReturnDate"
+      ],
+      "rules": "اختياري. تاريخ.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> التاريخ الذي أُرجعت فيه الوثيقة فعلياً.</p><p><strong>مثال.</strong> 18 يوليو 2026</p><p><strong>لماذا يهم.</strong> اتركه فارغاً ما دامت الوثيقة خارجة.</p>",
       "adminHtml": "",
       "stub": false
     },

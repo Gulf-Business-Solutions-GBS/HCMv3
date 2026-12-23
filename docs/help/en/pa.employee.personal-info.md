@@ -209,7 +209,7 @@ Maintained under General Master Info → Qualifications.
 
 **Why it matters.** Printed on government forms. Two active employees cannot share a Civil ID: the form refuses a number that another active employee already has.
 
-**Rules.** Optional. Whole number.
+**Rules.** Required. Whole number.
 
 ## PACINumber {#Employee.PACINumber}
 <!-- alias: loc:PACINumber, dom:Employee_PaciNumber, loc:PaciNumber -->
@@ -245,7 +245,7 @@ Maintained under General Master Info → Qualifications.
 **Rules.** Optional. Whole number.
 
 ## ProbationEndDate {#Employee.ProbationEndDate}
-<!-- alias: loc:ProbationEndDate -->
+<!-- alias: loc:ProbationEndDate, dom:Employee_ProbationEndDate -->
 
 **What it is.** The date probation ends.
 
@@ -253,7 +253,7 @@ Maintained under General Master Info → Qualifications.
 
 **Why it matters.** Calculated as the joining date plus the probation days, every time the record is saved. To change it, change either of those.
 
-**Rules.** Set by the system when the record is saved; not entered on the form.
+**Rules.** Optional. Date value.
 
 ## RecruitmentType {#Employee.RecruitmentTypeId}
 <!-- alias: loc:RecruitmentType, dom:Employee_RecruitmentTypeId -->

@@ -17,6 +17,33 @@ Employees get a time policy on their own time policy records. The **Time Managem
 
 The punch-location and punch-notification settings at the end of the form are not read at present.
 
+## MarkWeekoffOnHoliday {#TimePolicy.MarkWeekoffOnHoliday}
+<!-- alias: loc:MarkWeekoffOnHoliday, dom:TimePolicy_markWeekoffOnHoliday -->
+
+**What it is.** Whether a public holiday that falls on a weekly off counts as a weekly off.
+
+**Why it matters.** Ticked, and only when basic pay (wagetype `1000`) is on *Fixed Days Per Month*, such a day is treated as a weekly off rather than a public holiday.
+
+**Rules.** Yes or no.
+
+## AllowPunchInFromWorkLocationOnly {#TimePolicy.AllowPunchInFromWorkLocationOnly}
+<!-- alias: loc:AllowPunchInFromWorkLocationOnly, dom:TimePolicy_allowPunchInFromWorkLocationOnly -->
+
+**What it is.** Whether clock-in is allowed only from the work location.
+
+**Why it matters.** Read by the self-service Geo Punch screen. When it is on, the employee's own work location (from their current organisation assignment) is offered and pre-selected for clock-in, and the punch is checked against that location's range. If no setting offers any work location, the employee may punch from anywhere.
+
+**Rules.** Yes or no.
+
+## AllowPunchOutFromWorkLocationOnly {#TimePolicy.AllowPunchOutFromWorkLocationOnly}
+<!-- alias: loc:AllowPunchOutFromWorkLocationOnly, dom:TimePolicy_allowPunchOutFromWorkLocationOnly -->
+
+**What it is.** Whether clock-out is allowed only from the work location.
+
+**Why it matters.** Read by the self-service Geo Punch screen. When it is on, the employee's own work location (from their current organisation assignment) is offered and pre-selected for clock-out, and the punch is checked against that location's range.
+
+**Rules.** Yes or no.
+
 ## TimeMgmtStatus {#TimePolicy.TimeMgmtStatus}
 <!-- alias: loc:TimeMgmtStatus, dom:TimePolicy_TimeMgmtStatus -->
 
@@ -28,6 +55,15 @@ The punch-location and punch-notification settings at the end of the form are no
 
 **Rules.** Required. One of: N/A, Planned Time, Actual Time, Time Sheet, Flexi Time, Variable Time.
 
+## AllowPunchInFromExtWorklocation {#TimePolicy.AllowPunchInFromExtWorklocation}
+<!-- alias: loc:AllowPunchInFromExtWorklocation, dom:TimePolicy_allowPunchInFromExtWorklocation -->
+
+**What it is.** Whether clock-in is allowed from an external work location.
+
+**Why it matters.** Read by the self-service Geo Punch screen. When it is on, the employee's extended work locations that are valid today (including their last day) are offered for clock-in, and the punch is checked against the chosen location's range.
+
+**Rules.** Yes or no.
+
 ## TimeEventRule {#TimePolicy.TimeEventRule}
 <!-- alias: loc:TimeEventRule, dom:TimePolicy_TimeEventRule -->
 
@@ -38,6 +74,15 @@ The punch-location and punch-notification settings at the end of the form are no
 **Why it matters.** The first or last clock-in, and the first or last clock-out, as named. *N/A* takes no punch at all, so every day looks unpunched.
 
 **Rules.** Required. One of: N/A, First In First Out, First In Last Out, Last In First Out, Last In Last Out.
+
+## AllowPunchOutFromExtWorklocation {#TimePolicy.AllowPunchOutFromExtWorklocation}
+<!-- alias: loc:AllowPunchOutFromExtWorklocation, dom:TimePolicy_allowPunchOutFromExtWorklocation -->
+
+**What it is.** Whether clock-out is allowed from an external work location.
+
+**Why it matters.** Read by the self-service Geo Punch screen. When it is on, the employee's extended work locations that are valid today (including their last day) are offered for clock-out, and the punch is checked against the chosen location's range.
+
+**Rules.** Yes or no.
 
 ## MonthlyToleranceType {#TimePolicy.MonthlyToleranceType}
 <!-- alias: loc:MonthlyToleranceType, dom:TimePolicy_MonthlyToleranceType -->
@@ -51,7 +96,7 @@ The punch-location and punch-notification settings at the end of the form are no
 **Rules.** Required. One of: Not selected, Calculate Monthly Tolerance On Actual, Calculate Monthly Tolerance On Deduction.
 
 ## MonthlyAfterTolerance {#TimePolicy.MonthlyAfterTolerance}
-<!-- alias: loc:MonthlyAfterTolerance, dom:TimePolicy_MonthlyAfterTolerance -->
+<!-- alias: loc:MonthlyAfterTolerance, dom:TimePolicy_monthlyAfterTolerance -->
 
 **What it is.** The minutes of lateness and early leaving allowed across the month.
 
@@ -62,7 +107,7 @@ The punch-location and punch-notification settings at the end of the form are no
 **Rules.** Optional. Number.
 
 ## OtMinLimit {#TimePolicy.OTMinLimit}
-<!-- alias: loc:OtMinLimit, dom:TimePolicy_OtMinLimit -->
+<!-- alias: loc:OtMinLimit, dom:TimePolicy_otMinLimit -->
 
 **What it is.** The least overtime, in minutes, that counts.
 
@@ -72,53 +117,8 @@ The punch-location and punch-notification settings at the end of the form are no
 
 **Rules.** Optional. Number.
 
-## MarkWeekoffOnHoliday {#TimePolicy.MarkWeekoffOnHoliday}
-<!-- alias: loc:MarkWeekoffOnHoliday, dom:TimePolicy_MarkWeekoffOnHoliday -->
-
-**What it is.** Whether a public holiday that falls on a weekly off counts as a weekly off.
-
-**Why it matters.** Ticked, and only when basic pay (wagetype `1000`) is on *Fixed Days Per Month*, such a day is treated as a weekly off rather than a public holiday.
-
-**Rules.** Yes or no.
-
-## AllowPunchInFromWorkLocationOnly {#TimePolicy.AllowPunchInFromWorkLocationOnly}
-<!-- alias: loc:AllowPunchInFromWorkLocationOnly, dom:TimePolicy_AllowPunchInFromWorkLocationOnly -->
-
-**What it is.** Whether clock-in is allowed only from the work location.
-
-**Why it matters.** Read by the self-service Geo Punch screen. When it is on, the employee's own work location (from their current organisation assignment) is offered and pre-selected for clock-in, and the punch is checked against that location's range. If no setting offers any work location, the employee may punch from anywhere.
-
-**Rules.** Yes or no.
-
-## AllowPunchOutFromWorkLocationOnly {#TimePolicy.AllowPunchOutFromWorkLocationOnly}
-<!-- alias: loc:AllowPunchOutFromWorkLocationOnly, dom:TimePolicy_AllowPunchOutFromWorkLocationOnly -->
-
-**What it is.** Whether clock-out is allowed only from the work location.
-
-**Why it matters.** Read by the self-service Geo Punch screen. When it is on, the employee's own work location (from their current organisation assignment) is offered and pre-selected for clock-out, and the punch is checked against that location's range.
-
-**Rules.** Yes or no.
-
-## AllowPunchInFromExtWorklocation {#TimePolicy.AllowPunchInFromExtWorklocation}
-<!-- alias: loc:AllowPunchInFromExtWorklocation, dom:TimePolicy_AllowPunchInFromExtWorklocation -->
-
-**What it is.** Whether clock-in is allowed from an external work location.
-
-**Why it matters.** Read by the self-service Geo Punch screen. When it is on, the employee's extended work locations that are valid today (including their last day) are offered for clock-in, and the punch is checked against the chosen location's range.
-
-**Rules.** Yes or no.
-
-## AllowPunchOutFromExtWorklocation {#TimePolicy.AllowPunchOutFromExtWorklocation}
-<!-- alias: loc:AllowPunchOutFromExtWorklocation, dom:TimePolicy_AllowPunchOutFromExtWorklocation -->
-
-**What it is.** Whether clock-out is allowed from an external work location.
-
-**Why it matters.** Read by the self-service Geo Punch screen. When it is on, the employee's extended work locations that are valid today (including their last day) are offered for clock-out, and the punch is checked against the chosen location's range.
-
-**Rules.** Yes or no.
-
 ## IsFaceRequired {#TimePolicy.IsFaceRequired}
-<!-- alias: loc:IsFaceRequired, dom:TimePolicy_IsFaceRequired -->
+<!-- alias: loc:IsFaceRequired, dom:TimePolicy_isFaceRequired -->
 
 **What it is.** Whether face recognition is required when punching.
 
@@ -127,7 +127,7 @@ The punch-location and punch-notification settings at the end of the form are no
 **Rules.** Yes or no.
 
 ## ShouldSignIn {#TimePolicy.ShouldSignIn}
-<!-- alias: loc:ShouldSignIn, dom:TimePolicy_ShouldSignIn -->
+<!-- alias: loc:ShouldSignIn, dom:TimePolicy_shouldSignIn -->
 
 **What it is.** Whether employees on this policy must punch in at the start of the shift.
 
@@ -136,7 +136,7 @@ The punch-location and punch-notification settings at the end of the form are no
 **Rules.** Yes or no.
 
 ## ShouldSignOut {#TimePolicy.ShouldSignOut}
-<!-- alias: loc:ShouldSignOut, dom:TimePolicy_ShouldSignOut -->
+<!-- alias: loc:ShouldSignOut, dom:TimePolicy_shouldSignOut -->
 
 **What it is.** Whether employees on this policy must punch out at the end of the shift.
 
@@ -145,7 +145,7 @@ The punch-location and punch-notification settings at the end of the form are no
 **Rules.** Yes or no.
 
 ## CalcLateInAfterTolerance {#TimePolicy.CalcLateInAfterTolerance}
-<!-- alias: loc:CalcLateInAfterTolerance, dom:TimePolicy_CalcLateInAfterTolerance -->
+<!-- alias: loc:CalcLateInAfterTolerance, dom:TimePolicy_calcLateInAfterTolerance -->
 
 **What it is.** Whether lateness beyond the tolerance is deducted only for the minutes above it.
 
@@ -154,7 +154,7 @@ The punch-location and punch-notification settings at the end of the form are no
 **Rules.** Yes or no.
 
 ## CalcEarlyOutAfterTolerance {#TimePolicy.CalcEarlyOutAfterTolerance}
-<!-- alias: loc:CalcEarlyOutAfterTolerance, dom:TimePolicy_CalcEarlyOutAfterTolerance -->
+<!-- alias: loc:CalcEarlyOutAfterTolerance, dom:TimePolicy_calcEarlyOutAfterTolerance -->
 
 **What it is.** Whether early leaving beyond the tolerance is deducted only for the minutes above it.
 
@@ -163,7 +163,7 @@ The punch-location and punch-notification settings at the end of the form are no
 **Rules.** Yes or no.
 
 ## ClockInLimit {#TimePolicy.ClockInLimit}
-<!-- alias: loc:ClockInLimit, dom:TimePolicy_ClockInLimit -->
+<!-- alias: loc:ClockInLimit, dom:TimePolicy_clockInLimit -->
 
 **What it is.** How many minutes either side of the shift start the time engine looks for that punch.
 
@@ -174,7 +174,7 @@ The punch-location and punch-notification settings at the end of the form are no
 **Rules.** Optional. Number.
 
 ## ClockOutLimit {#TimePolicy.ClockOutLimit}
-<!-- alias: loc:ClockOutLimit, dom:TimePolicy_ClockOutLimit -->
+<!-- alias: loc:ClockOutLimit, dom:TimePolicy_clockOutLimit -->
 
 **What it is.** How many minutes either side of the shift end the time engine looks for that punch.
 
@@ -185,7 +185,7 @@ The punch-location and punch-notification settings at the end of the form are no
 **Rules.** Optional. Number.
 
 ## LateInTolerance {#TimePolicy.LateInTolerance}
-<!-- alias: loc:LateInTolerance, dom:TimePolicy_LateInTolerance -->
+<!-- alias: loc:LateInTolerance, dom:TimePolicy_lateInTolerance -->
 
 **What it is.** The minutes of lateness allowed before anything is deducted.
 
@@ -196,7 +196,7 @@ The punch-location and punch-notification settings at the end of the form are no
 **Rules.** Optional. Number.
 
 ## EarlyOutTolerance {#TimePolicy.EarlyOutTolerance}
-<!-- alias: loc:EarlyOutTolerance, dom:TimePolicy_EarlyOutTolerance -->
+<!-- alias: loc:EarlyOutTolerance, dom:TimePolicy_earlyOutTolerance -->
 
 **What it is.** The minutes of early leaving allowed before anything is deducted.
 
@@ -207,7 +207,7 @@ The punch-location and punch-notification settings at the end of the form are no
 **Rules.** Optional. Number.
 
 ## MonthlyLateInTolerance {#TimePolicy.MonthlyLateInTolerance}
-<!-- alias: loc:MonthlyLateInTolerance, dom:TimePolicy_MonthlyLateInTolerance -->
+<!-- alias: loc:MonthlyLateInTolerance, dom:TimePolicy_monthlyLateInTolerance -->
 
 **What it is.** Monthly minutes of lateness allowed.
 
@@ -216,7 +216,7 @@ The punch-location and punch-notification settings at the end of the form are no
 **Rules.** Optional. Number.
 
 ## MonthlyEarlyOutTolerance {#TimePolicy.MonthlyEarlyOutTolerance}
-<!-- alias: loc:MonthlyEarlyOutTolerance, dom:TimePolicy_MonthlyEarlyOutTolerance -->
+<!-- alias: loc:MonthlyEarlyOutTolerance, dom:TimePolicy_monthlyEarlyOutTolerance -->
 
 **What it is.** Monthly minutes of early leaving allowed.
 
@@ -225,7 +225,7 @@ The punch-location and punch-notification settings at the end of the form are no
 **Rules.** Optional. Number.
 
 ## IsMissedPunchInNotiEnabled {#TimePolicy.IsMissedPunchInNotiEnabled}
-<!-- alias: loc:IsMissedPunchInNotiEnabled, dom:TimePolicy_IsMissedPunchInNotiEnabled -->
+<!-- alias: loc:IsMissedPunchInNotiEnabled, dom:TimePolicy_isMissedPunchInNotiEnabled -->
 
 **What it is.** Whether a missed clock-in sends a notification.
 
@@ -233,17 +233,8 @@ The punch-location and punch-notification settings at the end of the form are no
 
 **Rules.** Yes or no.
 
-## MissedPunchInNotiTimeLimit {#TimePolicy.MissedPunchInNotiTimeLimit}
-<!-- alias: loc:MissedPunchInNotiTimeLimit, dom:TimePolicy_MissedPunchInNotiTimeLimit -->
-
-**What it is.** Minutes after the shift start before a missed clock-in is notified.
-
-**Why it matters.** Not read at present.
-
-**Rules.** Optional. Number.
-
 ## IsLatePunchInNotiEnabled {#TimePolicy.IsLatePunchInNotiEnabled}
-<!-- alias: loc:IsLatePunchInNotiEnabled, dom:TimePolicy_IsLatePunchInNotiEnabled -->
+<!-- alias: loc:IsLatePunchInNotiEnabled, dom:TimePolicy_isLatePunchInNotiEnabled -->
 
 **What it is.** Whether a late clock-in sends a notification.
 
@@ -251,17 +242,8 @@ The punch-location and punch-notification settings at the end of the form are no
 
 **Rules.** Yes or no.
 
-## LatePunchInNotiTimeLimit {#TimePolicy.LatePunchInNotiTimeLimit}
-<!-- alias: loc:LatePunchInNotiTimeLimit, dom:TimePolicy_LatePunchInNotiTimeLimit -->
-
-**What it is.** Minutes of lateness before it is notified.
-
-**Why it matters.** Not read at present.
-
-**Rules.** Optional. Number.
-
 ## IsMissedPunchOutNotiEnabled {#TimePolicy.IsMissedPunchOutNotiEnabled}
-<!-- alias: loc:IsMissedPunchOutNotiEnabled, dom:TimePolicy_IsMissedPunchOutNotiEnabled -->
+<!-- alias: loc:IsMissedPunchOutNotiEnabled, dom:TimePolicy_isMissedPunchOutNotiEnabled -->
 
 **What it is.** Whether a missed clock-out sends a notification.
 
@@ -269,17 +251,8 @@ The punch-location and punch-notification settings at the end of the form are no
 
 **Rules.** Yes or no.
 
-## MissedPunchOutNotiTimeLimit {#TimePolicy.MissedPunchOutNotiTimeLimit}
-<!-- alias: loc:MissedPunchOutNotiTimeLimit, dom:TimePolicy_MissedPunchOutNotiTimeLimit -->
-
-**What it is.** Minutes after the shift end before a missed clock-out is notified.
-
-**Why it matters.** Not read at present.
-
-**Rules.** Optional. Number.
-
 ## IsEarlyPunchOutNotiEnabled {#TimePolicy.IsEarlyPunchOutNotiEnabled}
-<!-- alias: loc:IsEarlyPunchOutNotiEnabled, dom:TimePolicy_IsEarlyPunchOutNotiEnabled -->
+<!-- alias: loc:IsEarlyPunchOutNotiEnabled, dom:TimePolicy_isEarlyPunchOutNotiEnabled -->
 
 **What it is.** Whether an early clock-out sends a notification.
 
@@ -287,8 +260,35 @@ The punch-location and punch-notification settings at the end of the form are no
 
 **Rules.** Yes or no.
 
+## MissedPunchInNotiTimeLimit {#TimePolicy.MissedPunchInNotiTimeLimit}
+<!-- alias: loc:MissedPunchInNotiTimeLimit, dom:TimePolicy_missedPunchInNotiTimeLimit -->
+
+**What it is.** Minutes after the shift start before a missed clock-in is notified.
+
+**Why it matters.** Not read at present.
+
+**Rules.** Optional. Number.
+
+## LatePunchInNotiTimeLimit {#TimePolicy.LatePunchInNotiTimeLimit}
+<!-- alias: loc:LatePunchInNotiTimeLimit, dom:TimePolicy_latePunchInNotiTimeLimit -->
+
+**What it is.** Minutes of lateness before it is notified.
+
+**Why it matters.** Not read at present.
+
+**Rules.** Optional. Number.
+
+## MissedPunchOutNotiTimeLimit {#TimePolicy.MissedPunchOutNotiTimeLimit}
+<!-- alias: loc:MissedPunchOutNotiTimeLimit, dom:TimePolicy_missedPunchOutNotiTimeLimit -->
+
+**What it is.** Minutes after the shift end before a missed clock-out is notified.
+
+**Why it matters.** Not read at present.
+
+**Rules.** Optional. Number.
+
 ## EarlyPunchOutNotiTimeLimit {#TimePolicy.EarlyPunchOutNotiTimeLimit}
-<!-- alias: loc:EarlyPunchOutNotiTimeLimit, dom:TimePolicy_EarlyPunchOutNotiTimeLimit -->
+<!-- alias: loc:EarlyPunchOutNotiTimeLimit, dom:TimePolicy_earlyPunchOutNotiTimeLimit -->
 
 **What it is.** Minutes of early leaving before it is notified.
 
@@ -297,7 +297,7 @@ The punch-location and punch-notification settings at the end of the form are no
 **Rules.** Optional. Number.
 
 ## ShouldBreakSignIn {#TimePolicy.ShouldBreakSignIn}
-<!-- alias: loc:ShouldBreakSignIn, dom:TimePolicy_ShouldBreakSignIn -->
+<!-- alias: loc:ShouldBreakSignIn, dom:TimePolicy_shouldBreakSignIn -->
 
 **What it is.** Whether employees on this policy must punch back in after the break.
 
@@ -305,17 +305,8 @@ The punch-location and punch-notification settings at the end of the form are no
 
 **Rules.** Yes or no.
 
-## BreakInLimit {#TimePolicy.BreakInLimit}
-<!-- alias: loc:BreakInLimit, dom:TimePolicy_BreakInLimit -->
-
-**What it is.** How many minutes either side of the break end the time engine looks for the back-from-break punch.
-
-**Example.** `30`
-
-**Rules.** Optional. Number.
-
 ## ShouldBreakSignOut {#TimePolicy.ShouldBreakSignOut}
-<!-- alias: loc:ShouldBreakSignOut, dom:TimePolicy_ShouldBreakSignOut -->
+<!-- alias: loc:ShouldBreakSignOut, dom:TimePolicy_shouldBreakSignOut -->
 
 **What it is.** Whether employees on this policy must punch out for the break.
 
@@ -323,17 +314,8 @@ The punch-location and punch-notification settings at the end of the form are no
 
 **Rules.** Yes or no.
 
-## BreakOutLimit {#TimePolicy.BreakOutLimit}
-<!-- alias: loc:BreakOutLimit, dom:TimePolicy_BreakOutLimit -->
-
-**What it is.** How many minutes either side of the break start the time engine looks for the out-for-break punch.
-
-**Example.** `30`
-
-**Rules.** Optional. Number.
-
 ## CalcBreakLateInAfterTolerance {#TimePolicy.CalcBreakLateInAfterTolerance}
-<!-- alias: loc:CalcBreakLateInAfterTolerance, dom:TimePolicy_CalcBreakLateInAfterTolerance -->
+<!-- alias: loc:CalcBreakLateInAfterTolerance, dom:TimePolicy_calcBreakLateInAfterTolerance -->
 
 **What it is.** Whether lateness back from the break beyond the tolerance is deducted only for the minutes above it.
 
@@ -341,8 +323,35 @@ The punch-location and punch-notification settings at the end of the form are no
 
 **Rules.** Yes or no.
 
+## CalcBreakEarlyOutAfterTolerance {#TimePolicy.CalcBreakEarlyOutAfterTolerance}
+<!-- alias: loc:CalcBreakEarlyOutAfterTolerance, dom:TimePolicy_calcBreakEarlyOutAfterTolerance -->
+
+**What it is.** Whether leaving early for the break beyond the tolerance is deducted only for the minutes above it.
+
+**Why it matters.** Ticked, a 15-minute late arrival with a 10-minute tolerance deducts 5 minutes. Unticked, it deducts all 15.
+
+**Rules.** Yes or no.
+
+## BreakInLimit {#TimePolicy.BreakInLimit}
+<!-- alias: loc:BreakInLimit, dom:TimePolicy_breakInLimit -->
+
+**What it is.** How many minutes either side of the break end the time engine looks for the back-from-break punch.
+
+**Example.** `30`
+
+**Rules.** Optional. Number.
+
+## BreakOutLimit {#TimePolicy.BreakOutLimit}
+<!-- alias: loc:BreakOutLimit, dom:TimePolicy_breakOutLimit -->
+
+**What it is.** How many minutes either side of the break start the time engine looks for the out-for-break punch.
+
+**Example.** `30`
+
+**Rules.** Optional. Number.
+
 ## BreakLateInTolerance {#TimePolicy.BreakLateInTolerance}
-<!-- alias: loc:BreakLateInTolerance, dom:TimePolicy_BreakLateInTolerance -->
+<!-- alias: loc:BreakLateInTolerance, dom:TimePolicy_breakLateInTolerance -->
 
 **What it is.** The minutes of lateness back from the break allowed before anything is deducted.
 
@@ -352,17 +361,8 @@ The punch-location and punch-notification settings at the end of the form are no
 
 **Rules.** Optional. Number.
 
-## CalcBreakEarlyOutAfterTolerance {#TimePolicy.CalcBreakEarlyOutAfterTolerance}
-<!-- alias: loc:CalcBreakEarlyOutAfterTolerance, dom:TimePolicy_CalcBreakEarlyOutAfterTolerance -->
-
-**What it is.** Whether leaving early for the break beyond the tolerance is deducted only for the minutes above it.
-
-**Why it matters.** Ticked, a 15-minute late arrival with a 10-minute tolerance deducts 5 minutes. Unticked, it deducts all 15.
-
-**Rules.** Yes or no.
-
 ## BreakEarlyOutTolerance {#TimePolicy.BreakEarlyOutTolerance}
-<!-- alias: loc:BreakEarlyOutTolerance, dom:TimePolicy_BreakEarlyOutTolerance -->
+<!-- alias: loc:BreakEarlyOutTolerance, dom:TimePolicy_breakEarlyOutTolerance -->
 
 **What it is.** The minutes of leaving early for the break allowed before anything is deducted.
 

@@ -18,13 +18,20 @@ permissions: [Pages.PersonnelAdministration.EmployeeWorkExperiences.Create]
 ويُحفظ السجل للرجوع إليه: فلا تقرؤه الرواتب ولا نهاية الخدمة.
 
 ## Employee {#EmployeeWorkExperience.EmployeeId}
-<!-- alias: loc:Employee, dom:EmployeeWorkExperience_EmployeeId -->
+<!-- alias: loc:Employee, dom:EmployeeWorkExperience_EmployeeId, dom:EmployeeWorkExperience_EmployeeName -->
 
 **ما هو.** الموظف الذي شغل الوظيفة. يُختار من قائمة الموظفين عند فتح السجل من شاشة الخبرات العملية، ويكون ثابتاً عند فتحه من سجل الموظف نفسه.
 
 **مثال.** 1025 - أحمد علي
 
 **القواعد.** إلزامي. يُختار من قائمة الموظفين.
+
+## TotalExperience {#EmployeeWorkExperience.TotalExperience}
+<!-- alias: loc:TotalExperience, dom:EmployeeWorkExperience_TotalExperience -->
+
+**ما هو.** عدد السنوات والأشهر الكاملة بين تاريخي البداية والنهاية. يحتسبه النظام.
+
+**مثال.** 3 سنوات و4 أشهر
 
 ## Company {#EmployeeWorkExperience.Company}
 <!-- alias: loc:Company, dom:EmployeeWorkExperience_Company -->

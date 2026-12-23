@@ -34,6 +34,15 @@ permissions: [Pages.PersonnelAdministration.EmployeeLoans.Create]
 تُدار من البيانات الأساسية العامة ← أنواع القروض. وإذا كان نوع الاقتطاع متغيراً توقفت الرواتب بخطأ عند معالجة الموظف.
 :::
 
+## IncludeInLoanPay {#EmployeeLoan.IncludeInLoanPay}
+<!-- alias: loc:IncludeLoanPaymentInPayroll, dom:EmployeeLoan_IncludeInLoanPay -->
+
+**ما هو.** هل يُصرف القرض للموظف عبر الرواتب.
+
+**لماذا يهم.** عند تحديده، تصرف الرواتب المبلغ المستحق في شهر الرواتب الذي يبدأ فيه القرض.
+
+**القواعد.** نعم أو لا.
+
 ## RecoveryStartDate {#EmployeeLoan.RecoveryStartDate}
 <!-- alias: loc:RecoveryStartDate, dom:EmployeeLoan_RecoveryStartDate -->
 
@@ -67,14 +76,14 @@ permissions: [Pages.PersonnelAdministration.EmployeeLoans.Create]
 
 **القواعد.** اختياري. رقم.
 
-## FixedAmount {#EmployeeLoan.FixedAmount}
-<!-- alias: loc:FixedAmount, dom:EmployeeLoan_FixedAmount -->
+## BalanceDueAmount {#EmployeeLoan.BalanceDueAmount}
+<!-- alias: loc:BalanceDueAmount, dom:EmployeeLoan_BalanceDueAmount -->
 
-**ما هو.** القسط الشهري الأول للقرض.
+**ما هو.** ما تبقى على الموظف: المبلغ المستحق ناقص كل ما تم استرداده حتى الآن.
 
-**مثال.** 100.000
+**مثال.** 600.000
 
-**لماذا يهم.** يصبح عند سريان القرض السطرَ الأول في جدول الأقساط اعتباراً من شهر بدء الاسترداد. ولا يمكن تعديله هنا بعد ذلك، بل يُعدَّل القسط بإضافة سطر إلى الجدول. ولا تعتمد عليه الرواتب مباشرة إلا في القرض الذي لا جدول أقساط له. ولا تقتطع الرواتب أكثر من الرصيد المتبقي المستحق، فقد يكون القسط الأخير أصغر.
+**لماذا يهم.** يتوقف الخصم من الراتب عندما يصل إلى الصفر. وتطلب التسوية النهائية تسوية أي مبلغ متبقٍ.
 
 **القواعد.** اختياري. رقم.
 
@@ -84,14 +93,5 @@ permissions: [Pages.PersonnelAdministration.EmployeeLoans.Create]
 **ما هو.** هل يُضاف الباقي الصغير إلى القسط الأخير.
 
 **لماذا يهم.** عندما لا يكون هناك استرداد لاحق مجدول ويكون الرصيد المتبقي بعد القسط أصغر من القسط، تضيفه الرواتب ليُسدَّد القرض.
-
-**القواعد.** نعم أو لا.
-
-## IncludeInLoanPay {#EmployeeLoan.IncludeInLoanPay}
-<!-- alias: loc:IncludeLoanPaymentInPayroll, dom:EmployeeLoan_IncludeInLoanPay -->
-
-**ما هو.** هل يُصرف القرض للموظف عبر الرواتب.
-
-**لماذا يهم.** عند تحديده، تصرف الرواتب المبلغ المستحق في شهر الرواتب الذي يبدأ فيه القرض.
 
 **القواعد.** نعم أو لا.

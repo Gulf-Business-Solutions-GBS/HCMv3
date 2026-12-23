@@ -13,26 +13,6 @@ permissions: [Pages.PayrollManagement.AttendanceTypes.Create]
 
 نوع من المواظبة خارج الروتين المعتاد -- مهمة عمل أو تدريب أو عمل في الموقع -- يُسجَّل مواظبةً للموظف. ويحدد ما إذا كانت تلك الأيام تُحتسب وقتاً مدفوعاً، وما إذا كانت تشمل عطلات نهاية الأسبوع والعطلات، وما إذا كانت تُكسب إجازة.
 
-## WageType {#AttendanceType.WageTypeId}
-<!-- alias: loc:WageType, dom:AttendanceType_WageTypeId -->
-
-**ما هو.** نوع الأجر الذي تُصرف تحته المواظبة من هذا النوع.
-
-**مثال.** بدل مهمة عمل
-
-**لماذا يهم.** الموظف الذي لديه مواظبة من هذا النوع في فترة الدفع يُحتسب له نوع الأجر هذا أجراً للحضور.
-
-**القواعد.** اختياري. يُختار من قائمة.
-
-## AccrualPeriod {#AttendanceType.AccrualPeriod}
-<!-- alias: loc:AccrualPeriod, dom:AttendanceType_AccrualPeriod -->
-
-**ما هو.** فترة استحقاق لنوع المواظبة.
-
-**لماذا يهم.** لا يُقرأ حالياً.
-
-**القواعد.** إلزامي. إحدى القيم: بلا تراكم، السنة الميلادية، السنة المالية، سنة العمل، نصف سنوي، لكل فترة توظيف، مخصص.
-
 ## LinkLeaveQuota {#AttendanceType.LinkLeaveQuotaId}
 <!-- alias: loc:LinkLeaveQuota, dom:AttendanceType_LinkLeaveQuotaId -->
 

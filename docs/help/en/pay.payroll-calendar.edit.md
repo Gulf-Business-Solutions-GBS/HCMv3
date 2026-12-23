@@ -16,7 +16,7 @@ One payroll month of a payroll area, with the dates it runs from and to.
 A payroll run is refused when there is no calendar row for the month and year of its pay date ("Payroll Calender does not have record for Payroll month you are running."). The end-of-service report uses the row's end date as its report period.
 
 ## PayrollAreaId {#PayrollCalendar.PayrollAreaId}
-<!-- alias: loc:PayrollAreaId, dom:PayrollCalendar_PayrollAreaId -->
+<!-- alias: loc:PayrollArea, dom:PayrollCalendar_PayrollAreaId -->
 
 **What it is.** The payroll area this calendar month belongs to.
 

@@ -19,7 +19,7 @@
         "loc:Skill",
         "dom:CVSkill_Skill"
       ],
-      "rules": "إلزامي. الحد الأقصى 256 حرفاً.",
+      "rules": "اختياري. الحد الأقصى 256 حرفاً.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> المهارة.</p><p><strong>مثال.</strong> إعداد التقارير المالية</p>",
       "adminHtml": "",

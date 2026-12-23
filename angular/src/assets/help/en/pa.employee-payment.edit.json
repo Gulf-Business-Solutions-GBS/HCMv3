@@ -5,22 +5,42 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeePayment",
   "overviewHtml": "<p>A one-off payment or deduction for the employee on a date — for example a bonus, commission or a single allowance. Payroll pays payments whose date falls in the period it processes.</p><p>Payroll also creates payment records itself for advance payments and net-pay carry-overs, and approved payment batches create them too.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeePayment.EmployeeId",
+    "dom:EmployeePayment_EmployeeId": "EmployeePayment.EmployeeId",
     "loc:WageTypeId": "EmployeePayment.WageTypeId",
     "dom:EmployeePayment_WageTypeId": "EmployeePayment.WageTypeId",
     "loc:PaymentDate": "EmployeePayment.PaymentDate",
     "dom:EmployeePayment_PaymentDate": "EmployeePayment.PaymentDate",
-    "loc:Amount": "EmployeePayment.Amount",
-    "dom:EmployeePayment_Amount": "EmployeePayment.Amount",
     "loc:CurrencyId": "EmployeePayment.CurrencyId",
     "dom:EmployeePayment_CurrencyId": "EmployeePayment.CurrencyId",
     "loc:UnitType": "EmployeePayment.UnitType",
     "dom:EmployeePayment_UnitType": "EmployeePayment.UnitType",
+    "loc:Number": "EmployeePayment.Amount",
+    "dom:EmployeePayment_Amount": "EmployeePayment.Amount",
+    "loc:BillingType": "EmployeePayment.BillingType",
+    "dom:EmployeePayment_BillingType": "EmployeePayment.BillingType",
     "loc:CostCenterId": "EmployeePayment.CostCenterId",
     "dom:EmployeePayment_CostCenterId": "EmployeePayment.CostCenterId",
+    "loc:ExpectedAmount": "EmployeePayment.ExpectedAmount",
+    "dom:EmployeePayment_ExpectedAmount": "EmployeePayment.ExpectedAmount",
     "loc:Comments": "EmployeePayment.Comments",
     "dom:EmployeePayment_Comments": "EmployeePayment.Comments"
   },
   "fields": [
+    {
+      "id": "EmployeePayment.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeePayments",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeePayment_EmployeeId"
+      ],
+      "rules": "Required. Chosen from the employee list.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee this record belongs to. Opened from an employee's own file, the employee is already filled in and cannot be changed.</p><p><strong>Example.</strong> E-1042 - Ahmad Al-Salem</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeePayment.WageTypeId",
       "label": "WageTypeId",
@@ -50,20 +70,6 @@
       "stub": false
     },
     {
-      "id": "EmployeePayment.Amount",
-      "label": "Amount",
-      "section": "EmployeePayments",
-      "aliases": [
-        "loc:Amount",
-        "dom:EmployeePayment_Amount"
-      ],
-      "rules": "Required. Number.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The amount, or the number of days or hours, depending on the unit type.</p><p><strong>Example.</strong> 250.000</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "EmployeePayment.CurrencyId",
       "label": "CurrencyId",
       "section": "EmployeePayments",
@@ -71,7 +77,7 @@
         "loc:CurrencyId",
         "dom:EmployeePayment_CurrencyId"
       ],
-      "rules": "Optional. Chosen from Currency master data.",
+      "rules": "Required. Chosen from Currency master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The currency of the payment.</p><p><strong>Example.</strong> KWD</p>",
       "adminHtml": "",
@@ -92,6 +98,35 @@
       "stub": false
     },
     {
+      "id": "EmployeePayment.Amount",
+      "label": "Number",
+      "section": "EmployeePayments",
+      "aliases": [
+        "loc:Number",
+        "dom:EmployeePayment_Amount"
+      ],
+      "rules": "Required. Number.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The amount, or the number of days or hours, depending on the unit type.</p><p><strong>Example.</strong> 250.000</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeePayment.BillingType",
+      "label": "BillingType",
+      "section": "EmployeePayments",
+      "aliases": [
+        "loc:BillingType",
+        "dom:EmployeePayment_BillingType"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Whether this wage type adds to pay (Earning) or takes from it (Deduction). It comes from the wage type and cannot be changed here. Shown only if Payroll Settings say so.</p><p><strong>Example.</strong> Earning</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "EmployeePayment.CostCenterId",
       "label": "CostCenterId",
       "section": "EmployeePayments",
@@ -102,6 +137,21 @@
       "rules": "Optional. Chosen from Cost Center master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> A cost centre recorded with the payment.</p><p><strong>Example.</strong> CC-100 Finance</p><p><strong>Why it matters.</strong> Recorded only; cost postings do not read it at present.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeePayment.ExpectedAmount",
+      "label": "ExpectedAmount",
+      "section": "EmployeePayments",
+      "aliases": [
+        "loc:ExpectedAmount",
+        "dom:EmployeePayment_ExpectedAmount"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> An estimate of what this payment will come to, for payments entered in days or hours. It multiplies the days or hours by the employee's daily pay.</p><p><strong>Example.</strong> 2 days = 96.154</p><p><strong>Why it matters.</strong> An estimate only and not saved; payroll works out the real amount. It shows zero for a fixed-amount wage type or if the employee has no basic pay.</p>",
       "adminHtml": "",
       "stub": false
     },

@@ -28,15 +28,6 @@ Payroll applies the hold in force on the pay date. Holding everything sets every
 Of the bank file formats, only ABK leaves out employees whose transfer is held. The other formats do not check it at present.
 :::
 
-## EmployeeActionId {#EmployeeOnHold.EmployeeActionId}
-<!-- alias: loc:EmployeeActionId, dom:EmployeeOnHold_EmployeeActionId -->
-
-**What it is.** The personnel action this hold belongs to, if any.
-
-**Why it matters.** Recorded as a link only; payroll does not read it.
-
-**Rules.** Optional. Chosen from a list.
-
 ## OnHold {#EmployeeOnHold.OnHold}
 <!-- alias: loc:OnHold, dom:EmployeeOnHold_OnHold -->
 

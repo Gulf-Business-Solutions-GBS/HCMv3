@@ -11,6 +11,8 @@
     "dom:EmployeeAbsQuotaForfeit_AbsenceTypeId": "EmployeeAbsQuotaForfeit.AbsenceTypeId",
     "loc:QuotaForfeited": "EmployeeAbsQuotaForfeit.QuotaForfeited",
     "dom:EmployeeAbsQuotaForfeit_QuotaForfeited": "EmployeeAbsQuotaForfeit.QuotaForfeited",
+    "loc:DontUpdateQuotaBalance": "EmployeeAbsQuotaForfeit.DontUpdateQuotaBalance",
+    "dom:EmployeeAbsQuotaForfeit_DontUpdateQuotaBalance": "EmployeeAbsQuotaForfeit.DontUpdateQuotaBalance",
     "loc:Comments": "EmployeeAbsQuotaForfeit.Comments",
     "dom:EmployeeAbsQuotaForfeit_Comments": "EmployeeAbsQuotaForfeit.Comments"
   },
@@ -54,6 +56,21 @@
       "rules": "اختياري. رقم.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> عدد الأيام المُسقطة.</p><p><strong>مثال.</strong> 3</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeAbsQuotaForfeit.DontUpdateQuotaBalance",
+      "label": "DontUpdateQuotaBalance",
+      "section": "EmployeeAbsQuotaForfeits",
+      "aliases": [
+        "loc:DontUpdateQuotaBalance",
+        "dom:EmployeeAbsQuotaForfeit_DontUpdateQuotaBalance"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> فعّله لتسجيل الإسقاط دون تغيير رصيد إجازات الموظف. وإذا تُرك فارغاً تُخصم الأيام من الرصيد، ولا تُقبل إذا تجاوزته.</p><p><strong>لماذا يهم.</strong> لا يُحفظ هذا الخيار، فيظهر فارغاً عند إعادة فتح السجل. وحذف السجل يعيد الأيام إلى الرصيد حتى لو كان الخيار مفعّلاً، فتُضاف أيام لم تُخصم أصلاً.</p>",
       "adminHtml": "",
       "stub": false
     },

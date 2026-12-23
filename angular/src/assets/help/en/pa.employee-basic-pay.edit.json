@@ -5,43 +5,30 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeBasicPay",
   "overviewHtml": "<p>The header of the employee's pay for a period. Its detail lines hold the wagetypes and amounts; this record says how often the pay is expressed.</p><p>Payroll uses the basic pay whose period covers the pay date. Saving a new one does not close the previous one, and only a duplicate start date is refused, so set the previous record's end date yourself.</p><p>A basic pay must have at least one line. Saving without any line, or removing the last line, is refused: payroll takes the employee's pay and currency from the newest basic pay, so an empty one would stop the employee's payroll run. To stop paying from a record, delete the record itself.</p>",
   "aliasIndex": {
-    "loc:StartDate": "EmployeeBasicPay.StartDate",
+    "loc:EffectiveDate": "EmployeeBasicPay.StartDate",
     "dom:EmployeeBasicPay_StartDate": "EmployeeBasicPay.StartDate",
-    "loc:EndDate": "EmployeeBasicPay.EndDate",
-    "dom:EmployeeBasicPay_EndDate": "EmployeeBasicPay.EndDate",
     "loc:PayType": "EmployeeBasicPay.PayType",
     "dom:EmployeeBasicPay_PayType": "EmployeeBasicPay.PayType",
+    "loc:TotalAmount": "EmployeeBasicPay.TotalAmount",
+    "dom:EmployeeBasicPay_TotalAmount": "EmployeeBasicPay.TotalAmount",
     "loc:PayInterval": "EmployeeBasicPay.PayInterval",
     "dom:EmployeeBasicPay_PayInterval": "EmployeeBasicPay.PayInterval",
-    "loc:EmployeeActionId": "EmployeeBasicPay.EmployeeActionId",
-    "dom:EmployeeBasicPay_EmployeeActionId": "EmployeeBasicPay.EmployeeActionId"
+    "loc:WageType": "EmployeeBasicPayDetail.WageTypeId",
+    "loc:Amount": "EmployeeBasicPayDetail.Amount",
+    "loc:Currency": "EmployeeBasicPayDetail.CurrencyId"
   },
   "fields": [
     {
       "id": "EmployeeBasicPay.StartDate",
-      "label": "StartDate",
+      "label": "EffectiveDate",
       "section": "EmployeeBasicPays",
       "aliases": [
-        "loc:StartDate",
+        "loc:EffectiveDate",
         "dom:EmployeeBasicPay_StartDate"
       ],
       "rules": "Required. Date value. No two records for the same employee can start on the same date.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The first day this record applies.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeBasicPay.EndDate",
-      "label": "EndDate",
-      "section": "EmployeeBasicPays",
-      "aliases": [
-        "loc:EndDate",
-        "dom:EmployeeBasicPay_EndDate"
-      ],
-      "rules": "Required. Date value.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The last day this record applies.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -60,6 +47,21 @@
       "stub": false
     },
     {
+      "id": "EmployeeBasicPay.TotalAmount",
+      "label": "TotalAmount",
+      "section": "EmployeeBasicPays",
+      "aliases": [
+        "loc:TotalAmount",
+        "dom:EmployeeBasicPay_TotalAmount"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The sum of the pay lines on this record. Worked out as you type.</p><p><strong>Example.</strong> 1,250.000</p><p><strong>Why it matters.</strong> Payroll pays from the lines, not from this total. It is blank if you are not permitted to see the lines.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "EmployeeBasicPay.PayInterval",
       "label": "PayInterval",
       "section": "EmployeeBasicPays",
@@ -74,16 +76,53 @@
       "stub": false
     },
     {
-      "id": "EmployeeBasicPay.EmployeeActionId",
-      "label": "EmployeeActionId",
-      "section": "EmployeeBasicPays",
+      "id": "EmployeeBasicPayDetail.WageTypeId",
+      "label": "WageType",
+      "section": "EmployeeBasicPayDetails",
       "aliases": [
-        "loc:EmployeeActionId",
-        "dom:EmployeeBasicPay_EmployeeActionId"
+        "loc:WageType"
       ],
-      "rules": "Optional. Chosen from a list.",
+      "rules": "Required. Chosen from Wage Type master data.",
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.EmployeeBasicPayDetail",
+        "property": "WageTypeId"
+      },
       "when": null,
-      "html": "<p><strong>What it is.</strong> The personnel action this pay change belongs to, if any.</p><p><strong>Example.</strong> Promotion — 1 Jan 2026</p><p><strong>Why it matters.</strong> Recorded as a link only; payroll does not read it.</p>",
+      "html": "<p><strong>What it is.</strong> The pay element this line pays.</p><p><strong>Example.</strong> Basic Salary</p><p><strong>Why it matters.</strong> Each wagetype can appear once per basic pay record.</p>",
+      "adminHtml": "<p>Maintained under Payroll Management → Wagetypes.</p>",
+      "stub": false
+    },
+    {
+      "id": "EmployeeBasicPayDetail.Amount",
+      "label": "Amount",
+      "section": "EmployeeBasicPayDetails",
+      "aliases": [
+        "loc:Amount"
+      ],
+      "rules": "Optional. Number.",
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.EmployeeBasicPayDetail",
+        "property": "Amount"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The rate for this wagetype, per the basic pay's pay interval.</p><p><strong>Example.</strong> 850.000</p><p><strong>Why it matters.</strong> Payroll uses it as the monthly, daily or hourly rate for this wagetype, and it is carried into the cost and journal postings.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeBasicPayDetail.CurrencyId",
+      "label": "Currency",
+      "section": "EmployeeBasicPayDetails",
+      "aliases": [
+        "loc:Currency"
+      ],
+      "rules": "Required. Chosen from Currency master data.",
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.EmployeeBasicPayDetail",
+        "property": "CurrencyId"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The currency of the amount.</p><p><strong>Example.</strong> KWD</p><p><strong>Why it matters.</strong> The journal voucher export reads it to post the employee's pay in this currency.</p>",
       "adminHtml": "",
       "stub": false
     }

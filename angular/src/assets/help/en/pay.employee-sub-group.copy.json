@@ -1,0 +1,114 @@
+{
+  "helpId": "pay.employee-sub-group.copy",
+  "lang": "en",
+  "title": "Copy Grade",
+  "entity": null,
+  "overviewHtml": "<p>Creates a new grade from an existing one. You choose which of its entitlements to bring across.</p>",
+  "aliasIndex": {
+    "dom:CopyGrade_EmployeeGroupId": "pay.employee-sub-group.copy.group",
+    "dom:CopyGrade_SourceEmployeeSubGroupId": "pay.employee-sub-group.copy.source",
+    "dom:CopyGrade_NameEn": "pay.employee-sub-group.copy.name-en",
+    "dom:CopyGrade_NameAr": "pay.employee-sub-group.copy.name-ar",
+    "dom:CopyGrade_copyLeave": "pay.employee-sub-group.copy.tabs",
+    "dom:CopyGrade_copyIndemnity": "pay.employee-sub-group.copy.tabs",
+    "dom:CopyGrade_copyAirTicket": "pay.employee-sub-group.copy.tabs",
+    "dom:CopyGrade_copyPayment": "pay.employee-sub-group.copy.tabs",
+    "dom:CopyGrade_copyFund": "pay.employee-sub-group.copy.tabs",
+    "dom:CopyGrade_copyBenefit": "pay.employee-sub-group.copy.tabs",
+    "dom:CopyGrade_copyHealthReimburse": "pay.employee-sub-group.copy.tabs",
+    "dom:CopyGrade_copyAssetAllowance": "pay.employee-sub-group.copy.tabs",
+    "dom:CopyGrade_copyCommission": "pay.employee-sub-group.copy.tabs",
+    "dom:CopyGrade_copyLeaveTypes": "pay.employee-sub-group.copy.tabs",
+    "dom:CopyGrade_copyBonus": "pay.employee-sub-group.copy.tabs",
+    "dom:CopyGrade_copyWageType": "pay.employee-sub-group.copy.tabs"
+  },
+  "fields": [
+    {
+      "id": "pay.employee-sub-group.copy.group",
+      "label": "EmployeeGroup",
+      "section": "EmployeeSubGroups",
+      "aliases": [
+        "dom:CopyGrade_EmployeeGroupId"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Narrows the Copy From Grade list to one salary profile.</p><p><strong>Why it matters.</strong> It does not decide where the new grade goes: that is the salary profile you opened this window from.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "pay.employee-sub-group.copy.source",
+      "label": "CopyFromGrade",
+      "section": "EmployeeSubGroups",
+      "aliases": [
+        "dom:CopyGrade_SourceEmployeeSubGroupId"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The grade to copy. Its ticket class, overtime, air ticket, and health limits are always copied; the rest depends on the tabs ticked below.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "pay.employee-sub-group.copy.name-en",
+      "label": "NameEn",
+      "section": "EmployeeSubGroups",
+      "aliases": [
+        "dom:CopyGrade_NameEn"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PayrollManagement.EmployeeSubGroup",
+        "property": "NameEn"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The English name of the new grade. It must not already be in use.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "pay.employee-sub-group.copy.name-ar",
+      "label": "NameAr",
+      "section": "EmployeeSubGroups",
+      "aliases": [
+        "dom:CopyGrade_NameAr"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PayrollManagement.EmployeeSubGroup",
+        "property": "NameAr"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The Arabic name of the new grade. If left empty, it takes the English name.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "pay.employee-sub-group.copy.tabs",
+      "label": "CopyTheseTabs",
+      "section": "EmployeeSubGroups",
+      "aliases": [
+        "dom:CopyGrade_copyLeave",
+        "dom:CopyGrade_copyIndemnity",
+        "dom:CopyGrade_copyAirTicket",
+        "dom:CopyGrade_copyPayment",
+        "dom:CopyGrade_copyFund",
+        "dom:CopyGrade_copyBenefit",
+        "dom:CopyGrade_copyHealthReimburse",
+        "dom:CopyGrade_copyAssetAllowance",
+        "dom:CopyGrade_copyCommission",
+        "dom:CopyGrade_copyLeaveTypes",
+        "dom:CopyGrade_copyBonus",
+        "dom:CopyGrade_copyWageType"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Which of the grade's tabs to copy, such as Leave, Indemnity or Ticket. All are ticked to begin with.</p><p><strong>Why it matters.</strong> A tab left unticked is empty on the new grade, so employees given that grade have no such entitlement until you add it.</p>",
+      "adminHtml": "",
+      "stub": false
+    }
+  ]
+}

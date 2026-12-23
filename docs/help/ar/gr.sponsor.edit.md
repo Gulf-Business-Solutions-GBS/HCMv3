@@ -182,7 +182,7 @@ permissions: [Pages.GovtRelationsManagement.Sponsors.Create]
 **القواعد.** اختياري. الحد الأقصى 50 حرفاً.
 
 ## POBox {#Sponsor.POBox}
-<!-- alias: loc:POBox, dom:Sponsor_POBox -->
+<!-- alias: loc:PACINumber, dom:Sponsor_POBox -->
 
 **ما هو.** صندوق البريد.
 

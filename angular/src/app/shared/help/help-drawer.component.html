@@ -32,7 +32,7 @@
                             [class.help-topic-active]="isActive(field.id)">
                             <div class="help-topic-head">
                                 <h5 class="help-topic-title">{{ field.label | localize }}</h5>
-                                @if (showTechnical()) {
+                                @if (canSeeTechnical) {
                                     <button
                                         type="button"
                                         class="help-tech-toggle"
@@ -54,49 +54,52 @@
                                 </p>
                             }
 
-                            @if (showTechnical() && help.isTechnicalOpen(field.id)) {
+                            @if (canSeeTechnical && help.isTechnicalOpen(field.id)) {
                                 <div class="help-tech">
                                     <div class="help-tech-label">{{ 'TechnicalInformation' | localize }}</div>
-                                    @if (help.propertySchema(field.id); as col) {
+                                    @let info = help.technicalInfo(field.id);
+                                    @if (info.state === 'stored') {
                                         <div class="help-tech-address">
-                                            <code>{{ help.schema()!.tableName }}.{{ col.columnName }}</code>
+                                            <code>{{ info.table!.tableName }}.{{ info.column!.columnName }}</code>
                                             <button
                                                 type="button"
                                                 class="help-tech-copy"
-                                                (click)="copy(help.schema()!.tableName + '.' + col.columnName, field.id)">
+                                                (click)="copy(info.table!.tableName + '.' + info.column!.columnName, field.id)">
                                                 {{ (copiedId() === field.id ? 'Copied' : 'Copy') | localize }}
                                             </button>
                                         </div>
                                         <dl class="help-tech-grid">
                                             <dt>{{ 'HelpTable' | localize }}</dt>
                                             <dd>
-                                                <code>{{ help.schema()!.schema ? help.schema()!.schema + '.' : '' }}{{ help.schema()!.tableName }}</code>
+                                                <code>{{ info.table!.schema ? info.table!.schema + '.' : '' }}{{ info.table!.tableName }}</code>
                                             </dd>
                                             <dt>{{ 'HelpColumn' | localize }}</dt>
-                                            <dd><code>{{ col.columnName }}</code></dd>
+                                            <dd><code>{{ info.column!.columnName }}</code></dd>
                                             <dt>{{ 'HelpDataType' | localize }}</dt>
                                             <dd>
-                                                <code>{{ col.storeType }}</code>
-                                                <span class="help-tech-muted">{{ col.clrType }}</span>
+                                                <code>{{ info.column!.storeType }}</code>
+                                                <span class="help-tech-muted">{{ info.column!.clrType }}</span>
                                             </dd>
                                             <dt>{{ 'HelpNullable' | localize }}</dt>
-                                            <dd>{{ (col.isNullable ? 'Yes' : 'No') | localize }}</dd>
-                                            @if (col.maxLength) {
+                                            <dd>{{ (info.column!.isNullable ? 'Yes' : 'No') | localize }}</dd>
+                                            @if (info.column!.maxLength) {
                                                 <dt>{{ 'HelpMaxLength' | localize }}</dt>
-                                                <dd>{{ col.maxLength }}</dd>
+                                                <dd>{{ info.column!.maxLength }}</dd>
                                             }
-                                            @if (col.isPrimaryKey) {
+                                            @if (info.column!.isPrimaryKey) {
                                                 <dt>{{ 'HelpPrimaryKey' | localize }}</dt>
                                                 <dd>{{ 'Yes' | localize }}</dd>
                                             }
-                                            @if (col.foreignKeyTable) {
+                                            @if (info.column!.foreignKeyTable) {
                                                 <dt>{{ 'HelpReferences' | localize }}</dt>
-                                                <dd><code>{{ col.foreignKeyTable }}.{{ col.foreignKeyColumn }}</code></dd>
+                                                <dd><code>{{ info.column!.foreignKeyTable }}.{{ info.column!.foreignKeyColumn }}</code></dd>
                                             }
                                         </dl>
-                                    } @else if (help.schemaFailed()) {
+                                    } @else if (info.state === 'notStored') {
+                                        <div class="help-tech-muted">{{ 'HelpNotStored' | localize }}</div>
+                                    } @else if (info.state === 'failed') {
                                         <div class="help-tech-muted">
-                                            {{ 'HelpEntityNotDescribable' | localize: help.content()!.entity }}
+                                            {{ 'HelpEntityNotDescribable' | localize: info.entity }}
                                         </div>
                                     } @else {
                                         <div class="help-tech-muted">…</div>

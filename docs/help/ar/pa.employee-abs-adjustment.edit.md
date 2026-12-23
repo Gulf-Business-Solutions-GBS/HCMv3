@@ -29,7 +29,7 @@ permissions: [Pages.PersonnelAdministration.EmployeeAbsAdjustments.Create]
 **القواعد.** إلزامي. تاريخ.
 
 ## AbsenceTypeId {#EmployeeAbsAdjustment.AbsenceTypeId}
-<!-- alias: loc:AbsenceTypeId, dom:EmployeeAbsAdjustment_AbsenceTypeId -->
+<!-- alias: loc:AbsenceType, dom:EmployeeAbsAdjustment_AbsenceTypeId -->
 
 **ما هو.** نوع الإجازة المعدَّل.
 
@@ -52,17 +52,6 @@ permissions: [Pages.PersonnelAdministration.EmployeeAbsAdjustments.Create]
 
 **القواعد.** إلزامي. إحدى القيم: الصرف النقدي، تعديل، كسري، بلا أثر على الحصة.
 
-## AdjustmentPaymentType {#EmployeeAbsAdjustment.AdjustmentPaymentType}
-<!-- alias: loc:AdjustmentPaymentType, dom:EmployeeAbsAdjustment_AdjustmentPaymentType -->
-
-**ما هو.** متى يُصرف النقد.
-
-**مثال.** مع الرواتب
-
-**لماذا يهم.** تلتقط مسيرات الرواتب خارج الدورة تعديلات الدفع المقدم.
-
-**القواعد.** إلزامي. إحدى القيم: الدفع مع الرواتب، الدفع مقدماً.
-
 ## QuotaAdjusted {#EmployeeAbsAdjustment.QuotaAdjusted}
 <!-- alias: loc:QuotaAdjusted, dom:EmployeeAbsAdjustment_QuotaAdjusted -->
 
@@ -73,3 +62,14 @@ permissions: [Pages.PersonnelAdministration.EmployeeAbsAdjustments.Create]
 **لماذا يهم.** في الصرف النقدي، هي الأيام التي تصرفها الرواتب.
 
 **القواعد.** اختياري. رقم.
+
+## AdjustmentPaymentType {#EmployeeAbsAdjustment.AdjustmentPaymentType}
+<!-- alias: loc:AdjustmentPaymentType, dom:EmployeeAbsAdjustment_AdjustmentPaymentType -->
+
+**ما هو.** متى يُصرف النقد.
+
+**مثال.** مع الرواتب
+
+**لماذا يهم.** تلتقط مسيرات الرواتب خارج الدورة تعديلات الدفع المقدم.
+
+**القواعد.** إلزامي. إحدى القيم: الدفع مع الرواتب، الدفع مقدماً.

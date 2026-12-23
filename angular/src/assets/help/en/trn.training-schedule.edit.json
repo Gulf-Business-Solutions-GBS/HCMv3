@@ -16,7 +16,14 @@
     "loc:StartDate": "TrainingSchedule.StartDate",
     "dom:TrainingSchedule_StartDate": "TrainingSchedule.StartDate",
     "loc:EndDate": "TrainingSchedule.EndDate",
-    "dom:TrainingSchedule_EndDate": "TrainingSchedule.EndDate"
+    "dom:TrainingSchedule_EndDate": "TrainingSchedule.EndDate",
+    "loc:Unit": "TrainingSchedule.Unit",
+    "dom:TrainingSchedule_Unit": "TrainingSchedule.Unit",
+    "loc:Number": "TrainingSchedule.Number",
+    "dom:TrainingSchedule_Number": "TrainingSchedule.Number",
+    "loc:Employee": "TrainingAttendance.EmployeeId",
+    "loc:DayDate": "TrainingAttendance.DayDate",
+    "loc:Attendance": "TrainingAttendance.Attendance"
   },
   "fields": [
     {
@@ -27,7 +34,7 @@
         "loc:Code",
         "dom:TrainingSchedule_Code"
       ],
-      "rules": "Required. Left blank, the next number is assigned when the record is saved. Must be unique in this list.",
+      "rules": "Optional. Left blank, the next number is assigned when the record is saved. Must be unique in this list.",
       "when": null,
       "html": "<p><strong>What it is.</strong> A short code that identifies this item in its list.</p><p><strong>Example.</strong> <code>001</code></p>",
       "adminHtml": "",
@@ -100,6 +107,85 @@
       "rules": "Required. Date value. Cannot be before the start date.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The last day this record applies.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TrainingSchedule.Unit",
+      "label": "Unit",
+      "section": "TrainingSchedules",
+      "aliases": [
+        "loc:Unit",
+        "dom:TrainingSchedule_Unit"
+      ],
+      "rules": "Required. One of: Year, Month, Day, Hours, Minute.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The unit the training length is given in: years, months, days, hours or minutes. Read together with Number.</p><p><strong>Example.</strong> Hours</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TrainingSchedule.Number",
+      "label": "Number",
+      "section": "TrainingSchedules",
+      "aliases": [
+        "loc:Number",
+        "dom:TrainingSchedule_Number"
+      ],
+      "rules": "Optional. Number.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> How long the training lasts, in the chosen unit.</p><p><strong>Example.</strong> 16</p><p><strong>Why it matters.</strong> For information only: it does not set the end date.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TrainingAttendance.EmployeeId",
+      "label": "Employee",
+      "section": "TrainingAttendances",
+      "aliases": [
+        "loc:Employee"
+      ],
+      "rules": "Required. Chosen from the employee list.",
+      "column": {
+        "entity": "HCMv3.TrainingManagement.TrainingAttendance",
+        "property": "EmployeeId"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TrainingAttendance.DayDate",
+      "label": "DayDate",
+      "section": "TrainingAttendances",
+      "aliases": [
+        "loc:DayDate"
+      ],
+      "rules": "Required. Date value.",
+      "column": {
+        "entity": "HCMv3.TrainingManagement.TrainingAttendance",
+        "property": "DayDate"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The day.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TrainingAttendance.Attendance",
+      "label": "Attendance",
+      "section": "TrainingAttendances",
+      "aliases": [
+        "loc:Attendance"
+      ],
+      "rules": "Required. One of: Present, Absent.",
+      "column": {
+        "entity": "HCMv3.TrainingManagement.TrainingAttendance",
+        "property": "Attendance"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Present or absent.</p><p><strong>Example.</strong> Present</p>",
       "adminHtml": "",
       "stub": false
     }

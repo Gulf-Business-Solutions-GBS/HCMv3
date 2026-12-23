@@ -115,6 +115,8 @@
     "dom:Employee_JoiningDate": "Employee.JoiningDate",
     "loc:ProbationDays": "Employee.ProbationDays",
     "dom:Employee_ProbationDays": "Employee.ProbationDays",
+    "loc:ProbationEndDate": "Employee.ProbationEndDate",
+    "dom:Employee_ProbationEndDate": "Employee.ProbationEndDate",
     "loc:RecruitmentType": "Employee.RecruitmentTypeId",
     "dom:Employee_RecruitmentTypeId": "Employee.RecruitmentTypeId",
     "loc:PreviousEmpCode": "Employee.PreviousEmpCode",
@@ -369,7 +371,7 @@
         "loc:CivilID",
         "dom:Employee_CivilID"
       ],
-      "rules": "اختياري. رقم صحيح.",
+      "rules": "إلزامي. رقم صحيح.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> رقم البطاقة المدنية الكويتية المكوّن من 12 رقماً، ويجب أن يطابق البطاقة تماماً.</p><p><strong>مثال.</strong> <code>288031400123</code></p><p><strong>لماذا يهم.</strong> يُطبع على النماذج الحكومية. ولا يجوز أن يشترك موظفان مفعّلان في رقم بطاقة مدنية واحد: يرفض النموذج رقماً مسجلاً لموظف مفعّل آخر.</p>",
       "adminHtml": "",
@@ -890,6 +892,20 @@
       "rules": "اختياري. رقم صحيح.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> مدة فترة الاختبار، محسوبة بالأيام التقويمية من تاريخ الالتحاق.</p><p><strong>مثال.</strong> <code>90</code></p><p><strong>لماذا يهم.</strong> تحدد تاريخ انتهاء فترة الاختبار، وهو تاريخ الالتحاق مضافاً إليه هذه الأيام. ولا يجوز أن تكون قيمتها سالبة.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Employee.ProbationEndDate",
+      "label": "ProbationEndDate",
+      "section": "Employment",
+      "aliases": [
+        "loc:ProbationEndDate",
+        "dom:Employee_ProbationEndDate"
+      ],
+      "rules": "اختياري. تاريخ.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> تاريخ انتهاء فترة الاختبار.</p><p><strong>مثال.</strong> <code>30 نوفمبر 2024</code></p><p><strong>لماذا يهم.</strong> يُحتسب بإضافة أيام الاختبار إلى تاريخ الالتحاق في كل مرة يُحفظ فيها السجل. ولتغييره، غيّر أحد هذين الحقلين.</p>",
       "adminHtml": "",
       "stub": false
     },

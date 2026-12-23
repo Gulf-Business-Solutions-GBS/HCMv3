@@ -16,7 +16,7 @@ permissions: [Pages.PayrollManagement.PayrollCalendars.Create]
 ويُرفض تشغيل الرواتب إذا لم يوجد في التقويم سطر لشهر وسنة تاريخ الدفع. ويستخدم تقرير مكافأة نهاية الخدمة تاريخ نهاية السطر فترةً للتقرير.
 
 ## PayrollAreaId {#PayrollCalendar.PayrollAreaId}
-<!-- alias: loc:PayrollAreaId, dom:PayrollCalendar_PayrollAreaId -->
+<!-- alias: loc:PayrollArea, dom:PayrollCalendar_PayrollAreaId -->
 
 **ما هو.** منطقة الرواتب التي يتبعها هذا الشهر من التقويم.
 

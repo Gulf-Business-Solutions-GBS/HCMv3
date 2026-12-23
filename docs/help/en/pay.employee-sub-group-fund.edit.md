@@ -47,7 +47,7 @@ The deduction is made only for employees enrolled in a fund, and not while they 
 **Rules.** Required. One of: Percentage, PercentageWithinLimit, Fix Amount.
 
 ## Percentage {#EmployeeSubGroupFund.Percentage}
-<!-- alias: loc:Percentage, dom:EmployeeSubGroupFund_Percentage -->
+<!-- alias: loc:PercentageWithSign, dom:EmployeeSubGroupFund_Percentage -->
 
 **What it is.** The percentage of pay deducted, for the two percentage types.
 

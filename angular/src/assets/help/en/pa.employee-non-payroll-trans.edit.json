@@ -5,52 +5,54 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeNonPayrollTrans",
   "overviewHtml": "<p>A payment made to the employee outside payroll — for example a bonus paid by cheque.</p><p>Payroll does not pay it. The average bonus calculation does count non-payroll amounts of the bonus wagetype within the period it averages, and the bonus and non-payroll reports show them.</p>",
   "aliasIndex": {
-    "loc:WageTypeId": "EmployeeNonPayrollTrans.WageTypeId",
+    "loc:Employee": "EmployeeNonPayrollTrans.EmployeeId",
+    "dom:EmployeeNonPayrollTran_EmployeeId": "EmployeeNonPayrollTrans.EmployeeId",
+    "dom:EmployeeNonPayrollTran_EmployeeName": "EmployeeNonPayrollTrans.EmployeeId",
+    "loc:WageType": "EmployeeNonPayrollTrans.WageTypeId",
     "dom:EmployeeNonPayrollTran_WageTypeId": "EmployeeNonPayrollTrans.WageTypeId",
-    "loc:PaymentDate": "EmployeeNonPayrollTrans.PaymentDate",
-    "dom:EmployeeNonPayrollTran_PaymentDate": "EmployeeNonPayrollTrans.PaymentDate",
     "loc:Amount": "EmployeeNonPayrollTrans.Amount",
     "dom:EmployeeNonPayrollTran_Amount": "EmployeeNonPayrollTrans.Amount",
-    "loc:CurrencyId": "EmployeeNonPayrollTrans.CurrencyId",
+    "loc:Currency": "EmployeeNonPayrollTrans.CurrencyId",
     "dom:EmployeeNonPayrollTran_CurrencyId": "EmployeeNonPayrollTrans.CurrencyId",
+    "loc:PaymentDate": "EmployeeNonPayrollTrans.PaymentDate",
+    "dom:EmployeeNonPayrollTran_PaymentDate": "EmployeeNonPayrollTrans.PaymentDate",
+    "loc:IsLocked": "EmployeeNonPayrollTrans.IsLocked",
+    "dom:EmployeeNonPayrollTran_IsLocked": "EmployeeNonPayrollTrans.IsLocked",
     "loc:PayableBy": "EmployeeNonPayrollTrans.PayableBy",
     "dom:EmployeeNonPayrollTran_PayableBy": "EmployeeNonPayrollTrans.PayableBy",
     "loc:PaymentMethod": "EmployeeNonPayrollTrans.PaymentMethod",
     "dom:EmployeeNonPayrollTran_PaymentMethod": "EmployeeNonPayrollTrans.PaymentMethod",
-    "loc:IsLocked": "EmployeeNonPayrollTrans.IsLocked",
-    "dom:EmployeeNonPayrollTran_IsLocked": "EmployeeNonPayrollTrans.IsLocked",
-    "loc:NotificationSent": "EmployeeNonPayrollTrans.NotificationSent",
-    "dom:EmployeeNonPayrollTran_NotificationSent": "EmployeeNonPayrollTrans.NotificationSent",
     "loc:Comments": "EmployeeNonPayrollTrans.Comments",
     "dom:EmployeeNonPayrollTran_Comments": "EmployeeNonPayrollTrans.Comments"
   },
   "fields": [
     {
-      "id": "EmployeeNonPayrollTrans.WageTypeId",
-      "label": "WageTypeId",
+      "id": "EmployeeNonPayrollTrans.EmployeeId",
+      "label": "Employee",
       "section": "EmployeeNonPayrollTrans",
       "aliases": [
-        "loc:WageTypeId",
+        "loc:Employee",
+        "dom:EmployeeNonPayrollTran_EmployeeId",
+        "dom:EmployeeNonPayrollTran_EmployeeName"
+      ],
+      "rules": "Required. Chosen from the employee list.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee this record belongs to. Opened from an employee's own file, the employee is already filled in and cannot be changed.</p><p><strong>Example.</strong> E-1042 - Ahmad Al-Salem</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeNonPayrollTrans.WageTypeId",
+      "label": "WageType",
+      "section": "EmployeeNonPayrollTrans",
+      "aliases": [
+        "loc:WageType",
         "dom:EmployeeNonPayrollTran_WageTypeId"
       ],
       "rules": "Required. Chosen from Wage Type master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The pay element the payment is recorded against.</p><p><strong>Example.</strong> Annual Bonus</p>",
       "adminHtml": "<p>Maintained under Payroll Management → Wagetypes.</p>",
-      "stub": false
-    },
-    {
-      "id": "EmployeeNonPayrollTrans.PaymentDate",
-      "label": "PaymentDate",
-      "section": "EmployeeNonPayrollTrans",
-      "aliases": [
-        "loc:PaymentDate",
-        "dom:EmployeeNonPayrollTran_PaymentDate"
-      ],
-      "rules": "Required. Date value.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The date the payment was made.</p><p><strong>Example.</strong> 15 Mar 2026</p>",
-      "adminHtml": "",
       "stub": false
     },
     {
@@ -69,15 +71,43 @@
     },
     {
       "id": "EmployeeNonPayrollTrans.CurrencyId",
-      "label": "CurrencyId",
+      "label": "Currency",
       "section": "EmployeeNonPayrollTrans",
       "aliases": [
-        "loc:CurrencyId",
+        "loc:Currency",
         "dom:EmployeeNonPayrollTran_CurrencyId"
       ],
-      "rules": "Optional. Chosen from Currency master data.",
+      "rules": "Required. Chosen from Currency master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The currency of the payment.</p><p><strong>Example.</strong> KWD</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeNonPayrollTrans.PaymentDate",
+      "label": "PaymentDate",
+      "section": "EmployeeNonPayrollTrans",
+      "aliases": [
+        "loc:PaymentDate",
+        "dom:EmployeeNonPayrollTran_PaymentDate"
+      ],
+      "rules": "Required. Date value.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The date the payment was made.</p><p><strong>Example.</strong> 15 Mar 2026</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeNonPayrollTrans.IsLocked",
+      "label": "IsLocked",
+      "section": "EmployeeNonPayrollTrans",
+      "aliases": [
+        "loc:IsLocked",
+        "dom:EmployeeNonPayrollTran_IsLocked"
+      ],
+      "rules": "Yes or no.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Marks the record as locked.</p><p><strong>Why it matters.</strong> Shown on the non-payroll report; it does not stop the record being edited.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -106,34 +136,6 @@
       "rules": "Optional. Maximum 256 characters.",
       "when": null,
       "html": "<p><strong>What it is.</strong> How it was paid, as free text.</p><p><strong>Example.</strong> Cheque</p><p><strong>Why it matters.</strong> Shown on the non-payroll report.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeNonPayrollTrans.IsLocked",
-      "label": "IsLocked",
-      "section": "EmployeeNonPayrollTrans",
-      "aliases": [
-        "loc:IsLocked",
-        "dom:EmployeeNonPayrollTran_IsLocked"
-      ],
-      "rules": "Yes or no.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> Marks the record as locked.</p><p><strong>Why it matters.</strong> Shown on the non-payroll report; it does not stop the record being edited.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeNonPayrollTrans.NotificationSent",
-      "label": "NotificationSent",
-      "section": "EmployeeNonPayrollTrans",
-      "aliases": [
-        "loc:NotificationSent",
-        "dom:EmployeeNonPayrollTran_NotificationSent"
-      ],
-      "rules": "Yes or no.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> Marks that the employee has been notified.</p><p><strong>Why it matters.</strong> Recorded only; nothing sends or reads it at present.</p>",
       "adminHtml": "",
       "stub": false
     },

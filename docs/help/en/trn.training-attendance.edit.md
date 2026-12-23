@@ -21,7 +21,7 @@ Whether an employee attended a training run on one day. The day must fall within
 **Rules.** Required. Chosen from Training Schedule master data.
 
 ## EmployeeId {#TrainingAttendance.EmployeeId}
-<!-- alias: loc:EmployeeId, dom:TrainingAttendance_EmployeeId -->
+<!-- alias: loc:EmployeeId, dom:TrainingAttendance_EmployeeId, loc:Employee -->
 
 **What it is.** The employee.
 

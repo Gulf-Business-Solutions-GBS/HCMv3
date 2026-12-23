@@ -5,10 +5,8 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeDependant",
   "overviewHtml": "<p>فرد من الأسرة يعوله الموظف — زوج أو ابن أو والد — والمزايا التي يُحتسب ضمنها. ولا يجوز أن تتداخل فترات المعالين من نوع التذكرة نفسه للموظف نفسه.</p><p>يدخل المعالون في استحقاق تعويض المصاريف الصحية، وتذاكر طيران المعالين، وبدل الأبناء في التأمينات الاجتماعية.</p>",
   "aliasIndex": {
-    "loc:StartDate": "EmployeeDependant.StartDate",
-    "dom:EmployeeDependant_StartDate": "EmployeeDependant.StartDate",
-    "loc:EndDate": "EmployeeDependant.EndDate",
-    "dom:EmployeeDependant_EndDate": "EmployeeDependant.EndDate",
+    "loc:Employee": "EmployeeDependant.EmployeeId",
+    "dom:EmployeeDependant_EmployeeId": "EmployeeDependant.EmployeeId",
     "loc:NameEn": "EmployeeDependant.NameEn",
     "dom:EmployeeDependant_NameEn": "EmployeeDependant.NameEn",
     "loc:NameAr": "EmployeeDependant.NameAr",
@@ -19,6 +17,10 @@
     "dom:EmployeeDependant_BirthDate": "EmployeeDependant.BirthDate",
     "loc:TicketTypeId": "EmployeeDependant.TicketTypeId",
     "dom:EmployeeDependant_TicketTypeId": "EmployeeDependant.TicketTypeId",
+    "loc:StartDate": "EmployeeDependant.StartDate",
+    "dom:EmployeeDependant_StartDate": "EmployeeDependant.StartDate",
+    "loc:EndDate": "EmployeeDependant.EndDate",
+    "dom:EmployeeDependant_EndDate": "EmployeeDependant.EndDate",
     "loc:SpecialNeed": "EmployeeDependant.SpecialNeed",
     "dom:EmployeeDependant_SpecialNeed": "EmployeeDependant.SpecialNeed",
     "loc:IncludeInSocialSecurity": "EmployeeDependant.IncludeInSocialSecurity",
@@ -28,30 +30,16 @@
   },
   "fields": [
     {
-      "id": "EmployeeDependant.StartDate",
-      "label": "StartDate",
+      "id": "EmployeeDependant.EmployeeId",
+      "label": "Employee",
       "section": "EmployeeDependants",
       "aliases": [
-        "loc:StartDate",
-        "dom:EmployeeDependant_StartDate"
+        "loc:Employee",
+        "dom:EmployeeDependant_EmployeeId"
       ],
-      "rules": "إلزامي. تاريخ. لا يجوز أن تتداخل فترته مع سجل آخر للموظف نفسه ونوع التذكرة نفسه.",
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
       "when": null,
-      "html": "<p><strong>ما هو.</strong> أول يوم يسري فيه هذا السجل.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeDependant.EndDate",
-      "label": "EndDate",
-      "section": "EmployeeDependants",
-      "aliases": [
-        "loc:EndDate",
-        "dom:EmployeeDependant_EndDate"
-      ],
-      "rules": "إلزامي. تاريخ. لا يجوز أن يسبق تاريخ البداية.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> آخر يوم يسري فيه هذا السجل.</p>",
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يعود إليه هذا السجل. عند فتح النموذج من ملف الموظف نفسه يكون الموظف محدداً مسبقاً ولا يمكن تغييره.</p><p><strong>مثال.</strong> E-1042 - أحمد السالم</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -122,6 +110,34 @@
       "rules": "إلزامي. يُختار من قائمة أنواع التذاكر.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> نوع التذكرة الذي تستخدمه تذاكر طيران المعال.</p><p><strong>مثال.</strong> المعال 1</p><p><strong>لماذا يهم.</strong> يحتسب محرك الوقت تراكم تذاكر المعال الساري في كل يوم.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeDependant.StartDate",
+      "label": "StartDate",
+      "section": "EmployeeDependants",
+      "aliases": [
+        "loc:StartDate",
+        "dom:EmployeeDependant_StartDate"
+      ],
+      "rules": "إلزامي. تاريخ.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> أول يوم يسري فيه هذا السجل.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeDependant.EndDate",
+      "label": "EndDate",
+      "section": "EmployeeDependants",
+      "aliases": [
+        "loc:EndDate",
+        "dom:EmployeeDependant_EndDate"
+      ],
+      "rules": "إلزامي. تاريخ.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> آخر يوم يسري فيه هذا السجل.</p>",
       "adminHtml": "",
       "stub": false
     },

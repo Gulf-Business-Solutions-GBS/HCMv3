@@ -23,6 +23,8 @@
     "dom:Announcement_ExpiryDate": "News.ExpiryDate",
     "loc:SendNotification": "News.SendNotification",
     "dom:Announcement_SendNotification": "News.SendNotification",
+    "loc:EmailSetup": "News.EmailSetup",
+    "dom:Announcement_EmailSetup": "News.EmailSetup",
     "loc:CommentEn": "News.Comments",
     "dom:Announcement_Comments": "News.Comments",
     "loc:CommentAr": "News.CommentAr",
@@ -154,6 +156,21 @@
       "rules": "نعم أو لا.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> هل يُبلَّغ المستلمون داخل التطبيق.</p><p><strong>لماذا يهم.</strong> يُرسل مرة واحدة، ويُبلَّغ مفوَّض الموظف أيضاً.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "News.EmailSetup",
+      "label": "EmailSetup",
+      "section": "Announcements",
+      "aliases": [
+        "loc:EmailSetup",
+        "dom:Announcement_EmailSetup"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> عنوان المرسل وخادم البريد اللذان تُرسل منهما رسائل الإعلانات، ويؤخذان من إعدادات البريد الإلكتروني للشركة. للاطلاع فقط ولا يوجد ما يُختار هنا.</p><p><strong>لماذا يهم.</strong> إذا ظهر أنه غير معدّ، فأكمل إعدادات البريد الإلكتروني أولاً.</p>",
       "adminHtml": "",
       "stub": false
     },

@@ -12,7 +12,10 @@
     "loc:StartDate": "EmployeeProject.StartDate",
     "dom:EmployeeProject_StartDate": "EmployeeProject.StartDate",
     "loc:EndDate": "EmployeeProject.EndDate",
-    "dom:EmployeeProject_EndDate": "EmployeeProject.EndDate"
+    "dom:EmployeeProject_EndDate": "EmployeeProject.EndDate",
+    "loc:Project": "EmployeeProjectDetail.ProjectId",
+    "loc:CalendarDays": "EmployeeProjectDetail.CalendarDays",
+    "loc:WorkDays": "EmployeeProjectDetail.WorkDays"
   },
   "fields": [
     {
@@ -68,6 +71,85 @@
       "rules": "Required. Date value.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The last day this record applies.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeProjectDetail.ProjectId",
+      "label": "Project",
+      "section": "EmployeeProjectDetails",
+      "aliases": [
+        "loc:Project"
+      ],
+      "rules": "Required. Chosen from Project master data.",
+      "column": {
+        "entity": "HCMv3.ProjectManagement.EmployeeProjectDetail",
+        "property": "ProjectId"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The project.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeProjectDetail.StartDate",
+      "label": "StartDate",
+      "section": "EmployeeProjectDetails",
+      "aliases": [
+        "loc:StartDate"
+      ],
+      "rules": "Required. Date value. Its dates cannot overlap another record for the same employee project and project.",
+      "column": {
+        "entity": "HCMv3.ProjectManagement.EmployeeProjectDetail",
+        "property": "StartDate"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The first day this record applies.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeProjectDetail.EndDate",
+      "label": "EndDate",
+      "section": "EmployeeProjectDetails",
+      "aliases": [
+        "loc:EndDate"
+      ],
+      "rules": "Required. Date value.",
+      "column": {
+        "entity": "HCMv3.ProjectManagement.EmployeeProjectDetail",
+        "property": "EndDate"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The last day this record applies.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeProjectDetail.CalendarDays",
+      "label": "CalendarDays",
+      "section": "EmployeeProjectDetails",
+      "aliases": [
+        "loc:CalendarDays"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Every day from the start date to the end date, both included.</p><p><strong>Example.</strong> 31</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeProjectDetail.WorkDays",
+      "label": "WorkDays",
+      "section": "EmployeeProjectDetails",
+      "aliases": [
+        "loc:WorkDays"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The days counted from the employee's time register in this period: worked days, public holidays and rest days.</p><p><strong>Example.</strong> 26</p><p><strong>Why it matters.</strong> Days with no time register count as zero, so run the time engine first.</p>",
       "adminHtml": "",
       "stub": false
     }

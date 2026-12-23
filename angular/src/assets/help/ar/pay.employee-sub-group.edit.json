@@ -9,24 +9,24 @@
     "dom:EmployeeSubGroup_EmployeeGroupId": "EmployeeSubGroup.EmployeeGroupId",
     "loc:Code": "EmployeeSubGroup.Code",
     "dom:EmployeeSubGroup_Code": "EmployeeSubGroup.Code",
-    "loc:TicketClass": "EmployeeSubGroup.TicketClassId",
-    "dom:EmployeeSubGroup_TicketClassId": "EmployeeSubGroup.TicketClassId",
-    "loc:NameEn": "EmployeeSubGroup.NameEn",
-    "dom:EmployeeSubGroup_NameEn": "EmployeeSubGroup.NameEn",
-    "loc:NameAr": "EmployeeSubGroup.NameAr",
-    "dom:EmployeeSubGroup_NameAr": "EmployeeSubGroup.NameAr",
     "loc:PayOvertime": "EmployeeSubGroup.PayOvertime",
     "dom:EmployeeSubGroup_PayOvertime": "EmployeeSubGroup.PayOvertime",
     "loc:AirTicketPayType": "EmployeeSubGroup.AirTicketPayType",
     "dom:EmployeeSubGroup_AirTicketPayType": "EmployeeSubGroup.AirTicketPayType",
-    "loc:AutoPayAirTicket": "EmployeeSubGroup.AutoPayAirTicket",
-    "dom:EmployeeSubGroup_AutoPayAirTicket": "EmployeeSubGroup.AutoPayAirTicket",
+    "loc:HealthInsurancePeriod": "EmployeeSubGroup.HealthInsurancePeriod",
+    "dom:EmployeeSubGroup_HealthInsurancePeriod": "EmployeeSubGroup.HealthInsurancePeriod",
+    "loc:NameEn": "EmployeeSubGroup.NameEn",
+    "dom:EmployeeSubGroup_NameEn": "EmployeeSubGroup.NameEn",
     "loc:MaxDependantAirTicketCount": "EmployeeSubGroup.MaxDependantAirTicketCount",
     "dom:EmployeeSubGroup_MaxDependantAirTicketCount": "EmployeeSubGroup.MaxDependantAirTicketCount",
     "loc:MaxHealthReimburseAmount": "EmployeeSubGroup.MaxHealthReimburseAmount",
     "dom:EmployeeSubGroup_MaxHealthReimburseAmount": "EmployeeSubGroup.MaxHealthReimburseAmount",
-    "loc:HealthInsurancePeriod": "EmployeeSubGroup.HealthInsurancePeriod",
-    "dom:EmployeeSubGroup_HealthInsurancePeriod": "EmployeeSubGroup.HealthInsurancePeriod",
+    "loc:NameAr": "EmployeeSubGroup.NameAr",
+    "dom:EmployeeSubGroup_NameAr": "EmployeeSubGroup.NameAr",
+    "loc:AutoPayAirTicket": "EmployeeSubGroup.AutoPayAirTicket",
+    "dom:EmployeeSubGroup_AutoPayAirTicket": "EmployeeSubGroup.AutoPayAirTicket",
+    "loc:TicketClass": "EmployeeSubGroup.TicketClassId",
+    "dom:EmployeeSubGroup_TicketClassId": "EmployeeSubGroup.TicketClassId",
     "loc:MaxDependantHealthReimburseCount": "EmployeeSubGroup.MaxDependantHealthReimburseCount",
     "dom:EmployeeSubGroup_MaxDependantHealthReimburseCount": "EmployeeSubGroup.MaxDependantHealthReimburseCount"
   },
@@ -60,48 +60,6 @@
       "stub": false
     },
     {
-      "id": "EmployeeSubGroup.TicketClassId",
-      "label": "TicketClass",
-      "section": "EmployeeSubGroups",
-      "aliases": [
-        "loc:TicketClass",
-        "dom:EmployeeSubGroup_TicketClassId"
-      ],
-      "rules": "اختياري. يُختار من قائمة.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> درجة السفر الجوي التي تستحقها الدرجة.</p><p><strong>مثال.</strong> الدرجة السياحية</p><p><strong>لماذا يهم.</strong> إذا كان نوع دفع تذكرة الطيران <em>FareAmount</em>، تُسعَّر التذكرة من أجرة هذه الدرجة على مسار تذكرة الموظف. وإذا تُركت فارغة كانت قيمة التذكرة المسعَّرة بالأجرة صفراً.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeSubGroup.NameEn",
-      "label": "NameEn",
-      "section": "EmployeeSubGroups",
-      "aliases": [
-        "loc:NameEn",
-        "dom:EmployeeSubGroup_NameEn"
-      ],
-      "rules": "إلزامي. يجب ألا يتكرر في هذه القائمة.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> اسم البند بالإنجليزية.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeSubGroup.NameAr",
-      "label": "NameAr",
-      "section": "EmployeeSubGroups",
-      "aliases": [
-        "loc:NameAr",
-        "dom:EmployeeSubGroup_NameAr"
-      ],
-      "rules": "إلزامي. يجب ألا يتكرر في هذه القائمة.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> اسم البند بالعربية.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "EmployeeSubGroup.PayOvertime",
       "label": "PayOvertime",
       "section": "EmployeeSubGroups",
@@ -123,24 +81,38 @@
         "loc:AirTicketPayType",
         "dom:EmployeeSubGroup_AirTicketPayType"
       ],
-      "rules": "إلزامي. إحدى القيم: FareAmount، مبلغ ثابت، المبلغ الفعلي، ActualAmountWithinMaxlimit.",
+      "rules": "إلزامي. إحدى القيم: قيمة الأجرة، مبلغ ثابت، المبلغ الفعلي، المبلغ الفعلي ضمن الحد الأقصى.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> طريقة احتساب قيمة تذكرة الطيران الواحدة لهذه الدرجة.</p><p><strong>مثال.</strong> مبلغ ثابت</p><p><strong>لماذا يهم.</strong> <em>FareAmount</em> يسعّر التذكرة من جدول الأجور بحسب درجة التذكرة ومسار الموظف. و<em>مبلغ ثابت</em> يستخدم المبلغ الثابت في قاعدة التذاكر للمجموعة الفرعية. و<em>المبلغ الفعلي</em> يقسم ما دُفع فعلاً على عدد التذاكر، ويعود إلى الحد الأقصى في القاعدة إذا لم يُدفع شيء. و<em>ActualAmountWithinMaxlimit</em> يجري القسمة نفسها دون أن يتجاوز الحد الأقصى في القاعدة. وبهذه الطريقة يُسعَّر نوع أجر متوسط التذكرة.</p>",
       "adminHtml": "",
       "stub": false
     },
     {
-      "id": "EmployeeSubGroup.AutoPayAirTicket",
-      "label": "AutoPayAirTicket",
+      "id": "EmployeeSubGroup.HealthInsurancePeriod",
+      "label": "HealthInsurancePeriod",
       "section": "EmployeeSubGroups",
       "aliases": [
-        "loc:AutoPayAirTicket",
-        "dom:EmployeeSubGroup_AutoPayAirTicket"
+        "loc:HealthInsurancePeriod",
+        "dom:EmployeeSubGroup_HealthInsurancePeriod"
       ],
-      "rules": "نعم أو لا.",
+      "rules": "إلزامي. إحدى القيم: لا شيء، يناير، فبراير، مارس، أبريل، مايو، يونيو، يوليو، أغسطس، سبتمبر، أكتوبر، نوفمبر، ديسمبر.",
       "when": null,
-      "html": "<p><strong>ما هو.</strong> ما إذا كانت تذاكر الطيران تُصرف تلقائياً عند استحقاقها.</p><p><strong>لماذا يهم.</strong> إذا أُشِّر عليها يضيف محرك الوقت تذكرة للموظف لكل نوع تذكرة في أول يوم من فترة استحقاقها — تذكرة الموظف نفسه وتذاكر العائلين — دون أن يُدخلها أحد. ويُراعى استثناء المزايا للموظف أو للعائل، والاستثناء بمبلغ صفر يعني عدم الاستحقاق.</p>",
-      "adminHtml": "<p>نوع التذكرة الذي ليس له قاعدة تذاكر في الدرجة لا يُصرف تلقائياً إلا إذا كان للموظف استثناء له.</p>",
+      "html": "<p><strong>ما هو.</strong> الشهر الذي تبدأ فيه سنة التأمين الصحي.</p><p><strong>مثال.</strong> يناير</p><p><strong>لماذا يهم.</strong> يُعاد رصيد الاسترداد كل سنة من أول يوم في هذا الشهر. واختيار <em>لا شيء</em> يجعل سنة كل موظف تبدأ من تاريخ التحاقه بدلاً من ذلك.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeSubGroup.NameEn",
+      "label": "NameEn",
+      "section": "EmployeeSubGroups",
+      "aliases": [
+        "loc:NameEn",
+        "dom:EmployeeSubGroup_NameEn"
+      ],
+      "rules": "إلزامي. يجب ألا يتكرر في هذه القائمة.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> اسم البند بالإنجليزية.</p>",
+      "adminHtml": "",
       "stub": false
     },
     {
@@ -172,16 +144,44 @@
       "stub": false
     },
     {
-      "id": "EmployeeSubGroup.HealthInsurancePeriod",
-      "label": "HealthInsurancePeriod",
+      "id": "EmployeeSubGroup.NameAr",
+      "label": "NameAr",
       "section": "EmployeeSubGroups",
       "aliases": [
-        "loc:HealthInsurancePeriod",
-        "dom:EmployeeSubGroup_HealthInsurancePeriod"
+        "loc:NameAr",
+        "dom:EmployeeSubGroup_NameAr"
       ],
-      "rules": "إلزامي. إحدى القيم: لا شيء، يناير، فبراير، مارس، أبريل، مايو، يونيو، يوليو، أغسطس، سبتمبر، أكتوبر، نوفمبر، ديسمبر.",
+      "rules": "إلزامي. يجب ألا يتكرر في هذه القائمة.",
       "when": null,
-      "html": "<p><strong>ما هو.</strong> الشهر الذي تبدأ فيه سنة التأمين الصحي.</p><p><strong>مثال.</strong> يناير</p><p><strong>لماذا يهم.</strong> يُعاد رصيد الاسترداد كل سنة من أول يوم في هذا الشهر. واختيار <em>لا شيء</em> يجعل سنة كل موظف تبدأ من تاريخ التحاقه بدلاً من ذلك.</p>",
+      "html": "<p><strong>ما هو.</strong> اسم البند بالعربية.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeSubGroup.AutoPayAirTicket",
+      "label": "AutoPayAirTicket",
+      "section": "EmployeeSubGroups",
+      "aliases": [
+        "loc:AutoPayAirTicket",
+        "dom:EmployeeSubGroup_AutoPayAirTicket"
+      ],
+      "rules": "نعم أو لا.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> ما إذا كانت تذاكر الطيران تُصرف تلقائياً عند استحقاقها.</p><p><strong>لماذا يهم.</strong> إذا أُشِّر عليها يضيف محرك الوقت تذكرة للموظف لكل نوع تذكرة في أول يوم من فترة استحقاقها — تذكرة الموظف نفسه وتذاكر العائلين — دون أن يُدخلها أحد. ويُراعى استثناء المزايا للموظف أو للعائل، والاستثناء بمبلغ صفر يعني عدم الاستحقاق.</p>",
+      "adminHtml": "<p>نوع التذكرة الذي ليس له قاعدة تذاكر في الدرجة لا يُصرف تلقائياً إلا إذا كان للموظف استثناء له.</p>",
+      "stub": false
+    },
+    {
+      "id": "EmployeeSubGroup.TicketClassId",
+      "label": "TicketClass",
+      "section": "EmployeeSubGroups",
+      "aliases": [
+        "loc:TicketClass",
+        "dom:EmployeeSubGroup_TicketClassId"
+      ],
+      "rules": "اختياري. يُختار من قائمة.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> درجة السفر الجوي التي تستحقها الدرجة.</p><p><strong>مثال.</strong> الدرجة السياحية</p><p><strong>لماذا يهم.</strong> إذا كان نوع دفع تذكرة الطيران <em>FareAmount</em>، تُسعَّر التذكرة من أجرة هذه الدرجة على مسار تذكرة الموظف. وإذا تُركت فارغة كانت قيمة التذكرة المسعَّرة بالأجرة صفراً.</p>",
       "adminHtml": "",
       "stub": false
     },

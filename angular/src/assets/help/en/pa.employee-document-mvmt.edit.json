@@ -7,14 +7,15 @@
   "aliasIndex": {
     "loc:HandedOverOn": "EmployeeDocumentMvmt.ActualWithdrawDate",
     "dom:Mvmt_HandOverDate": "EmployeeDocumentMvmt.ActualWithdrawDate",
-    "loc:ActualReturnDate": "EmployeeDocumentMvmt.ActualReturnDate",
-    "dom:Mvmt_ActualReturnDate": "EmployeeDocumentMvmt.ActualReturnDate",
+    "loc:ActualReturnDate": "EmployeeDocumentMvmt.RecordReturnDate",
+    "dom:Mvmt_RecordReturnDate": "EmployeeDocumentMvmt.RecordReturnDate",
     "loc:ReturnRemarks": "EmployeeDocumentMvmt.ReturnRemarks",
     "dom:Mvmt_ReturnRemarks": "EmployeeDocumentMvmt.ReturnRemarks",
     "loc:WithdrawDate": "EmployeeDocumentMvmt.WithdrawDate",
     "dom:Mvmt_WithdrawDate": "EmployeeDocumentMvmt.WithdrawDate",
     "loc:ReturnDate": "EmployeeDocumentMvmt.ReturnDate",
     "dom:Mvmt_ReturnDate": "EmployeeDocumentMvmt.ReturnDate",
+    "dom:Mvmt_ActualReturnDate": "EmployeeDocumentMvmt.ActualReturnDate",
     "loc:Comments": "EmployeeDocumentMvmt.Comments",
     "dom:Mvmt_Comments": "EmployeeDocumentMvmt.Comments"
   },
@@ -34,16 +35,17 @@
       "stub": false
     },
     {
-      "id": "EmployeeDocumentMvmt.ActualReturnDate",
+      "id": "EmployeeDocumentMvmt.RecordReturnDate",
       "label": "ActualReturnDate",
       "section": "DocumentMovements",
       "aliases": [
         "loc:ActualReturnDate",
-        "dom:Mvmt_ActualReturnDate"
+        "dom:Mvmt_RecordReturnDate"
       ],
-      "rules": "Optional. Date value.",
+      "rules": null,
+      "column": null,
       "when": null,
-      "html": "<p><strong>What it is.</strong> The date the document actually came back.</p><p><strong>Example.</strong> 18 Jul 2026</p><p><strong>Why it matters.</strong> Leave it empty while the document is still out.</p>",
+      "html": "<p><strong>What it is.</strong> The day the document came back. It starts as today and cannot be in the future or before the document was handed over.</p><p><strong>Why it matters.</strong> Once it is saved, reminders about the overdue document stop. It cannot be saved while a return request is waiting for approval.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -86,6 +88,20 @@
       "rules": "Required. Date value.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The date the document is due back.</p><p><strong>Example.</strong> 20 Jul 2026</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeDocumentMvmt.ActualReturnDate",
+      "label": "ActualReturnDate",
+      "section": "DocumentMovements",
+      "aliases": [
+        "loc:ActualReturnDate",
+        "dom:Mvmt_ActualReturnDate"
+      ],
+      "rules": "Optional. Date value.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The date the document actually came back.</p><p><strong>Example.</strong> 18 Jul 2026</p><p><strong>Why it matters.</strong> Leave it empty while the document is still out.</p>",
       "adminHtml": "",
       "stub": false
     },

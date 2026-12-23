@@ -47,3 +47,10 @@ permissions: [Pages.PersonnelAdministration.EmployeeAbsQuotaForfeits.Create]
 **مثال.** 3
 
 **القواعد.** اختياري. رقم.
+
+## DontUpdateQuotaBalance {#EmployeeAbsQuotaForfeit.DontUpdateQuotaBalance}
+<!-- alias: loc:DontUpdateQuotaBalance, dom:EmployeeAbsQuotaForfeit_DontUpdateQuotaBalance -->
+
+**ما هو.** فعّله لتسجيل الإسقاط دون تغيير رصيد إجازات الموظف. وإذا تُرك فارغاً تُخصم الأيام من الرصيد، ولا تُقبل إذا تجاوزته.
+
+**لماذا يهم.** لا يُحفظ هذا الخيار، فيظهر فارغاً عند إعادة فتح السجل. وحذف السجل يعيد الأيام إلى الرصيد حتى لو كان الخيار مفعّلاً، فتُضاف أيام لم تُخصم أصلاً.

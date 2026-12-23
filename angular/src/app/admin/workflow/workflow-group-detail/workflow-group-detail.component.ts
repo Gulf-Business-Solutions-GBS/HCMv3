@@ -13,6 +13,7 @@ import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { CreateOrEditWorkflowGroupModalComponent } from '../workflow-groups/create-or-edit-workflow-group-modal.component';
 import { WorkflowGroupDetailsComponent } from './workflow-group-details/workflow-group-details.component';
 import { WorkflowGroupFieldAccessesComponent } from './workflow-group-field-accesses/workflow-group-field-accesses.component';
+import { HelpPageDirective } from '@app/shared/help/help-page.directive';
 
 /**
  * A workflow group as LHRMS shows it: the group's own fields on top, its detail lines beneath, and the
@@ -22,6 +23,7 @@ import { WorkflowGroupFieldAccessesComponent } from './workflow-group-field-acce
     templateUrl: './workflow-group-detail.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        HelpPageDirective,
         SubHeaderComponent,
         LocalizePipe,
         PermissionPipe,

@@ -5,22 +5,38 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeDocument",
   "overviewHtml": "<p>وثيقة رسمية محفوظة للموظف — جواز سفر أو بطاقة مدنية أو إقامة أو رخصة — مع رقمها وصلاحيتها.</p><p>تتبع حالة وجود الوثيقة حركاتِها: فما دام هناك سحب لم يُرجَع تظهر الوثيقة خارجة. ويمكن أيضاً إضافة الوثائق عبر الخدمة الذاتية، وسحب جوازات السفر منها.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeDocument.EmployeeId",
+    "dom:EmployeeDocument_EmployeeId": "EmployeeDocument.EmployeeId",
     "loc:DocumentType": "EmployeeDocument.DocumentTypeId",
     "dom:EmployeeDocument_DocumentTypeId": "EmployeeDocument.DocumentTypeId",
-    "loc:DocumentNum": "EmployeeDocument.DocumentNum",
-    "dom:EmployeeDocument_DocumentNum": "EmployeeDocument.DocumentNum",
     "loc:IssueDate": "EmployeeDocument.IssueDate",
     "dom:EmployeeDocument_IssueDate": "EmployeeDocument.IssueDate",
+    "loc:DocumentNum": "EmployeeDocument.DocumentNum",
+    "dom:EmployeeDocument_DocumentNum": "EmployeeDocument.DocumentNum",
     "loc:ExpiryDate": "EmployeeDocument.ExpiryDate",
     "dom:EmployeeDocument_ExpiryDate": "EmployeeDocument.ExpiryDate",
     "loc:DocumentPlace": "EmployeeDocument.DocPlaceId",
     "dom:EmployeeDocument_DocPlaceId": "EmployeeDocument.DocPlaceId",
-    "loc:Description": "EmployeeDocument.Description",
-    "dom:EmployeeDocument_Description": "EmployeeDocument.Description",
     "loc:Comments": "EmployeeDocument.Comments",
-    "dom:EmployeeDocument_Comments": "EmployeeDocument.Comments"
+    "dom:EmployeeDocument_Comments": "EmployeeDocument.Comments",
+    "loc:Description": "EmployeeDocument.Description",
+    "dom:EmployeeDocument_Description": "EmployeeDocument.Description"
   },
   "fields": [
+    {
+      "id": "EmployeeDocument.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeDocuments",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeDocument_EmployeeId"
+      ],
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يعود إليه هذا السجل. عند فتح النموذج من ملف الموظف نفسه يكون الموظف محدداً مسبقاً ولا يمكن تغييره.</p><p><strong>مثال.</strong> E-1042 - أحمد السالم</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeeDocument.DocumentTypeId",
       "label": "DocumentType",
@@ -36,20 +52,6 @@
       "stub": false
     },
     {
-      "id": "EmployeeDocument.DocumentNum",
-      "label": "DocumentNum",
-      "section": "EmployeeDocuments",
-      "aliases": [
-        "loc:DocumentNum",
-        "dom:EmployeeDocument_DocumentNum"
-      ],
-      "rules": "اختياري. الحد الأقصى 128 حرفاً.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> رقم الوثيقة.</p><p><strong>مثال.</strong> P01234567</p><p><strong>لماذا يهم.</strong> إلزامي عند تقديم الوثيقة عبر الخدمة الذاتية.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "EmployeeDocument.IssueDate",
       "label": "IssueDate",
       "section": "EmployeeDocuments",
@@ -60,6 +62,20 @@
       "rules": "إلزامي. تاريخ.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> تاريخ إصدار الوثيقة.</p><p><strong>مثال.</strong> 3 مارس 2022</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeDocument.DocumentNum",
+      "label": "DocumentNum",
+      "section": "EmployeeDocuments",
+      "aliases": [
+        "loc:DocumentNum",
+        "dom:EmployeeDocument_DocumentNum"
+      ],
+      "rules": "اختياري. الحد الأقصى 128 حرفاً.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> رقم الوثيقة.</p><p><strong>مثال.</strong> P01234567</p><p><strong>لماذا يهم.</strong> إلزامي عند تقديم الوثيقة عبر الخدمة الذاتية.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -92,20 +108,6 @@
       "stub": false
     },
     {
-      "id": "EmployeeDocument.Description",
-      "label": "Description",
-      "section": "EmployeeDocuments",
-      "aliases": [
-        "loc:Description",
-        "dom:EmployeeDocument_Description"
-      ],
-      "rules": "اختياري. الحد الأقصى 2000 حرف.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> وصف الوثيقة.</p><p><strong>مثال.</strong> إقامة كويتية، مادة 18</p><p><strong>لماذا يهم.</strong> يظهر في تقريري الوثائق وجوازات السفر.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "EmployeeDocument.Comments",
       "label": "Comments",
       "section": "EmployeeDocuments",
@@ -116,6 +118,20 @@
       "rules": "اختياري. الحد الأقصى 500 حرف.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> ملاحظات نصية حرة عن هذا السجل.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeDocument.Description",
+      "label": "Description",
+      "section": "EmployeeDocuments",
+      "aliases": [
+        "loc:Description",
+        "dom:EmployeeDocument_Description"
+      ],
+      "rules": "اختياري. الحد الأقصى 2000 حرف.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> وصف الوثيقة.</p><p><strong>مثال.</strong> إقامة كويتية، مادة 18</p><p><strong>لماذا يهم.</strong> يظهر في تقريري الوثائق وجوازات السفر.</p>",
       "adminHtml": "",
       "stub": false
     }

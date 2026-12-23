@@ -6571,6 +6571,7 @@
     <text name="HelpMaxLength">الحد الأقصى للطول</text>
     <text name="HelpReferences">يشير إلى</text>
     <text name="HelpPrimaryKey">المفتاح الأساسي</text>
+    <text name="HelpNotStored">لا يُحفظ في عمود خاص به في قاعدة البيانات: يُحتسب على الشاشة، أو يوجّه عملها فقط.</text>
     <text name="Copied">تم النسخ</text>
     <text name="HelpSimpleLists">القوائم البسيطة</text>
     <text name="GoLiveRowBankMissing">تم إدخال رقم الآيبان دون البنك. اختر البنك الذي يتبعه رقم الآيبان.</text>

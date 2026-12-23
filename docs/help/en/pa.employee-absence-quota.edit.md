@@ -30,15 +30,6 @@ When an existing quota is opened, **Quota Balance** shows what is left of it, as
 Maintained under Payroll Management → Leave Types.
 :::
 
-## NotificationSent {#EmployeeAbsenceQuota.NotificationSent}
-<!-- alias: loc:NotificationSent, dom:EmployeeAbsenceQuota_NotificationSent -->
-
-**What it is.** Whether the annual-leave maximum-limit notification has been sent.
-
-**Why it matters.** The time engine clears it once the balance drops back below the notification threshold, so the notification can be sent again.
-
-**Rules.** Yes or no.
-
 ## EntitlementFrom {#EmployeeAbsenceQuota.EntitlementFrom}
 <!-- alias: loc:EntitlementFrom, dom:EmployeeAbsenceQuota_EntitlementFrom -->
 
@@ -124,3 +115,12 @@ Keep annual leave entitlement periods continuous. The time engine creates the fi
 **Why it matters.** Leave forfeiture calculations update it. Saving a manual forfeit does not.
 
 **Rules.** Optional. Number.
+
+## QuotaBalance {#EmployeeAbsenceQuota.QuotaBalance}
+<!-- alias: loc:QuotaBalance, dom:EmployeeAbsenceQuota_QuotaBalance -->
+
+**What it is.** The days still available on this quota: accrued, less used, adjusted and forfeited.
+
+**Example.** 30 accrued, 12 used = 18
+
+**Why it matters.** Leave requests and the final settlement work from this same calculation.

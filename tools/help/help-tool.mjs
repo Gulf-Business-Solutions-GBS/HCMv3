@@ -486,6 +486,42 @@ function expandTemplate(rel, depth = 0, seen = new Set([rel])) {
     return { html, ts };
 }
 
+/** The rows of a component's array literal, each row an array of its string items. */
+function arrayRows(ts, name) {
+    const body = ts.match(new RegExp(`\\b${name}\\b[^=]*=\\s*\\[([\\s\\S]*?)\\]\\s*;`))?.[1];
+    if (!body) return [];
+    return [...body.matchAll(/\[([^\[\]]*)\]/g)].map((r) => [...r[1].matchAll(/'([^']+)'/g)].map((x) => x[1]));
+}
+
+/**
+ * Replaces `<ng-container *ngTemplateOutlet="num; context: { $implicit: 'lateInTolerance' }" />` with
+ * the template it renders, once per field, so its inputs are read like any others. Time Policy draws
+ * nearly every field this way; without this all of them looked as if they had left the screen.
+ * The context is a literal, or `row[n]` over an array of rows in the component.
+ */
+function inlineOutlets(html, ts) {
+    const templates = new Map();
+    for (const m of html.matchAll(/<ng-template\s+#(\w+)\s+let-(\w+)\s*>([\s\S]*?)<\/ng-template>/g)) {
+        templates.set(m[1], { variable: m[2], body: m[3] });
+    }
+    if (!templates.size) return html;
+    const pascal = (v) => v.charAt(0).toUpperCase() + v.slice(1);
+    const draw = (name, value) => {
+        const t = templates.get(name);
+        const v = t.variable;
+        return t.body
+            .replace(new RegExp(`\\[(id|for|attr\\.for)\\]="'(\\w+_)'\\s*\\+\\s*${v}"`, 'g'), (_, a, p) => `${a.replace('attr.', '')}="${p}${value}"`)
+            .replace(new RegExp(`\\{\\{\\s*\\w+\\(${v}\\)\\s*\\|\\s*localize\\s*\\}\\}`, 'g'), `{{ '${pascal(value)}' | localize }}`);
+    };
+    const outlet = /<ng-container\s+\*ngTemplateOutlet="\s*(\w+)\s*;\s*context:\s*\{\s*\$implicit:\s*(?:'(\w+)'|(\w+)\[(\d+)\])\s*\}\s*"\s*(?:\/>|>\s*<\/ng-container>)/g;
+    return html.replace(outlet, (all, name, literal, rowVar, column, at) => {
+        if (!templates.has(name)) return all;
+        if (literal) return draw(name, literal);
+        const array = [...html.slice(0, at).matchAll(new RegExp(`@for\\s*\\(\\s*${rowVar}\\s+of\\s+(\\w+)`, 'g'))].at(-1)?.[1];
+        return arrayRows(ts, array).map((r) => r[Number(column)]).filter(Boolean).map((v) => draw(name, v)).join('');
+    });
+}
+
 /**
  * The edit modal is the AUTHORITATIVE localization-key -> entity-property map: its labels carry
  * both (`<label for="Employee_TitleId">{{ 'Title' | localize }}</label>`). The read view has only
@@ -504,7 +540,7 @@ const sectionTitlePattern = (cls) =>
  */
 function parseEditTemplate(rel, entityName, sectionTitleClass) {
     const expanded = expandTemplate(rel);
-    const html = flatten(expanded.html);
+    const html = inlineOutlets(flatten(expanded.html), expanded.ts);
     const label =
         `<label([^>]*)for="(${entityName}_[A-Za-z0-9_]+)"([^>]*)>\\s*\\{\\{\\s*'([^']+)'\\s*\\|\\s*localize\\s*\\}\\}`;
     const re = new RegExp(
@@ -557,13 +593,17 @@ function parseEditTemplate(rel, entityName, sectionTitleClass) {
         const loopVar = d[1] ?? d[3];
         const member = d[2] ?? d[4];
         const loops = [...html.slice(0, d.index).matchAll(new RegExp(`@for\\s*\\(\\s*${loopVar}\\s+of\\s+(\\w+)`, 'g'))];
-        const arrayName = loops.at(-1)?.[1];
+        let arrayName = loops.at(-1)?.[1];
+        // `@for (column of holdFlagColumns) { @for (flag of column) { … } }`: the inner loop runs over
+        // the outer one's variable, so the array is the outer loop's.
+        const outer = [...html.slice(0, d.index).matchAll(new RegExp(`@for\\s*\\(\\s*${arrayName}\\s+of\\s+(\\w+)`, 'g'))];
+        if (outer.length) arrayName = outer.at(-1)[1];
         const body = arrayName && ts.match(new RegExp(`\\b${arrayName}\\b[^=]*=\\s*\\[([\\s\\S]*?)\\]\\s*;`))?.[1];
         if (!body) continue;
         const items = member
             ? [...body.matchAll(/\{([^}]*)\}/g)].map((x) => ({
                   value: x[1].match(new RegExp(`\\b${member}\\s*:\\s*'([^']+)'`))?.[1],
-                  key: x[1].match(/\bkey\s*:\s*'([^']+)'/)?.[1],
+                  key: x[1].match(/\b(?:key|label)\s*:\s*'([^']+)'/)?.[1],
               }))
             : [...body.matchAll(/'([^']+)'/g)].map((x) => ({ value: x[1] }));
         const section = sectionsAt.filter((s) => s.at < d.index).at(-1)?.key ?? null;
@@ -673,6 +713,17 @@ function loadRegistry() {
     return JSON.parse(read(REGISTRY));
 }
 
+/** `EmployeeLoan.LoanAmount` -> `{ entity: 'HCMv3.PersonnelAdministration.EmployeeLoan', property: 'LoanAmount' }`. */
+function columnRef(ref) {
+    if (!ref) return null;
+    const [entity, property] = ref.split('.');
+    const file = indexCsFiles().get(entity);
+    if (!file) throw new Error(`pages.json names an unknown entity: ${ref}`);
+    const rel = path.relative(ROOT, file);
+    if (!parseEntity(rel).has(property)) throw new Error(`pages.json names an unknown property: ${ref}`);
+    return { entity: `${read(rel).match(/namespace\s+([\w.]+)/)[1]}.${entity}`, property };
+}
+
 /**
  * A page whose topics are DECLARED in pages.json rather than derived from an entity's columns.
  *
@@ -706,9 +757,11 @@ function buildTopicPage(page) {
             // Optional, and only worth setting where F1 on a particular control should land on this
             // topic: `dom` is an input's id, `loc` a `data-help-loc` marker on the template.
             aliases: [
-                ...(topic.dom ? [`dom:${topic.dom}`] : []),
+                ...[topic.dom ?? []].flat().map((id) => `dom:${id}`),
                 ...(topic.loc ? [`loc:${topic.loc}`] : []),
             ],
+            // The column this control ends up in, when there is one: `EmployeeLoan.LoanAmount`.
+            column: columnRef(topic.column),
             resolvedVia: 'declared',
             type: 'topic',
             rules: null,
@@ -744,6 +797,13 @@ function buildInventory() {
         // Where an input's id does not spell its property -- the payroll engine's `PayrollEngine_RunType`
         // binds `PayrollRunType` -- the page says so explicitly rather than the tool guessing.
         for (const ef of editFields) ef.property = page.propertyMap?.[ef.property] ?? ef.property;
+        // Opened from an employee's own record, a form shows the employee as a read-only name instead of
+        // the picker. It is the same field, so both land on one topic.
+        for (const ef of editFields) {
+            if (/^Employee(Name)?$/.test(ef.property) && props.has('EmployeeId')) {
+                ef.property = 'EmployeeId';
+            }
+        }
         const editMap = new Map();
         for (const ef of editFields) if (!editMap.has(ef.locKey)) editMap.set(ef.locKey, ef);
 
@@ -751,7 +811,10 @@ function buildInventory() {
         // view when there is one, otherwise the form itself.
         const primary = page.surfaces.read
             ? parseReadTemplate(page.surfaces.read.template, page.surfaces.read.sectionTitleClass || 'card-title')
-            : editFields.map((ef) => ({ locKey: ef.locKey, section: ef.section }));
+            : editFields.map((ef) => ({ locKey: ef.locKey, section: ef.section, input: ef }));
+        // pages.json `ignoreInputs` lists input ids that are deliberately not record fields (e.g. the
+        // inputs of an on-form calculator); they are neither documented nor reported.
+        const ignoreInputs = new Set(page.ignoreInputs ?? []);
 
         const propertyAliases = page.propertyAliases ?? {};
 
@@ -760,7 +823,11 @@ function buildInventory() {
         const editByProp = new Map();
         for (const ef of editFields) {
             const p = findProp(props, ef.property, propertyAliases);
-            if (p && !editByProp.has(p)) editByProp.set(p, ef);
+            if (!p) continue;
+            // One column can be shown by two inputs (Document Movements has Actual Return Date both on the
+            // "record return" panel and on the record itself); F1 has to work on each.
+            if (editByProp.has(p)) editByProp.get(p).domIds.push(ef.domId);
+            else editByProp.set(p, Object.assign(ef, { domIds: [ef.domId, ...(page.extraInputs?.[p] ?? [])] }));
         }
 
         const fields = [];
@@ -769,7 +836,37 @@ function buildInventory() {
         let order = 0;
 
         for (const rf of primary) {
-            const hit = resolveField(rf.locKey, editMap, props, propertyAliases);
+            const inputProp = rf.input && findProp(props, rf.input.property, propertyAliases);
+            // An input that is no column: a balance worked out on the form, or an option that only steers
+            // the save. It is on the screen, so it is documented like the rest, without a Rules line.
+            if (rf.input && !inputProp) {
+                if (ignoreInputs.has(rf.input.domId)) continue;
+                const canonicalId = `${page.entity.name}.${rf.input.property}`;
+                // A pair of radio buttons is one field with two inputs.
+                const shown = fields.find((f) => f.canonicalId === canonicalId);
+                if (shown) {
+                    shown.aliases.push(`dom:${rf.input.domId}`);
+                    continue;
+                }
+                seen.add(canonicalId);
+                fields.push({
+                    canonicalId,
+                    property: rf.input.property,
+                    locKey: rf.locKey,
+                    section: rf.section ?? page.defaultSection ?? null,
+                    order: order++,
+                    aliases: [`loc:${rf.locKey}`, `dom:${rf.input.domId}`],
+                    column: null,
+                    resolvedVia: 'form-only',
+                    type: 'form',
+                    rules: null,
+                    rulesByLang: null,
+                });
+                continue;
+            }
+            const hit = inputProp
+                ? { property: inputProp, via: 'edit-template' }
+                : resolveField(rf.locKey, editMap, props, propertyAliases);
             if (!hit) {
                 unresolved.push({ locKey: rf.locKey, section: rf.section });
                 continue;
@@ -782,7 +879,7 @@ function buildInventory() {
             const aliases = new Set([`loc:${rf.locKey}`]);
             const onForm = editByProp.get(hit.property);
             if (onForm) {
-                aliases.add(`dom:${onForm.domId}`);
+                for (const id of onForm.domIds) aliases.add(`dom:${id}`);
                 aliases.add(`loc:${onForm.locKey}`);
             }
 
@@ -807,6 +904,25 @@ function buildInventory() {
             });
         }
 
+        // pages.json `extraFields`: columns of ANOTHER entity edited on this form, usually the lines of a
+        // grid. Their cells carry no id, so F1 finds them by their column heading. The topic is the one
+        // on the line entity's own page wherever that entity has one.
+        for (const extra of page.extraFields ?? []) {
+            fields.push({
+                canonicalId: extra.id,
+                property: extra.id.split('.')[1],
+                locKey: extra.label,
+                section: extra.section ?? page.defaultSection ?? null,
+                order: order++,
+                aliases: [`loc:${extra.label}`, ...[extra.dom ?? []].flat().map((id) => `dom:${id}`)],
+                column: extra.formOnly ? null : columnRef(extra.column ?? extra.id),
+                resolvedVia: 'extra',
+                type: 'extra',
+                rules: null,
+                rulesByLang: null,
+            });
+        }
+
         // Fields the edit surface has but this page does not -- recorded, not documented, so
         // coverage can tell "not on this screen" apart from "undocumented".
         const editOnly = [];
@@ -816,10 +932,8 @@ function buildInventory() {
         }
         // An input whose id names no property: F1 on it would find nothing, even if its label
         // happens to resolve by another route.
-        // pages.json `ignoreInputs` lists input ids that are deliberately not record fields (e.g. the
-        // inputs of an on-form calculator); they are neither documented nor reported.
-        const ignoreInputs = new Set(page.ignoreInputs ?? []);
         for (const ef of editFields) {
+            if (!page.surfaces.read) break; // a form's own inputs are all fields of the page
             if (findProp(props, ef.property, propertyAliases) || ignoreInputs.has(ef.domId)) continue;
             const already = unresolved.find((u) => u.locKey === ef.locKey);
             if (already) already.domId = ef.domId;
@@ -842,6 +956,13 @@ function buildInventory() {
             unresolved,
             editOnly,
         });
+    }
+    // A line field's rules are worked out on its own entity's page; say the same thing here.
+    const ruled = new Map(pages.flatMap((p) => p.fields).filter((f) => f.rulesByLang).map((f) => [f.canonicalId, f]));
+    for (const f of pages.flatMap((p) => p.fields)) {
+        if (f.type !== 'extra' || !ruled.has(f.canonicalId)) continue;
+        f.rules = ruled.get(f.canonicalId).rules;
+        f.rulesByLang = ruled.get(f.canonicalId).rulesByLang;
     }
     return { generatedAt: new Date().toISOString(), pages };
 }
@@ -1224,13 +1345,16 @@ function cmdBuild(argv) {
                 const parsed = section
                     ? parseSectionBody(section)
                     : { html: '', adminHtml: '', when: null };
-                for (const a of f.aliases) aliasIndex[a] = f.canonicalId;
+                // Two fields can share a label ("Start Date" of the leave and of its extension): the first keeps it.
+                for (const a of f.aliases) aliasIndex[a] ??= f.canonicalId;
                 fields.push({
                     id: f.canonicalId,
                     label: f.locKey,
                     section: f.section,
                     aliases: f.aliases,
                     rules: rulesIn(f, lang),
+                    // Absent: a column of the page's own entity, named by the id. null: not stored.
+                    ...(f.column === undefined ? {} : { column: f.column }),
                     when: parsed.when,
                     html: parsed.html,
                     adminHtml: parsed.adminHtml,

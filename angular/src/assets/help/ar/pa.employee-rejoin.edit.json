@@ -5,47 +5,51 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeRejoin",
   "overviewHtml": "<p>يسجل عودة موظف أُنهيت خدمته، ويعيده بإحدى طريقتين يحددهما خيار <strong>إنشاء رقم موظف جديد</strong>:</p><ul><li><strong>إذا لم يُحدَّد: يعود الموظف نفسه.</strong> يُعاد تفعيل سجل الموظف برقمه القديم، ويُصفَّر كل رصيد لم يُحدَّد خيار ترحيله في اليوم السابق لتاريخ إعادة الالتحاق.</li><li><strong>إذا حُدِّد: يُنشأ موظف جديد.</strong> يحصل الشخص على سجل موظف جديد ورقم جديد، ويكون تاريخ التحاقه هو تاريخ إعادة الالتحاق، وتُفتح له الأرصدة المحدد ترحيلها. ويبقى السجل القديم كما هو دون أي تغيير.</li></ul><p>يتم ذلك كله عند الحفظ دفعة واحدة: فإذا رُفض أي جزء منه لم يتغير شيء. وبعد بلوغ تاريخ إعادة الالتحاق لا تأخذ الرواتب في الحسبان إلا حالات الفصل التي يقع آخر يوم خدمة فيها في تاريخ إعادة الالتحاق أو بعده، فلا يعود الخروج السابق يوقف الراتب.</p><p>لا يمكن إضافة إعادة التحاق أو تعديلها أو حذفها متى وُجد للموظف، اعتباراً من تاريخ إعادة الالتحاق، فصل لاحق أو دفعة تسوية نهائية أو تشغيل رواتب منتظم أو إعادة التحاق أخرى. ولا يمكن أبداً تعديل أو حذف إعادة التحاق أنشأت موظفاً جديداً. أما تعديل أو حذف إعادة التحاق احتفظت بالرقم القديم فيعيد الموظف إلى حالة غير نشط ويحذف سجلات التصفير التي أنشأتها، ثم تُطبَّق القيم الجديدة.</p><p>:::admin لا يُرحَّل ولا يُصفَّر إلا نوع الإجازة السنوية ذو الرمز 1 ونوع التذكرة ذو الرمز 1، ومن أول سطر حصة للموظف في كل منهما فقط. وتُؤخذ مكافأة نهاية الخدمة من أول سطر رصيد لها. وتحمل سجلات التصفير التعليق \"Employee Rejoined with Nill Quota Balance\" (وللقروض: \"Nill Loan Balance\"). ولم تُعَد معالجة حالات إعادة الالتحاق المحفوظة قبل هذا السلوك. :::</p>",
   "aliasIndex": {
-    "loc:RejoinDate": "EmployeeRejoin.RejoinDate",
+    "loc:Employee": "EmployeeRejoin.EmployeeId",
+    "dom:EmployeeRejoin_EmployeeId": "EmployeeRejoin.EmployeeId",
+    "dom:EmployeeRejoin_EmployeeName": "EmployeeRejoin.EmployeeId",
+    "loc:StartDate": "EmployeeRejoin.RejoinDate",
     "dom:EmployeeRejoin_RejoinDate": "EmployeeRejoin.RejoinDate",
-    "loc:Comments": "EmployeeRejoin.Comments",
-    "dom:EmployeeRejoin_Comments": "EmployeeRejoin.Comments",
     "loc:CreateNewEmployeeCode": "EmployeeRejoin.CreateNewEmployeeCode",
     "dom:EmployeeRejoin_CreateNewEmployeeCode": "EmployeeRejoin.CreateNewEmployeeCode",
-    "loc:CarryForwardLeaveBalance": "EmployeeRejoin.CarryForwardLeaveBalance",
+    "loc:RejoinWithPrevLeaveAccrual": "EmployeeRejoin.CarryForwardLeaveBalance",
     "dom:EmployeeRejoin_CarryForwardLeaveBalance": "EmployeeRejoin.CarryForwardLeaveBalance",
-    "loc:CarryForwardTicketBalance": "EmployeeRejoin.CarryForwardTicketBalance",
+    "loc:RejoinWithPrevTicketAccrual": "EmployeeRejoin.CarryForwardTicketBalance",
     "dom:EmployeeRejoin_CarryForwardTicketBalance": "EmployeeRejoin.CarryForwardTicketBalance",
-    "loc:CarryForwardIndemnityBalance": "EmployeeRejoin.CarryForwardIndemnityBalance",
+    "loc:RejoinWithPrevIndemnityAccrual": "EmployeeRejoin.CarryForwardIndemnityBalance",
     "dom:EmployeeRejoin_CarryForwardIndemnityBalance": "EmployeeRejoin.CarryForwardIndemnityBalance",
-    "loc:CarryForwardLoanBalance": "EmployeeRejoin.CarryForwardLoanBalance",
-    "dom:EmployeeRejoin_CarryForwardLoanBalance": "EmployeeRejoin.CarryForwardLoanBalance"
+    "loc:RejoinWithPrevLoan": "EmployeeRejoin.CarryForwardLoanBalance",
+    "dom:EmployeeRejoin_CarryForwardLoanBalance": "EmployeeRejoin.CarryForwardLoanBalance",
+    "loc:Comments": "EmployeeRejoin.Comments",
+    "dom:EmployeeRejoin_Comments": "EmployeeRejoin.Comments"
   },
   "fields": [
     {
-      "id": "EmployeeRejoin.RejoinDate",
-      "label": "RejoinDate",
+      "id": "EmployeeRejoin.EmployeeId",
+      "label": "Employee",
       "section": "EmployeeRejoins",
       "aliases": [
-        "loc:RejoinDate",
+        "loc:Employee",
+        "dom:EmployeeRejoin_EmployeeId",
+        "dom:EmployeeRejoin_EmployeeName"
+      ],
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يعود إليه هذا السجل. عند فتح النموذج من ملف الموظف نفسه يكون الموظف محدداً مسبقاً ولا يمكن تغييره.</p><p><strong>مثال.</strong> E-1042 - أحمد السالم</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeRejoin.RejoinDate",
+      "label": "StartDate",
+      "section": "EmployeeRejoins",
+      "aliases": [
+        "loc:StartDate",
         "dom:EmployeeRejoin_RejoinDate"
       ],
       "rules": "إلزامي. تاريخ.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> تاريخ عودة الموظف.</p><p><strong>مثال.</strong> 1 فبراير 2027</p><p><strong>لماذا يهم.</strong> اعتباراً من هذا التاريخ تتجاهل الرواتب حالات الفصل التي انتهت قبله. وعند إنشاء رقم موظف جديد يكون أيضاً تاريخ التحاق السجل الجديد؛ وعند الاحتفاظ بالرقم القديم تُصفَّر الأرصدة غير المرحَّلة في اليوم السابق له (31 يناير 2027 في المثال).</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeRejoin.Comments",
-      "label": "Comments",
-      "section": "EmployeeRejoins",
-      "aliases": [
-        "loc:Comments",
-        "dom:EmployeeRejoin_Comments"
-      ],
-      "rules": "اختياري. الحد الأقصى 2000 حرف.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> ملاحظات نصية حرة عن هذا السجل.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -65,10 +69,10 @@
     },
     {
       "id": "EmployeeRejoin.CarryForwardLeaveBalance",
-      "label": "CarryForwardLeaveBalance",
+      "label": "RejoinWithPrevLeaveAccrual",
       "section": "EmployeeRejoins",
       "aliases": [
-        "loc:CarryForwardLeaveBalance",
+        "loc:RejoinWithPrevLeaveAccrual",
         "dom:EmployeeRejoin_CarryForwardLeaveBalance"
       ],
       "rules": "نعم أو لا.",
@@ -79,10 +83,10 @@
     },
     {
       "id": "EmployeeRejoin.CarryForwardTicketBalance",
-      "label": "CarryForwardTicketBalance",
+      "label": "RejoinWithPrevTicketAccrual",
       "section": "EmployeeRejoins",
       "aliases": [
-        "loc:CarryForwardTicketBalance",
+        "loc:RejoinWithPrevTicketAccrual",
         "dom:EmployeeRejoin_CarryForwardTicketBalance"
       ],
       "rules": "نعم أو لا.",
@@ -93,10 +97,10 @@
     },
     {
       "id": "EmployeeRejoin.CarryForwardIndemnityBalance",
-      "label": "CarryForwardIndemnityBalance",
+      "label": "RejoinWithPrevIndemnityAccrual",
       "section": "EmployeeRejoins",
       "aliases": [
-        "loc:CarryForwardIndemnityBalance",
+        "loc:RejoinWithPrevIndemnityAccrual",
         "dom:EmployeeRejoin_CarryForwardIndemnityBalance"
       ],
       "rules": "نعم أو لا.",
@@ -107,15 +111,29 @@
     },
     {
       "id": "EmployeeRejoin.CarryForwardLoanBalance",
-      "label": "CarryForwardLoanBalance",
+      "label": "RejoinWithPrevLoan",
       "section": "EmployeeRejoins",
       "aliases": [
-        "loc:CarryForwardLoanBalance",
+        "loc:RejoinWithPrevLoan",
         "dom:EmployeeRejoin_CarryForwardLoanBalance"
       ],
       "rules": "نعم أو لا.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> ما إذا كانت القروض المستحقة عند الفصل تُسترد بعد عودة الموظف.</p><p><strong>مثال.</strong> قرضان شخصيان مستحق منهما 300 و200 د.ك مع التحديد: قرض شخصي واحد بمبلغ 500 د.ك للموظف الجديد.</p><p><strong>لماذا يهم.</strong> مع <strong>رقم جديد</strong>: يُنشئ التحديد للموظف الجديد قرضاً واحداً لكل نوع قرض، يجمع المبالغ المستحقة وأقساط القروض القديمة، ويبدأ من تاريخ إعادة الالتحاق ويمتد سنتين. ومع <strong>الرقم القديم</strong>: يسجل عدم التحديد استرداداً خارجياً لكامل المبلغ المستحق على كل قرض قائم، بتاريخ انتهاء ذلك القرض، فتتوقف الرواتب عن خصمه؛ أما التحديد فيبقي القروض سارية.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeRejoin.Comments",
+      "label": "Comments",
+      "section": "EmployeeRejoins",
+      "aliases": [
+        "loc:Comments",
+        "dom:EmployeeRejoin_Comments"
+      ],
+      "rules": "اختياري. الحد الأقصى 2000 حرف.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> ملاحظات نصية حرة عن هذا السجل.</p>",
       "adminHtml": "",
       "stub": false
     }

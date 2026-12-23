@@ -18,4 +18,4 @@ A floor of a building. Company housing is set up as a tree: location, building, 
 
 **What it is.** The building the floor is in.
 
-**Rules.** Required. Chosen from Building master data.
+**Rules.** Optional. Chosen from Building master data.

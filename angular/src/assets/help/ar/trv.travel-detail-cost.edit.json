@@ -9,6 +9,8 @@
     "dom:TravelDetailCost_TravelDetailId": "TravelDetailCost.TravelDetailId",
     "loc:ExpenseType": "TravelDetailCost.ExpenseTypeId",
     "dom:TravelDetailCost_ExpenseTypeId": "TravelDetailCost.ExpenseTypeId",
+    "loc:Currency": "TravelDetailCost.CurrencyId",
+    "dom:TravelDetailCost_CurrencyId": "TravelDetailCost.CurrencyId",
     "loc:Amount": "TravelDetailCost.Amount",
     "dom:TravelDetailCost_Amount": "TravelDetailCost.Amount",
     "loc:Comments": "TravelDetailCost.Comments",
@@ -40,6 +42,20 @@
       "rules": "إلزامي. يُختار من قائمة أنواع المصاريف.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> نوع التكلفة.</p><p><strong>مثال.</strong> تذكرة طيران</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetailCost.CurrencyId",
+      "label": "Currency",
+      "section": "TravelDetailCosts",
+      "aliases": [
+        "loc:Currency",
+        "dom:TravelDetailCost_CurrencyId"
+      ],
+      "rules": "اختياري. يُختار من قائمة العملات.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> العملة التي دُفعت بها التكلفة. اختياري.</p><p><strong>مثال.</strong> USD</p><p><strong>لماذا يهم.</strong> لا تُحوّل العملات في الإجماليات بل تُجمع المبالغ كما هي. أدخل المبالغ بعملتك المحلية إذا كنت تعتمد على الإجمالي.</p>",
       "adminHtml": "",
       "stub": false
     },

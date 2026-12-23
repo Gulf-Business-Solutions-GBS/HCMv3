@@ -5,7 +5,7 @@
   "entity": "HCMv3.PayrollManagement.PayrollCalendar",
   "overviewHtml": "<p>شهر رواتب واحد لمنطقة رواتب، مع تاريخي بدايته ونهايته.</p><p>ويُرفض تشغيل الرواتب إذا لم يوجد في التقويم سطر لشهر وسنة تاريخ الدفع. ويستخدم تقرير مكافأة نهاية الخدمة تاريخ نهاية السطر فترةً للتقرير.</p>",
   "aliasIndex": {
-    "loc:PayrollAreaId": "PayrollCalendar.PayrollAreaId",
+    "loc:PayrollArea": "PayrollCalendar.PayrollAreaId",
     "dom:PayrollCalendar_PayrollAreaId": "PayrollCalendar.PayrollAreaId",
     "loc:PayrollMonth": "PayrollCalendar.PayrollMonth",
     "dom:PayrollCalendar_PayrollMonth": "PayrollCalendar.PayrollMonth",
@@ -19,10 +19,10 @@
   "fields": [
     {
       "id": "PayrollCalendar.PayrollAreaId",
-      "label": "PayrollAreaId",
+      "label": "PayrollArea",
       "section": "PayrollCalendars",
       "aliases": [
-        "loc:PayrollAreaId",
+        "loc:PayrollArea",
         "dom:PayrollCalendar_PayrollAreaId"
       ],
       "rules": "إلزامي. يُختار من قائمة مناطق الرواتب.",

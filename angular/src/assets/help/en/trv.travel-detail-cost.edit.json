@@ -9,6 +9,8 @@
     "dom:TravelDetailCost_TravelDetailId": "TravelDetailCost.TravelDetailId",
     "loc:ExpenseType": "TravelDetailCost.ExpenseTypeId",
     "dom:TravelDetailCost_ExpenseTypeId": "TravelDetailCost.ExpenseTypeId",
+    "loc:Currency": "TravelDetailCost.CurrencyId",
+    "dom:TravelDetailCost_CurrencyId": "TravelDetailCost.CurrencyId",
     "loc:Amount": "TravelDetailCost.Amount",
     "dom:TravelDetailCost_Amount": "TravelDetailCost.Amount",
     "loc:Comments": "TravelDetailCost.Comments",
@@ -40,6 +42,20 @@
       "rules": "Required. Chosen from Expense Type master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The kind of cost.</p><p><strong>Example.</strong> Air fare</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetailCost.CurrencyId",
+      "label": "Currency",
+      "section": "TravelDetailCosts",
+      "aliases": [
+        "loc:Currency",
+        "dom:TravelDetailCost_CurrencyId"
+      ],
+      "rules": "Optional. Chosen from Currency master data.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The currency the cost was paid in. Optional.</p><p><strong>Example.</strong> USD</p><p><strong>Why it matters.</strong> Totals do not convert currencies; they simply add the amounts. Enter amounts in your own currency if you rely on the total.</p>",
       "adminHtml": "",
       "stub": false
     },

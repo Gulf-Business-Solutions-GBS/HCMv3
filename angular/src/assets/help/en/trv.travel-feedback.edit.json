@@ -5,7 +5,9 @@
   "entity": "HCMv3.TravelManagement.TravelFeedback",
   "overviewHtml": "<p>A travel expense claim. Claims an employee raises in self-service go to approval: the amount must be above 0, and the employee cannot already have another claim for the trip, unless that one was rejected or sent back. Claims are not paid through payroll.</p><p><strong>Employee or Applicant</strong> at the top says whose claim it is: an employee's, or a job applicant's. A claim is for exactly one of the two, and only that person's trips are offered under <strong>Travel</strong>; switching clears the other person and the trip.</p><p>An employee's claim entered here goes to approval when travel claims are set up for approval, and is saved directly when they are not. An applicant's claim is always saved directly, because approval is routed through the employee a request is about and an applicant has no manager or unit to route by. A claim that has been sent for approval cannot later be moved from the employee to an applicant.</p>",
   "aliasIndex": {
-    "loc:Employee": "TravelFeedback.EmployeeId",
+    "loc:Employee": "TravelFeedback.PartyType",
+    "dom:TravelFeedback_PartyType_Employee": "TravelFeedback.PartyType",
+    "dom:TravelFeedback_PartyType_Applicant": "TravelFeedback.PartyType",
     "dom:TravelFeedback_EmployeeId": "TravelFeedback.EmployeeId",
     "loc:Applicant": "TravelFeedback.ApplicantId",
     "dom:TravelFeedback_ApplicantId": "TravelFeedback.ApplicantId",
@@ -15,10 +17,28 @@
     "dom:TravelFeedback_ClaimDate": "TravelFeedback.ClaimDate",
     "loc:ClaimAmount": "TravelFeedback.ClaimAmount",
     "dom:TravelFeedback_ClaimAmount": "TravelFeedback.ClaimAmount",
+    "loc:TravelFeedbackText": "TravelFeedback.Feedback",
+    "dom:TravelFeedback_Feedback": "TravelFeedback.Feedback",
     "loc:Comments": "TravelFeedback.Comments",
     "dom:TravelFeedback_Comments": "TravelFeedback.Comments"
   },
   "fields": [
+    {
+      "id": "TravelFeedback.PartyType",
+      "label": "Employee",
+      "section": "TravelFeedbacks",
+      "aliases": [
+        "loc:Employee",
+        "dom:TravelFeedback_PartyType_Employee",
+        "dom:TravelFeedback_PartyType_Applicant"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Whether the report is from an employee or a job applicant. Choosing one clears the other and limits the Travel list to that person's trips.</p><p><strong>Why it matters.</strong> An applicant's report is saved without approval.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "TravelFeedback.EmployeeId",
       "label": "Employee",
@@ -86,6 +106,20 @@
       "rules": "Required. Number.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The amount claimed.</p><p><strong>Example.</strong> 75.500</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelFeedback.Feedback",
+      "label": "TravelFeedbackText",
+      "section": "TravelFeedbacks",
+      "aliases": [
+        "loc:TravelFeedbackText",
+        "dom:TravelFeedback_Feedback"
+      ],
+      "rules": "Optional.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> What happened on the trip and what came of it. Recorded only.</p><p><strong>Example.</strong> Contract terms agreed; signing in May</p>",
       "adminHtml": "",
       "stub": false
     },

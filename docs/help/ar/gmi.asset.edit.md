@@ -33,6 +33,15 @@ permissions: [Pages.GeneralMasterInfo.Assets.Create]
 
 **القواعد.** اختياري. الحد الأقصى 256 حرفاً.
 
+## Year {#Asset.Year}
+<!-- alias: loc:Year, dom:Asset_Year -->
+
+**ما هو.** السنة المرتبطة بالعهدة، وهي عادةً سنة صنع المركبة.
+
+**مثال.** `2022`
+
+**القواعد.** اختياري. رقم صحيح.
+
 ## Color {#Asset.Color}
 <!-- alias: loc:Color, dom:Asset_Color -->
 
@@ -78,42 +87,6 @@ permissions: [Pages.GeneralMasterInfo.Assets.Create]
 
 **القواعد.** اختياري. الحد الأقصى 64 حرفاً.
 
-## Year {#Asset.Year}
-<!-- alias: loc:Year, dom:Asset_Year -->
-
-**ما هو.** السنة المرتبطة بالعهدة، وهي عادةً سنة صنع المركبة.
-
-**مثال.** `2022`
-
-**القواعد.** اختياري. رقم صحيح.
-
-## ExpiryDate {#Asset.ExpiryDate}
-<!-- alias: loc:ExpiryDate, dom:Asset_ExpiryDate -->
-
-**ما هو.** تاريخ انتهاء أمر ما يخص العهدة، مثل ترخيص المركبة أو ضمان المعدة.
-
-**القواعد.** اختياري. تاريخ.
-
-## Value {#Asset.Value}
-<!-- alias: loc:Value, dom:Asset_Value -->
-
-**ما هو.** قيمة العهدة.
-
-**مثال.** `8500`
-
-**القواعد.** اختياري. رقم.
-
-## AssetType {#Asset.AssetTypeId}
-<!-- alias: loc:AssetType, dom:Asset_AssetTypeId -->
-
-**ما هو.** نوع العهدة، من قائمة أنواع العهد.
-
-**القواعد.** اختياري. يُختار من قائمة أنواع العهد.
-
-:::admin
-تُدار أنواع العهد من البيانات الأساسية العامة ← أنواع العهد.
-:::
-
 ## Status {#Asset.Status}
 <!-- alias: loc:Status, dom:Asset_Status -->
 
@@ -122,15 +95,6 @@ permissions: [Pages.GeneralMasterInfo.Assets.Create]
 **لماذا يهم.** لا تُعرض إلا العهد المفعّلة عندما يطلب الموظفون عهدة من خلال الخدمة الذاتية.
 
 **القواعد.** إلزامي. إحدى القيم: مفعّل، غير مفعّل.
-
-## AssetAllocationStatus {#Asset.AssetAllocationStatus}
-<!-- alias: loc:AssetAllocationStatus, dom:Asset_AssetAllocationStatus -->
-
-**ما هو.** هل العهدة مسلَّمة لأحد حالياً.
-
-**لماذا يهم.** تُضبط يدوياً -- فتسليم العهدة لموظف لا يغيّرها. وتظهر في تقرير العهد.
-
-**القواعد.** إلزامي. إحدى القيم: مشغول، غير مشغول.
 
 ## Earning {#Asset.EarningWageTypeId}
 <!-- alias: loc:Earning, dom:Asset_EarningWageTypeId -->
@@ -153,3 +117,39 @@ permissions: [Pages.GeneralMasterInfo.Assets.Create]
 **لماذا يهم.** يُسجَّل فقط، ولا تقرؤه الرواتب حالياً.
 
 **القواعد.** اختياري. يُختار من قائمة أنواع الأجور.
+
+## AssetType {#Asset.AssetTypeId}
+<!-- alias: loc:AssetType, dom:Asset_AssetTypeId -->
+
+**ما هو.** نوع العهدة، من قائمة أنواع العهد.
+
+**القواعد.** اختياري. يُختار من قائمة أنواع العهد.
+
+:::admin
+تُدار أنواع العهد من البيانات الأساسية العامة ← أنواع العهد.
+:::
+
+## ExpiryDate {#Asset.ExpiryDate}
+<!-- alias: loc:ExpiryDate, dom:Asset_ExpiryDate -->
+
+**ما هو.** تاريخ انتهاء أمر ما يخص العهدة، مثل ترخيص المركبة أو ضمان المعدة.
+
+**القواعد.** اختياري. تاريخ.
+
+## Value {#Asset.Value}
+<!-- alias: loc:Value, dom:Asset_Value -->
+
+**ما هو.** قيمة العهدة.
+
+**مثال.** `8500`
+
+**القواعد.** اختياري. رقم.
+
+## AssetAllocationStatus {#Asset.AssetAllocationStatus}
+<!-- alias: loc:AssetAllocationStatus, dom:Asset_AssetAllocationStatus -->
+
+**ما هو.** هل العهدة مسلَّمة لأحد حالياً.
+
+**لماذا يهم.** تُضبط يدوياً -- فتسليم العهدة لموظف لا يغيّرها. وتظهر في تقرير العهد.
+
+**القواعد.** إلزامي. إحدى القيم: مشغول، غير مشغول.

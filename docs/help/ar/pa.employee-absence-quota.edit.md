@@ -30,15 +30,6 @@ permissions: [Pages.PersonnelAdministration.EmployeeAbsenceQuotas.Create]
 تُدار من إدارة الرواتب ← أنواع الإجازات.
 :::
 
-## NotificationSent {#EmployeeAbsenceQuota.NotificationSent}
-<!-- alias: loc:NotificationSent, dom:EmployeeAbsenceQuota_NotificationSent -->
-
-**ما هو.** هل أُرسل إشعار بلوغ الحد الأقصى للإجازة السنوية.
-
-**لماذا يهم.** يلغيه محرك الوقت عندما يعود الرصيد إلى ما دون حد الإشعار، ليمكن إرسال الإشعار مرة أخرى.
-
-**القواعد.** نعم أو لا.
-
 ## EntitlementFrom {#EmployeeAbsenceQuota.EntitlementFrom}
 <!-- alias: loc:EntitlementFrom, dom:EmployeeAbsenceQuota_EntitlementFrom -->
 
@@ -124,3 +115,12 @@ permissions: [Pages.PersonnelAdministration.EmployeeAbsenceQuotas.Create]
 **لماذا يهم.** تحدّثه احتسابات إسقاط الإجازات، ولا يحدّثه حفظ إسقاط يدوي.
 
 **القواعد.** اختياري. رقم.
+
+## QuotaBalance {#EmployeeAbsenceQuota.QuotaBalance}
+<!-- alias: loc:QuotaBalance, dom:EmployeeAbsenceQuota_QuotaBalance -->
+
+**ما هو.** الأيام المتبقية في هذا الرصيد: المستحق ناقص المستخدم والمعدّل والمُسقط.
+
+**مثال.** 30 مستحق و12 مستخدم = 18
+
+**لماذا يهم.** تعتمد طلبات الإجازة والتسوية النهائية على هذا الاحتساب نفسه.

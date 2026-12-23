@@ -16,6 +16,7 @@ import { CreateOrEditApplicationStatusModalComponent } from '../create-or-edit-a
 import { InterviewDetailsComponent } from '../../interview-details/interview-details.component';
 import { ApplicationStatusHistoryTabComponent } from './application-status-history-tab.component';
 import { appStatusKey } from './app-status-names';
+import { HelpPageDirective } from '@app/shared/help/help-page.directive';
 
 interface RecordTab {
     /** Goes in the URL fragment (`/application-statuses/12#interviews`), so a refresh keeps the tab. */
@@ -40,6 +41,7 @@ const APPLICATION_STATUS_TABS: RecordTab[] = [
     styleUrl: '../../../../shared/common/detail-tabs/detail-tabs.css',
     animations: [appModuleAnimation()],
     imports: [
+        HelpPageDirective,
         SubHeaderComponent,
         BusyIfDirective,
         CreateOrEditApplicationStatusModalComponent,

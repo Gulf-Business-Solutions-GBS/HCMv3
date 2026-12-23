@@ -19,7 +19,7 @@
         "loc:Skill",
         "dom:CVSkill_Skill"
       ],
-      "rules": "Required. Maximum 256 characters.",
+      "rules": "Optional. Maximum 256 characters.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The skill.</p><p><strong>Example.</strong> Financial reporting</p>",
       "adminHtml": "",

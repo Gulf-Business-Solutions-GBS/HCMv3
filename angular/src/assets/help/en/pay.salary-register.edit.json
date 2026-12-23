@@ -5,7 +5,8 @@
   "entity": "HCMv3.PayrollManagement.SalaryRegister",
   "overviewHtml": "<p>An employee's payslip for one month and run, as payroll calculated it. The payroll engine writes these; its lines are the salary register details.</p><p>A <strong>locked</strong> payslip cannot be changed or deleted. With the payroll setting <em>Lock Salary Register On Payroll Exit</em> on, closing a period locks that month's regular payslips, and releasing it for payroll locks its off-cycle ones.</p>",
   "aliasIndex": {
-    "loc:EmployeeId": "SalaryRegister.EmployeeId",
+    "loc:Employee": "SalaryRegister.EmployeeId",
+    "dom:SalaryRegister_Employee": "SalaryRegister.EmployeeId",
     "dom:SalaryRegister_EmployeeId": "SalaryRegister.EmployeeId",
     "loc:ForPeriod": "SalaryRegister.ForPeriod",
     "dom:SalaryRegister_ForPeriod": "SalaryRegister.ForPeriod",
@@ -25,13 +26,14 @@
   "fields": [
     {
       "id": "SalaryRegister.EmployeeId",
-      "label": "EmployeeId",
+      "label": "Employee",
       "section": "SalaryRegisters",
       "aliases": [
-        "loc:EmployeeId",
+        "loc:Employee",
+        "dom:SalaryRegister_Employee",
         "dom:SalaryRegister_EmployeeId"
       ],
-      "rules": "Required. Chosen from the employee list.",
+      "rules": "Optional. Chosen from the employee list.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The employee the payslip is for.</p>",
       "adminHtml": "",
@@ -101,7 +103,7 @@
         "loc:PayrollReasonTypeId",
         "dom:SalaryRegister_PayrollReasonTypeId"
       ],
-      "rules": "Required. Chosen from Payroll Reason Type master data.",
+      "rules": "Optional. Chosen from Payroll Reason Type master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The off-cycle reason, for an off-cycle payslip.</p><p><strong>Example.</strong> End Of Service</p><p><strong>Why it matters.</strong> Blank on regular payslips.</p>",
       "adminHtml": "",

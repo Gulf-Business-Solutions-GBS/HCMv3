@@ -7,8 +7,6 @@
   "aliasIndex": {
     "loc:AbsenceType": "EmployeeSubGroupAbsence.AbsenceTypeId",
     "dom:EmployeeSubGroupAbsence_AbsenceTypeId": "EmployeeSubGroupAbsence.AbsenceTypeId",
-    "loc:AbsenceDeductionRule": "EmployeeSubGroupAbsence.AbsenceDeductionRuleId",
-    "dom:EmployeeSubGroupAbsence_AbsenceDeductionRuleId": "EmployeeSubGroupAbsence.AbsenceDeductionRuleId",
     "loc:StartDate": "EmployeeSubGroupAbsence.StartDate",
     "dom:EmployeeSubGroupAbsence_StartDate": "EmployeeSubGroupAbsence.StartDate",
     "loc:EndDate": "EmployeeSubGroupAbsence.EndDate",
@@ -19,6 +17,8 @@
     "dom:EmployeeSubGroupAbsence_TotalDays": "EmployeeSubGroupAbsence.TotalDays",
     "loc:MaxLimit": "EmployeeSubGroupAbsence.MaxLimit",
     "dom:EmployeeSubGroupAbsence_MaxLimit": "EmployeeSubGroupAbsence.MaxLimit",
+    "loc:AbsenceDeductionRule": "EmployeeSubGroupAbsence.AbsenceDeductionRuleId",
+    "dom:EmployeeSubGroupAbsence_AbsenceDeductionRuleId": "EmployeeSubGroupAbsence.AbsenceDeductionRuleId",
     "loc:MaxLimitReachNotificationInDays": "EmployeeSubGroupAbsence.MaxLimitReachNotificationInDays",
     "dom:EmployeeSubGroupAbsence_MaxLimitReachNotificationInDays": "EmployeeSubGroupAbsence.MaxLimitReachNotificationInDays"
   },
@@ -34,20 +34,6 @@
       "rules": "Optional. Chosen from Leave Type master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The type of leave this entitlement is for.</p><p><strong>Example.</strong> Annual Leave</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeSubGroupAbsence.AbsenceDeductionRuleId",
-      "label": "AbsenceDeductionRule",
-      "section": "EmployeeSubGroupAbsences",
-      "aliases": [
-        "loc:AbsenceDeductionRule",
-        "dom:EmployeeSubGroupAbsence_AbsenceDeductionRuleId"
-      ],
-      "rules": "Optional. Chosen from Absence Deduction Rule master data.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> For sick leave, the steps by which pay is reduced as sick days add up.</p><p><strong>Example.</strong> Kuwait Sick Leave Scale</p><p><strong>Why it matters.</strong> Read only on the grade's sick leave row — the type with code 3, or quota type Sick Leave. Left blank, sick leave is paid in full.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -118,6 +104,20 @@
       "rules": "Optional. Whole number.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The most days of this leave a balance can hold.</p><p><strong>Example.</strong> <code>60</code></p><p><strong>Why it matters.</strong> An annual leave balance above it is cut back to it as the time engine runs, when the time setting forfeit rule is <em>None</em>; balances worked out for payroll are capped at it too. 0 means no limit.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeSubGroupAbsence.AbsenceDeductionRuleId",
+      "label": "AbsenceDeductionRule",
+      "section": "EmployeeSubGroupAbsences",
+      "aliases": [
+        "loc:AbsenceDeductionRule",
+        "dom:EmployeeSubGroupAbsence_AbsenceDeductionRuleId"
+      ],
+      "rules": "Optional. Chosen from Absence Deduction Rule master data.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> For sick leave, the steps by which pay is reduced as sick days add up.</p><p><strong>Example.</strong> Kuwait Sick Leave Scale</p><p><strong>Why it matters.</strong> Read only on the grade's sick leave row — the type with code 3, or quota type Sick Leave. Left blank, sick leave is paid in full.</p>",
       "adminHtml": "",
       "stub": false
     },

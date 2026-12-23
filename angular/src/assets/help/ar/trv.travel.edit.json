@@ -5,7 +5,11 @@
   "entity": "HCMv3.TravelManagement.Travel",
   "overviewHtml": "<p>رحلة عمل، مع مراحلها وتكاليفها. اترك الرمز فارغاً ليُعطى الرقم التالي. ولا تُدفع الرحلات عبر الرواتب.</p><p>يحدد خيار <strong>موظف أو متقدم لوظيفة</strong> في أعلى النموذج المسافر: أحد موظفيك، أو متقدم لوظيفة تستقدمه الشركة، لإجراء مقابلة مثلاً. والرحلة تخص أحدهما فقط، وعند التبديل يُمسح الآخر.</p><p>تذهب رحلة الموظف إلى الموافقة تماماً كالرحلة التي يطلبها الموظف في الخدمة الذاتية، وتخضع للقواعد نفسها: يلزم مرحلة واحدة على الأقل، ولا يمكن أن يكون تاريخ الانتهاء قبل تاريخ البدء، ولا يجوز أن تتداخل التواريخ مع رحلة أخرى للموظف موافق عليها أو بانتظار الموافقة. ويرى المعتمد الوجهة والتواريخ والتكلفة الإجمالية.</p><p>أما رحلة المتقدم لوظيفة فتُحفظ مباشرة دون موافقة، لأن مسار الموافقة يُحدَّد بالموظف الذي يخصه الطلب — مديره ووحدته التنظيمية — والمتقدم لا مدير له ولا وحدة. ولا تنطبق عليها إلا قاعدة تاريخ الانتهاء. والرحلة التي أُرسلت للاعتماد لا يمكن نقلها لاحقاً من الموظف إلى متقدم لوظيفة.</p>",
   "aliasIndex": {
-    "loc:Employee": "Travel.EmployeeId",
+    "loc:Code": "Travel.Code",
+    "dom:Travel_Code": "Travel.Code",
+    "loc:Employee": "Travel.PartyType",
+    "dom:Travel_PartyType_Employee": "Travel.PartyType",
+    "dom:Travel_PartyType_Applicant": "Travel.PartyType",
     "dom:Travel_EmployeeId": "Travel.EmployeeId",
     "loc:Applicant": "Travel.ApplicantId",
     "dom:Travel_ApplicantId": "Travel.ApplicantId",
@@ -17,10 +21,88 @@
     "dom:Travel_EndDate": "Travel.EndDate",
     "loc:TotalTravelCost": "Travel.TotalTravelCost",
     "dom:Travel_TotalTravelCost": "Travel.TotalTravelCost",
+    "loc:TravelPurpose": "Travel.TravelPurpose",
+    "dom:Travel_TravelPurpose": "Travel.TravelPurpose",
     "loc:Comments": "Travel.Comments",
-    "dom:Travel_Comments": "Travel.Comments"
+    "dom:Travel_Comments": "Travel.Comments",
+    "loc:Departure": "TravelDetail.DepartureId",
+    "dom:TravelLeg_DepartureId": "TravelDetail.DepartureId",
+    "loc:Arrival": "TravelDetail.ArrivalId",
+    "dom:TravelLeg_ArrivalId": "TravelDetail.ArrivalId",
+    "loc:DepartureDate": "TravelDetail.DepartureDate",
+    "dom:TravelLeg_DepartureDate": "TravelDetail.DepartureDate",
+    "loc:ArrivalDate": "TravelDetail.ArrivalDate",
+    "dom:TravelLeg_ArrivalDate": "TravelDetail.ArrivalDate",
+    "loc:DepartureTime": "TravelDetail.DepartureTime",
+    "dom:TravelLeg_DepartureTime": "TravelDetail.DepartureTime",
+    "loc:ArrivalTime": "TravelDetail.ArrivalTime",
+    "dom:TravelLeg_ArrivalTime": "TravelDetail.ArrivalTime",
+    "loc:Hotel": "TravelDetail.HotelId",
+    "dom:TravelLeg_HotelId": "TravelDetail.HotelId",
+    "loc:TravelAirline": "TravelDetail.TravelAirlineId",
+    "dom:TravelLeg_TravelAirlineId": "TravelDetail.TravelAirlineId",
+    "loc:TotalNights": "TravelDetail.TotalNights",
+    "dom:TravelLeg_TotalNights": "TravelDetail.TotalNights",
+    "loc:NightStay": "TravelDetail.NightStay",
+    "dom:TravelLeg_NightStay": "TravelDetail.NightStay",
+    "loc:PerDiemPayPercentage": "TravelDetail.PerDiemPayPercentage",
+    "dom:TravelLeg_PerDiemPayPercentage": "TravelDetail.PerDiemPayPercentage",
+    "loc:VisaRequired": "TravelDetail.IsVisaRequired",
+    "dom:TravelLeg_IsVisaRequired": "TravelDetail.IsVisaRequired",
+    "loc:VisaComments": "TravelDetail.VisaComments",
+    "dom:TravelLeg_VisaComments": "TravelDetail.VisaComments",
+    "loc:HotelRequired": "TravelDetail.IsHotelRequired",
+    "dom:TravelLeg_IsHotelRequired": "TravelDetail.IsHotelRequired",
+    "loc:HotelComments": "TravelDetail.HotelComments",
+    "dom:TravelLeg_HotelComments": "TravelDetail.HotelComments",
+    "loc:AnyOtherExpense": "TravelDetail.AnyOtherExpense",
+    "dom:TravelLeg_AnyOtherExpense": "TravelDetail.AnyOtherExpense",
+    "loc:OtherComments": "TravelDetail.OtherComments",
+    "dom:TravelLeg_OtherComments": "TravelDetail.OtherComments",
+    "dom:TravelLeg_Comments": "TravelDetail.Comments",
+    "loc:TotalAmount": "TravelDetail.TotalAmount",
+    "dom:TravelLeg_TotalAmount": "TravelDetail.TotalAmount",
+    "loc:PerDiemRate": "TravelDetail.PerDiemRate",
+    "dom:TravelLeg_PerDiemRate": "TravelDetail.PerDiemRate",
+    "loc:PerDiemAmount": "TravelDetail.PerDiemAmount",
+    "dom:TravelLeg_PerDiemAmount": "TravelDetail.PerDiemAmount",
+    "loc:PerDiemPayAmount": "TravelDetail.PerDiemPayAmount",
+    "dom:TravelLeg_PerDiemPayAmount": "TravelDetail.PerDiemPayAmount",
+    "loc:ExpenseType": "TravelDetailCost.ExpenseTypeId",
+    "loc:Currency": "TravelDetailCost.CurrencyId",
+    "loc:Amount": "TravelDetailCost.Amount"
   },
   "fields": [
+    {
+      "id": "Travel.Code",
+      "label": "Code",
+      "section": "Travels",
+      "aliases": [
+        "loc:Code",
+        "dom:Travel_Code"
+      ],
+      "rules": "اختياري. إذا تُرك فارغاً، يُمنح الرقم التالي عند حفظ السجل. يجب ألا يتكرر في هذه القائمة.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> رمز قصير يعرّف هذا البند في قائمته.</p><p><strong>مثال.</strong> <code>001</code></p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Travel.PartyType",
+      "label": "Employee",
+      "section": "Travels",
+      "aliases": [
+        "loc:Employee",
+        "dom:Travel_PartyType_Employee",
+        "dom:Travel_PartyType_Applicant"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> يحدد ما إذا كانت السفرة لموظف أو لمتقدم لوظيفة. اختيار أحدهما يمسح الآخر.</p><p><strong>لماذا يهم.</strong> سفرة المتقدم تُحفظ بدون اعتماد ولا يُحتسب لها بدل يومي. وبعد إرسال السفرة للاعتماد لا يمكن تحويلها إلى متقدم.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "Travel.EmployeeId",
       "label": "Employee",
@@ -106,6 +188,20 @@
       "stub": false
     },
     {
+      "id": "Travel.TravelPurpose",
+      "label": "TravelPurpose",
+      "section": "Travels",
+      "aliases": [
+        "loc:TravelPurpose",
+        "dom:Travel_TravelPurpose"
+      ],
+      "rules": "اختياري. الحد الأقصى 4000 حرف.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> سبب السفر بعبارتك الخاصة.</p><p><strong>مثال.</strong> المراجعة السنوية مع المورّد</p><p><strong>لماذا يهم.</strong> يراه الموظف في شاشة سفراتي. للاطلاع فقط.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "Travel.Comments",
       "label": "Comments",
       "section": "Travels",
@@ -116,6 +212,444 @@
       "rules": "اختياري. الحد الأقصى 500 حرف.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> ملاحظات نصية حرة عن هذا السجل.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.DepartureId",
+      "label": "Departure",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:Departure",
+        "dom:TravelLeg_DepartureId"
+      ],
+      "rules": "إلزامي. يُختار من قائمة وجهات السفر.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "DepartureId"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> مكان بدء المرحلة.</p><p><strong>مثال.</strong> الكويت</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.ArrivalId",
+      "label": "Arrival",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:Arrival",
+        "dom:TravelLeg_ArrivalId"
+      ],
+      "rules": "إلزامي. يُختار من قائمة وجهات السفر.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "ArrivalId"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> مكان انتهاء المرحلة.</p><p><strong>مثال.</strong> دبي</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.DepartureDate",
+      "label": "DepartureDate",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:DepartureDate",
+        "dom:TravelLeg_DepartureDate"
+      ],
+      "rules": "إلزامي. تاريخ.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "DepartureDate"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> تاريخ المغادرة.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.ArrivalDate",
+      "label": "ArrivalDate",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:ArrivalDate",
+        "dom:TravelLeg_ArrivalDate"
+      ],
+      "rules": "إلزامي. تاريخ.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "ArrivalDate"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> تاريخ الوصول.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.DepartureTime",
+      "label": "DepartureTime",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:DepartureTime",
+        "dom:TravelLeg_DepartureTime"
+      ],
+      "rules": "إلزامي. تاريخ.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "DepartureTime"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> وقت المغادرة.</p><p><strong>مثال.</strong> 09:45</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.ArrivalTime",
+      "label": "ArrivalTime",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:ArrivalTime",
+        "dom:TravelLeg_ArrivalTime"
+      ],
+      "rules": "إلزامي. تاريخ.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "ArrivalTime"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> وقت الوصول.</p><p><strong>مثال.</strong> 09:45</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.HotelId",
+      "label": "Hotel",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:Hotel",
+        "dom:TravelLeg_HotelId"
+      ],
+      "rules": "اختياري. يُختار من قائمة الفنادق.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "HotelId"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الفندق، إن وُجد.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.TravelAirlineId",
+      "label": "TravelAirline",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:TravelAirline",
+        "dom:TravelLeg_TravelAirlineId"
+      ],
+      "rules": "اختياري. يُختار من قائمة شركات الطيران.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "TravelAirlineId"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> شركة الطيران، إن وُجدت.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.TotalNights",
+      "label": "TotalNights",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:TotalNights",
+        "dom:TravelLeg_TotalNights"
+      ],
+      "rules": "اختياري. رقم صحيح.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "TotalNights"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> عدد الليالي في الوجهة. يُستخدم لحساب البدل اليومي المتوقع.</p><p><strong>مثال.</strong> 3</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.NightStay",
+      "label": "NightStay",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:NightStay",
+        "dom:TravelLeg_NightStay"
+      ],
+      "rules": "نعم أو لا.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "NightStay"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> ما إذا كانت المرحلة تتضمن مبيتاً.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.PerDiemPayPercentage",
+      "label": "PerDiemPayPercentage",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:PerDiemPayPercentage",
+        "dom:TravelLeg_PerDiemPayPercentage"
+      ],
+      "rules": "اختياري. رقم.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "PerDiemPayPercentage"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> النسبة المئوية التي تُصرف من البدل اليومي لهذه الرحلة. وتبدأ الرحلة الجديدة بـ 100.</p><p><strong>مثال.</strong> <code>50</code> — نصف البدل اليومي، لرحلة تُوفَّر فيها الوجبات.</p><p><strong>لماذا يهم.</strong> لا تغيّر البدل اليومي نفسه، وهو عدد الليالي مضروباً في السعر. وتعرض لوحة البدل اليومي المتوقع البدل والمبلغ الذي يُصرف بهذه النسبة كليهما. وتُرفض القيم التي تقل عن 0 أو تزيد على 100. ولا تصرف الرواتب البدل اليومي للسفر بعد، فلا يُصرف منه شيء حالياً.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.IsVisaRequired",
+      "label": "VisaRequired",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:VisaRequired",
+        "dom:TravelLeg_IsVisaRequired"
+      ],
+      "rules": "نعم أو لا.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "IsVisaRequired"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> يبيّن أن هذه المرحلة تتطلب تأشيرة، ويفتح خانة لملاحظات التأشيرة.</p><p><strong>لماذا يهم.</strong> للاطلاع فقط: لا ينشئ طلب تأشيرة ولا يضيف تكلفة.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.VisaComments",
+      "label": "VisaComments",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:VisaComments",
+        "dom:TravelLeg_VisaComments"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "VisaComments"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> ملاحظات عن تأشيرة هذه المرحلة. تظهر عند تفعيل خيار التأشيرة مطلوبة.</p><p><strong>مثال.</strong> دخول لمرة واحدة، 30 يوماً</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.IsHotelRequired",
+      "label": "HotelRequired",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:HotelRequired",
+        "dom:TravelLeg_IsHotelRequired"
+      ],
+      "rules": "نعم أو لا.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "IsHotelRequired"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> يبيّن أن هذه المرحلة تتطلب فندقاً، ويفتح خانة لملاحظات الفندق.</p><p><strong>لماذا يهم.</strong> للاطلاع فقط: لا يتم أي حجز ولا تُضاف تكلفة.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.HotelComments",
+      "label": "HotelComments",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:HotelComments",
+        "dom:TravelLeg_HotelComments"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "HotelComments"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> ملاحظات عن فندق هذه المرحلة. تظهر عند تفعيل خيار الفندق مطلوب.</p><p><strong>مثال.</strong> قريب من مركز التدريب</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.AnyOtherExpense",
+      "label": "AnyOtherExpense",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:AnyOtherExpense",
+        "dom:TravelLeg_AnyOtherExpense"
+      ],
+      "rules": "نعم أو لا.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "AnyOtherExpense"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> يبيّن أنه من المتوقع وجود مصاريف أخرى في هذه المرحلة، ويفتح خانة لوصفها.</p><p><strong>لماذا يهم.</strong> للاطلاع فقط. لإدخال المصروف في الإجمالي أضفه كبند تكلفة.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.OtherComments",
+      "label": "OtherComments",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:OtherComments",
+        "dom:TravelLeg_OtherComments"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "OtherComments"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> وصف المصاريف الأخرى المتوقعة. تظهر عند تفعيل خيار المصاريف الأخرى المتوقعة.</p><p><strong>مثال.</strong> رسوم التسجيل في المؤتمر</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.Comments",
+      "label": "Comments",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:Comments",
+        "dom:TravelLeg_Comments"
+      ],
+      "rules": "اختياري. الحد الأقصى 500 حرف.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "Comments"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> ملاحظات نصية حرة عن هذا السجل.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.TotalAmount",
+      "label": "TotalAmount",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:TotalAmount",
+        "dom:TravelLeg_TotalAmount"
+      ],
+      "rules": "اختياري. رقم.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "TotalAmount"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> مجموع بنود تكلفة هذه المرحلة. وإجمالي السفرة هو مجموع مراحلها.</p><p><strong>مثال.</strong> 430.000</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.PerDiemRate",
+      "label": "PerDiemRate",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:PerDiemRate",
+        "dom:TravelLeg_PerDiemRate"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> البدل اليومي لهذا المسار، ويُحدد حسب الوجهة وملف راتب الموظف ودرجته في تاريخ المغادرة.</p><p><strong>مثال.</strong> 25.000</p><p><strong>لماذا يهم.</strong> الصفر يعني عدم وجود سطر مطابق في البدل اليومي للسفر، أو أن السفرة لمتقدم.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.PerDiemAmount",
+      "label": "PerDiemAmount",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:PerDiemAmount",
+        "dom:TravelLeg_PerDiemAmount"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> البدل اليومي الكامل للمرحلة: مجموع الليالي مضروباً في القيمة اليومية.</p><p><strong>مثال.</strong> 4 × 25.000 = 100.000</p><p><strong>لماذا يهم.</strong> تُضاف للمرحلة الجديدة تكلفة بهذا المبلغ. وتعديل المرحلة لاحقاً لا يحدّث ذلك البند، فصحّحه بنفسك.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.PerDiemPayAmount",
+      "label": "PerDiemPayAmount",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:PerDiemPayAmount",
+        "dom:TravelLeg_PerDiemPayAmount"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الجزء الذي يُصرف مع الراتب من البدل اليومي: مبلغ البدل اليومي مضروباً في نسبة الصرف.</p><p><strong>مثال.</strong> 100.000 بنسبة 50% = 50.000</p><p><strong>لماذا يهم.</strong> يعيد نظام الرواتب احتسابه في الشهر الذي تبدأ فيه السفرة، للسفرات النافذة.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetailCost.ExpenseTypeId",
+      "label": "ExpenseType",
+      "section": "TravelDetailCosts",
+      "aliases": [
+        "loc:ExpenseType"
+      ],
+      "rules": "إلزامي. يُختار من قائمة أنواع المصاريف.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetailCost",
+        "property": "ExpenseTypeId"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> نوع التكلفة.</p><p><strong>مثال.</strong> تذكرة طيران</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetailCost.CurrencyId",
+      "label": "Currency",
+      "section": "TravelDetailCosts",
+      "aliases": [
+        "loc:Currency"
+      ],
+      "rules": "اختياري. يُختار من قائمة العملات.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetailCost",
+        "property": "CurrencyId"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> العملة التي دُفعت بها التكلفة. اختياري.</p><p><strong>مثال.</strong> USD</p><p><strong>لماذا يهم.</strong> لا تُحوّل العملات في الإجماليات بل تُجمع المبالغ كما هي. أدخل المبالغ بعملتك المحلية إذا كنت تعتمد على الإجمالي.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetailCost.Amount",
+      "label": "Amount",
+      "section": "TravelDetailCosts",
+      "aliases": [
+        "loc:Amount"
+      ],
+      "rules": "إلزامي. رقم.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetailCost",
+        "property": "Amount"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> المبلغ.</p><p><strong>مثال.</strong> 180.000</p>",
       "adminHtml": "",
       "stub": false
     }

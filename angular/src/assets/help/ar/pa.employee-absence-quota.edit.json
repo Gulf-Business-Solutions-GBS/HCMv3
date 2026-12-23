@@ -5,10 +5,10 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeAbsenceQuota",
   "overviewHtml": "<p>استحقاق الموظف من نوع إجازة واحد خلال فترة استحقاق: المتراكم منه، والمستخدَم والمعدَّل والمُسقط.</p><p>يُبنى رصيد الإجازات في الخدمة الذاتية من الحصة التي تغطي فترة استحقاقها التاريخ. وفي الإجازة السنوية، يضيف محرك الوقت تراكم كل يوم إلى الحصة المتراكمة أثناء تشغيله.</p><p>عند فتح حصة قائمة، يعرض <strong>رصيد الحصة</strong> المتبقي منها كما في القائمة: المتراكم مطروحاً منه المستخدَم والمعدَّل والمُسقط. ويُحتسب ولا يمكن إدخاله يدوياً.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeAbsenceQuota.EmployeeId",
+    "dom:EmployeeAbsenceQuota_EmployeeId": "EmployeeAbsenceQuota.EmployeeId",
     "loc:AbsenceTypeId": "EmployeeAbsenceQuota.AbsenceTypeId",
     "dom:EmployeeAbsenceQuota_AbsenceTypeId": "EmployeeAbsenceQuota.AbsenceTypeId",
-    "loc:NotificationSent": "EmployeeAbsenceQuota.NotificationSent",
-    "dom:EmployeeAbsenceQuota_NotificationSent": "EmployeeAbsenceQuota.NotificationSent",
     "loc:EntitlementFrom": "EmployeeAbsenceQuota.EntitlementFrom",
     "dom:EmployeeAbsenceQuota_EntitlementFrom": "EmployeeAbsenceQuota.EntitlementFrom",
     "loc:EntitlementTo": "EmployeeAbsenceQuota.EntitlementTo",
@@ -24,9 +24,25 @@
     "loc:QuotaAdjusted": "EmployeeAbsenceQuota.QuotaAdjusted",
     "dom:EmployeeAbsenceQuota_QuotaAdjusted": "EmployeeAbsenceQuota.QuotaAdjusted",
     "loc:QuotaForfeited": "EmployeeAbsenceQuota.QuotaForfeited",
-    "dom:EmployeeAbsenceQuota_QuotaForfeited": "EmployeeAbsenceQuota.QuotaForfeited"
+    "dom:EmployeeAbsenceQuota_QuotaForfeited": "EmployeeAbsenceQuota.QuotaForfeited",
+    "loc:QuotaBalance": "EmployeeAbsenceQuota.QuotaBalance",
+    "dom:EmployeeAbsenceQuota_QuotaBalance": "EmployeeAbsenceQuota.QuotaBalance"
   },
   "fields": [
+    {
+      "id": "EmployeeAbsenceQuota.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeAbsenceQuotas",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeAbsenceQuota_EmployeeId"
+      ],
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يعود إليه هذا السجل. عند فتح النموذج من ملف الموظف نفسه يكون الموظف محدداً مسبقاً ولا يمكن تغييره.</p><p><strong>مثال.</strong> E-1042 - أحمد السالم</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeeAbsenceQuota.AbsenceTypeId",
       "label": "AbsenceTypeId",
@@ -39,20 +55,6 @@
       "when": null,
       "html": "<p><strong>ما هو.</strong> نوع الإجازة الذي تخصه هذه الحصة.</p><p><strong>مثال.</strong> إجازة سنوية</p>",
       "adminHtml": "<p>تُدار من إدارة الرواتب ← أنواع الإجازات.</p>",
-      "stub": false
-    },
-    {
-      "id": "EmployeeAbsenceQuota.NotificationSent",
-      "label": "NotificationSent",
-      "section": "EmployeeAbsenceQuotas",
-      "aliases": [
-        "loc:NotificationSent",
-        "dom:EmployeeAbsenceQuota_NotificationSent"
-      ],
-      "rules": "نعم أو لا.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> هل أُرسل إشعار بلوغ الحد الأقصى للإجازة السنوية.</p><p><strong>لماذا يهم.</strong> يلغيه محرك الوقت عندما يعود الرصيد إلى ما دون حد الإشعار، ليمكن إرسال الإشعار مرة أخرى.</p>",
-      "adminHtml": "",
       "stub": false
     },
     {
@@ -164,6 +166,21 @@
       "rules": "اختياري. رقم.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الأيام المُسقطة من هذه الحصة.</p><p><strong>مثال.</strong> 3</p><p><strong>لماذا يهم.</strong> تحدّثه احتسابات إسقاط الإجازات، ولا يحدّثه حفظ إسقاط يدوي.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeAbsenceQuota.QuotaBalance",
+      "label": "QuotaBalance",
+      "section": "EmployeeAbsenceQuotas",
+      "aliases": [
+        "loc:QuotaBalance",
+        "dom:EmployeeAbsenceQuota_QuotaBalance"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الأيام المتبقية في هذا الرصيد: المستحق ناقص المستخدم والمعدّل والمُسقط.</p><p><strong>مثال.</strong> 30 مستحق و12 مستخدم = 18</p><p><strong>لماذا يهم.</strong> تعتمد طلبات الإجازة والتسوية النهائية على هذا الاحتساب نفسه.</p>",
       "adminHtml": "",
       "stub": false
     }

@@ -1,0 +1,77 @@
+{
+  "helpId": "wf.employee-workflow-role.edit",
+  "lang": "ar",
+  "title": "أدوار سير العمل للموظف — إنشاء / تحرير",
+  "entity": "HCMv3.Workflow.EmployeeWorkflowRole",
+  "overviewHtml": "<p>يمنح الموظف دور اعتماد لفترة محددة. وتصل خطوات الاعتماد المسندة إلى هذا الدور إلى شاغليه الحاليين.</p>",
+  "aliasIndex": {
+    "loc:Employee": "EmployeeWorkflowRole.EmployeeId",
+    "dom:EmployeeWorkflowRole_EmployeeId": "EmployeeWorkflowRole.EmployeeId",
+    "dom:EmployeeWorkflowRole_EmployeeName": "EmployeeWorkflowRole.EmployeeId",
+    "loc:WorkflowRole": "EmployeeWorkflowRole.WorkflowRoleId",
+    "dom:EmployeeWorkflowRole_WorkflowRoleId": "EmployeeWorkflowRole.WorkflowRoleId",
+    "loc:StartDate": "EmployeeWorkflowRole.StartDate",
+    "dom:EmployeeWorkflowRole_StartDate": "EmployeeWorkflowRole.StartDate",
+    "loc:EndDate": "EmployeeWorkflowRole.EndDate",
+    "dom:EmployeeWorkflowRole_EndDate": "EmployeeWorkflowRole.EndDate"
+  },
+  "fields": [
+    {
+      "id": "EmployeeWorkflowRole.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeWorkflowRoles",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeWorkflowRole_EmployeeId",
+        "dom:EmployeeWorkflowRole_EmployeeName"
+      ],
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يعود إليه هذا السجل. عند فتح النموذج من ملف الموظف نفسه يكون الموظف محدداً مسبقاً ولا يمكن تغييره.</p><p><strong>مثال.</strong> E-1042 - أحمد السالم</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeWorkflowRole.WorkflowRoleId",
+      "label": "WorkflowRole",
+      "section": "EmployeeWorkflowRoles",
+      "aliases": [
+        "loc:WorkflowRole",
+        "dom:EmployeeWorkflowRole_WorkflowRoleId"
+      ],
+      "rules": "إلزامي. يُختار من قائمة أدوار سير العمل.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> دور الاعتماد الذي يشغله الموظف. خطوات الاعتماد المسندة إلى الدور تصل إلى شاغليه، وكذلك التصعيد وبنود إخلاء الطرف.</p><p><strong>مثال.</strong> مسؤول الموارد البشرية</p><p><strong>لماذا يهم.</strong> يُعتبر الموظف شاغلاً للدور فقط إذا وقع يوم إسناد الخطوة بين تاريخي البداية والنهاية، بما في ذلك هذان اليومان.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeWorkflowRole.StartDate",
+      "label": "StartDate",
+      "section": "EmployeeWorkflowRoles",
+      "aliases": [
+        "loc:StartDate",
+        "dom:EmployeeWorkflowRole_StartDate"
+      ],
+      "rules": "إلزامي. تاريخ.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> أول يوم يسري فيه هذا السجل.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeWorkflowRole.EndDate",
+      "label": "EndDate",
+      "section": "EmployeeWorkflowRoles",
+      "aliases": [
+        "loc:EndDate",
+        "dom:EmployeeWorkflowRole_EndDate"
+      ],
+      "rules": "إلزامي. تاريخ. لا يجوز أن يسبق تاريخ البداية.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> آخر يوم يسري فيه هذا السجل.</p>",
+      "adminHtml": "",
+      "stub": false
+    }
+  ]
+}

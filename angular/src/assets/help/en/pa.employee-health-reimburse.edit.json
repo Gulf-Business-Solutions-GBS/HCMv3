@@ -5,6 +5,9 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeHealthReimburse",
   "overviewHtml": "<p>A health reimbursement claim for the employee. Payroll pays claims whose payment date falls in the month it processes.</p><p>Every save checks the claim against the employee's entitlement for the date, whether it is entered here or requested through self-service: a claim is refused if the employee has no entitlement, if the amount is zero, or if another claim already exists for the same date. When the claim type is routed for approval, a claim entered here also waits for approval.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeHealthReimburse.EmployeeId",
+    "dom:EmployeeHealthReimburse_EmployeeId": "EmployeeHealthReimburse.EmployeeId",
+    "dom:EmployeeHealthReimburse_EmployeeName": "EmployeeHealthReimburse.EmployeeId",
     "loc:PaymentDate": "EmployeeHealthReimburse.PaymentDate",
     "dom:EmployeeHealthReimburse_PaymentDate": "EmployeeHealthReimburse.PaymentDate",
     "loc:Amount": "EmployeeHealthReimburse.Amount",
@@ -13,6 +16,21 @@
     "dom:EmployeeHealthReimburse_Comments": "EmployeeHealthReimburse.Comments"
   },
   "fields": [
+    {
+      "id": "EmployeeHealthReimburse.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeHealthReimburses",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeHealthReimburse_EmployeeId",
+        "dom:EmployeeHealthReimburse_EmployeeName"
+      ],
+      "rules": "Required. Chosen from the employee list.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee this record belongs to. Opened from an employee's own file, the employee is already filled in and cannot be changed.</p><p><strong>Example.</strong> E-1042 - Ahmad Al-Salem</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeeHealthReimburse.PaymentDate",
       "label": "PaymentDate",

@@ -29,6 +29,17 @@ permissions: [Pages.TravelManagement.TravelDetailCosts.Create]
 
 **القواعد.** إلزامي. يُختار من قائمة أنواع المصاريف.
 
+## Currency {#TravelDetailCost.CurrencyId}
+<!-- alias: loc:Currency, dom:TravelDetailCost_CurrencyId -->
+
+**ما هو.** العملة التي دُفعت بها التكلفة. اختياري.
+
+**مثال.** USD
+
+**لماذا يهم.** لا تُحوّل العملات في الإجماليات بل تُجمع المبالغ كما هي. أدخل المبالغ بعملتك المحلية إذا كنت تعتمد على الإجمالي.
+
+**القواعد.** اختياري. يُختار من قائمة العملات.
+
 ## Amount {#TravelDetailCost.Amount}
 <!-- alias: loc:Amount, dom:TravelDetailCost_Amount -->
 

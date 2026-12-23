@@ -24,17 +24,6 @@ permissions: [Pages.PayrollManagement.EmployeeSubGroupAbsences.Create]
 
 **القواعد.** اختياري. يُختار من قائمة أنواع الإجازات.
 
-## AbsenceDeductionRule {#EmployeeSubGroupAbsence.AbsenceDeductionRuleId}
-<!-- alias: loc:AbsenceDeductionRule, dom:EmployeeSubGroupAbsence_AbsenceDeductionRuleId -->
-
-**ما هو.** للإجازة المرضية، الخطوات التي يُخفَّض بها الأجر كلما تراكمت الأيام المرضية.
-
-**مثال.** سلّم الإجازة المرضية الكويتي
-
-**لماذا يهم.** لا يُقرأ إلا في سطر الإجازة المرضية للمجموعة الفرعية -- النوع ذو الرمز 3، أو نوع الحصة إجازة مرضية. وإذا تُرك فارغاً تُصرف الإجازة المرضية كاملة.
-
-**القواعد.** اختياري. يُختار من قائمة قواعد الخصم على الغياب.
-
 ## ChangeYear {#EmployeeSubGroupAbsence.ChangeYear}
 <!-- alias: loc:ChangeYear, dom:EmployeeSubGroupAbsence_ChangeYear -->
 
@@ -67,6 +56,17 @@ permissions: [Pages.PayrollManagement.EmployeeSubGroupAbsences.Create]
 **لماذا يهم.** يُخفَّض رصيد الإجازة السنوية الذي يتجاوزه إليه أثناء تشغيل محرك الوقت، إذا كانت قاعدة المصادرة في إعدادات الوقت *لا شيء*، وتُحدّ به أيضاً الأرصدة المحتسبة للرواتب. والقيمة 0 تعني بلا حد.
 
 **القواعد.** اختياري. رقم صحيح.
+
+## AbsenceDeductionRule {#EmployeeSubGroupAbsence.AbsenceDeductionRuleId}
+<!-- alias: loc:AbsenceDeductionRule, dom:EmployeeSubGroupAbsence_AbsenceDeductionRuleId -->
+
+**ما هو.** للإجازة المرضية، الخطوات التي يُخفَّض بها الأجر كلما تراكمت الأيام المرضية.
+
+**مثال.** سلّم الإجازة المرضية الكويتي
+
+**لماذا يهم.** لا يُقرأ إلا في سطر الإجازة المرضية للمجموعة الفرعية -- النوع ذو الرمز 3، أو نوع الحصة إجازة مرضية. وإذا تُرك فارغاً تُصرف الإجازة المرضية كاملة.
+
+**القواعد.** اختياري. يُختار من قائمة قواعد الخصم على الغياب.
 
 ## MaxLimitReachNotificationInDays {#EmployeeSubGroupAbsence.MaxLimitReachNotificationInDays}
 <!-- alias: loc:MaxLimitReachNotificationInDays, dom:EmployeeSubGroupAbsence_MaxLimitReachNotificationInDays -->

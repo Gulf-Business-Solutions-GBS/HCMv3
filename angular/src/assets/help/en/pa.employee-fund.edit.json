@@ -5,14 +5,38 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeFund",
   "overviewHtml": "<p>The employee's fund account — for example a savings or provident fund — over a period.</p><p>Payroll deducts the fund contribution according to the fund bands on the employee's grade, and creates this record itself if the employee has none. The account's totals are kept up to date from its fund details.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeFund.EmployeeId",
+    "dom:EmployeeFund_EmployeeId": "EmployeeFund.EmployeeId",
+    "dom:EmployeeFund_EmployeeName": "EmployeeFund.EmployeeId",
     "loc:StartDate": "EmployeeFund.StartDate",
     "dom:EmployeeFund_StartDate": "EmployeeFund.StartDate",
     "loc:EndDate": "EmployeeFund.EndDate",
     "dom:EmployeeFund_EndDate": "EmployeeFund.EndDate",
+    "loc:Amount": "EmployeeFund.Amount",
+    "dom:EmployeeFund_Amount": "EmployeeFund.Amount",
+    "loc:PaidAmount": "EmployeeFund.PaidAmount",
+    "dom:EmployeeFund_PaidAmount": "EmployeeFund.PaidAmount",
+    "loc:BalanceAmount": "EmployeeFund.BalanceAmount",
+    "dom:EmployeeFund_BalanceAmount": "EmployeeFund.BalanceAmount",
     "loc:Comments": "EmployeeFund.Comments",
     "dom:EmployeeFund_Comments": "EmployeeFund.Comments"
   },
   "fields": [
+    {
+      "id": "EmployeeFund.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeFunds",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeFund_EmployeeId",
+        "dom:EmployeeFund_EmployeeName"
+      ],
+      "rules": "Required. Chosen from the employee list.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee this record belongs to. Opened from an employee's own file, the employee is already filled in and cannot be changed.</p><p><strong>Example.</strong> E-1042 - Ahmad Al-Salem</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeeFund.StartDate",
       "label": "StartDate",
@@ -38,6 +62,48 @@
       "rules": "Required. Date value. Cannot be before the start date.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The last day this record applies.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeFund.Amount",
+      "label": "Amount",
+      "section": "EmployeeFunds",
+      "aliases": [
+        "loc:Amount",
+        "dom:EmployeeFund_Amount"
+      ],
+      "rules": "Optional. Number.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Everything put into this fund: the opening balance and all deductions. Added up from the fund's detail lines.</p><p><strong>Example.</strong> 900.000</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeFund.PaidAmount",
+      "label": "PaidAmount",
+      "section": "EmployeeFunds",
+      "aliases": [
+        "loc:PaidAmount",
+        "dom:EmployeeFund_PaidAmount"
+      ],
+      "rules": "Optional. Number.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Everything paid out of this fund to the employee. Added up from the fund's detail lines.</p><p><strong>Example.</strong> 300.000</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeFund.BalanceAmount",
+      "label": "BalanceAmount",
+      "section": "EmployeeFunds",
+      "aliases": [
+        "loc:BalanceAmount",
+        "dom:EmployeeFund_BalanceAmount"
+      ],
+      "rules": "Optional. Number.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> What is left in the fund: Amount less Paid Amount.</p><p><strong>Example.</strong> 600.000</p><p><strong>Why it matters.</strong> It refreshes when a detail line changes and when payroll runs.</p>",
       "adminHtml": "",
       "stub": false
     },

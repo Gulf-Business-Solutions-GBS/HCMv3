@@ -14,7 +14,11 @@
     "loc:StartDate": "Survey.StartDate",
     "dom:Survey_StartDate": "Survey.StartDate",
     "loc:EndDate": "Survey.EndDate",
-    "dom:Survey_EndDate": "Survey.EndDate"
+    "dom:Survey_EndDate": "Survey.EndDate",
+    "loc:OrderNo": "SurveyDetail.OrderNo",
+    "loc:Question": "SurveyDetail.Question",
+    "loc:QuestionType": "SurveyDetail.QuestionType",
+    "loc:Options": "SurveyDetail.Options"
   },
   "fields": [
     {
@@ -84,6 +88,74 @@
       "rules": "إلزامي. تاريخ. لا يجوز أن يسبق تاريخ البداية.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> آخر يوم يسري فيه هذا السجل.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "SurveyDetail.OrderNo",
+      "label": "OrderNo",
+      "section": "SurveyDetails",
+      "aliases": [
+        "loc:OrderNo"
+      ],
+      "rules": "اختياري. رقم صحيح.",
+      "column": {
+        "entity": "HCMv3.SurveyManagement.SurveyDetail",
+        "property": "OrderNo"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> موضع السؤال؛ الأرقام الأصغر تأتي أولاً.</p><p><strong>مثال.</strong> 1</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "SurveyDetail.Question",
+      "label": "Question",
+      "section": "SurveyDetails",
+      "aliases": [
+        "loc:Question"
+      ],
+      "rules": "إلزامي. الحد الأقصى 1000 حرف.",
+      "column": {
+        "entity": "HCMv3.SurveyManagement.SurveyDetail",
+        "property": "Question"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> السؤال.</p><p><strong>مثال.</strong> ما مدى رضاك عن مكان عملك؟</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "SurveyDetail.QuestionType",
+      "label": "QuestionType",
+      "section": "SurveyDetails",
+      "aliases": [
+        "loc:QuestionType"
+      ],
+      "rules": "إلزامي. إحدى القيم: مربع نص، قائمة اختيار واحد، قائمة اختيار متعدد.",
+      "column": {
+        "entity": "HCMv3.SurveyManagement.SurveyDetail",
+        "property": "QuestionType"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> طريقة الإجابة عن السؤال: نص حر، أو اختيار واحد من قائمة، أو عدة اختيارات.</p><p><strong>مثال.</strong> قائمة اختيار واحد</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "SurveyDetail.Options",
+      "label": "Options",
+      "section": "SurveyDetails",
+      "aliases": [
+        "loc:Options"
+      ],
+      "rules": "اختياري. الحد الأقصى 2000 حرف.",
+      "column": {
+        "entity": "HCMv3.SurveyManagement.SurveyDetail",
+        "property": "Options"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الخيارات، مفصولة بفواصل منقوطة.</p><p><strong>مثال.</strong> راضٍ جداً;راضٍ;غير راضٍ</p><p><strong>لماذا يهم.</strong> مطلوب لأسئلة \"قائمة اختيار واحد\" و\"قائمة اختيار متعدد\".</p>",
       "adminHtml": "",
       "stub": false
     }

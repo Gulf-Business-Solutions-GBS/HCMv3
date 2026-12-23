@@ -33,6 +33,15 @@ The descriptive details below are printed on the employee asset report.
 
 **Rules.** Optional. Maximum 256 characters.
 
+## Year {#Asset.Year}
+<!-- alias: loc:Year, dom:Asset_Year -->
+
+**What it is.** The year associated with the asset, typically a vehicle's model year.
+
+**Example.** `2022`
+
+**Rules.** Optional. Whole number.
+
 ## Color {#Asset.Color}
 <!-- alias: loc:Color, dom:Asset_Color -->
 
@@ -78,42 +87,6 @@ The descriptive details below are printed on the employee asset report.
 
 **Rules.** Optional. Maximum 64 characters.
 
-## Year {#Asset.Year}
-<!-- alias: loc:Year, dom:Asset_Year -->
-
-**What it is.** The year associated with the asset, typically a vehicle's model year.
-
-**Example.** `2022`
-
-**Rules.** Optional. Whole number.
-
-## ExpiryDate {#Asset.ExpiryDate}
-<!-- alias: loc:ExpiryDate, dom:Asset_ExpiryDate -->
-
-**What it is.** The date something about the asset expires, such as a vehicle's registration or an equipment warranty.
-
-**Rules.** Optional. Date value.
-
-## Value {#Asset.Value}
-<!-- alias: loc:Value, dom:Asset_Value -->
-
-**What it is.** The asset's value.
-
-**Example.** `8500`
-
-**Rules.** Optional. Number.
-
-## AssetType {#Asset.AssetTypeId}
-<!-- alias: loc:AssetType, dom:Asset_AssetTypeId -->
-
-**What it is.** The kind of asset, from the asset types list.
-
-**Rules.** Optional. Chosen from Asset Type master data.
-
-:::admin
-Asset types are maintained under General Master Info → Asset Types.
-:::
-
 ## Status {#Asset.Status}
 <!-- alias: loc:Status, dom:Asset_Status -->
 
@@ -122,15 +95,6 @@ Asset types are maintained under General Master Info → Asset Types.
 **Why it matters.** Only active assets are offered when employees request an asset through self-service.
 
 **Rules.** Required. One of: Active, Inactive.
-
-## AssetAllocationStatus {#Asset.AssetAllocationStatus}
-<!-- alias: loc:AssetAllocationStatus, dom:Asset_AssetAllocationStatus -->
-
-**What it is.** Whether the asset is currently issued to someone.
-
-**Why it matters.** Set by hand -- issuing the asset to an employee does not change it. It is shown on the asset report.
-
-**Rules.** Required. One of: Occupied, Unoccupied.
 
 ## Earning {#Asset.EarningWageTypeId}
 <!-- alias: loc:Earning, dom:Asset_EarningWageTypeId -->
@@ -153,3 +117,39 @@ Asset types are maintained under General Master Info → Asset Types.
 **Why it matters.** Recorded only; payroll does not read it at present.
 
 **Rules.** Optional. Chosen from Wage Type master data.
+
+## AssetType {#Asset.AssetTypeId}
+<!-- alias: loc:AssetType, dom:Asset_AssetTypeId -->
+
+**What it is.** The kind of asset, from the asset types list.
+
+**Rules.** Optional. Chosen from Asset Type master data.
+
+:::admin
+Asset types are maintained under General Master Info → Asset Types.
+:::
+
+## ExpiryDate {#Asset.ExpiryDate}
+<!-- alias: loc:ExpiryDate, dom:Asset_ExpiryDate -->
+
+**What it is.** The date something about the asset expires, such as a vehicle's registration or an equipment warranty.
+
+**Rules.** Optional. Date value.
+
+## Value {#Asset.Value}
+<!-- alias: loc:Value, dom:Asset_Value -->
+
+**What it is.** The asset's value.
+
+**Example.** `8500`
+
+**Rules.** Optional. Number.
+
+## AssetAllocationStatus {#Asset.AssetAllocationStatus}
+<!-- alias: loc:AssetAllocationStatus, dom:Asset_AssetAllocationStatus -->
+
+**What it is.** Whether the asset is currently issued to someone.
+
+**Why it matters.** Set by hand -- issuing the asset to an employee does not change it. It is shown on the asset report.
+
+**Rules.** Required. One of: Occupied, Unoccupied.

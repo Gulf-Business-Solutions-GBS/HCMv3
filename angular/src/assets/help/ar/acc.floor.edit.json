@@ -39,7 +39,7 @@
         "loc:Building",
         "dom:Floor_BuildingId"
       ],
-      "rules": "إلزامي. يُختار من قائمة المباني.",
+      "rules": "اختياري. يُختار من قائمة المباني.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> المبنى الذي يقع فيه الطابق.</p>",
       "adminHtml": "",

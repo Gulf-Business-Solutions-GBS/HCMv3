@@ -18,7 +18,7 @@ permissions: [Pages.PersonnelAdministration.EmployeeBenefitExceptions.Create]
 يبدأ الاستثناء الجديد من اليوم وبلا نهاية (31/12/9999) ما لم تغيّر التواريخ. ولا يجوز أن يغطي استثناءان للموظف نفسه والميزة نفسها التواريخ ذاتها، بينما يجوز ذلك بين استثناء تذكرة واستثناء مصاريف صحية.
 
 ## Employee {#EmployeeBenefitException.EmployeeId}
-<!-- alias: loc:Employee, dom:EmployeeBenefitException_EmployeeId -->
+<!-- alias: loc:Employee, dom:EmployeeBenefitException_EmployeeId, dom:EmployeeBenefitException_EmployeeName -->
 
 **ما هو.** الموظف الذي يُستبدل استحقاقه. يُختار من قائمة الموظفين عند فتح السجل من شاشة استثناء المزايا، ويكون ثابتاً عند فتحه من سجل الموظف نفسه.
 

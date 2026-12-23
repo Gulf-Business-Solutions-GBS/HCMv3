@@ -28,15 +28,6 @@ permissions: [Pages.PersonnelAdministration.EmployeeOnHolds.Create]
 من بين صيغ ملفات البنك، لا تستبعد الموظفين الموقوف تحويلهم إلا صيغة البنك الأهلي الكويتي (ABK). أما الصيغ الأخرى فلا تتحقق منه حالياً.
 :::
 
-## EmployeeActionId {#EmployeeOnHold.EmployeeActionId}
-<!-- alias: loc:EmployeeActionId, dom:EmployeeOnHold_EmployeeActionId -->
-
-**ما هو.** الإجراء الشخصي الذي ينتمي إليه هذا الإيقاف، إن وُجد.
-
-**لماذا يهم.** يُسجَّل كرابط فقط، ولا تقرؤه الرواتب.
-
-**القواعد.** اختياري. يُختار من قائمة.
-
 ## OnHold {#EmployeeOnHold.OnHold}
 <!-- alias: loc:OnHold, dom:EmployeeOnHold_OnHold -->
 

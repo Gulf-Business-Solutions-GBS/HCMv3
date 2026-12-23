@@ -45,39 +45,39 @@ Where an employee is housed and for how long. Each list below the location shows
 
 **What it is.** The location.
 
-**Rules.** Required. Chosen from Location master data.
+**Rules.** Optional. Chosen from Location master data.
 
 ## Building {#EmployeeAccommodation.BuildingId}
 <!-- alias: loc:Building, dom:EmployeeAccommodation_BuildingId -->
 
 **What it is.** The building.
 
-**Rules.** Required. Chosen from Building master data.
+**Rules.** Optional. Chosen from Building master data.
 
 ## Floor {#EmployeeAccommodation.FloorId}
 <!-- alias: loc:Floor, dom:EmployeeAccommodation_FloorId -->
 
 **What it is.** The floor.
 
-**Rules.** Required. Chosen from Floor master data.
+**Rules.** Optional. Chosen from Floor master data.
 
 ## Flat {#EmployeeAccommodation.FlatId}
 <!-- alias: loc:Flat, dom:EmployeeAccommodation_FlatId -->
 
 **What it is.** The flat.
 
-**Rules.** Required. Chosen from Flat master data.
+**Rules.** Optional. Chosen from Flat master data.
 
 ## Room {#EmployeeAccommodation.RoomId}
 <!-- alias: loc:Room, dom:EmployeeAccommodation_RoomId -->
 
 **What it is.** The room.
 
-**Rules.** Required. Chosen from Room master data.
+**Rules.** Optional. Chosen from Room master data.
 
 ## Bed {#EmployeeAccommodation.BedId}
 <!-- alias: loc:Bed, dom:EmployeeAccommodation_BedId -->
 
 **What it is.** The bed.
 
-**Rules.** Required. Chosen from Bed master data.
+**Rules.** Optional. Chosen from Bed master data.

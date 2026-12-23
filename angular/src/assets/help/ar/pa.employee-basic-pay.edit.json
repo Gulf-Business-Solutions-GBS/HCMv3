@@ -5,43 +5,30 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeBasicPay",
   "overviewHtml": "<p>رأس سجل أجر الموظف لفترة معينة. تحمل بنوده التفصيلية أنواع الأجور والمبالغ، ويحدد هذا السجل الدورية التي يُعبَّر بها عن الأجر.</p><p>تستخدم الرواتب سجل الأجر الأساسي الذي تغطي فترته تاريخ الدفع. ولا يؤدي حفظ سجل جديد إلى إغلاق السابق، ولا يُرفض إلا تكرار تاريخ البداية، لذا حدد تاريخ انتهاء السجل السابق بنفسك.</p><p>يجب أن يحتوي الراتب الأساسي على بند واحد على الأقل. يُرفض الحفظ دون أي بند، كما يُرفض حذف البند الأخير: فالرواتب تأخذ أجر الموظف وعملته من أحدث راتب أساسي، وسجل فارغ يوقف احتساب رواتب الموظف. لإيقاف الدفع من سجل ما، احذف السجل نفسه.</p>",
   "aliasIndex": {
-    "loc:StartDate": "EmployeeBasicPay.StartDate",
+    "loc:EffectiveDate": "EmployeeBasicPay.StartDate",
     "dom:EmployeeBasicPay_StartDate": "EmployeeBasicPay.StartDate",
-    "loc:EndDate": "EmployeeBasicPay.EndDate",
-    "dom:EmployeeBasicPay_EndDate": "EmployeeBasicPay.EndDate",
     "loc:PayType": "EmployeeBasicPay.PayType",
     "dom:EmployeeBasicPay_PayType": "EmployeeBasicPay.PayType",
+    "loc:TotalAmount": "EmployeeBasicPay.TotalAmount",
+    "dom:EmployeeBasicPay_TotalAmount": "EmployeeBasicPay.TotalAmount",
     "loc:PayInterval": "EmployeeBasicPay.PayInterval",
     "dom:EmployeeBasicPay_PayInterval": "EmployeeBasicPay.PayInterval",
-    "loc:EmployeeActionId": "EmployeeBasicPay.EmployeeActionId",
-    "dom:EmployeeBasicPay_EmployeeActionId": "EmployeeBasicPay.EmployeeActionId"
+    "loc:WageType": "EmployeeBasicPayDetail.WageTypeId",
+    "loc:Amount": "EmployeeBasicPayDetail.Amount",
+    "loc:Currency": "EmployeeBasicPayDetail.CurrencyId"
   },
   "fields": [
     {
       "id": "EmployeeBasicPay.StartDate",
-      "label": "StartDate",
+      "label": "EffectiveDate",
       "section": "EmployeeBasicPays",
       "aliases": [
-        "loc:StartDate",
+        "loc:EffectiveDate",
         "dom:EmployeeBasicPay_StartDate"
       ],
       "rules": "إلزامي. تاريخ. لا يجوز أن يبدأ سجلان للموظف نفسه في التاريخ نفسه.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> أول يوم يسري فيه هذا السجل.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeBasicPay.EndDate",
-      "label": "EndDate",
-      "section": "EmployeeBasicPays",
-      "aliases": [
-        "loc:EndDate",
-        "dom:EmployeeBasicPay_EndDate"
-      ],
-      "rules": "إلزامي. تاريخ.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> آخر يوم يسري فيه هذا السجل.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -60,6 +47,21 @@
       "stub": false
     },
     {
+      "id": "EmployeeBasicPay.TotalAmount",
+      "label": "TotalAmount",
+      "section": "EmployeeBasicPays",
+      "aliases": [
+        "loc:TotalAmount",
+        "dom:EmployeeBasicPay_TotalAmount"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> مجموع بنود الراتب في هذا السجل. يُحتسب أثناء الإدخال.</p><p><strong>مثال.</strong> 1,250.000</p><p><strong>لماذا يهم.</strong> يُصرف الراتب بناءً على البنود وليس على هذا الإجمالي. ويكون فارغاً إذا لم تكن لديك صلاحية الاطلاع على البنود.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "EmployeeBasicPay.PayInterval",
       "label": "PayInterval",
       "section": "EmployeeBasicPays",
@@ -74,16 +76,53 @@
       "stub": false
     },
     {
-      "id": "EmployeeBasicPay.EmployeeActionId",
-      "label": "EmployeeActionId",
-      "section": "EmployeeBasicPays",
+      "id": "EmployeeBasicPayDetail.WageTypeId",
+      "label": "WageType",
+      "section": "EmployeeBasicPayDetails",
       "aliases": [
-        "loc:EmployeeActionId",
-        "dom:EmployeeBasicPay_EmployeeActionId"
+        "loc:WageType"
       ],
-      "rules": "اختياري. يُختار من قائمة.",
+      "rules": "إلزامي. يُختار من قائمة أنواع الأجور.",
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.EmployeeBasicPayDetail",
+        "property": "WageTypeId"
+      },
       "when": null,
-      "html": "<p><strong>ما هو.</strong> الإجراء الشخصي الذي ينتمي إليه هذا التغيير في الأجر، إن وُجد.</p><p><strong>مثال.</strong> ترقية — 1 يناير 2026</p><p><strong>لماذا يهم.</strong> يُسجَّل كرابط فقط، ولا تقرؤه الرواتب.</p>",
+      "html": "<p><strong>ما هو.</strong> عنصر الأجر الذي يدفعه هذا البند.</p><p><strong>مثال.</strong> الراتب الأساسي</p><p><strong>لماذا يهم.</strong> لا يتكرر نوع الأجر في سجل الأجر الأساسي الواحد.</p>",
+      "adminHtml": "<p>يُدار من إدارة الرواتب ← أنواع الأجور.</p>",
+      "stub": false
+    },
+    {
+      "id": "EmployeeBasicPayDetail.Amount",
+      "label": "Amount",
+      "section": "EmployeeBasicPayDetails",
+      "aliases": [
+        "loc:Amount"
+      ],
+      "rules": "اختياري. رقم.",
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.EmployeeBasicPayDetail",
+        "property": "Amount"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> معدل نوع الأجر هذا، وفق دورية الأجر في سجل الأجر الأساسي.</p><p><strong>مثال.</strong> 850.000</p><p><strong>لماذا يهم.</strong> تستخدمه الرواتب معدلاً شهرياً أو يومياً أو بالساعة لنوع الأجر هذا، ويُنقل إلى قيود التكلفة والقيود المحاسبية.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeBasicPayDetail.CurrencyId",
+      "label": "Currency",
+      "section": "EmployeeBasicPayDetails",
+      "aliases": [
+        "loc:Currency"
+      ],
+      "rules": "إلزامي. يُختار من قائمة العملات.",
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.EmployeeBasicPayDetail",
+        "property": "CurrencyId"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> عملة المبلغ.</p><p><strong>مثال.</strong> KWD</p><p><strong>لماذا يهم.</strong> يقرؤها ملف القيود المحاسبية لترحيل أجر الموظف بهذه العملة.</p>",
       "adminHtml": "",
       "stub": false
     }

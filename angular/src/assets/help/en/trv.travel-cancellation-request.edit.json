@@ -1,0 +1,143 @@
+{
+  "helpId": "trv.travel-cancellation-request.edit",
+  "lang": "en",
+  "title": "Travel Cancellation Requests — Create / Edit",
+  "entity": "HCMv3.TravelManagement.TravelCancellationRequest",
+  "overviewHtml": "<p>A request to cancel a planned trip. Once it is approved, the trip is removed with its legs and costs.</p>",
+  "aliasIndex": {
+    "loc:Travel": "TravelCancellationRequest.TravelId",
+    "dom:TravelCancellationRequest_TravelId": "TravelCancellationRequest.TravelId",
+    "loc:Employee": "TravelCancellationRequest.EmployeeId",
+    "dom:TravelCancellationRequest_Employee": "TravelCancellationRequest.EmployeeId",
+    "loc:Applicant": "TravelCancellationRequest.Applicant",
+    "dom:TravelCancellationRequest_Applicant": "TravelCancellationRequest.Applicant",
+    "loc:TravelType": "TravelCancellationRequest.TravelType",
+    "dom:TravelCancellationRequest_TravelType": "TravelCancellationRequest.TravelType",
+    "loc:StartDate": "TravelCancellationRequest.StartDate",
+    "dom:TravelCancellationRequest_StartDate": "TravelCancellationRequest.StartDate",
+    "loc:EndDate": "TravelCancellationRequest.EndDate",
+    "dom:TravelCancellationRequest_EndDate": "TravelCancellationRequest.EndDate",
+    "loc:TravelCancelReason": "TravelCancellationRequest.TravelCancelReasonId",
+    "dom:TravelCancellationRequest_TravelCancelReasonId": "TravelCancellationRequest.TravelCancelReasonId",
+    "loc:RequestComments": "TravelCancellationRequest.RequestComments",
+    "dom:TravelCancellationRequest_RequestComments": "TravelCancellationRequest.RequestComments"
+  },
+  "fields": [
+    {
+      "id": "TravelCancellationRequest.TravelId",
+      "label": "Travel",
+      "section": "TravelCancellationRequests",
+      "aliases": [
+        "loc:Travel",
+        "dom:TravelCancellationRequest_TravelId"
+      ],
+      "rules": "Required. Chosen from Travel master data.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The trip to cancel. Only trips in effect, with no other cancellation request open or approved, are listed. It cannot be changed after saving.</p><p><strong>Why it matters.</strong> When the request is approved, the trip is removed with its legs and costs. If no approval is needed, that happens on saving.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelCancellationRequest.EmployeeId",
+      "label": "Employee",
+      "section": "TravelCancellationRequests",
+      "aliases": [
+        "loc:Employee",
+        "dom:TravelCancellationRequest_Employee"
+      ],
+      "rules": "Optional. Chosen from the employee list.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee who was to travel, filled in from the trip. The request follows this employee's approval chain.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelCancellationRequest.Applicant",
+      "label": "Applicant",
+      "section": "TravelCancellationRequests",
+      "aliases": [
+        "loc:Applicant",
+        "dom:TravelCancellationRequest_Applicant"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The job applicant who was to travel, filled in from the trip. Cancelling an applicant's trip needs no approval.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelCancellationRequest.TravelType",
+      "label": "TravelType",
+      "section": "TravelCancellationRequests",
+      "aliases": [
+        "loc:TravelType",
+        "dom:TravelCancellationRequest_TravelType"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The trip's travel type, filled in from the trip.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelCancellationRequest.StartDate",
+      "label": "StartDate",
+      "section": "TravelCancellationRequests",
+      "aliases": [
+        "loc:StartDate",
+        "dom:TravelCancellationRequest_StartDate"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The day the trip was to start, filled in from the trip.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelCancellationRequest.EndDate",
+      "label": "EndDate",
+      "section": "TravelCancellationRequests",
+      "aliases": [
+        "loc:EndDate",
+        "dom:TravelCancellationRequest_EndDate"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The day the trip was to end, filled in from the trip.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelCancellationRequest.TravelCancelReasonId",
+      "label": "TravelCancelReason",
+      "section": "TravelCancellationRequests",
+      "aliases": [
+        "loc:TravelCancelReason",
+        "dom:TravelCancellationRequest_TravelCancelReasonId"
+      ],
+      "rules": "Optional. Chosen from Travel Cancellation Reason master data.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Why the trip is being cancelled. Optional, and for information only.</p><p><strong>Example.</strong> Meeting postponed</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelCancellationRequest.RequestComments",
+      "label": "RequestComments",
+      "section": "TravelCancellationRequests",
+      "aliases": [
+        "loc:RequestComments",
+        "dom:TravelCancellationRequest_RequestComments"
+      ],
+      "rules": "Optional. Maximum 1000 characters.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Anything else to note about the cancellation. For information only.</p>",
+      "adminHtml": "",
+      "stub": false
+    }
+  ]
+}

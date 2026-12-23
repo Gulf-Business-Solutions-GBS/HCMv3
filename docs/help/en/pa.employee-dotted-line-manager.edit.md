@@ -16,7 +16,7 @@ A secondary, dotted-line manager for a period -- for example a project lead the 
 It is recorded for reference only: dotted-line managers do not see the employee in self-service, do not approve their requests and do not receive their notifications.
 
 ## Employee {#EmployeeDottedLineManager.EmployeeId}
-<!-- alias: loc:Employee, dom:EmployeeDottedLineManager_EmployeeId -->
+<!-- alias: loc:Employee, dom:EmployeeDottedLineManager_EmployeeId, dom:EmployeeDottedLineManager_EmployeeName -->
 
 **What it is.** The employee who has the dotted-line manager. Chosen from the list of employees when the record is opened from the Dotted Line Manager screen; fixed when it is opened from the employee's own record.
 

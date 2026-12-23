@@ -11,7 +11,7 @@
     "dom:EmployeeSubGroupFund_ToPay": "EmployeeSubGroupFund.ToPay",
     "loc:FundDedType": "EmployeeSubGroupFund.FundDedType",
     "dom:EmployeeSubGroupFund_FundDedType": "EmployeeSubGroupFund.FundDedType",
-    "loc:Percentage": "EmployeeSubGroupFund.Percentage",
+    "loc:PercentageWithSign": "EmployeeSubGroupFund.Percentage",
     "dom:EmployeeSubGroupFund_Percentage": "EmployeeSubGroupFund.Percentage",
     "loc:MinAmount": "EmployeeSubGroupFund.MinAmount",
     "dom:EmployeeSubGroupFund_MinAmount": "EmployeeSubGroupFund.MinAmount",
@@ -65,10 +65,10 @@
     },
     {
       "id": "EmployeeSubGroupFund.Percentage",
-      "label": "Percentage",
+      "label": "PercentageWithSign",
       "section": "EmployeeSubGroupFunds",
       "aliases": [
-        "loc:Percentage",
+        "loc:PercentageWithSign",
         "dom:EmployeeSubGroupFund_Percentage"
       ],
       "rules": "Optional. Number.",

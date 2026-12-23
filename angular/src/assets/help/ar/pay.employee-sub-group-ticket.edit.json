@@ -7,12 +7,14 @@
   "aliasIndex": {
     "loc:TicketType": "EmployeeSubGroupTicket.TicketTypeId",
     "dom:EmployeeSubGroupTicket_TicketTypeId": "EmployeeSubGroupTicket.TicketTypeId",
-    "loc:TicketCount": "EmployeeSubGroupTicket.TicketCount",
-    "dom:EmployeeSubGroupTicket_TicketCount": "EmployeeSubGroupTicket.TicketCount",
     "loc:StartDate": "EmployeeSubGroupTicket.StartDate",
     "dom:EmployeeSubGroupTicket_StartDate": "EmployeeSubGroupTicket.StartDate",
     "loc:EndDate": "EmployeeSubGroupTicket.EndDate",
     "dom:EmployeeSubGroupTicket_EndDate": "EmployeeSubGroupTicket.EndDate",
+    "loc:TicketCount": "EmployeeSubGroupTicket.TicketCount",
+    "dom:EmployeeSubGroupTicket_TicketCount": "EmployeeSubGroupTicket.TicketCount",
+    "loc:AccrualPeriod": "EmployeeSubGroupTicket.AccrualPeriod",
+    "dom:EmployeeSubGroupTicket_AccrualPeriod": "EmployeeSubGroupTicket.AccrualPeriod",
     "loc:MaxAmount": "EmployeeSubGroupTicket.MaxAmount",
     "dom:EmployeeSubGroupTicket_MaxAmount": "EmployeeSubGroupTicket.MaxAmount",
     "loc:FixAmount": "EmployeeSubGroupTicket.FixAmount",
@@ -20,9 +22,7 @@
     "loc:FareType": "EmployeeSubGroupTicket.FareType",
     "dom:EmployeeSubGroupTicket_FareType": "EmployeeSubGroupTicket.FareType",
     "loc:AgeLimit": "EmployeeSubGroupTicket.AgeLimit",
-    "dom:EmployeeSubGroupTicket_AgeLimit": "EmployeeSubGroupTicket.AgeLimit",
-    "loc:AccrualPeriod": "EmployeeSubGroupTicket.AccrualPeriod",
-    "dom:EmployeeSubGroupTicket_AccrualPeriod": "EmployeeSubGroupTicket.AccrualPeriod"
+    "dom:EmployeeSubGroupTicket_AgeLimit": "EmployeeSubGroupTicket.AgeLimit"
   },
   "fields": [
     {
@@ -36,20 +36,6 @@
       "rules": "اختياري. يُختار من قائمة.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> نوع التذكرة الذي يخصه هذا الاستحقاق.</p><p><strong>مثال.</strong> تذكرة الموظف</p><p><strong>لماذا يهم.</strong> نوع التذكرة <code>1</code> هو تذكرة الموظف نفسه، والبقية للعائلين.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeSubGroupTicket.TicketCount",
-      "label": "TicketCount",
-      "section": "EmployeeSubGroupTickets",
-      "aliases": [
-        "loc:TicketCount",
-        "dom:EmployeeSubGroupTicket_TicketCount"
-      ],
-      "rules": "اختياري. رقم صحيح.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> عدد التذاكر المكتسبة في كل فترة استحقاق.</p><p><strong>مثال.</strong> <code>1</code></p><p><strong>لماذا يهم.</strong> يراكمه محرك الوقت يوماً بيوم — على سنة، أو على سنتين لفترة <em>نصف سنوي</em> — إلا إذا كان نوع التذكرة يُستحق فوراً. ويستخدمه الصرف التلقائي للتذاكر استحقاقاً.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -78,6 +64,34 @@
       "rules": "اختياري. تاريخ. لا يجوز أن يسبق تاريخ البداية.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> آخر يوم يسري فيه هذا السجل.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeSubGroupTicket.TicketCount",
+      "label": "TicketCount",
+      "section": "EmployeeSubGroupTickets",
+      "aliases": [
+        "loc:TicketCount",
+        "dom:EmployeeSubGroupTicket_TicketCount"
+      ],
+      "rules": "اختياري. رقم صحيح.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> عدد التذاكر المكتسبة في كل فترة استحقاق.</p><p><strong>مثال.</strong> <code>1</code></p><p><strong>لماذا يهم.</strong> يراكمه محرك الوقت يوماً بيوم — على سنة، أو على سنتين لفترة <em>نصف سنوي</em> — إلا إذا كان نوع التذكرة يُستحق فوراً. ويستخدمه الصرف التلقائي للتذاكر استحقاقاً.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeSubGroupTicket.AccrualPeriod",
+      "label": "AccrualPeriod",
+      "section": "EmployeeSubGroupTickets",
+      "aliases": [
+        "loc:AccrualPeriod",
+        "dom:EmployeeSubGroupTicket_AccrualPeriod"
+      ],
+      "rules": "إلزامي. إحدى القيم: بلا تراكم، السنة الميلادية، السنة المالية، سنة العمل، نصف سنوي، لكل فترة توظيف، مخصص.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الفترة التي يسري عليها استحقاق التذاكر.</p><p><strong>مثال.</strong> سنة العمل</p><p><strong>لماذا يهم.</strong> يضيف الصرف التلقائي للتذاكر التذكرة في أول يوم من كل فترة. و<em>نصف سنوي</em> يوزّع التراكم على سنتين.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -135,20 +149,6 @@
       "when": null,
       "html": "<p><strong>ما هو.</strong> لتذكرة العائل، أكبر عمر يكون فيه العائل مستحقاً.</p><p><strong>مثال.</strong> <code>21</code></p><p><strong>لماذا يهم.</strong> يتجاوز الصرف التلقائي للتذاكر العائلين الأكبر من هذا العمر، والعائلين الذين لم يُسجَّل تاريخ ميلادهم، ما لم يكن لهم استثناء تذكرة.</p>",
       "adminHtml": "<p>حد العمر 0 يعني ألا يستحق أي عائل — لا يعني \"بلا حد\". حدّد أكبر عمر يستحق.</p>",
-      "stub": false
-    },
-    {
-      "id": "EmployeeSubGroupTicket.AccrualPeriod",
-      "label": "AccrualPeriod",
-      "section": "EmployeeSubGroupTickets",
-      "aliases": [
-        "loc:AccrualPeriod",
-        "dom:EmployeeSubGroupTicket_AccrualPeriod"
-      ],
-      "rules": "إلزامي. إحدى القيم: بلا تراكم، السنة الميلادية، السنة المالية، سنة العمل، نصف سنوي، لكل فترة توظيف، مخصص.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> الفترة التي يسري عليها استحقاق التذاكر.</p><p><strong>مثال.</strong> سنة العمل</p><p><strong>لماذا يهم.</strong> يضيف الصرف التلقائي للتذاكر التذكرة في أول يوم من كل فترة. و<em>نصف سنوي</em> يوزّع التراكم على سنتين.</p>",
-      "adminHtml": "",
       "stub": false
     }
   ]

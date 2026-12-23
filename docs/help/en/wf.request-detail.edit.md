@@ -85,7 +85,16 @@ One step of an approval chain: who approves it, whether one or all of them must,
 
 **Why it matters.** Person uses the workflow role. Person Manager is the requester's direct manager, and Manager Level 2 to 7 climb that many levels up the reporting line. If the line runs out before that level, or the option is None, the chain's default approver is used.
 
-**Rules.** Required. One of: None, Person, PersonManager, ManagerLevel2, ManagerLevel3, ManagerLevel4, ManagerLevel5, ManagerLevel6, ManagerLevel7.
+**Rules.** Required. One of: None, Person, PersonManager, ManagerLevel2, ManagerLevel3, ManagerLevel4, ManagerLevel5, ManagerLevel6, ManagerLevel7, PersonOnRequest.
+
+## RequestPersonField {#RequestDetail.RequestPersonField}
+<!-- alias: loc:RequestPersonField, dom:RequestDetail_RequestPersonField -->
+
+**What it is.** The field on the request that names the approver. Shown and required when Approver Person is "Person on Request". Fields are grouped by transaction, and each works only for its own transaction.
+
+**Why it matters.** If that field is empty on a request, or names the person who raised it, this step finds no approver and is skipped.
+
+**Rules.** Required.
 
 ## EscalateAfterDays {#RequestDetail.EscalateAfterDays}
 <!-- alias: loc:EscalateAfterDays, dom:RequestDetail_EscalateAfterDays -->

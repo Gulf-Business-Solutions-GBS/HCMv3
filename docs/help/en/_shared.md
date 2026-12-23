@@ -30,3 +30,9 @@ See docs/help/DESIGN.md §5.1.
 ## Comments {#*.Comments}
 
 **What it is.** Free-text notes about this record.
+
+## Employee {#*.EmployeeId}
+
+**What it is.** The employee this record belongs to. Opened from an employee's own file, the employee is already filled in and cannot be changed.
+
+**Example.** E-1042 - Ahmad Al-Salem

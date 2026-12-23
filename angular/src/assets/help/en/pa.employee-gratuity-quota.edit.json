@@ -18,7 +18,9 @@
     "loc:QuotaUsed": "EmployeeGratuityQuota.QuotaUsed",
     "dom:EmployeeGratuityQuota_QuotaUsed": "EmployeeGratuityQuota.QuotaUsed",
     "loc:QuotaAdjusted": "EmployeeGratuityQuota.QuotaAdjusted",
-    "dom:EmployeeGratuityQuota_QuotaAdjusted": "EmployeeGratuityQuota.QuotaAdjusted"
+    "dom:EmployeeGratuityQuota_QuotaAdjusted": "EmployeeGratuityQuota.QuotaAdjusted",
+    "loc:QuotaBalance": "EmployeeGratuityQuota.QuotaBalance",
+    "dom:EmployeeGratuityQuota_QuotaBalance": "EmployeeGratuityQuota.QuotaBalance"
   },
   "fields": [
     {
@@ -116,6 +118,21 @@
       "rules": "Optional. Number.",
       "when": null,
       "html": "<p><strong>What it is.</strong> Indemnity days adjusted.</p><p><strong>Example.</strong> 0</p><p><strong>Why it matters.</strong> Recorded only; the indemnity calculation does not read it at present.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeGratuityQuota.QuotaBalance",
+      "label": "QuotaBalance",
+      "section": "EmployeeGratuityQuotas",
+      "aliases": [
+        "loc:QuotaBalance",
+        "dom:EmployeeGratuityQuota_QuotaBalance"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The indemnity days still available: accrued, less used and adjusted.</p><p><strong>Example.</strong> 45 accrued, 10 used = 35</p><p><strong>Why it matters.</strong> An indemnity payment for more days than this is refused.</p>",
       "adminHtml": "",
       "stub": false
     }

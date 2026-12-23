@@ -27,7 +27,7 @@ permissions: [Pages.Recruitment.ApplicationStatuses.Create]
 **القواعد.** اختياري. يُختار من قائمة الوظائف الشاغرة.
 
 ## ApplicantCVs {#ApplicationStatus.ApplicantCVId}
-<!-- alias: loc:ApplicantCVs, dom:ApplicationStatus_ApplicantCVId -->
+<!-- alias: loc:ApplicantCV, dom:ApplicationStatus_ApplicantCVId -->
 
 **ما هو.** السيرة الذاتية التي تقدّم بها المرشح.
 
@@ -42,11 +42,16 @@ permissions: [Pages.Recruitment.ApplicationStatuses.Create]
 
 **لماذا يهم.** تنشئ مرحلة *التحق* الموظف. ويمكن لتقرير حالة الشواغر التصفية بها.
 
-**القواعد.** إلزامي. إحدى القيم: تم التقديم، مدرج في القائمة المختصرة، تمت المقابلة، عرض وظيفي، تم التعيين، مرفوض، باشر العمل.
+**القواعد.** إلزامي. إحدى القيم: تم التقديم، مدرج في القائمة المختصرة، تمت المقابلة، عرض وظيفي، تم التعيين، مرفوض، باشر العمل، Interview2، Interview3، OfferAccepted، OfferAcceptedNoShow، RejectOffer، معلق، InternalHire.
 
 :::admin
 يحصل الموظف المُنشأ عند *التحق* على رمز الموظف التالي، ويُبنى اسماه الكاملان من كل أجزاء الاسم، تماماً كما يحدث عند الحفظ في شاشة الموظف. ولا يُنشأ موظف إذا وُجد موظف له الأسماء الإنجليزية نفسها وتاريخ الميلاد نفسه. ويُرفض تغيير الحالة ولا يُنشأ موظف إذا لم تكن للمتقدم جنسية، أو إذا لم يكن تاريخ الالتحاق بعد تاريخ الميلاد، أو إذا كان لموظف نشط الرقم المدني نفسه. صحّح بيانات المتقدم ثم اضبط *التحق* مرة أخرى.
 :::
+
+## FullNameEn {#ApplicationStatus.ApplicantFullNameEn}
+<!-- alias: loc:FullNameEn, dom:ApplicationStatus_ApplicantFullNameEn -->
+
+**ما هو.** اسم المتقدم صاحب السيرة الذاتية المختارة. يتبع السيرة الذاتية ولا يمكن إدخاله.
 
 ## CoverLetter {#ApplicationStatus.CoverLetter}
 <!-- alias: loc:CoverLetter, dom:ApplicationStatus_CoverLetter -->

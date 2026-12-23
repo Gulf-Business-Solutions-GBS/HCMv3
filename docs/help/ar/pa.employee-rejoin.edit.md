@@ -25,7 +25,7 @@ permissions: [Pages.PersonnelAdministration.EmployeeRejoins.Create]
 :::
 
 ## RejoinDate {#EmployeeRejoin.RejoinDate}
-<!-- alias: loc:RejoinDate, dom:EmployeeRejoin_RejoinDate -->
+<!-- alias: loc:StartDate, dom:EmployeeRejoin_RejoinDate -->
 
 **ما هو.** تاريخ عودة الموظف.
 
@@ -59,7 +59,7 @@ permissions: [Pages.PersonnelAdministration.EmployeeRejoins.Create]
 **القواعد.** نعم أو لا.
 
 ## CarryForwardLeaveBalance {#EmployeeRejoin.CarryForwardLeaveBalance}
-<!-- alias: loc:CarryForwardLeaveBalance, dom:EmployeeRejoin_CarryForwardLeaveBalance -->
+<!-- alias: loc:RejoinWithPrevLeaveAccrual, dom:EmployeeRejoin_CarryForwardLeaveBalance -->
 
 **ما هو.** ما إذا كان رصيد الإجازة السنوية يعود مع الموظف.
 
@@ -70,7 +70,7 @@ permissions: [Pages.PersonnelAdministration.EmployeeRejoins.Create]
 **القواعد.** نعم أو لا.
 
 ## CarryForwardTicketBalance {#EmployeeRejoin.CarryForwardTicketBalance}
-<!-- alias: loc:CarryForwardTicketBalance, dom:EmployeeRejoin_CarryForwardTicketBalance -->
+<!-- alias: loc:RejoinWithPrevTicketAccrual, dom:EmployeeRejoin_CarryForwardTicketBalance -->
 
 **ما هو.** ما إذا كان رصيد التذاكر يعود مع الموظف.
 
@@ -81,7 +81,7 @@ permissions: [Pages.PersonnelAdministration.EmployeeRejoins.Create]
 **القواعد.** نعم أو لا.
 
 ## CarryForwardIndemnityBalance {#EmployeeRejoin.CarryForwardIndemnityBalance}
-<!-- alias: loc:CarryForwardIndemnityBalance, dom:EmployeeRejoin_CarryForwardIndemnityBalance -->
+<!-- alias: loc:RejoinWithPrevIndemnityAccrual, dom:EmployeeRejoin_CarryForwardIndemnityBalance -->
 
 **ما هو.** ما إذا كانت أيام مكافأة نهاية الخدمة المتراكمة للموظف تعود معه.
 
@@ -92,7 +92,7 @@ permissions: [Pages.PersonnelAdministration.EmployeeRejoins.Create]
 **القواعد.** نعم أو لا.
 
 ## CarryForwardLoanBalance {#EmployeeRejoin.CarryForwardLoanBalance}
-<!-- alias: loc:CarryForwardLoanBalance, dom:EmployeeRejoin_CarryForwardLoanBalance -->
+<!-- alias: loc:RejoinWithPrevLoan, dom:EmployeeRejoin_CarryForwardLoanBalance -->
 
 **ما هو.** ما إذا كانت القروض المستحقة عند الفصل تُسترد بعد عودة الموظف.
 

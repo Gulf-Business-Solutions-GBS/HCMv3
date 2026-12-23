@@ -57,7 +57,7 @@
         "loc:TrainingScheduleId",
         "dom:EmployeeTraining_TrainingScheduleId"
       ],
-      "rules": "إلزامي. يُختار من قائمة جداول التدريب.",
+      "rules": "اختياري. يُختار من قائمة جداول التدريب.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> مرة انعقاد الدورة.</p>",
       "adminHtml": "",

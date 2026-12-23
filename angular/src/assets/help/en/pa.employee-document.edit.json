@@ -5,22 +5,38 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeDocument",
   "overviewHtml": "<p>An official document held for the employee — a passport, civil ID, residency or licence — with its number and validity.</p><p>Whether the document is in or out follows its movements: while a withdrawal has not been returned, the document shows as out. Documents can also be added through self-service, and passports withdrawn there.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeDocument.EmployeeId",
+    "dom:EmployeeDocument_EmployeeId": "EmployeeDocument.EmployeeId",
     "loc:DocumentType": "EmployeeDocument.DocumentTypeId",
     "dom:EmployeeDocument_DocumentTypeId": "EmployeeDocument.DocumentTypeId",
-    "loc:DocumentNum": "EmployeeDocument.DocumentNum",
-    "dom:EmployeeDocument_DocumentNum": "EmployeeDocument.DocumentNum",
     "loc:IssueDate": "EmployeeDocument.IssueDate",
     "dom:EmployeeDocument_IssueDate": "EmployeeDocument.IssueDate",
+    "loc:DocumentNum": "EmployeeDocument.DocumentNum",
+    "dom:EmployeeDocument_DocumentNum": "EmployeeDocument.DocumentNum",
     "loc:ExpiryDate": "EmployeeDocument.ExpiryDate",
     "dom:EmployeeDocument_ExpiryDate": "EmployeeDocument.ExpiryDate",
     "loc:DocumentPlace": "EmployeeDocument.DocPlaceId",
     "dom:EmployeeDocument_DocPlaceId": "EmployeeDocument.DocPlaceId",
-    "loc:Description": "EmployeeDocument.Description",
-    "dom:EmployeeDocument_Description": "EmployeeDocument.Description",
     "loc:Comments": "EmployeeDocument.Comments",
-    "dom:EmployeeDocument_Comments": "EmployeeDocument.Comments"
+    "dom:EmployeeDocument_Comments": "EmployeeDocument.Comments",
+    "loc:Description": "EmployeeDocument.Description",
+    "dom:EmployeeDocument_Description": "EmployeeDocument.Description"
   },
   "fields": [
+    {
+      "id": "EmployeeDocument.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeDocuments",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeDocument_EmployeeId"
+      ],
+      "rules": "Required. Chosen from the employee list.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee this record belongs to. Opened from an employee's own file, the employee is already filled in and cannot be changed.</p><p><strong>Example.</strong> E-1042 - Ahmad Al-Salem</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeeDocument.DocumentTypeId",
       "label": "DocumentType",
@@ -36,20 +52,6 @@
       "stub": false
     },
     {
-      "id": "EmployeeDocument.DocumentNum",
-      "label": "DocumentNum",
-      "section": "EmployeeDocuments",
-      "aliases": [
-        "loc:DocumentNum",
-        "dom:EmployeeDocument_DocumentNum"
-      ],
-      "rules": "Optional. Maximum 128 characters.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The document number.</p><p><strong>Example.</strong> P01234567</p><p><strong>Why it matters.</strong> Required when the document is submitted through self-service.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "EmployeeDocument.IssueDate",
       "label": "IssueDate",
       "section": "EmployeeDocuments",
@@ -60,6 +62,20 @@
       "rules": "Required. Date value.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The date the document was issued.</p><p><strong>Example.</strong> 3 Mar 2022</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeDocument.DocumentNum",
+      "label": "DocumentNum",
+      "section": "EmployeeDocuments",
+      "aliases": [
+        "loc:DocumentNum",
+        "dom:EmployeeDocument_DocumentNum"
+      ],
+      "rules": "Optional. Maximum 128 characters.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The document number.</p><p><strong>Example.</strong> P01234567</p><p><strong>Why it matters.</strong> Required when the document is submitted through self-service.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -92,20 +108,6 @@
       "stub": false
     },
     {
-      "id": "EmployeeDocument.Description",
-      "label": "Description",
-      "section": "EmployeeDocuments",
-      "aliases": [
-        "loc:Description",
-        "dom:EmployeeDocument_Description"
-      ],
-      "rules": "Optional. Maximum 2000 characters.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> A description of the document.</p><p><strong>Example.</strong> Kuwait residency, Article 18</p><p><strong>Why it matters.</strong> Shown on the document and passport reports.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "EmployeeDocument.Comments",
       "label": "Comments",
       "section": "EmployeeDocuments",
@@ -116,6 +118,20 @@
       "rules": "Optional. Maximum 500 characters.",
       "when": null,
       "html": "<p><strong>What it is.</strong> Free-text notes about this record.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeDocument.Description",
+      "label": "Description",
+      "section": "EmployeeDocuments",
+      "aliases": [
+        "loc:Description",
+        "dom:EmployeeDocument_Description"
+      ],
+      "rules": "Optional. Maximum 2000 characters.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> A description of the document.</p><p><strong>Example.</strong> Kuwait residency, Article 18</p><p><strong>Why it matters.</strong> Shown on the document and passport reports.</p>",
       "adminHtml": "",
       "stub": false
     }

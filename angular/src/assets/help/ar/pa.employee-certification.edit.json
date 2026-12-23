@@ -18,12 +18,12 @@
     "dom:EmployeeCertification_InstitutionId": "EmployeeCertification.InstitutionId",
     "loc:Duration": "EmployeeCertification.Duration",
     "dom:EmployeeCertification_Duration": "EmployeeCertification.Duration",
+    "loc:CertificationType": "EmployeeCertification.CertificationType",
+    "dom:EmployeeCertification_CertificationType": "EmployeeCertification.CertificationType",
     "loc:Certificate": "EmployeeCertification.Certificate",
     "dom:EmployeeCertification_Certificate": "EmployeeCertification.Certificate",
     "loc:Grade": "EmployeeCertification.Grade",
-    "dom:EmployeeCertification_Grade": "EmployeeCertification.Grade",
-    "loc:CertificationType": "EmployeeCertification.CertificationType",
-    "dom:EmployeeCertification_CertificationType": "EmployeeCertification.CertificationType"
+    "dom:EmployeeCertification_Grade": "EmployeeCertification.Grade"
   },
   "fields": [
     {
@@ -49,7 +49,7 @@
         "loc:StartDate",
         "dom:EmployeeCertification_StartDate"
       ],
-      "rules": "إلزامي. تاريخ. يبدأ بتاريخ اليوم.",
+      "rules": "إلزامي. تاريخ.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> أول يوم يسري فيه هذا السجل.</p>",
       "adminHtml": "",
@@ -63,7 +63,7 @@
         "loc:EndDate",
         "dom:EmployeeCertification_EndDate"
       ],
-      "rules": "إلزامي. تاريخ. يبدأ بتاريخ 31/12/9999 (بلا نهاية). لا يجوز أن يسبق تاريخ البداية.",
+      "rules": "إلزامي. تاريخ. لا يجوز أن يسبق تاريخ البداية.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> آخر يوم يسري فيه هذا السجل.</p>",
       "adminHtml": "",
@@ -133,7 +133,7 @@
         "loc:Certificate",
         "dom:EmployeeCertification_Certificate"
       ],
-      "rules": "إلزامي. الحد الأقصى 256 حرفاً. لا يمكن تكرار الشهادة نفسها للموظف.",
+      "rules": "إلزامي. الحد الأقصى 256 حرفاً.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الشهادة الممنوحة.</p><p><strong>مثال.</strong> CPP</p>",
       "adminHtml": "",

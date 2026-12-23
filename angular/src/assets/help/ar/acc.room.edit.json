@@ -39,7 +39,7 @@
         "loc:Flat",
         "dom:Room_FlatId"
       ],
-      "rules": "إلزامي. يُختار من قائمة الشقق.",
+      "rules": "اختياري. يُختار من قائمة الشقق.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الشقة التي تقع فيها الغرفة.</p>",
       "adminHtml": "",

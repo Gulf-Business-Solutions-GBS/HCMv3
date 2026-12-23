@@ -18,7 +18,9 @@
     "loc:QuotaUsed": "EmployeeGratuityQuota.QuotaUsed",
     "dom:EmployeeGratuityQuota_QuotaUsed": "EmployeeGratuityQuota.QuotaUsed",
     "loc:QuotaAdjusted": "EmployeeGratuityQuota.QuotaAdjusted",
-    "dom:EmployeeGratuityQuota_QuotaAdjusted": "EmployeeGratuityQuota.QuotaAdjusted"
+    "dom:EmployeeGratuityQuota_QuotaAdjusted": "EmployeeGratuityQuota.QuotaAdjusted",
+    "loc:QuotaBalance": "EmployeeGratuityQuota.QuotaBalance",
+    "dom:EmployeeGratuityQuota_QuotaBalance": "EmployeeGratuityQuota.QuotaBalance"
   },
   "fields": [
     {
@@ -116,6 +118,21 @@
       "rules": "اختياري. رقم.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> أيام مكافأة نهاية الخدمة المعدَّلة.</p><p><strong>مثال.</strong> 0</p><p><strong>لماذا يهم.</strong> يُسجَّل فقط، ولا يقرؤه احتساب المكافأة حالياً.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeGratuityQuota.QuotaBalance",
+      "label": "QuotaBalance",
+      "section": "EmployeeGratuityQuotas",
+      "aliases": [
+        "loc:QuotaBalance",
+        "dom:EmployeeGratuityQuota_QuotaBalance"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> أيام مكافأة نهاية الخدمة المتبقية: المستحق ناقص المستخدم والمعدّل.</p><p><strong>مثال.</strong> 45 مستحق و10 مستخدم = 35</p><p><strong>لماذا يهم.</strong> لا يُقبل صرف مكافأة عن أيام تتجاوز هذا الرصيد.</p>",
       "adminHtml": "",
       "stub": false
     }

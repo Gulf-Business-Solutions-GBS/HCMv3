@@ -7,8 +7,6 @@
   "aliasIndex": {
     "loc:AbsenceType": "EmployeeSubGroupAbsence.AbsenceTypeId",
     "dom:EmployeeSubGroupAbsence_AbsenceTypeId": "EmployeeSubGroupAbsence.AbsenceTypeId",
-    "loc:AbsenceDeductionRule": "EmployeeSubGroupAbsence.AbsenceDeductionRuleId",
-    "dom:EmployeeSubGroupAbsence_AbsenceDeductionRuleId": "EmployeeSubGroupAbsence.AbsenceDeductionRuleId",
     "loc:StartDate": "EmployeeSubGroupAbsence.StartDate",
     "dom:EmployeeSubGroupAbsence_StartDate": "EmployeeSubGroupAbsence.StartDate",
     "loc:EndDate": "EmployeeSubGroupAbsence.EndDate",
@@ -19,6 +17,8 @@
     "dom:EmployeeSubGroupAbsence_TotalDays": "EmployeeSubGroupAbsence.TotalDays",
     "loc:MaxLimit": "EmployeeSubGroupAbsence.MaxLimit",
     "dom:EmployeeSubGroupAbsence_MaxLimit": "EmployeeSubGroupAbsence.MaxLimit",
+    "loc:AbsenceDeductionRule": "EmployeeSubGroupAbsence.AbsenceDeductionRuleId",
+    "dom:EmployeeSubGroupAbsence_AbsenceDeductionRuleId": "EmployeeSubGroupAbsence.AbsenceDeductionRuleId",
     "loc:MaxLimitReachNotificationInDays": "EmployeeSubGroupAbsence.MaxLimitReachNotificationInDays",
     "dom:EmployeeSubGroupAbsence_MaxLimitReachNotificationInDays": "EmployeeSubGroupAbsence.MaxLimitReachNotificationInDays"
   },
@@ -34,20 +34,6 @@
       "rules": "اختياري. يُختار من قائمة أنواع الإجازات.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> نوع الإجازة الذي يخصه هذا الاستحقاق.</p><p><strong>مثال.</strong> الإجازة السنوية</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeSubGroupAbsence.AbsenceDeductionRuleId",
-      "label": "AbsenceDeductionRule",
-      "section": "EmployeeSubGroupAbsences",
-      "aliases": [
-        "loc:AbsenceDeductionRule",
-        "dom:EmployeeSubGroupAbsence_AbsenceDeductionRuleId"
-      ],
-      "rules": "اختياري. يُختار من قائمة قواعد الخصم على الغياب.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> للإجازة المرضية، الخطوات التي يُخفَّض بها الأجر كلما تراكمت الأيام المرضية.</p><p><strong>مثال.</strong> سلّم الإجازة المرضية الكويتي</p><p><strong>لماذا يهم.</strong> لا يُقرأ إلا في سطر الإجازة المرضية للمجموعة الفرعية — النوع ذو الرمز 3، أو نوع الحصة إجازة مرضية. وإذا تُرك فارغاً تُصرف الإجازة المرضية كاملة.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -118,6 +104,20 @@
       "rules": "اختياري. رقم صحيح.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> أقصى عدد من أيام هذه الإجازة يمكن أن يحمله الرصيد.</p><p><strong>مثال.</strong> <code>60</code></p><p><strong>لماذا يهم.</strong> يُخفَّض رصيد الإجازة السنوية الذي يتجاوزه إليه أثناء تشغيل محرك الوقت، إذا كانت قاعدة المصادرة في إعدادات الوقت <em>لا شيء</em>، وتُحدّ به أيضاً الأرصدة المحتسبة للرواتب. والقيمة 0 تعني بلا حد.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeSubGroupAbsence.AbsenceDeductionRuleId",
+      "label": "AbsenceDeductionRule",
+      "section": "EmployeeSubGroupAbsences",
+      "aliases": [
+        "loc:AbsenceDeductionRule",
+        "dom:EmployeeSubGroupAbsence_AbsenceDeductionRuleId"
+      ],
+      "rules": "اختياري. يُختار من قائمة قواعد الخصم على الغياب.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> للإجازة المرضية، الخطوات التي يُخفَّض بها الأجر كلما تراكمت الأيام المرضية.</p><p><strong>مثال.</strong> سلّم الإجازة المرضية الكويتي</p><p><strong>لماذا يهم.</strong> لا يُقرأ إلا في سطر الإجازة المرضية للمجموعة الفرعية — النوع ذو الرمز 3، أو نوع الحصة إجازة مرضية. وإذا تُرك فارغاً تُصرف الإجازة المرضية كاملة.</p>",
       "adminHtml": "",
       "stub": false
     },

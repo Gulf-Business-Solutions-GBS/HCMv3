@@ -69,7 +69,7 @@ Unless the time setting *Enable Time Engine Autorun* is on, named employees are 
 
 **Why it matters.** Filled in and read-only once the area has a control record: the period's end for a regular run, the following period's end for an off-cycle run, and the chosen month's end for a simulation on another period. It can be typed only when the area has no control record, and the run is then refused anyway.
 
-**Rules.** Required. Date value.
+**Rules.** Required. Maximum 10 characters.
 
 ## OffCycleReason {#RunPayrollEngineInput.OffCycleReason}
 <!-- alias: loc:OffCycleReason, dom:PayrollEngine_OffCycleReason -->
@@ -91,7 +91,7 @@ Unless the time setting *Enable Time Engine Autorun* is on, named employees are 
 
 **Why it matters.** It must fall inside the month after the closed period, and the date picker only offers those days. It starts on today when today is in that month and the payroll setting *Pick Offcycle Payment* is *Current Date*, otherwise on that month's end. Not shown when the time setting *Enable Time Engine Autorun* is on, because the engine then ignores it and books the run to the month after the closed period.
 
-**Rules.** Optional. Date value.
+**Rules.** Optional. Maximum 10 characters.
 
 ## PayrollRunSimulation {#RunPayrollEngineInput.IsSimulation}
 <!-- alias: loc:PayrollRunSimulation, dom:PayrollEngine_IsSimulation -->
@@ -107,6 +107,13 @@ Unless the time setting *Enable Time Engine Autorun* is on, named employees are 
 :::admin
 The run still appears in the run history and the payroll log. When *Enable Time Engine Autorun* is on, the time engine runs for real as part of the simulation, as in the old system. The wage rules are the live ones, so a test shows what the real run would pay.
 :::
+
+## Current {#RunPayrollEngineInput.SimulationCurrent}
+<!-- alias: loc:Current, dom:PayrollEngine_SimulationCurrent -->
+
+**What it is.** Runs the simulation for the payroll area's current period. Shown only when Simulation is ticked. To try another month, choose the other period instead.
+
+**Why it matters.** Results go to the simulation registers, not the live ones, and replace those employees' earlier simulations. If payroll is set to run the time engine first, the time results are saved for real.
 
 ## PayrollRunOtherPeriod {#RunPayrollEngineInput.SimulationOtherPeriod}
 <!-- alias: loc:PayrollRunOtherPeriod, dom:PayrollEngine_SimulationOther -->

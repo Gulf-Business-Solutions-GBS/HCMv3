@@ -39,7 +39,7 @@
         "loc:Flat",
         "dom:Room_FlatId"
       ],
-      "rules": "Required. Chosen from Flat master data.",
+      "rules": "Optional. Chosen from Flat master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The flat the room is in.</p>",
       "adminHtml": "",

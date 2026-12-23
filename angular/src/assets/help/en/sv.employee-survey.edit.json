@@ -5,18 +5,20 @@
   "entity": "HCMv3.SurveyManagement.EmployeeSurvey",
   "overviewHtml": "<p>An employee's response to a survey. It is created the first time answers are submitted on the Take Survey screen, and later submissions update the same answers.</p>",
   "aliasIndex": {
-    "loc:Employees": "EmployeeSurvey.EmployeeId",
+    "loc:Employee": "EmployeeSurvey.EmployeeId",
     "dom:EmployeeSurvey_EmployeeId": "EmployeeSurvey.EmployeeId",
-    "loc:Surveys": "EmployeeSurvey.SurveyId",
-    "dom:EmployeeSurvey_SurveyId": "EmployeeSurvey.SurveyId"
+    "loc:Survey": "EmployeeSurvey.SurveyId",
+    "dom:EmployeeSurvey_SurveyId": "EmployeeSurvey.SurveyId",
+    "loc:Question": "EmployeeSurveyDetail.QuestionId",
+    "loc:Answer": "EmployeeSurveyDetail.Answer"
   },
   "fields": [
     {
       "id": "EmployeeSurvey.EmployeeId",
-      "label": "Employees",
+      "label": "Employee",
       "section": "EmployeeSurveys",
       "aliases": [
-        "loc:Employees",
+        "loc:Employee",
         "dom:EmployeeSurvey_EmployeeId"
       ],
       "rules": "Required. Chosen from the employee list.",
@@ -27,15 +29,49 @@
     },
     {
       "id": "EmployeeSurvey.SurveyId",
-      "label": "Surveys",
+      "label": "Survey",
       "section": "EmployeeSurveys",
       "aliases": [
-        "loc:Surveys",
+        "loc:Survey",
         "dom:EmployeeSurvey_SurveyId"
       ],
       "rules": "Required. Chosen from Survey master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The survey.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeSurveyDetail.QuestionId",
+      "label": "Question",
+      "section": "EmployeeSurveyDetails",
+      "aliases": [
+        "loc:Question"
+      ],
+      "rules": "Required. Chosen from Survey Detail master data.",
+      "column": {
+        "entity": "HCMv3.SurveyManagement.EmployeeSurveyDetail",
+        "property": "QuestionId"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The question.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeSurveyDetail.Answer",
+      "label": "Answer",
+      "section": "EmployeeSurveyDetails",
+      "aliases": [
+        "loc:Answer"
+      ],
+      "rules": "Optional. Maximum 2000 characters.",
+      "column": {
+        "entity": "HCMv3.SurveyManagement.EmployeeSurveyDetail",
+        "property": "Answer"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The answer given.</p><p><strong>Example.</strong> Satisfied</p>",
       "adminHtml": "",
       "stub": false
     }

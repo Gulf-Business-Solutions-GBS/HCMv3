@@ -65,6 +65,7 @@
     "loc:ProbationDays": "Employee.ProbationDays",
     "dom:Employee_ProbationDays": "Employee.ProbationDays",
     "loc:ProbationEndDate": "Employee.ProbationEndDate",
+    "dom:Employee_ProbationEndDate": "Employee.ProbationEndDate",
     "loc:RecruitmentType": "Employee.RecruitmentTypeId",
     "dom:Employee_RecruitmentTypeId": "Employee.RecruitmentTypeId",
     "loc:PreviousEmpCode": "Employee.PreviousEmpCode",
@@ -477,7 +478,7 @@
         "loc:CivilID",
         "dom:Employee_CivilID"
       ],
-      "rules": "Optional. Whole number.",
+      "rules": "Required. Whole number.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The 12-digit Kuwait Civil ID number. It must match the card exactly.</p><p><strong>Example.</strong> <code>288031400123</code></p><p><strong>Why it matters.</strong> Printed on government forms. Two active employees cannot share a Civil ID: the form refuses a number that another active employee already has.</p>",
       "adminHtml": "",
@@ -531,9 +532,10 @@
       "label": "ProbationEndDate",
       "section": "EmpCard_Employment",
       "aliases": [
-        "loc:ProbationEndDate"
+        "loc:ProbationEndDate",
+        "dom:Employee_ProbationEndDate"
       ],
-      "rules": "Set by the system when the record is saved; not entered on the form.",
+      "rules": "Optional. Date value.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The date probation ends.</p><p><strong>Example.</strong> <code>30 November 2024</code></p><p><strong>Why it matters.</strong> Calculated as the joining date plus the probation days, every time the record is saved. To change it, change either of those.</p>",
       "adminHtml": "",

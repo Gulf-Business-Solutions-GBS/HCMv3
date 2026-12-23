@@ -17,6 +17,33 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 
 وإعدادات موقع البصمة وإشعارات البصمة في آخر النموذج لا تُقرأ حالياً.
 
+## MarkWeekoffOnHoliday {#TimePolicy.MarkWeekoffOnHoliday}
+<!-- alias: loc:MarkWeekoffOnHoliday, dom:TimePolicy_markWeekoffOnHoliday -->
+
+**ما هو.** ما إذا كانت العطلة الرسمية الواقعة في يوم راحة أسبوعية تُعدّ راحة أسبوعية.
+
+**لماذا يهم.** إذا أُشِّر عليه، وفقط إذا كان الراتب الأساسي (نوع الأجر `1000`) على *أيام ثابتة شهرياً*، يُعامل هذا اليوم راحةً أسبوعية لا عطلة رسمية.
+
+**القواعد.** نعم أو لا.
+
+## AllowPunchInFromWorkLocationOnly {#TimePolicy.AllowPunchInFromWorkLocationOnly}
+<!-- alias: loc:AllowPunchInFromWorkLocationOnly, dom:TimePolicy_allowPunchInFromWorkLocationOnly -->
+
+**ما هو.** ما إذا كان تسجيل الدخول مسموحاً من موقع العمل فقط.
+
+**لماذا يهم.** تقرأه شاشة البصمة الجغرافية في الخدمة الذاتية. عند تفعيله يُعرض موقع عمل الموظف نفسه (من تعيينه التنظيمي الحالي) ويُختار مسبقاً لبصمة الحضور، ويُتحقق من البصمة وفق نطاق ذلك الموقع. وإذا لم يعرض أي إعداد موقع عمل، يستطيع الموظف البصمة من أي مكان.
+
+**القواعد.** نعم أو لا.
+
+## AllowPunchOutFromWorkLocationOnly {#TimePolicy.AllowPunchOutFromWorkLocationOnly}
+<!-- alias: loc:AllowPunchOutFromWorkLocationOnly, dom:TimePolicy_allowPunchOutFromWorkLocationOnly -->
+
+**ما هو.** ما إذا كان تسجيل الخروج مسموحاً من موقع العمل فقط.
+
+**لماذا يهم.** تقرأه شاشة البصمة الجغرافية في الخدمة الذاتية. عند تفعيله يُعرض موقع عمل الموظف نفسه (من تعيينه التنظيمي الحالي) ويُختار مسبقاً لبصمة الانصراف، ويُتحقق من البصمة وفق نطاق ذلك الموقع.
+
+**القواعد.** نعم أو لا.
+
 ## TimeMgmtStatus {#TimePolicy.TimeMgmtStatus}
 <!-- alias: loc:TimeMgmtStatus, dom:TimePolicy_TimeMgmtStatus -->
 
@@ -28,6 +55,15 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 
 **القواعد.** إلزامي. إحدى القيم: لا ينطبق، الوقت المخطط، الوقت الفعلي، كشف الدوام، الوقت المرن، الوقت المتغير.
 
+## AllowPunchInFromExtWorklocation {#TimePolicy.AllowPunchInFromExtWorklocation}
+<!-- alias: loc:AllowPunchInFromExtWorklocation, dom:TimePolicy_allowPunchInFromExtWorklocation -->
+
+**ما هو.** ما إذا كان تسجيل الدخول مسموحاً من موقع عمل خارجي.
+
+**لماذا يهم.** تقرأه شاشة البصمة الجغرافية في الخدمة الذاتية. عند تفعيله تُعرض مواقع العمل الإضافية للموظف السارية اليوم (بما في ذلك يومها الأخير) لبصمة الحضور، ويُتحقق من البصمة وفق نطاق الموقع المختار.
+
+**القواعد.** نعم أو لا.
+
 ## TimeEventRule {#TimePolicy.TimeEventRule}
 <!-- alias: loc:TimeEventRule, dom:TimePolicy_TimeEventRule -->
 
@@ -38,6 +74,15 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 **لماذا يهم.** أول دخول أو آخره، وأول خروج أو آخره، بحسب الاسم. أما *غير منطبق* فلا يأخذ أي بصمة، فيبدو كل يوم بلا بصمات.
 
 **القواعد.** إلزامي. إحدى القيم: لا ينطبق، أول دخول وأول خروج، أول دخول وآخر خروج، آخر دخول وأول خروج، آخر دخول وآخر خروج.
+
+## AllowPunchOutFromExtWorklocation {#TimePolicy.AllowPunchOutFromExtWorklocation}
+<!-- alias: loc:AllowPunchOutFromExtWorklocation, dom:TimePolicy_allowPunchOutFromExtWorklocation -->
+
+**ما هو.** ما إذا كان تسجيل الخروج مسموحاً من موقع عمل خارجي.
+
+**لماذا يهم.** تقرأه شاشة البصمة الجغرافية في الخدمة الذاتية. عند تفعيله تُعرض مواقع العمل الإضافية للموظف السارية اليوم (بما في ذلك يومها الأخير) لبصمة الانصراف، ويُتحقق من البصمة وفق نطاق الموقع المختار.
+
+**القواعد.** نعم أو لا.
 
 ## MonthlyToleranceType {#TimePolicy.MonthlyToleranceType}
 <!-- alias: loc:MonthlyToleranceType, dom:TimePolicy_MonthlyToleranceType -->
@@ -51,7 +96,7 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 **القواعد.** إلزامي. إحدى القيم: لم يتم اختياره، احتساب فترة السماح الشهرية على الفعلي، احتساب فترة السماح الشهرية على الخصم.
 
 ## MonthlyAfterTolerance {#TimePolicy.MonthlyAfterTolerance}
-<!-- alias: loc:MonthlyAfterTolerance, dom:TimePolicy_MonthlyAfterTolerance -->
+<!-- alias: loc:MonthlyAfterTolerance, dom:TimePolicy_monthlyAfterTolerance -->
 
 **ما هو.** دقائق التأخير والانصراف المبكر المسموح بها على مدى الشهر.
 
@@ -62,7 +107,7 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 **القواعد.** اختياري. رقم.
 
 ## OtMinLimit {#TimePolicy.OTMinLimit}
-<!-- alias: loc:OtMinLimit, dom:TimePolicy_OtMinLimit -->
+<!-- alias: loc:OtMinLimit, dom:TimePolicy_otMinLimit -->
 
 **ما هو.** أقل عمل إضافي يُحتسب، بالدقائق.
 
@@ -72,53 +117,8 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 
 **القواعد.** اختياري. رقم.
 
-## MarkWeekoffOnHoliday {#TimePolicy.MarkWeekoffOnHoliday}
-<!-- alias: loc:MarkWeekoffOnHoliday, dom:TimePolicy_MarkWeekoffOnHoliday -->
-
-**ما هو.** ما إذا كانت العطلة الرسمية الواقعة في يوم راحة أسبوعية تُعدّ راحة أسبوعية.
-
-**لماذا يهم.** إذا أُشِّر عليه، وفقط إذا كان الراتب الأساسي (نوع الأجر `1000`) على *أيام ثابتة شهرياً*، يُعامل هذا اليوم راحةً أسبوعية لا عطلة رسمية.
-
-**القواعد.** نعم أو لا.
-
-## AllowPunchInFromWorkLocationOnly {#TimePolicy.AllowPunchInFromWorkLocationOnly}
-<!-- alias: loc:AllowPunchInFromWorkLocationOnly, dom:TimePolicy_AllowPunchInFromWorkLocationOnly -->
-
-**ما هو.** ما إذا كان تسجيل الدخول مسموحاً من موقع العمل فقط.
-
-**لماذا يهم.** تقرأه شاشة البصمة الجغرافية في الخدمة الذاتية. عند تفعيله يُعرض موقع عمل الموظف نفسه (من تعيينه التنظيمي الحالي) ويُختار مسبقاً لبصمة الحضور، ويُتحقق من البصمة وفق نطاق ذلك الموقع. وإذا لم يعرض أي إعداد موقع عمل، يستطيع الموظف البصمة من أي مكان.
-
-**القواعد.** نعم أو لا.
-
-## AllowPunchOutFromWorkLocationOnly {#TimePolicy.AllowPunchOutFromWorkLocationOnly}
-<!-- alias: loc:AllowPunchOutFromWorkLocationOnly, dom:TimePolicy_AllowPunchOutFromWorkLocationOnly -->
-
-**ما هو.** ما إذا كان تسجيل الخروج مسموحاً من موقع العمل فقط.
-
-**لماذا يهم.** تقرأه شاشة البصمة الجغرافية في الخدمة الذاتية. عند تفعيله يُعرض موقع عمل الموظف نفسه (من تعيينه التنظيمي الحالي) ويُختار مسبقاً لبصمة الانصراف، ويُتحقق من البصمة وفق نطاق ذلك الموقع.
-
-**القواعد.** نعم أو لا.
-
-## AllowPunchInFromExtWorklocation {#TimePolicy.AllowPunchInFromExtWorklocation}
-<!-- alias: loc:AllowPunchInFromExtWorklocation, dom:TimePolicy_AllowPunchInFromExtWorklocation -->
-
-**ما هو.** ما إذا كان تسجيل الدخول مسموحاً من موقع عمل خارجي.
-
-**لماذا يهم.** تقرأه شاشة البصمة الجغرافية في الخدمة الذاتية. عند تفعيله تُعرض مواقع العمل الإضافية للموظف السارية اليوم (بما في ذلك يومها الأخير) لبصمة الحضور، ويُتحقق من البصمة وفق نطاق الموقع المختار.
-
-**القواعد.** نعم أو لا.
-
-## AllowPunchOutFromExtWorklocation {#TimePolicy.AllowPunchOutFromExtWorklocation}
-<!-- alias: loc:AllowPunchOutFromExtWorklocation, dom:TimePolicy_AllowPunchOutFromExtWorklocation -->
-
-**ما هو.** ما إذا كان تسجيل الخروج مسموحاً من موقع عمل خارجي.
-
-**لماذا يهم.** تقرأه شاشة البصمة الجغرافية في الخدمة الذاتية. عند تفعيله تُعرض مواقع العمل الإضافية للموظف السارية اليوم (بما في ذلك يومها الأخير) لبصمة الانصراف، ويُتحقق من البصمة وفق نطاق الموقع المختار.
-
-**القواعد.** نعم أو لا.
-
 ## IsFaceRequired {#TimePolicy.IsFaceRequired}
-<!-- alias: loc:IsFaceRequired, dom:TimePolicy_IsFaceRequired -->
+<!-- alias: loc:IsFaceRequired, dom:TimePolicy_isFaceRequired -->
 
 **ما هو.** ما إذا كان التعرف على الوجه مطلوباً عند البصمة.
 
@@ -127,7 +127,7 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 **القواعد.** نعم أو لا.
 
 ## ShouldSignIn {#TimePolicy.ShouldSignIn}
-<!-- alias: loc:ShouldSignIn, dom:TimePolicy_ShouldSignIn -->
+<!-- alias: loc:ShouldSignIn, dom:TimePolicy_shouldSignIn -->
 
 **ما هو.** ما إذا كان يجب على موظفي هذه السياسة تسجيل بصمة الدخول في بداية المناوبة.
 
@@ -136,7 +136,7 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 **القواعد.** نعم أو لا.
 
 ## ShouldSignOut {#TimePolicy.ShouldSignOut}
-<!-- alias: loc:ShouldSignOut, dom:TimePolicy_ShouldSignOut -->
+<!-- alias: loc:ShouldSignOut, dom:TimePolicy_shouldSignOut -->
 
 **ما هو.** ما إذا كان يجب على موظفي هذه السياسة تسجيل بصمة الخروج في نهاية المناوبة.
 
@@ -145,7 +145,7 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 **القواعد.** نعم أو لا.
 
 ## CalcLateInAfterTolerance {#TimePolicy.CalcLateInAfterTolerance}
-<!-- alias: loc:CalcLateInAfterTolerance, dom:TimePolicy_CalcLateInAfterTolerance -->
+<!-- alias: loc:CalcLateInAfterTolerance, dom:TimePolicy_calcLateInAfterTolerance -->
 
 **ما هو.** ما إذا كان التأخير الذي يتجاوز السماح يُخصم عن الدقائق الزائدة عليه فقط.
 
@@ -154,7 +154,7 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 **القواعد.** نعم أو لا.
 
 ## CalcEarlyOutAfterTolerance {#TimePolicy.CalcEarlyOutAfterTolerance}
-<!-- alias: loc:CalcEarlyOutAfterTolerance, dom:TimePolicy_CalcEarlyOutAfterTolerance -->
+<!-- alias: loc:CalcEarlyOutAfterTolerance, dom:TimePolicy_calcEarlyOutAfterTolerance -->
 
 **ما هو.** ما إذا كان الانصراف المبكر الذي يتجاوز السماح يُخصم عن الدقائق الزائدة عليه فقط.
 
@@ -163,7 +163,7 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 **القواعد.** نعم أو لا.
 
 ## ClockInLimit {#TimePolicy.ClockInLimit}
-<!-- alias: loc:ClockInLimit, dom:TimePolicy_ClockInLimit -->
+<!-- alias: loc:ClockInLimit, dom:TimePolicy_clockInLimit -->
 
 **ما هو.** عدد الدقائق قبل بداية المناوبة وبعده التي يبحث فيها محرك الوقت عن تلك البصمة.
 
@@ -174,7 +174,7 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 **القواعد.** اختياري. رقم.
 
 ## ClockOutLimit {#TimePolicy.ClockOutLimit}
-<!-- alias: loc:ClockOutLimit, dom:TimePolicy_ClockOutLimit -->
+<!-- alias: loc:ClockOutLimit, dom:TimePolicy_clockOutLimit -->
 
 **ما هو.** عدد الدقائق قبل نهاية المناوبة وبعده التي يبحث فيها محرك الوقت عن تلك البصمة.
 
@@ -185,7 +185,7 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 **القواعد.** اختياري. رقم.
 
 ## LateInTolerance {#TimePolicy.LateInTolerance}
-<!-- alias: loc:LateInTolerance, dom:TimePolicy_LateInTolerance -->
+<!-- alias: loc:LateInTolerance, dom:TimePolicy_lateInTolerance -->
 
 **ما هو.** دقائق التأخير المسموح بها قبل أي خصم.
 
@@ -196,7 +196,7 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 **القواعد.** اختياري. رقم.
 
 ## EarlyOutTolerance {#TimePolicy.EarlyOutTolerance}
-<!-- alias: loc:EarlyOutTolerance, dom:TimePolicy_EarlyOutTolerance -->
+<!-- alias: loc:EarlyOutTolerance, dom:TimePolicy_earlyOutTolerance -->
 
 **ما هو.** دقائق الانصراف المبكر المسموح بها قبل أي خصم.
 
@@ -207,7 +207,7 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 **القواعد.** اختياري. رقم.
 
 ## MonthlyLateInTolerance {#TimePolicy.MonthlyLateInTolerance}
-<!-- alias: loc:MonthlyLateInTolerance, dom:TimePolicy_MonthlyLateInTolerance -->
+<!-- alias: loc:MonthlyLateInTolerance, dom:TimePolicy_monthlyLateInTolerance -->
 
 **ما هو.** دقائق التأخير المسموح بها شهرياً.
 
@@ -216,7 +216,7 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 **القواعد.** اختياري. رقم.
 
 ## MonthlyEarlyOutTolerance {#TimePolicy.MonthlyEarlyOutTolerance}
-<!-- alias: loc:MonthlyEarlyOutTolerance, dom:TimePolicy_MonthlyEarlyOutTolerance -->
+<!-- alias: loc:MonthlyEarlyOutTolerance, dom:TimePolicy_monthlyEarlyOutTolerance -->
 
 **ما هو.** دقائق الانصراف المبكر المسموح بها شهرياً.
 
@@ -225,7 +225,7 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 **القواعد.** اختياري. رقم.
 
 ## IsMissedPunchInNotiEnabled {#TimePolicy.IsMissedPunchInNotiEnabled}
-<!-- alias: loc:IsMissedPunchInNotiEnabled, dom:TimePolicy_IsMissedPunchInNotiEnabled -->
+<!-- alias: loc:IsMissedPunchInNotiEnabled, dom:TimePolicy_isMissedPunchInNotiEnabled -->
 
 **ما هو.** ما إذا كان عدم تسجيل الدخول يرسل إشعاراً.
 
@@ -233,17 +233,8 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 
 **القواعد.** نعم أو لا.
 
-## MissedPunchInNotiTimeLimit {#TimePolicy.MissedPunchInNotiTimeLimit}
-<!-- alias: loc:MissedPunchInNotiTimeLimit, dom:TimePolicy_MissedPunchInNotiTimeLimit -->
-
-**ما هو.** الدقائق بعد بداية المناوبة قبل الإشعار بعدم تسجيل الدخول.
-
-**لماذا يهم.** لا يُقرأ حالياً.
-
-**القواعد.** اختياري. رقم.
-
 ## IsLatePunchInNotiEnabled {#TimePolicy.IsLatePunchInNotiEnabled}
-<!-- alias: loc:IsLatePunchInNotiEnabled, dom:TimePolicy_IsLatePunchInNotiEnabled -->
+<!-- alias: loc:IsLatePunchInNotiEnabled, dom:TimePolicy_isLatePunchInNotiEnabled -->
 
 **ما هو.** ما إذا كان تسجيل الدخول المتأخر يرسل إشعاراً.
 
@@ -251,17 +242,8 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 
 **القواعد.** نعم أو لا.
 
-## LatePunchInNotiTimeLimit {#TimePolicy.LatePunchInNotiTimeLimit}
-<!-- alias: loc:LatePunchInNotiTimeLimit, dom:TimePolicy_LatePunchInNotiTimeLimit -->
-
-**ما هو.** دقائق التأخير قبل الإشعار به.
-
-**لماذا يهم.** لا يُقرأ حالياً.
-
-**القواعد.** اختياري. رقم.
-
 ## IsMissedPunchOutNotiEnabled {#TimePolicy.IsMissedPunchOutNotiEnabled}
-<!-- alias: loc:IsMissedPunchOutNotiEnabled, dom:TimePolicy_IsMissedPunchOutNotiEnabled -->
+<!-- alias: loc:IsMissedPunchOutNotiEnabled, dom:TimePolicy_isMissedPunchOutNotiEnabled -->
 
 **ما هو.** ما إذا كان عدم تسجيل الخروج يرسل إشعاراً.
 
@@ -269,17 +251,8 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 
 **القواعد.** نعم أو لا.
 
-## MissedPunchOutNotiTimeLimit {#TimePolicy.MissedPunchOutNotiTimeLimit}
-<!-- alias: loc:MissedPunchOutNotiTimeLimit, dom:TimePolicy_MissedPunchOutNotiTimeLimit -->
-
-**ما هو.** الدقائق بعد نهاية المناوبة قبل الإشعار بعدم تسجيل الخروج.
-
-**لماذا يهم.** لا يُقرأ حالياً.
-
-**القواعد.** اختياري. رقم.
-
 ## IsEarlyPunchOutNotiEnabled {#TimePolicy.IsEarlyPunchOutNotiEnabled}
-<!-- alias: loc:IsEarlyPunchOutNotiEnabled, dom:TimePolicy_IsEarlyPunchOutNotiEnabled -->
+<!-- alias: loc:IsEarlyPunchOutNotiEnabled, dom:TimePolicy_isEarlyPunchOutNotiEnabled -->
 
 **ما هو.** ما إذا كان تسجيل الخروج المبكر يرسل إشعاراً.
 
@@ -287,8 +260,35 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 
 **القواعد.** نعم أو لا.
 
+## MissedPunchInNotiTimeLimit {#TimePolicy.MissedPunchInNotiTimeLimit}
+<!-- alias: loc:MissedPunchInNotiTimeLimit, dom:TimePolicy_missedPunchInNotiTimeLimit -->
+
+**ما هو.** الدقائق بعد بداية المناوبة قبل الإشعار بعدم تسجيل الدخول.
+
+**لماذا يهم.** لا يُقرأ حالياً.
+
+**القواعد.** اختياري. رقم.
+
+## LatePunchInNotiTimeLimit {#TimePolicy.LatePunchInNotiTimeLimit}
+<!-- alias: loc:LatePunchInNotiTimeLimit, dom:TimePolicy_latePunchInNotiTimeLimit -->
+
+**ما هو.** دقائق التأخير قبل الإشعار به.
+
+**لماذا يهم.** لا يُقرأ حالياً.
+
+**القواعد.** اختياري. رقم.
+
+## MissedPunchOutNotiTimeLimit {#TimePolicy.MissedPunchOutNotiTimeLimit}
+<!-- alias: loc:MissedPunchOutNotiTimeLimit, dom:TimePolicy_missedPunchOutNotiTimeLimit -->
+
+**ما هو.** الدقائق بعد نهاية المناوبة قبل الإشعار بعدم تسجيل الخروج.
+
+**لماذا يهم.** لا يُقرأ حالياً.
+
+**القواعد.** اختياري. رقم.
+
 ## EarlyPunchOutNotiTimeLimit {#TimePolicy.EarlyPunchOutNotiTimeLimit}
-<!-- alias: loc:EarlyPunchOutNotiTimeLimit, dom:TimePolicy_EarlyPunchOutNotiTimeLimit -->
+<!-- alias: loc:EarlyPunchOutNotiTimeLimit, dom:TimePolicy_earlyPunchOutNotiTimeLimit -->
 
 **ما هو.** دقائق الانصراف المبكر قبل الإشعار به.
 
@@ -297,7 +297,7 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 **القواعد.** اختياري. رقم.
 
 ## ShouldBreakSignIn {#TimePolicy.ShouldBreakSignIn}
-<!-- alias: loc:ShouldBreakSignIn, dom:TimePolicy_ShouldBreakSignIn -->
+<!-- alias: loc:ShouldBreakSignIn, dom:TimePolicy_shouldBreakSignIn -->
 
 **ما هو.** ما إذا كان يجب على موظفي هذه السياسة تسجيل بصمة العودة من الاستراحة.
 
@@ -305,17 +305,8 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 
 **القواعد.** نعم أو لا.
 
-## BreakInLimit {#TimePolicy.BreakInLimit}
-<!-- alias: loc:BreakInLimit, dom:TimePolicy_BreakInLimit -->
-
-**ما هو.** عدد الدقائق قبل نهاية الاستراحة وبعدها التي يبحث فيها محرك الوقت عن بصمة العودة من الاستراحة.
-
-**مثال.** `30`
-
-**القواعد.** اختياري. رقم.
-
 ## ShouldBreakSignOut {#TimePolicy.ShouldBreakSignOut}
-<!-- alias: loc:ShouldBreakSignOut, dom:TimePolicy_ShouldBreakSignOut -->
+<!-- alias: loc:ShouldBreakSignOut, dom:TimePolicy_shouldBreakSignOut -->
 
 **ما هو.** ما إذا كان يجب على موظفي هذه السياسة تسجيل بصمة الخروج إلى الاستراحة.
 
@@ -323,17 +314,8 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 
 **القواعد.** نعم أو لا.
 
-## BreakOutLimit {#TimePolicy.BreakOutLimit}
-<!-- alias: loc:BreakOutLimit, dom:TimePolicy_BreakOutLimit -->
-
-**ما هو.** عدد الدقائق قبل بداية الاستراحة وبعدها التي يبحث فيها محرك الوقت عن بصمة الخروج إلى الاستراحة.
-
-**مثال.** `30`
-
-**القواعد.** اختياري. رقم.
-
 ## CalcBreakLateInAfterTolerance {#TimePolicy.CalcBreakLateInAfterTolerance}
-<!-- alias: loc:CalcBreakLateInAfterTolerance, dom:TimePolicy_CalcBreakLateInAfterTolerance -->
+<!-- alias: loc:CalcBreakLateInAfterTolerance, dom:TimePolicy_calcBreakLateInAfterTolerance -->
 
 **ما هو.** ما إذا كان التأخر في العودة من الاستراحة الذي يتجاوز السماح يُخصم عن الدقائق الزائدة عليه فقط.
 
@@ -341,8 +323,35 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 
 **القواعد.** نعم أو لا.
 
+## CalcBreakEarlyOutAfterTolerance {#TimePolicy.CalcBreakEarlyOutAfterTolerance}
+<!-- alias: loc:CalcBreakEarlyOutAfterTolerance, dom:TimePolicy_calcBreakEarlyOutAfterTolerance -->
+
+**ما هو.** ما إذا كان الخروج المبكر إلى الاستراحة الذي يتجاوز السماح يُخصم عن الدقائق الزائدة عليه فقط.
+
+**لماذا يهم.** إذا أُشِّر عليه يُخصم عن التأخر 15 دقيقة مع سماح 10 دقائق 5 دقائق فقط، وإلا فتُخصم الدقائق الخمس عشرة كلها.
+
+**القواعد.** نعم أو لا.
+
+## BreakInLimit {#TimePolicy.BreakInLimit}
+<!-- alias: loc:BreakInLimit, dom:TimePolicy_breakInLimit -->
+
+**ما هو.** عدد الدقائق قبل نهاية الاستراحة وبعدها التي يبحث فيها محرك الوقت عن بصمة العودة من الاستراحة.
+
+**مثال.** `30`
+
+**القواعد.** اختياري. رقم.
+
+## BreakOutLimit {#TimePolicy.BreakOutLimit}
+<!-- alias: loc:BreakOutLimit, dom:TimePolicy_breakOutLimit -->
+
+**ما هو.** عدد الدقائق قبل بداية الاستراحة وبعدها التي يبحث فيها محرك الوقت عن بصمة الخروج إلى الاستراحة.
+
+**مثال.** `30`
+
+**القواعد.** اختياري. رقم.
+
 ## BreakLateInTolerance {#TimePolicy.BreakLateInTolerance}
-<!-- alias: loc:BreakLateInTolerance, dom:TimePolicy_BreakLateInTolerance -->
+<!-- alias: loc:BreakLateInTolerance, dom:TimePolicy_breakLateInTolerance -->
 
 **ما هو.** دقائق التأخر في العودة من الاستراحة المسموح بها قبل أي خصم.
 
@@ -352,17 +361,8 @@ permissions: [Pages.TimeManagement.TimePolicies.Create]
 
 **القواعد.** اختياري. رقم.
 
-## CalcBreakEarlyOutAfterTolerance {#TimePolicy.CalcBreakEarlyOutAfterTolerance}
-<!-- alias: loc:CalcBreakEarlyOutAfterTolerance, dom:TimePolicy_CalcBreakEarlyOutAfterTolerance -->
-
-**ما هو.** ما إذا كان الخروج المبكر إلى الاستراحة الذي يتجاوز السماح يُخصم عن الدقائق الزائدة عليه فقط.
-
-**لماذا يهم.** إذا أُشِّر عليه يُخصم عن التأخر 15 دقيقة مع سماح 10 دقائق 5 دقائق فقط، وإلا فتُخصم الدقائق الخمس عشرة كلها.
-
-**القواعد.** نعم أو لا.
-
 ## BreakEarlyOutTolerance {#TimePolicy.BreakEarlyOutTolerance}
-<!-- alias: loc:BreakEarlyOutTolerance, dom:TimePolicy_BreakEarlyOutTolerance -->
+<!-- alias: loc:BreakEarlyOutTolerance, dom:TimePolicy_breakEarlyOutTolerance -->
 
 **ما هو.** دقائق الخروج المبكر إلى الاستراحة المسموح بها قبل أي خصم.
 

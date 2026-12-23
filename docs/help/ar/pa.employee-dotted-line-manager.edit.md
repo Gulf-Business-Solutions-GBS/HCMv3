@@ -16,7 +16,7 @@ permissions: [Pages.PersonnelAdministration.EmployeeDottedLineManagers.Create]
 يُسجَّل للرجوع إليه فقط: فالمدير الثانوي لا يرى الموظف في الخدمة الذاتية، ولا يعتمد طلباته، ولا تصله إشعاراته.
 
 ## Employee {#EmployeeDottedLineManager.EmployeeId}
-<!-- alias: loc:Employee, dom:EmployeeDottedLineManager_EmployeeId -->
+<!-- alias: loc:Employee, dom:EmployeeDottedLineManager_EmployeeId, dom:EmployeeDottedLineManager_EmployeeName -->
 
 **ما هو.** الموظف الذي له مدير غير مباشر. يُختار من قائمة الموظفين عند فتح السجل من شاشة المدير غير المباشر، ويكون ثابتاً عند فتحه من سجل الموظف نفسه.
 

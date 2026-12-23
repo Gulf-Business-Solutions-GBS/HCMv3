@@ -32,7 +32,7 @@ permissions: [Pages.TrainingManagement.EmployeeTrainings.Create]
 
 **ما هو.** مرة انعقاد الدورة.
 
-**القواعد.** إلزامي. يُختار من قائمة جداول التدريب.
+**القواعد.** اختياري. يُختار من قائمة جداول التدريب.
 
 ## CompletionStatus {#EmployeeTraining.CompletionStatus}
 <!-- alias: loc:CompletionStatus, dom:EmployeeTraining_CompletionStatus -->

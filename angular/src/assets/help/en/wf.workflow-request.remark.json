@@ -1,0 +1,41 @@
+{
+  "helpId": "wf.workflow-request.remark",
+  "lang": "en",
+  "title": "Workflow Request — Action",
+  "entity": null,
+  "overviewHtml": "<p>Confirms an action on a request, such as approving, rejecting, sending back or reassigning it.</p>",
+  "aliasIndex": {
+    "dom:WorkflowRequestAction_NewApproverEmployeeId": "wf.workflow-request.remark.delegate-to",
+    "dom:WorkflowRequestAction_Remark": "wf.workflow-request.remark.remark"
+  },
+  "fields": [
+    {
+      "id": "wf.workflow-request.remark.delegate-to",
+      "label": "DelegateTo",
+      "section": "WorkflowRequests",
+      "aliases": [
+        "dom:WorkflowRequestAction_NewApproverEmployeeId"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee who takes over your pending approval on this request. Shown and required only when reassigning.</p><p><strong>Why it matters.</strong> You cannot choose yourself or someone who is already approving this step.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "wf.workflow-request.remark.remark",
+      "label": "Remark",
+      "section": "WorkflowRequests",
+      "aliases": [
+        "dom:WorkflowRequestAction_Remark"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> A note explaining your action. It is kept in the request's history and included in the notifications.</p><p><strong>Why it matters.</strong> Some approval steps require a comment; approving one of those without it is refused.</p>",
+      "adminHtml": "",
+      "stub": false
+    }
+  ]
+}

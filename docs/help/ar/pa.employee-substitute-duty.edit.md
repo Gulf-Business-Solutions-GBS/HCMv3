@@ -15,17 +15,6 @@ permissions: [Pages.TimeManagement.EmployeeSubstituteDuties.Create]
 
 يتقدّم الدوام البديل على فترة دوام الموظف في ذلك التاريخ، أينما بُحث عن دوام الموظف لليوم: أيام العمل في الإجازات، والتراكم، وبيانات الوقت، وعدد الأيام في الرواتب.
 
-## SubstituteDate {#EmployeeSubstituteDuty.SubstituteDate}
-<!-- alias: loc:SubstituteDate, dom:EmployeeSubstituteDuty_SubstituteDate -->
-
-**ما هو.** التاريخ الذي ينطبق عليه الدوام البديل.
-
-**مثال.** 14 أغسطس 2026
-
-**لماذا يهم.** لا يجوز أن يكون للموظف أكثر من دوام بديل في هذا التاريخ.
-
-**القواعد.** إلزامي. تاريخ.
-
 ## Duty {#EmployeeSubstituteDuty.DutyId}
 <!-- alias: loc:Duty, dom:EmployeeSubstituteDuty_DutyId -->
 
@@ -38,3 +27,14 @@ permissions: [Pages.TimeManagement.EmployeeSubstituteDuties.Create]
 :::admin
 يُدار من إدارة الوقت ← الدوامات.
 :::
+
+## SubstituteDate {#EmployeeSubstituteDuty.SubstituteDate}
+<!-- alias: loc:SubstituteDate, dom:EmployeeSubstituteDuty_SubstituteDate -->
+
+**ما هو.** التاريخ الذي ينطبق عليه الدوام البديل.
+
+**مثال.** 14 أغسطس 2026
+
+**لماذا يهم.** لا يجوز أن يكون للموظف أكثر من دوام بديل في هذا التاريخ.
+
+**القواعد.** إلزامي. تاريخ.

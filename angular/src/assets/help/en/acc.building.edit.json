@@ -14,7 +14,9 @@
     "loc:NameAr": "Building.NameAr",
     "dom:Building_NameAr": "Building.NameAr",
     "loc:Comments": "Building.Comments",
-    "dom:Building_Comments": "Building.Comments"
+    "dom:Building_Comments": "Building.Comments",
+    "loc:StartDate": "BuildingContract.StartDate",
+    "loc:EndDate": "BuildingContract.EndDate"
   },
   "fields": [
     {
@@ -39,7 +41,7 @@
         "loc:Location",
         "dom:Building_LocationId"
       ],
-      "rules": "Required. Chosen from Location master data.",
+      "rules": "Optional. Chosen from Location master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The location the building is in.</p>",
       "adminHtml": "",
@@ -82,6 +84,57 @@
         "dom:Building_Comments"
       ],
       "rules": "Optional.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Free-text notes about this record.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "BuildingContract.StartDate",
+      "label": "StartDate",
+      "section": "BuildingContracts",
+      "aliases": [
+        "loc:StartDate"
+      ],
+      "rules": "Required. Date value.",
+      "column": {
+        "entity": "HCMv3.AccommodationManagement.BuildingContract",
+        "property": "StartDate"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The first day this record applies.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "BuildingContract.EndDate",
+      "label": "EndDate",
+      "section": "BuildingContracts",
+      "aliases": [
+        "loc:EndDate"
+      ],
+      "rules": "Required. Date value. Cannot be before the start date.",
+      "column": {
+        "entity": "HCMv3.AccommodationManagement.BuildingContract",
+        "property": "EndDate"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The last day this record applies.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "BuildingContract.Comments",
+      "label": "Comments",
+      "section": "BuildingContracts",
+      "aliases": [
+        "loc:Comments"
+      ],
+      "rules": "Optional.",
+      "column": {
+        "entity": "HCMv3.AccommodationManagement.BuildingContract",
+        "property": "Comments"
+      },
       "when": null,
       "html": "<p><strong>What it is.</strong> Free-text notes about this record.</p>",
       "adminHtml": "",

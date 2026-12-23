@@ -24,16 +24,12 @@ permissions: []
 
 **القواعد.** إلزامي. تاريخ.
 
-## ActualReturnDate {#EmployeeDocumentMvmt.ActualReturnDate}
-<!-- alias: loc:ActualReturnDate, dom:Mvmt_ActualReturnDate -->
+## ActualReturnDate {#EmployeeDocumentMvmt.RecordReturnDate}
+<!-- alias: loc:ActualReturnDate, dom:Mvmt_RecordReturnDate -->
 
-**ما هو.** التاريخ الذي أُرجعت فيه الوثيقة فعلياً.
+**ما هو.** اليوم الذي أُعيد فيه المستند. يبدأ بتاريخ اليوم ولا يمكن أن يكون في المستقبل أو قبل تسليم المستند.
 
-**مثال.** 18 يوليو 2026
-
-**لماذا يهم.** اتركه فارغاً ما دامت الوثيقة خارجة.
-
-**القواعد.** اختياري. تاريخ.
+**لماذا يهم.** بعد حفظه تتوقف التذكيرات بتأخر المستند. ولا يمكن حفظه أثناء وجود طلب إعادة بانتظار الاعتماد.
 
 ## ReturnRemarks {#EmployeeDocumentMvmt.ReturnRemarks}
 <!-- alias: loc:ReturnRemarks, dom:Mvmt_ReturnRemarks -->
@@ -63,3 +59,14 @@ permissions: []
 **مثال.** 20 يوليو 2026
 
 **القواعد.** إلزامي. تاريخ.
+
+## ActualReturnDate {#EmployeeDocumentMvmt.ActualReturnDate}
+<!-- alias: loc:ActualReturnDate, dom:Mvmt_ActualReturnDate -->
+
+**ما هو.** التاريخ الذي أُرجعت فيه الوثيقة فعلياً.
+
+**مثال.** 18 يوليو 2026
+
+**لماذا يهم.** اتركه فارغاً ما دامت الوثيقة خارجة.
+
+**القواعد.** اختياري. تاريخ.

@@ -39,7 +39,7 @@
         "loc:Floor",
         "dom:Flat_FloorId"
       ],
-      "rules": "Required. Chosen from Floor master data.",
+      "rules": "Optional. Chosen from Floor master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The floor the flat is on.</p>",
       "adminHtml": "",

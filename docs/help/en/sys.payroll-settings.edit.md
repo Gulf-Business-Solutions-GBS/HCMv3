@@ -346,17 +346,6 @@ There is one settings record per company; it cannot be deleted.
 
 **Rules.** Optional. Whole number.
 
-## AllowBankFileWithoutNetPay {#ManagePayrollSettings.AllowBankFileWithoutNetPay}
-<!-- alias: loc:AllowBankFileWithoutNetPay, dom:PayrollSettings_AllowBankFileWithoutNetPay -->
-
-**What it is.** Lets a payroll officer make the bank file although some salary registers have no calculated net pay.
-
-**Example.** On: the warning on the Bank File screen also offers **Force Generate Bank File**.
-
-**Why it matters.** Off, the bank file is blocked until payroll is calculated for everyone listed. On, it can be forced; the employees listed are not paid by it, and the log records them.
-
-**Rules.** Optional. Yes or no.
-
 ## BankFileMinAmount {#ManagePayrollSettings.BankFileMinAmount}
 <!-- alias: loc:BankFileMinAmount, dom:PayrollSettings_BankFileMinAmount -->
 
@@ -378,6 +367,17 @@ There is one settings record per company; it cannot be deleted.
 **Why it matters.** With time engine autorun, *Current Date* picks up advance leave and payments dated up to today; *Current Month* picks up everything up to the pay date.
 
 **Rules.** Required. One of: Current Date, Current Month.
+
+## AllowBankFileWithoutNetPay {#ManagePayrollSettings.AllowBankFileWithoutNetPay}
+<!-- alias: loc:AllowBankFileWithoutNetPay, dom:PayrollSettings_AllowBankFileWithoutNetPay -->
+
+**What it is.** Lets a payroll officer make the bank file although some salary registers have no calculated net pay.
+
+**Example.** On: the warning on the Bank File screen also offers **Force Generate Bank File**.
+
+**Why it matters.** Off, the bank file is blocked until payroll is calculated for everyone listed. On, it can be forced; the employees listed are not paid by it, and the log records them.
+
+**Rules.** Yes or no.
 
 ## RunOffCycleForFutureDate {#ManagePayrollSettings.RunOffCycleForFutureDate}
 <!-- alias: loc:RunOffCycleForFutureDate, dom:PayrollSettings_RunOffCycleForFutureDate -->

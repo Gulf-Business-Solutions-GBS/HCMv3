@@ -57,7 +57,7 @@ permissions: [Pages.PersonnelAdministration.EmployeeTickets.Create]
 
 **لماذا يهم.** يطرحه محرك الوقت من الاستحقاق، ويضربه احتساب متوسط التذكرة في أجرة المسار.
 
-**القواعد.** اختياري. رقم.
+**القواعد.** إلزامي. رقم.
 
 ## TicketPaymentType {#EmployeeTicket.TicketPaymentType}
 <!-- alias: loc:TicketPaymentType, dom:EmployeeTicket_TicketPaymentType -->
@@ -80,15 +80,6 @@ permissions: [Pages.PersonnelAdministration.EmployeeTickets.Create]
 **لماذا يهم.** يملؤه محرك الوقت من استثناء ميزة أو استثناء معال.
 
 **القواعد.** اختياري. رقم.
-
-## AdvancedTicketPaid {#EmployeeTicket.AdvancedTicketPaid}
-<!-- alias: loc:AdvancedTicketPaid, dom:EmployeeTicket_AdvancedTicketPaid -->
-
-**ما هو.** علامة لدفعة تذكرة مقدمة.
-
-**لماذا يهم.** يُسجَّل فقط، ولا تقرؤه الرواتب ولا التقارير حالياً.
-
-**القواعد.** اختياري. رقم صحيح.
 
 ## OverrideAmount {#EmployeeTicket.OverrideAmount}
 <!-- alias: loc:OverrideAmount, dom:EmployeeTicket_OverrideAmount -->

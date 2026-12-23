@@ -26,6 +26,7 @@
         "loc:OvertimeType"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> Which kind of overtime this was — ordinary weekday hours, a rest day, a public holiday, night work — from the types your company has set up.</p><p><strong>Example.</strong> Public Holiday Overtime.</p><p><strong>Why it matters.</strong> The type carries the rate. The same hour is worth different money on a Tuesday evening and on Eid, so the type is what the payment is actually built on.</p>",
       "adminHtml": "",
@@ -39,6 +40,7 @@
         "loc:EffectiveDate"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> The day you worked the hours.</p><p><strong>Example.</strong> 3 June 2026.</p><p><strong>Why it matters.</strong> It decides which payroll period pays the claim, and it is what an approver checks the hours against — a claim for a day you were on leave is one they will ask about.</p>",
       "adminHtml": "",
@@ -52,6 +54,7 @@
         "loc:Hours"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> How many hours you are claiming for that day. It must be more than zero, and it may be a fraction.</p><p><strong>Example.</strong> 2.5</p><p><strong>Why it matters.</strong> This is what you asked for, and it is kept even after approval, so the record shows both the claim and what was allowed.</p>",
       "adminHtml": "",
@@ -65,6 +68,7 @@
         "loc:ApprovedHours"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> How many hours were actually approved. Blank until somebody approves the claim, and it can be fewer than you asked for.</p><p><strong>Example.</strong> You claimed 2.5 and 2 were approved.</p><p><strong>Why it matters.</strong> <strong>This is the figure you are paid.</strong> If it differs from what you claimed, the reason is in the workflow history — the approver's comment is where it will be, and asking them is better than claiming the difference again.</p>",
       "adminHtml": "",
@@ -78,6 +82,7 @@
         "loc:Comments"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> Anything you want the people approving this to read. Free text, and optional.</p><p><strong>Example.</strong> \"Flying on the 14th, back on the 28th — cover agreed with Ahmed.\"</p><p><strong>Why it matters.</strong> It is the only place you can explain a request that needs explaining, and it stays with the request for good: approvers see it, and so does anyone who looks the request up afterwards. A request that surprises somebody is a request that comes back to you.</p>",
       "adminHtml": "",
@@ -91,6 +96,7 @@
         "loc:EssMyRequests"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> Everything you have asked for on this screen, newest first, with where each one has got to.</p><p><strong>Example.</strong> Three ticket requests: one approved last month, one waiting, one you withdrew.</p><p><strong>Why it matters.</strong> This is the record. A request that is not in this list was never submitted — if you filled the form in and did not press <strong>Save</strong>, nothing was sent.</p>",
       "adminHtml": "",
@@ -104,6 +110,7 @@
         "loc:CurrentUserHasNoEmployeeRecord"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> A warning that the account you signed in with is not attached to an employee, so there is nobody for a request to be about.</p><p><strong>Example.</strong> A newly created user, or an administrator account that is deliberately not an employee.</p><p><strong>Why it matters.</strong> Nothing on the self-service screens works until HR links the account to your employee record, and only HR can do it. Administrator accounts are often left unlinked on purpose.</p>",
       "adminHtml": "",
@@ -117,6 +124,7 @@
         "loc:Status"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> Where a request has got to. <strong>Draft</strong> is not submitted, <strong>Pending</strong> is waiting for somebody, <strong>Approved</strong> has been agreed and acted on, <strong>Rejected</strong> was turned down, and <strong>Withdrawn</strong> is one you took back yourself.</p><p><strong>Example.</strong> Pending — sitting with your line manager.</p><p><strong>Why it matters.</strong> Only an approved request changes anything: your balance, your pay or your record. A pending one has done nothing yet, whatever the form said when you filled it in.</p>",
       "adminHtml": "",
@@ -130,6 +138,7 @@
         "loc:RequestOvertime"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> The button at the top right of the screen that opens the form. Filling it in and pressing <strong>Save</strong> submits the request; nothing is sent until you do.</p><p><strong>Example.</strong> <strong>Request Leave</strong>, <strong>Request Ticket</strong>, <strong>Request Loan</strong> — the wording follows the screen.</p><p><strong>Why it matters.</strong> Once submitted the request goes to whoever approves that kind of request in your company, and you cannot edit it in place. To change something, withdraw it and make a new one, or use <strong>Amend</strong> where the screen offers it.</p>",
       "adminHtml": "",
@@ -143,6 +152,7 @@
         "loc:WorkflowHistory"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> Who a request has reached, what each person did with it and when, including any comment they left.</p><p><strong>Example.</strong> Submitted 09:12 → Line manager approved 11:40 (\"cover arranged\") → with HR.</p><p><strong>Why it matters.</strong> It answers \"who is it with?\" without asking anybody. If a request has sat with one person for days, this tells you which person, which is who to chase.</p>",
       "adminHtml": "",
@@ -156,6 +166,7 @@
         "loc:Withdraw"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> Takes a request back. Offered only while it can still be taken back — once it is approved and acted on, the button is gone.</p><p><strong>Example.</strong> You asked for leave next week, your plans changed, you withdraw it before your manager gets to it.</p><p><strong>Why it matters.</strong> A withdrawn request is not deleted: it stays in the list marked <strong>Withdrawn</strong>, so the record shows what happened. Withdrawing frees anything the request was holding, such as a leave balance reserved against it.</p>",
       "adminHtml": "",

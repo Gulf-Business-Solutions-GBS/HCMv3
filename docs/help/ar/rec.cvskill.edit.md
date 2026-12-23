@@ -20,7 +20,7 @@ permissions: [Pages.Recruitment.CVSkills.Create]
 
 **مثال.** إعداد التقارير المالية
 
-**القواعد.** إلزامي. الحد الأقصى 256 حرفاً.
+**القواعد.** اختياري. الحد الأقصى 256 حرفاً.
 
 ## Proficiency {#CVSkill.Proficiency}
 <!-- alias: loc:Proficiency, dom:CVSkill_Proficiency -->

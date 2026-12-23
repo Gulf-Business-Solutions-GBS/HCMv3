@@ -5,8 +5,6 @@
   "entity": "HCMv3.GeneralMasterInfo.PayeeBankDetail",
   "overviewHtml": "<p>For a paying bank, the code it uses for each other bank in its salary transfer file. When the transfer file is produced for a paying bank, each employee's bank is looked up here to find the code to write.</p>",
   "aliasIndex": {
-    "loc:Bank": "PayeeBankDetail.BankId",
-    "dom:PayeeBankDetail_BankId": "PayeeBankDetail.BankId",
     "loc:PayeeBank": "PayeeBankDetail.PayeeBankId",
     "dom:PayeeBankDetail_PayeeBankId": "PayeeBankDetail.PayeeBankId",
     "loc:BankCode": "PayeeBankDetail.BankCode",
@@ -15,20 +13,6 @@
     "dom:PayeeBankDetail_BankFileId": "PayeeBankDetail.BankFileId"
   },
   "fields": [
-    {
-      "id": "PayeeBankDetail.BankId",
-      "label": "Bank",
-      "section": "PayeeBankDetails",
-      "aliases": [
-        "loc:Bank",
-        "dom:PayeeBankDetail_BankId"
-      ],
-      "rules": "Optional. Chosen from Bank master data.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The paying bank.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
     {
       "id": "PayeeBankDetail.PayeeBankId",
       "label": "PayeeBank",

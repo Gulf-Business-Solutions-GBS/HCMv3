@@ -28,6 +28,24 @@ permissions: [Pages.Recruitment.Applicants.Create]
 
 **القواعد.** اختياري. يُختار من قائمة الألقاب.
 
+## Gender {#Applicant.Gender}
+<!-- alias: loc:Gender, dom:Applicant_Gender -->
+
+**ما هو.** ذكر أو أنثى.
+
+**لماذا يهم.** يُنسخ إلى الموظف الجديد عند التحاق المتقدم. ويمكن لتقرير البحث عن المتقدمين التصفية به.
+
+**القواعد.** إلزامي. إحدى القيم: ذكر، أنثى.
+
+## JobTitle {#Applicant.JobTitleId}
+<!-- alias: loc:JobTitle, dom:Applicant_JobTitleId -->
+
+**ما هو.** المسمى الوظيفي الذي يبحث عنه المتقدم.
+
+**لماذا يهم.** لا يُقرأ حالياً -- يُحفظ للرجوع إليه.
+
+**القواعد.** اختياري. يُختار من قائمة المسميات الوظيفية.
+
 ## FirstNameEn {#Applicant.FirstNameEn}
 <!-- alias: loc:FirstNameEn, dom:Applicant_FirstNameEn -->
 
@@ -63,6 +81,13 @@ permissions: [Pages.Recruitment.Applicants.Create]
 **لماذا يهم.** يُنسخ إلى الموظف الجديد عند التحاق المتقدم.
 
 **القواعد.** إلزامي.
+
+## FullNameEn {#Applicant.FullNameEn}
+<!-- alias: loc:FullNameEn, dom:Applicant_FullNameEn -->
+
+**ما هو.** أسماء المتقدم باللغة الإنجليزية مجمّعة أثناء إدخالها. لتغييره غيّر الأسماء نفسها.
+
+**مثال.** Ahmad Khaled Al-Salem
 
 ## FirstNameAr {#Applicant.FirstNameAr}
 <!-- alias: loc:FirstNameAr, dom:Applicant_FirstNameAr -->
@@ -100,6 +125,13 @@ permissions: [Pages.Recruitment.Applicants.Create]
 
 **القواعد.** إلزامي.
 
+## FullNameAr {#Applicant.FullNameAr}
+<!-- alias: loc:FullNameAr, dom:Applicant_FullNameAr -->
+
+**ما هو.** أسماء المتقدم باللغة العربية مجمّعة أثناء إدخالها. لتغييره غيّر الأسماء نفسها.
+
+**مثال.** أحمد خالد السالم
+
 ## BirthDate {#Applicant.BirthDate}
 <!-- alias: loc:BirthDate, dom:Applicant_BirthDate -->
 
@@ -109,14 +141,32 @@ permissions: [Pages.Recruitment.Applicants.Create]
 
 **القواعد.** إلزامي. تاريخ.
 
-## Gender {#Applicant.Gender}
-<!-- alias: loc:Gender, dom:Applicant_Gender -->
+## JoiningDate {#Applicant.JoiningDate}
+<!-- alias: loc:JoiningDate, dom:Applicant_JoiningDate -->
 
-**ما هو.** ذكر أو أنثى.
+**ما هو.** تاريخ التحاق المتقدم بعد تعيينه.
 
-**لماذا يهم.** يُنسخ إلى الموظف الجديد عند التحاق المتقدم. ويمكن لتقرير البحث عن المتقدمين التصفية به.
+**لماذا يهم.** يجب ملؤه قبل ضبط الطلب على *التحق*، ويصبح تاريخ التحاق الموظف.
 
-**القواعد.** إلزامي. إحدى القيم: ذكر، أنثى.
+**القواعد.** اختياري. تاريخ.
+
+## ProbationEndDate {#Applicant.ProbationEndDate}
+<!-- alias: loc:ProbationEndDate, dom:Applicant_ProbationEndDate -->
+
+**ما هو.** نهاية فترة التجربة بعد التعيين.
+
+**لماذا يهم.** يجب ملؤه قبل ضبط الطلب على *التحق*.
+
+**القواعد.** اختياري. تاريخ.
+
+## CivilID {#Applicant.CivilID}
+<!-- alias: loc:CivilID, dom:Applicant_CivilID -->
+
+**ما هو.** الرقم المدني الكويتي.
+
+**لماذا يهم.** يُنسخ إلى الموظف الجديد عند التحاق المتقدم. يُحتسب ضمن قوة الملف التي تُعرض للمرشح في موقع الوظائف.
+
+**القواعد.** إلزامي. رقم صحيح.
 
 ## MaritalStatus {#Applicant.MaritalStatusId}
 <!-- alias: loc:MaritalStatus, dom:Applicant_MaritalStatusId -->
@@ -136,6 +186,15 @@ permissions: [Pages.Recruitment.Applicants.Create]
 
 **القواعد.** إلزامي. يُختار من قائمة الجنسيات.
 
+## Country {#Applicant.CountryId}
+<!-- alias: loc:Country, dom:Applicant_CountryId -->
+
+**ما هو.** بلد الإقامة.
+
+**لماذا يهم.** يُنسخ إلى الموظف الجديد عند التحاق المتقدم.
+
+**القواعد.** اختياري. يُختار من قائمة الدول.
+
 ## Religion {#Applicant.ReligionId}
 <!-- alias: loc:Religion, dom:Applicant_ReligionId -->
 
@@ -145,23 +204,14 @@ permissions: [Pages.Recruitment.Applicants.Create]
 
 **القواعد.** اختياري. يُختار من قائمة الديانات.
 
-## Qualification {#Applicant.QualificationId}
-<!-- alias: loc:Qualification, dom:Applicant_QualificationId -->
+## PlaceOfBirth {#Applicant.PlaceOfBirth}
+<!-- alias: loc:PlaceOfBirth, dom:Applicant_PlaceOfBirth -->
 
-**ما هو.** أعلى مؤهل.
-
-**لماذا يهم.** يُنسخ إلى الموظف الجديد عند التحاق المتقدم.
-
-**القواعد.** اختياري. يُختار من قائمة المؤهلات.
-
-## JobTitle {#Applicant.JobTitleId}
-<!-- alias: loc:JobTitle, dom:Applicant_JobTitleId -->
-
-**ما هو.** المسمى الوظيفي الذي يبحث عنه المتقدم.
+**ما هو.** مكان الميلاد.
 
 **لماذا يهم.** لا يُقرأ حالياً -- يُحفظ للرجوع إليه.
 
-**القواعد.** اختياري. يُختار من قائمة المسميات الوظيفية.
+**القواعد.** اختياري. الحد الأقصى 256 حرفاً.
 
 ## BloodGroup {#Applicant.BloodGroup}
 <!-- alias: loc:BloodGroup, dom:Applicant_BloodGroup -->
@@ -174,23 +224,14 @@ permissions: [Pages.Recruitment.Applicants.Create]
 
 **القواعد.** اختياري. الحد الأقصى 50 حرفاً.
 
-## CivilID {#Applicant.CivilID}
-<!-- alias: loc:CivilID, dom:Applicant_CivilID -->
+## Qualification {#Applicant.QualificationId}
+<!-- alias: loc:Qualification, dom:Applicant_QualificationId -->
 
-**ما هو.** الرقم المدني الكويتي.
-
-**لماذا يهم.** يُنسخ إلى الموظف الجديد عند التحاق المتقدم. يُحتسب ضمن قوة الملف التي تُعرض للمرشح في موقع الوظائف.
-
-**القواعد.** إلزامي. رقم صحيح.
-
-## Country {#Applicant.CountryId}
-<!-- alias: loc:Country, dom:Applicant_CountryId -->
-
-**ما هو.** بلد الإقامة.
+**ما هو.** أعلى مؤهل.
 
 **لماذا يهم.** يُنسخ إلى الموظف الجديد عند التحاق المتقدم.
 
-**القواعد.** اختياري. يُختار من قائمة الدول.
+**القواعد.** اختياري. يُختار من قائمة المؤهلات.
 
 ## PassportNum {#Applicant.PassportNum}
 <!-- alias: loc:PassportNum, dom:Applicant_PassportNum -->
@@ -200,69 +241,6 @@ permissions: [Pages.Recruitment.Applicants.Create]
 **لماذا يهم.** لا يُقرأ حالياً -- يُحفظ للرجوع إليه.
 
 **القواعد.** اختياري. الحد الأقصى 100 حرف.
-
-## PlaceOfBirth {#Applicant.PlaceOfBirth}
-<!-- alias: loc:PlaceOfBirth, dom:Applicant_PlaceOfBirth -->
-
-**ما هو.** مكان الميلاد.
-
-**لماذا يهم.** لا يُقرأ حالياً -- يُحفظ للرجوع إليه.
-
-**القواعد.** اختياري. الحد الأقصى 256 حرفاً.
-
-## DrivingLicense {#Applicant.DrivingLicense}
-<!-- alias: loc:DrivingLicense, dom:Applicant_DrivingLicense -->
-
-**ما هو.** رقم رخصة القيادة.
-
-**لماذا يهم.** لا يُقرأ حالياً -- يُحفظ للرجوع إليه.
-
-**القواعد.** اختياري. رقم صحيح.
-
-## Photo {#Applicant.PhotoPath}
-<!-- alias: loc:Photo, dom:Applicant_Photo -->
-
-**ما هو.** صورة المتقدم.
-
-**لماذا يهم.** يُحتسب ضمن قوة الملف التي تُعرض للمرشح في موقع الوظائف.
-
-**القواعد.** اختياري. الحد الأقصى 512 حرفاً.
-
-## CurrentAddress {#Applicant.CurrentAddress}
-<!-- alias: loc:CurrentAddress, dom:Applicant_CurrentAddress -->
-
-**ما هو.** العنوان الحالي.
-
-**لماذا يهم.** يُنسخ إلى الموظف الجديد عند التحاق المتقدم.
-
-**القواعد.** اختياري.
-
-## PermanentAddress {#Applicant.PermanentAddress}
-<!-- alias: loc:PermanentAddress, dom:Applicant_PermanentAddress -->
-
-**ما هو.** العنوان الدائم.
-
-**لماذا يهم.** يُنسخ إلى الموظف الجديد عند التحاق المتقدم. يُحتسب ضمن قوة الملف التي تُعرض للمرشح في موقع الوظائف.
-
-**القواعد.** اختياري.
-
-## Address1 {#Applicant.Address1}
-<!-- alias: loc:Address1, dom:Applicant_Address1 -->
-
-**ما هو.** سطر عنوان.
-
-**لماذا يهم.** لا يُقرأ حالياً -- يُحفظ للرجوع إليه.
-
-**القواعد.** اختياري.
-
-## Address2 {#Applicant.Address2}
-<!-- alias: loc:Address2, dom:Applicant_Address2 -->
-
-**ما هو.** سطر عنوان.
-
-**لماذا يهم.** لا يُقرأ حالياً -- يُحفظ للرجوع إليه.
-
-**القواعد.** اختياري.
 
 ## Telephone {#Applicant.Telephone}
 <!-- alias: loc:Telephone, dom:Applicant_Telephone -->
@@ -293,32 +271,32 @@ permissions: [Pages.Recruitment.Applicants.Create]
 
 **القواعد.** اختياري. الحد الأقصى 256 حرفاً.
 
-## JoiningDate {#Applicant.JoiningDate}
-<!-- alias: loc:JoiningDate, dom:Applicant_JoiningDate -->
+## DrivingLicense {#Applicant.DrivingLicense}
+<!-- alias: loc:DrivingLicense, dom:Applicant_DrivingLicense -->
 
-**ما هو.** تاريخ التحاق المتقدم بعد تعيينه.
-
-**لماذا يهم.** يجب ملؤه قبل ضبط الطلب على *التحق*، ويصبح تاريخ التحاق الموظف.
-
-**القواعد.** إلزامي. تاريخ.
-
-## ProbationEndDate {#Applicant.ProbationEndDate}
-<!-- alias: loc:ProbationEndDate, dom:Applicant_ProbationEndDate -->
-
-**ما هو.** نهاية فترة التجربة بعد التعيين.
-
-**لماذا يهم.** يجب ملؤه قبل ضبط الطلب على *التحق*.
-
-**القواعد.** اختياري. تاريخ.
-
-## IsAgency {#Applicant.IsAgency}
-<!-- alias: loc:IsAgency, dom:Applicant_IsAgency -->
-
-**ما هو.** ما إذا كان المتقدم قد جاء عن طريق وكالة.
+**ما هو.** رقم رخصة القيادة.
 
 **لماذا يهم.** لا يُقرأ حالياً -- يُحفظ للرجوع إليه.
 
-**القواعد.** نعم أو لا.
+**القواعد.** اختياري. رقم صحيح.
+
+## PermanentAddress {#Applicant.PermanentAddress}
+<!-- alias: loc:PermanentAddress, dom:Applicant_PermanentAddress -->
+
+**ما هو.** العنوان الدائم.
+
+**لماذا يهم.** يُنسخ إلى الموظف الجديد عند التحاق المتقدم. يُحتسب ضمن قوة الملف التي تُعرض للمرشح في موقع الوظائف.
+
+**القواعد.** اختياري.
+
+## CurrentAddress {#Applicant.CurrentAddress}
+<!-- alias: loc:CurrentAddress, dom:Applicant_CurrentAddress -->
+
+**ما هو.** العنوان الحالي.
+
+**لماذا يهم.** يُنسخ إلى الموظف الجديد عند التحاق المتقدم.
+
+**القواعد.** اختياري.
 
 ## CompletionPoints {#Applicant.CompletionPoints}
 <!-- alias: loc:CompletionPoints, dom:Applicant_CompletionPoints -->
@@ -337,6 +315,15 @@ permissions: [Pages.Recruitment.Applicants.Create]
 **ما هو.** ما إذا كان يجوز بدء التهيئة الوظيفية لهذا المتقدم.
 
 **لماذا يهم.** يُسجَّل فقط. ولا يقرؤه شيء حالياً.
+
+**القواعد.** نعم أو لا.
+
+## IsAgency {#Applicant.IsAgency}
+<!-- alias: loc:IsAgency, dom:Applicant_IsAgency -->
+
+**ما هو.** ما إذا كان المتقدم قد جاء عن طريق وكالة.
+
+**لماذا يهم.** لا يُقرأ حالياً -- يُحفظ للرجوع إليه.
 
 **القواعد.** نعم أو لا.
 
@@ -370,3 +357,30 @@ permissions: [Pages.Recruitment.Applicants.Create]
 **لماذا يهم.** يُسجَّل فقط. ولا يقرؤه شيء حالياً.
 
 **القواعد.** اختياري. يُختار من قائمة.
+
+## Photo {#Applicant.PhotoPath}
+<!-- alias: loc:Photo, dom:Applicant_Photo -->
+
+**ما هو.** صورة المتقدم.
+
+**لماذا يهم.** يُحتسب ضمن قوة الملف التي تُعرض للمرشح في موقع الوظائف.
+
+**القواعد.** اختياري. الحد الأقصى 512 حرفاً.
+
+## Address1 {#Applicant.Address1}
+<!-- alias: loc:Address1, dom:Applicant_Address1 -->
+
+**ما هو.** سطر عنوان.
+
+**لماذا يهم.** لا يُقرأ حالياً -- يُحفظ للرجوع إليه.
+
+**القواعد.** اختياري.
+
+## Address2 {#Applicant.Address2}
+<!-- alias: loc:Address2, dom:Applicant_Address2 -->
+
+**ما هو.** سطر عنوان.
+
+**لماذا يهم.** لا يُقرأ حالياً -- يُحفظ للرجوع إليه.
+
+**القواعد.** اختياري.

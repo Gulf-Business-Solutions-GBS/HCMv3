@@ -16,7 +16,7 @@ permissions: []
 لا تصرفها الرواتب. لكن احتساب متوسط المكافأة يحتسب المبالغ المصروفة خارج الرواتب لنوع أجر المكافأة ضمن الفترة التي يحسب متوسطها، وتظهر في تقريري المكافآت والمعاملات خارج الرواتب.
 
 ## WageTypeId {#EmployeeNonPayrollTrans.WageTypeId}
-<!-- alias: loc:WageTypeId, dom:EmployeeNonPayrollTran_WageTypeId -->
+<!-- alias: loc:WageType, dom:EmployeeNonPayrollTran_WageTypeId -->
 
 **ما هو.** عنصر الأجر الذي تُسجَّل عليه الدفعة.
 
@@ -28,15 +28,6 @@ permissions: []
 تُدار من إدارة الرواتب ← أنواع الأجور.
 :::
 
-## PaymentDate {#EmployeeNonPayrollTrans.PaymentDate}
-<!-- alias: loc:PaymentDate, dom:EmployeeNonPayrollTran_PaymentDate -->
-
-**ما هو.** تاريخ صرف الدفعة.
-
-**مثال.** 15 مارس 2026
-
-**القواعد.** إلزامي. تاريخ.
-
 ## Amount {#EmployeeNonPayrollTrans.Amount}
 <!-- alias: loc:Amount, dom:EmployeeNonPayrollTran_Amount -->
 
@@ -47,13 +38,31 @@ permissions: []
 **القواعد.** إلزامي. رقم.
 
 ## CurrencyId {#EmployeeNonPayrollTrans.CurrencyId}
-<!-- alias: loc:CurrencyId, dom:EmployeeNonPayrollTran_CurrencyId -->
+<!-- alias: loc:Currency, dom:EmployeeNonPayrollTran_CurrencyId -->
 
 **ما هو.** عملة الدفعة.
 
 **مثال.** KWD
 
-**القواعد.** اختياري. يُختار من قائمة العملات.
+**القواعد.** إلزامي. يُختار من قائمة العملات.
+
+## PaymentDate {#EmployeeNonPayrollTrans.PaymentDate}
+<!-- alias: loc:PaymentDate, dom:EmployeeNonPayrollTran_PaymentDate -->
+
+**ما هو.** تاريخ صرف الدفعة.
+
+**مثال.** 15 مارس 2026
+
+**القواعد.** إلزامي. تاريخ.
+
+## IsLocked {#EmployeeNonPayrollTrans.IsLocked}
+<!-- alias: loc:IsLocked, dom:EmployeeNonPayrollTran_IsLocked -->
+
+**ما هو.** يحدد السجل مقفلاً.
+
+**لماذا يهم.** يظهر في تقرير المعاملات خارج الرواتب، ولا يمنع تعديل السجل.
+
+**القواعد.** نعم أو لا.
 
 ## PayableBy {#EmployeeNonPayrollTrans.PayableBy}
 <!-- alias: loc:PayableBy, dom:EmployeeNonPayrollTran_PayableBy -->
@@ -76,21 +85,3 @@ permissions: []
 **لماذا يهم.** يظهر في تقرير المعاملات خارج الرواتب.
 
 **القواعد.** اختياري. الحد الأقصى 256 حرفاً.
-
-## IsLocked {#EmployeeNonPayrollTrans.IsLocked}
-<!-- alias: loc:IsLocked, dom:EmployeeNonPayrollTran_IsLocked -->
-
-**ما هو.** يحدد السجل مقفلاً.
-
-**لماذا يهم.** يظهر في تقرير المعاملات خارج الرواتب، ولا يمنع تعديل السجل.
-
-**القواعد.** نعم أو لا.
-
-## NotificationSent {#EmployeeNonPayrollTrans.NotificationSent}
-<!-- alias: loc:NotificationSent, dom:EmployeeNonPayrollTran_NotificationSent -->
-
-**ما هو.** يحدد أن الموظف قد أُبلغ.
-
-**لماذا يهم.** يُسجَّل فقط، ولا يرسله أو يقرؤه شيء حالياً.
-
-**القواعد.** نعم أو لا.

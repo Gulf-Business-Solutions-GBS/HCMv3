@@ -20,7 +20,7 @@ A skill on a CV.
 
 **Example.** Financial reporting
 
-**Rules.** Required. Maximum 256 characters.
+**Rules.** Optional. Maximum 256 characters.
 
 ## Proficiency {#CVSkill.Proficiency}
 <!-- alias: loc:Proficiency, dom:CVSkill_Proficiency -->

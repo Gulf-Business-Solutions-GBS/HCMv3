@@ -5,40 +5,95 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeAbsence",
   "overviewHtml": "<p>A period of leave or absence for the employee. Absences for the same employee cannot overlap.</p><p>Payroll pays leave according to the payment type and payment date, and the time engine marks the days as leave.</p><p>Saving an absence on this form charges its leave days to the Used figure of the employee's leave quota, the same as leave approved through self-service; changing or deleting it moves the days accordingly.</p><p>While the form is filled in, a <strong>Leave Calculation</strong> panel shows figures the server works out as the dates, type and times change; none of them is typed or stored by the panel:</p><ul><li><strong>Calendar Days</strong> — every day from start date to end date.</li><li><strong>Total Leave Days</strong> — the days charged to the quota, after the leave type's excluded days (for example weekends and public holidays). This is the figure saved on the record.</li><li><strong>Absence Hours</strong> — the hours between start time and end time, for leave taken in hours.</li><li><strong>Current Balance</strong> — the balance of this leave type: for a type with quota accrual, the quota covering the whole leave; otherwise the days allowed for the period less every leave of the type in it, this one included.</li><li>With a return date entered: <strong>Paid Calendar Days</strong> and <strong>Deduct From Quota</strong> for the paid part of a late return, and <strong>Unpaid Calendar Days</strong> and <strong>Unpaid Days</strong> for the unpaid part. Deduct From Quota always uses the annual leave type's (code 1) excluded days, and Unpaid Days the unpaid leave type's (code 2), whatever this leave's type.</li><li>For sick leave, how the leave will be paid across the sick-leave deduction slabs.</li></ul><p><strong>Late return.</strong> When a return date is entered, four more fields appear: <strong>Paid Leave Start Date</strong> / <strong>Paid Leave End Date</strong> and <strong>Unpaid Leave Start Date</strong> / <strong>Unpaid Leave End Date</strong>. They split the days between the leave's last day and the return date into further paid leave of the same type and unpaid leave (the leave type with code 2). They are used only when a return date is first entered and is later than the leave's end. The paid part must start the day after the leave ends, the unpaid part must end the day before the return date, the two must not overlap, and together they must cover exactly the days missed, or the save is refused.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeAbsence.EmployeeId",
+    "dom:EmployeeAbsence_EmployeeId": "EmployeeAbsence.EmployeeId",
+    "dom:EmployeeAbsence_EmployeeName": "EmployeeAbsence.EmployeeId",
+    "loc:LeaveType": "EmployeeAbsence.AbsenceTypeId",
+    "dom:EmployeeAbsence_AbsenceTypeId": "EmployeeAbsence.AbsenceTypeId",
     "loc:StartDate": "EmployeeAbsence.StartDate",
     "dom:EmployeeAbsence_StartDate": "EmployeeAbsence.StartDate",
+    "loc:CalendarDays": "EmployeeAbsence.CalendarDays",
+    "dom:EmployeeAbsence_CalendarDays": "EmployeeAbsence.CalendarDays",
+    "loc:LeavePaymentType": "EmployeeAbsence.LeavePaymentType",
+    "dom:EmployeeAbsence_LeavePaymentType": "EmployeeAbsence.LeavePaymentType",
     "loc:EndDate": "EmployeeAbsence.EndDate",
     "dom:EmployeeAbsence_EndDate": "EmployeeAbsence.EndDate",
-    "loc:AbsenceTypeId": "EmployeeAbsence.AbsenceTypeId",
-    "dom:EmployeeAbsence_AbsenceTypeId": "EmployeeAbsence.AbsenceTypeId",
+    "loc:TotalLeaveDays": "EmployeeAbsence.TotalLeaveDays",
+    "dom:EmployeeAbsence_TotalLeaveDays": "EmployeeAbsence.TotalLeaveDays",
+    "loc:PaymentDate": "EmployeeAbsence.PaymentDate",
+    "dom:EmployeeAbsence_PaymentDate": "EmployeeAbsence.PaymentDate",
+    "loc:IsTravelling": "EmployeeAbsence.IsTravelling",
+    "dom:EmployeeAbsence_IsTravelling": "EmployeeAbsence.IsTravelling",
+    "loc:CurrentBalance": "EmployeeAbsence.CurrentBalance",
+    "dom:EmployeeAbsence_CurrentBalance": "EmployeeAbsence.CurrentBalance",
+    "loc:SettleFractionalBalance": "EmployeeAbsence.SettleFractionalBalance",
+    "dom:EmployeeAbsence_SettleFractionalBalance": "EmployeeAbsence.SettleFractionalBalance",
     "loc:HalfdayType": "EmployeeAbsence.HalfdayType",
     "dom:EmployeeAbsence_HalfdayType": "EmployeeAbsence.HalfdayType",
     "loc:StartTime": "EmployeeAbsence.StartTime",
     "dom:EmployeeAbsence_StartTime": "EmployeeAbsence.StartTime",
     "loc:EndTime": "EmployeeAbsence.EndTime",
     "dom:EmployeeAbsence_EndTime": "EmployeeAbsence.EndTime",
-    "loc:LeavePaymentType": "EmployeeAbsence.LeavePaymentType",
-    "dom:EmployeeAbsence_LeavePaymentType": "EmployeeAbsence.LeavePaymentType",
-    "loc:PaymentDate": "EmployeeAbsence.PaymentDate",
-    "dom:EmployeeAbsence_PaymentDate": "EmployeeAbsence.PaymentDate",
+    "loc:AbsenceHours": "EmployeeAbsence.AbsenceHours",
+    "dom:EmployeeAbsence_AbsenceHours": "EmployeeAbsence.AbsenceHours",
+    "dom:EmployeeAbsence_ExtAbsenceTypeName": "EmployeeAbsence.ExtAbsenceTypeName",
+    "dom:EmployeeAbsence_ExtStartDate": "EmployeeAbsence.ExtStartDate",
+    "dom:EmployeeAbsence_ExtEndDate": "EmployeeAbsence.ExtEndDate",
+    "dom:EmployeeAbsence_ExtTotalLeaveDays": "EmployeeAbsence.ExtTotalLeaveDays",
+    "dom:EmployeeAbsence_ExtCalendarDays": "EmployeeAbsence.ExtCalendarDays",
     "loc:ReturnDate": "EmployeeAbsence.ReturnDate",
     "dom:EmployeeAbsence_ReturnDate": "EmployeeAbsence.ReturnDate",
-    "loc:IsTravelling": "EmployeeAbsence.IsTravelling",
-    "dom:EmployeeAbsence_IsTravelling": "EmployeeAbsence.IsTravelling",
-    "loc:AdvanceLeavePaid": "EmployeeAbsence.AdvanceLeavePaid",
-    "dom:EmployeeAbsence_AdvanceLeavePaid": "EmployeeAbsence.AdvanceLeavePaid",
     "loc:IsReturned": "EmployeeAbsence.IsReturned",
     "dom:EmployeeAbsence_IsReturned": "EmployeeAbsence.IsReturned",
-    "loc:ExtAbsenceTypeId": "EmployeeAbsence.ExtAbsenceTypeId",
-    "dom:EmployeeAbsence_ExtAbsenceTypeId": "EmployeeAbsence.ExtAbsenceTypeId",
-    "loc:ExtStartDate": "EmployeeAbsence.ExtStartDate",
-    "dom:EmployeeAbsence_ExtStartDate": "EmployeeAbsence.ExtStartDate",
-    "loc:ExtEndDate": "EmployeeAbsence.ExtEndDate",
-    "dom:EmployeeAbsence_ExtEndDate": "EmployeeAbsence.ExtEndDate",
+    "loc:DaysDifference": "EmployeeAbsence.DaysDifference",
+    "dom:EmployeeAbsence_DaysDifference": "EmployeeAbsence.DaysDifference",
+    "loc:PaidLeaveStartDate": "EmployeeAbsence.PaidStartDate",
+    "dom:EmployeeAbsence_PaidStartDate": "EmployeeAbsence.PaidStartDate",
+    "loc:PaidLeaveEndDate": "EmployeeAbsence.PaidEndDate",
+    "dom:EmployeeAbsence_PaidEndDate": "EmployeeAbsence.PaidEndDate",
+    "dom:EmployeeAbsence_PaidCalendarDays": "EmployeeAbsence.PaidCalendarDays",
+    "loc:DeductFromQuota": "EmployeeAbsence.DeductFromQuota",
+    "dom:EmployeeAbsence_DeductFromQuota": "EmployeeAbsence.DeductFromQuota",
+    "loc:UnpaidLeaveStartDate": "EmployeeAbsence.UnpaidStartDate",
+    "dom:EmployeeAbsence_UnpaidStartDate": "EmployeeAbsence.UnpaidStartDate",
+    "loc:UnpaidLeaveEndDate": "EmployeeAbsence.UnpaidEndDate",
+    "dom:EmployeeAbsence_UnpaidEndDate": "EmployeeAbsence.UnpaidEndDate",
+    "dom:EmployeeAbsence_UnpaidCalendarDays": "EmployeeAbsence.UnpaidCalendarDays",
+    "loc:UnpaidDays": "EmployeeAbsence.UnpaidDays",
+    "dom:EmployeeAbsence_UnpaidDays": "EmployeeAbsence.UnpaidDays",
     "loc:Comments": "EmployeeAbsence.Comments",
     "dom:EmployeeAbsence_Comments": "EmployeeAbsence.Comments"
   },
   "fields": [
+    {
+      "id": "EmployeeAbsence.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeAbsences",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeAbsence_EmployeeId",
+        "dom:EmployeeAbsence_EmployeeName"
+      ],
+      "rules": "Required. Chosen from the employee list.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee this record belongs to. Opened from an employee's own file, the employee is already filled in and cannot be changed.</p><p><strong>Example.</strong> E-1042 - Ahmad Al-Salem</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeAbsence.AbsenceTypeId",
+      "label": "LeaveType",
+      "section": "EmployeeAbsences",
+      "aliases": [
+        "loc:LeaveType",
+        "dom:EmployeeAbsence_AbsenceTypeId"
+      ],
+      "rules": "Required. Chosen from Leave Type master data.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The kind of leave.</p><p><strong>Example.</strong> Annual Leave</p><p><strong>Why it matters.</strong> Decides how the days are paid and which quota they belong to.</p>",
+      "adminHtml": "<p>Maintained under Payroll Management → Leave Types.</p>",
+      "stub": false
+    },
     {
       "id": "EmployeeAbsence.StartDate",
       "label": "StartDate",
@@ -50,6 +105,34 @@
       "rules": "Required. Date value. Its dates cannot overlap another record for the same employee.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The first day this record applies.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeAbsence.CalendarDays",
+      "label": "CalendarDays",
+      "section": "EmployeeAbsences",
+      "aliases": [
+        "loc:CalendarDays",
+        "dom:EmployeeAbsence_CalendarDays"
+      ],
+      "rules": "Optional. Number.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Every day from the start date to the end date, both included, whatever kind of day it is. Worked out by the system.</p><p><strong>Example.</strong> 01/03 to 10/03 = 10</p><p><strong>Why it matters.</strong> This is not the figure taken from the balance; that is Total Leave Days.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeAbsence.LeavePaymentType",
+      "label": "LeavePaymentType",
+      "section": "EmployeeAbsences",
+      "aliases": [
+        "loc:LeavePaymentType",
+        "dom:EmployeeAbsence_LeavePaymentType"
+      ],
+      "rules": "Required. One of: None, PayWithPayroll, PayInAdvance, PayFullWithPayroll.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> When the leave is paid.</p><p><strong>Example.</strong> Pay In Advance</p><p><strong>Why it matters.</strong> Pay In Advance is paid in an off-cycle payroll on the payment date. Pay Full With Payroll pays leave that runs into later months in the payroll whose pay date matches the payment date.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -68,17 +151,75 @@
       "stub": false
     },
     {
-      "id": "EmployeeAbsence.AbsenceTypeId",
-      "label": "AbsenceTypeId",
+      "id": "EmployeeAbsence.TotalLeaveDays",
+      "label": "TotalLeaveDays",
       "section": "EmployeeAbsences",
       "aliases": [
-        "loc:AbsenceTypeId",
-        "dom:EmployeeAbsence_AbsenceTypeId"
+        "loc:TotalLeaveDays",
+        "dom:EmployeeAbsence_TotalLeaveDays"
       ],
-      "rules": "Required. Chosen from Leave Type master data.",
+      "rules": "Optional. Number.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> The kind of leave.</p><p><strong>Example.</strong> Annual Leave</p><p><strong>Why it matters.</strong> Decides how the days are paid and which quota they belong to.</p>",
-      "adminHtml": "<p>Maintained under Payroll Management → Leave Types.</p>",
+      "html": "<p><strong>What it is.</strong> The days this leave really uses: calendar days without the weekly offs, public holidays and rest days that the leave type does not count. Hourly leave shows as part of a day.</p><p><strong>Example.</strong> 8</p><p><strong>Why it matters.</strong> This figure is checked against the balance and deducted from it. When the leave needs approval, it is deducted on approval.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeAbsence.PaymentDate",
+      "label": "PaymentDate",
+      "section": "EmployeeAbsences",
+      "aliases": [
+        "loc:PaymentDate",
+        "dom:EmployeeAbsence_PaymentDate"
+      ],
+      "rules": "Optional. Date value.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The date the leave pay is due.</p><p><strong>Example.</strong> 25 Jun 2026</p><p><strong>Why it matters.</strong> Payroll matches it against the pay date of the run that should pay this leave. Advance-payment reminders can also be timed from it.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeAbsence.IsTravelling",
+      "label": "IsTravelling",
+      "section": "EmployeeAbsences",
+      "aliases": [
+        "loc:IsTravelling",
+        "dom:EmployeeAbsence_IsTravelling"
+      ],
+      "rules": "Yes or no.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Whether the employee is travelling during the leave.</p><p><strong>Why it matters.</strong> Available to business rules.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeAbsence.CurrentBalance",
+      "label": "CurrentBalance",
+      "section": "EmployeeAbsences",
+      "aliases": [
+        "loc:CurrentBalance",
+        "dom:EmployeeAbsence_CurrentBalance"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The balance the employee has now for this leave type. Worked out by the system.</p><p><strong>Example.</strong> 12.35</p><p><strong>Why it matters.</strong> For leave that builds up over time, the days being entered are not yet taken off this figure. Compare it with Total Leave Days.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeAbsence.SettleFractionalBalance",
+      "label": "SettleFractionalBalance",
+      "section": "EmployeeAbsences",
+      "aliases": [
+        "loc:SettleFractionalBalance",
+        "dom:EmployeeAbsence_SettleFractionalBalance"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Writes off the part-day left in the leave balance when this leave is saved. Shown only when Time Settings allow it.</p><p><strong>Example.</strong> A balance of 12.35 loses 0.35</p><p><strong>Why it matters.</strong> It works only when the leave takes effect on saving, not when it is sent for approval. The part-day is recorded as a leave adjustment dated the last day of the leave.</p>",
+      "adminHtml": "",
       "stub": false
     },
     {
@@ -124,30 +265,88 @@
       "stub": false
     },
     {
-      "id": "EmployeeAbsence.LeavePaymentType",
-      "label": "LeavePaymentType",
+      "id": "EmployeeAbsence.AbsenceHours",
+      "label": "AbsenceHours",
       "section": "EmployeeAbsences",
       "aliases": [
-        "loc:LeavePaymentType",
-        "dom:EmployeeAbsence_LeavePaymentType"
+        "loc:AbsenceHours",
+        "dom:EmployeeAbsence_AbsenceHours"
       ],
-      "rules": "Required. One of: None, Pay With Payroll, Pay In Advance, Pay Full With Payroll.",
+      "rules": "Optional. Number.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> When the leave is paid.</p><p><strong>Example.</strong> Pay In Advance</p><p><strong>Why it matters.</strong> Pay In Advance is paid in an off-cycle payroll on the payment date. Pay Full With Payroll pays leave that runs into later months in the payroll whose pay date matches the payment date.</p>",
+      "html": "<p><strong>What it is.</strong> The hours between the start and end times, for leave taken by the hour or half day. Zero means full days.</p><p><strong>Example.</strong> 2.5</p><p><strong>Why it matters.</strong> The times can be entered only if the leave type allows part-day leave. For half-day leave they come from the employee's duty.</p>",
       "adminHtml": "",
       "stub": false
     },
     {
-      "id": "EmployeeAbsence.PaymentDate",
-      "label": "PaymentDate",
+      "id": "EmployeeAbsence.ExtAbsenceTypeName",
+      "label": "LeaveType",
       "section": "EmployeeAbsences",
       "aliases": [
-        "loc:PaymentDate",
-        "dom:EmployeeAbsence_PaymentDate"
+        "loc:LeaveType",
+        "dom:EmployeeAbsence_ExtAbsenceTypeName"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The unpaid leave type used for the days that go beyond the balance. The system chooses it.</p><p><strong>Why it matters.</strong> When a leave is longer than the days available, saving offers to split it. The extra days are then saved as a separate unpaid leave record.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeAbsence.ExtStartDate",
+      "label": "StartDate",
+      "section": "EmployeeAbsences",
+      "aliases": [
+        "loc:StartDate",
+        "dom:EmployeeAbsence_ExtStartDate"
       ],
       "rules": "Optional. Date value.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> The date the leave pay is due.</p><p><strong>Example.</strong> 25 Jun 2026</p><p><strong>Why it matters.</strong> Payroll matches it against the pay date of the run that should pay this leave. Advance-payment reminders can also be timed from it.</p>",
+      "html": "<p><strong>What it is.</strong> The first day of the extension.</p><p><strong>Example.</strong> 11 Jul 2026</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeAbsence.ExtEndDate",
+      "label": "EndDate",
+      "section": "EmployeeAbsences",
+      "aliases": [
+        "loc:EndDate",
+        "dom:EmployeeAbsence_ExtEndDate"
+      ],
+      "rules": "Optional. Date value.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The last day of the extension.</p><p><strong>Example.</strong> 15 Jul 2026</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeAbsence.ExtTotalLeaveDays",
+      "label": "TotalLeaveDays",
+      "section": "EmployeeAbsences",
+      "aliases": [
+        "loc:TotalLeaveDays",
+        "dom:EmployeeAbsence_ExtTotalLeaveDays"
+      ],
+      "rules": "Optional. Number.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The unpaid days beyond the balance, without the off days and holidays that the main leave type does not count. This is the length saved on the unpaid leave record.</p><p><strong>Example.</strong> 4</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeAbsence.ExtCalendarDays",
+      "label": "CalendarDays",
+      "section": "EmployeeAbsences",
+      "aliases": [
+        "loc:CalendarDays",
+        "dom:EmployeeAbsence_ExtCalendarDays"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Every day of the extra unpaid period, first and last included.</p><p><strong>Example.</strong> 5</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -166,34 +365,6 @@
       "stub": false
     },
     {
-      "id": "EmployeeAbsence.IsTravelling",
-      "label": "IsTravelling",
-      "section": "EmployeeAbsences",
-      "aliases": [
-        "loc:IsTravelling",
-        "dom:EmployeeAbsence_IsTravelling"
-      ],
-      "rules": "Yes or no.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> Whether the employee is travelling during the leave.</p><p><strong>Why it matters.</strong> Available to business rules.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeAbsence.AdvanceLeavePaid",
-      "label": "AdvanceLeavePaid",
-      "section": "EmployeeAbsences",
-      "aliases": [
-        "loc:AdvanceLeavePaid",
-        "dom:EmployeeAbsence_AdvanceLeavePaid"
-      ],
-      "rules": "Yes or no.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> Whether the advance leave pay has already been paid.</p><p><strong>Why it matters.</strong> Payroll ticks it when it pays the advance. Advance-payment reminders are sent only while it is not ticked.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "EmployeeAbsence.IsReturned",
       "label": "IsReturned",
       "section": "EmployeeAbsences",
@@ -208,44 +379,137 @@
       "stub": false
     },
     {
-      "id": "EmployeeAbsence.ExtAbsenceTypeId",
-      "label": "ExtAbsenceTypeId",
+      "id": "EmployeeAbsence.DaysDifference",
+      "label": "DaysDifference",
       "section": "EmployeeAbsences",
       "aliases": [
-        "loc:ExtAbsenceTypeId",
-        "dom:EmployeeAbsence_ExtAbsenceTypeId"
+        "loc:DaysDifference",
+        "dom:EmployeeAbsence_DaysDifference"
       ],
-      "rules": "Optional. Chosen from Leave Type master data.",
+      "rules": null,
+      "column": null,
       "when": null,
-      "html": "<p><strong>What it is.</strong> The leave type an extension of this absence is converted to — for example excess annual leave taken as unpaid.</p><p><strong>Example.</strong> Unpaid Leave</p><p><strong>Why it matters.</strong> Recorded only; no calculation reads the extension at present.</p>",
+      "html": "<p><strong>What it is.</strong> How many days late or early the employee came back, measured from the end of the leave. Above zero is late, below zero is early. Shown once the return date is entered.</p><p><strong>Example.</strong> 3</p><p><strong>Why it matters.</strong> Late days must be booked as paid or unpaid below. An early return shortens the leave and gives the unused days back.</p>",
       "adminHtml": "",
       "stub": false
     },
     {
-      "id": "EmployeeAbsence.ExtStartDate",
-      "label": "ExtStartDate",
+      "id": "EmployeeAbsence.PaidStartDate",
+      "label": "PaidLeaveStartDate",
       "section": "EmployeeAbsences",
       "aliases": [
-        "loc:ExtStartDate",
-        "dom:EmployeeAbsence_ExtStartDate"
+        "loc:PaidLeaveStartDate",
+        "dom:EmployeeAbsence_PaidStartDate"
       ],
-      "rules": "Optional. Date value.",
+      "rules": null,
+      "column": null,
       "when": null,
-      "html": "<p><strong>What it is.</strong> The first day of the extension.</p><p><strong>Example.</strong> 11 Jul 2026</p>",
+      "html": "<p><strong>What it is.</strong> For a late return: the first late day to be booked as paid leave. It must be the day after the leave ended.</p><p><strong>Why it matters.</strong> The paid range is saved as a new leave of the same type and is taken from the balance.</p>",
       "adminHtml": "",
       "stub": false
     },
     {
-      "id": "EmployeeAbsence.ExtEndDate",
-      "label": "ExtEndDate",
+      "id": "EmployeeAbsence.PaidEndDate",
+      "label": "PaidLeaveEndDate",
       "section": "EmployeeAbsences",
       "aliases": [
-        "loc:ExtEndDate",
-        "dom:EmployeeAbsence_ExtEndDate"
+        "loc:PaidLeaveEndDate",
+        "dom:EmployeeAbsence_PaidEndDate"
       ],
-      "rules": "Optional. Date value.",
+      "rules": null,
+      "column": null,
       "when": null,
-      "html": "<p><strong>What it is.</strong> The last day of the extension.</p><p><strong>Example.</strong> 15 Jul 2026</p>",
+      "html": "<p><strong>What it is.</strong> For a late return: the last late day to be booked as paid leave.</p><p><strong>Why it matters.</strong> The paid and unpaid ranges together must cover every late day, without overlapping, up to the day before the return.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeAbsence.PaidCalendarDays",
+      "label": "CalendarDays",
+      "section": "EmployeeAbsences",
+      "aliases": [
+        "loc:CalendarDays",
+        "dom:EmployeeAbsence_PaidCalendarDays"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Every day of the paid late period, first and last included.</p><p><strong>Example.</strong> 2</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeAbsence.DeductFromQuota",
+      "label": "DeductFromQuota",
+      "section": "EmployeeAbsences",
+      "aliases": [
+        "loc:DeductFromQuota",
+        "dom:EmployeeAbsence_DeductFromQuota"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The days the paid late period takes from the leave balance, without the off days and holidays that annual leave does not count.</p><p><strong>Example.</strong> 2</p><p><strong>Why it matters.</strong> Shown once the return date is entered.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeAbsence.UnpaidStartDate",
+      "label": "UnpaidLeaveStartDate",
+      "section": "EmployeeAbsences",
+      "aliases": [
+        "loc:UnpaidLeaveStartDate",
+        "dom:EmployeeAbsence_UnpaidStartDate"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> For a late return: the first late day to be booked as unpaid leave.</p><p><strong>Why it matters.</strong> The unpaid range is saved as a separate unpaid leave record.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeAbsence.UnpaidEndDate",
+      "label": "UnpaidLeaveEndDate",
+      "section": "EmployeeAbsences",
+      "aliases": [
+        "loc:UnpaidLeaveEndDate",
+        "dom:EmployeeAbsence_UnpaidEndDate"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> For a late return: the last late day to be booked as unpaid leave. When it is the later range, it ends the day before the return.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeAbsence.UnpaidCalendarDays",
+      "label": "CalendarDays",
+      "section": "EmployeeAbsences",
+      "aliases": [
+        "loc:CalendarDays",
+        "dom:EmployeeAbsence_UnpaidCalendarDays"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Every day of the unpaid late period, first and last included.</p><p><strong>Example.</strong> 1</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeAbsence.UnpaidDays",
+      "label": "UnpaidDays",
+      "section": "EmployeeAbsences",
+      "aliases": [
+        "loc:UnpaidDays",
+        "dom:EmployeeAbsence_UnpaidDays"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The unpaid late days, without the off days and holidays that unpaid leave does not count.</p><p><strong>Example.</strong> 1</p><p><strong>Why it matters.</strong> Shown once the return date is entered.</p>",
       "adminHtml": "",
       "stub": false
     },

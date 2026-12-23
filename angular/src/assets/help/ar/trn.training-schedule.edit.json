@@ -16,7 +16,14 @@
     "loc:StartDate": "TrainingSchedule.StartDate",
     "dom:TrainingSchedule_StartDate": "TrainingSchedule.StartDate",
     "loc:EndDate": "TrainingSchedule.EndDate",
-    "dom:TrainingSchedule_EndDate": "TrainingSchedule.EndDate"
+    "dom:TrainingSchedule_EndDate": "TrainingSchedule.EndDate",
+    "loc:Unit": "TrainingSchedule.Unit",
+    "dom:TrainingSchedule_Unit": "TrainingSchedule.Unit",
+    "loc:Number": "TrainingSchedule.Number",
+    "dom:TrainingSchedule_Number": "TrainingSchedule.Number",
+    "loc:Employee": "TrainingAttendance.EmployeeId",
+    "loc:DayDate": "TrainingAttendance.DayDate",
+    "loc:Attendance": "TrainingAttendance.Attendance"
   },
   "fields": [
     {
@@ -27,7 +34,7 @@
         "loc:Code",
         "dom:TrainingSchedule_Code"
       ],
-      "rules": "إلزامي. إذا تُرك فارغاً، يُمنح الرقم التالي عند حفظ السجل. يجب ألا يتكرر في هذه القائمة.",
+      "rules": "اختياري. إذا تُرك فارغاً، يُمنح الرقم التالي عند حفظ السجل. يجب ألا يتكرر في هذه القائمة.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> رمز قصير يعرّف هذا البند في قائمته.</p><p><strong>مثال.</strong> <code>001</code></p>",
       "adminHtml": "",
@@ -100,6 +107,85 @@
       "rules": "إلزامي. تاريخ. لا يجوز أن يسبق تاريخ البداية.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> آخر يوم يسري فيه هذا السجل.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TrainingSchedule.Unit",
+      "label": "Unit",
+      "section": "TrainingSchedules",
+      "aliases": [
+        "loc:Unit",
+        "dom:TrainingSchedule_Unit"
+      ],
+      "rules": "إلزامي. إحدى القيم: السنة، الشهر، اليوم، ساعات، دقيقة.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الوحدة المستخدمة لمدة التدريب: سنوات أو أشهر أو أيام أو ساعات أو دقائق. تُقرأ مع حقل الرقم.</p><p><strong>مثال.</strong> ساعات</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TrainingSchedule.Number",
+      "label": "Number",
+      "section": "TrainingSchedules",
+      "aliases": [
+        "loc:Number",
+        "dom:TrainingSchedule_Number"
+      ],
+      "rules": "اختياري. رقم.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> مدة التدريب بالوحدة المختارة.</p><p><strong>مثال.</strong> 16</p><p><strong>لماذا يهم.</strong> للاطلاع فقط: لا يحدد تاريخ النهاية.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TrainingAttendance.EmployeeId",
+      "label": "Employee",
+      "section": "TrainingAttendances",
+      "aliases": [
+        "loc:Employee"
+      ],
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
+      "column": {
+        "entity": "HCMv3.TrainingManagement.TrainingAttendance",
+        "property": "EmployeeId"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TrainingAttendance.DayDate",
+      "label": "DayDate",
+      "section": "TrainingAttendances",
+      "aliases": [
+        "loc:DayDate"
+      ],
+      "rules": "إلزامي. تاريخ.",
+      "column": {
+        "entity": "HCMv3.TrainingManagement.TrainingAttendance",
+        "property": "DayDate"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> اليوم.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TrainingAttendance.Attendance",
+      "label": "Attendance",
+      "section": "TrainingAttendances",
+      "aliases": [
+        "loc:Attendance"
+      ],
+      "rules": "إلزامي. إحدى القيم: حاضر، غائب.",
+      "column": {
+        "entity": "HCMv3.TrainingManagement.TrainingAttendance",
+        "property": "Attendance"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> حاضر أو غائب.</p><p><strong>مثال.</strong> حاضر</p>",
       "adminHtml": "",
       "stub": false
     }

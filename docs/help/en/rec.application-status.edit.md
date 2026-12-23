@@ -27,7 +27,7 @@ Details on an application in the list opens its own page: the vacancy and status
 **Rules.** Optional. Chosen from Vacancy master data.
 
 ## ApplicantCVs {#ApplicationStatus.ApplicantCVId}
-<!-- alias: loc:ApplicantCVs, dom:ApplicationStatus_ApplicantCVId -->
+<!-- alias: loc:ApplicantCV, dom:ApplicationStatus_ApplicantCVId -->
 
 **What it is.** The CV the candidate applied with.
 
@@ -42,11 +42,16 @@ Details on an application in the list opens its own page: the vacancy and status
 
 **Why it matters.** *Joined* creates the employee. The vacancy status report can filter by it.
 
-**Rules.** Required. One of: Applied, Shortlisted, Interviewed, Job offer, Hired, Rejected, Joined.
+**Rules.** Required. One of: Applied, Shortlisted, Interviewed, JobOffer, Hired, Rejected, Joined, Interview2, Interview3, OfferAccepted, OfferAcceptedNoShow, RejectOffer, OnHold, InternalHire.
 
 :::admin
 The employee created on *Joined* gets the next employee code, and its full names are built from all the name parts, the same as saving on the employee screen. No employee is created if one already has the same English names and birth date. The status change is refused, and no employee is created, if the applicant has no nationality, if the joining date is not after the birth date, or if an active employee already has the same civil ID. Fix the applicant and set *Joined* again.
 :::
+
+## FullNameEn {#ApplicationStatus.ApplicantFullNameEn}
+<!-- alias: loc:FullNameEn, dom:ApplicationStatus_ApplicantFullNameEn -->
+
+**What it is.** The name of the applicant whose CV is chosen. It follows the CV and cannot be typed.
 
 ## CoverLetter {#ApplicationStatus.CoverLetter}
 <!-- alias: loc:CoverLetter, dom:ApplicationStatus_CoverLetter -->

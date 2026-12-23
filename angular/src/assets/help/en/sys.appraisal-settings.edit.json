@@ -7,16 +7,16 @@
   "aliasIndex": {
     "loc:AppraisalCycle": "ManageAppraisalSettings.AppraisalCycle",
     "dom:AppraisalSettings_AppraisalCycle": "ManageAppraisalSettings.AppraisalCycle",
-    "loc:MarksOn": "ManageAppraisalSettings.MarksOn",
-    "dom:AppraisalSettings_MarksOn": "ManageAppraisalSettings.MarksOn",
     "loc:EnablePAPeerReview": "ManageAppraisalSettings.EnablePAPeerReview",
     "dom:AppraisalSettings_EnablePAPeerReview": "ManageAppraisalSettings.EnablePAPeerReview",
-    "loc:EnableMarksInPAReview": "ManageAppraisalSettings.EnableMarksInPAReview",
-    "dom:AppraisalSettings_EnableMarksInPAReview": "ManageAppraisalSettings.EnableMarksInPAReview",
     "loc:SetPeerMinLimit": "ManageAppraisalSettings.SetPeerMinLimit",
     "dom:AppraisalSettings_SetPeerMinLimit": "ManageAppraisalSettings.SetPeerMinLimit",
     "loc:SetPeerMaxLimit": "ManageAppraisalSettings.SetPeerMaxLimit",
-    "dom:AppraisalSettings_SetPeerMaxLimit": "ManageAppraisalSettings.SetPeerMaxLimit"
+    "dom:AppraisalSettings_SetPeerMaxLimit": "ManageAppraisalSettings.SetPeerMaxLimit",
+    "loc:EnableMarksInPAReview": "ManageAppraisalSettings.EnableMarksInPAReview",
+    "dom:AppraisalSettings_EnableMarksInPAReview": "ManageAppraisalSettings.EnableMarksInPAReview",
+    "loc:MarksOn": "ManageAppraisalSettings.MarksOn",
+    "dom:AppraisalSettings_MarksOn": "ManageAppraisalSettings.MarksOn"
   },
   "fields": [
     {
@@ -34,20 +34,6 @@
       "stub": false
     },
     {
-      "id": "ManageAppraisalSettings.MarksOn",
-      "label": "MarksOn",
-      "section": null,
-      "aliases": [
-        "loc:MarksOn",
-        "dom:AppraisalSettings_MarksOn"
-      ],
-      "rules": "Required. One of: Ratings, Weight.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> Whether appraisal marks are based on ratings or weights.</p><p><strong>Why it matters.</strong> Not read at present — changing it has no effect.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "ManageAppraisalSettings.EnablePAPeerReview",
       "label": "EnablePAPeerReview",
       "section": null,
@@ -58,20 +44,6 @@
       "rules": "Yes or no.",
       "when": null,
       "html": "<p><strong>What it is.</strong> Whether peers can review each other.</p><p><strong>Why it matters.</strong> Not read at present — changing it has no effect.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "ManageAppraisalSettings.EnableMarksInPAReview",
-      "label": "EnableMarksInPAReview",
-      "section": null,
-      "aliases": [
-        "loc:EnableMarksInPAReview",
-        "dom:AppraisalSettings_EnableMarksInPAReview"
-      ],
-      "rules": "Yes or no.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> Whether marks are entered in the review.</p><p><strong>Why it matters.</strong> Not read at present — changing it has no effect.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -100,6 +72,34 @@
       "rules": "Optional. Whole number.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The most peers to nominate.</p><p><strong>Example.</strong> <code>5</code></p><p><strong>Why it matters.</strong> Not read at present — changing it has no effect.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "ManageAppraisalSettings.EnableMarksInPAReview",
+      "label": "EnableMarksInPAReview",
+      "section": null,
+      "aliases": [
+        "loc:EnableMarksInPAReview",
+        "dom:AppraisalSettings_EnableMarksInPAReview"
+      ],
+      "rules": "Yes or no.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Whether marks are entered in the review.</p><p><strong>Why it matters.</strong> Not read at present — changing it has no effect.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "ManageAppraisalSettings.MarksOn",
+      "label": "MarksOn",
+      "section": null,
+      "aliases": [
+        "loc:MarksOn",
+        "dom:AppraisalSettings_MarksOn"
+      ],
+      "rules": "Required. One of: Ratings, Weight.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Whether appraisal marks are based on ratings or weights.</p><p><strong>Why it matters.</strong> Not read at present — changing it has no effect.</p>",
       "adminHtml": "",
       "stub": false
     }

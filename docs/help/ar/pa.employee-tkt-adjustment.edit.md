@@ -15,15 +15,6 @@ permissions: [Pages.PersonnelAdministration.EmployeeTktAdjustments.Create]
 
 يُسجَّل للرجوع إليه: فلا يؤدي حفظه إلى تحديث حصة تذاكر الموظف، ولا تقرؤه الرواتب ولا محرك الوقت حالياً.
 
-## EffectiveDate {#EmployeeTktAdjustment.EffectiveDate}
-<!-- alias: loc:EffectiveDate, dom:EmployeeTktAdjustment_EffectiveDate -->
-
-**ما هو.** تاريخ سريان التعديل.
-
-**مثال.** 30 يونيو 2026
-
-**القواعد.** إلزامي. تاريخ.
-
 ## TicketTypeId {#EmployeeTktAdjustment.TicketTypeId}
 <!-- alias: loc:TicketTypeId, dom:EmployeeTktAdjustment_TicketTypeId -->
 
@@ -42,14 +33,14 @@ permissions: [Pages.PersonnelAdministration.EmployeeTktAdjustments.Create]
 
 **القواعد.** إلزامي. إحدى القيم: الصرف النقدي، تعديل، كسري، بلا أثر على الحصة.
 
-## TicketPaymentType {#EmployeeTktAdjustment.TicketPaymentType}
-<!-- alias: loc:TicketPaymentType, dom:EmployeeTktAdjustment_TicketPaymentType -->
+## EffectiveDate {#EmployeeTktAdjustment.EffectiveDate}
+<!-- alias: loc:EffectiveDate, dom:EmployeeTktAdjustment_EffectiveDate -->
 
-**ما هو.** متى يُصرف النقد.
+**ما هو.** تاريخ سريان التعديل.
 
-**مثال.** مع الرواتب
+**مثال.** 30 يونيو 2026
 
-**القواعد.** إلزامي. إحدى القيم: الدفع مع الرواتب، الدفع مقدماً.
+**القواعد.** إلزامي. تاريخ.
 
 ## QuotaAccrued {#EmployeeTktAdjustment.QuotaAccrued}
 <!-- alias: loc:QuotaAccrued, dom:EmployeeTktAdjustment_QuotaAccrued -->
@@ -68,3 +59,12 @@ permissions: [Pages.PersonnelAdministration.EmployeeTktAdjustments.Create]
 **مثال.** 1
 
 **القواعد.** اختياري. رقم.
+
+## TicketPaymentType {#EmployeeTktAdjustment.TicketPaymentType}
+<!-- alias: loc:TicketPaymentType, dom:EmployeeTktAdjustment_TicketPaymentType -->
+
+**ما هو.** متى يُصرف النقد.
+
+**مثال.** مع الرواتب
+
+**القواعد.** إلزامي. إحدى القيم: الدفع مع الرواتب، الدفع مقدماً.

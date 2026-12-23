@@ -18,13 +18,20 @@ Total Experience is worked out from the two dates, in complete years and months,
 The record is kept for reference: payroll and end-of-service do not read it.
 
 ## Employee {#EmployeeWorkExperience.EmployeeId}
-<!-- alias: loc:Employee, dom:EmployeeWorkExperience_EmployeeId -->
+<!-- alias: loc:Employee, dom:EmployeeWorkExperience_EmployeeId, dom:EmployeeWorkExperience_EmployeeName -->
 
 **What it is.** The employee who held the job. Chosen from the list of employees when the record is opened from the Work Experience screen; fixed when it is opened from the employee's own record.
 
 **Example.** 1025 - Ahmad Ali
 
 **Rules.** Required. Chosen from the employee list.
+
+## TotalExperience {#EmployeeWorkExperience.TotalExperience}
+<!-- alias: loc:TotalExperience, dom:EmployeeWorkExperience_TotalExperience -->
+
+**What it is.** The whole years and months between the start and end dates. Worked out by the system.
+
+**Example.** 3 years 4 months
 
 ## Company {#EmployeeWorkExperience.Company}
 <!-- alias: loc:Company, dom:EmployeeWorkExperience_Company -->

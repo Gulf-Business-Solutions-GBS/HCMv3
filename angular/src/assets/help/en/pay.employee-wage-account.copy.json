@@ -1,0 +1,116 @@
+{
+  "helpId": "pay.employee-wage-account.copy",
+  "lang": "en",
+  "title": "Copy Employee Wage Accounts",
+  "entity": null,
+  "overviewHtml": "<p>Copies employees' wage accounts, either from one employee to another or from one wage type to another.</p>",
+  "aliasIndex": {
+    "dom:EmployeeWageAccountCopy_CopyType": "pay.employee-wage-account.copy.type",
+    "dom:EmployeeWageAccountCopy_FromEmployeeId": "pay.employee-wage-account.copy.from-employee",
+    "dom:EmployeeWageAccountCopy_ToEmployeeId": "pay.employee-wage-account.copy.to-employee",
+    "dom:EmployeeWageAccountCopy_ToEffectiveDate": "pay.employee-wage-account.copy.effective-date",
+    "dom:EmployeeWageAccountCopy_FromWageTypeId": "pay.employee-wage-account.copy.from-wage-type",
+    "dom:EmployeeWageAccountCopy_ToWageTypeId": "pay.employee-wage-account.copy.to-wage-type"
+  },
+  "fields": [
+    {
+      "id": "pay.employee-wage-account.copy.type",
+      "label": "CopyType",
+      "section": "EmployeeWageAccounts",
+      "aliases": [
+        "dom:EmployeeWageAccountCopy_CopyType"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> What to copy. By employee: one employee's accounts are given to another. By wage type: every employee's accounts for one wage type are given to a second wage type.</p><p><strong>Why it matters.</strong> Only open rows are copied, meaning those with no end date. Nothing is deleted; where a new row starts later, the earlier one is ended the day before.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "pay.employee-wage-account.copy.from-employee",
+      "label": "FromEmployee",
+      "section": "EmployeeWageAccounts",
+      "aliases": [
+        "dom:EmployeeWageAccountCopy_FromEmployeeId"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PayrollManagement.EmployeeWageAccount",
+        "property": "EmployeeId"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee whose wage accounts are copied.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "pay.employee-wage-account.copy.to-employee",
+      "label": "ToEmployee",
+      "section": "EmployeeWageAccounts",
+      "aliases": [
+        "dom:EmployeeWageAccountCopy_ToEmployeeId"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PayrollManagement.EmployeeWageAccount",
+        "property": "EmployeeId"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee who receives the copied wage accounts. Accounts this employee already has open with the same wage type, account and cost elements are skipped.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "pay.employee-wage-account.copy.effective-date",
+      "label": "ToEffectiveDate",
+      "section": "EmployeeWageAccounts",
+      "aliases": [
+        "dom:EmployeeWageAccountCopy_ToEffectiveDate"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PayrollManagement.EmployeeWageAccount",
+        "property": "StartDate"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The date the copied accounts start for the receiving employee.</p><p><strong>Example.</strong> 01/01/2027</p><p><strong>Why it matters.</strong> Used when copying by employee. Copying by wage type keeps each row's own start date.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "pay.employee-wage-account.copy.from-wage-type",
+      "label": "FromWageType",
+      "section": "EmployeeWageAccounts",
+      "aliases": [
+        "dom:EmployeeWageAccountCopy_FromWageTypeId"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PayrollManagement.EmployeeWageAccount",
+        "property": "WageTypeId"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The wage type whose accounts are copied, for every employee who has them. Only wage types already in use are listed.</p><p><strong>Example.</strong> Basic Pay</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "pay.employee-wage-account.copy.to-wage-type",
+      "label": "ToWageType",
+      "section": "EmployeeWageAccounts",
+      "aliases": [
+        "dom:EmployeeWageAccountCopy_ToWageTypeId"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PayrollManagement.EmployeeWageAccount",
+        "property": "WageTypeId"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The wage type that receives the copied accounts. Only wage types included in finance posting are listed.</p><p><strong>Example.</strong> Housing Allowance</p><p><strong>Why it matters.</strong> If it has an arrear wage type, that receives the same accounts.</p>",
+      "adminHtml": "",
+      "stub": false
+    }
+  ]
+}

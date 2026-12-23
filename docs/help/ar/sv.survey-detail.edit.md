@@ -18,7 +18,7 @@ permissions: [Pages.SurveyManagement.SurveyDetails.Create]
 
 **ما هو.** الاستبيان.
 
-**القواعد.** إلزامي. يُختار من قائمة الاستبيانات.
+**القواعد.** إلزامي. يُختار من قائمة الاستبيان.
 
 ## Question {#SurveyDetail.Question}
 <!-- alias: loc:Question, dom:SurveyDetail_Question -->

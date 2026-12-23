@@ -57,7 +57,7 @@ Maintained under Payroll Management → Ticket Types.
 
 **Why it matters.** The time engine subtracts it from the entitlement, and the average ticket calculation multiplies it by the route fare.
 
-**Rules.** Optional. Number.
+**Rules.** Required. Number.
 
 ## TicketPaymentType {#EmployeeTicket.TicketPaymentType}
 <!-- alias: loc:TicketPaymentType, dom:EmployeeTicket_TicketPaymentType -->
@@ -80,15 +80,6 @@ Maintained under Payroll Management → Ticket Types.
 **Why it matters.** The time engine fills it from a benefit or dependant exception.
 
 **Rules.** Optional. Number.
-
-## AdvancedTicketPaid {#EmployeeTicket.AdvancedTicketPaid}
-<!-- alias: loc:AdvancedTicketPaid, dom:EmployeeTicket_AdvancedTicketPaid -->
-
-**What it is.** A marker for an advance ticket payment.
-
-**Why it matters.** Recorded only; payroll and reports do not read it at present.
-
-**Rules.** Optional. Whole number.
 
 ## OverrideAmount {#EmployeeTicket.OverrideAmount}
 <!-- alias: loc:OverrideAmount, dom:EmployeeTicket_OverrideAmount -->

@@ -28,7 +28,7 @@ permissions: [Pages.PersonnelAdministration.EmployeeLoans.Edit]
 
 **لماذا يهم.** يسري المبلغ من اليوم الأول من هذا الشهر حتى بداية شهر السطر التالي. ولا يجوز أن يسبق شهرَ تاريخ بدء استرداد القرض، ولا يجوز أن يكون للقرض أكثر من سطر واحد في الشهر.
 
-**القواعد.** إلزامي. شهر.
+**القواعد.** إلزامي. تاريخ.
 
 ## InstallmentAmount {#EmployeeLoanInstallment.Amount}
 <!-- alias: loc:InstallmentAmount, dom:EmployeeLoanInstallment_Amount -->

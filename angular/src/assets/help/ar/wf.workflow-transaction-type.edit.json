@@ -1,0 +1,273 @@
+{
+  "helpId": "wf.workflow-transaction-type.edit",
+  "lang": "ar",
+  "title": "أنواع معاملات سير العمل — إنشاء / تحرير",
+  "entity": "HCMv3.Workflow.WorkflowTransactionType",
+  "overviewHtml": "<p>نوع من الطلبات أو إدخالات الموارد البشرية، مثل الإجازة أو القرض. تحدد هنا ما إذا كان يتطلب اعتماداً، وسلسلة الاعتماد التي يتبعها، وما إذا كان يظهر للموظفين في الخدمة الذاتية.</p>",
+  "aliasIndex": {
+    "loc:Code": "WorkflowTransactionType.Code",
+    "dom:WorkflowTransactionType_Code": "WorkflowTransactionType.Code",
+    "loc:DisplayOrder": "WorkflowTransactionType.DisplayOrder",
+    "dom:WorkflowTransactionType_DisplayOrder": "WorkflowTransactionType.DisplayOrder",
+    "loc:NameEn": "WorkflowTransactionType.NameEn",
+    "dom:WorkflowTransactionType_NameEn": "WorkflowTransactionType.NameEn",
+    "loc:NameAr": "WorkflowTransactionType.NameAr",
+    "dom:WorkflowTransactionType_NameAr": "WorkflowTransactionType.NameAr",
+    "loc:DefaultRequestMaster": "WorkflowTransactionType.DefaultRequestMasterId",
+    "dom:WorkflowTransactionType_DefaultRequestMasterId": "WorkflowTransactionType.DefaultRequestMasterId",
+    "loc:EssRoute": "WorkflowTransactionType.EssRoute",
+    "dom:WorkflowTransactionType_EssRoute": "WorkflowTransactionType.EssRoute",
+    "loc:EssPermissionName": "WorkflowTransactionType.EssPermissionName",
+    "dom:WorkflowTransactionType_EssPermissionName": "WorkflowTransactionType.EssPermissionName",
+    "loc:IconClass": "WorkflowTransactionType.IconClass",
+    "dom:WorkflowTransactionType_IconClass": "WorkflowTransactionType.IconClass",
+    "loc:SubTypeSource": "WorkflowTransactionType.SubTypeSource",
+    "dom:WorkflowTransactionType_SubTypeSource": "WorkflowTransactionType.SubTypeSource",
+    "loc:Active": "WorkflowTransactionType.IsActive",
+    "dom:WorkflowTransactionType_IsActive": "WorkflowTransactionType.IsActive",
+    "loc:WorkflowEnabled": "WorkflowTransactionType.IsWorkflowEnabled",
+    "dom:WorkflowTransactionType_IsWorkflowEnabled": "WorkflowTransactionType.IsWorkflowEnabled",
+    "loc:AllowDirectEntry": "WorkflowTransactionType.AllowDirectEntry",
+    "dom:WorkflowTransactionType_AllowDirectEntry": "WorkflowTransactionType.AllowDirectEntry",
+    "loc:EssEnabled": "WorkflowTransactionType.IsEssEnabled",
+    "dom:WorkflowTransactionType_IsEssEnabled": "WorkflowTransactionType.IsEssEnabled",
+    "loc:SubType": "WorkflowTransactionTypeRule.RequestSubTypeId",
+    "loc:Action": "WorkflowTransactionTypeRule.RequestAction",
+    "loc:ApprovalChain": "WorkflowTransactionTypeRule.RequestMasterId"
+  },
+  "fields": [
+    {
+      "id": "WorkflowTransactionType.Code",
+      "label": "Code",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:Code",
+        "dom:WorkflowTransactionType_Code"
+      ],
+      "rules": "إلزامي. الحد الأقصى 256 حرفاً. يجب ألا يتكرر في هذه القائمة.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> رمز قصير يعرّف هذا البند في قائمته.</p><p><strong>مثال.</strong> <code>001</code></p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.DisplayOrder",
+      "label": "DisplayOrder",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:DisplayOrder",
+        "dom:WorkflowTransactionType_DisplayOrder"
+      ],
+      "rules": "اختياري. رقم صحيح.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> ترتيب هذه المعاملة بين مربعات الصفحة الرئيسية للخدمة الذاتية وفي جدول إعداد سير العمل. يظهر الرقم الأصغر أولاً، وعند تساوي الأرقام يكون الترتيب حسب الرمز.</p><p><strong>مثال.</strong> 10</p><p><strong>لماذا يهم.</strong> لا يغيّر ترتيب القائمة الجانبية للخدمة الذاتية، فتقسيمها ثابت.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.NameEn",
+      "label": "NameEn",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:NameEn",
+        "dom:WorkflowTransactionType_NameEn"
+      ],
+      "rules": "إلزامي.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> اسم البند بالإنجليزية.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.NameAr",
+      "label": "NameAr",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:NameAr",
+        "dom:WorkflowTransactionType_NameAr"
+      ],
+      "rules": "إلزامي.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> اسم البند بالعربية.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.DefaultRequestMasterId",
+      "label": "DefaultRequestMaster",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:DefaultRequestMaster",
+        "dom:WorkflowTransactionType_DefaultRequestMasterId"
+      ],
+      "rules": "اختياري. يُختار من قائمة الطلبات الأساسية.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> سلسلة الاعتماد التي يتبعها الطلب عندما لا تحدد القواعد أدناه أو قواعد التوجيه أو مجموعة سير العمل سلسلة أكثر تحديداً.</p><p><strong>مثال.</strong> المدير ثم الموارد البشرية</p><p><strong>لماذا يهم.</strong> عند تفعيل دورة الاعتماد لا يمكن حفظ السجل بدونها.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.EssRoute",
+      "label": "EssRoute",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:EssRoute",
+        "dom:WorkflowTransactionType_EssRoute"
+      ],
+      "rules": "اختياري. الحد الأقصى 256 حرفاً.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> عنوان صفحة الخدمة الذاتية التي تفتحها هذه المعاملة، سواء من مربعها في الصفحة الرئيسية أو من شاشة طلباتي.</p><p><strong>مثال.</strong> /app/main/ess/my-leaves</p><p><strong>لماذا يهم.</strong> إلزامي عند تفعيل الخدمة الذاتية. العنوان الخاطئ يعرض للموظفين مربعاً لا يفتح أي صفحة.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.EssPermissionName",
+      "label": "EssPermissionName",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:EssPermissionName",
+        "dom:WorkflowTransactionType_EssPermissionName"
+      ],
+      "rules": "اختياري. الحد الأقصى 256 حرفاً.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الصلاحية التي يجب أن يملكها الموظف كي تُعرض عليه هذه المعاملة في الخدمة الذاتية. اتركها فارغة لعدم إضافة شرط.</p><p><strong>لماذا يهم.</strong> لا يتم التحقق من الاسم عند الحفظ. إذا كُتب خطأً فلن يملكه أحد وتختفي المعاملة من الخدمة الذاتية.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.IconClass",
+      "label": "IconClass",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:IconClass",
+        "dom:WorkflowTransactionType_IconClass"
+      ],
+      "rules": "اختياري. الحد الأقصى 128 حرفاً.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> اسم نمط الأيقونة التي تظهر على مربع الخدمة الذاتية وبجانب الطلب في شاشة طلباتي.</p><p><strong>مثال.</strong> flaticon-file-2</p><p><strong>لماذا يهم.</strong> إذا تُرك فارغاً يستخدم المربع أيقونة مستند عادية.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.SubTypeSource",
+      "label": "SubTypeSource",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:SubTypeSource",
+        "dom:WorkflowTransactionType_SubTypeSource"
+      ],
+      "rules": "اختياري. الحد الأقصى 128 حرفاً.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> القائمة الرئيسية التي تأخذ منها المعاملة أنواعها الفرعية، مثل أنواع الإجازات لطلب الإجازة. وهي مصدر خيارات النوع الفرعي في القواعد أدناه وفي بنود مجموعة سير العمل.</p><p><strong>مثال.</strong> AbsenceType</p><p><strong>لماذا يهم.</strong> تركها فارغة يعني أن المعاملة بلا أنواع فرعية فلا يمكن استخدامها في القواعد. وتغييرها يمسح النوع الفرعي من جميع القواعد أدناه.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.IsActive",
+      "label": "Active",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:Active",
+        "dom:WorkflowTransactionType_IsActive"
+      ],
+      "rules": "نعم أو لا.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> يحدد ما إذا كانت هذه المعاملة مستخدمة.</p><p><strong>لماذا يهم.</strong> إيقافها يزيل المعاملة من الخدمة الذاتية ومن خيارات مجموعة سير العمل، وتصبح إدخالات الموارد البشرية نافذة بدون اعتماد. وقد يتعذر رفض الطلبات المعلقة أو إعادتها، لذا يُستحسن إنهاؤها أولاً.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.IsWorkflowEnabled",
+      "label": "WorkflowEnabled",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:WorkflowEnabled",
+        "dom:WorkflowTransactionType_IsWorkflowEnabled"
+      ],
+      "rules": "نعم أو لا.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> عند التفعيل: تُحفظ السجلات التي تدخلها الموارد البشرية كمسودة وتمر بدورة الاعتماد. عند الإيقاف: تصبح نافذة فور حفظها.</p><p><strong>لماذا يهم.</strong> تعديل سجل معتمد عن طريق طلب يتطلب تفعيل هذا الخيار أيضاً. أما السجلات المستوردة فلا تمر بالاعتماد إطلاقاً.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.AllowDirectEntry",
+      "label": "AllowDirectEntry",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:AllowDirectEntry",
+        "dom:WorkflowTransactionType_AllowDirectEntry"
+      ],
+      "rules": "نعم أو لا.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> يسمح لمستخدمي الموارد البشرية الذين يملكون صلاحية التسجيل بدون اعتماد بإدخال هذه المعاملة نهائياً دون المرور بسلسلة الاعتماد. يظهر فقط عند تفعيل دورة الاعتماد.</p><p><strong>لماذا يهم.</strong> لا يحصل هذا السجل على رقم طلب، ويبيّن سجل الحركات أنه سُجّل مباشرة.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionType.IsEssEnabled",
+      "label": "EssEnabled",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:EssEnabled",
+        "dom:WorkflowTransactionType_IsEssEnabled"
+      ],
+      "rules": "نعم أو لا.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> يحدد ما إذا كان الموظفون يرون هذه المعاملة في الخدمة الذاتية، كمربع في الصفحة الرئيسية وفي القائمة الجانبية.</p><p><strong>لماذا يهم.</strong> قد يحتاج الموظفون المسجلون دخولهم إلى إعادة تحميل الصفحة لرؤية التغيير.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionTypeRule.RequestSubTypeId",
+      "label": "SubType",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:SubType"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.Workflow.WorkflowTransactionTypeRule",
+        "property": "RequestSubTypeId"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> النوع الفرعي الذي تنطبق عليه هذه القاعدة. تركه فارغاً يعني أي نوع فرعي.</p><p><strong>مثال.</strong> إجازة مرضية</p><p><strong>لماذا يهم.</strong> القاعدة التي تحدد الإجراء والنوع الفرعي معاً تُطبق أولاً، ثم التي تحدد الإجراء فقط، ثم التي تحدد النوع الفرعي فقط.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionTypeRule.RequestAction",
+      "label": "Action",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:Action"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.Workflow.WorkflowTransactionTypeRule",
+        "property": "RequestAction"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> المطلوب في الطلب: سجل جديد، أو تعديل سجل قائم أو إلغاؤه أو العودة منه. تُعرض فقط الإجراءات التي تدعمها المعاملة. تركه فارغاً يعني أي إجراء.</p><p><strong>مثال.</strong> إلغاء</p><p><strong>لماذا يهم.</strong> لا تُقبل قاعدتان بالنوع الفرعي والإجراء نفسيهما.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "WorkflowTransactionTypeRule.RequestMasterId",
+      "label": "ApprovalChain",
+      "section": "WorkflowTransactionTypes",
+      "aliases": [
+        "loc:ApprovalChain"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.Workflow.WorkflowTransactionTypeRule",
+        "property": "RequestMasterId"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> سلسلة الاعتماد التي تتبعها الطلبات المطابقة لهذه القاعدة.</p><p><strong>لماذا يهم.</strong> تُطبق عادةً قواعد التوجيه ومجموعة سير العمل الخاصة بالموظف قبل هذه القواعد، وتُستخدم السلسلة الافتراضية أخيراً.</p>",
+      "adminHtml": "",
+      "stub": false
+    }
+  ]
+}

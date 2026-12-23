@@ -7,6 +7,7 @@
   "aliasIndex": {
     "loc:Employee": "EmployeeWageAccount.EmployeeId",
     "dom:EmployeeWageAccount_EmployeeId": "EmployeeWageAccount.EmployeeId",
+    "dom:EmployeeWageAccount_EmployeeName": "EmployeeWageAccount.EmployeeId",
     "loc:EffectiveDate": "EmployeeWageAccount.StartDate",
     "dom:EmployeeWageAccount_StartDate": "EmployeeWageAccount.StartDate",
     "loc:WageTypeId": "EmployeeWageAccount.WageTypeId",
@@ -41,7 +42,8 @@
       "section": "EmployeeWageAccounts",
       "aliases": [
         "loc:Employee",
-        "dom:EmployeeWageAccount_EmployeeId"
+        "dom:EmployeeWageAccount_EmployeeId",
+        "dom:EmployeeWageAccount_EmployeeName"
       ],
       "rules": "إلزامي. يُختار من قائمة الموظفين.",
       "when": null,

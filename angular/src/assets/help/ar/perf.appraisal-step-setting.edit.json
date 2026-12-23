@@ -32,7 +32,9 @@
     "loc:CanViewPeerRatings": "AppraisalStepSetting.CanViewPeerRatings",
     "dom:AppraisalStepSetting_CanViewPeerRatings": "AppraisalStepSetting.CanViewPeerRatings",
     "loc:CanViewOverallAverageRating": "AppraisalStepSetting.CanViewOverallAverageRating",
-    "dom:AppraisalStepSetting_CanViewOverallAverageRating": "AppraisalStepSetting.CanViewOverallAverageRating"
+    "dom:AppraisalStepSetting_CanViewOverallAverageRating": "AppraisalStepSetting.CanViewOverallAverageRating",
+    "loc:RelationshipType": "AppraisalStepSetting.RelationshipTypes",
+    "dom:AppraisalStepSetting_Relationship_#": "AppraisalStepSetting.RelationshipTypes"
   },
   "fields": [
     {
@@ -228,6 +230,21 @@
       "rules": "نعم أو لا.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> يرى الجميع، عدا المقيّمين العاديين (انظر النظرة العامة)، متوسط الدرجة الإجمالي ومتوسط درجة الزملاء ومتوسط درجة الموظف بجانب التقييم.</p><p><strong>مثال.</strong> يُحدَّد في خطوة الموارد البشرية الأخيرة.</p><p><strong>لماذا يهم.</strong> لا تُعرض المتوسطات أبداً إذا كان خيار <strong>تفعيل الدرجات في مراجعة تقييم الأداء</strong> مفعّلاً في إعدادات تقييم الأداء، لأن الدرجات تحل محل سلّم التقديرات للجميع.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "AppraisalStepSetting.RelationshipTypes",
+      "label": "RelationshipType",
+      "section": "AppraisalWFSetup",
+      "aliases": [
+        "loc:RelationshipType",
+        "dom:AppraisalStepSetting_Relationship_#"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> أنواع صلة القرابة التي تُضيف المراجعين تلقائياً في هذه الخطوة. تظهر فقط عند تفعيل الإضافة التلقائية حسب العلاقة.</p><p><strong>لماذا يهم.</strong> يُضاف كمراجع كل من هو مسجل حالياً في ملف الموظف بإحدى العلاقات المختارة. وإذا لم يتم اختيار أي نوع فلا يُضاف أحد.</p>",
       "adminHtml": "",
       "stub": false
     }

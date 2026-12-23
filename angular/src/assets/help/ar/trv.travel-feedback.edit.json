@@ -5,7 +5,9 @@
   "entity": "HCMv3.TravelManagement.TravelFeedback",
   "overviewHtml": "<p>مطالبة بمصروفات سفر. المطالبات التي يقدمها الموظف في الخدمة الذاتية تذهب إلى الموافقة: يجب أن يكون المبلغ أكبر من 0، ولا يجوز أن تكون للموظف مطالبة أخرى للرحلة نفسها، إلا إذا رُفضت أو أُعيدت. ولا تُدفع المطالبات عبر الرواتب.</p><p>يحدد خيار <strong>موظف أو متقدم لوظيفة</strong> في أعلى النموذج صاحب المطالبة: موظف أو متقدم لوظيفة. والمطالبة تخص أحدهما فقط، ولا تُعرض في حقل <strong>السفر</strong> إلا رحلات هذا الشخص، وعند التبديل يُمسح الشخص الآخر والرحلة.</p><p>مطالبة الموظف المُدخلة هنا تذهب إلى الموافقة إذا كانت مطالبات السفر مُعدّة للاعتماد، وتُحفظ مباشرة إذا لم تكن كذلك. أما مطالبة المتقدم لوظيفة فتُحفظ مباشرة دائماً، لأن مسار الموافقة يُحدَّد بالموظف الذي يخصه الطلب، والمتقدم لا مدير له ولا وحدة يُوجَّه الطلب من خلالها. والمطالبة التي أُرسلت للاعتماد لا يمكن نقلها لاحقاً من الموظف إلى متقدم لوظيفة.</p>",
   "aliasIndex": {
-    "loc:Employee": "TravelFeedback.EmployeeId",
+    "loc:Employee": "TravelFeedback.PartyType",
+    "dom:TravelFeedback_PartyType_Employee": "TravelFeedback.PartyType",
+    "dom:TravelFeedback_PartyType_Applicant": "TravelFeedback.PartyType",
     "dom:TravelFeedback_EmployeeId": "TravelFeedback.EmployeeId",
     "loc:Applicant": "TravelFeedback.ApplicantId",
     "dom:TravelFeedback_ApplicantId": "TravelFeedback.ApplicantId",
@@ -15,10 +17,28 @@
     "dom:TravelFeedback_ClaimDate": "TravelFeedback.ClaimDate",
     "loc:ClaimAmount": "TravelFeedback.ClaimAmount",
     "dom:TravelFeedback_ClaimAmount": "TravelFeedback.ClaimAmount",
+    "loc:TravelFeedbackText": "TravelFeedback.Feedback",
+    "dom:TravelFeedback_Feedback": "TravelFeedback.Feedback",
     "loc:Comments": "TravelFeedback.Comments",
     "dom:TravelFeedback_Comments": "TravelFeedback.Comments"
   },
   "fields": [
+    {
+      "id": "TravelFeedback.PartyType",
+      "label": "Employee",
+      "section": "TravelFeedbacks",
+      "aliases": [
+        "loc:Employee",
+        "dom:TravelFeedback_PartyType_Employee",
+        "dom:TravelFeedback_PartyType_Applicant"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> يحدد ما إذا كان التقرير من موظف أو من متقدم لوظيفة. اختيار أحدهما يمسح الآخر ويحصر قائمة السفر في سفرات ذلك الشخص.</p><p><strong>لماذا يهم.</strong> تقرير المتقدم يُحفظ بدون اعتماد.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "TravelFeedback.EmployeeId",
       "label": "Employee",
@@ -86,6 +106,20 @@
       "rules": "إلزامي. رقم.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> المبلغ المطالب به.</p><p><strong>مثال.</strong> 75.500</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelFeedback.Feedback",
+      "label": "TravelFeedbackText",
+      "section": "TravelFeedbacks",
+      "aliases": [
+        "loc:TravelFeedbackText",
+        "dom:TravelFeedback_Feedback"
+      ],
+      "rules": "اختياري.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> ما تم خلال السفرة ونتائجها. للتسجيل فقط.</p><p><strong>مثال.</strong> تم الاتفاق على شروط العقد والتوقيع في مايو</p>",
       "adminHtml": "",
       "stub": false
     },

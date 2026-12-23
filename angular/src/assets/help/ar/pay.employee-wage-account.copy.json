@@ -1,0 +1,116 @@
+{
+  "helpId": "pay.employee-wage-account.copy",
+  "lang": "ar",
+  "title": "Copy Employee Wage Accounts",
+  "entity": null,
+  "overviewHtml": "<p>ينسخ حسابات أجور الموظفين، إما من موظف إلى آخر أو من نوع أجر إلى آخر.</p>",
+  "aliasIndex": {
+    "dom:EmployeeWageAccountCopy_CopyType": "pay.employee-wage-account.copy.type",
+    "dom:EmployeeWageAccountCopy_FromEmployeeId": "pay.employee-wage-account.copy.from-employee",
+    "dom:EmployeeWageAccountCopy_ToEmployeeId": "pay.employee-wage-account.copy.to-employee",
+    "dom:EmployeeWageAccountCopy_ToEffectiveDate": "pay.employee-wage-account.copy.effective-date",
+    "dom:EmployeeWageAccountCopy_FromWageTypeId": "pay.employee-wage-account.copy.from-wage-type",
+    "dom:EmployeeWageAccountCopy_ToWageTypeId": "pay.employee-wage-account.copy.to-wage-type"
+  },
+  "fields": [
+    {
+      "id": "pay.employee-wage-account.copy.type",
+      "label": "CopyType",
+      "section": "EmployeeWageAccounts",
+      "aliases": [
+        "dom:EmployeeWageAccountCopy_CopyType"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> ما المراد نسخه. حسب الموظف: تُنسخ حسابات موظف إلى موظف آخر. حسب نوع الأجر: تُنسخ حسابات جميع الموظفين لنوع أجر معيّن إلى نوع أجر آخر.</p><p><strong>لماذا يهم.</strong> تُنسخ السطور المفتوحة فقط، أي التي ليس لها تاريخ نهاية. لا يُحذف شيء، وإذا بدأ سطر جديد بتاريخ لاحق فينتهي السطر السابق في اليوم الذي قبله.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "pay.employee-wage-account.copy.from-employee",
+      "label": "FromEmployee",
+      "section": "EmployeeWageAccounts",
+      "aliases": [
+        "dom:EmployeeWageAccountCopy_FromEmployeeId"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PayrollManagement.EmployeeWageAccount",
+        "property": "EmployeeId"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف الذي تُنسخ حسابات أجوره.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "pay.employee-wage-account.copy.to-employee",
+      "label": "ToEmployee",
+      "section": "EmployeeWageAccounts",
+      "aliases": [
+        "dom:EmployeeWageAccountCopy_ToEmployeeId"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PayrollManagement.EmployeeWageAccount",
+        "property": "EmployeeId"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يستلم حسابات الأجور المنسوخة. يتم تجاوز الحسابات المفتوحة لديه أصلاً بنوع الأجر والحساب وعناصر التكلفة نفسها.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "pay.employee-wage-account.copy.effective-date",
+      "label": "ToEffectiveDate",
+      "section": "EmployeeWageAccounts",
+      "aliases": [
+        "dom:EmployeeWageAccountCopy_ToEffectiveDate"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PayrollManagement.EmployeeWageAccount",
+        "property": "StartDate"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> التاريخ الذي تبدأ فيه الحسابات المنسوخة لدى الموظف المستلم.</p><p><strong>مثال.</strong> 01/01/2027</p><p><strong>لماذا يهم.</strong> يُستخدم عند النسخ حسب الموظف. أما النسخ حسب نوع الأجر فيحتفظ بتاريخ بداية كل سطر.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "pay.employee-wage-account.copy.from-wage-type",
+      "label": "FromWageType",
+      "section": "EmployeeWageAccounts",
+      "aliases": [
+        "dom:EmployeeWageAccountCopy_FromWageTypeId"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PayrollManagement.EmployeeWageAccount",
+        "property": "WageTypeId"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> نوع الأجر الذي تُنسخ حساباته لجميع الموظفين الذين لديهم هذه الحسابات. تُعرض فقط أنواع الأجور المستخدمة فعلاً.</p><p><strong>مثال.</strong> الراتب الأساسي</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "pay.employee-wage-account.copy.to-wage-type",
+      "label": "ToWageType",
+      "section": "EmployeeWageAccounts",
+      "aliases": [
+        "dom:EmployeeWageAccountCopy_ToWageTypeId"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PayrollManagement.EmployeeWageAccount",
+        "property": "WageTypeId"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> نوع الأجر الذي يستلم الحسابات المنسوخة. تُعرض فقط أنواع الأجور المشمولة في الترحيل المالي.</p><p><strong>مثال.</strong> بدل السكن</p><p><strong>لماذا يهم.</strong> إذا كان له نوع أجر للمتأخرات فيستلم الحسابات نفسها.</p>",
+      "adminHtml": "",
+      "stub": false
+    }
+  ]
+}

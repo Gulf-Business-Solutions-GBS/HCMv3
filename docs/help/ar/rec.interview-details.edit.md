@@ -27,7 +27,7 @@ permissions: []
 
 **مثال.** `2026-04-20`
 
-**القواعد.** اختياري. تاريخ.
+**القواعد.** إلزامي. تاريخ.
 
 ## InterviewTime {#InterviewDetails.InterviewTime}
 <!-- alias: loc:InterviewTime, dom:InterviewDetails_InterviewTime -->
@@ -36,7 +36,7 @@ permissions: []
 
 **مثال.** `10:00`
 
-**القواعد.** اختياري. تاريخ.
+**القواعد.** إلزامي. تاريخ.
 
 ## Place {#InterviewDetails.Place}
 <!-- alias: loc:Place, dom:InterviewDetails_Place -->
@@ -54,20 +54,6 @@ permissions: []
 
 **القواعد.** إلزامي. رقم صحيح.
 
-## Interviewer2 {#InterviewDetails.Interviewer2Id}
-<!-- alias: loc:Interviewer2, dom:InterviewDetails_Interviewer2Id -->
-
-**ما هو.** المُقابِل الثاني.
-
-**القواعد.** اختياري. رقم صحيح.
-
-## Interviewer3 {#InterviewDetails.Interviewer3Id}
-<!-- alias: loc:Interviewer3, dom:InterviewDetails_Interviewer3Id -->
-
-**ما هو.** المُقابِل الثالث.
-
-**القواعد.** اختياري. رقم صحيح.
-
 ## Comments1 {#InterviewDetails.Comments1}
 <!-- alias: loc:Comments1, dom:InterviewDetails_Comments1 -->
 
@@ -75,12 +61,26 @@ permissions: []
 
 **القواعد.** اختياري.
 
+## Interviewer2 {#InterviewDetails.Interviewer2Id}
+<!-- alias: loc:Interviewer2, dom:InterviewDetails_Interviewer2Id -->
+
+**ما هو.** المُقابِل الثاني.
+
+**القواعد.** اختياري. رقم صحيح.
+
 ## Comments2 {#InterviewDetails.Comments2}
 <!-- alias: loc:Comments2, dom:InterviewDetails_Comments2 -->
 
 **ما هو.** تعليقات المُقابِل الثاني.
 
 **القواعد.** اختياري.
+
+## Interviewer3 {#InterviewDetails.Interviewer3Id}
+<!-- alias: loc:Interviewer3, dom:InterviewDetails_Interviewer3Id -->
+
+**ما هو.** المُقابِل الثالث.
+
+**القواعد.** اختياري. رقم صحيح.
 
 ## Comments3 {#InterviewDetails.Comments3}
 <!-- alias: loc:Comments3, dom:InterviewDetails_Comments3 -->

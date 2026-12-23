@@ -5,29 +5,29 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeRemuneration",
   "overviewHtml": "<p>Days or hours to be paid for the employee on a date, for employees paid by the day or hour.</p><p>When the employee's basic pay interval is Daily or Hourly, payroll adds up the days or hours recorded here in the month and pays them at the basic pay rate.</p>",
   "aliasIndex": {
-    "loc:WageTypeId": "EmployeeRemuneration.WageTypeId",
-    "dom:EmployeeRemuneration_WageTypeId": "EmployeeRemuneration.WageTypeId",
+    "loc:Employee": "EmployeeRemuneration.EmployeeId",
+    "dom:EmployeeRemuneration_EmployeeId": "EmployeeRemuneration.EmployeeId",
     "loc:PaymentDate": "EmployeeRemuneration.PaymentDate",
     "dom:EmployeeRemuneration_PaymentDate": "EmployeeRemuneration.PaymentDate",
-    "loc:PaymentNumber": "EmployeeRemuneration.PaymentNumber",
-    "dom:EmployeeRemuneration_PaymentNumber": "EmployeeRemuneration.PaymentNumber",
     "loc:PaymentUnit": "EmployeeRemuneration.PaymentUnit",
     "dom:EmployeeRemuneration_PaymentUnit": "EmployeeRemuneration.PaymentUnit",
+    "loc:PaymentNumber": "EmployeeRemuneration.PaymentNumber",
+    "dom:EmployeeRemuneration_PaymentNumber": "EmployeeRemuneration.PaymentNumber",
     "loc:Comments": "EmployeeRemuneration.Comments",
     "dom:EmployeeRemuneration_Comments": "EmployeeRemuneration.Comments"
   },
   "fields": [
     {
-      "id": "EmployeeRemuneration.WageTypeId",
-      "label": "WageTypeId",
+      "id": "EmployeeRemuneration.EmployeeId",
+      "label": "Employee",
       "section": "EmployeeRemunerations",
       "aliases": [
-        "loc:WageTypeId",
-        "dom:EmployeeRemuneration_WageTypeId"
+        "loc:Employee",
+        "dom:EmployeeRemuneration_EmployeeId"
       ],
-      "rules": "Optional. Chosen from Wage Type master data.",
+      "rules": "Required. Chosen from the employee list.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> A wagetype recorded with the entry.</p><p><strong>Example.</strong> Basic Salary</p><p><strong>Why it matters.</strong> The daily and hourly calculation counts every entry in the month, whatever its wagetype.</p>",
+      "html": "<p><strong>What it is.</strong> The employee this record belongs to. Opened from an employee's own file, the employee is already filled in and cannot be changed.</p><p><strong>Example.</strong> E-1042 - Ahmad Al-Salem</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -46,20 +46,6 @@
       "stub": false
     },
     {
-      "id": "EmployeeRemuneration.PaymentNumber",
-      "label": "PaymentNumber",
-      "section": "EmployeeRemunerations",
-      "aliases": [
-        "loc:PaymentNumber",
-        "dom:EmployeeRemuneration_PaymentNumber"
-      ],
-      "rules": "Required. Number.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The number of days or hours.</p><p><strong>Example.</strong> 22</p><p><strong>Why it matters.</strong> Cannot be zero. Hours are converted to days using the employee's hours for the day.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "EmployeeRemuneration.PaymentUnit",
       "label": "PaymentUnit",
       "section": "EmployeeRemunerations",
@@ -70,6 +56,20 @@
       "rules": "Required. One of: Days, Hours.",
       "when": null,
       "html": "<p><strong>What it is.</strong> Whether the number is days or hours.</p><p><strong>Example.</strong> Days</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeRemuneration.PaymentNumber",
+      "label": "PaymentNumber",
+      "section": "EmployeeRemunerations",
+      "aliases": [
+        "loc:PaymentNumber",
+        "dom:EmployeeRemuneration_PaymentNumber"
+      ],
+      "rules": "Required. Number.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The number of days or hours.</p><p><strong>Example.</strong> 22</p><p><strong>Why it matters.</strong> Cannot be zero. Hours are converted to days using the employee's hours for the day.</p>",
       "adminHtml": "",
       "stub": false
     },

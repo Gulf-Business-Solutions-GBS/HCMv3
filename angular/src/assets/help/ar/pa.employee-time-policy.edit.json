@@ -5,18 +5,34 @@
   "entity": "HCMv3.TimeManagement.EmployeeTimePolicy",
   "overviewHtml": "<p>سياسة الوقت التي تحكم حضور الموظف اعتباراً من تاريخ معين. عند حفظ سياسة جديدة تُغلق السابقة في اليوم السابق لتاريخ البداية الجديد.</p><p>يطبّق محرك الوقت السياسة السارية في كل يوم، ويتوقف برسالة «Employee TimePolicy not found» في أي يوم لا تغطيه سياسة. ويقرأ احتساب الأيام في الرواتب حالة إدارة الوقت والسماحية الشهرية في السياسة.</p>",
   "aliasIndex": {
-    "loc:StartDate": "EmployeeTimePolicy.StartDate",
+    "loc:Employee": "EmployeeTimePolicy.EmployeeId",
+    "dom:EmployeeTimePolicy_EmployeeId": "EmployeeTimePolicy.EmployeeId",
+    "loc:EffectiveDate": "EmployeeTimePolicy.StartDate",
     "dom:EmployeeTimePolicy_StartDate": "EmployeeTimePolicy.StartDate",
     "loc:TimePolicy": "EmployeeTimePolicy.TimePolicyId",
     "dom:EmployeeTimePolicy_TimePolicyId": "EmployeeTimePolicy.TimePolicyId"
   },
   "fields": [
     {
-      "id": "EmployeeTimePolicy.StartDate",
-      "label": "StartDate",
+      "id": "EmployeeTimePolicy.EmployeeId",
+      "label": "Employee",
       "section": "EmployeeTimePolicies",
       "aliases": [
-        "loc:StartDate",
+        "loc:Employee",
+        "dom:EmployeeTimePolicy_EmployeeId"
+      ],
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يعود إليه هذا السجل. عند فتح النموذج من ملف الموظف نفسه يكون الموظف محدداً مسبقاً ولا يمكن تغييره.</p><p><strong>مثال.</strong> E-1042 - أحمد السالم</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeTimePolicy.StartDate",
+      "label": "EffectiveDate",
+      "section": "EmployeeTimePolicies",
+      "aliases": [
+        "loc:EffectiveDate",
         "dom:EmployeeTimePolicy_StartDate"
       ],
       "rules": "إلزامي. تاريخ. لا يجوز أن يبدأ سجلان للموظف نفسه في التاريخ نفسه. عند الحفظ يُغلق السجل السابق للموظف نفسه في اليوم السابق لهذا التاريخ، ويبقى أحدث سجل مفتوحاً.",

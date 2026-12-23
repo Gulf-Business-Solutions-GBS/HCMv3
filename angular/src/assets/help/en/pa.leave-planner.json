@@ -22,6 +22,7 @@
         "loc:Dashboard_Showing"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> The line in the toolbar that says whose data the dashboard is built from, and how many employees that is. You never choose it: it follows from who you are.</p><p><strong>How it is worked out.</strong> The employees you see are:</p><ul><li>everyone, if you hold the <strong>Admin</strong> role;</li><li>otherwise the employees in the organization units given to your roles in row-level security, including every unit below them, <strong>plus</strong> your own team — you and everybody below you in the manager hierarchy, at every level;</li><li>nobody, if neither gives anyone. The dashboard then shows nothing, never everything.</li></ul><p><strong>Example.</strong> \"Showing: Finance + Payroll + your team (123 employees)\" — you are an HR officer for Finance and Payroll, and also manage a team of your own.</p><p><strong>Why it matters.</strong> Two people can open the same dashboard and see different numbers, and both are right. Every figure, chart, list and download on the page is limited to these employees — changing a filter can narrow them further but never widen them.</p>",
       "adminHtml": "<p>Resolved by <code>IDashboardScopeService</code> for every dashboard. The row-level security on/off switch in Security Settings is deliberately not consulted: with nothing assigned the user sees nothing, whatever the switch says. The Admin rule matches the static tenant role name <code>Admin</code>.</p>",
@@ -35,6 +36,7 @@
         "loc:OrganizationUnit"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> Narrows the planner to one unit and every unit below it. <strong>All</strong> shows everybody you can see.</p><p><strong>Example.</strong> Finance — which also shows Finance / Payroll and Finance / Accounts.</p><p><strong>Why it matters.</strong> The list offers only the units your employees sit in, so choosing one never empties the list of the others.</p>",
       "adminHtml": "",
@@ -48,6 +50,7 @@
         "loc:Employee"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> Narrows the planner to employees whose code, English name or Arabic name contains the text. Press Enter to apply it.</p><p><strong>Example.</strong> <code>Ahmed</code></p>",
       "adminHtml": "",
@@ -61,6 +64,7 @@
         "loc:ShowActualLeaveApproved"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> Shows leave that is in effect: approved, or recorded without approval. On when the planner opens.</p>",
       "adminHtml": "",
@@ -74,6 +78,7 @@
         "loc:ShowActualLeaveUnapproved"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> Shows leave still waiting with an approver. Leave that was rejected or sent back is not shown.</p>",
       "adminHtml": "",
@@ -87,6 +92,7 @@
         "loc:ShowLeavePlannerApproved"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> Shows leave plans that are in effect: approved, or recorded without approval. On when the planner opens.</p>",
       "adminHtml": "",
@@ -100,6 +106,7 @@
         "loc:ShowLeavePlannerUnapproved"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> Shows leave plans still waiting with an approver.</p><p><strong>Why it matters.</strong> Together with approved leave, it shows what managers are about to be asked to agree to while there is still time to plan cover.</p>",
       "adminHtml": "",

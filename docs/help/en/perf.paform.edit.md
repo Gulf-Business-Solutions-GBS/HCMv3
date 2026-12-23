@@ -159,6 +159,13 @@ The submission boxes record progress; they do not lock the form. The dashboard c
 
 **Rules.** Yes or no.
 
+## Submitted {#PAForm.PeerSubmitted}
+<!-- alias: loc:Submitted, dom:PAForm_PeerSubmitted -->
+
+**What it is.** For a nominated peer reviewer: tick it to say that your review of this employee is finished. It can be ticked only while the end-of-year review is open.
+
+**Why it matters.** Ticking it saves at once and cannot be undone here, so complete your ratings first.
+
 ## AppraiseeStrength {#PAForm.AppraiseeStrength}
 <!-- alias: loc:AppraiseeStrength, dom:PAForm_AppraiseeStrength -->
 

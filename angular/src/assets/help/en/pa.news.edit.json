@@ -23,6 +23,8 @@
     "dom:Announcement_ExpiryDate": "News.ExpiryDate",
     "loc:SendNotification": "News.SendNotification",
     "dom:Announcement_SendNotification": "News.SendNotification",
+    "loc:EmailSetup": "News.EmailSetup",
+    "dom:Announcement_EmailSetup": "News.EmailSetup",
     "loc:CommentEn": "News.Comments",
     "dom:Announcement_Comments": "News.Comments",
     "loc:CommentAr": "News.CommentAr",
@@ -154,6 +156,21 @@
       "rules": "Yes or no.",
       "when": null,
       "html": "<p><strong>What it is.</strong> Whether to notify the recipients in the app.</p><p><strong>Why it matters.</strong> Sent once. An employee's delegate is notified too.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "News.EmailSetup",
+      "label": "EmailSetup",
+      "section": "Announcements",
+      "aliases": [
+        "loc:EmailSetup",
+        "dom:Announcement_EmailSetup"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The sender address and mail server that announcement emails go out from, taken from the company's email settings. It is for information; there is nothing to choose here.</p><p><strong>Why it matters.</strong> If it reads \"Not set up\", complete the email settings first.</p>",
       "adminHtml": "",
       "stub": false
     },

@@ -15,6 +15,8 @@
     "dom:Asset_Brand": "Asset.Brand",
     "loc:Model": "Asset.Model",
     "dom:Asset_Model": "Asset.Model",
+    "loc:Year": "Asset.Year",
+    "dom:Asset_Year": "Asset.Year",
     "loc:Color": "Asset.Color",
     "dom:Asset_Color": "Asset.Color",
     "loc:VIN_Number": "Asset.VIN_Number",
@@ -25,22 +27,20 @@
     "dom:Asset_PlateNumber": "Asset.PlateNumber",
     "loc:Barcode": "Asset.Barcode",
     "dom:Asset_Barcode": "Asset.Barcode",
-    "loc:Year": "Asset.Year",
-    "dom:Asset_Year": "Asset.Year",
+    "loc:Status": "Asset.Status",
+    "dom:Asset_Status": "Asset.Status",
+    "loc:Earning": "Asset.EarningWageTypeId",
+    "dom:Asset_EarningWageTypeId": "Asset.EarningWageTypeId",
+    "loc:Deduction": "Asset.DeductionWageTypeId",
+    "dom:Asset_DeductionWageTypeId": "Asset.DeductionWageTypeId",
+    "loc:AssetType": "Asset.AssetTypeId",
+    "dom:Asset_AssetTypeId": "Asset.AssetTypeId",
     "loc:ExpiryDate": "Asset.ExpiryDate",
     "dom:Asset_ExpiryDate": "Asset.ExpiryDate",
     "loc:Value": "Asset.Value",
     "dom:Asset_Value": "Asset.Value",
-    "loc:AssetType": "Asset.AssetTypeId",
-    "dom:Asset_AssetTypeId": "Asset.AssetTypeId",
-    "loc:Status": "Asset.Status",
-    "dom:Asset_Status": "Asset.Status",
     "loc:AssetAllocationStatus": "Asset.AssetAllocationStatus",
-    "dom:Asset_AssetAllocationStatus": "Asset.AssetAllocationStatus",
-    "loc:Earning": "Asset.EarningWageTypeId",
-    "dom:Asset_EarningWageTypeId": "Asset.EarningWageTypeId",
-    "loc:Deduction": "Asset.DeductionWageTypeId",
-    "dom:Asset_DeductionWageTypeId": "Asset.DeductionWageTypeId"
+    "dom:Asset_AssetAllocationStatus": "Asset.AssetAllocationStatus"
   },
   "fields": [
     {
@@ -110,6 +110,20 @@
       "rules": "Optional. Maximum 256 characters.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The asset's model.</p><p><strong>Example.</strong> <code>Land Cruiser</code></p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Asset.Year",
+      "label": "Year",
+      "section": "Assets",
+      "aliases": [
+        "loc:Year",
+        "dom:Asset_Year"
+      ],
+      "rules": "Optional. Whole number.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The year associated with the asset, typically a vehicle's model year.</p><p><strong>Example.</strong> <code>2022</code></p>",
       "adminHtml": "",
       "stub": false
     },
@@ -184,17 +198,59 @@
       "stub": false
     },
     {
-      "id": "Asset.Year",
-      "label": "Year",
+      "id": "Asset.Status",
+      "label": "Status",
       "section": "Assets",
       "aliases": [
-        "loc:Year",
-        "dom:Asset_Year"
+        "loc:Status",
+        "dom:Asset_Status"
       ],
-      "rules": "Optional. Whole number.",
+      "rules": "Required. One of: Active, Inactive.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> The year associated with the asset, typically a vehicle's model year.</p><p><strong>Example.</strong> <code>2022</code></p>",
+      "html": "<p><strong>What it is.</strong> Whether the asset is in use.</p><p><strong>Why it matters.</strong> Only active assets are offered when employees request an asset through self-service.</p>",
       "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Asset.EarningWageTypeId",
+      "label": "Earning",
+      "section": "Assets",
+      "aliases": [
+        "loc:Earning",
+        "dom:Asset_EarningWageTypeId"
+      ],
+      "rules": "Optional. Chosen from Wage Type master data.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The earning wage type meant for payments made for this asset, such as an allowance to the employee who holds it.</p><p><strong>Example.</strong> Car Allowance</p><p><strong>Why it matters.</strong> Recorded only; payroll does not read it at present.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Asset.DeductionWageTypeId",
+      "label": "Deduction",
+      "section": "Assets",
+      "aliases": [
+        "loc:Deduction",
+        "dom:Asset_DeductionWageTypeId"
+      ],
+      "rules": "Optional. Chosen from Wage Type master data.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The deduction wage type meant for recovering charges for this asset from the employee, such as damage or loss.</p><p><strong>Example.</strong> Asset Recovery Deduction</p><p><strong>Why it matters.</strong> Recorded only; payroll does not read it at present.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Asset.AssetTypeId",
+      "label": "AssetType",
+      "section": "Assets",
+      "aliases": [
+        "loc:AssetType",
+        "dom:Asset_AssetTypeId"
+      ],
+      "rules": "Optional. Chosen from Asset Type master data.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The kind of asset, from the asset types list.</p>",
+      "adminHtml": "<p>Asset types are maintained under General Master Info → Asset Types.</p>",
       "stub": false
     },
     {
@@ -226,34 +282,6 @@
       "stub": false
     },
     {
-      "id": "Asset.AssetTypeId",
-      "label": "AssetType",
-      "section": "Assets",
-      "aliases": [
-        "loc:AssetType",
-        "dom:Asset_AssetTypeId"
-      ],
-      "rules": "Optional. Chosen from Asset Type master data.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The kind of asset, from the asset types list.</p>",
-      "adminHtml": "<p>Asset types are maintained under General Master Info → Asset Types.</p>",
-      "stub": false
-    },
-    {
-      "id": "Asset.Status",
-      "label": "Status",
-      "section": "Assets",
-      "aliases": [
-        "loc:Status",
-        "dom:Asset_Status"
-      ],
-      "rules": "Required. One of: Active, Inactive.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> Whether the asset is in use.</p><p><strong>Why it matters.</strong> Only active assets are offered when employees request an asset through self-service.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "Asset.AssetAllocationStatus",
       "label": "AssetAllocationStatus",
       "section": "Assets",
@@ -264,34 +292,6 @@
       "rules": "Required. One of: Occupied, Unoccupied.",
       "when": null,
       "html": "<p><strong>What it is.</strong> Whether the asset is currently issued to someone.</p><p><strong>Why it matters.</strong> Set by hand — issuing the asset to an employee does not change it. It is shown on the asset report.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "Asset.EarningWageTypeId",
-      "label": "Earning",
-      "section": "Assets",
-      "aliases": [
-        "loc:Earning",
-        "dom:Asset_EarningWageTypeId"
-      ],
-      "rules": "Optional. Chosen from Wage Type master data.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The earning wage type meant for payments made for this asset, such as an allowance to the employee who holds it.</p><p><strong>Example.</strong> Car Allowance</p><p><strong>Why it matters.</strong> Recorded only; payroll does not read it at present.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "Asset.DeductionWageTypeId",
-      "label": "Deduction",
-      "section": "Assets",
-      "aliases": [
-        "loc:Deduction",
-        "dom:Asset_DeductionWageTypeId"
-      ],
-      "rules": "Optional. Chosen from Wage Type master data.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The deduction wage type meant for recovering charges for this asset from the employee, such as damage or loss.</p><p><strong>Example.</strong> Asset Recovery Deduction</p><p><strong>Why it matters.</strong> Recorded only; payroll does not read it at present.</p>",
       "adminHtml": "",
       "stub": false
     }

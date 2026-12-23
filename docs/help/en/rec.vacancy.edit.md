@@ -15,16 +15,54 @@ A job opening. An *Open* vacancy whose closing date has not passed is shown on t
 
 The publish date is shown to candidates but does not hide the vacancy before it -- a vacancy is visible from the moment it is open. The vacancy status report lists vacancies and their applicants.
 
-## VacancyTitle {#Vacancy.VacancyTitle}
-<!-- alias: loc:VacancyTitle, dom:Vacancy_VacancyTitle -->
+## SlaDaysToFill {#Vacancy.SLADaysToFill}
+<!-- alias: loc:SlaDaysToFill, dom:Vacancy_SlaDaysToFill -->
 
-**What it is.** The vacancy's title.
+**What it is.** The days allowed to fill the vacancy.
 
-**Example.** Senior Accountant
+**Why it matters.** Not read at present -- stored for reference.
 
-**Why it matters.** Shown and searched on the careers site.
+**Rules.** Optional. Whole number.
 
-**Rules.** Required.
+## IsBudgeted {#Vacancy.IsBudgeted}
+<!-- alias: loc:IsBudgeted, dom:Vacancy_IsBudgeted -->
+
+**What it is.** Whether the post is in the budget.
+
+**Why it matters.** Not read at present -- stored for reference.
+
+**Rules.** Yes or no.
+
+## TemplateOnbGroupId {#Vacancy.TemplateOnbGroupId}
+<!-- alias: loc:VacancyTemplate, dom:Vacancy_TemplateOnbGroupId -->
+
+**What it is.** An onboarding group template for the vacancy.
+
+**Why it matters.** Not read at present -- stored for reference.
+
+**Rules.** Optional. Chosen from a list.
+
+## Position {#Vacancy.PositionId}
+<!-- alias: loc:Position, dom:Vacancy_PositionId -->
+
+**What it is.** The position the vacancy is to fill.
+
+**Example.** `P-0142` - Senior Accountant, Finance
+
+**Why it matters.** Not read at present -- stored for reference.
+
+**Rules.** Optional. Chosen from Position master data.
+
+## VacancyStatus {#Vacancy.VacancyStatus}
+<!-- alias: loc:VacancyStatus, dom:Vacancy_VacancyStatus -->
+
+**What it is.** Where the vacancy stands.
+
+**Example.** Open
+
+**Why it matters.** Only *Open* vacancies are shown on the careers site.
+
+**Rules.** Required. One of: Open, Filled, OnHold, Dropped.
 
 ## JobTitle {#Vacancy.JobTitleId}
 <!-- alias: loc:JobTitle, dom:Vacancy_JobTitleId -->
@@ -34,15 +72,6 @@ The publish date is shown to candidates but does not hide the vacancy before it 
 **Why it matters.** Candidates on the careers site can filter vacancies by it.
 
 **Rules.** Required. Chosen from Job Title master data.
-
-## OrganizationUnit {#Vacancy.OrganizationUnitId}
-<!-- alias: loc:OrganizationUnit, dom:Vacancy_OrganizationUnitId -->
-
-**What it is.** The department the vacancy is in.
-
-**Why it matters.** Shown as the department on the careers site.
-
-**Rules.** Required. Chosen from a list.
 
 ## RequestionDate {#Vacancy.RequestionDate}
 <!-- alias: loc:RequestionDate, dom:Vacancy_RequestionDate -->
@@ -60,7 +89,7 @@ The publish date is shown to candidates but does not hide the vacancy before it 
 
 **Why it matters.** Shown on the careers site and in the vacancy reports. It does not hide the vacancy before that date.
 
-**Rules.** Optional. Date value.
+**Rules.** Required. Date value.
 
 ## ClosingDate {#Vacancy.ClosingDate}
 <!-- alias: loc:ClosingDate, dom:Vacancy_ClosingDate -->
@@ -71,83 +100,16 @@ The publish date is shown to candidates but does not hide the vacancy before it 
 
 **Why it matters.** After it, the vacancy drops off the careers site.
 
-**Rules.** Optional. Date value.
+**Rules.** Required. Date value.
 
-## VacancyStatus {#Vacancy.VacancyStatus}
-<!-- alias: loc:VacancyStatus, dom:Vacancy_VacancyStatus -->
+## OrganizationUnit {#Vacancy.OrganizationUnitId}
+<!-- alias: loc:OrganizationUnit, dom:Vacancy_OrganizationUnitId -->
 
-**What it is.** Where the vacancy stands.
+**What it is.** The department the vacancy is in.
 
-**Example.** Open
+**Why it matters.** Shown as the department on the careers site.
 
-**Why it matters.** Only *Open* vacancies are shown on the careers site.
-
-**Rules.** Required. One of: Open, Filled, On Hold, Dropped.
-
-## EmploymentType {#Vacancy.EmploymentType}
-<!-- alias: loc:EmploymentType, dom:Vacancy_EmploymentType -->
-
-**What it is.** Full time or part time.
-
-**Why it matters.** Shown on the careers site.
-
-**Rules.** Required. One of: FullTime, PartTime.
-
-## SlaDaysToFill {#Vacancy.SLADaysToFill}
-<!-- alias: loc:SlaDaysToFill, dom:Vacancy_SlaDaysToFill -->
-
-**What it is.** The days allowed to fill the vacancy.
-
-**Why it matters.** Not read at present -- stored for reference.
-
-**Rules.** Optional. Whole number.
-
-## TotalVacancy {#Vacancy.TotalVacancy}
-<!-- alias: loc:TotalVacancy, dom:Vacancy_TotalVacancy -->
-
-**What it is.** How many posts the vacancy is for.
-
-**Why it matters.** Not read at present -- stored for reference.
-
-**Rules.** Optional. Whole number.
-
-## YearsOfExperience {#Vacancy.YearsOfExperience}
-<!-- alias: loc:YearsOfExperience, dom:Vacancy_YearsOfExperience -->
-
-**What it is.** The years of experience asked for.
-
-**Why it matters.** Shown on the careers site.
-
-**Rules.** Optional. Whole number.
-
-## MonthlySalaryRange {#Vacancy.MonthlySalaryRange}
-<!-- alias: loc:MonthlySalaryRange, dom:Vacancy_MonthlySalaryRange -->
-
-**What it is.** The salary range offered.
-
-**Why it matters.** Not read at present -- stored for reference.
-
-**Rules.** Optional. Maximum 100 characters.
-
-## Qualification {#Vacancy.QualificationId}
-<!-- alias: loc:Qualification, dom:Vacancy_QualificationId -->
-
-**What it is.** The qualification asked for.
-
-**Why it matters.** Shown on the careers site.
-
-**Rules.** Optional. Chosen from Qualification master data.
-
-## Position {#Vacancy.PositionId}
-<!-- alias: loc:Position, dom:Vacancy_PositionId -->
-
-**What it is.** The position the vacancy is to fill.
-
-**Example.** `P-0142` - Senior Accountant, Finance
-
-**Why it matters.** Not read at present -- stored for reference.
-
-**Rules.** Optional. Chosen from Position master data.
+**Rules.** Required. Chosen from a list.
 
 ## Recruiter {#Vacancy.RecruiterId}
 <!-- alias: loc:Recruiter, dom:Vacancy_RecruiterId -->
@@ -157,6 +119,26 @@ The publish date is shown to candidates but does not hide the vacancy before it 
 **Why it matters.** Not read at present -- stored for reference.
 
 **Rules.** Optional. Chosen from the employee list.
+
+## VacancyTitle {#Vacancy.VacancyTitle}
+<!-- alias: loc:VacancyTitle, dom:Vacancy_VacancyTitle -->
+
+**What it is.** The vacancy's title.
+
+**Example.** Senior Accountant
+
+**Why it matters.** Shown and searched on the careers site.
+
+**Rules.** Required.
+
+## ActualDaysToFill {#Vacancy.ActualDaysToFill}
+<!-- alias: loc:ActualDaysToFill, dom:Vacancy_ActualDaysToFill -->
+
+**What it is.** The days from publishing the vacancy to the latest joining date among applicants who joined. Worked out by the system.
+
+**Example.** 42
+
+**Why it matters.** Zero until someone has joined.
 
 ## Location {#Vacancy.WorkLocationId}
 <!-- alias: loc:Location, dom:Vacancy_WorkLocationId -->
@@ -169,26 +151,53 @@ The publish date is shown to candidates but does not hide the vacancy before it 
 
 **Rules.** Optional. Chosen from a list.
 
-## IsBudgeted {#Vacancy.IsBudgeted}
-<!-- alias: loc:IsBudgeted, dom:Vacancy_IsBudgeted -->
+## TotalVacancy {#Vacancy.TotalVacancy}
+<!-- alias: loc:TotalVacancy, dom:Vacancy_TotalVacancy -->
 
-**What it is.** Whether the post is in the budget.
-
-**Why it matters.** Not read at present -- stored for reference.
-
-**Rules.** Yes or no.
-
-## TemplateOnbGroupId {#Vacancy.TemplateOnbGroupId}
-<!-- alias: loc:TemplateOnbGroupId, dom:Vacancy_TemplateOnbGroupId -->
-
-**What it is.** An onboarding group template for the vacancy.
+**What it is.** How many posts the vacancy is for.
 
 **Why it matters.** Not read at present -- stored for reference.
 
-**Rules.** Optional. Chosen from a list.
+**Rules.** Optional. Whole number.
+
+## MonthlySalaryRange {#Vacancy.MonthlySalaryRange}
+<!-- alias: loc:MonthlySalaryRange, dom:Vacancy_MonthlySalaryRange -->
+
+**What it is.** The salary range offered.
+
+**Why it matters.** Not read at present -- stored for reference.
+
+**Rules.** Optional. Maximum 100 characters.
+
+## EmploymentType {#Vacancy.EmploymentType}
+<!-- alias: loc:EmploymentType, dom:Vacancy_EmploymentType -->
+
+**What it is.** Full time or part time.
+
+**Why it matters.** Shown on the careers site.
+
+**Rules.** Required. One of: FullTime, PartTime.
+
+## YearsOfExperience {#Vacancy.YearsOfExperience}
+<!-- alias: loc:YearsOfExperience, dom:Vacancy_YearsOfExperience -->
+
+**What it is.** The years of experience asked for.
+
+**Why it matters.** Shown on the careers site.
+
+**Rules.** Optional. Whole number.
+
+## Qualification {#Vacancy.QualificationId}
+<!-- alias: loc:Qualification, dom:Vacancy_QualificationId -->
+
+**What it is.** The qualification asked for.
+
+**Why it matters.** Shown on the careers site.
+
+**Rules.** Optional. Chosen from Qualification master data.
 
 ## OnbGroup {#Vacancy.OnbGroupId}
-<!-- alias: loc:OnbGroup, dom:Vacancy_OnbGroupId -->
+<!-- alias: loc:VacancyOnbGroup, dom:Vacancy_OnbGroupId -->
 
 **What it is.** The onboarding group for people hired to the vacancy.
 

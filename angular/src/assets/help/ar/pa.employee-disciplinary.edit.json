@@ -5,6 +5,8 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeDisciplinary",
   "overviewHtml": "<p>مخالفة تأديبية مسجلة على الموظف.</p><p>يمكن توجيه السجلات التأديبية للاعتماد. وعندها يكون الموظف المُبلِّغ ومكان العمل إلزاميين، ويُحدَّد نوع الخصم عند الاعتماد من شرائح نوع المخالفة بحسب عدد المخالفات السابقة من النوع نفسه الواقعة ضمن فترة التكرار الخاصة به. ولا يُقتطع أي خصم في الرواتب حالياً.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeDisciplinary.EmployeeId",
+    "dom:EmployeeDisciplinary_EmployeeId": "EmployeeDisciplinary.EmployeeId",
     "loc:OrganizationUnitId": "EmployeeDisciplinary.OrganizationUnitId",
     "dom:EmployeeDisciplinary_OrganizationUnitId": "EmployeeDisciplinary.OrganizationUnitId",
     "loc:WorkLocationId": "EmployeeDisciplinary.WorkLocationId",
@@ -29,6 +31,20 @@
     "dom:EmployeeDisciplinary_Comments": "EmployeeDisciplinary.Comments"
   },
   "fields": [
+    {
+      "id": "EmployeeDisciplinary.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeDisciplinaries",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeDisciplinary_EmployeeId"
+      ],
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يعود إليه هذا السجل. عند فتح النموذج من ملف الموظف نفسه يكون الموظف محدداً مسبقاً ولا يمكن تغييره.</p><p><strong>مثال.</strong> E-1042 - أحمد السالم</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeeDisciplinary.OrganizationUnitId",
       "label": "OrganizationUnitId",
@@ -121,7 +137,7 @@
         "loc:Severity",
         "dom:EmployeeDisciplinary_Severity"
       ],
-      "rules": "إلزامي. إحدى القيم: منخفض، مرتفع.",
+      "rules": "إلزامي. إحدى القيم: بسيطة، متوسطة، جسيمة، حرجة.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> درجة خطورة المخالفة.</p><p><strong>مثال.</strong> منخفضة</p>",
       "adminHtml": "",
@@ -135,9 +151,10 @@
         "loc:DisciplinaryDeductionTypeId",
         "dom:EmployeeDisciplinary_DisciplinaryDeductionTypeId"
       ],
-      "rules": "اختياري. يُختار من قائمة أنواع خصم المخالفات.",
+      "rules": null,
+      "column": null,
       "when": null,
-      "html": "<p><strong>ما هو.</strong> الجزاء المطبَّق.</p><p><strong>مثال.</strong> خصم أجر يوم</p><p><strong>لماذا يهم.</strong> يُحدَّد من شرائح نوع المخالفة عند الاعتماد إذا وُجِّه السجل للاعتماد. ولا يُقتطع في الرواتب حالياً.</p>",
+      "html": "<p><strong>ما هو.</strong> الخصم المترتب على هذه المخالفة، ويُحتسب من خطوات التصعيد لنوع المخالفة. للاطلاع فقط ولا يُحفظ.</p>",
       "adminHtml": "",
       "stub": false
     },

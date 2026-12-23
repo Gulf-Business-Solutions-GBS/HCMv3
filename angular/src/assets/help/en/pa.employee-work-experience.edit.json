@@ -7,10 +7,13 @@
   "aliasIndex": {
     "loc:Employee": "EmployeeWorkExperience.EmployeeId",
     "dom:EmployeeWorkExperience_EmployeeId": "EmployeeWorkExperience.EmployeeId",
+    "dom:EmployeeWorkExperience_EmployeeName": "EmployeeWorkExperience.EmployeeId",
     "loc:StartDate": "EmployeeWorkExperience.StartDate",
     "dom:EmployeeWorkExperience_StartDate": "EmployeeWorkExperience.StartDate",
     "loc:EndDate": "EmployeeWorkExperience.EndDate",
     "dom:EmployeeWorkExperience_EndDate": "EmployeeWorkExperience.EndDate",
+    "loc:TotalExperience": "EmployeeWorkExperience.TotalExperience",
+    "dom:EmployeeWorkExperience_TotalExperience": "EmployeeWorkExperience.TotalExperience",
     "loc:Company": "EmployeeWorkExperience.Company",
     "dom:EmployeeWorkExperience_Company": "EmployeeWorkExperience.Company",
     "loc:Position": "EmployeeWorkExperience.Position",
@@ -27,7 +30,8 @@
       "section": "EmployeeWorkExperiences",
       "aliases": [
         "loc:Employee",
-        "dom:EmployeeWorkExperience_EmployeeId"
+        "dom:EmployeeWorkExperience_EmployeeId",
+        "dom:EmployeeWorkExperience_EmployeeName"
       ],
       "rules": "Required. Chosen from the employee list.",
       "when": null,
@@ -60,6 +64,21 @@
       "rules": "Required. Date value. Cannot be before the start date.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The last day this record applies.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeWorkExperience.TotalExperience",
+      "label": "TotalExperience",
+      "section": "EmployeeWorkExperiences",
+      "aliases": [
+        "loc:TotalExperience",
+        "dom:EmployeeWorkExperience_TotalExperience"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The whole years and months between the start and end dates. Worked out by the system.</p><p><strong>Example.</strong> 3 years 4 months</p>",
       "adminHtml": "",
       "stub": false
     },

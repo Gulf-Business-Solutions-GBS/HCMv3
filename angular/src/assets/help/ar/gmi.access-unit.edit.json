@@ -12,7 +12,9 @@
     "loc:NameAr": "AccessUnit.NameAr",
     "dom:AccessUnit_NameAr": "AccessUnit.NameAr",
     "loc:IPAddress": "AccessUnit.IPAddress",
-    "dom:AccessUnit_IPAddress": "AccessUnit.IPAddress"
+    "dom:AccessUnit_IPAddress": "AccessUnit.IPAddress",
+    "loc:TimeEventDataSource": "AccessUnit.TimeEventDataSourceId",
+    "dom:AccessUnit_TimeEventDataSourceId": "AccessUnit.TimeEventDataSourceId"
   },
   "fields": [
     {
@@ -37,7 +39,7 @@
         "loc:NameEn",
         "dom:AccessUnit_NameEn"
       ],
-      "rules": "إلزامي. يجب ألا يتكرر في هذه القائمة.",
+      "rules": "إلزامي.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> اسم البند بالإنجليزية.</p>",
       "adminHtml": "",
@@ -51,7 +53,7 @@
         "loc:NameAr",
         "dom:AccessUnit_NameAr"
       ],
-      "rules": "إلزامي. يجب ألا يتكرر في هذه القائمة.",
+      "rules": "إلزامي.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> اسم البند بالعربية.</p>",
       "adminHtml": "",
@@ -68,6 +70,20 @@
       "rules": "اختياري.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> عنوان الجهاز على الشبكة، كما يراه استيراد الحضور.</p><p><strong>مثال.</strong> <code>192.168.1.50</code></p><p><strong>لماذا يهم.</strong> به تُطابَق البصمات المستوردة مع هذه الوحدة. فإذا تغيّر عنوان الجهاز، فغيّره هنا أيضاً — وإلا أنشأ الاستيراد التالي وحدة ثانية للعنوان الجديد.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "AccessUnit.TimeEventDataSourceId",
+      "label": "TimeEventDataSource",
+      "section": "AccessUnits",
+      "aliases": [
+        "loc:TimeEventDataSource",
+        "dom:AccessUnit_TimeEventDataSourceId"
+      ],
+      "rules": "اختياري. يُختار من قائمة مصادر بيانات أحداث الوقت.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> المصدر الذي تأتي منه بصمات هذا الجهاز. اختياري.</p><p><strong>لماذا يهم.</strong> لا يمكن أن تتشارك وحدتا دخول الاسم الإنجليزي وعنوان IP والمصدر نفسها. يطابق استيراد البصمات الأجهزة حسب عنوان IP ولا يستخدم هذا الحقل.</p>",
       "adminHtml": "",
       "stub": false
     }

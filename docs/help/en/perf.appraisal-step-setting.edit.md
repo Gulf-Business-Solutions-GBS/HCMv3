@@ -176,3 +176,10 @@ Once the appraisal's request is approved, rejected or closed, nothing can be cha
 **Why it matters.** The averages are never shown when Appraisal Settings has **Enable Marks In PA Review** on, because marks replace the rating scale for everybody.
 
 **Rules.** Yes or no.
+
+## RelationshipType {#AppraisalStepSetting.RelationshipTypes}
+<!-- alias: loc:RelationshipType, dom:AppraisalStepSetting_Relationship_# -->
+
+**What it is.** The kinds of relationship that bring reviewers in automatically at this step. Shown only when Auto Add Relationship is on.
+
+**Why it matters.** Everyone currently recorded on the employee's file with a ticked relationship is added as a reviewer. With none ticked, no one is added.

@@ -28,23 +28,21 @@ When the employee still owes on a loan, the form shows **Settle the open loans i
 
 **Rules.** Required. Date value.
 
-## EmployeeActionId {#EmployeeFnFPayment.EmployeeActionId}
-<!-- alias: loc:EmployeeActionId, dom:EmployeeFnFPayment_EmployeeActionId -->
+## LeaveAccrualDays {#EmployeeFnFPayment.LeaveAccrualDays}
+<!-- alias: loc:LeaveAccrualDays, dom:EmployeeFnFPayment_LeaveAccrualDays -->
 
-**What it is.** The personnel action this settlement belongs to, if any.
+**What it is.** All the annual leave days the employee has earned.
 
-**Why it matters.** Recorded only; payroll and reports do not read it at present.
+**Example.** 120.50
 
-**Rules.** Optional. Chosen from a list.
+## LeaveRemainingDays {#EmployeeFnFPayment.LeaveRemainingDays}
+<!-- alias: loc:LeaveRemainingDays, dom:EmployeeFnFPayment_LeaveRemainingDays -->
 
-## EmployeeBasicPayDetailId {#EmployeeFnFPayment.EmployeeBasicPayDetailId}
-<!-- alias: loc:EmployeeBasicPayDetailId, dom:EmployeeFnFPayment_EmployeeBasicPayDetailId -->
+**What it is.** The annual leave days still untaken: earned, less used, adjusted and forfeited.
 
-**What it is.** The basic pay line the settlement is based on, if any.
+**Example.** 18.50
 
-**Why it matters.** Recorded only; payroll and reports do not read it at present.
-
-**Rules.** Optional. Chosen from a list.
+**Why it matters.** You cannot pay out more leave days than this.
 
 ## LeaveCompensateDays {#EmployeeFnFPayment.LeaveCompensateDays}
 <!-- alias: loc:LeaveCompensateDays, dom:EmployeeFnFPayment_LeaveCompensateDays -->
@@ -57,6 +55,31 @@ When the employee still owes on a loan, the form shows **Settle the open loans i
 
 **Rules.** Optional. Number.
 
+## ExpectedLeaveAmount {#EmployeeFnFPayment.ExpectedLeaveAmount}
+<!-- alias: loc:ExpectedLeaveAmount, dom:EmployeeFnFPayment_ExpectedLeaveAmount -->
+
+**What it is.** What the leave days being paid out come to: the days times the employee's daily leave pay on the compensation date.
+
+**Example.** 18.5 days = 889.423
+
+**Why it matters.** It is zero until the days and the compensation date are entered.
+
+## IndemnityAccrualDays {#EmployeeFnFPayment.GratuityAccrualDays}
+<!-- alias: loc:IndemnityAccrualDays, dom:EmployeeFnFPayment_GratuityAccrualDays -->
+
+**What it is.** All the indemnity days earned up to the last day in service, after unpaid days are taken out. It is the full entitlement, before any reduction for resigning.
+
+**Example.** 75
+
+## IndemnityRemainingDays {#EmployeeFnFPayment.GratuityRemDays}
+<!-- alias: loc:IndemnityRemainingDays, dom:EmployeeFnFPayment_GratuityRemDays -->
+
+**What it is.** The indemnity days on the employee's quota that have not been paid yet.
+
+**Example.** 60
+
+**Why it matters.** You cannot pay out more indemnity days than this.
+
 ## GratuityCompensateDays {#EmployeeFnFPayment.GratuityCompensateDays}
 <!-- alias: loc:GratuityCompensateDays, dom:EmployeeFnFPayment_GratuityCompensateDays -->
 
@@ -67,6 +90,15 @@ When the employee still owes on a loan, the form shows **Settle the open loans i
 **Why it matters.** Recorded only; payroll and reports do not read it at present.
 
 **Rules.** Optional. Number.
+
+## SuggestedCompensateDays {#EmployeeFnFPayment.SuggestedCompensateDays}
+<!-- alias: loc:SuggestedCompensateDays, dom:EmployeeFnFPayment_SuggestedCompensateDays -->
+
+**What it is.** The indemnity days the system suggests paying: the days earned, times the percentage due for this kind of separation and length of service.
+
+**Example.** 75 days at 50% = 37.5
+
+**Why it matters.** It is zero if no indemnity rule matches the employee.
 
 ## IndemnityCompensateAmount {#EmployeeFnFPayment.IndemnityCompensateAmount}
 <!-- alias: loc:IndemnityCompensateAmount, dom:EmployeeFnFPayment_IndemnityCompensateAmount -->
@@ -79,6 +111,13 @@ When the employee still owes on a loan, the form shows **Settle the open loans i
 
 **Rules.** Optional. Number.
 
+## SuggestedCompensateAmount {#EmployeeFnFPayment.SuggestedCompensateAmount}
+<!-- alias: loc:SuggestedCompensateAmount, dom:EmployeeFnFPayment_SuggestedCompensateAmount -->
+
+**What it is.** The value of the suggested indemnity days, using the pay lines that count towards indemnity.
+
+**Example.** 1,802.885
+
 ## IndemnityPayAdjustment {#EmployeeFnFPayment.IndemnityPayAdjustment}
 <!-- alias: loc:IndemnityPayAdjustment, dom:EmployeeFnFPayment_IndemnityPayAdjustment -->
 
@@ -90,60 +129,59 @@ When the employee still owes on a loan, the form shows **Settle the open loans i
 
 **Rules.** Optional. Number.
 
-## TicketCompensateCount {#EmployeeFnFPayment.TicketCompensateCount}
-<!-- alias: loc:TicketCompensateCount, dom:EmployeeFnFPayment_TicketCompensateCount -->
+## TotalIndemnityPay {#EmployeeFnFPayment.TotalIndemnityPay}
+<!-- alias: loc:TotalIndemnityPay, dom:EmployeeFnFPayment_TotalIndemnityPay -->
 
-**What it is.** Employee tickets compensated.
+**What it is.** The indemnity that will be paid: the compensated amount plus any adjustment you entered.
 
-**Example.** 1
+**Example.** 1,850.000
 
-**Why it matters.** Recorded only; payroll and reports do not read it at present.
+## JoiningDate {#EmployeeFnFPayment.JoiningDate}
+<!-- alias: loc:JoiningDate, dom:EmployeeFnFPayment_JoiningDate -->
 
-**Rules.** Optional. Number.
+**What it is.** The day the employee joined, from the employee's file.
 
-## Dependant1TicketCompensateCount {#EmployeeFnFPayment.Dependant1TicketCompensateCount}
-<!-- alias: loc:Dependant1TicketCompensateCount, dom:EmployeeFnFPayment_Dependant1TicketCompensateCount -->
+## LastDayInService {#EmployeeFnFPayment.LastDayInService}
+<!-- alias: loc:LastDayInService, dom:EmployeeFnFPayment_LastDayInService -->
 
-**What it is.** Tickets compensated for the first dependant.
+**What it is.** The employee's last day, from the latest separation that has not been revoked.
 
-**Example.** 1
+**Why it matters.** If it is wrong, correct the separation record, not this form.
 
-**Why it matters.** Recorded only; payroll and reports do not read it at present.
+## TotalUnpaidDays {#EmployeeFnFPayment.TotalUnpaidDays}
+<!-- alias: loc:TotalUnpaidDays, dom:EmployeeFnFPayment_TotalUnpaidDays -->
 
-**Rules.** Optional. Number.
+**What it is.** The unpaid and absent days between the start of the first contract and the last day in service. They reduce the service counted for indemnity.
 
-## Dependant2TicketCompensateCount {#EmployeeFnFPayment.Dependant2TicketCompensateCount}
-<!-- alias: loc:Dependant2TicketCompensateCount, dom:EmployeeFnFPayment_Dependant2TicketCompensateCount -->
+**Example.** 14
 
-**What it is.** Tickets compensated for the second dependant.
+## BasicPayStart {#EmployeeFnFPayment.BasicPayStart}
+<!-- alias: loc:BasicPayStart, dom:EmployeeFnFPayment_BasicPayStart -->
 
-**Example.** 1
+**What it is.** The start date of the basic pay record in force today.
 
-**Why it matters.** Recorded only; payroll and reports do not read it at present.
+## BasicPayEnd {#EmployeeFnFPayment.BasicPayEnd}
+<!-- alias: loc:BasicPayEnd, dom:EmployeeFnFPayment_BasicPayEnd -->
 
-**Rules.** Optional. Number.
+**What it is.** The end date of the basic pay record in force today.
 
-## Dependant3TicketCompensateCount {#EmployeeFnFPayment.Dependant3TicketCompensateCount}
-<!-- alias: loc:Dependant3TicketCompensateCount, dom:EmployeeFnFPayment_Dependant3TicketCompensateCount -->
+## BasicTotal {#EmployeeFnFPayment.BasicTotal}
+<!-- alias: loc:BasicTotal, dom:EmployeeFnFPayment_BasicTotal -->
 
-**What it is.** Tickets compensated for the third dependant.
+**What it is.** The total of the basic pay record in force today.
 
-**Example.** 0
+**Example.** 1,250.000
 
-**Why it matters.** Recorded only; payroll and reports do not read it at present.
+**Why it matters.** If pay changed after the compensation date, this can differ from the pay the settlement uses.
 
-**Rules.** Optional. Number.
+## SuggestedBonusPay {#EmployeeFnFPayment.SuggestedBonusPay}
+<!-- alias: loc:SuggestedBonusPay, dom:EmployeeFnFPayment_SuggestedBonusPay -->
 
-## CompensateLoanAmount {#EmployeeFnFPayment.CompensateLoanAmount}
-<!-- alias: loc:CompensateLoanAmount, dom:EmployeeFnFPayment_CompensateLoanAmount -->
+**What it is.** The most that can be settled as bonus: the average of the bonus payments recorded for the employee while in service.
 
-**What it is.** The loan amount settled.
+**Example.** 400.000
 
-**Example.** 300.000
-
-**Why it matters.** Recorded only; payroll and reports do not read it at present.
-
-**Rules.** Optional. Number.
+**Why it matters.** Compensate Bonus Pay cannot be more than this.
 
 ## CompensateBonusPay {#EmployeeFnFPayment.CompensateBonusPay}
 <!-- alias: loc:CompensateBonusPay, dom:EmployeeFnFPayment_CompensateBonusPay -->

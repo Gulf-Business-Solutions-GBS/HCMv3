@@ -5,23 +5,27 @@
   "entity": "HCMv3.TimeManagement.EmployeeDutyPeriod",
   "overviewHtml": "<p>نمط الدوام الذي يعمل به الموظف اعتباراً من تاريخ معين. عند حفظ نمط جديد يُغلق السابق في اليوم السابق لتاريخ البداية الجديد.</p><p>يُؤخذ دوام الموظف لكل يوم من الدوام البديل لذلك التاريخ بعينه إن وُجد، وإلا فمن فترة الدوام السارية. ويحدد ذلك أيام العمل في الإجازات، والوردية المتوقعة في محرك الوقت، وعدد الأيام في الرواتب.</p>",
   "aliasIndex": {
-    "loc:StartDate": "EmployeeDutyPeriod.StartDate",
-    "dom:EmployeeDutyPeriod_StartDate": "EmployeeDutyPeriod.StartDate",
+    "loc:Employee": "EmployeeDutyPeriod.EmployeeId",
+    "dom:EmployeeDutyPeriod_EmployeeId": "EmployeeDutyPeriod.EmployeeId",
     "loc:DutyPeriod": "EmployeeDutyPeriod.DutyPeriodId",
-    "dom:EmployeeDutyPeriod_DutyPeriodId": "EmployeeDutyPeriod.DutyPeriodId"
+    "dom:EmployeeDutyPeriod_DutyPeriodId": "EmployeeDutyPeriod.DutyPeriodId",
+    "loc:EffectiveDate": "EmployeeDutyPeriod.StartDate",
+    "dom:EmployeeDutyPeriod_StartDate": "EmployeeDutyPeriod.StartDate",
+    "loc:StartPoint": "EmployeeDutyPeriod.StartPoint",
+    "dom:EmployeeDutyPeriod_StartPoint": "EmployeeDutyPeriod.StartPoint"
   },
   "fields": [
     {
-      "id": "EmployeeDutyPeriod.StartDate",
-      "label": "StartDate",
+      "id": "EmployeeDutyPeriod.EmployeeId",
+      "label": "Employee",
       "section": "EmployeeDutyPeriods",
       "aliases": [
-        "loc:StartDate",
-        "dom:EmployeeDutyPeriod_StartDate"
+        "loc:Employee",
+        "dom:EmployeeDutyPeriod_EmployeeId"
       ],
-      "rules": "إلزامي. تاريخ. لا يجوز أن يبدأ سجلان للموظف نفسه في التاريخ نفسه. عند الحفظ يُغلق السجل السابق للموظف نفسه في اليوم السابق لهذا التاريخ، ويبقى أحدث سجل مفتوحاً.",
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
       "when": null,
-      "html": "<p><strong>ما هو.</strong> أول يوم يسري فيه هذا السجل.</p>",
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يعود إليه هذا السجل. عند فتح النموذج من ملف الموظف نفسه يكون الموظف محدداً مسبقاً ولا يمكن تغييره.</p><p><strong>مثال.</strong> E-1042 - أحمد السالم</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -37,6 +41,34 @@
       "when": null,
       "html": "<p><strong>ما هو.</strong> فترة الدوام — نمط الدوام الأسبوعي — المخصصة اعتباراً من هذا التاريخ.</p><p><strong>مثال.</strong> الأحد–الخميس 8:00–16:00</p><p><strong>لماذا يهم.</strong> يُؤخذ دوام كل يوم من نمط هذه الفترة لذلك اليوم من الأسبوع.</p>",
       "adminHtml": "<p>تحتاج الأنماط الدوّارة إلى نقطة بداية للتدوير، وهذا النموذج لا يحددها؛ لذلك يستخدم التعيين المحفوظ هنا دائماً نمط أيام الأسبوع. وتُدار فترات الدوام من إدارة الوقت ← فترات الدوام.</p>",
+      "stub": false
+    },
+    {
+      "id": "EmployeeDutyPeriod.StartDate",
+      "label": "EffectiveDate",
+      "section": "EmployeeDutyPeriods",
+      "aliases": [
+        "loc:EffectiveDate",
+        "dom:EmployeeDutyPeriod_StartDate"
+      ],
+      "rules": "إلزامي. تاريخ. لا يجوز أن يبدأ سجلان للموظف نفسه في التاريخ نفسه. عند الحفظ يُغلق السجل السابق للموظف نفسه في اليوم السابق لهذا التاريخ، ويبقى أحدث سجل مفتوحاً.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> أول يوم يسري فيه هذا السجل.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeDutyPeriod.StartPoint",
+      "label": "StartPoint",
+      "section": "EmployeeDutyPeriods",
+      "aliases": [
+        "loc:StartPoint",
+        "dom:EmployeeDutyPeriod_StartPoint"
+      ],
+      "rules": "إلزامي. رقم صحيح.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> يوم دورة الورديات الذي يبدأ منه الموظف محسوباً من تاريخ السريان. اليوم 1 هو أول يوم في الأسبوع الأول. يظهر فقط عند تفعيل دوام المناوبات في إعدادات الوقت.</p><p><strong>مثال.</strong> 8 = أول يوم في الأسبوع الثاني</p><p><strong>لماذا يهم.</strong> الصفر يعني عدم وجود دورة، فيتبع الموظف الدوام الأسبوعي العادي. حدد نقطة بداية مختلفة لكل مجموعة كي تتناوب.</p>",
+      "adminHtml": "",
       "stub": false
     }
   ]

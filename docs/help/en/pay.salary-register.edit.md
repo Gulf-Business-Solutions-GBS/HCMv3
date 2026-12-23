@@ -16,11 +16,11 @@ An employee's payslip for one month and run, as payroll calculated it. The payro
 A **locked** payslip cannot be changed or deleted. With the payroll setting *Lock Salary Register On Payroll Exit* on, closing a period locks that month's regular payslips, and releasing it for payroll locks its off-cycle ones.
 
 ## EmployeeId {#SalaryRegister.EmployeeId}
-<!-- alias: loc:EmployeeId, dom:SalaryRegister_EmployeeId -->
+<!-- alias: loc:Employee, dom:SalaryRegister_Employee, dom:SalaryRegister_EmployeeId -->
 
 **What it is.** The employee the payslip is for.
 
-**Rules.** Required. Chosen from the employee list.
+**Rules.** Optional. Chosen from the employee list.
 
 ## ForPeriod {#SalaryRegister.ForPeriod}
 <!-- alias: loc:ForPeriod, dom:SalaryRegister_ForPeriod -->
@@ -71,7 +71,7 @@ A **locked** payslip cannot be changed or deleted. With the payroll setting *Loc
 
 **Why it matters.** Blank on regular payslips.
 
-**Rules.** Required. Chosen from Payroll Reason Type master data.
+**Rules.** Optional. Chosen from Payroll Reason Type master data.
 
 ## OffCyclePaymentDate {#SalaryRegister.OffCyclePaymentDate}
 <!-- alias: loc:OffCyclePaymentDate, dom:SalaryRegister_OffCyclePaymentDate -->

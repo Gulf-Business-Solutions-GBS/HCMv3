@@ -29,7 +29,7 @@ permissions: [Pages.PersonnelAdministration.EmployeeAbsences.Create]
 **العودة المتأخرة.** عند إدخال تاريخ الإعادة تظهر أربعة حقول أخرى: **تاريخ بداية الإجازة المدفوعة** / **تاريخ نهاية الإجازة المدفوعة** و**تاريخ بداية الإجازة غير المدفوعة** / **تاريخ نهاية الإجازة غير المدفوعة**. وهي تقسم الأيام الواقعة بين آخر يوم في الإجازة وتاريخ الإعادة إلى إجازة مدفوعة إضافية من النوع نفسه وإجازة غير مدفوعة (نوع الإجازة ذو الرمز 2). ولا تُستخدم إلا عند إدخال تاريخ الإعادة أول مرة وكونه بعد نهاية الإجازة. ويجب أن يبدأ الجزء المدفوع في اليوم التالي لنهاية الإجازة، وأن ينتهي الجزء غير المدفوع في اليوم السابق لتاريخ الإعادة، وألا يتداخلا، وأن يغطيا معاً أيام التأخر بالضبط، وإلا رُفض الحفظ.
 
 ## AbsenceTypeId {#EmployeeAbsence.AbsenceTypeId}
-<!-- alias: loc:AbsenceTypeId, dom:EmployeeAbsence_AbsenceTypeId -->
+<!-- alias: loc:LeaveType, dom:EmployeeAbsence_AbsenceTypeId -->
 
 **ما هو.** نوع الإجازة.
 
@@ -42,6 +42,77 @@ permissions: [Pages.PersonnelAdministration.EmployeeAbsences.Create]
 :::admin
 تُدار من إدارة الرواتب ← أنواع الإجازات.
 :::
+
+## CalendarDays {#EmployeeAbsence.CalendarDays}
+<!-- alias: loc:CalendarDays, dom:EmployeeAbsence_CalendarDays -->
+
+**ما هو.** جميع الأيام من تاريخ البداية إلى تاريخ النهاية شاملةً اليومين، أياً كان نوع اليوم. يحتسبها النظام.
+
+**مثال.** 01/03 إلى 10/03 = 10
+
+**لماذا يهم.** ليست هي الأيام التي تُخصم من الرصيد، فالذي يُخصم هو مجموع أيام الإجازة.
+
+**القواعد.** اختياري. رقم.
+
+## LeavePaymentType {#EmployeeAbsence.LeavePaymentType}
+<!-- alias: loc:LeavePaymentType, dom:EmployeeAbsence_LeavePaymentType -->
+
+**ما هو.** متى يُدفع أجر الإجازة.
+
+**مثال.** دفع مقدم
+
+**لماذا يهم.** الدفع المقدم يُصرف في مسيرة رواتب خارج الدورة في تاريخ الدفع. والدفع الكامل مع الرواتب يصرف أجر الإجازة الممتدة إلى أشهر لاحقة في مسيرة الرواتب التي يطابق تاريخ دفعها تاريخ الدفع.
+
+**القواعد.** إلزامي. إحدى القيم: لا شيء، الدفع مع الرواتب، الدفع مقدماً، الدفع كاملاً مع الرواتب.
+
+## TotalLeaveDays {#EmployeeAbsence.TotalLeaveDays}
+<!-- alias: loc:TotalLeaveDays, dom:EmployeeAbsence_TotalLeaveDays -->
+
+**ما هو.** الأيام التي تستهلكها الإجازة فعلياً: أيام التقويم بدون العطل الأسبوعية والعطل الرسمية وأيام الراحة التي لا يحتسبها نوع الإجازة. وتظهر الإجازة بالساعات كجزء من اليوم.
+
+**مثال.** 8
+
+**لماذا يهم.** يُقارن هذا الرقم بالرصيد ويُخصم منه. وإذا كانت الإجازة تتطلب اعتماداً فيتم الخصم عند الاعتماد.
+
+**القواعد.** اختياري. رقم.
+
+## PaymentDate {#EmployeeAbsence.PaymentDate}
+<!-- alias: loc:PaymentDate, dom:EmployeeAbsence_PaymentDate -->
+
+**ما هو.** تاريخ استحقاق أجر الإجازة.
+
+**مثال.** 25 يونيو 2026
+
+**لماذا يهم.** تطابقه الرواتب مع تاريخ دفع المسيرة التي يجب أن تصرف هذه الإجازة. ويمكن أيضاً توقيت تذكيرات الدفع المقدم منه.
+
+**القواعد.** اختياري. تاريخ.
+
+## IsTravelling {#EmployeeAbsence.IsTravelling}
+<!-- alias: loc:IsTravelling, dom:EmployeeAbsence_IsTravelling -->
+
+**ما هو.** هل يسافر الموظف خلال الإجازة.
+
+**لماذا يهم.** متاح لقواعد العمل.
+
+**القواعد.** نعم أو لا.
+
+## CurrentBalance {#EmployeeAbsence.CurrentBalance}
+<!-- alias: loc:CurrentBalance, dom:EmployeeAbsence_CurrentBalance -->
+
+**ما هو.** رصيد الموظف الحالي من نوع الإجازة هذا. يحتسبه النظام.
+
+**مثال.** 12.35
+
+**لماذا يهم.** بالنسبة للإجازات التي تتراكم مع الوقت، لا تكون الأيام قيد الإدخال مخصومة من هذا الرقم بعد. قارنه بمجموع أيام الإجازة.
+
+## SettleFractionalBalance {#EmployeeAbsence.SettleFractionalBalance}
+<!-- alias: loc:SettleFractionalBalance, dom:EmployeeAbsence_SettleFractionalBalance -->
+
+**ما هو.** يشطب جزء اليوم المتبقي في رصيد الإجازات عند حفظ هذه الإجازة. يظهر فقط إذا كانت إعدادات الوقت تسمح بذلك.
+
+**مثال.** رصيد 12.35 يُشطب منه 0.35
+
+**لماذا يهم.** يعمل فقط عندما تصبح الإجازة نافذة عند الحفظ، وليس عند إرسالها للاعتماد. ويُسجل جزء اليوم كتسوية إجازة بتاريخ آخر يوم في الإجازة.
 
 ## HalfdayType {#EmployeeAbsence.HalfdayType}
 <!-- alias: loc:HalfdayType, dom:EmployeeAbsence_HalfdayType -->
@@ -76,27 +147,57 @@ permissions: [Pages.PersonnelAdministration.EmployeeAbsences.Create]
 
 **القواعد.** اختياري. تاريخ.
 
-## LeavePaymentType {#EmployeeAbsence.LeavePaymentType}
-<!-- alias: loc:LeavePaymentType, dom:EmployeeAbsence_LeavePaymentType -->
+## AbsenceHours {#EmployeeAbsence.AbsenceHours}
+<!-- alias: loc:AbsenceHours, dom:EmployeeAbsence_AbsenceHours -->
 
-**ما هو.** متى يُدفع أجر الإجازة.
+**ما هو.** عدد الساعات بين وقتي البداية والنهاية للإجازة بالساعات أو نصف يوم. الصفر يعني أياماً كاملة.
 
-**مثال.** دفع مقدم
+**مثال.** 2.5
 
-**لماذا يهم.** الدفع المقدم يُصرف في مسيرة رواتب خارج الدورة في تاريخ الدفع. والدفع الكامل مع الرواتب يصرف أجر الإجازة الممتدة إلى أشهر لاحقة في مسيرة الرواتب التي يطابق تاريخ دفعها تاريخ الدفع.
+**لماذا يهم.** لا يمكن إدخال الأوقات إلا إذا كان نوع الإجازة يسمح بإجازة جزء من اليوم. وفي إجازة نصف اليوم تؤخذ الأوقات من دوام الموظف.
 
-**القواعد.** إلزامي. إحدى القيم: لا شيء، الدفع مع الرواتب، الدفع مقدماً، الدفع كاملاً مع الرواتب.
+**القواعد.** اختياري. رقم.
 
-## PaymentDate {#EmployeeAbsence.PaymentDate}
-<!-- alias: loc:PaymentDate, dom:EmployeeAbsence_PaymentDate -->
+## LeaveType {#EmployeeAbsence.ExtAbsenceTypeName}
+<!-- alias: loc:LeaveType, dom:EmployeeAbsence_ExtAbsenceTypeName -->
 
-**ما هو.** تاريخ استحقاق أجر الإجازة.
+**ما هو.** نوع الإجازة غير المدفوعة المستخدم للأيام التي تتجاوز الرصيد. يحدده النظام.
 
-**مثال.** 25 يونيو 2026
+**لماذا يهم.** عندما تكون الإجازة أطول من الأيام المتاحة يعرض النظام تقسيمها عند الحفظ، وتُحفظ الأيام الزائدة كسجل إجازة غير مدفوعة منفصل.
 
-**لماذا يهم.** تطابقه الرواتب مع تاريخ دفع المسيرة التي يجب أن تصرف هذه الإجازة. ويمكن أيضاً توقيت تذكيرات الدفع المقدم منه.
+## ExtStartDate {#EmployeeAbsence.ExtStartDate}
+<!-- alias: loc:StartDate, dom:EmployeeAbsence_ExtStartDate -->
+
+**ما هو.** أول يوم في التمديد.
+
+**مثال.** 11 يوليو 2026
 
 **القواعد.** اختياري. تاريخ.
+
+## ExtEndDate {#EmployeeAbsence.ExtEndDate}
+<!-- alias: loc:EndDate, dom:EmployeeAbsence_ExtEndDate -->
+
+**ما هو.** آخر يوم في التمديد.
+
+**مثال.** 15 يوليو 2026
+
+**القواعد.** اختياري. تاريخ.
+
+## TotalLeaveDays {#EmployeeAbsence.ExtTotalLeaveDays}
+<!-- alias: loc:TotalLeaveDays, dom:EmployeeAbsence_ExtTotalLeaveDays -->
+
+**ما هو.** الأيام غير المدفوعة التي تتجاوز الرصيد، بدون أيام الراحة والعطل التي لا يحتسبها نوع الإجازة الأصلي. وهي المدة التي تُحفظ في سجل الإجازة غير المدفوعة.
+
+**مثال.** 4
+
+**القواعد.** اختياري. رقم.
+
+## CalendarDays {#EmployeeAbsence.ExtCalendarDays}
+<!-- alias: loc:CalendarDays, dom:EmployeeAbsence_ExtCalendarDays -->
+
+**ما هو.** جميع أيام الفترة الإضافية غير المدفوعة، بما فيها اليوم الأول والأخير.
+
+**مثال.** 5
 
 ## ReturnDate {#EmployeeAbsence.ReturnDate}
 <!-- alias: loc:ReturnDate, dom:EmployeeAbsence_ReturnDate -->
@@ -109,24 +210,6 @@ permissions: [Pages.PersonnelAdministration.EmployeeAbsences.Create]
 
 **القواعد.** اختياري. تاريخ.
 
-## IsTravelling {#EmployeeAbsence.IsTravelling}
-<!-- alias: loc:IsTravelling, dom:EmployeeAbsence_IsTravelling -->
-
-**ما هو.** هل يسافر الموظف خلال الإجازة.
-
-**لماذا يهم.** متاح لقواعد العمل.
-
-**القواعد.** نعم أو لا.
-
-## AdvanceLeavePaid {#EmployeeAbsence.AdvanceLeavePaid}
-<!-- alias: loc:AdvanceLeavePaid, dom:EmployeeAbsence_AdvanceLeavePaid -->
-
-**ما هو.** هل صُرف أجر الإجازة المقدم بالفعل.
-
-**لماذا يهم.** تحدده الرواتب عند صرف الدفعة المقدمة. ولا تُرسل تذكيرات الدفع المقدم إلا ما دام غير محدد.
-
-**القواعد.** نعم أو لا.
-
 ## IsReturned {#EmployeeAbsence.IsReturned}
 <!-- alias: loc:IsReturned, dom:EmployeeAbsence_IsReturned -->
 
@@ -138,31 +221,69 @@ permissions: [Pages.PersonnelAdministration.EmployeeAbsences.Create]
 في أنواع الإجازات التي تتطلب تاريخ عودة، يُعامل الغياب المنتهي الذي ليس له تاريخ عودة ولم يُحدد فيه هذا الخيار على أنه عدم عودة من الإجازة: فتُرسل تذكيرات العودة، وتعامل الرواتب الموظف على أنه لم يعد عند تفعيل هذا الإعداد فيها.
 :::
 
-## ExtAbsenceTypeId {#EmployeeAbsence.ExtAbsenceTypeId}
-<!-- alias: loc:ExtAbsenceTypeId, dom:EmployeeAbsence_ExtAbsenceTypeId -->
+## DaysDifference {#EmployeeAbsence.DaysDifference}
+<!-- alias: loc:DaysDifference, dom:EmployeeAbsence_DaysDifference -->
 
-**ما هو.** نوع الإجازة الذي يُحوَّل إليه تمديد هذا الغياب -- كالإجازة السنوية الزائدة التي تُحتسب دون أجر.
+**ما هو.** عدد أيام تأخر الموظف أو تبكيره في العودة محسوباً من نهاية الإجازة. الرقم الموجب يعني تأخراً والسالب يعني تبكيراً. يظهر بعد إدخال تاريخ العودة.
 
-**مثال.** إجازة بدون أجر
+**مثال.** 3
 
-**لماذا يهم.** يُسجَّل فقط، ولا يقرأ أي احتساب التمديد حالياً.
+**لماذا يهم.** يجب تسجيل أيام التأخير كأيام مدفوعة أو غير مدفوعة أدناه. أما العودة المبكرة فتقصّر الإجازة وتعيد الأيام غير المستخدمة.
 
-**القواعد.** اختياري. يُختار من قائمة أنواع الإجازات.
+## PaidLeaveStartDate {#EmployeeAbsence.PaidStartDate}
+<!-- alias: loc:PaidLeaveStartDate, dom:EmployeeAbsence_PaidStartDate -->
 
-## ExtStartDate {#EmployeeAbsence.ExtStartDate}
-<!-- alias: loc:ExtStartDate, dom:EmployeeAbsence_ExtStartDate -->
+**ما هو.** عند التأخر في العودة: أول يوم تأخير يُسجل كإجازة مدفوعة. يجب أن يكون اليوم التالي لنهاية الإجازة.
 
-**ما هو.** أول يوم في التمديد.
+**لماذا يهم.** تُحفظ الفترة المدفوعة كإجازة جديدة من النوع نفسه وتُخصم من الرصيد.
 
-**مثال.** 11 يوليو 2026
+## PaidLeaveEndDate {#EmployeeAbsence.PaidEndDate}
+<!-- alias: loc:PaidLeaveEndDate, dom:EmployeeAbsence_PaidEndDate -->
 
-**القواعد.** اختياري. تاريخ.
+**ما هو.** عند التأخر في العودة: آخر يوم تأخير يُسجل كإجازة مدفوعة.
 
-## ExtEndDate {#EmployeeAbsence.ExtEndDate}
-<!-- alias: loc:ExtEndDate, dom:EmployeeAbsence_ExtEndDate -->
+**لماذا يهم.** يجب أن تغطي الفترتان المدفوعة وغير المدفوعة جميع أيام التأخير دون تداخل، حتى اليوم السابق للعودة.
 
-**ما هو.** آخر يوم في التمديد.
+## CalendarDays {#EmployeeAbsence.PaidCalendarDays}
+<!-- alias: loc:CalendarDays, dom:EmployeeAbsence_PaidCalendarDays -->
 
-**مثال.** 15 يوليو 2026
+**ما هو.** جميع أيام فترة التأخير المدفوعة، بما فيها اليوم الأول والأخير.
 
-**القواعد.** اختياري. تاريخ.
+**مثال.** 2
+
+## DeductFromQuota {#EmployeeAbsence.DeductFromQuota}
+<!-- alias: loc:DeductFromQuota, dom:EmployeeAbsence_DeductFromQuota -->
+
+**ما هو.** الأيام التي تُخصم من رصيد الإجازات عن فترة التأخير المدفوعة، بدون أيام الراحة والعطل التي لا تحتسبها الإجازة السنوية.
+
+**مثال.** 2
+
+**لماذا يهم.** يظهر بعد إدخال تاريخ العودة.
+
+## UnpaidLeaveStartDate {#EmployeeAbsence.UnpaidStartDate}
+<!-- alias: loc:UnpaidLeaveStartDate, dom:EmployeeAbsence_UnpaidStartDate -->
+
+**ما هو.** عند التأخر في العودة: أول يوم تأخير يُسجل كإجازة غير مدفوعة.
+
+**لماذا يهم.** تُحفظ الفترة غير المدفوعة كسجل إجازة غير مدفوعة منفصل.
+
+## UnpaidLeaveEndDate {#EmployeeAbsence.UnpaidEndDate}
+<!-- alias: loc:UnpaidLeaveEndDate, dom:EmployeeAbsence_UnpaidEndDate -->
+
+**ما هو.** عند التأخر في العودة: آخر يوم تأخير يُسجل كإجازة غير مدفوعة. وإذا كانت هي الفترة الأخيرة فتنتهي في اليوم السابق للعودة.
+
+## CalendarDays {#EmployeeAbsence.UnpaidCalendarDays}
+<!-- alias: loc:CalendarDays, dom:EmployeeAbsence_UnpaidCalendarDays -->
+
+**ما هو.** جميع أيام فترة التأخير غير المدفوعة، بما فيها اليوم الأول والأخير.
+
+**مثال.** 1
+
+## UnpaidDays {#EmployeeAbsence.UnpaidDays}
+<!-- alias: loc:UnpaidDays, dom:EmployeeAbsence_UnpaidDays -->
+
+**ما هو.** أيام التأخير غير المدفوعة، بدون أيام الراحة والعطل التي لا تحتسبها الإجازة غير المدفوعة.
+
+**مثال.** 1
+
+**لماذا يهم.** يظهر بعد إدخال تاريخ العودة.

@@ -36,64 +36,64 @@ permissions: [Pages.TimeManagement.DutyPeriodDetails.Create]
 **القواعد.** إلزامي. رقم صحيح.
 
 ## Day1 {#DutyPeriodDetail.Day1DutyId}
-<!-- alias: loc:Day1, dom:DutyPeriodDetail_Day1DutyId -->
+<!-- alias: loc:Day1Duty, dom:DutyPeriodDetail_Day1DutyId -->
 
 **ما هو.** الدوام في اليوم 1 من هذا الأسبوع في الدورة.
 
 **مثال.** الدوام الليلي
 
-**القواعد.** اختياري. يُختار من قائمة الدوامات.
+**القواعد.** إلزامي. يُختار من قائمة الدوامات.
 
 ## Day2 {#DutyPeriodDetail.Day2DutyId}
-<!-- alias: loc:Day2, dom:DutyPeriodDetail_Day2DutyId -->
+<!-- alias: loc:Day2Duty, dom:DutyPeriodDetail_Day2DutyId -->
 
 **ما هو.** الدوام في اليوم 2 من هذا الأسبوع في الدورة.
 
 **مثال.** الدوام الليلي
 
-**القواعد.** اختياري. يُختار من قائمة الدوامات.
+**القواعد.** إلزامي. يُختار من قائمة الدوامات.
 
 ## Day3 {#DutyPeriodDetail.Day3DutyId}
-<!-- alias: loc:Day3, dom:DutyPeriodDetail_Day3DutyId -->
+<!-- alias: loc:Day3Duty, dom:DutyPeriodDetail_Day3DutyId -->
 
 **ما هو.** الدوام في اليوم 3 من هذا الأسبوع في الدورة.
 
 **مثال.** الدوام الليلي
 
-**القواعد.** اختياري. يُختار من قائمة الدوامات.
+**القواعد.** إلزامي. يُختار من قائمة الدوامات.
 
 ## Day4 {#DutyPeriodDetail.Day4DutyId}
-<!-- alias: loc:Day4, dom:DutyPeriodDetail_Day4DutyId -->
+<!-- alias: loc:Day4Duty, dom:DutyPeriodDetail_Day4DutyId -->
 
 **ما هو.** الدوام في اليوم 4 من هذا الأسبوع في الدورة.
 
 **مثال.** الدوام الليلي
 
-**القواعد.** اختياري. يُختار من قائمة الدوامات.
+**القواعد.** إلزامي. يُختار من قائمة الدوامات.
 
 ## Day5 {#DutyPeriodDetail.Day5DutyId}
-<!-- alias: loc:Day5, dom:DutyPeriodDetail_Day5DutyId -->
+<!-- alias: loc:Day5Duty, dom:DutyPeriodDetail_Day5DutyId -->
 
 **ما هو.** الدوام في اليوم 5 من هذا الأسبوع في الدورة.
 
 **مثال.** الدوام الليلي
 
-**القواعد.** اختياري. يُختار من قائمة الدوامات.
+**القواعد.** إلزامي. يُختار من قائمة الدوامات.
 
 ## Day6 {#DutyPeriodDetail.Day6DutyId}
-<!-- alias: loc:Day6, dom:DutyPeriodDetail_Day6DutyId -->
+<!-- alias: loc:Day6Duty, dom:DutyPeriodDetail_Day6DutyId -->
 
 **ما هو.** الدوام في اليوم 6 من هذا الأسبوع في الدورة.
 
 **مثال.** راحة أسبوعية
 
-**القواعد.** اختياري. يُختار من قائمة الدوامات.
+**القواعد.** إلزامي. يُختار من قائمة الدوامات.
 
 ## Day7 {#DutyPeriodDetail.Day7DutyId}
-<!-- alias: loc:Day7, dom:DutyPeriodDetail_Day7DutyId -->
+<!-- alias: loc:Day7Duty, dom:DutyPeriodDetail_Day7DutyId -->
 
 **ما هو.** الدوام في اليوم 7 من هذا الأسبوع في الدورة.
 
 **مثال.** راحة أسبوعية
 
-**القواعد.** اختياري. يُختار من قائمة الدوامات.
+**القواعد.** إلزامي. يُختار من قائمة الدوامات.

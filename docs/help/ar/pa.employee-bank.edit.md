@@ -25,7 +25,7 @@ permissions: [Pages.PersonnelAdministration.EmployeeBanks.Create]
 **القواعد.** إلزامي. يُختار من قائمة الموظفين.
 
 ## BankId {#EmployeeBank.BankId}
-<!-- alias: loc:BankId, dom:EmployeeBank_BankId -->
+<!-- alias: loc:Bank, dom:EmployeeBank_BankId -->
 
 **ما هو.** بنك الموظف الذي يستلم الراتب.
 
@@ -39,21 +39,8 @@ permissions: [Pages.PersonnelAdministration.EmployeeBanks.Create]
 يُدار من البيانات الأساسية العامة ← البنوك.
 :::
 
-## PayerBankId {#EmployeeBank.PayerBankId}
-<!-- alias: loc:PayerBankId, dom:EmployeeBank_PayerBankId -->
-
-**ما هو.** بنك الشركة الذي يدفع لهذا الموظف، عند توزيع الموظفين على عدة بنوك دافعة.
-
-**مثال.** بنك الخليج
-
-**القواعد.** اختياري. يُختار من قائمة البنوك.
-
-:::admin
-إذا حدد سجل أي موظف بنكاً دافعاً، فلا يشمل ملف تحويل ذلك البنك إلا الموظفين الذين يحددونه. وإلا فلا يشمل الملف إلا الموظفين الذين لم يُحدَّد لهم بنك دافع.
-:::
-
 ## BankCountryId {#EmployeeBank.BankCountryId}
-<!-- alias: loc:BankCountryId, dom:EmployeeBank_BankCountryId -->
+<!-- alias: loc:BankCountry, dom:EmployeeBank_BankCountryId -->
 
 **ما هو.** بلد بنك الموظف.
 
@@ -74,19 +61,8 @@ permissions: [Pages.PersonnelAdministration.EmployeeBanks.Create]
 
 **القواعد.** إلزامي. إحدى القيم: البنك، نقداً، لا ينطبق.
 
-## PaymentCurrencyId {#EmployeeBank.PaymentCurrencyId}
-<!-- alias: loc:PaymentCurrencyId, dom:EmployeeBank_PaymentCurrencyId -->
-
-**ما هو.** العملة التي يُصرف بها الراتب.
-
-**مثال.** KWD
-
-**لماذا يهم.** يُسجَّل فقط، ولا تقرؤه ملفات البنك حالياً.
-
-**القواعد.** اختياري. يُختار من قائمة العملات.
-
 ## AccountNum {#EmployeeBank.AccountNum}
-<!-- alias: loc:AccountNum, dom:EmployeeBank_AccountNum -->
+<!-- alias: loc:AccountNumber, dom:EmployeeBank_AccountNum -->
 
 **ما هو.** رقم الحساب البنكي للموظف.
 
@@ -96,8 +72,19 @@ permissions: [Pages.PersonnelAdministration.EmployeeBanks.Create]
 
 **القواعد.** اختياري. الحد الأقصى 256 حرفاً.
 
+## PaymentCurrencyId {#EmployeeBank.PaymentCurrencyId}
+<!-- alias: loc:PaymentCurrency, dom:EmployeeBank_PaymentCurrencyId -->
+
+**ما هو.** العملة التي يُصرف بها الراتب.
+
+**مثال.** KWD
+
+**لماذا يهم.** يُسجَّل فقط، ولا تقرؤه ملفات البنك حالياً.
+
+**القواعد.** اختياري. يُختار من قائمة العملات.
+
 ## Iban {#EmployeeBank.IBAN}
-<!-- alias: loc:Iban, dom:EmployeeBank_Iban -->
+<!-- alias: loc:IBAN, dom:EmployeeBank_Iban -->
 
 **ما هو.** رقم الحساب البنكي الدولي للموظف.
 
@@ -117,3 +104,16 @@ permissions: [Pages.PersonnelAdministration.EmployeeBanks.Create]
 **لماذا يهم.** يُدرج في ملفات البنك التي تتضمن الفرع، وفي تقارير الموظفين.
 
 **القواعد.** اختياري. الحد الأقصى 256 حرفاً.
+
+## PayerBankId {#EmployeeBank.PayerBankId}
+<!-- alias: loc:PayerBank, dom:EmployeeBank_PayerBankId -->
+
+**ما هو.** بنك الشركة الذي يدفع لهذا الموظف، عند توزيع الموظفين على عدة بنوك دافعة.
+
+**مثال.** بنك الخليج
+
+**القواعد.** اختياري. يُختار من قائمة البنوك.
+
+:::admin
+إذا حدد سجل أي موظف بنكاً دافعاً، فلا يشمل ملف تحويل ذلك البنك إلا الموظفين الذين يحددونه. وإلا فلا يشمل الملف إلا الموظفين الذين لم يُحدَّد لهم بنك دافع.
+:::

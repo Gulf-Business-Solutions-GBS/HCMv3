@@ -18,4 +18,4 @@ A bed in a room -- the place one employee is given. Company housing is set up as
 
 **What it is.** The room the bed is in.
 
-**Rules.** Required. Chosen from Room master data.
+**Rules.** Optional. Chosen from Room master data.

@@ -19,6 +19,13 @@ permissions: [Pages.TravelManagement.Travels.Create]
 
 أما رحلة المتقدم لوظيفة فتُحفظ مباشرة دون موافقة، لأن مسار الموافقة يُحدَّد بالموظف الذي يخصه الطلب — مديره ووحدته التنظيمية — والمتقدم لا مدير له ولا وحدة. ولا تنطبق عليها إلا قاعدة تاريخ الانتهاء. والرحلة التي أُرسلت للاعتماد لا يمكن نقلها لاحقاً من الموظف إلى متقدم لوظيفة.
 
+## Employee {#Travel.PartyType}
+<!-- alias: loc:Employee, dom:Travel_PartyType_Employee, dom:Travel_PartyType_Applicant -->
+
+**ما هو.** يحدد ما إذا كانت السفرة لموظف أو لمتقدم لوظيفة. اختيار أحدهما يمسح الآخر.
+
+**لماذا يهم.** سفرة المتقدم تُحفظ بدون اعتماد ولا يُحتسب لها بدل يومي. وبعد إرسال السفرة للاعتماد لا يمكن تحويلها إلى متقدم.
+
 ## Employee {#Travel.EmployeeId}
 <!-- alias: loc:Employee, dom:Travel_EmployeeId -->
 
@@ -56,3 +63,35 @@ permissions: [Pages.TravelManagement.Travels.Create]
 **لماذا يهم.** يُحدَّث كلما أُضيفت المراحل وتكاليفها أو عُدِّلت أو حُذفت، حتى في الرحلات التي لا تزال بانتظار الموافقة. وإجمالي كل مرحلة هو مجموع بنود تكاليفها، تُجمع كما هي أياً كانت عملة كل بند. ويعرضه تقرير السفر.
 
 **القواعد.** اختياري. رقم.
+
+## TravelPurpose {#Travel.TravelPurpose}
+<!-- alias: loc:TravelPurpose, dom:Travel_TravelPurpose -->
+
+**ما هو.** سبب السفر بعبارتك الخاصة.
+
+**مثال.** المراجعة السنوية مع المورّد
+
+**لماذا يهم.** يراه الموظف في شاشة سفراتي. للاطلاع فقط.
+
+**القواعد.** اختياري. الحد الأقصى 4000 حرف.
+
+## VisaComments {#TravelDetail.VisaComments}
+<!-- alias: loc:VisaComments, dom:TravelLeg_VisaComments -->
+
+**ما هو.** ملاحظات عن تأشيرة هذه المرحلة. تظهر عند تفعيل خيار التأشيرة مطلوبة.
+
+**مثال.** دخول لمرة واحدة، 30 يوماً
+
+## HotelComments {#TravelDetail.HotelComments}
+<!-- alias: loc:HotelComments, dom:TravelLeg_HotelComments -->
+
+**ما هو.** ملاحظات عن فندق هذه المرحلة. تظهر عند تفعيل خيار الفندق مطلوب.
+
+**مثال.** قريب من مركز التدريب
+
+## OtherComments {#TravelDetail.OtherComments}
+<!-- alias: loc:OtherComments, dom:TravelLeg_OtherComments -->
+
+**ما هو.** وصف المصاريف الأخرى المتوقعة. تظهر عند تفعيل خيار المصاريف الأخرى المتوقعة.
+
+**مثال.** رسوم التسجيل في المؤتمر

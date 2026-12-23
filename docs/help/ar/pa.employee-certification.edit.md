@@ -16,7 +16,7 @@ permissions: [Pages.PersonnelAdministration.EmployeeCertifications.Create]
 تُسجَّل للرجوع إليها، ولا يقرؤها أي احتساب أو تقرير حالياً. ويمكن ربط الشهادات التدريبية من سجلات تدريب الموظف.
 
 ## Employee {#EmployeeCertification.EmployeeId}
-<!-- alias: loc:Employee, dom:EmployeeCertification_EmployeeId -->
+<!-- alias: loc:Employee, dom:EmployeeCertification_EmployeeId, dom:EmployeeCertification_EmployeeName -->
 
 **ما هو.** الموظف الحاصل على الشهادة. يُختار من قائمة الموظفين عند فتح السجل من شاشة الشهادات، ويكون ثابتاً عند فتحه من سجل الموظف نفسه.
 
@@ -69,7 +69,7 @@ permissions: [Pages.PersonnelAdministration.EmployeeCertifications.Create]
 
 **مثال.** CPP
 
-**القواعد.** إلزامي. الحد الأقصى 256 حرفاً. لا يمكن تكرار الشهادة نفسها للموظف.
+**القواعد.** إلزامي. الحد الأقصى 256 حرفاً.
 
 ## Grade {#EmployeeCertification.Grade}
 <!-- alias: loc:Grade, dom:EmployeeCertification_Grade -->

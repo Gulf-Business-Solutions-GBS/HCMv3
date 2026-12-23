@@ -85,7 +85,16 @@ permissions: [Pages.Workflow.RequestDetails.Create]
 
 **لماذا يهم.** "شخص" يستخدم دور سير العمل. و"مدير الشخص" هو المدير المباشر لمقدّم الطلب، ومستوى المدير 2 إلى 7 يصعد ذلك العدد من المستويات في خط الإبلاغ. وإذا انتهى الخط قبل ذلك المستوى، أو كان الخيار "لا شيء"، يُستخدم المعتمد الافتراضي للسلسلة.
 
-**القواعد.** إلزامي. إحدى القيم: لا شيء، الشخص، PersonManager، ManagerLevel2، ManagerLevel3، ManagerLevel4، ManagerLevel5، ManagerLevel6، ManagerLevel7.
+**القواعد.** إلزامي. إحدى القيم: لا شيء، الشخص، PersonManager، ManagerLevel2، ManagerLevel3، ManagerLevel4، ManagerLevel5، ManagerLevel6، ManagerLevel7، PersonOnRequest.
+
+## RequestPersonField {#RequestDetail.RequestPersonField}
+<!-- alias: loc:RequestPersonField, dom:RequestDetail_RequestPersonField -->
+
+**ما هو.** الحقل الموجود في الطلب الذي يحدد المعتمد. يظهر ويكون إلزامياً عندما يكون الشخص المعتمد هو الشخص المذكور في الطلب. الحقول مجمّعة حسب المعاملة، ولا يعمل كل حقل إلا مع معاملته.
+
+**لماذا يهم.** إذا كان هذا الحقل فارغاً في الطلب أو كان يشير إلى مقدم الطلب نفسه، فلن يوجد معتمد لهذه الخطوة ويتم تجاوزها.
+
+**القواعد.** إلزامي.
 
 ## EscalateAfterDays {#RequestDetail.EscalateAfterDays}
 <!-- alias: loc:EscalateAfterDays, dom:RequestDetail_EscalateAfterDays -->

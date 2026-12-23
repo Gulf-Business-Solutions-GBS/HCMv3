@@ -21,7 +21,7 @@
     "dom:TravelDetail_ArrivalTime": "TravelDetail.ArrivalTime",
     "loc:Hotel": "TravelDetail.HotelId",
     "dom:TravelDetail_HotelId": "TravelDetail.HotelId",
-    "loc:TravelAirlines": "TravelDetail.TravelAirlineId",
+    "loc:TravelAirline": "TravelDetail.TravelAirlineId",
     "dom:TravelDetail_TravelAirlineId": "TravelDetail.TravelAirlineId",
     "loc:TotalNights": "TravelDetail.TotalNights",
     "dom:TravelDetail_TotalNights": "TravelDetail.TotalNights",
@@ -29,8 +29,22 @@
     "dom:TravelDetail_PerDiemPayPercentage": "TravelDetail.PerDiemPayPercentage",
     "loc:NightStay": "TravelDetail.NightStay",
     "dom:TravelDetail_NightStay": "TravelDetail.NightStay",
+    "loc:VisaRequired": "TravelDetail.IsVisaRequired",
+    "dom:TravelDetail_IsVisaRequired": "TravelDetail.IsVisaRequired",
+    "loc:HotelRequired": "TravelDetail.IsHotelRequired",
+    "dom:TravelDetail_IsHotelRequired": "TravelDetail.IsHotelRequired",
+    "loc:AnyOtherExpense": "TravelDetail.AnyOtherExpense",
+    "dom:TravelDetail_AnyOtherExpense": "TravelDetail.AnyOtherExpense",
     "loc:Comments": "TravelDetail.Comments",
-    "dom:TravelDetail_Comments": "TravelDetail.Comments"
+    "dom:TravelDetail_Comments": "TravelDetail.Comments",
+    "loc:PerDiemRate": "TravelDetail.PerDiemRate",
+    "dom:TravelDetail_PerDiemRate": "TravelDetail.PerDiemRate",
+    "loc:PerDiemAmount": "TravelDetail.PerDiemAmount",
+    "dom:TravelDetail_PerDiemAmount": "TravelDetail.PerDiemAmount",
+    "loc:PerDiemPayAmount": "TravelDetail.PerDiemPayAmount",
+    "dom:TravelDetail_PerDiemPayAmount": "TravelDetail.PerDiemPayAmount",
+    "loc:TotalAmount": "TravelDetail.TotalAmount",
+    "dom:TravelDetail_TotalAmount": "TravelDetail.TotalAmount"
   },
   "fields": [
     {
@@ -147,13 +161,13 @@
     },
     {
       "id": "TravelDetail.TravelAirlineId",
-      "label": "TravelAirlines",
+      "label": "TravelAirline",
       "section": "TravelDetails",
       "aliases": [
-        "loc:TravelAirlines",
+        "loc:TravelAirline",
         "dom:TravelDetail_TravelAirlineId"
       ],
-      "rules": "Optional. Chosen from Travel Airline master data.",
+      "rules": "Optional. Chosen from Airline master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The airline, if any.</p>",
       "adminHtml": "",
@@ -202,6 +216,48 @@
       "stub": false
     },
     {
+      "id": "TravelDetail.IsVisaRequired",
+      "label": "VisaRequired",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:VisaRequired",
+        "dom:TravelDetail_IsVisaRequired"
+      ],
+      "rules": "Yes or no.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Marks that this leg needs a visa, and opens a box for visa notes.</p><p><strong>Why it matters.</strong> For information only: it does not start a visa request or add a cost.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.IsHotelRequired",
+      "label": "HotelRequired",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:HotelRequired",
+        "dom:TravelDetail_IsHotelRequired"
+      ],
+      "rules": "Yes or no.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Marks that this leg needs a hotel, and opens a box for hotel notes.</p><p><strong>Why it matters.</strong> For information only: nothing is booked and no cost is added.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.AnyOtherExpense",
+      "label": "AnyOtherExpense",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:AnyOtherExpense",
+        "dom:TravelDetail_AnyOtherExpense"
+      ],
+      "rules": "Yes or no.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Marks that other expenses are expected on this leg, and opens a box to describe them.</p><p><strong>Why it matters.</strong> For information only. To count an expense in the total, add it as a cost line.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "TravelDetail.Comments",
       "label": "Comments",
       "section": "TravelDetails",
@@ -212,6 +268,65 @@
       "rules": "Optional. Maximum 500 characters.",
       "when": null,
       "html": "<p><strong>What it is.</strong> Free-text notes about this record.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.PerDiemRate",
+      "label": "PerDiemRate",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:PerDiemRate",
+        "dom:TravelDetail_PerDiemRate"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The daily allowance for this route, found from the destination and the employee's salary profile and grade on the departure date.</p><p><strong>Example.</strong> 25.000</p><p><strong>Why it matters.</strong> Zero means no matching Travel Per Diem line exists, or the trip is for an applicant.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.PerDiemAmount",
+      "label": "PerDiemAmount",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:PerDiemAmount",
+        "dom:TravelDetail_PerDiemAmount"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The full daily allowance for the leg: Total Nights times the rate.</p><p><strong>Example.</strong> 4 x 25.000 = 100.000</p><p><strong>Why it matters.</strong> A new leg gets a cost line for this amount. Changing the leg later does not update that line, so correct it yourself.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.PerDiemPayAmount",
+      "label": "PerDiemPayAmount",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:PerDiemPayAmount",
+        "dom:TravelDetail_PerDiemPayAmount"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The part of the daily allowance paid with salary: Per Diem Amount times the pay percentage.</p><p><strong>Example.</strong> 100.000 at 50% = 50.000</p><p><strong>Why it matters.</strong> Payroll works it out again in the month the trip starts, for trips in effect.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.TotalAmount",
+      "label": "TotalAmount",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:TotalAmount",
+        "dom:TravelDetail_TotalAmount"
+      ],
+      "rules": "Optional. Number.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The sum of this leg's cost lines. The trip's total adds up its legs.</p><p><strong>Example.</strong> 430.000</p>",
       "adminHtml": "",
       "stub": false
     }

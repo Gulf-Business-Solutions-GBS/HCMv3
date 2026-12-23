@@ -16,7 +16,7 @@ permissions: [Pages.PersonnelAdministration.EmployeeExtdWorkLocations.Create]
 يبدأ السجل الجديد وينتهي اليوم ما لم تغيّر التواريخ. ولا يجوز تسجيل المكان نفسه مرتين لتواريخ متداخلة، ولا لتواريخ يكون فيها هو مكان عمل الموظف في تعيينه التنظيمي.
 
 ## Employee {#EmployeeExtdWorkLocation.EmployeeId}
-<!-- alias: loc:Employee, dom:EmployeeExtdWorkLocation_EmployeeId -->
+<!-- alias: loc:Employee, dom:EmployeeExtdWorkLocation_EmployeeId, dom:EmployeeExtdWorkLocation_EmployeeName -->
 
 **ما هو.** الموظف الذي يمكنه العمل في المكان الإضافي. يُختار من قائمة الموظفين عند فتح السجل من شاشة أماكن العمل الإضافية، ويكون ثابتاً عند فتحه من سجل الموظف نفسه.
 

@@ -32,7 +32,7 @@ An employee enrolled on a run of a course, and how it went. An employee can be e
 
 **What it is.** The run of the course.
 
-**Rules.** Required. Chosen from Training Schedule master data.
+**Rules.** Optional. Chosen from Training Schedule master data.
 
 ## CompletionStatus {#EmployeeTraining.CompletionStatus}
 <!-- alias: loc:CompletionStatus, dom:EmployeeTraining_CompletionStatus -->

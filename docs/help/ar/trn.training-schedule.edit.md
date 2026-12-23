@@ -19,3 +19,23 @@ permissions: [Pages.TrainingManagement.TrainingSchedules.Create]
 **ما هو.** الدورة.
 
 **القواعد.** إلزامي. يُختار من قائمة الدورات التدريبية.
+
+## Unit {#TrainingSchedule.Unit}
+<!-- alias: loc:Unit, dom:TrainingSchedule_Unit -->
+
+**ما هو.** الوحدة المستخدمة لمدة التدريب: سنوات أو أشهر أو أيام أو ساعات أو دقائق. تُقرأ مع حقل الرقم.
+
+**مثال.** ساعات
+
+**القواعد.** إلزامي. إحدى القيم: السنة، الشهر، اليوم، ساعات، دقيقة.
+
+## Number {#TrainingSchedule.Number}
+<!-- alias: loc:Number, dom:TrainingSchedule_Number -->
+
+**ما هو.** مدة التدريب بالوحدة المختارة.
+
+**مثال.** 16
+
+**لماذا يهم.** للاطلاع فقط: لا يحدد تاريخ النهاية.
+
+**القواعد.** اختياري. رقم.

@@ -28,6 +28,15 @@ permissions: [Pages.PersonnelAdministration.EmployeeDocuments.Create]
 تُدار من البيانات الأساسية العامة ← أنواع الوثائق. ولا تُطبَّق إعدادات التذكير فيها حالياً، فلا تُرسل تذكيرات بانتهاء الصلاحية.
 :::
 
+## IssueDate {#EmployeeDocument.IssueDate}
+<!-- alias: loc:IssueDate, dom:EmployeeDocument_IssueDate -->
+
+**ما هو.** تاريخ إصدار الوثيقة.
+
+**مثال.** 3 مارس 2022
+
+**القواعد.** إلزامي. تاريخ.
+
 ## DocumentNum {#EmployeeDocument.DocumentNum}
 <!-- alias: loc:DocumentNum, dom:EmployeeDocument_DocumentNum -->
 
@@ -38,15 +47,6 @@ permissions: [Pages.PersonnelAdministration.EmployeeDocuments.Create]
 **لماذا يهم.** إلزامي عند تقديم الوثيقة عبر الخدمة الذاتية.
 
 **القواعد.** اختياري. الحد الأقصى 128 حرفاً.
-
-## IssueDate {#EmployeeDocument.IssueDate}
-<!-- alias: loc:IssueDate, dom:EmployeeDocument_IssueDate -->
-
-**ما هو.** تاريخ إصدار الوثيقة.
-
-**مثال.** 3 مارس 2022
-
-**القواعد.** إلزامي. تاريخ.
 
 ## ExpiryDate {#EmployeeDocument.ExpiryDate}
 <!-- alias: loc:ExpiryDate, dom:EmployeeDocument_ExpiryDate -->

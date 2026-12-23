@@ -15,17 +15,6 @@ A different duty for the employee on one specific date -- for example covering a
 
 A substitute duty takes priority over the employee's duty period for that date, wherever the employee's duty for the day is looked up: leave working days, accruals, time data and payroll day counts.
 
-## SubstituteDate {#EmployeeSubstituteDuty.SubstituteDate}
-<!-- alias: loc:SubstituteDate, dom:EmployeeSubstituteDuty_SubstituteDate -->
-
-**What it is.** The date the substitute duty applies to.
-
-**Example.** 14 Aug 2026
-
-**Why it matters.** Only one substitute duty can exist for the employee on this date.
-
-**Rules.** Required. Date value.
-
 ## Duty {#EmployeeSubstituteDuty.DutyId}
 <!-- alias: loc:Duty, dom:EmployeeSubstituteDuty_DutyId -->
 
@@ -38,3 +27,14 @@ A substitute duty takes priority over the employee's duty period for that date, 
 :::admin
 Maintained under Time Management → Duties.
 :::
+
+## SubstituteDate {#EmployeeSubstituteDuty.SubstituteDate}
+<!-- alias: loc:SubstituteDate, dom:EmployeeSubstituteDuty_SubstituteDate -->
+
+**What it is.** The date the substitute duty applies to.
+
+**Example.** 14 Aug 2026
+
+**Why it matters.** Only one substitute duty can exist for the employee on this date.
+
+**Rules.** Required. Date value.

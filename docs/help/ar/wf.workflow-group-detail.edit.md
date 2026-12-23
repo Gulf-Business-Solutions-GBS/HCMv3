@@ -13,13 +13,6 @@ permissions: [Pages.Workflow.WorkflowGroupDetails.Create]
 
 السلسلة التي تستخدمها مجموعة سير عمل لنوع واحد من الطلبات. داخل المجموعة يُختار السجل الأكثر تحديداً: النوع مع النوع الفرعي والنوع الفرعي المخصص، ثم النوع مع النوع الفرعي، ثم سجل النوع وحده. وإن لم يوجد تطابق في المجموعة، تُستخدم السلسلة الافتراضية لنوع المعاملة. ولا يمكن إسناد نوع طلب إلا إلى سلسلة واحدة في كل مجموعة.
 
-## RequestMaster {#WorkflowGroupDetail.RequestMasterId}
-<!-- alias: loc:RequestMaster, dom:WorkflowGroupDetail_RequestMasterId -->
-
-**ما هو.** السلسلة المستخدمة.
-
-**القواعد.** إلزامي. يُختار من قائمة الطلبات الأساسية.
-
 ## RequestType {#WorkflowGroupDetail.RequestTypeName}
 <!-- alias: loc:RequestType, dom:WorkflowGroupDetail_RequestTypeName -->
 
@@ -29,23 +22,21 @@ permissions: [Pages.Workflow.WorkflowGroupDetails.Create]
 
 **القواعد.** إلزامي. الحد الأقصى 256 حرفاً.
 
-## RequestSubType {#WorkflowGroupDetail.RequestSubTypeId}
-<!-- alias: loc:RequestSubType, dom:WorkflowGroupDetail_RequestSubTypeId -->
-
-**ما هو.** يحصر السجل في نوع فرعي واحد، مثل نوع إجازة واحد.
-
-**مثال.** الإجازة السنوية
-
-**القواعد.** اختياري. يُختار من قائمة.
-
 ## CustomSubType {#WorkflowGroupDetail.CustomSubTypeId}
-<!-- alias: loc:CustomSubType, dom:WorkflowGroupDetail_CustomSubTypeId -->
+<!-- alias: loc:LeaveType, dom:WorkflowGroupDetail_CustomSubTypeId -->
 
 **ما هو.** يحصر السجل أكثر.
 
 **لماذا يهم.** تُوجَّه الطلبات حالياً دون نوع فرعي مخصص، فلا يضيّق هذا شيئاً: السجل الذي فيه نوع فرعي يُطابَق على النوع الفرعي وحده، والسجل الذي فيه هذا الحقل وحده لا يُختار أبداً.
 
 **القواعد.** اختياري. يُختار من قائمة.
+
+## RequestMaster {#WorkflowGroupDetail.RequestMasterId}
+<!-- alias: loc:RequestMaster, dom:WorkflowGroupDetail_RequestMasterId -->
+
+**ما هو.** السلسلة المستخدمة.
+
+**القواعد.** إلزامي. يُختار من قائمة الطلبات الأساسية.
 
 ## RequestActionAppliesTo {#WorkflowGroupDetail.RequestAction}
 <!-- alias: loc:RequestActionAppliesTo, dom:WorkflowGroupDetail_RequestAction -->
@@ -57,3 +48,12 @@ permissions: [Pages.Workflow.WorkflowGroupDetails.Create]
 **لماذا يهم.** يتيح لمجموعة سير عمل واحدة أن توجّه مثلاً طلبات إلغاء الإجازة إلى سلسلة أقصر من الطلبات الجديدة. والسطر الذي يسمّي إجراء الطلب نفسه هو المعتمد؛ ولا تُستخدم الأسطر المتروكة على **جميع الإجراءات** إلا إذا لم يسمِّ أي سطر ذلك الإجراء.
 
 **القواعد.** اختياري. إحدى القيم: جميع الإجراءات.
+
+## RequestSubType {#WorkflowGroupDetail.RequestSubTypeId}
+<!-- alias: loc:RequestSubType, dom:WorkflowGroupDetail_RequestSubTypeId -->
+
+**ما هو.** يحصر السجل في نوع فرعي واحد، مثل نوع إجازة واحد.
+
+**مثال.** الإجازة السنوية
+
+**القواعد.** اختياري. يُختار من قائمة.

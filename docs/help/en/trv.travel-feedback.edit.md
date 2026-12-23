@@ -17,6 +17,13 @@ A travel expense claim. Claims an employee raises in self-service go to approval
 
 An employee's claim entered here goes to approval when travel claims are set up for approval, and is saved directly when they are not. An applicant's claim is always saved directly, because approval is routed through the employee a request is about and an applicant has no manager or unit to route by. A claim that has been sent for approval cannot later be moved from the employee to an applicant.
 
+## Employee {#TravelFeedback.PartyType}
+<!-- alias: loc:Employee, dom:TravelFeedback_PartyType_Employee, dom:TravelFeedback_PartyType_Applicant -->
+
+**What it is.** Whether the report is from an employee or a job applicant. Choosing one clears the other and limits the Travel list to that person's trips.
+
+**Why it matters.** An applicant's report is saved without approval.
+
 ## Employee {#TravelFeedback.EmployeeId}
 <!-- alias: loc:Employee, dom:TravelFeedback_EmployeeId -->
 
@@ -57,3 +64,12 @@ An employee's claim entered here goes to approval when travel claims are set up 
 **Example.** 75.500
 
 **Rules.** Required. Number.
+
+## TravelFeedbackText {#TravelFeedback.Feedback}
+<!-- alias: loc:TravelFeedbackText, dom:TravelFeedback_Feedback -->
+
+**What it is.** What happened on the trip and what came of it. Recorded only.
+
+**Example.** Contract terms agreed; signing in May
+
+**Rules.** Optional.

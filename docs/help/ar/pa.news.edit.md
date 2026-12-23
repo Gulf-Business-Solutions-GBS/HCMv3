@@ -22,7 +22,7 @@ permissions: [Pages.PersonnelAdministration.News.Create, Pages.PersonnelAdminist
 
 **مثال.** عام
 
-**القواعد.** إلزامي. يُختار من أنواع الإعلانات.
+**القواعد.** إلزامي. يُختار من قائمة أنواع الإعلانات.
 
 ## OrganizationUnitType {#News.OrganizationUnitTypeId}
 <!-- alias: loc:OrganizationUnitType, dom:Announcement_OrganizationUnitTypeId -->
@@ -33,7 +33,7 @@ permissions: [Pages.PersonnelAdministration.News.Create, Pages.PersonnelAdminist
 
 **لماذا يهم.** يحدد الوحدات التي يمكن اختيارها في وحدة الشركة.
 
-**القواعد.** إلزامي.
+**القواعد.** إلزامي. يُختار من قائمة أنواع وحدات الشركة.
 
 ## AnnouncementTitle {#News.Title}
 <!-- alias: loc:AnnouncementTitle, dom:Announcement_Title -->
@@ -64,7 +64,7 @@ permissions: [Pages.PersonnelAdministration.News.Create, Pages.PersonnelAdminist
 
 **لماذا يهم.** يصل إلى جميع موظفي الوحدة والوحدات التابعة لها. اختر الشركة نفسها ليصل إلى الجميع.
 
-**القواعد.** إلزامي. يجب أن تكون من نوع الوحدة المختار.
+**القواعد.** إلزامي. يُختار من قائمة الوحدات التنظيمية.
 
 ## IssueDate {#News.IssueDate}
 <!-- alias: loc:IssueDate, dom:Announcement_IssueDate -->
@@ -75,7 +75,7 @@ permissions: [Pages.PersonnelAdministration.News.Create, Pages.PersonnelAdminist
 
 **لماذا يهم.** لا يجوز أن يأتي بعد تاريخ الانتهاء.
 
-**القواعد.** إلزامي. القيمة الأولية هي اليوم.
+**القواعد.** إلزامي. تاريخ.
 
 ## SendEmail {#News.SendEmail}
 <!-- alias: loc:SendEmail, dom:Announcement_SendEmail -->
@@ -93,7 +93,7 @@ permissions: [Pages.PersonnelAdministration.News.Create, Pages.PersonnelAdminist
 
 **مثال.** 27 فبراير 2027
 
-**القواعد.** إلزامي. القيمة الأولية 31 ديسمبر 9999، أي بلا نهاية.
+**القواعد.** إلزامي. تاريخ.
 
 ## SendNotification {#News.SendNotification}
 <!-- alias: loc:SendNotification, dom:Announcement_SendNotification -->
@@ -103,6 +103,13 @@ permissions: [Pages.PersonnelAdministration.News.Create, Pages.PersonnelAdminist
 **لماذا يهم.** يُرسل مرة واحدة، ويُبلَّغ مفوَّض الموظف أيضاً.
 
 **القواعد.** نعم أو لا.
+
+## EmailSetup {#News.EmailSetup}
+<!-- alias: loc:EmailSetup, dom:Announcement_EmailSetup -->
+
+**ما هو.** عنوان المرسل وخادم البريد اللذان تُرسل منهما رسائل الإعلانات، ويؤخذان من إعدادات البريد الإلكتروني للشركة. للاطلاع فقط ولا يوجد ما يُختار هنا.
+
+**لماذا يهم.** إذا ظهر أنه غير معدّ، فأكمل إعدادات البريد الإلكتروني أولاً.
 
 ## CommentEn {#News.Comments}
 <!-- alias: loc:CommentEn, dom:Announcement_Comments -->

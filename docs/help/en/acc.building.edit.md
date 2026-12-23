@@ -18,4 +18,4 @@ A building used for company housing. Company housing is set up as a tree: locati
 
 **What it is.** The location the building is in.
 
-**Rules.** Required. Chosen from Location master data.
+**Rules.** Optional. Chosen from Location master data.

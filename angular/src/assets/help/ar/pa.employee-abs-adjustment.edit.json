@@ -5,20 +5,36 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeAbsAdjustment",
   "overviewHtml": "<p>تغيير يدوي على إجازات الموظف — أيام مصروفة نقداً أو معدَّلة أو مقرَّبة.</p><p>تصرف الرواتب صرف الإجازة السنوية نقداً وتعديلات الكسور الواقعة في فترة الدفع على أنها بدل إجازة. ويحتسب رصيد الإجازة حتى التاريخ الذي تستخدمه الرواتب كل تعديل عدا ما حُدد بأنه بلا أثر على الحصة.</p><p>لا يؤدي حفظ التعديل إلى تحديث سجل حصة إجازات الموظف، فلا يتغير الرصيد في الخدمة الذاتية.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeAbsAdjustment.EmployeeId",
+    "dom:EmployeeAbsAdjustment_EmployeeId": "EmployeeAbsAdjustment.EmployeeId",
     "loc:EffectiveDate": "EmployeeAbsAdjustment.EffectiveDate",
     "dom:EmployeeAbsAdjustment_EffectiveDate": "EmployeeAbsAdjustment.EffectiveDate",
-    "loc:AbsenceTypeId": "EmployeeAbsAdjustment.AbsenceTypeId",
+    "loc:AbsenceType": "EmployeeAbsAdjustment.AbsenceTypeId",
     "dom:EmployeeAbsAdjustment_AbsenceTypeId": "EmployeeAbsAdjustment.AbsenceTypeId",
     "loc:AdjustmentType": "EmployeeAbsAdjustment.AdjustmentType",
     "dom:EmployeeAbsAdjustment_AdjustmentType": "EmployeeAbsAdjustment.AdjustmentType",
-    "loc:AdjustmentPaymentType": "EmployeeAbsAdjustment.AdjustmentPaymentType",
-    "dom:EmployeeAbsAdjustment_AdjustmentPaymentType": "EmployeeAbsAdjustment.AdjustmentPaymentType",
     "loc:QuotaAdjusted": "EmployeeAbsAdjustment.QuotaAdjusted",
     "dom:EmployeeAbsAdjustment_QuotaAdjusted": "EmployeeAbsAdjustment.QuotaAdjusted",
+    "loc:AdjustmentPaymentType": "EmployeeAbsAdjustment.AdjustmentPaymentType",
+    "dom:EmployeeAbsAdjustment_AdjustmentPaymentType": "EmployeeAbsAdjustment.AdjustmentPaymentType",
     "loc:Comments": "EmployeeAbsAdjustment.Comments",
     "dom:EmployeeAbsAdjustment_Comments": "EmployeeAbsAdjustment.Comments"
   },
   "fields": [
+    {
+      "id": "EmployeeAbsAdjustment.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeAbsAdjustments",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeAbsAdjustment_EmployeeId"
+      ],
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يعود إليه هذا السجل. عند فتح النموذج من ملف الموظف نفسه يكون الموظف محدداً مسبقاً ولا يمكن تغييره.</p><p><strong>مثال.</strong> E-1042 - أحمد السالم</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeeAbsAdjustment.EffectiveDate",
       "label": "EffectiveDate",
@@ -35,10 +51,10 @@
     },
     {
       "id": "EmployeeAbsAdjustment.AbsenceTypeId",
-      "label": "AbsenceTypeId",
+      "label": "AbsenceType",
       "section": "EmployeeAbsAdjustments",
       "aliases": [
-        "loc:AbsenceTypeId",
+        "loc:AbsenceType",
         "dom:EmployeeAbsAdjustment_AbsenceTypeId"
       ],
       "rules": "إلزامي. يُختار من قائمة أنواع الإجازات.",
@@ -62,20 +78,6 @@
       "stub": false
     },
     {
-      "id": "EmployeeAbsAdjustment.AdjustmentPaymentType",
-      "label": "AdjustmentPaymentType",
-      "section": "EmployeeAbsAdjustments",
-      "aliases": [
-        "loc:AdjustmentPaymentType",
-        "dom:EmployeeAbsAdjustment_AdjustmentPaymentType"
-      ],
-      "rules": "إلزامي. إحدى القيم: الدفع مع الرواتب، الدفع مقدماً.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> متى يُصرف النقد.</p><p><strong>مثال.</strong> مع الرواتب</p><p><strong>لماذا يهم.</strong> تلتقط مسيرات الرواتب خارج الدورة تعديلات الدفع المقدم.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "EmployeeAbsAdjustment.QuotaAdjusted",
       "label": "QuotaAdjusted",
       "section": "EmployeeAbsAdjustments",
@@ -86,6 +88,20 @@
       "rules": "اختياري. رقم.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> عدد الأيام المعدَّلة.</p><p><strong>مثال.</strong> 5</p><p><strong>لماذا يهم.</strong> في الصرف النقدي، هي الأيام التي تصرفها الرواتب.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeAbsAdjustment.AdjustmentPaymentType",
+      "label": "AdjustmentPaymentType",
+      "section": "EmployeeAbsAdjustments",
+      "aliases": [
+        "loc:AdjustmentPaymentType",
+        "dom:EmployeeAbsAdjustment_AdjustmentPaymentType"
+      ],
+      "rules": "إلزامي. إحدى القيم: الدفع مع الرواتب، الدفع مقدماً.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> متى يُصرف النقد.</p><p><strong>مثال.</strong> مع الرواتب</p><p><strong>لماذا يهم.</strong> تلتقط مسيرات الرواتب خارج الدورة تعديلات الدفع المقدم.</p>",
       "adminHtml": "",
       "stub": false
     },

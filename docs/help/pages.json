@@ -723,10 +723,7 @@
           "template": "angular/src/app/admin/personnel-administration/employee-detail/abs-quota-forfeits/create-or-edit-employee-abs-quota-forfeit-modal.component.html"
         }
       },
-      "defaultSection": "EmployeeAbsQuotaForfeits",
-      "ignoreInputs": [
-        "EmployeeAbsQuotaForfeit_DontUpdateQuotaBalance"
-      ]
+      "defaultSection": "EmployeeAbsQuotaForfeits"
     },
     {
       "helpId": "pa.employee-absence-quota.edit",
@@ -747,10 +744,7 @@
           "template": "angular/src/app/admin/personnel-administration/employee-detail/absence-quotas/create-or-edit-employee-absence-quota-modal.component.html"
         }
       },
-      "defaultSection": "EmployeeAbsenceQuotas",
-      "ignoreInputs": [
-        "EmployeeAbsenceQuota_QuotaBalance"
-      ]
+      "defaultSection": "EmployeeAbsenceQuotas"
     },
     {
       "helpId": "pa.employee-absence.edit",
@@ -771,13 +765,7 @@
           "template": "angular/src/app/admin/personnel-administration/employee-detail/absences/create-or-edit-employee-absence-modal.component.html"
         }
       },
-      "defaultSection": "EmployeeAbsences",
-      "ignoreInputs": [
-        "EmployeeAbsence_PaidStartDate",
-        "EmployeeAbsence_PaidEndDate",
-        "EmployeeAbsence_UnpaidStartDate",
-        "EmployeeAbsence_UnpaidEndDate"
-      ]
+      "defaultSection": "EmployeeAbsences"
     },
     {
       "helpId": "pa.employee-account-assignment.edit",
@@ -924,7 +912,24 @@
           "template": "angular/src/app/admin/personnel-administration/employee-detail/basic-pays/create-or-edit-employee-basic-pay-modal.component.html"
         }
       },
-      "defaultSection": "EmployeeBasicPays"
+      "defaultSection": "EmployeeBasicPays",
+      "extraFields": [
+        {
+          "id": "EmployeeBasicPayDetail.WageTypeId",
+          "label": "WageType",
+          "section": "EmployeeBasicPayDetails"
+        },
+        {
+          "id": "EmployeeBasicPayDetail.Amount",
+          "label": "Amount",
+          "section": "EmployeeBasicPayDetails"
+        },
+        {
+          "id": "EmployeeBasicPayDetail.CurrencyId",
+          "label": "Currency",
+          "section": "EmployeeBasicPayDetails"
+        }
+      ]
     },
     {
       "helpId": "pa.employee-benefit-exception.edit",
@@ -1239,10 +1244,7 @@
           "template": "angular/src/app/admin/personnel-administration/employee-detail/fnf-payments/create-or-edit-employee-fnf-payment-modal.component.html"
         }
       },
-      "defaultSection": "EmployeeFnFPayments",
-      "ignoreInputs": [
-        "EmployeeFnFPayment_SettleLoanInEndOfService"
-      ]
+      "defaultSection": "EmployeeFnFPayments"
     },
     {
       "helpId": "pa.employee-fund.edit",
@@ -1452,7 +1454,14 @@
           "template": "angular/src/app/admin/personnel-administration/employee-detail/org-assignments/create-or-edit-employee-org-assignment-modal.component.html"
         }
       },
-      "defaultSection": "EmployeeOrgAssignments"
+      "defaultSection": "EmployeeOrgAssignments",
+      "extraFields": [
+        {
+          "id": "EmployeeOrgAssignment.OrganizationUnitId",
+          "label": "OrganizationUnit",
+          "dom": "EmployeeOrgAssignment_OrgLevel#"
+        }
+      ]
     },
     {
       "helpId": "pa.employee-overtime.edit",
@@ -1473,10 +1482,7 @@
           "template": "angular/src/app/admin/personnel-administration/employee-detail/overtimes/create-or-edit-employee-overtime-modal.component.html"
         }
       },
-      "defaultSection": "EmployeeOvertimes",
-      "ignoreInputs": [
-        "EmployeeOvertime_ExpectedOvertimeAmount"
-      ]
+      "defaultSection": "EmployeeOvertimes"
     },
     {
       "helpId": "pa.employee-payment.edit",
@@ -2026,11 +2032,7 @@
           "template": "angular/src/app/admin/personnel-administration/employee-detail/work-experience/create-or-edit-employee-work-experience-modal.component.html"
         }
       },
-      "defaultSection": "EmployeeWorkExperiences",
-      "ignoreInputs": [
-        "EmployeeWorkExperience_EmployeeName",
-        "EmployeeWorkExperience_TotalExperience"
-      ]
+      "defaultSection": "EmployeeWorkExperiences"
     },
     {
       "helpId": "pa.employee-fund-detail.edit",
@@ -2180,10 +2182,7 @@
       },
       "defaultSection": "Announcements",
       "service": "NewsAppService",
-      "domPrefix": "Announcement",
-      "ignoreInputs": [
-        "Announcement_EmailSetup"
-      ]
+      "domPrefix": "Announcement"
     },
     {
       "helpId": "pa.employee-document-mvmt.edit",
@@ -2207,10 +2206,7 @@
       "defaultSection": "DocumentMovements",
       "propertyAliases": {
         "HandOverDate": "ActualWithdrawDate"
-      },
-      "ignoreInputs": [
-        "Mvmt_RecordReturnDate"
-      ]
+      }
     },
     {
       "helpId": "pa.employee-non-payroll-trans.edit",
@@ -2247,7 +2243,7 @@
       },
       "surfaces": {
         "edit": {
-          "template": "angular/src/app/admin/personnel-administration/employee-detail/visa-info/employee-visa-info.component.html"
+          "template": "angular/src/app/admin/personnel-administration/employee-detail/visa-info/create-or-edit-employee-visa-info-modal.component.html"
         }
       },
       "service": "EmployeeVisaInfosAppService",
@@ -3561,10 +3557,7 @@
         "RunType": "PayrollRunType",
         "PayrollArea": "PayrollAreaName",
         "SimulationOther": "SimulationOtherPeriod"
-      },
-      "ignoreInputs": [
-        "PayrollEngine_SimulationCurrent"
-      ]
+      }
     },
     {
       "helpId": "pay.payroll-run-employee-picker",
@@ -4957,10 +4950,7 @@
           "template": "angular/src/app/admin/performance-management/pa-forms/create-or-edit-pa-form-modal.component.html"
         }
       },
-      "defaultSection": "PAForms",
-      "ignoreInputs": [
-        "PAForm_PeerSubmitted"
-      ]
+      "defaultSection": "PAForms"
     },
     {
       "helpId": "perf.papeer-nominee.edit",
@@ -5358,7 +5348,14 @@
           "template": "angular/src/app/admin/recruitment/vacancies/create-or-edit-vacancy-modal.component.html"
         }
       },
-      "defaultSection": "Vacancies"
+      "defaultSection": "Vacancies",
+      "extraFields": [
+        {
+          "id": "Vacancy.JobDescription",
+          "label": "JobDescription",
+          "dom": "Vacancy_JobDescription"
+        }
+      ]
     },
     {
       "helpId": "rec.onb-app-task-comment.edit",
@@ -5550,7 +5547,14 @@
           "template": "angular/src/app/admin/system-security/notification-masters/create-or-edit-notification-master-modal.component.html"
         }
       },
-      "defaultSection": "NotificationMasters"
+      "defaultSection": "NotificationMasters",
+      "extraFields": [
+        {
+          "id": "NotificationMaster.NotificationSubTypeId",
+          "label": "NotificationSubType",
+          "dom": "NotificationMaster_NotificationSubTypeId"
+        }
+      ]
     },
     {
       "helpId": "sec.payslip-config.edit",
@@ -5845,7 +5849,14 @@
           "template": "angular/src/app/admin/workflow/workflow-group-detail/workflow-group-details/create-or-edit-workflow-group-detail-modal.component.html"
         }
       },
-      "defaultSection": "WorkflowGroupDetails"
+      "defaultSection": "WorkflowGroupDetails",
+      "extraFields": [
+        {
+          "id": "WorkflowGroupDetail.RequestSubTypeId",
+          "label": "RequestSubType",
+          "dom": "WorkflowGroupDetail_RequestSubTypeId"
+        }
+      ]
     },
     {
       "helpId": "wf.workflow-group-field-access.edit",
@@ -5950,7 +5961,23 @@
           "template": "angular/src/app/admin/workflow/workflow-roles/create-or-edit-workflow-role-modal.component.html"
         }
       },
-      "defaultSection": "WorkflowRoles"
+      "defaultSection": "WorkflowRoles",
+      "extraFields": [
+        {
+          "id": "WorkflowRole.SetupMembers",
+          "label": "WorkflowSetupWhoHoldsThisRole",
+          "formOnly": true,
+          "dom": "WorkflowRoleMember_#"
+        }
+      ],
+      "extraInputs": {
+        "WorkflowRoleGroup": [
+          "WorkflowRole_Group"
+        ],
+        "WorkflowRoleOrgId": [
+          "WorkflowRole_OrgUnit"
+        ]
+      }
     },
     {
       "helpId": "acc.accommodation-service-type.edit",
@@ -6055,7 +6082,24 @@
           "template": "angular/src/app/admin/accommodation-management/buildings/create-or-edit-building-modal.component.html"
         }
       },
-      "defaultSection": "Buildings"
+      "defaultSection": "Buildings",
+      "extraFields": [
+        {
+          "id": "BuildingContract.StartDate",
+          "label": "StartDate",
+          "section": "BuildingContracts"
+        },
+        {
+          "id": "BuildingContract.EndDate",
+          "label": "EndDate",
+          "section": "BuildingContracts"
+        },
+        {
+          "id": "BuildingContract.Comments",
+          "label": "Comments",
+          "section": "BuildingContracts"
+        }
+      ]
     },
     {
       "helpId": "acc.employee-accommodation.edit",
@@ -6076,7 +6120,29 @@
           "template": "angular/src/app/admin/accommodation-management/employee-accommodations/create-or-edit-employee-accommodation-modal.component.html"
         }
       },
-      "defaultSection": "EmployeeAccommodations"
+      "defaultSection": "EmployeeAccommodations",
+      "extraFields": [
+        {
+          "id": "AccommodationServices.AccommodationServiceTypeId",
+          "label": "AccommodationServiceType",
+          "section": "AccommodationServices"
+        },
+        {
+          "id": "AccommodationServices.StartDate",
+          "label": "StartDate",
+          "section": "AccommodationServices"
+        },
+        {
+          "id": "AccommodationServices.EndDate",
+          "label": "EndDate",
+          "section": "AccommodationServices"
+        },
+        {
+          "id": "AccommodationServices.Comments",
+          "label": "Comments",
+          "section": "AccommodationServices"
+        }
+      ]
     },
     {
       "helpId": "acc.flat.edit",
@@ -7373,7 +7439,36 @@
           "template": "angular/src/app/admin/project-management/employee-projects/create-or-edit-employee-project-modal.component.html"
         }
       },
-      "defaultSection": "EmployeeProjects"
+      "defaultSection": "EmployeeProjects",
+      "extraFields": [
+        {
+          "id": "EmployeeProjectDetail.ProjectId",
+          "label": "Project",
+          "section": "EmployeeProjectDetails"
+        },
+        {
+          "id": "EmployeeProjectDetail.StartDate",
+          "label": "StartDate",
+          "section": "EmployeeProjectDetails"
+        },
+        {
+          "id": "EmployeeProjectDetail.EndDate",
+          "label": "EndDate",
+          "section": "EmployeeProjectDetails"
+        },
+        {
+          "id": "EmployeeProjectDetail.CalendarDays",
+          "label": "CalendarDays",
+          "section": "EmployeeProjectDetails",
+          "formOnly": true
+        },
+        {
+          "id": "EmployeeProjectDetail.WorkDays",
+          "label": "WorkDays",
+          "section": "EmployeeProjectDetails",
+          "formOnly": true
+        }
+      ]
     },
     {
       "helpId": "prj.project-log.edit",
@@ -7436,7 +7531,29 @@
           "template": "angular/src/app/admin/project-management/project-registers/create-or-edit-project-register-modal.component.html"
         }
       },
-      "defaultSection": "ProjectRegisters"
+      "defaultSection": "ProjectRegisters",
+      "extraFields": [
+        {
+          "id": "ProjectRegisterDetail.ProjectId",
+          "label": "Project",
+          "section": "ProjectRegisterDetails"
+        },
+        {
+          "id": "ProjectRegisterDetail.WageTypeId",
+          "label": "WageType",
+          "section": "ProjectRegisterDetails"
+        },
+        {
+          "id": "ProjectRegisterDetail.Number",
+          "label": "Number",
+          "section": "ProjectRegisterDetails"
+        },
+        {
+          "id": "ProjectRegisterDetail.Amount",
+          "label": "Amount",
+          "section": "ProjectRegisterDetails"
+        }
+      ]
     },
     {
       "helpId": "prj.project-wage-type.edit",
@@ -7478,7 +7595,14 @@
           "template": "angular/src/app/admin/project-management/projects/create-or-edit-project-modal.component.html"
         }
       },
-      "defaultSection": "Projects"
+      "defaultSection": "Projects",
+      "extraFields": [
+        {
+          "id": "ProjectWageType.WageTypeId",
+          "label": "WageType",
+          "section": "ProjectWageTypes"
+        }
+      ]
     },
     {
       "helpId": "org.cost-center.edit",
@@ -7625,11 +7749,7 @@
           "template": "angular/src/app/admin/travel-management/travel-details/create-or-edit-travel-detail-modal.component.html"
         }
       },
-      "defaultSection": "TravelDetails",
-      "ignoreInputs": [
-        "TravelDetail_CalcEmployeeGroupId",
-        "TravelDetail_CalcEmployeeSubGroupId"
-      ]
+      "defaultSection": "TravelDetails"
     },
     {
       "helpId": "trv.travel-feedback.edit",
@@ -7651,10 +7771,10 @@
         }
       },
       "defaultSection": "TravelFeedbacks",
-      "ignoreInputs": [
-        "TravelFeedback_PartyType_Employee",
-        "TravelFeedback_PartyType_Applicant"
-      ]
+      "propertyMap": {
+        "PartyType_Employee": "PartyType",
+        "PartyType_Applicant": "PartyType"
+      }
     },
     {
       "helpId": "trv.travel-per-diem.edit",
@@ -7718,10 +7838,162 @@
         }
       },
       "defaultSection": "Travels",
-      "ignoreInputs": [
-        "Travel_PartyType_Employee",
-        "Travel_PartyType_Applicant"
-      ]
+      "extraFields": [
+        {
+          "id": "TravelDetail.DepartureId",
+          "label": "Departure",
+          "section": "TravelDetails",
+          "dom": "TravelLeg_DepartureId"
+        },
+        {
+          "id": "TravelDetail.ArrivalId",
+          "label": "Arrival",
+          "section": "TravelDetails",
+          "dom": "TravelLeg_ArrivalId"
+        },
+        {
+          "id": "TravelDetail.DepartureDate",
+          "label": "DepartureDate",
+          "section": "TravelDetails",
+          "dom": "TravelLeg_DepartureDate"
+        },
+        {
+          "id": "TravelDetail.ArrivalDate",
+          "label": "ArrivalDate",
+          "section": "TravelDetails",
+          "dom": "TravelLeg_ArrivalDate"
+        },
+        {
+          "id": "TravelDetail.DepartureTime",
+          "label": "DepartureTime",
+          "section": "TravelDetails",
+          "dom": "TravelLeg_DepartureTime"
+        },
+        {
+          "id": "TravelDetail.ArrivalTime",
+          "label": "ArrivalTime",
+          "section": "TravelDetails",
+          "dom": "TravelLeg_ArrivalTime"
+        },
+        {
+          "id": "TravelDetail.HotelId",
+          "label": "Hotel",
+          "section": "TravelDetails",
+          "dom": "TravelLeg_HotelId"
+        },
+        {
+          "id": "TravelDetail.TravelAirlineId",
+          "label": "TravelAirline",
+          "section": "TravelDetails",
+          "dom": "TravelLeg_TravelAirlineId"
+        },
+        {
+          "id": "TravelDetail.TotalNights",
+          "label": "TotalNights",
+          "section": "TravelDetails",
+          "dom": "TravelLeg_TotalNights"
+        },
+        {
+          "id": "TravelDetail.NightStay",
+          "label": "NightStay",
+          "section": "TravelDetails",
+          "dom": "TravelLeg_NightStay"
+        },
+        {
+          "id": "TravelDetail.PerDiemPayPercentage",
+          "label": "PerDiemPayPercentage",
+          "section": "TravelDetails",
+          "dom": "TravelLeg_PerDiemPayPercentage"
+        },
+        {
+          "id": "TravelDetail.IsVisaRequired",
+          "label": "VisaRequired",
+          "section": "TravelDetails",
+          "dom": "TravelLeg_IsVisaRequired"
+        },
+        {
+          "id": "TravelDetail.VisaComments",
+          "label": "VisaComments",
+          "section": "TravelDetails",
+          "dom": "TravelLeg_VisaComments"
+        },
+        {
+          "id": "TravelDetail.IsHotelRequired",
+          "label": "HotelRequired",
+          "section": "TravelDetails",
+          "dom": "TravelLeg_IsHotelRequired"
+        },
+        {
+          "id": "TravelDetail.HotelComments",
+          "label": "HotelComments",
+          "section": "TravelDetails",
+          "dom": "TravelLeg_HotelComments"
+        },
+        {
+          "id": "TravelDetail.AnyOtherExpense",
+          "label": "AnyOtherExpense",
+          "section": "TravelDetails",
+          "dom": "TravelLeg_AnyOtherExpense"
+        },
+        {
+          "id": "TravelDetail.OtherComments",
+          "label": "OtherComments",
+          "section": "TravelDetails",
+          "dom": "TravelLeg_OtherComments"
+        },
+        {
+          "id": "TravelDetail.Comments",
+          "label": "Comments",
+          "section": "TravelDetails",
+          "dom": "TravelLeg_Comments"
+        },
+        {
+          "id": "TravelDetail.TotalAmount",
+          "label": "TotalAmount",
+          "section": "TravelDetails",
+          "dom": "TravelLeg_TotalAmount"
+        },
+        {
+          "id": "TravelDetail.PerDiemRate",
+          "label": "PerDiemRate",
+          "section": "TravelDetails",
+          "dom": "TravelLeg_PerDiemRate",
+          "formOnly": true
+        },
+        {
+          "id": "TravelDetail.PerDiemAmount",
+          "label": "PerDiemAmount",
+          "section": "TravelDetails",
+          "dom": "TravelLeg_PerDiemAmount",
+          "formOnly": true
+        },
+        {
+          "id": "TravelDetail.PerDiemPayAmount",
+          "label": "PerDiemPayAmount",
+          "section": "TravelDetails",
+          "dom": "TravelLeg_PerDiemPayAmount",
+          "formOnly": true
+        },
+        {
+          "id": "TravelDetailCost.ExpenseTypeId",
+          "label": "ExpenseType",
+          "section": "TravelDetailCosts"
+        },
+        {
+          "id": "TravelDetailCost.CurrencyId",
+          "label": "Currency",
+          "section": "TravelDetailCosts"
+        },
+        {
+          "id": "TravelDetailCost.Amount",
+          "label": "Amount",
+          "section": "TravelDetailCosts"
+        }
+      ],
+      "propertyMap": {
+        "PartyType_Employee": "PartyType",
+        "PartyType_Applicant": "PartyType"
+      }
     },
     {
       "helpId": "mp.manpower-planning-detail.edit",
@@ -7868,7 +8140,19 @@
           "template": "angular/src/app/admin/survey-management/employee-surveys/create-or-edit-employee-survey-modal.component.html"
         }
       },
-      "defaultSection": "EmployeeSurveys"
+      "defaultSection": "EmployeeSurveys",
+      "extraFields": [
+        {
+          "id": "EmployeeSurveyDetail.QuestionId",
+          "label": "Question",
+          "section": "EmployeeSurveyDetails"
+        },
+        {
+          "id": "EmployeeSurveyDetail.Answer",
+          "label": "Answer",
+          "section": "EmployeeSurveyDetails"
+        }
+      ]
     },
     {
       "helpId": "sv.survey-detail.edit",
@@ -7910,7 +8194,29 @@
           "template": "angular/src/app/admin/survey-management/surveys/create-or-edit-survey-modal.component.html"
         }
       },
-      "defaultSection": "Surveys"
+      "defaultSection": "Surveys",
+      "extraFields": [
+        {
+          "id": "SurveyDetail.OrderNo",
+          "label": "OrderNo",
+          "section": "SurveyDetails"
+        },
+        {
+          "id": "SurveyDetail.Question",
+          "label": "Question",
+          "section": "SurveyDetails"
+        },
+        {
+          "id": "SurveyDetail.QuestionType",
+          "label": "QuestionType",
+          "section": "SurveyDetails"
+        },
+        {
+          "id": "SurveyDetail.Options",
+          "label": "Options",
+          "section": "SurveyDetails"
+        }
+      ]
     },
     {
       "helpId": "trn.employee-training.edit",
@@ -7994,7 +8300,24 @@
           "template": "angular/src/app/admin/training-management/training-schedules/create-or-edit-training-schedule-modal.component.html"
         }
       },
-      "defaultSection": "TrainingSchedules"
+      "defaultSection": "TrainingSchedules",
+      "extraFields": [
+        {
+          "id": "TrainingAttendance.EmployeeId",
+          "label": "Employee",
+          "section": "TrainingAttendances"
+        },
+        {
+          "id": "TrainingAttendance.DayDate",
+          "label": "DayDate",
+          "section": "TrainingAttendances"
+        },
+        {
+          "id": "TrainingAttendance.Attendance",
+          "label": "Attendance",
+          "section": "TrainingAttendances"
+        }
+      ]
     },
     {
       "helpId": "ben.company-insurance-detail.edit",
@@ -8100,10 +8423,6 @@
         }
       },
       "domPrefix": "OrgUnit",
-      "ignoreInputs": [
-        "OrgUnit_ParentId",
-        "OrgUnit_NameEn"
-      ],
       "defaultSection": "OrgUnits",
       "propertyAliases": {
         "Logo": "LogoPath"
@@ -10238,12 +10557,7 @@
           "template": "angular/src/app/admin/general-master-info/asset-types/create-or-edit-asset-type-modal.component.html"
         }
       },
-      "defaultSection": "AssetTypes",
-      "ignoreInputs": [
-        "AssetType_Code",
-        "AssetType_NameEn",
-        "AssetType_NameAr"
-      ]
+      "defaultSection": "AssetTypes"
     },
     {
       "helpId": "org.job-title-detail.edit",
@@ -10328,8 +10642,72 @@
         }
       },
       "defaultSection": "OvertimeBatches",
-      "ignoreInputs": [
-        "OvertimeBatch_OnlyOvertimeDays"
+      "extraFields": [
+        {
+          "id": "OvertimeBatchDetail.EmployeeId",
+          "label": "Employee",
+          "section": "OvertimeBatchDetails"
+        },
+        {
+          "id": "OvertimeBatchDetail.Date",
+          "label": "Date",
+          "section": "OvertimeBatchDetails"
+        },
+        {
+          "id": "OvertimeBatchDetail.ShiftStart",
+          "label": "ShiftStart",
+          "section": "OvertimeBatchDetails"
+        },
+        {
+          "id": "OvertimeBatchDetail.ShiftEnd",
+          "label": "ShiftEnd",
+          "section": "OvertimeBatchDetails"
+        },
+        {
+          "id": "OvertimeBatchDetail.SignIn",
+          "label": "SignIn",
+          "section": "OvertimeBatchDetails"
+        },
+        {
+          "id": "OvertimeBatchDetail.SignOut",
+          "label": "SignOut",
+          "section": "OvertimeBatchDetails"
+        },
+        {
+          "id": "OvertimeBatchDetail.PlannedHours",
+          "label": "PlannedHours",
+          "section": "OvertimeBatchDetails"
+        },
+        {
+          "id": "OvertimeBatchDetail.TotalHours",
+          "label": "OvertimeHours",
+          "section": "OvertimeBatchDetails"
+        },
+        {
+          "id": "OvertimeBatchDetail.LateIn",
+          "label": "LateIn",
+          "section": "OvertimeBatchDetails"
+        },
+        {
+          "id": "OvertimeBatchDetail.EarlyOut",
+          "label": "EarlyOut",
+          "section": "OvertimeBatchDetails"
+        },
+        {
+          "id": "OvertimeBatchDetail.OvertimeTypeId",
+          "label": "OvertimeType",
+          "section": "OvertimeBatchDetails"
+        },
+        {
+          "id": "OvertimeBatchDetail.ApprovedHours",
+          "label": "ApprovedHours",
+          "section": "OvertimeBatchDetails"
+        },
+        {
+          "id": "OvertimeBatchDetail.Comments",
+          "label": "Comments",
+          "section": "OvertimeBatchDetails"
+        }
       ]
     },
     {
@@ -10546,7 +10924,15 @@
           "template": "angular/src/app/admin/performance-management/appraisal-step-settings/create-or-edit-appraisal-step-setting-modal.component.html"
         }
       },
-      "defaultSection": "AppraisalWFSetup"
+      "defaultSection": "AppraisalWFSetup",
+      "extraFields": [
+        {
+          "id": "AppraisalStepSetting.RelationshipTypes",
+          "label": "RelationshipType",
+          "dom": "AppraisalStepSetting_Relationship_#",
+          "formOnly": true
+        }
+      ]
     },
     {
       "helpId": "ess.appraisal",
@@ -11090,6 +11476,326 @@
           "label": "ShowDetails"
         }
       ]
+    },
+    {
+      "helpId": "wf.employee-workflow-role.edit",
+      "title": "Employee Workflow Roles — Create / Edit",
+      "audience": [
+        "admin"
+      ],
+      "permissions": [],
+      "entity": {
+        "name": "EmployeeWorkflowRole",
+        "fullName": "HCMv3.Workflow.EmployeeWorkflowRole",
+        "file": "aspnet-core/src/HCMv3.Core/Workflow/EmployeeWorkflowRole.cs"
+      },
+      "surfaces": {
+        "edit": {
+          "template": "angular/src/app/admin/personnel-administration/employee-detail/workflow-roles/create-or-edit-employee-workflow-role-modal.component.html"
+        }
+      },
+      "defaultSection": "EmployeeWorkflowRoles"
+    },
+    {
+      "helpId": "tm.time-event-data-source.edit",
+      "title": "Time Event Data Sources — Create / Edit",
+      "audience": [
+        "admin"
+      ],
+      "permissions": [],
+      "entity": {
+        "name": "TimeEventDataSource",
+        "fullName": "HCMv3.TimeManagement.TimeEventDataSource",
+        "file": "aspnet-core/src/HCMv3.Core/TimeManagement/TimeEventDataSource.cs"
+      },
+      "surfaces": {
+        "edit": {
+          "template": "angular/src/app/admin/time-management/time-event-data-sources/create-or-edit-time-event-data-source-modal.component.html"
+        }
+      },
+      "defaultSection": "TimeEventDataSources"
+    },
+    {
+      "helpId": "trv.travel-cancellation-request.edit",
+      "title": "Travel Cancellation Requests — Create / Edit",
+      "audience": [
+        "admin"
+      ],
+      "permissions": [],
+      "entity": {
+        "name": "TravelCancellationRequest",
+        "fullName": "HCMv3.TravelManagement.TravelCancellationRequest",
+        "file": "aspnet-core/src/HCMv3.Core/TravelManagement/TravelCancellationRequest.cs"
+      },
+      "surfaces": {
+        "edit": {
+          "template": "angular/src/app/admin/travel-management/travel-cancellation-requests/create-or-edit-travel-cancellation-request-modal.component.html"
+        }
+      },
+      "defaultSection": "TravelCancellationRequests",
+      "propertyMap": {
+        "Employee": "EmployeeId"
+      }
+    },
+    {
+      "helpId": "wf.workflow-transaction-type.edit",
+      "title": "Workflow Transaction Types — Create / Edit",
+      "audience": [
+        "admin"
+      ],
+      "permissions": [],
+      "entity": {
+        "name": "WorkflowTransactionType",
+        "fullName": "HCMv3.Workflow.WorkflowTransactionType",
+        "file": "aspnet-core/src/HCMv3.Core/Workflow/WorkflowTransactionType.cs"
+      },
+      "surfaces": {
+        "edit": {
+          "template": "angular/src/app/admin/workflow/workflow-transaction-types/create-or-edit-workflow-transaction-type-modal.component.html"
+        }
+      },
+      "defaultSection": "WorkflowTransactionTypes",
+      "extraFields": [
+        {
+          "id": "WorkflowTransactionTypeRule.RequestSubTypeId",
+          "label": "SubType"
+        },
+        {
+          "id": "WorkflowTransactionTypeRule.RequestAction",
+          "label": "Action"
+        },
+        {
+          "id": "WorkflowTransactionTypeRule.RequestMasterId",
+          "label": "ApprovalChain"
+        }
+      ]
+    },
+    {
+      "helpId": "gmi.loan-type.copy",
+      "title": "Copy Loan Type",
+      "audience": [
+        "admin"
+      ],
+      "permissions": [],
+      "surfaces": {
+        "edit": {
+          "template": "angular/src/app/admin/general-master-info/loan-types/copy-loan-type-modal.component.html"
+        }
+      },
+      "defaultSection": "LoanTypes",
+      "topics": [
+        {
+          "id": "gmi.loan-type.copy.name-en",
+          "label": "NameEn",
+          "dom": "CopyLoanType_NameEn",
+          "column": "LoanType.NameEn"
+        },
+        {
+          "id": "gmi.loan-type.copy.name-ar",
+          "label": "NameAr",
+          "dom": "CopyLoanType_NameAr",
+          "column": "LoanType.NameAr"
+        },
+        {
+          "id": "gmi.loan-type.copy.wage-type",
+          "label": "WageTypeForCopy",
+          "dom": [
+            "CopyLoanType_WageType_Link",
+            "CopyLoanType_WageType_CopyAndCreate"
+          ]
+        },
+        {
+          "id": "gmi.loan-type.copy.wage-type-name",
+          "label": "NewWageTypeName",
+          "dom": "CopyLoanType_WageTypeName",
+          "column": "WageType.NameEn"
+        }
+      ]
+    },
+    {
+      "helpId": "pay.employee-sub-group.copy",
+      "title": "Copy Grade",
+      "audience": [
+        "admin"
+      ],
+      "permissions": [],
+      "surfaces": {
+        "edit": {
+          "template": "angular/src/app/admin/payroll-management/employee-sub-groups/copy-employee-sub-group-modal.component.html"
+        }
+      },
+      "defaultSection": "EmployeeSubGroups",
+      "topics": [
+        {
+          "id": "pay.employee-sub-group.copy.group",
+          "label": "EmployeeGroup",
+          "dom": "CopyGrade_EmployeeGroupId"
+        },
+        {
+          "id": "pay.employee-sub-group.copy.source",
+          "label": "CopyFromGrade",
+          "dom": "CopyGrade_SourceEmployeeSubGroupId"
+        },
+        {
+          "id": "pay.employee-sub-group.copy.name-en",
+          "label": "NameEn",
+          "dom": "CopyGrade_NameEn",
+          "column": "EmployeeSubGroup.NameEn"
+        },
+        {
+          "id": "pay.employee-sub-group.copy.name-ar",
+          "label": "NameAr",
+          "dom": "CopyGrade_NameAr",
+          "column": "EmployeeSubGroup.NameAr"
+        },
+        {
+          "id": "pay.employee-sub-group.copy.tabs",
+          "label": "CopyTheseTabs",
+          "dom": [
+            "CopyGrade_copyLeave",
+            "CopyGrade_copyIndemnity",
+            "CopyGrade_copyAirTicket",
+            "CopyGrade_copyPayment",
+            "CopyGrade_copyFund",
+            "CopyGrade_copyBenefit",
+            "CopyGrade_copyHealthReimburse",
+            "CopyGrade_copyAssetAllowance",
+            "CopyGrade_copyCommission",
+            "CopyGrade_copyLeaveTypes",
+            "CopyGrade_copyBonus",
+            "CopyGrade_copyWageType"
+          ]
+        }
+      ]
+    },
+    {
+      "helpId": "pay.employee-wage-account.copy",
+      "title": "Copy Employee Wage Accounts",
+      "audience": [
+        "admin"
+      ],
+      "permissions": [],
+      "surfaces": {
+        "edit": {
+          "template": "angular/src/app/admin/payroll-management/employee-wage-accounts/copy-employee-wage-accounts-modal.component.html"
+        }
+      },
+      "defaultSection": "EmployeeWageAccounts",
+      "topics": [
+        {
+          "id": "pay.employee-wage-account.copy.type",
+          "label": "CopyType",
+          "dom": "EmployeeWageAccountCopy_CopyType"
+        },
+        {
+          "id": "pay.employee-wage-account.copy.from-employee",
+          "label": "FromEmployee",
+          "dom": "EmployeeWageAccountCopy_FromEmployeeId",
+          "column": "EmployeeWageAccount.EmployeeId"
+        },
+        {
+          "id": "pay.employee-wage-account.copy.to-employee",
+          "label": "ToEmployee",
+          "dom": "EmployeeWageAccountCopy_ToEmployeeId",
+          "column": "EmployeeWageAccount.EmployeeId"
+        },
+        {
+          "id": "pay.employee-wage-account.copy.effective-date",
+          "label": "ToEffectiveDate",
+          "dom": "EmployeeWageAccountCopy_ToEffectiveDate",
+          "column": "EmployeeWageAccount.StartDate"
+        },
+        {
+          "id": "pay.employee-wage-account.copy.from-wage-type",
+          "label": "FromWageType",
+          "dom": "EmployeeWageAccountCopy_FromWageTypeId",
+          "column": "EmployeeWageAccount.WageTypeId"
+        },
+        {
+          "id": "pay.employee-wage-account.copy.to-wage-type",
+          "label": "ToWageType",
+          "dom": "EmployeeWageAccountCopy_ToWageTypeId",
+          "column": "EmployeeWageAccount.WageTypeId"
+        }
+      ]
+    },
+    {
+      "helpId": "wf.workflow-group.copy",
+      "title": "Copy Workflow Group",
+      "audience": [
+        "admin"
+      ],
+      "permissions": [],
+      "surfaces": {
+        "edit": {
+          "template": "angular/src/app/admin/workflow/workflow-groups/copy-workflow-group-modal.component.html"
+        }
+      },
+      "defaultSection": "WorkflowGroups",
+      "topics": [
+        {
+          "id": "wf.workflow-group.copy.source",
+          "label": "WorkflowGroup",
+          "dom": "CopyWorkflowGroup_Source"
+        },
+        {
+          "id": "wf.workflow-group.copy.name-en",
+          "label": "NameEn",
+          "dom": "CopyWorkflowGroup_NameEn",
+          "column": "WorkflowGroup.NameEn"
+        },
+        {
+          "id": "wf.workflow-group.copy.name-ar",
+          "label": "NameAr",
+          "dom": "CopyWorkflowGroup_NameAr",
+          "column": "WorkflowGroup.NameAr"
+        }
+      ]
+    },
+    {
+      "helpId": "wf.workflow-request.remark",
+      "title": "Workflow Request — Action",
+      "audience": [
+        "admin"
+      ],
+      "permissions": [],
+      "surfaces": {
+        "edit": {
+          "template": "angular/src/app/admin/workflow/workflow-requests/workflow-request-remark-modal.component.html"
+        }
+      },
+      "defaultSection": "WorkflowRequests",
+      "topics": [
+        {
+          "id": "wf.workflow-request.remark.delegate-to",
+          "label": "DelegateTo",
+          "dom": "WorkflowRequestAction_NewApproverEmployeeId"
+        },
+        {
+          "id": "wf.workflow-request.remark.remark",
+          "label": "Remark",
+          "dom": "WorkflowRequestAction_Remark"
+        }
+      ]
+    },
+    {
+      "helpId": "pay.absence-violation-rule.edit",
+      "title": "Absence Violation Rules — Create / Edit",
+      "audience": [
+        "admin"
+      ],
+      "permissions": [],
+      "entity": {
+        "name": "AbsenceViolationRule",
+        "fullName": "HCMv3.PayrollManagement.AbsenceViolationRule",
+        "file": "aspnet-core/src/HCMv3.Core/PayrollManagement/AbsenceViolationRule.cs"
+      },
+      "surfaces": {
+        "edit": {
+          "template": "angular/src/app/admin/payroll-management/absence-violation-rules/absence-violation-rule-detail.component.html"
+        }
+      },
+      "defaultSection": "AbsenceViolationRules"
     }
   ]
 }

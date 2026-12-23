@@ -16,7 +16,7 @@ A relationship between this employee and another employee -- for example a spous
 It calculates nothing. Performance appraisals read it: an appraisal step that adds reviewers by relationship type adds the related employees whose period covers today.
 
 ## Employee {#EmployeeRelationship.EmployeeId}
-<!-- alias: loc:Employee, dom:EmployeeRelationship_EmployeeId -->
+<!-- alias: loc:Employee, dom:EmployeeRelationship_EmployeeId, dom:EmployeeRelationship_EmployeeName -->
 
 **What it is.** The employee the relationship belongs to. Chosen from the list of employees when the record is opened from the Relationship Detail screen; fixed when it is opened from the employee's own record.
 

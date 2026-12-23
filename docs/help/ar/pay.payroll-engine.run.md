@@ -69,7 +69,7 @@ permissions: [Pages.PayrollManagement.PayrollEngine]
 
 **لماذا يهم.** يُملأ ويصبح للقراءة فقط متى كان للمنطقة سجل ضبط: نهاية الفترة للتشغيل الاعتيادي، ونهاية الفترة التالية للتشغيل خارج الدورة، ونهاية الشهر المختار للمحاكاة على فترة أخرى. ولا يمكن كتابته إلا إذا لم يكن للمنطقة سجل ضبط، وعندها يُرفض التشغيل على أي حال.
 
-**القواعد.** إلزامي. تاريخ.
+**القواعد.** إلزامي. الحد الأقصى 10 أحرف.
 
 ## OffCycleReason {#RunPayrollEngineInput.OffCycleReason}
 <!-- alias: loc:OffCycleReason, dom:PayrollEngine_OffCycleReason -->
@@ -91,7 +91,7 @@ permissions: [Pages.PayrollManagement.PayrollEngine]
 
 **لماذا يهم.** يجب أن يقع داخل الشهر الذي يلي الفترة المغلقة، ولا يعرض منتقي التاريخ إلا أيام ذلك الشهر. ويبدأ بتاريخ اليوم إذا وقع اليوم في ذلك الشهر وكان إعداد الرواتب *اعتماد الدفع خارج الدورة* على *التاريخ الحالي*، وإلا فبنهاية ذلك الشهر. ولا يظهر إذا كان إعداد الوقت *EnableTimeEngineAutorun* مفعّلاً، لأن المحرك يتجاهله حينئذٍ ويسجّل التشغيل في الشهر التالي للفترة المغلقة.
 
-**القواعد.** اختياري. تاريخ.
+**القواعد.** اختياري. الحد الأقصى 10 أحرف.
 
 ## PayrollRunSimulation {#RunPayrollEngineInput.IsSimulation}
 <!-- alias: loc:PayrollRunSimulation, dom:PayrollEngine_IsSimulation -->
@@ -107,6 +107,13 @@ permissions: [Pages.PayrollManagement.PayrollEngine]
 :::admin
 يظهر التشغيل مع ذلك في سجل التشغيلات وسجل الرواتب. وإذا كان *EnableTimeEngineAutorun* مفعّلاً فإن محرك الوقت يعمل فعلياً ضمن المحاكاة، كما في النظام السابق. وقواعد الأجور المستخدمة هي القواعد الفعلية، فيبيّن الاختبار ما سيصرفه التشغيل الفعلي.
 :::
+
+## Current {#RunPayrollEngineInput.SimulationCurrent}
+<!-- alias: loc:Current, dom:PayrollEngine_SimulationCurrent -->
+
+**ما هو.** يشغّل المحاكاة للفترة الحالية لمنطقة الرواتب. يظهر فقط عند تفعيل المحاكاة. لتجربة شهر آخر اختر الفترة الأخرى.
+
+**لماذا يهم.** تُحفظ النتائج في سجلات المحاكاة وليس في السجلات الفعلية، وتحل محل المحاكاة السابقة لهؤلاء الموظفين. وإذا كانت الرواتب معدّة لتشغيل محرك الوقت أولاً فإن نتائج الوقت تُحفظ فعلياً.
 
 ## PayrollRunOtherPeriod {#RunPayrollEngineInput.SimulationOtherPeriod}
 <!-- alias: loc:PayrollRunOtherPeriod, dom:PayrollEngine_SimulationOther -->

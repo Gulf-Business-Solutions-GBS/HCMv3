@@ -8,7 +8,11 @@
     "loc:Employee": "ProjectRegister.EmployeeId",
     "dom:ProjectRegister_EmployeeId": "ProjectRegister.EmployeeId",
     "loc:Period": "ProjectRegister.Period",
-    "dom:ProjectRegister_Period": "ProjectRegister.Period"
+    "dom:ProjectRegister_Period": "ProjectRegister.Period",
+    "loc:Project": "ProjectRegisterDetail.ProjectId",
+    "loc:WageType": "ProjectRegisterDetail.WageTypeId",
+    "loc:Number": "ProjectRegisterDetail.Number",
+    "loc:Amount": "ProjectRegisterDetail.Amount"
   },
   "fields": [
     {
@@ -36,6 +40,74 @@
       "rules": "إلزامي. تاريخ.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> فترة الرواتب.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "ProjectRegisterDetail.ProjectId",
+      "label": "Project",
+      "section": "ProjectRegisterDetails",
+      "aliases": [
+        "loc:Project"
+      ],
+      "rules": "إلزامي. يُختار من قائمة المشاريع.",
+      "column": {
+        "entity": "HCMv3.ProjectManagement.ProjectRegisterDetail",
+        "property": "ProjectId"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> المشروع.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "ProjectRegisterDetail.WageTypeId",
+      "label": "WageType",
+      "section": "ProjectRegisterDetails",
+      "aliases": [
+        "loc:WageType"
+      ],
+      "rules": "إلزامي. يُختار من قائمة أنواع الأجور.",
+      "column": {
+        "entity": "HCMv3.ProjectManagement.ProjectRegisterDetail",
+        "property": "WageTypeId"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> نوع الأجر.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "ProjectRegisterDetail.Number",
+      "label": "Number",
+      "section": "ProjectRegisterDetails",
+      "aliases": [
+        "loc:Number"
+      ],
+      "rules": "إلزامي. رقم.",
+      "column": {
+        "entity": "HCMv3.ProjectManagement.ProjectRegisterDetail",
+        "property": "Number"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الحصة من كمية بند الراتب، مثل الأيام.</p><p><strong>مثال.</strong> 12</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "ProjectRegisterDetail.Amount",
+      "label": "Amount",
+      "section": "ProjectRegisterDetails",
+      "aliases": [
+        "loc:Amount"
+      ],
+      "rules": "إلزامي. رقم.",
+      "column": {
+        "entity": "HCMv3.ProjectManagement.ProjectRegisterDetail",
+        "property": "Amount"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الحصة من مبلغ بند الراتب.</p><p><strong>مثال.</strong> 450.000</p>",
       "adminHtml": "",
       "stub": false
     }

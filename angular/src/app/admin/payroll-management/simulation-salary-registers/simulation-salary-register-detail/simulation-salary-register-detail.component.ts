@@ -14,6 +14,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { CreateOrEditSimulationSalaryRegisterModalComponent } from '../create-or-edit-simulation-salary-register-modal.component';
 import { SimulationSalaryRegisterLinesComponent } from './simulation-salary-register-lines.component';
+import { HelpPageDirective } from '@app/shared/help/help-page.directive';
 
 /**
  * One simulation salary register, laid out like the Salary Register page: the header read-only (Edit opens the
@@ -24,6 +25,7 @@ import { SimulationSalaryRegisterLinesComponent } from './simulation-salary-regi
     templateUrl: './simulation-salary-register-detail.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        HelpPageDirective,
         SubHeaderComponent,
         BusyIfDirective,
         CreateOrEditSimulationSalaryRegisterModalComponent,

@@ -7,16 +7,16 @@
   "aliasIndex": {
     "loc:AppraisalCycle": "ManageAppraisalSettings.AppraisalCycle",
     "dom:AppraisalSettings_AppraisalCycle": "ManageAppraisalSettings.AppraisalCycle",
-    "loc:MarksOn": "ManageAppraisalSettings.MarksOn",
-    "dom:AppraisalSettings_MarksOn": "ManageAppraisalSettings.MarksOn",
     "loc:EnablePAPeerReview": "ManageAppraisalSettings.EnablePAPeerReview",
     "dom:AppraisalSettings_EnablePAPeerReview": "ManageAppraisalSettings.EnablePAPeerReview",
-    "loc:EnableMarksInPAReview": "ManageAppraisalSettings.EnableMarksInPAReview",
-    "dom:AppraisalSettings_EnableMarksInPAReview": "ManageAppraisalSettings.EnableMarksInPAReview",
     "loc:SetPeerMinLimit": "ManageAppraisalSettings.SetPeerMinLimit",
     "dom:AppraisalSettings_SetPeerMinLimit": "ManageAppraisalSettings.SetPeerMinLimit",
     "loc:SetPeerMaxLimit": "ManageAppraisalSettings.SetPeerMaxLimit",
-    "dom:AppraisalSettings_SetPeerMaxLimit": "ManageAppraisalSettings.SetPeerMaxLimit"
+    "dom:AppraisalSettings_SetPeerMaxLimit": "ManageAppraisalSettings.SetPeerMaxLimit",
+    "loc:EnableMarksInPAReview": "ManageAppraisalSettings.EnableMarksInPAReview",
+    "dom:AppraisalSettings_EnableMarksInPAReview": "ManageAppraisalSettings.EnableMarksInPAReview",
+    "loc:MarksOn": "ManageAppraisalSettings.MarksOn",
+    "dom:AppraisalSettings_MarksOn": "ManageAppraisalSettings.MarksOn"
   },
   "fields": [
     {
@@ -34,20 +34,6 @@
       "stub": false
     },
     {
-      "id": "ManageAppraisalSettings.MarksOn",
-      "label": "MarksOn",
-      "section": null,
-      "aliases": [
-        "loc:MarksOn",
-        "dom:AppraisalSettings_MarksOn"
-      ],
-      "rules": "إلزامي. إحدى القيم: التقديرات، الوزن.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> ما إذا كانت درجات التقييم على أساس التقديرات أو الأوزان.</p><p><strong>لماذا يهم.</strong> لا يُقرأ حالياً — تغييره لا أثر له.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "ManageAppraisalSettings.EnablePAPeerReview",
       "label": "EnablePAPeerReview",
       "section": null,
@@ -58,20 +44,6 @@
       "rules": "نعم أو لا.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> ما إذا كان يمكن للزملاء تقييم بعضهم.</p><p><strong>لماذا يهم.</strong> لا يُقرأ حالياً — تغييره لا أثر له.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "ManageAppraisalSettings.EnableMarksInPAReview",
-      "label": "EnableMarksInPAReview",
-      "section": null,
-      "aliases": [
-        "loc:EnableMarksInPAReview",
-        "dom:AppraisalSettings_EnableMarksInPAReview"
-      ],
-      "rules": "نعم أو لا.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> ما إذا كانت الدرجات تُدخل في المراجعة.</p><p><strong>لماذا يهم.</strong> لا يُقرأ حالياً — تغييره لا أثر له.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -100,6 +72,34 @@
       "rules": "اختياري. رقم صحيح.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> أكبر عدد من الزملاء يُرشَّح.</p><p><strong>مثال.</strong> <code>5</code></p><p><strong>لماذا يهم.</strong> لا يُقرأ حالياً — تغييره لا أثر له.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "ManageAppraisalSettings.EnableMarksInPAReview",
+      "label": "EnableMarksInPAReview",
+      "section": null,
+      "aliases": [
+        "loc:EnableMarksInPAReview",
+        "dom:AppraisalSettings_EnableMarksInPAReview"
+      ],
+      "rules": "نعم أو لا.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> ما إذا كانت الدرجات تُدخل في المراجعة.</p><p><strong>لماذا يهم.</strong> لا يُقرأ حالياً — تغييره لا أثر له.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "ManageAppraisalSettings.MarksOn",
+      "label": "MarksOn",
+      "section": null,
+      "aliases": [
+        "loc:MarksOn",
+        "dom:AppraisalSettings_MarksOn"
+      ],
+      "rules": "إلزامي. إحدى القيم: التقديرات، الوزن.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> ما إذا كانت درجات التقييم على أساس التقديرات أو الأوزان.</p><p><strong>لماذا يهم.</strong> لا يُقرأ حالياً — تغييره لا أثر له.</p>",
       "adminHtml": "",
       "stub": false
     }

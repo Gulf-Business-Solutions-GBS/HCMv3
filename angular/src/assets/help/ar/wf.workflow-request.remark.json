@@ -1,0 +1,41 @@
+{
+  "helpId": "wf.workflow-request.remark",
+  "lang": "ar",
+  "title": "Workflow Request — Action",
+  "entity": null,
+  "overviewHtml": "<p>يؤكد إجراءً على الطلب، مثل الاعتماد أو الرفض أو الإعادة أو إعادة الإسناد.</p>",
+  "aliasIndex": {
+    "dom:WorkflowRequestAction_NewApproverEmployeeId": "wf.workflow-request.remark.delegate-to",
+    "dom:WorkflowRequestAction_Remark": "wf.workflow-request.remark.remark"
+  },
+  "fields": [
+    {
+      "id": "wf.workflow-request.remark.delegate-to",
+      "label": "DelegateTo",
+      "section": "WorkflowRequests",
+      "aliases": [
+        "dom:WorkflowRequestAction_NewApproverEmployeeId"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يتولى اعتمادك المعلق على هذا الطلب. يظهر ويكون إلزامياً فقط عند إعادة الإسناد.</p><p><strong>لماذا يهم.</strong> لا يمكنك اختيار نفسك أو شخص يقوم أصلاً باعتماد هذه الخطوة.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "wf.workflow-request.remark.remark",
+      "label": "Remark",
+      "section": "WorkflowRequests",
+      "aliases": [
+        "dom:WorkflowRequestAction_Remark"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> ملاحظة توضح سبب إجرائك. تُحفظ في سجل الطلب وتُرسل مع الإشعارات.</p><p><strong>لماذا يهم.</strong> بعض خطوات الاعتماد تتطلب تعليقاً، ولا يُقبل الاعتماد فيها بدونه.</p>",
+      "adminHtml": "",
+      "stub": false
+    }
+  ]
+}

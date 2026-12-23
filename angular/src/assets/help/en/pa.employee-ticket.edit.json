@@ -5,6 +5,8 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeTicket",
   "overviewHtml": "<p>An air ticket entitlement taken or paid for the employee or a dependant.</p><p>When the employee's grade pays air tickets automatically, the time engine creates these records itself on the day each ticket's accrual period starts. Payroll's average ticket calculation reads the tickets on the latest payment date. HCMv3 payroll does not currently calculate an air ticket payment from these records.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeTicket.EmployeeId",
+    "dom:EmployeeTicket_EmployeeId": "EmployeeTicket.EmployeeId",
     "loc:TicketTypeId": "EmployeeTicket.TicketTypeId",
     "dom:EmployeeTicket_TicketTypeId": "EmployeeTicket.TicketTypeId",
     "loc:TicketDate": "EmployeeTicket.TicketDate",
@@ -17,14 +19,26 @@
     "dom:EmployeeTicket_TicketPaymentType": "EmployeeTicket.TicketPaymentType",
     "loc:Amount": "EmployeeTicket.Amount",
     "dom:EmployeeTicket_Amount": "EmployeeTicket.Amount",
-    "loc:AdvancedTicketPaid": "EmployeeTicket.AdvancedTicketPaid",
-    "dom:EmployeeTicket_AdvancedTicketPaid": "EmployeeTicket.AdvancedTicketPaid",
-    "loc:OverrideAmount": "EmployeeTicket.OverrideAmount",
-    "dom:EmployeeTicket_OverrideAmount": "EmployeeTicket.OverrideAmount",
     "loc:Comments": "EmployeeTicket.Comments",
-    "dom:EmployeeTicket_Comments": "EmployeeTicket.Comments"
+    "dom:EmployeeTicket_Comments": "EmployeeTicket.Comments",
+    "loc:OverrideAmount": "EmployeeTicket.OverrideAmount",
+    "dom:EmployeeTicket_OverrideAmount": "EmployeeTicket.OverrideAmount"
   },
   "fields": [
+    {
+      "id": "EmployeeTicket.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeTickets",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeTicket_EmployeeId"
+      ],
+      "rules": "Required. Chosen from the employee list.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee this record belongs to. Opened from an employee's own file, the employee is already filled in and cannot be changed.</p><p><strong>Example.</strong> E-1042 - Ahmad Al-Salem</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeeTicket.TicketTypeId",
       "label": "TicketTypeId",
@@ -75,7 +89,7 @@
         "loc:Compensate",
         "dom:EmployeeTicket_Compensate"
       ],
-      "rules": "Optional. Number.",
+      "rules": "Required. Number.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The number of tickets.</p><p><strong>Example.</strong> 1</p><p><strong>Why it matters.</strong> The time engine subtracts it from the entitlement, and the average ticket calculation multiplies it by the route fare.</p>",
       "adminHtml": "",
@@ -110,16 +124,16 @@
       "stub": false
     },
     {
-      "id": "EmployeeTicket.AdvancedTicketPaid",
-      "label": "AdvancedTicketPaid",
+      "id": "EmployeeTicket.Comments",
+      "label": "Comments",
       "section": "EmployeeTickets",
       "aliases": [
-        "loc:AdvancedTicketPaid",
-        "dom:EmployeeTicket_AdvancedTicketPaid"
+        "loc:Comments",
+        "dom:EmployeeTicket_Comments"
       ],
-      "rules": "Optional. Whole number.",
+      "rules": "Optional. Maximum 4000 characters.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> A marker for an advance ticket payment.</p><p><strong>Why it matters.</strong> Recorded only; payroll and reports do not read it at present.</p>",
+      "html": "<p><strong>What it is.</strong> Free-text notes about this record.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -134,20 +148,6 @@
       "rules": "Yes or no.",
       "when": null,
       "html": "<p><strong>What it is.</strong> Whether the amount overrides the route fare.</p><p><strong>Why it matters.</strong> The time engine ticks it when it takes the amount from an exception.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeTicket.Comments",
-      "label": "Comments",
-      "section": "EmployeeTickets",
-      "aliases": [
-        "loc:Comments",
-        "dom:EmployeeTicket_Comments"
-      ],
-      "rules": "Optional. Maximum 4000 characters.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> Free-text notes about this record.</p>",
       "adminHtml": "",
       "stub": false
     }

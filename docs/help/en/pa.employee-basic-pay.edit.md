@@ -28,6 +28,15 @@ A basic pay must have at least one line. Saving without any line, or removing th
 
 **Rules.** Required. One of: None, Regular.
 
+## TotalAmount {#EmployeeBasicPay.TotalAmount}
+<!-- alias: loc:TotalAmount, dom:EmployeeBasicPay_TotalAmount -->
+
+**What it is.** The sum of the pay lines on this record. Worked out as you type.
+
+**Example.** 1,250.000
+
+**Why it matters.** Payroll pays from the lines, not from this total. It is blank if you are not permitted to see the lines.
+
 ## PayInterval {#EmployeeBasicPay.PayInterval}
 <!-- alias: loc:PayInterval, dom:EmployeeBasicPay_PayInterval -->
 
@@ -42,14 +51,3 @@ A basic pay must have at least one line. Saving without any line, or removing th
 :::admin
 With End Of Service or Yearly, the basic pay calculation produces no amount for the detail lines.
 :::
-
-## EmployeeActionId {#EmployeeBasicPay.EmployeeActionId}
-<!-- alias: loc:EmployeeActionId, dom:EmployeeBasicPay_EmployeeActionId -->
-
-**What it is.** The personnel action this pay change belongs to, if any.
-
-**Example.** Promotion — 1 Jan 2026
-
-**Why it matters.** Recorded as a link only; payroll does not read it.
-
-**Rules.** Optional. Chosen from a list.

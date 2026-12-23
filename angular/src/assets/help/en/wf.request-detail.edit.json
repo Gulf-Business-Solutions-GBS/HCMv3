@@ -21,6 +21,8 @@
     "dom:RequestDetail_Person": "RequestDetail.Person",
     "loc:ApproverPerson": "RequestDetail.ApproverPerson",
     "dom:RequestDetail_ApproverPerson": "RequestDetail.ApproverPerson",
+    "loc:RequestPersonField": "RequestDetail.RequestPersonField",
+    "dom:RequestDetail_RequestPersonField": "RequestDetail.RequestPersonField",
     "loc:EscalateAfterDays": "RequestDetail.EscalateAfterDays",
     "dom:RequestDetail_EscalateAfterDays": "RequestDetail.EscalateAfterDays",
     "loc:EscalateWorkflowRole": "RequestDetail.EscalateWorkflowRoleId",
@@ -169,9 +171,23 @@
         "loc:ApproverPerson",
         "dom:RequestDetail_ApproverPerson"
       ],
-      "rules": "Required. One of: None, Person, PersonManager, ManagerLevel2, ManagerLevel3, ManagerLevel4, ManagerLevel5, ManagerLevel6, ManagerLevel7.",
+      "rules": "Required. One of: None, Person, PersonManager, ManagerLevel2, ManagerLevel3, ManagerLevel4, ManagerLevel5, ManagerLevel6, ManagerLevel7, PersonOnRequest.",
       "when": null,
       "html": "<p><strong>What it is.</strong> Who approves: role holders, or a manager above the requester.</p><p><strong>Example.</strong> Person Manager</p><p><strong>Why it matters.</strong> Person uses the workflow role. Person Manager is the requester's direct manager, and Manager Level 2 to 7 climb that many levels up the reporting line. If the line runs out before that level, or the option is None, the chain's default approver is used.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "RequestDetail.RequestPersonField",
+      "label": "RequestPersonField",
+      "section": "RequestDetails",
+      "aliases": [
+        "loc:RequestPersonField",
+        "dom:RequestDetail_RequestPersonField"
+      ],
+      "rules": "Required.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The field on the request that names the approver. Shown and required when Approver Person is \"Person on Request\". Fields are grouped by transaction, and each works only for its own transaction.</p><p><strong>Why it matters.</strong> If that field is empty on a request, or names the person who raised it, this step finds no approver and is skipped.</p>",
       "adminHtml": "",
       "stub": false
     },

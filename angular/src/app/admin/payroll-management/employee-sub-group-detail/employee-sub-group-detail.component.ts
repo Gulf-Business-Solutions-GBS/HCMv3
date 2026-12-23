@@ -29,6 +29,7 @@ import { EmployeeSubGroupHealthReimbursesComponent } from './health-reimburses/e
 import { EmployeeSubGroupPaymentsComponent } from './payments/employee-sub-group-payments.component';
 import { EmployeeSubGroupTicketsComponent } from './tickets/employee-sub-group-tickets.component';
 import { EmployeeSubGroupWageTypesComponent } from './wage-types/employee-sub-group-wage-types.component';
+import { HelpPageDirective } from '@app/shared/help/help-page.directive';
 
 interface SubGroupSection {
     /** Goes in the URL fragment, so a refresh or a shared link lands on the same list. */
@@ -64,6 +65,7 @@ const SUB_GROUP_SECTIONS: SubGroupSection[] = [
     styleUrl: './employee-sub-group-detail.component.css',
     animations: [appModuleAnimation()],
     imports: [
+        HelpPageDirective,
         SubHeaderComponent,
         RecordBreadcrumbComponent,
         LocalizePipe,

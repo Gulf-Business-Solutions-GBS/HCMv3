@@ -39,7 +39,7 @@
         "loc:Room",
         "dom:Bed_RoomId"
       ],
-      "rules": "Required. Chosen from Room master data.",
+      "rules": "Optional. Chosen from Room master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The room the bed is in.</p>",
       "adminHtml": "",

@@ -5,23 +5,25 @@
   "entity": "HCMv3.TimeManagement.EmployeeSubstituteDuty",
   "overviewHtml": "<p>دوام مختلف للموظف في تاريخ واحد محدد — كتغطية وردية ليلية. دوام بديل واحد لكل موظف في كل تاريخ.</p><p>يتقدّم الدوام البديل على فترة دوام الموظف في ذلك التاريخ، أينما بُحث عن دوام الموظف لليوم: أيام العمل في الإجازات، والتراكم، وبيانات الوقت، وعدد الأيام في الرواتب.</p>",
   "aliasIndex": {
-    "loc:SubstituteDate": "EmployeeSubstituteDuty.SubstituteDate",
-    "dom:EmployeeSubstituteDuty_SubstituteDate": "EmployeeSubstituteDuty.SubstituteDate",
+    "loc:Employee": "EmployeeSubstituteDuty.EmployeeId",
+    "dom:EmployeeSubstituteDuty_EmployeeId": "EmployeeSubstituteDuty.EmployeeId",
     "loc:Duty": "EmployeeSubstituteDuty.DutyId",
-    "dom:EmployeeSubstituteDuty_DutyId": "EmployeeSubstituteDuty.DutyId"
+    "dom:EmployeeSubstituteDuty_DutyId": "EmployeeSubstituteDuty.DutyId",
+    "loc:SubstituteDate": "EmployeeSubstituteDuty.SubstituteDate",
+    "dom:EmployeeSubstituteDuty_SubstituteDate": "EmployeeSubstituteDuty.SubstituteDate"
   },
   "fields": [
     {
-      "id": "EmployeeSubstituteDuty.SubstituteDate",
-      "label": "SubstituteDate",
+      "id": "EmployeeSubstituteDuty.EmployeeId",
+      "label": "Employee",
       "section": "EmployeeSubstituteDuties",
       "aliases": [
-        "loc:SubstituteDate",
-        "dom:EmployeeSubstituteDuty_SubstituteDate"
+        "loc:Employee",
+        "dom:EmployeeSubstituteDuty_EmployeeId"
       ],
-      "rules": "إلزامي. تاريخ.",
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
       "when": null,
-      "html": "<p><strong>ما هو.</strong> التاريخ الذي ينطبق عليه الدوام البديل.</p><p><strong>مثال.</strong> 14 أغسطس 2026</p><p><strong>لماذا يهم.</strong> لا يجوز أن يكون للموظف أكثر من دوام بديل في هذا التاريخ.</p>",
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يعود إليه هذا السجل. عند فتح النموذج من ملف الموظف نفسه يكون الموظف محدداً مسبقاً ولا يمكن تغييره.</p><p><strong>مثال.</strong> E-1042 - أحمد السالم</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -37,6 +39,20 @@
       "when": null,
       "html": "<p><strong>ما هو.</strong> الدوام المعمول به في ذلك التاريخ.</p><p><strong>مثال.</strong> الوردية الليلية 22:00–06:00</p>",
       "adminHtml": "<p>يُدار من إدارة الوقت ← الدوامات.</p>",
+      "stub": false
+    },
+    {
+      "id": "EmployeeSubstituteDuty.SubstituteDate",
+      "label": "SubstituteDate",
+      "section": "EmployeeSubstituteDuties",
+      "aliases": [
+        "loc:SubstituteDate",
+        "dom:EmployeeSubstituteDuty_SubstituteDate"
+      ],
+      "rules": "إلزامي. تاريخ.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> التاريخ الذي ينطبق عليه الدوام البديل.</p><p><strong>مثال.</strong> 14 أغسطس 2026</p><p><strong>لماذا يهم.</strong> لا يجوز أن يكون للموظف أكثر من دوام بديل في هذا التاريخ.</p>",
+      "adminHtml": "",
       "stub": false
     }
   ]

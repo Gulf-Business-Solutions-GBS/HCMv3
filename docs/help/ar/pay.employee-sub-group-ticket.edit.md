@@ -37,6 +37,17 @@ permissions: [Pages.PayrollManagement.EmployeeSubGroupTickets.Create]
 
 **القواعد.** اختياري. رقم صحيح.
 
+## AccrualPeriod {#EmployeeSubGroupTicket.AccrualPeriod}
+<!-- alias: loc:AccrualPeriod, dom:EmployeeSubGroupTicket_AccrualPeriod -->
+
+**ما هو.** الفترة التي يسري عليها استحقاق التذاكر.
+
+**مثال.** سنة العمل
+
+**لماذا يهم.** يضيف الصرف التلقائي للتذاكر التذكرة في أول يوم من كل فترة. و*نصف سنوي* يوزّع التراكم على سنتين.
+
+**القواعد.** إلزامي. إحدى القيم: بلا تراكم، السنة الميلادية، السنة المالية، سنة العمل، نصف سنوي، لكل فترة توظيف، مخصص.
+
 ## MaxAmount {#EmployeeSubGroupTicket.MaxAmount}
 <!-- alias: loc:MaxAmount, dom:EmployeeSubGroupTicket_MaxAmount -->
 
@@ -80,14 +91,3 @@ permissions: [Pages.PayrollManagement.EmployeeSubGroupTickets.Create]
 :::admin
 حد العمر 0 يعني ألا يستحق أي عائل -- لا يعني "بلا حد". حدّد أكبر عمر يستحق.
 :::
-
-## AccrualPeriod {#EmployeeSubGroupTicket.AccrualPeriod}
-<!-- alias: loc:AccrualPeriod, dom:EmployeeSubGroupTicket_AccrualPeriod -->
-
-**ما هو.** الفترة التي يسري عليها استحقاق التذاكر.
-
-**مثال.** سنة العمل
-
-**لماذا يهم.** يضيف الصرف التلقائي للتذاكر التذكرة في أول يوم من كل فترة. و*نصف سنوي* يوزّع التراكم على سنتين.
-
-**القواعد.** إلزامي. إحدى القيم: بلا تراكم، السنة الميلادية، السنة المالية، سنة العمل، نصف سنوي، لكل فترة توظيف، مخصص.

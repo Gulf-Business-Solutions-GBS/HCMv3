@@ -11,7 +11,7 @@
     "dom:EmployeeSubGroupGratuity_EndDate": "EmployeeSubGroupGratuity.EndDate",
     "loc:ChangeYear": "EmployeeSubGroupGratuity.ChangeYear",
     "dom:EmployeeSubGroupGratuity_ChangeYear": "EmployeeSubGroupGratuity.ChangeYear",
-    "loc:GratuityDays": "EmployeeSubGroupGratuity.GratuityDays",
+    "loc:IndemnityDays": "EmployeeSubGroupGratuity.GratuityDays",
     "dom:EmployeeSubGroupGratuity_GratuityDays": "EmployeeSubGroupGratuity.GratuityDays",
     "loc:BasisDays": "EmployeeSubGroupGratuity.BasisDays",
     "dom:EmployeeSubGroupGratuity_BasisDays": "EmployeeSubGroupGratuity.BasisDays",
@@ -63,10 +63,10 @@
     },
     {
       "id": "EmployeeSubGroupGratuity.GratuityDays",
-      "label": "GratuityDays",
+      "label": "IndemnityDays",
       "section": "EmployeeSubGroupGratuities",
       "aliases": [
-        "loc:GratuityDays",
+        "loc:IndemnityDays",
         "dom:EmployeeSubGroupGratuity_GratuityDays"
       ],
       "rules": "اختياري. رقم.",

@@ -16,7 +16,7 @@ A course or professional certification the employee has completed.
 It is recorded for reference; no calculation or report reads it at present. Training certifications can be linked from the employee's training records.
 
 ## Employee {#EmployeeCertification.EmployeeId}
-<!-- alias: loc:Employee, dom:EmployeeCertification_EmployeeId -->
+<!-- alias: loc:Employee, dom:EmployeeCertification_EmployeeId, dom:EmployeeCertification_EmployeeName -->
 
 **What it is.** The employee who holds the certification. Chosen from the list of employees when the record is opened from the Certification screen; fixed when it is opened from the employee's own record.
 
@@ -69,7 +69,7 @@ It is recorded for reference; no calculation or report reads it at present. Trai
 
 **Example.** CPP
 
-**Rules.** Required. Maximum 256 characters. An employee cannot have the same certificate twice.
+**Rules.** Required. Maximum 256 characters.
 
 ## Grade {#EmployeeCertification.Grade}
 <!-- alias: loc:Grade, dom:EmployeeCertification_Grade -->

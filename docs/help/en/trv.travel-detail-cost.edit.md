@@ -29,6 +29,17 @@ One cost of a trip leg, such as the air fare or hotel. The trip's costs are adde
 
 **Rules.** Required. Chosen from Expense Type master data.
 
+## Currency {#TravelDetailCost.CurrencyId}
+<!-- alias: loc:Currency, dom:TravelDetailCost_CurrencyId -->
+
+**What it is.** The currency the cost was paid in. Optional.
+
+**Example.** USD
+
+**Why it matters.** Totals do not convert currencies; they simply add the amounts. Enter amounts in your own currency if you rely on the total.
+
+**Rules.** Optional. Chosen from Currency master data.
+
 ## Amount {#TravelDetailCost.Amount}
 <!-- alias: loc:Amount, dom:TravelDetailCost_Amount -->
 

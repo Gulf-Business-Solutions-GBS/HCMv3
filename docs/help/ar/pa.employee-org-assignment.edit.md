@@ -17,6 +17,28 @@ permissions: [Pages.PersonnelAdministration.EmployeeOrgAssignments.Create]
 
 يقرأ سير اعتماد الطلبات ومحرك الوقت والتقارير وقواعد العمل التعيينَ الساري في التاريخ الذي تحتاجه.
 
+## PayrollArea {#EmployeeOrgAssignment.PayrollAreaId}
+<!-- alias: loc:PayrollArea, dom:EmployeeOrgAssignment_PayrollAreaId -->
+
+**ما هو.** منطقة الرواتب التي يُصرف فيها راتب الموظف خلال تواريخ هذا التعيين.
+
+**مثال.** الكويت - شهري
+
+**لماذا يهم.** تحدد أي تشغيل للرواتب يشمل الموظف، وأي تقويم رواتب وإقفال ينطبقان عليه. وإذا تُركت فارغة تبقى منطقة التعيين السابق، وإلا فالمنطقة المحددة للوحدة التنظيمية.
+
+**القواعد.** إلزامي. يُختار من قائمة مناطق الرواتب.
+
+## Position {#EmployeeOrgAssignment.PositionId}
+<!-- alias: loc:Position, dom:EmployeeOrgAssignment_PositionId -->
+
+**ما هو.** المنصب الذي يشغله الموظف. يظهر ويكون إلزامياً فقط عند تفعيل المناصب في إعدادات الهيكل التنظيمي. تحتوي القائمة على المناصب المفعّلة الشاغرة.
+
+**مثال.** محاسب أول
+
+**لماذا يهم.** اختيار المنصب يعبّئ المسمى الوظيفي وملف الراتب والدرجة ومنطقة الرواتب وموقع العمل ومركز التكلفة والوحدة التنظيمية. وعند الحفظ يُحتسب الموظف ضمن العدد المعتمد للمنصب.
+
+**القواعد.** إلزامي. يُختار من قائمة HCMv3.ManpowerPlanningManagement.Position.
+
 ## JobTitle {#EmployeeOrgAssignment.JobTitleId}
 <!-- alias: loc:JobTitle, dom:EmployeeOrgAssignment_JobTitleId -->
 
@@ -31,57 +53,6 @@ permissions: [Pages.PersonnelAdministration.EmployeeOrgAssignments.Create]
 :::admin
 يُدار من إدارة الهيكل التنظيمي ← المسميات الوظيفية.
 :::
-
-## CostCenter {#EmployeeOrgAssignment.CostCenterId}
-<!-- alias: loc:CostCenter, dom:EmployeeOrgAssignment_CostCenterId -->
-
-**ما هو.** مركز التكلفة الذي تُحمَّل عليه تكلفة الموظف اعتباراً من هذا التاريخ.
-
-**مثال.** CC-100 المالية
-
-**لماذا يهم.** تُوجَّه خطوات الاعتماد المسندة إلى دور مركز التكلفة إلى معتمِد هذا المركز. وإذا تُرك فارغاً في تعيين جديد يُنسخ من التعيين السابق.
-
-**القواعد.** اختياري. يُختار من قائمة مراكز التكلفة.
-
-## WorkLocation {#EmployeeOrgAssignment.WorkLocationId}
-<!-- alias: loc:WorkLocation, dom:EmployeeOrgAssignment_WorkLocationId -->
-
-**ما هو.** مكان العمل المعتاد للموظف اعتباراً من هذا التاريخ.
-
-**مثال.** المكتب الرئيسي
-
-**لماذا يهم.** تُوجَّه خطوات الاعتماد المسندة إلى دور الفرع إلى معتمِد مكان العمل هذا. وإذا تُرك فارغاً في تعيين جديد يُنسخ من التعيين السابق.
-
-**القواعد.** اختياري. يُختار من قائمة أماكن العمل.
-
-## PostingGroup {#EmployeeOrgAssignment.PostingGroupId}
-<!-- alias: loc:PostingGroup, dom:EmployeeOrgAssignment_PostingGroupId -->
-
-**ما هو.** مجموعة القيود المحاسبية المسجلة للموظف اعتباراً من هذا التاريخ.
-
-**لماذا يهم.** تُحفظ للرجوع إليها، ولا يقرؤها أي احتساب أو قيد من التعيين حالياً.
-
-**القواعد.** اختياري. يُختار من قائمة مجموعات القيود المحاسبية.
-
-## BudgetingGroup {#EmployeeOrgAssignment.BudgetingGroupId}
-<!-- alias: loc:BudgetingGroup, dom:EmployeeOrgAssignment_BudgetingGroupId -->
-
-**ما هو.** مجموعة الموازنة المسجلة للموظف اعتباراً من هذا التاريخ.
-
-**لماذا يهم.** تُحفظ للرجوع إليها، ولا يقرؤها أي احتساب من التعيين حالياً.
-
-**القواعد.** اختياري. يُختار من قائمة مجموعات الموازنة.
-
-## OrganizationUnit {#EmployeeOrgAssignment.OrganizationUnitId}
-<!-- alias: loc:OrganizationUnit, dom:EmployeeOrgAssignment_OrganizationUnitId -->
-
-**ما هو.** القسم أو الوحدة التي ينتمي إليها الموظف اعتباراً من هذا التاريخ، ويُختار من الشجرة التنظيمية.
-
-**مثال.** المالية › الحسابات الدائنة
-
-**لماذا يهم.** يحدد موقع الموظف في الهيكل التنظيمي، وتُوجَّه خطوات الاعتماد المسندة إلى دور القسم إلى معتمِد هذا القسم. وتُقرَّب مبالغ رواتب الموظف إلى عدد المنازل العشرية لعملة منطقة الرواتب المحددة لهذه الوحدة.
-
-**القواعد.** اختياري. يُختار من قائمة الوحدات التنظيمية.
 
 ## EmployeeGroup {#EmployeeOrgAssignment.EmployeeGroupId}
 <!-- alias: loc:EmployeeGroup, dom:EmployeeOrgAssignment_EmployeeGroupId -->
@@ -105,16 +76,27 @@ permissions: [Pages.PersonnelAdministration.EmployeeOrgAssignments.Create]
 
 **القواعد.** اختياري. يُختار من قائمة.
 
-## PayrollArea {#EmployeeOrgAssignment.PayrollAreaId}
-<!-- alias: loc:PayrollArea, dom:EmployeeOrgAssignment_PayrollAreaId -->
+## WorkLocation {#EmployeeOrgAssignment.WorkLocationId}
+<!-- alias: loc:WorkLocation, dom:EmployeeOrgAssignment_WorkLocationId -->
 
-**ما هو.** منطقة الرواتب التي يُصرف فيها راتب الموظف خلال تواريخ هذا التعيين.
+**ما هو.** مكان العمل المعتاد للموظف اعتباراً من هذا التاريخ.
 
-**مثال.** الكويت - شهري
+**مثال.** المكتب الرئيسي
 
-**لماذا يهم.** تحدد أي تشغيل للرواتب يشمل الموظف، وأي تقويم رواتب وإقفال ينطبقان عليه. وإذا تُركت فارغة تبقى منطقة التعيين السابق، وإلا فالمنطقة المحددة للوحدة التنظيمية.
+**لماذا يهم.** تُوجَّه خطوات الاعتماد المسندة إلى دور الفرع إلى معتمِد مكان العمل هذا. وإذا تُرك فارغاً في تعيين جديد يُنسخ من التعيين السابق.
 
-**القواعد.** اختياري. يُختار من قائمة مناطق الرواتب.
+**القواعد.** اختياري. يُختار من قائمة أماكن العمل.
+
+## CostCenter {#EmployeeOrgAssignment.CostCenterId}
+<!-- alias: loc:CostCenter, dom:EmployeeOrgAssignment_CostCenterId -->
+
+**ما هو.** مركز التكلفة الذي تُحمَّل عليه تكلفة الموظف اعتباراً من هذا التاريخ.
+
+**مثال.** CC-100 المالية
+
+**لماذا يهم.** تُوجَّه خطوات الاعتماد المسندة إلى دور مركز التكلفة إلى معتمِد هذا المركز. وإذا تُرك فارغاً في تعيين جديد يُنسخ من التعيين السابق.
+
+**القواعد.** اختياري. يُختار من قائمة مراكز التكلفة.
 
 ## WorkflowGroup {#EmployeeOrgAssignment.WorkflowGroupId}
 <!-- alias: loc:WorkflowGroup, dom:EmployeeOrgAssignment_WorkflowGroupId -->
@@ -126,3 +108,32 @@ permissions: [Pages.PersonnelAdministration.EmployeeOrgAssignments.Create]
 **لماذا يهم.** عندما يقدّم الموظف طلباً، تُختار السلسلة من مجموعة سير العمل في تعيين اليوم. وإذا تُركت فارغة تُستخدم مجموعة سير العمل المحددة كافتراضية.
 
 **القواعد.** اختياري. يُختار من قائمة مجموعات سير العمل.
+
+## BudgetingGroup {#EmployeeOrgAssignment.BudgetingGroupId}
+<!-- alias: loc:BudgetingGroup, dom:EmployeeOrgAssignment_BudgetingGroupId -->
+
+**ما هو.** مجموعة الموازنة المسجلة للموظف اعتباراً من هذا التاريخ.
+
+**لماذا يهم.** تُحفظ للرجوع إليها، ولا يقرؤها أي احتساب من التعيين حالياً.
+
+**القواعد.** اختياري. يُختار من قائمة مجموعات الموازنة.
+
+## PostingGroup {#EmployeeOrgAssignment.PostingGroupId}
+<!-- alias: loc:PostingGroup, dom:EmployeeOrgAssignment_PostingGroupId -->
+
+**ما هو.** مجموعة القيود المحاسبية المسجلة للموظف اعتباراً من هذا التاريخ.
+
+**لماذا يهم.** تُحفظ للرجوع إليها، ولا يقرؤها أي احتساب أو قيد من التعيين حالياً.
+
+**القواعد.** اختياري. يُختار من قائمة مجموعات القيود المحاسبية.
+
+## OrganizationUnit {#EmployeeOrgAssignment.OrganizationUnitId}
+<!-- alias: loc:OrganizationUnit, dom:EmployeeOrgAssignment_OrgLevel# -->
+
+**ما هو.** موقع الموظف في الهيكل التنظيمي. توجد قائمة لكل مستوى عرّفته الشركة، من الأعلى إلى الأدنى.
+
+**مثال.** المالية > الرواتب
+
+**لماذا يهم.** تُحفظ أدنى وحدة يتم اختيارها فقط، وتُستنتج منها المستويات الأعلى. وتغيير مستوى يمسح ما دونه. وتحدد الوحدة رئيس الإدارة الذي يعتمد الطلبات، ومنطقة الرواتب إذا تُركت فارغة. وتُقرَّب مبالغ الراتب إلى عدد المنازل العشرية لعملة منطقة الرواتب المحددة للوحدة.
+
+**القواعد.** اختياري. يُختار من قائمة الوحدات التنظيمية.

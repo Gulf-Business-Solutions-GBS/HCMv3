@@ -5,55 +5,46 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeVisaInfo",
   "overviewHtml": "<p>The employee's visa, residency and passport particulars, including the details carried over from a previous sponsor.</p><p>A few government forms print the visa number, residency number and current file number from here. The other details are recorded for reference.</p>",
   "aliasIndex": {
-    "loc:CurrentFileNo": "EmployeeVisaInfo.CurrentFileNo",
-    "dom:VisaInfo_CurrentFileNo": "EmployeeVisaInfo.CurrentFileNo",
-    "loc:CurrentContractNo": "EmployeeVisaInfo.CurrentContractNo",
-    "dom:VisaInfo_CurrentContractNo": "EmployeeVisaInfo.CurrentContractNo",
-    "loc:CurrentLicenseNo": "EmployeeVisaInfo.CurrentLicenseNo",
-    "dom:VisaInfo_CurrentLicenseNo": "EmployeeVisaInfo.CurrentLicenseNo",
-    "loc:OldFileNo": "EmployeeVisaInfo.OldFileNo",
-    "dom:VisaInfo_OldFileNo": "EmployeeVisaInfo.OldFileNo",
-    "loc:OldContractNo": "EmployeeVisaInfo.OldContractNo",
-    "dom:VisaInfo_OldContractNo": "EmployeeVisaInfo.OldContractNo",
-    "loc:OldLicenseNo": "EmployeeVisaInfo.OldLicenseNo",
-    "dom:VisaInfo_OldLicenseNo": "EmployeeVisaInfo.OldLicenseNo",
-    "loc:MoiFileNumber": "EmployeeVisaInfo.MOIFileNumber",
-    "dom:VisaInfo_MoiFileNumber": "EmployeeVisaInfo.MOIFileNumber",
+    "loc:Employee": "EmployeeVisaInfo.EmployeeId",
+    "dom:VisaInfo_EmployeeId": "EmployeeVisaInfo.EmployeeId",
+    "dom:VisaInfo_EmployeeName": "EmployeeVisaInfo.EmployeeId",
     "loc:VisaNum": "EmployeeVisaInfo.VisaNum",
     "dom:VisaInfo_VisaNum": "EmployeeVisaInfo.VisaNum",
     "loc:ResidencyNum": "EmployeeVisaInfo.ResidencyNum",
     "dom:VisaInfo_ResidencyNum": "EmployeeVisaInfo.ResidencyNum",
-    "loc:AuthorizedSign": "EmployeeVisaInfo.AuthorizedSign",
-    "dom:VisaInfo_AuthorizedSign": "EmployeeVisaInfo.AuthorizedSign",
-    "loc:PreviousResidencyPeriod": "EmployeeVisaInfo.PreviousResidencyPeriod",
-    "dom:VisaInfo_PreviousResidencyPeriod": "EmployeeVisaInfo.PreviousResidencyPeriod",
-    "loc:CurrentResidencyPeriod": "EmployeeVisaInfo.CurrentResidencyPeriod",
-    "dom:VisaInfo_CurrentResidencyPeriod": "EmployeeVisaInfo.CurrentResidencyPeriod",
-    "loc:OldContractSalary": "EmployeeVisaInfo.OldContractSalary",
-    "dom:VisaInfo_OldContractSalary": "EmployeeVisaInfo.OldContractSalary",
-    "loc:CurrentContractSalary": "EmployeeVisaInfo.CurrentContractSalary",
-    "dom:VisaInfo_CurrentContractSalary": "EmployeeVisaInfo.CurrentContractSalary",
-    "loc:NewProfession": "EmployeeVisaInfo.NewProfesion",
-    "dom:VisaInfo_NewProfesion": "EmployeeVisaInfo.NewProfesion",
-    "loc:NewProfessionAr": "EmployeeVisaInfo.NewProfessionAr",
-    "dom:VisaInfo_NewProfessionAr": "EmployeeVisaInfo.NewProfessionAr",
-    "loc:OldProfession": "EmployeeVisaInfo.OldProfession",
-    "dom:VisaInfo_OldProfession": "EmployeeVisaInfo.OldProfession",
-    "loc:OldCompany": "EmployeeVisaInfo.OldCompany",
-    "dom:VisaInfo_OldCompany": "EmployeeVisaInfo.OldCompany",
-    "loc:OldSponsor": "EmployeeVisaInfo.OldSponser",
-    "dom:VisaInfo_OldSponser": "EmployeeVisaInfo.OldSponser",
     "loc:PassportType": "EmployeeVisaInfo.PassportTypeId",
     "dom:VisaInfo_PassportTypeId": "EmployeeVisaInfo.PassportTypeId",
-    "loc:TypeOfPassport": "EmployeeVisaInfo.TypeOfPassport",
-    "dom:VisaInfo_TypeOfPassport": "EmployeeVisaInfo.TypeOfPassport",
-    "loc:IssuePlacePassport": "EmployeeVisaInfo.IssuePlacePassport",
+    "loc:IssuePlaceOfPassport": "EmployeeVisaInfo.IssuePlacePassport",
     "dom:VisaInfo_IssuePlacePassport": "EmployeeVisaInfo.IssuePlacePassport",
     "loc:PassportIssueDate": "EmployeeVisaInfo.PassportIssueDate",
     "dom:VisaInfo_PassportIssueDate": "EmployeeVisaInfo.PassportIssueDate",
     "loc:PassportExpiryDate": "EmployeeVisaInfo.PassportExpiryDate",
     "dom:VisaInfo_PassportExpiryDate": "EmployeeVisaInfo.PassportExpiryDate",
-    "loc:EntryDate": "EmployeeVisaInfo.EntryDate",
+    "loc:AuthorizedSign": "EmployeeVisaInfo.AuthorizedSign",
+    "dom:VisaInfo_AuthorizedSign": "EmployeeVisaInfo.AuthorizedSign",
+    "loc:CurrentContractSalary": "EmployeeVisaInfo.CurrentContractSalary",
+    "dom:VisaInfo_CurrentContractSalary": "EmployeeVisaInfo.CurrentContractSalary",
+    "loc:NewProfession": "EmployeeVisaInfo.NewProfesion",
+    "dom:VisaInfo_NewProfesion": "EmployeeVisaInfo.NewProfesion",
+    "loc:NewProfessionArabic": "EmployeeVisaInfo.NewProfessionAr",
+    "dom:VisaInfo_NewProfessionAr": "EmployeeVisaInfo.NewProfessionAr",
+    "loc:OldCompanyName": "EmployeeVisaInfo.OldCompany",
+    "dom:VisaInfo_OldCompany": "EmployeeVisaInfo.OldCompany",
+    "loc:OldSponsorName": "EmployeeVisaInfo.OldSponser",
+    "dom:VisaInfo_OldSponser": "EmployeeVisaInfo.OldSponser",
+    "loc:OldProfession": "EmployeeVisaInfo.OldProfession",
+    "dom:VisaInfo_OldProfession": "EmployeeVisaInfo.OldProfession",
+    "loc:OldFileNumber": "EmployeeVisaInfo.OldFileNo",
+    "dom:VisaInfo_OldFileNo": "EmployeeVisaInfo.OldFileNo",
+    "loc:OldContractNumber": "EmployeeVisaInfo.OldContractNo",
+    "dom:VisaInfo_OldContractNo": "EmployeeVisaInfo.OldContractNo",
+    "loc:OldLicenseNumber": "EmployeeVisaInfo.OldLicenseNo",
+    "dom:VisaInfo_OldLicenseNo": "EmployeeVisaInfo.OldLicenseNo",
+    "loc:OldContractSalary": "EmployeeVisaInfo.OldContractSalary",
+    "dom:VisaInfo_OldContractSalary": "EmployeeVisaInfo.OldContractSalary",
+    "loc:OldResidencyPeriod": "EmployeeVisaInfo.PreviousResidencyPeriod",
+    "dom:VisaInfo_PreviousResidencyPeriod": "EmployeeVisaInfo.PreviousResidencyPeriod",
+    "loc:EntryFirstTime": "EmployeeVisaInfo.EntryDate",
     "dom:VisaInfo_EntryDate": "EmployeeVisaInfo.EntryDate",
     "loc:TerminationDate": "EmployeeVisaInfo.TerminationDate",
     "dom:VisaInfo_TerminationDate": "EmployeeVisaInfo.TerminationDate",
@@ -64,100 +55,17 @@
   },
   "fields": [
     {
-      "id": "EmployeeVisaInfo.CurrentFileNo",
-      "label": "CurrentFileNo",
+      "id": "EmployeeVisaInfo.EmployeeId",
+      "label": "Employee",
       "section": "EmployeeVisaInfos",
       "aliases": [
-        "loc:CurrentFileNo",
-        "dom:VisaInfo_CurrentFileNo"
+        "loc:Employee",
+        "dom:VisaInfo_EmployeeId",
+        "dom:VisaInfo_EmployeeName"
       ],
-      "rules": "Optional. Maximum 64 characters.",
+      "rules": "Required. Chosen from the employee list.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> The current file number with the authorities.</p><p><strong>Example.</strong> 2026/45871</p><p><strong>Why it matters.</strong> Printed on government forms.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeVisaInfo.CurrentContractNo",
-      "label": "CurrentContractNo",
-      "section": "EmployeeVisaInfos",
-      "aliases": [
-        "loc:CurrentContractNo",
-        "dom:VisaInfo_CurrentContractNo"
-      ],
-      "rules": "Optional. Maximum 64 characters.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The current work contract number.</p><p><strong>Example.</strong> C-889214</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeVisaInfo.CurrentLicenseNo",
-      "label": "CurrentLicenseNo",
-      "section": "EmployeeVisaInfos",
-      "aliases": [
-        "loc:CurrentLicenseNo",
-        "dom:VisaInfo_CurrentLicenseNo"
-      ],
-      "rules": "Optional. Maximum 64 characters.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The current work licence number.</p><p><strong>Example.</strong> L-55120</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeVisaInfo.OldFileNo",
-      "label": "OldFileNo",
-      "section": "EmployeeVisaInfos",
-      "aliases": [
-        "loc:OldFileNo",
-        "dom:VisaInfo_OldFileNo"
-      ],
-      "rules": "Optional. Maximum 64 characters.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The file number under the previous sponsor.</p><p><strong>Example.</strong> 2019/11234</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeVisaInfo.OldContractNo",
-      "label": "OldContractNo",
-      "section": "EmployeeVisaInfos",
-      "aliases": [
-        "loc:OldContractNo",
-        "dom:VisaInfo_OldContractNo"
-      ],
-      "rules": "Optional. Maximum 64 characters.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The contract number under the previous sponsor.</p><p><strong>Example.</strong> C-440182</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeVisaInfo.OldLicenseNo",
-      "label": "OldLicenseNo",
-      "section": "EmployeeVisaInfos",
-      "aliases": [
-        "loc:OldLicenseNo",
-        "dom:VisaInfo_OldLicenseNo"
-      ],
-      "rules": "Optional. Maximum 64 characters.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The work licence number under the previous sponsor.</p><p><strong>Example.</strong> L-30211</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeVisaInfo.MOIFileNumber",
-      "label": "MoiFileNumber",
-      "section": "EmployeeVisaInfos",
-      "aliases": [
-        "loc:MoiFileNumber",
-        "dom:VisaInfo_MoiFileNumber"
-      ],
-      "rules": "Optional. Maximum 64 characters.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The Ministry of Interior file number.</p><p><strong>Example.</strong> 7712045</p>",
+      "html": "<p><strong>What it is.</strong> The employee this record belongs to. Opened from an employee's own file, the employee is already filled in and cannot be changed.</p><p><strong>Example.</strong> E-1042 - Ahmad Al-Salem</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -190,146 +98,6 @@
       "stub": false
     },
     {
-      "id": "EmployeeVisaInfo.AuthorizedSign",
-      "label": "AuthorizedSign",
-      "section": "EmployeeVisaInfos",
-      "aliases": [
-        "loc:AuthorizedSign",
-        "dom:VisaInfo_AuthorizedSign"
-      ],
-      "rules": "Optional. Maximum 128 characters.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The authorised signatory, as free text.</p><p><strong>Example.</strong> HR Manager</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeVisaInfo.PreviousResidencyPeriod",
-      "label": "PreviousResidencyPeriod",
-      "section": "EmployeeVisaInfos",
-      "aliases": [
-        "loc:PreviousResidencyPeriod",
-        "dom:VisaInfo_PreviousResidencyPeriod"
-      ],
-      "rules": "Optional. Maximum 64 characters.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The residency period under the previous sponsor.</p><p><strong>Example.</strong> 3 years</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeVisaInfo.CurrentResidencyPeriod",
-      "label": "CurrentResidencyPeriod",
-      "section": "EmployeeVisaInfos",
-      "aliases": [
-        "loc:CurrentResidencyPeriod",
-        "dom:VisaInfo_CurrentResidencyPeriod"
-      ],
-      "rules": "Optional. Maximum 64 characters.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The current residency period.</p><p><strong>Example.</strong> 2 years</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeVisaInfo.OldContractSalary",
-      "label": "OldContractSalary",
-      "section": "EmployeeVisaInfos",
-      "aliases": [
-        "loc:OldContractSalary",
-        "dom:VisaInfo_OldContractSalary"
-      ],
-      "rules": "Optional. Number.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The contract salary under the previous sponsor.</p><p><strong>Example.</strong> 450.000</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeVisaInfo.CurrentContractSalary",
-      "label": "CurrentContractSalary",
-      "section": "EmployeeVisaInfos",
-      "aliases": [
-        "loc:CurrentContractSalary",
-        "dom:VisaInfo_CurrentContractSalary"
-      ],
-      "rules": "Optional. Number.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The current contract salary.</p><p><strong>Example.</strong> 600.000</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeVisaInfo.NewProfesion",
-      "label": "NewProfession",
-      "section": "EmployeeVisaInfos",
-      "aliases": [
-        "loc:NewProfession",
-        "dom:VisaInfo_NewProfesion"
-      ],
-      "rules": "Optional. Maximum 256 characters.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The new profession on the visa, in English.</p><p><strong>Example.</strong> Accountant</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeVisaInfo.NewProfessionAr",
-      "label": "NewProfessionAr",
-      "section": "EmployeeVisaInfos",
-      "aliases": [
-        "loc:NewProfessionAr",
-        "dom:VisaInfo_NewProfessionAr"
-      ],
-      "rules": "Optional. Maximum 256 characters.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The new profession on the visa, in Arabic.</p><p><strong>Example.</strong> محاسب</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeVisaInfo.OldProfession",
-      "label": "OldProfession",
-      "section": "EmployeeVisaInfos",
-      "aliases": [
-        "loc:OldProfession",
-        "dom:VisaInfo_OldProfession"
-      ],
-      "rules": "Optional. Maximum 256 characters.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The profession under the previous sponsor.</p><p><strong>Example.</strong> Clerk</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeVisaInfo.OldCompany",
-      "label": "OldCompany",
-      "section": "EmployeeVisaInfos",
-      "aliases": [
-        "loc:OldCompany",
-        "dom:VisaInfo_OldCompany"
-      ],
-      "rules": "Optional. Maximum 256 characters.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The previous employer.</p><p><strong>Example.</strong> Gulf Trading Co.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeVisaInfo.OldSponser",
-      "label": "OldSponsor",
-      "section": "EmployeeVisaInfos",
-      "aliases": [
-        "loc:OldSponsor",
-        "dom:VisaInfo_OldSponser"
-      ],
-      "rules": "Optional. Maximum 256 characters.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The previous sponsor.</p><p><strong>Example.</strong> Gulf Trading Co.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "EmployeeVisaInfo.PassportTypeId",
       "label": "PassportType",
       "section": "EmployeeVisaInfos",
@@ -344,25 +112,11 @@
       "stub": false
     },
     {
-      "id": "EmployeeVisaInfo.TypeOfPassport",
-      "label": "TypeOfPassport",
-      "section": "EmployeeVisaInfos",
-      "aliases": [
-        "loc:TypeOfPassport",
-        "dom:VisaInfo_TypeOfPassport"
-      ],
-      "rules": "Optional. Maximum 64 characters.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The kind of passport, as free text.</p><p><strong>Example.</strong> Ordinary</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "EmployeeVisaInfo.IssuePlacePassport",
-      "label": "IssuePlacePassport",
+      "label": "IssuePlaceOfPassport",
       "section": "EmployeeVisaInfos",
       "aliases": [
-        "loc:IssuePlacePassport",
+        "loc:IssuePlaceOfPassport",
         "dom:VisaInfo_IssuePlacePassport"
       ],
       "rules": "Optional. Maximum 128 characters.",
@@ -400,11 +154,179 @@
       "stub": false
     },
     {
-      "id": "EmployeeVisaInfo.EntryDate",
-      "label": "EntryDate",
+      "id": "EmployeeVisaInfo.AuthorizedSign",
+      "label": "AuthorizedSign",
       "section": "EmployeeVisaInfos",
       "aliases": [
-        "loc:EntryDate",
+        "loc:AuthorizedSign",
+        "dom:VisaInfo_AuthorizedSign"
+      ],
+      "rules": "Optional. Maximum 128 characters.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The authorised signatory, as free text.</p><p><strong>Example.</strong> HR Manager</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeVisaInfo.CurrentContractSalary",
+      "label": "CurrentContractSalary",
+      "section": "EmployeeVisaInfos",
+      "aliases": [
+        "loc:CurrentContractSalary",
+        "dom:VisaInfo_CurrentContractSalary"
+      ],
+      "rules": "Optional. Number.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The current contract salary.</p><p><strong>Example.</strong> 600.000</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeVisaInfo.NewProfesion",
+      "label": "NewProfession",
+      "section": "EmployeeVisaInfos",
+      "aliases": [
+        "loc:NewProfession",
+        "dom:VisaInfo_NewProfesion"
+      ],
+      "rules": "Optional. Maximum 256 characters.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The new profession on the visa, in English.</p><p><strong>Example.</strong> Accountant</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeVisaInfo.NewProfessionAr",
+      "label": "NewProfessionArabic",
+      "section": "EmployeeVisaInfos",
+      "aliases": [
+        "loc:NewProfessionArabic",
+        "dom:VisaInfo_NewProfessionAr"
+      ],
+      "rules": "Optional. Maximum 256 characters.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The new profession on the visa, in Arabic.</p><p><strong>Example.</strong> محاسب</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeVisaInfo.OldCompany",
+      "label": "OldCompanyName",
+      "section": "EmployeeVisaInfos",
+      "aliases": [
+        "loc:OldCompanyName",
+        "dom:VisaInfo_OldCompany"
+      ],
+      "rules": "Optional. Maximum 256 characters.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The previous employer.</p><p><strong>Example.</strong> Gulf Trading Co.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeVisaInfo.OldSponser",
+      "label": "OldSponsorName",
+      "section": "EmployeeVisaInfos",
+      "aliases": [
+        "loc:OldSponsorName",
+        "dom:VisaInfo_OldSponser"
+      ],
+      "rules": "Optional. Maximum 256 characters.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The previous sponsor.</p><p><strong>Example.</strong> Gulf Trading Co.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeVisaInfo.OldProfession",
+      "label": "OldProfession",
+      "section": "EmployeeVisaInfos",
+      "aliases": [
+        "loc:OldProfession",
+        "dom:VisaInfo_OldProfession"
+      ],
+      "rules": "Optional. Maximum 256 characters.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The profession under the previous sponsor.</p><p><strong>Example.</strong> Clerk</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeVisaInfo.OldFileNo",
+      "label": "OldFileNumber",
+      "section": "EmployeeVisaInfos",
+      "aliases": [
+        "loc:OldFileNumber",
+        "dom:VisaInfo_OldFileNo"
+      ],
+      "rules": "Optional. Maximum 64 characters.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The file number under the previous sponsor.</p><p><strong>Example.</strong> 2019/11234</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeVisaInfo.OldContractNo",
+      "label": "OldContractNumber",
+      "section": "EmployeeVisaInfos",
+      "aliases": [
+        "loc:OldContractNumber",
+        "dom:VisaInfo_OldContractNo"
+      ],
+      "rules": "Optional. Maximum 64 characters.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The contract number under the previous sponsor.</p><p><strong>Example.</strong> C-440182</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeVisaInfo.OldLicenseNo",
+      "label": "OldLicenseNumber",
+      "section": "EmployeeVisaInfos",
+      "aliases": [
+        "loc:OldLicenseNumber",
+        "dom:VisaInfo_OldLicenseNo"
+      ],
+      "rules": "Optional. Maximum 64 characters.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The work licence number under the previous sponsor.</p><p><strong>Example.</strong> L-30211</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeVisaInfo.OldContractSalary",
+      "label": "OldContractSalary",
+      "section": "EmployeeVisaInfos",
+      "aliases": [
+        "loc:OldContractSalary",
+        "dom:VisaInfo_OldContractSalary"
+      ],
+      "rules": "Optional. Number.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The contract salary under the previous sponsor.</p><p><strong>Example.</strong> 450.000</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeVisaInfo.PreviousResidencyPeriod",
+      "label": "OldResidencyPeriod",
+      "section": "EmployeeVisaInfos",
+      "aliases": [
+        "loc:OldResidencyPeriod",
+        "dom:VisaInfo_PreviousResidencyPeriod"
+      ],
+      "rules": "Optional. Maximum 64 characters.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The residency period under the previous sponsor.</p><p><strong>Example.</strong> 3 years</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeVisaInfo.EntryDate",
+      "label": "EntryFirstTime",
+      "section": "EmployeeVisaInfos",
+      "aliases": [
+        "loc:EntryFirstTime",
         "dom:VisaInfo_EntryDate"
       ],
       "rules": "Optional. Date value.",
@@ -435,7 +357,7 @@
         "loc:StartDate",
         "dom:VisaInfo_StartDate"
       ],
-      "rules": "Required. Date value. Starts as today.",
+      "rules": "Required. Date value.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The first day this record applies.</p>",
       "adminHtml": "",
@@ -449,7 +371,7 @@
         "loc:EndDate",
         "dom:VisaInfo_EndDate"
       ],
-      "rules": "Required. Date value. Starts as today. Cannot be before the start date.",
+      "rules": "Required. Date value. Cannot be before the start date.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The last day this record applies.</p>",
       "adminHtml": "",

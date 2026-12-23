@@ -12,7 +12,9 @@
     "loc:NameAr": "AccessUnit.NameAr",
     "dom:AccessUnit_NameAr": "AccessUnit.NameAr",
     "loc:IPAddress": "AccessUnit.IPAddress",
-    "dom:AccessUnit_IPAddress": "AccessUnit.IPAddress"
+    "dom:AccessUnit_IPAddress": "AccessUnit.IPAddress",
+    "loc:TimeEventDataSource": "AccessUnit.TimeEventDataSourceId",
+    "dom:AccessUnit_TimeEventDataSourceId": "AccessUnit.TimeEventDataSourceId"
   },
   "fields": [
     {
@@ -37,7 +39,7 @@
         "loc:NameEn",
         "dom:AccessUnit_NameEn"
       ],
-      "rules": "Required. Must be unique in this list.",
+      "rules": "Required.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The item's name in English.</p>",
       "adminHtml": "",
@@ -51,7 +53,7 @@
         "loc:NameAr",
         "dom:AccessUnit_NameAr"
       ],
-      "rules": "Required. Must be unique in this list.",
+      "rules": "Required.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The item's name in Arabic.</p>",
       "adminHtml": "",
@@ -68,6 +70,20 @@
       "rules": "Optional.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The network address of the device, as the attendance import sees it.</p><p><strong>Example.</strong> <code>192.168.1.50</code></p><p><strong>Why it matters.</strong> It is how imported punches are matched to this unit. If the device's address changes, change it here too — otherwise the next import creates a second unit for the new address.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "AccessUnit.TimeEventDataSourceId",
+      "label": "TimeEventDataSource",
+      "section": "AccessUnits",
+      "aliases": [
+        "loc:TimeEventDataSource",
+        "dom:AccessUnit_TimeEventDataSourceId"
+      ],
+      "rules": "Optional. Chosen from Time Event Data Source master data.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The source this device's punches come from. Optional.</p><p><strong>Why it matters.</strong> Two access units may not share the same English name, IP address and source. The punch import matches devices by IP address and does not use this field.</p>",
       "adminHtml": "",
       "stub": false
     }

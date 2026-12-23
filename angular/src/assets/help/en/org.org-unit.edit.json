@@ -7,8 +7,12 @@
   "aliasIndex": {
     "loc:Code": "OrgUnitProfile.Code",
     "dom:OrgUnit_Code": "OrgUnitProfile.Code",
+    "loc:NameEn": "OrgUnitProfile.NameEn",
+    "dom:OrgUnit_NameEn": "OrgUnitProfile.NameEn",
     "loc:NameAr": "OrgUnitProfile.NameAr",
     "dom:OrgUnit_NameAr": "OrgUnitProfile.NameAr",
+    "loc:ParentOrgUnit": "OrgUnitProfile.ParentId",
+    "dom:OrgUnit_ParentId": "OrgUnitProfile.ParentId",
     "loc:OrganizationUnitType": "OrgUnitProfile.OrganizationUnitTypeId",
     "dom:OrgUnit_OrganizationUnitTypeId": "OrgUnitProfile.OrganizationUnitTypeId",
     "loc:Address": "OrgUnitProfile.Address",
@@ -36,6 +40,21 @@
       "stub": false
     },
     {
+      "id": "OrgUnitProfile.NameEn",
+      "label": "NameEn",
+      "section": "OrgUnits",
+      "aliases": [
+        "loc:NameEn",
+        "dom:OrgUnit_NameEn"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The item's name in English.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "OrgUnitProfile.NameAr",
       "label": "NameAr",
       "section": "OrgUnits",
@@ -46,6 +65,21 @@
       "rules": "Required.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The item's name in Arabic.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OrgUnitProfile.ParentId",
+      "label": "ParentOrgUnit",
+      "section": "OrgUnits",
+      "aliases": [
+        "loc:ParentOrgUnit",
+        "dom:OrgUnit_ParentId"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The unit this one sits under. Leave it empty for a unit at the top.</p><p><strong>Example.</strong> Finance</p><p><strong>Why it matters.</strong> Changing it moves the unit, with everything below it, to a new place in the organization. The structure can be at most 10 levels deep.</p>",
       "adminHtml": "",
       "stub": false
     },

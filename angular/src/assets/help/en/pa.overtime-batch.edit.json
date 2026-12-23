@@ -11,8 +11,23 @@
     "dom:OvertimeBatch_StartDate": "OvertimeBatch.StartDate",
     "loc:EndDate": "OvertimeBatch.EndDate",
     "dom:OvertimeBatch_EndDate": "OvertimeBatch.EndDate",
+    "loc:OnlyOvertimeDays": "OvertimeBatch.OnlyOvertimeDays",
+    "dom:OvertimeBatch_OnlyOvertimeDays": "OvertimeBatch.OnlyOvertimeDays",
     "loc:RequestComments": "OvertimeBatch.Comments",
-    "dom:OvertimeBatch_Comments": "OvertimeBatch.Comments"
+    "dom:OvertimeBatch_Comments": "OvertimeBatch.Comments",
+    "loc:Employee": "OvertimeBatchDetail.EmployeeId",
+    "loc:Date": "OvertimeBatchDetail.Date",
+    "loc:ShiftStart": "OvertimeBatchDetail.ShiftStart",
+    "loc:ShiftEnd": "OvertimeBatchDetail.ShiftEnd",
+    "loc:SignIn": "OvertimeBatchDetail.SignIn",
+    "loc:SignOut": "OvertimeBatchDetail.SignOut",
+    "loc:PlannedHours": "OvertimeBatchDetail.PlannedHours",
+    "loc:OvertimeHours": "OvertimeBatchDetail.TotalHours",
+    "loc:LateIn": "OvertimeBatchDetail.LateIn",
+    "loc:EarlyOut": "OvertimeBatchDetail.EarlyOut",
+    "loc:OvertimeType": "OvertimeBatchDetail.OvertimeTypeId",
+    "loc:ApprovedHours": "OvertimeBatchDetail.ApprovedHours",
+    "loc:Comments": "OvertimeBatchDetail.Comments"
   },
   "fields": [
     {
@@ -58,6 +73,21 @@
       "stub": false
     },
     {
+      "id": "OvertimeBatch.OnlyOvertimeDays",
+      "label": "OnlyOvertimeDays",
+      "section": "OvertimeBatches",
+      "aliases": [
+        "loc:OnlyOvertimeDays",
+        "dom:OvertimeBatch_OnlyOvertimeDays"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Ticked, Get Data loads only the days that have overtime. Unticked, it loads every day in the date range. The choice is not saved.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "OvertimeBatch.Comments",
       "label": "RequestComments",
       "section": "OvertimeBatches",
@@ -68,6 +98,227 @@
       "rules": "Optional. Maximum 4000 characters.",
       "when": null,
       "html": "<p><strong>What it is.</strong> A note for the approvers about the whole batch. Each line has its own comment as well.</p><p><strong>Example.</strong> Stock count weekend, overtime agreed with the warehouse manager.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.EmployeeId",
+      "label": "Employee",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:Employee"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "EmployeeId"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee the day belongs to. Active employees of the chosen department and the units below it are loaded.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.Date",
+      "label": "Date",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:Date"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "Date"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The working day. Days already in another batch are left out, and days that already have overtime are locked.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.ShiftStart",
+      "label": "ShiftStart",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:ShiftStart"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "ShiftStart"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> When the employee's shift was due to start, from the time register.</p><p><strong>Example.</strong> 08:00</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.ShiftEnd",
+      "label": "ShiftEnd",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:ShiftEnd"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "ShiftEnd"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> When the employee's shift was due to end, from the time register.</p><p><strong>Example.</strong> 16:00</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.SignIn",
+      "label": "SignIn",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:SignIn"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "SignIn"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> When the employee actually signed in. Blank if there was no punch.</p><p><strong>Example.</strong> 07:55</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.SignOut",
+      "label": "SignOut",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:SignOut"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "SignOut"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> When the employee actually signed out. Blank if there was no punch.</p><p><strong>Example.</strong> 18:30</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.PlannedHours",
+      "label": "PlannedHours",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:PlannedHours"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "PlannedHours"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The hours the employee was due to work that day.</p><p><strong>Example.</strong> 8</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.TotalHours",
+      "label": "OvertimeHours",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:OvertimeHours"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "TotalHours"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The overtime hours calculated for the day from the time register.</p><p><strong>Example.</strong> 2.5</p><p><strong>Why it matters.</strong> Payroll pays from the approved hours, not from this figure.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.LateIn",
+      "label": "LateIn",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:LateIn"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "LateIn"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> How late the employee arrived, in minutes.</p><p><strong>Example.</strong> 10</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.EarlyOut",
+      "label": "EarlyOut",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:EarlyOut"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "EarlyOut"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> How early the employee left, in minutes.</p><p><strong>Example.</strong> 0</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.OvertimeTypeId",
+      "label": "OvertimeType",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:OvertimeType"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "OvertimeTypeId"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The kind of overtime for the day. It starts from the time register.</p><p><strong>Why it matters.</strong> Kept on this line only. When the batch is approved, every line is recorded under the overtime type with code 4, whatever is chosen here, and approval fails if that type does not exist.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.ApprovedHours",
+      "label": "ApprovedHours",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:ApprovedHours"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "ApprovedHours"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The overtime hours you agree to pay for the day, in quarter hours up to 24.</p><p><strong>Example.</strong> 2.25</p><p><strong>Why it matters.</strong> This is what payroll pays. Lines with no approved hours and no comment are not saved.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "OvertimeBatchDetail.Comments",
+      "label": "Comments",
+      "section": "OvertimeBatchDetails",
+      "aliases": [
+        "loc:Comments"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PersonnelAdministration.OvertimeBatchDetail",
+        "property": "Comments"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Free-text notes about this record.</p>",
       "adminHtml": "",
       "stub": false
     }

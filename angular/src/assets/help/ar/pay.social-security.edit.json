@@ -7,12 +7,12 @@
   "aliasIndex": {
     "loc:NationalityId": "SocialSecurity.NationalityId",
     "dom:SocialSecurity_NationalityId": "SocialSecurity.NationalityId",
-    "loc:EarningsCap": "SocialSecurity.EarningsCap",
-    "dom:SocialSecurity_EarningsCap": "SocialSecurity.EarningsCap",
     "loc:StartDate": "SocialSecurity.StartDate",
     "dom:SocialSecurity_StartDate": "SocialSecurity.StartDate",
     "loc:EndDate": "SocialSecurity.EndDate",
     "dom:SocialSecurity_EndDate": "SocialSecurity.EndDate",
+    "loc:EarningsCap": "SocialSecurity.EarningsCap",
+    "dom:SocialSecurity_EarningsCap": "SocialSecurity.EarningsCap",
     "loc:ChildAllowance": "SocialSecurity.ChildAllowance",
     "dom:SocialSecurity_ChildAllowance": "SocialSecurity.ChildAllowance",
     "loc:SpecialNeedChildAllowance": "SocialSecurity.SpecialNeedChildAllowance",
@@ -30,20 +30,6 @@
       "rules": "إلزامي. يُختار من قائمة الجنسيات.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الجنسية التي يخصها هذا الإعداد.</p><p><strong>مثال.</strong> كويتي</p><p><strong>لماذا يهم.</strong> لا يشمل الموظفين من الجنسيات الأخرى.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "SocialSecurity.EarningsCap",
-      "label": "EarningsCap",
-      "section": "SocialSecurities",
-      "aliases": [
-        "loc:EarningsCap",
-        "dom:SocialSecurity_EarningsCap"
-      ],
-      "rules": "اختياري. رقم.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> أقصى ما يمكن خصمه من التأمينات الاجتماعية في الشهر.</p><p><strong>مثال.</strong> <code>450</code></p><p><strong>لماذا يهم.</strong> رغم اسمه فإنه يحدّ الخصم لا الاستحقاقات: فالخصم المحتسب فوق هذا المبلغ يُخفَّض إليه. والقيمة 0 تعني بلا حد.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -72,6 +58,20 @@
       "rules": "إلزامي. تاريخ. لا يجوز أن يسبق تاريخ البداية.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> آخر يوم يسري فيه هذا السجل.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "SocialSecurity.EarningsCap",
+      "label": "EarningsCap",
+      "section": "SocialSecurities",
+      "aliases": [
+        "loc:EarningsCap",
+        "dom:SocialSecurity_EarningsCap"
+      ],
+      "rules": "اختياري. رقم.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> أقصى ما يمكن خصمه من التأمينات الاجتماعية في الشهر.</p><p><strong>مثال.</strong> <code>450</code></p><p><strong>لماذا يهم.</strong> رغم اسمه فإنه يحدّ الخصم لا الاستحقاقات: فالخصم المحتسب فوق هذا المبلغ يُخفَّض إليه. والقيمة 0 تعني بلا حد.</p>",
       "adminHtml": "",
       "stub": false
     },

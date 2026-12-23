@@ -89,3 +89,12 @@ permissions: [Pages.PersonnelAdministration.EmployeeGratuityQuotas.Create]
 **لماذا يهم.** يُسجَّل فقط، ولا يقرؤه احتساب المكافأة حالياً.
 
 **القواعد.** اختياري. رقم.
+
+## QuotaBalance {#EmployeeGratuityQuota.QuotaBalance}
+<!-- alias: loc:QuotaBalance, dom:EmployeeGratuityQuota_QuotaBalance -->
+
+**ما هو.** أيام مكافأة نهاية الخدمة المتبقية: المستحق ناقص المستخدم والمعدّل.
+
+**مثال.** 45 مستحق و10 مستخدم = 35
+
+**لماذا يهم.** لا يُقبل صرف مكافأة عن أيام تتجاوز هذا الرصيد.

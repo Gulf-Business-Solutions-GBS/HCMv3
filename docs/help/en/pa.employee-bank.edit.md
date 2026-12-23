@@ -25,7 +25,7 @@ Bank transfer files use the record in force on the file's end date. The end date
 **Rules.** Required. Chosen from the employee list.
 
 ## BankId {#EmployeeBank.BankId}
-<!-- alias: loc:BankId, dom:EmployeeBank_BankId -->
+<!-- alias: loc:Bank, dom:EmployeeBank_BankId -->
 
 **What it is.** The employee's own bank, which receives the salary.
 
@@ -39,21 +39,8 @@ Bank transfer files use the record in force on the file's end date. The end date
 Maintained under General Master Info → Banks.
 :::
 
-## PayerBankId {#EmployeeBank.PayerBankId}
-<!-- alias: loc:PayerBankId, dom:EmployeeBank_PayerBankId -->
-
-**What it is.** The company bank that pays this employee, when employees are split across paying banks.
-
-**Example.** Gulf Bank
-
-**Rules.** Optional. Chosen from Bank master data.
-
-:::admin
-When any employee's record names a paying bank, that bank's transfer file includes only the employees who name it. Otherwise the file includes only employees with no paying bank set.
-:::
-
 ## BankCountryId {#EmployeeBank.BankCountryId}
-<!-- alias: loc:BankCountryId, dom:EmployeeBank_BankCountryId -->
+<!-- alias: loc:BankCountry, dom:EmployeeBank_BankCountryId -->
 
 **What it is.** The country of the employee's bank.
 
@@ -74,19 +61,8 @@ When any employee's record names a paying bank, that bank's transfer file includ
 
 **Rules.** Required. One of: Bank, Cash, N/A.
 
-## PaymentCurrencyId {#EmployeeBank.PaymentCurrencyId}
-<!-- alias: loc:PaymentCurrencyId, dom:EmployeeBank_PaymentCurrencyId -->
-
-**What it is.** The currency the salary is paid in.
-
-**Example.** KWD
-
-**Why it matters.** Recorded only; bank files do not read it at present.
-
-**Rules.** Optional. Chosen from Currency master data.
-
 ## AccountNum {#EmployeeBank.AccountNum}
-<!-- alias: loc:AccountNum, dom:EmployeeBank_AccountNum -->
+<!-- alias: loc:AccountNumber, dom:EmployeeBank_AccountNum -->
 
 **What it is.** The employee's bank account number.
 
@@ -96,8 +72,19 @@ When any employee's record names a paying bank, that bank's transfer file includ
 
 **Rules.** Optional. Maximum 256 characters.
 
+## PaymentCurrencyId {#EmployeeBank.PaymentCurrencyId}
+<!-- alias: loc:PaymentCurrency, dom:EmployeeBank_PaymentCurrencyId -->
+
+**What it is.** The currency the salary is paid in.
+
+**Example.** KWD
+
+**Why it matters.** Recorded only; bank files do not read it at present.
+
+**Rules.** Optional. Chosen from Currency master data.
+
 ## Iban {#EmployeeBank.IBAN}
-<!-- alias: loc:Iban, dom:EmployeeBank_Iban -->
+<!-- alias: loc:IBAN, dom:EmployeeBank_Iban -->
 
 **What it is.** The employee's international bank account number.
 
@@ -117,3 +104,16 @@ When any employee's record names a paying bank, that bank's transfer file includ
 **Why it matters.** Included in bank files that carry a branch, and on employee reports.
 
 **Rules.** Optional. Maximum 256 characters.
+
+## PayerBankId {#EmployeeBank.PayerBankId}
+<!-- alias: loc:PayerBank, dom:EmployeeBank_PayerBankId -->
+
+**What it is.** The company bank that pays this employee, when employees are split across paying banks.
+
+**Example.** Gulf Bank
+
+**Rules.** Optional. Chosen from Bank master data.
+
+:::admin
+When any employee's record names a paying bank, that bank's transfer file includes only the employees who name it. Otherwise the file includes only employees with no paying bank set.
+:::

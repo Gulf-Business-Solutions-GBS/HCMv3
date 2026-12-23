@@ -7,6 +7,7 @@
   "aliasIndex": {
     "loc:Employee": "EmployeeRelationship.EmployeeId",
     "dom:EmployeeRelationship_EmployeeId": "EmployeeRelationship.EmployeeId",
+    "dom:EmployeeRelationship_EmployeeName": "EmployeeRelationship.EmployeeId",
     "loc:RelationshipType": "EmployeeRelationship.RelationshipTypeId",
     "dom:EmployeeRelationship_RelationshipTypeId": "EmployeeRelationship.RelationshipTypeId",
     "loc:RelatedEmployee": "EmployeeRelationship.RelatedEmployeeId",
@@ -23,7 +24,8 @@
       "section": "EmployeeRelationships",
       "aliases": [
         "loc:Employee",
-        "dom:EmployeeRelationship_EmployeeId"
+        "dom:EmployeeRelationship_EmployeeId",
+        "dom:EmployeeRelationship_EmployeeName"
       ],
       "rules": "إلزامي. يُختار من قائمة الموظفين.",
       "when": null,

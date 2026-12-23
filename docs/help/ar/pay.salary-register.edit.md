@@ -16,11 +16,11 @@ permissions: [Pages.PayrollManagement.SalaryRegisters.Create]
 ولا يمكن تعديل كشف الراتب **المقفل** ولا حذفه. وإذا كان إعداد الرواتب *إقفال سجل الرواتب عند إقفال الرواتب* مفعّلاً، فإن إقفال الفترة يُقفل كشوف الرواتب العادية لذلك الشهر، وفتحها لتشغيل الرواتب يُقفل كشوفه خارج الدورة.
 
 ## EmployeeId {#SalaryRegister.EmployeeId}
-<!-- alias: loc:EmployeeId, dom:SalaryRegister_EmployeeId -->
+<!-- alias: loc:Employee, dom:SalaryRegister_Employee, dom:SalaryRegister_EmployeeId -->
 
 **ما هو.** الموظف الذي يخصه كشف الراتب.
 
-**القواعد.** إلزامي. يُختار من قائمة الموظفين.
+**القواعد.** اختياري. يُختار من قائمة الموظفين.
 
 ## ForPeriod {#SalaryRegister.ForPeriod}
 <!-- alias: loc:ForPeriod, dom:SalaryRegister_ForPeriod -->
@@ -71,7 +71,7 @@ permissions: [Pages.PayrollManagement.SalaryRegisters.Create]
 
 **لماذا يهم.** فارغ في كشوف الرواتب العادية.
 
-**القواعد.** إلزامي. يُختار من قائمة أنواع أسباب الرواتب.
+**القواعد.** اختياري. يُختار من قائمة أنواع أسباب الرواتب.
 
 ## OffCyclePaymentDate {#SalaryRegister.OffCyclePaymentDate}
 <!-- alias: loc:OffCyclePaymentDate, dom:SalaryRegister_OffCyclePaymentDate -->

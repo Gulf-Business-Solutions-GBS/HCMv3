@@ -11,6 +11,8 @@
     "dom:EmployeeAbsQuotaForfeit_AbsenceTypeId": "EmployeeAbsQuotaForfeit.AbsenceTypeId",
     "loc:QuotaForfeited": "EmployeeAbsQuotaForfeit.QuotaForfeited",
     "dom:EmployeeAbsQuotaForfeit_QuotaForfeited": "EmployeeAbsQuotaForfeit.QuotaForfeited",
+    "loc:DontUpdateQuotaBalance": "EmployeeAbsQuotaForfeit.DontUpdateQuotaBalance",
+    "dom:EmployeeAbsQuotaForfeit_DontUpdateQuotaBalance": "EmployeeAbsQuotaForfeit.DontUpdateQuotaBalance",
     "loc:Comments": "EmployeeAbsQuotaForfeit.Comments",
     "dom:EmployeeAbsQuotaForfeit_Comments": "EmployeeAbsQuotaForfeit.Comments"
   },
@@ -54,6 +56,21 @@
       "rules": "Optional. Number.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The number of days forfeited.</p><p><strong>Example.</strong> 3</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeAbsQuotaForfeit.DontUpdateQuotaBalance",
+      "label": "DontUpdateQuotaBalance",
+      "section": "EmployeeAbsQuotaForfeits",
+      "aliases": [
+        "loc:DontUpdateQuotaBalance",
+        "dom:EmployeeAbsQuotaForfeit_DontUpdateQuotaBalance"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Tick to record the forfeit without changing the employee's leave balance. Left empty, the days are taken off the balance and refused if they exceed it.</p><p><strong>Why it matters.</strong> The tick is not remembered, so the box is empty again when you reopen the record. Deleting the record gives the days back even if it was ticked, which would add days that were never taken.</p>",
       "adminHtml": "",
       "stub": false
     },

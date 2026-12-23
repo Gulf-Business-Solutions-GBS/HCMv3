@@ -73,3 +73,12 @@ Maintained under General Master Info → Overtime Types.
 **Why it matters.** Payroll pays these hours times the overtime rate. If left at zero, the time engine fills them from the measured hours.
 
 **Rules.** Optional. Number.
+
+## ExpectedOvertimeAmount {#EmployeeOvertime.ExpectedOvertimeAmount}
+<!-- alias: loc:ExpectedOvertimeAmount, dom:EmployeeOvertime_ExpectedOvertimeAmount -->
+
+**What it is.** An estimate of what the approved hours will pay: hours, times the overtime rate, times the employee's hourly pay.
+
+**Example.** 3 hours at 1.25
+
+**Why it matters.** An estimate only and not saved; payroll works out the real amount. It shows zero if the overtime type has no wage type.

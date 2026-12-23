@@ -39,7 +39,7 @@
         "loc:Room",
         "dom:Bed_RoomId"
       ],
-      "rules": "إلزامي. يُختار من قائمة الغرف.",
+      "rules": "اختياري. يُختار من قائمة الغرف.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الغرفة التي يقع فيها السرير.</p>",
       "adminHtml": "",

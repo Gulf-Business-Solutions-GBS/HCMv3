@@ -39,7 +39,7 @@
         "loc:Building",
         "dom:Floor_BuildingId"
       ],
-      "rules": "Required. Chosen from Building master data.",
+      "rules": "Optional. Chosen from Building master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The building the floor is in.</p>",
       "adminHtml": "",

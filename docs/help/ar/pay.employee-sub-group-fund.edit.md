@@ -47,7 +47,7 @@ permissions: [Pages.PayrollManagement.EmployeeSubGroupFunds.Create]
 **القواعد.** إلزامي. إحدى القيم: النسبة المئوية، PercentageWithinLimit، مبلغ ثابت.
 
 ## Percentage {#EmployeeSubGroupFund.Percentage}
-<!-- alias: loc:Percentage, dom:EmployeeSubGroupFund_Percentage -->
+<!-- alias: loc:PercentageWithSign, dom:EmployeeSubGroupFund_Percentage -->
 
 **ما هو.** النسبة المئوية المخصومة من الأجر، لنوعي النسبة المئوية.
 

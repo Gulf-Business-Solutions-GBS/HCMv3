@@ -7,18 +7,12 @@
   "aliasIndex": {
     "loc:EmployeeBasicPayId": "EmployeeBasicPayDetail.EmployeeBasicPayId",
     "dom:EmployeeBasicPayDetail_EmployeeBasicPayId": "EmployeeBasicPayDetail.EmployeeBasicPayId",
-    "loc:WageTypeId": "EmployeeBasicPayDetail.WageTypeId",
+    "loc:WageType": "EmployeeBasicPayDetail.WageTypeId",
     "dom:EmployeeBasicPayDetail_WageTypeId": "EmployeeBasicPayDetail.WageTypeId",
     "loc:Amount": "EmployeeBasicPayDetail.Amount",
     "dom:EmployeeBasicPayDetail_Amount": "EmployeeBasicPayDetail.Amount",
     "loc:CurrencyId": "EmployeeBasicPayDetail.CurrencyId",
-    "dom:EmployeeBasicPayDetail_CurrencyId": "EmployeeBasicPayDetail.CurrencyId",
-    "loc:DependantUnit": "EmployeeBasicPayDetail.DependantUnit",
-    "dom:EmployeeBasicPayDetail_DependantUnit": "EmployeeBasicPayDetail.DependantUnit",
-    "loc:DependantNumber": "EmployeeBasicPayDetail.DependantNumber",
-    "dom:EmployeeBasicPayDetail_DependantNumber": "EmployeeBasicPayDetail.DependantNumber",
-    "loc:DependantWageTypeId": "EmployeeBasicPayDetail.DependantWageTypeId",
-    "dom:EmployeeBasicPayDetail_DependantWageTypeId": "EmployeeBasicPayDetail.DependantWageTypeId"
+    "dom:EmployeeBasicPayDetail_CurrencyId": "EmployeeBasicPayDetail.CurrencyId"
   },
   "fields": [
     {
@@ -37,10 +31,10 @@
     },
     {
       "id": "EmployeeBasicPayDetail.WageTypeId",
-      "label": "WageTypeId",
+      "label": "WageType",
       "section": "EmployeeBasicPayDetails",
       "aliases": [
-        "loc:WageTypeId",
+        "loc:WageType",
         "dom:EmployeeBasicPayDetail_WageTypeId"
       ],
       "rules": "إلزامي. يُختار من قائمة أنواع الأجور.",
@@ -75,48 +69,6 @@
       "when": null,
       "html": "<p><strong>ما هو.</strong> عملة المبلغ.</p><p><strong>مثال.</strong> KWD</p><p><strong>لماذا يهم.</strong> يقرؤها ملف القيود المحاسبية لترحيل أجر الموظف بهذه العملة.</p>",
       "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeBasicPayDetail.DependantUnit",
-      "label": "DependantUnit",
-      "section": "EmployeeBasicPayDetails",
-      "aliases": [
-        "loc:DependantUnit",
-        "dom:EmployeeBasicPayDetail_DependantUnit"
-      ],
-      "rules": "إلزامي. إحدى القيم: لا شيء، النسبة المئوية.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> هل يعتمد هذا البند على نوع أجر آخر، وكيف.</p><p><strong>مثال.</strong> نسبة مئوية</p><p><strong>لماذا يهم.</strong> لا يُستخدم إلا عند اختيار نوع أجر معتمَد عليه.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeBasicPayDetail.DependantNumber",
-      "label": "DependantNumber",
-      "section": "EmployeeBasicPayDetails",
-      "aliases": [
-        "loc:DependantNumber",
-        "dom:EmployeeBasicPayDetail_DependantNumber"
-      ],
-      "rules": "اختياري. رقم.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> النسبة المئوية من مبلغ نوع الأجر المعتمَد عليه.</p><p><strong>مثال.</strong> 25</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeBasicPayDetail.DependantWageTypeId",
-      "label": "DependantWageTypeId",
-      "section": "EmployeeBasicPayDetails",
-      "aliases": [
-        "loc:DependantWageTypeId",
-        "dom:EmployeeBasicPayDetail_DependantWageTypeId"
-      ],
-      "rules": "اختياري. يُختار من قائمة أنواع الأجور.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> نوع أجر آخر يُحتسب منه هذا البند.</p><p><strong>مثال.</strong> الراتب الأساسي</p>",
-      "adminHtml": "<p>عند تحديد هذا الحقل، تحتسب الرواتب النسبة من مبلغ نوع الأجر ذاك، لكنها تحفظ الناتج في عدد بند الرواتب لا في مبلغه — وهو سلوك منقول من النظام السابق. لذلك لا يدفع البند حالياً النسبة المحتسبة.</p>",
       "stub": false
     }
   ]

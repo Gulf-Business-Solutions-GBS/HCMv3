@@ -21,7 +21,7 @@
     "dom:TravelDetail_ArrivalTime": "TravelDetail.ArrivalTime",
     "loc:Hotel": "TravelDetail.HotelId",
     "dom:TravelDetail_HotelId": "TravelDetail.HotelId",
-    "loc:TravelAirlines": "TravelDetail.TravelAirlineId",
+    "loc:TravelAirline": "TravelDetail.TravelAirlineId",
     "dom:TravelDetail_TravelAirlineId": "TravelDetail.TravelAirlineId",
     "loc:TotalNights": "TravelDetail.TotalNights",
     "dom:TravelDetail_TotalNights": "TravelDetail.TotalNights",
@@ -29,8 +29,22 @@
     "dom:TravelDetail_PerDiemPayPercentage": "TravelDetail.PerDiemPayPercentage",
     "loc:NightStay": "TravelDetail.NightStay",
     "dom:TravelDetail_NightStay": "TravelDetail.NightStay",
+    "loc:VisaRequired": "TravelDetail.IsVisaRequired",
+    "dom:TravelDetail_IsVisaRequired": "TravelDetail.IsVisaRequired",
+    "loc:HotelRequired": "TravelDetail.IsHotelRequired",
+    "dom:TravelDetail_IsHotelRequired": "TravelDetail.IsHotelRequired",
+    "loc:AnyOtherExpense": "TravelDetail.AnyOtherExpense",
+    "dom:TravelDetail_AnyOtherExpense": "TravelDetail.AnyOtherExpense",
     "loc:Comments": "TravelDetail.Comments",
-    "dom:TravelDetail_Comments": "TravelDetail.Comments"
+    "dom:TravelDetail_Comments": "TravelDetail.Comments",
+    "loc:PerDiemRate": "TravelDetail.PerDiemRate",
+    "dom:TravelDetail_PerDiemRate": "TravelDetail.PerDiemRate",
+    "loc:PerDiemAmount": "TravelDetail.PerDiemAmount",
+    "dom:TravelDetail_PerDiemAmount": "TravelDetail.PerDiemAmount",
+    "loc:PerDiemPayAmount": "TravelDetail.PerDiemPayAmount",
+    "dom:TravelDetail_PerDiemPayAmount": "TravelDetail.PerDiemPayAmount",
+    "loc:TotalAmount": "TravelDetail.TotalAmount",
+    "dom:TravelDetail_TotalAmount": "TravelDetail.TotalAmount"
   },
   "fields": [
     {
@@ -147,10 +161,10 @@
     },
     {
       "id": "TravelDetail.TravelAirlineId",
-      "label": "TravelAirlines",
+      "label": "TravelAirline",
       "section": "TravelDetails",
       "aliases": [
-        "loc:TravelAirlines",
+        "loc:TravelAirline",
         "dom:TravelDetail_TravelAirlineId"
       ],
       "rules": "اختياري. يُختار من قائمة شركات الطيران.",
@@ -202,6 +216,48 @@
       "stub": false
     },
     {
+      "id": "TravelDetail.IsVisaRequired",
+      "label": "VisaRequired",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:VisaRequired",
+        "dom:TravelDetail_IsVisaRequired"
+      ],
+      "rules": "نعم أو لا.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> يبيّن أن هذه المرحلة تتطلب تأشيرة، ويفتح خانة لملاحظات التأشيرة.</p><p><strong>لماذا يهم.</strong> للاطلاع فقط: لا ينشئ طلب تأشيرة ولا يضيف تكلفة.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.IsHotelRequired",
+      "label": "HotelRequired",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:HotelRequired",
+        "dom:TravelDetail_IsHotelRequired"
+      ],
+      "rules": "نعم أو لا.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> يبيّن أن هذه المرحلة تتطلب فندقاً، ويفتح خانة لملاحظات الفندق.</p><p><strong>لماذا يهم.</strong> للاطلاع فقط: لا يتم أي حجز ولا تُضاف تكلفة.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.AnyOtherExpense",
+      "label": "AnyOtherExpense",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:AnyOtherExpense",
+        "dom:TravelDetail_AnyOtherExpense"
+      ],
+      "rules": "نعم أو لا.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> يبيّن أنه من المتوقع وجود مصاريف أخرى في هذه المرحلة، ويفتح خانة لوصفها.</p><p><strong>لماذا يهم.</strong> للاطلاع فقط. لإدخال المصروف في الإجمالي أضفه كبند تكلفة.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "TravelDetail.Comments",
       "label": "Comments",
       "section": "TravelDetails",
@@ -212,6 +268,65 @@
       "rules": "اختياري. الحد الأقصى 500 حرف.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> ملاحظات نصية حرة عن هذا السجل.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.PerDiemRate",
+      "label": "PerDiemRate",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:PerDiemRate",
+        "dom:TravelDetail_PerDiemRate"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> البدل اليومي لهذا المسار، ويُحدد حسب الوجهة وملف راتب الموظف ودرجته في تاريخ المغادرة.</p><p><strong>مثال.</strong> 25.000</p><p><strong>لماذا يهم.</strong> الصفر يعني عدم وجود سطر مطابق في البدل اليومي للسفر، أو أن السفرة لمتقدم.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.PerDiemAmount",
+      "label": "PerDiemAmount",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:PerDiemAmount",
+        "dom:TravelDetail_PerDiemAmount"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> البدل اليومي الكامل للمرحلة: مجموع الليالي مضروباً في القيمة اليومية.</p><p><strong>مثال.</strong> 4 × 25.000 = 100.000</p><p><strong>لماذا يهم.</strong> تُضاف للمرحلة الجديدة تكلفة بهذا المبلغ. وتعديل المرحلة لاحقاً لا يحدّث ذلك البند، فصحّحه بنفسك.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.PerDiemPayAmount",
+      "label": "PerDiemPayAmount",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:PerDiemPayAmount",
+        "dom:TravelDetail_PerDiemPayAmount"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الجزء الذي يُصرف مع الراتب من البدل اليومي: مبلغ البدل اليومي مضروباً في نسبة الصرف.</p><p><strong>مثال.</strong> 100.000 بنسبة 50% = 50.000</p><p><strong>لماذا يهم.</strong> يعيد نظام الرواتب احتسابه في الشهر الذي تبدأ فيه السفرة، للسفرات النافذة.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.TotalAmount",
+      "label": "TotalAmount",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:TotalAmount",
+        "dom:TravelDetail_TotalAmount"
+      ],
+      "rules": "اختياري. رقم.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> مجموع بنود تكلفة هذه المرحلة. وإجمالي السفرة هو مجموع مراحلها.</p><p><strong>مثال.</strong> 430.000</p>",
       "adminHtml": "",
       "stub": false
     }

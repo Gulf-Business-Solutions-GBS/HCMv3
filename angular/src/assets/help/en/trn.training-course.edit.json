@@ -31,7 +31,7 @@
         "loc:Code",
         "dom:TrainingCourse_Code"
       ],
-      "rules": "Required. Left blank, the next number is assigned when the record is saved. Must be unique in this list.",
+      "rules": "Optional. Left blank, the next number is assigned when the record is saved. Must be unique in this list.",
       "when": null,
       "html": "<p><strong>What it is.</strong> A short code that identifies this item in its list.</p><p><strong>Example.</strong> <code>001</code></p>",
       "adminHtml": "",

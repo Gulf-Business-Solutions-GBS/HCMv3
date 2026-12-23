@@ -28,23 +28,21 @@ permissions: [Pages.PersonnelAdministration.EmployeeFnFPayments.Create]
 
 **القواعد.** إلزامي. تاريخ.
 
-## EmployeeActionId {#EmployeeFnFPayment.EmployeeActionId}
-<!-- alias: loc:EmployeeActionId, dom:EmployeeFnFPayment_EmployeeActionId -->
+## LeaveAccrualDays {#EmployeeFnFPayment.LeaveAccrualDays}
+<!-- alias: loc:LeaveAccrualDays, dom:EmployeeFnFPayment_LeaveAccrualDays -->
 
-**ما هو.** الإجراء الشخصي الذي تنتمي إليه هذه التسوية، إن وُجد.
+**ما هو.** جميع أيام الإجازة السنوية التي استحقها الموظف.
 
-**لماذا يهم.** يُسجَّل فقط، ولا تقرؤه الرواتب ولا التقارير حالياً.
+**مثال.** 120.50
 
-**القواعد.** اختياري. يُختار من قائمة.
+## LeaveRemainingDays {#EmployeeFnFPayment.LeaveRemainingDays}
+<!-- alias: loc:LeaveRemainingDays, dom:EmployeeFnFPayment_LeaveRemainingDays -->
 
-## EmployeeBasicPayDetailId {#EmployeeFnFPayment.EmployeeBasicPayDetailId}
-<!-- alias: loc:EmployeeBasicPayDetailId, dom:EmployeeFnFPayment_EmployeeBasicPayDetailId -->
+**ما هو.** أيام الإجازة السنوية المتبقية: المستحق ناقص المستخدم والمعدّل والمُسقط.
 
-**ما هو.** بند الأجر الأساسي الذي تستند إليه التسوية، إن وُجد.
+**مثال.** 18.50
 
-**لماذا يهم.** يُسجَّل فقط، ولا تقرؤه الرواتب ولا التقارير حالياً.
-
-**القواعد.** اختياري. يُختار من قائمة.
+**لماذا يهم.** لا يمكن التعويض عن أيام إجازة تتجاوز هذا الرصيد.
 
 ## LeaveCompensateDays {#EmployeeFnFPayment.LeaveCompensateDays}
 <!-- alias: loc:LeaveCompensateDays, dom:EmployeeFnFPayment_LeaveCompensateDays -->
@@ -57,6 +55,31 @@ permissions: [Pages.PersonnelAdministration.EmployeeFnFPayments.Create]
 
 **القواعد.** اختياري. رقم.
 
+## ExpectedLeaveAmount {#EmployeeFnFPayment.ExpectedLeaveAmount}
+<!-- alias: loc:ExpectedLeaveAmount, dom:EmployeeFnFPayment_ExpectedLeaveAmount -->
+
+**ما هو.** قيمة أيام الإجازة المراد تعويضها: عدد الأيام مضروباً في أجر الإجازة اليومي للموظف بتاريخ التعويض.
+
+**مثال.** 18.5 يوماً = 889.423
+
+**لماذا يهم.** يبقى صفراً حتى إدخال الأيام وتاريخ التعويض.
+
+## IndemnityAccrualDays {#EmployeeFnFPayment.GratuityAccrualDays}
+<!-- alias: loc:IndemnityAccrualDays, dom:EmployeeFnFPayment_GratuityAccrualDays -->
+
+**ما هو.** جميع أيام مكافأة نهاية الخدمة المستحقة حتى آخر يوم عمل، بعد استبعاد الأيام غير المدفوعة. وهي الاستحقاق الكامل قبل أي تخفيض بسبب الاستقالة.
+
+**مثال.** 75
+
+## IndemnityRemainingDays {#EmployeeFnFPayment.GratuityRemDays}
+<!-- alias: loc:IndemnityRemainingDays, dom:EmployeeFnFPayment_GratuityRemDays -->
+
+**ما هو.** أيام مكافأة نهاية الخدمة في رصيد الموظف التي لم تُصرف بعد.
+
+**مثال.** 60
+
+**لماذا يهم.** لا يمكن التعويض عن أيام مكافأة تتجاوز هذا الرصيد.
+
 ## GratuityCompensateDays {#EmployeeFnFPayment.GratuityCompensateDays}
 <!-- alias: loc:GratuityCompensateDays, dom:EmployeeFnFPayment_GratuityCompensateDays -->
 
@@ -67,6 +90,15 @@ permissions: [Pages.PersonnelAdministration.EmployeeFnFPayments.Create]
 **لماذا يهم.** يُسجَّل فقط، ولا تقرؤه الرواتب ولا التقارير حالياً.
 
 **القواعد.** اختياري. رقم.
+
+## SuggestedCompensateDays {#EmployeeFnFPayment.SuggestedCompensateDays}
+<!-- alias: loc:SuggestedCompensateDays, dom:EmployeeFnFPayment_SuggestedCompensateDays -->
+
+**ما هو.** أيام المكافأة التي يقترح النظام صرفها: الأيام المستحقة مضروبة في النسبة المقررة لنوع انتهاء الخدمة ومدتها.
+
+**مثال.** 75 يوماً بنسبة 50% = 37.5
+
+**لماذا يهم.** تكون صفراً إذا لم تنطبق على الموظف أي قاعدة للمكافأة.
 
 ## IndemnityCompensateAmount {#EmployeeFnFPayment.IndemnityCompensateAmount}
 <!-- alias: loc:IndemnityCompensateAmount, dom:EmployeeFnFPayment_IndemnityCompensateAmount -->
@@ -79,6 +111,13 @@ permissions: [Pages.PersonnelAdministration.EmployeeFnFPayments.Create]
 
 **القواعد.** اختياري. رقم.
 
+## SuggestedCompensateAmount {#EmployeeFnFPayment.SuggestedCompensateAmount}
+<!-- alias: loc:SuggestedCompensateAmount, dom:EmployeeFnFPayment_SuggestedCompensateAmount -->
+
+**ما هو.** قيمة أيام المكافأة المقترحة، باستخدام بنود الراتب التي تدخل في احتساب المكافأة.
+
+**مثال.** 1,802.885
+
 ## IndemnityPayAdjustment {#EmployeeFnFPayment.IndemnityPayAdjustment}
 <!-- alias: loc:IndemnityPayAdjustment, dom:EmployeeFnFPayment_IndemnityPayAdjustment -->
 
@@ -90,60 +129,59 @@ permissions: [Pages.PersonnelAdministration.EmployeeFnFPayments.Create]
 
 **القواعد.** اختياري. رقم.
 
-## TicketCompensateCount {#EmployeeFnFPayment.TicketCompensateCount}
-<!-- alias: loc:TicketCompensateCount, dom:EmployeeFnFPayment_TicketCompensateCount -->
+## TotalIndemnityPay {#EmployeeFnFPayment.TotalIndemnityPay}
+<!-- alias: loc:TotalIndemnityPay, dom:EmployeeFnFPayment_TotalIndemnityPay -->
 
-**ما هو.** تذاكر الموظف المعوَّضة.
+**ما هو.** المكافأة التي ستُصرف: مبلغ التعويض مضافاً إليه أي تعديل تم إدخاله.
 
-**مثال.** 1
+**مثال.** 1,850.000
 
-**لماذا يهم.** يُسجَّل فقط، ولا تقرؤه الرواتب ولا التقارير حالياً.
+## JoiningDate {#EmployeeFnFPayment.JoiningDate}
+<!-- alias: loc:JoiningDate, dom:EmployeeFnFPayment_JoiningDate -->
 
-**القواعد.** اختياري. رقم.
+**ما هو.** يوم التحاق الموظف بالعمل، من ملف الموظف.
 
-## Dependant1TicketCompensateCount {#EmployeeFnFPayment.Dependant1TicketCompensateCount}
-<!-- alias: loc:Dependant1TicketCompensateCount, dom:EmployeeFnFPayment_Dependant1TicketCompensateCount -->
+## LastDayInService {#EmployeeFnFPayment.LastDayInService}
+<!-- alias: loc:LastDayInService, dom:EmployeeFnFPayment_LastDayInService -->
 
-**ما هو.** التذاكر المعوَّضة للمعال الأول.
+**ما هو.** آخر يوم عمل للموظف، من آخر سجل انتهاء خدمة لم يتم التراجع عنه.
 
-**مثال.** 1
+**لماذا يهم.** إذا كان غير صحيح فصحّحه في سجل انتهاء الخدمة وليس في هذا النموذج.
 
-**لماذا يهم.** يُسجَّل فقط، ولا تقرؤه الرواتب ولا التقارير حالياً.
+## TotalUnpaidDays {#EmployeeFnFPayment.TotalUnpaidDays}
+<!-- alias: loc:TotalUnpaidDays, dom:EmployeeFnFPayment_TotalUnpaidDays -->
 
-**القواعد.** اختياري. رقم.
+**ما هو.** الأيام غير المدفوعة وأيام الغياب بين بداية أول عقد وآخر يوم عمل. وهي تقلل مدة الخدمة المحتسبة للمكافأة.
 
-## Dependant2TicketCompensateCount {#EmployeeFnFPayment.Dependant2TicketCompensateCount}
-<!-- alias: loc:Dependant2TicketCompensateCount, dom:EmployeeFnFPayment_Dependant2TicketCompensateCount -->
+**مثال.** 14
 
-**ما هو.** التذاكر المعوَّضة للمعال الثاني.
+## BasicPayStart {#EmployeeFnFPayment.BasicPayStart}
+<!-- alias: loc:BasicPayStart, dom:EmployeeFnFPayment_BasicPayStart -->
 
-**مثال.** 1
+**ما هو.** تاريخ بداية سجل الراتب الأساسي الساري اليوم.
 
-**لماذا يهم.** يُسجَّل فقط، ولا تقرؤه الرواتب ولا التقارير حالياً.
+## BasicPayEnd {#EmployeeFnFPayment.BasicPayEnd}
+<!-- alias: loc:BasicPayEnd, dom:EmployeeFnFPayment_BasicPayEnd -->
 
-**القواعد.** اختياري. رقم.
+**ما هو.** تاريخ نهاية سجل الراتب الأساسي الساري اليوم.
 
-## Dependant3TicketCompensateCount {#EmployeeFnFPayment.Dependant3TicketCompensateCount}
-<!-- alias: loc:Dependant3TicketCompensateCount, dom:EmployeeFnFPayment_Dependant3TicketCompensateCount -->
+## BasicTotal {#EmployeeFnFPayment.BasicTotal}
+<!-- alias: loc:BasicTotal, dom:EmployeeFnFPayment_BasicTotal -->
 
-**ما هو.** التذاكر المعوَّضة للمعال الثالث.
+**ما هو.** إجمالي سجل الراتب الأساسي الساري اليوم.
 
-**مثال.** 0
+**مثال.** 1,250.000
 
-**لماذا يهم.** يُسجَّل فقط، ولا تقرؤه الرواتب ولا التقارير حالياً.
+**لماذا يهم.** إذا تغيّر الراتب بعد تاريخ التعويض فقد يختلف عن الراتب المستخدم في التسوية.
 
-**القواعد.** اختياري. رقم.
+## SuggestedBonusPay {#EmployeeFnFPayment.SuggestedBonusPay}
+<!-- alias: loc:SuggestedBonusPay, dom:EmployeeFnFPayment_SuggestedBonusPay -->
 
-## CompensateLoanAmount {#EmployeeFnFPayment.CompensateLoanAmount}
-<!-- alias: loc:CompensateLoanAmount, dom:EmployeeFnFPayment_CompensateLoanAmount -->
+**ما هو.** الحد الأعلى للمكافأة التي يمكن تسويتها: متوسط دفعات المكافآت المسجلة للموظف خلال خدمته.
 
-**ما هو.** مبلغ القرض المسوّى.
+**مثال.** 400.000
 
-**مثال.** 300.000
-
-**لماذا يهم.** يُسجَّل فقط، ولا تقرؤه الرواتب ولا التقارير حالياً.
-
-**القواعد.** اختياري. رقم.
+**لماذا يهم.** لا يمكن أن يتجاوز تعويض المكافأة هذا المبلغ.
 
 ## CompensateBonusPay {#EmployeeFnFPayment.CompensateBonusPay}
 <!-- alias: loc:CompensateBonusPay, dom:EmployeeFnFPayment_CompensateBonusPay -->

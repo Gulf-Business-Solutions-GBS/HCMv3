@@ -28,28 +28,10 @@ There is one settings record per company; it cannot be deleted.
 
 **Rules.** Required. One of: Quarterly, Half Yearly, Annually.
 
-## MarksOn {#ManageAppraisalSettings.MarksOn}
-<!-- alias: loc:MarksOn, dom:AppraisalSettings_MarksOn -->
-
-**What it is.** Whether appraisal marks are based on ratings or weights.
-
-**Why it matters.** Not read at present -- changing it has no effect.
-
-**Rules.** Required. One of: Ratings, Weight.
-
 ## EnablePAPeerReview {#ManageAppraisalSettings.EnablePAPeerReview}
 <!-- alias: loc:EnablePAPeerReview, dom:AppraisalSettings_EnablePAPeerReview -->
 
 **What it is.** Whether peers can review each other.
-
-**Why it matters.** Not read at present -- changing it has no effect.
-
-**Rules.** Yes or no.
-
-## EnableMarksInPAReview {#ManageAppraisalSettings.EnableMarksInPAReview}
-<!-- alias: loc:EnableMarksInPAReview, dom:AppraisalSettings_EnableMarksInPAReview -->
-
-**What it is.** Whether marks are entered in the review.
 
 **Why it matters.** Not read at present -- changing it has no effect.
 
@@ -76,3 +58,21 @@ There is one settings record per company; it cannot be deleted.
 **Why it matters.** Not read at present -- changing it has no effect.
 
 **Rules.** Optional. Whole number.
+
+## EnableMarksInPAReview {#ManageAppraisalSettings.EnableMarksInPAReview}
+<!-- alias: loc:EnableMarksInPAReview, dom:AppraisalSettings_EnableMarksInPAReview -->
+
+**What it is.** Whether marks are entered in the review.
+
+**Why it matters.** Not read at present -- changing it has no effect.
+
+**Rules.** Yes or no.
+
+## MarksOn {#ManageAppraisalSettings.MarksOn}
+<!-- alias: loc:MarksOn, dom:AppraisalSettings_MarksOn -->
+
+**What it is.** Whether appraisal marks are based on ratings or weights.
+
+**Why it matters.** Not read at present -- changing it has no effect.
+
+**Rules.** Required. One of: Ratings, Weight.

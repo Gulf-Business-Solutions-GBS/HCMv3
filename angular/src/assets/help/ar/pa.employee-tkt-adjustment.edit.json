@@ -5,33 +5,37 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeTktAdjustment",
   "overviewHtml": "<p>تعديل يدوي على استحقاق الموظف من تذاكر الطيران.</p><p>يُسجَّل للرجوع إليه: فلا يؤدي حفظه إلى تحديث حصة تذاكر الموظف، ولا تقرؤه الرواتب ولا محرك الوقت حالياً.</p>",
   "aliasIndex": {
-    "loc:EffectiveDate": "EmployeeTktAdjustment.EffectiveDate",
-    "dom:EmployeeTktAdjustment_EffectiveDate": "EmployeeTktAdjustment.EffectiveDate",
+    "loc:Employee": "EmployeeTktAdjustment.EmployeeId",
+    "dom:EmployeeTktAdjustment_EmployeeId": "EmployeeTktAdjustment.EmployeeId",
+    "dom:EmployeeTktAdjustment_EmployeeName": "EmployeeTktAdjustment.EmployeeId",
     "loc:TicketTypeId": "EmployeeTktAdjustment.TicketTypeId",
     "dom:EmployeeTktAdjustment_TicketTypeId": "EmployeeTktAdjustment.TicketTypeId",
     "loc:AdjustmentType": "EmployeeTktAdjustment.AdjustmentType",
     "dom:EmployeeTktAdjustment_AdjustmentType": "EmployeeTktAdjustment.AdjustmentType",
-    "loc:TicketPaymentType": "EmployeeTktAdjustment.TicketPaymentType",
-    "dom:EmployeeTktAdjustment_TicketPaymentType": "EmployeeTktAdjustment.TicketPaymentType",
+    "loc:EffectiveDate": "EmployeeTktAdjustment.EffectiveDate",
+    "dom:EmployeeTktAdjustment_EffectiveDate": "EmployeeTktAdjustment.EffectiveDate",
     "loc:QuotaAccrued": "EmployeeTktAdjustment.QuotaAccrued",
     "dom:EmployeeTktAdjustment_QuotaAccrued": "EmployeeTktAdjustment.QuotaAccrued",
     "loc:QuotaAdjusted": "EmployeeTktAdjustment.QuotaAdjusted",
     "dom:EmployeeTktAdjustment_QuotaAdjusted": "EmployeeTktAdjustment.QuotaAdjusted",
+    "loc:TicketPaymentType": "EmployeeTktAdjustment.TicketPaymentType",
+    "dom:EmployeeTktAdjustment_TicketPaymentType": "EmployeeTktAdjustment.TicketPaymentType",
     "loc:Comments": "EmployeeTktAdjustment.Comments",
     "dom:EmployeeTktAdjustment_Comments": "EmployeeTktAdjustment.Comments"
   },
   "fields": [
     {
-      "id": "EmployeeTktAdjustment.EffectiveDate",
-      "label": "EffectiveDate",
+      "id": "EmployeeTktAdjustment.EmployeeId",
+      "label": "Employee",
       "section": "EmployeeTktAdjustments",
       "aliases": [
-        "loc:EffectiveDate",
-        "dom:EmployeeTktAdjustment_EffectiveDate"
+        "loc:Employee",
+        "dom:EmployeeTktAdjustment_EmployeeId",
+        "dom:EmployeeTktAdjustment_EmployeeName"
       ],
-      "rules": "إلزامي. تاريخ.",
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
       "when": null,
-      "html": "<p><strong>ما هو.</strong> تاريخ سريان التعديل.</p><p><strong>مثال.</strong> 30 يونيو 2026</p>",
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يعود إليه هذا السجل. عند فتح النموذج من ملف الموظف نفسه يكون الموظف محدداً مسبقاً ولا يمكن تغييره.</p><p><strong>مثال.</strong> E-1042 - أحمد السالم</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -64,16 +68,16 @@
       "stub": false
     },
     {
-      "id": "EmployeeTktAdjustment.TicketPaymentType",
-      "label": "TicketPaymentType",
+      "id": "EmployeeTktAdjustment.EffectiveDate",
+      "label": "EffectiveDate",
       "section": "EmployeeTktAdjustments",
       "aliases": [
-        "loc:TicketPaymentType",
-        "dom:EmployeeTktAdjustment_TicketPaymentType"
+        "loc:EffectiveDate",
+        "dom:EmployeeTktAdjustment_EffectiveDate"
       ],
-      "rules": "إلزامي. إحدى القيم: الدفع مع الرواتب، الدفع مقدماً.",
+      "rules": "إلزامي. تاريخ.",
       "when": null,
-      "html": "<p><strong>ما هو.</strong> متى يُصرف النقد.</p><p><strong>مثال.</strong> مع الرواتب</p>",
+      "html": "<p><strong>ما هو.</strong> تاريخ سريان التعديل.</p><p><strong>مثال.</strong> 30 يونيو 2026</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -102,6 +106,20 @@
       "rules": "اختياري. رقم.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> التذاكر المعدَّلة.</p><p><strong>مثال.</strong> 1</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeTktAdjustment.TicketPaymentType",
+      "label": "TicketPaymentType",
+      "section": "EmployeeTktAdjustments",
+      "aliases": [
+        "loc:TicketPaymentType",
+        "dom:EmployeeTktAdjustment_TicketPaymentType"
+      ],
+      "rules": "إلزامي. إحدى القيم: الدفع مع الرواتب، الدفع مقدماً.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> متى يُصرف النقد.</p><p><strong>مثال.</strong> مع الرواتب</p>",
       "adminHtml": "",
       "stub": false
     },

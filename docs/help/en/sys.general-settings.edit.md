@@ -17,6 +17,24 @@ Only the date and time formats are read at present -- for dates and times writte
 
 There is one settings record per company; it cannot be deleted.
 
+## StartupDashboard {#ManageGeneralSettings.StartupDashboard}
+<!-- alias: loc:StartupDashboard, dom:GeneralSettings_StartupDashboard -->
+
+**What it is.** The dashboard shown after sign-in.
+
+**Why it matters.** Not read at present -- changing it has no effect.
+
+**Rules.** Optional.
+
+## DisableAutoEmpcode {#ManageGeneralSettings.DisableAutoEmpcode}
+<!-- alias: loc:DisableAutoEmpcode, dom:GeneralSettings_DisableAutoEmpcode -->
+
+**What it is.** Whether employee codes are no longer assigned automatically.
+
+**Why it matters.** Not read at present: a blank employee code is still given the next number when the employee is saved.
+
+**Rules.** Yes or no.
+
 ## DateEditMask {#ManageGeneralSettings.DateEditMask}
 <!-- alias: loc:DateEditMask, dom:GeneralSettings_DateEditMask -->
 
@@ -25,15 +43,6 @@ There is one settings record per company; it cannot be deleted.
 **Example.** `dd/MM/yyyy`
 
 **Why it matters.** Left blank, `dd/MM/yyyy` is used. Screens use the user's own language format, not this.
-
-**Rules.** Optional.
-
-## DateDisplayFormat {#ManageGeneralSettings.DateDisplayFormat}
-<!-- alias: loc:DateDisplayFormat, dom:GeneralSettings_DateDisplayFormat -->
-
-**What it is.** A date display format.
-
-**Why it matters.** Not read at present -- changing it has no effect.
 
 **Rules.** Optional.
 
@@ -48,6 +57,15 @@ There is one settings record per company; it cannot be deleted.
 
 **Rules.** Optional.
 
+## DateDisplayFormat {#ManageGeneralSettings.DateDisplayFormat}
+<!-- alias: loc:DateDisplayFormat, dom:GeneralSettings_DateDisplayFormat -->
+
+**What it is.** A date display format.
+
+**Why it matters.** Not read at present -- changing it has no effect.
+
+**Rules.** Optional.
+
 ## TimeDisplayFormat {#ManageGeneralSettings.TimeDisplayFormat}
 <!-- alias: loc:TimeDisplayFormat, dom:GeneralSettings_TimeDisplayFormat -->
 
@@ -57,14 +75,14 @@ There is one settings record per company; it cannot be deleted.
 
 **Rules.** Optional.
 
-## StartupDashboard {#ManageGeneralSettings.StartupDashboard}
-<!-- alias: loc:StartupDashboard, dom:GeneralSettings_StartupDashboard -->
+## NoticePeriodDaysExcludingSubmissionDate {#ManageGeneralSettings.NoticePeriodDaysExcludingSubmissionDate}
+<!-- alias: loc:NoticePeriodDaysExcludingSubmissionDate, dom:GeneralSettings_NoticePeriodDaysExcludingSubmissionDate -->
 
-**What it is.** The dashboard shown after sign-in.
+**What it is.** Whether the notice period excludes the day notice is given.
 
 **Why it matters.** Not read at present -- changing it has no effect.
 
-**Rules.** Optional.
+**Rules.** Yes or no.
 
 ## AutoFilterColumnCondition {#ManageGeneralSettings.AutoFilterColumnCondition}
 <!-- alias: loc:AutoFilterColumnCondition, dom:GeneralSettings_AutoFilterColumnCondition -->
@@ -74,24 +92,6 @@ There is one settings record per company; it cannot be deleted.
 **Why it matters.** Not read at present -- changing it has no effect.
 
 **Rules.** Required. One of: Begins With, Contains, Equals.
-
-## DisableAutoEmpcode {#ManageGeneralSettings.DisableAutoEmpcode}
-<!-- alias: loc:DisableAutoEmpcode, dom:GeneralSettings_DisableAutoEmpcode -->
-
-**What it is.** Whether employee codes are no longer assigned automatically.
-
-**Why it matters.** Not read at present: a blank employee code is still given the next number when the employee is saved.
-
-**Rules.** Yes or no.
-
-## NoticePeriodDaysExcludingSubmissionDate {#ManageGeneralSettings.NoticePeriodDaysExcludingSubmissionDate}
-<!-- alias: loc:NoticePeriodDaysExcludingSubmissionDate, dom:GeneralSettings_NoticePeriodDaysExcludingSubmissionDate -->
-
-**What it is.** Whether the notice period excludes the day notice is given.
-
-**Why it matters.** Not read at present -- changing it has no effect.
-
-**Rules.** Yes or no.
 
 ## EnableGridDataAccessModeServer {#ManageGeneralSettings.EnableGridDataAccessModeServer}
 <!-- alias: loc:EnableGridDataAccessModeServer, dom:GeneralSettings_EnableGridDataAccessModeServer -->

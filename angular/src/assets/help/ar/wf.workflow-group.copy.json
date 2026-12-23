@@ -1,0 +1,62 @@
+{
+  "helpId": "wf.workflow-group.copy",
+  "lang": "ar",
+  "title": "Copy Workflow Group",
+  "entity": null,
+  "overviewHtml": "<p>ينشئ مجموعة سير عمل جديدة بالبنود نفسها الموجودة في مجموعة قائمة.</p>",
+  "aliasIndex": {
+    "dom:CopyWorkflowGroup_Source": "wf.workflow-group.copy.source",
+    "dom:CopyWorkflowGroup_NameEn": "wf.workflow-group.copy.name-en",
+    "dom:CopyWorkflowGroup_NameAr": "wf.workflow-group.copy.name-ar"
+  },
+  "fields": [
+    {
+      "id": "wf.workflow-group.copy.source",
+      "label": "WorkflowGroup",
+      "section": "WorkflowGroups",
+      "aliases": [
+        "dom:CopyWorkflowGroup_Source"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> مجموعة سير العمل المراد نسخها. تُنسخ جميع بنودها مع سلاسل الاعتماد وصلاحيات الحقول.</p><p><strong>لماذا يهم.</strong> يبقى الموظفون في المجموعة الأصلية، ولا تكون النسخة هي المجموعة الافتراضية.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "wf.workflow-group.copy.name-en",
+      "label": "NameEn",
+      "section": "WorkflowGroups",
+      "aliases": [
+        "dom:CopyWorkflowGroup_NameEn"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.Workflow.WorkflowGroup",
+        "property": "NameEn"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الاسم باللغة الإنجليزية لمجموعة سير العمل الجديدة. يجب ألا يكون مستخدماً.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "wf.workflow-group.copy.name-ar",
+      "label": "NameAr",
+      "section": "WorkflowGroups",
+      "aliases": [
+        "dom:CopyWorkflowGroup_NameAr"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.Workflow.WorkflowGroup",
+        "property": "NameAr"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الاسم باللغة العربية لمجموعة سير العمل الجديدة.</p>",
+      "adminHtml": "",
+      "stub": false
+    }
+  ]
+}

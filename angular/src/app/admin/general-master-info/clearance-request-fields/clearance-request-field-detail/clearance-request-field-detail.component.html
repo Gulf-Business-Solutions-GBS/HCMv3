@@ -1,4 +1,4 @@
-<div [@routerTransition]>
+<div [@routerTransition] [helpPage]="'gmi.clearance-request-field.edit'">
     <sub-header [title]="title()" [description]="'ClearanceRequestFields' | localize">
         <div role="actions">
             @if (canEdit && field()) {

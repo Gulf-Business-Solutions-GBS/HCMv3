@@ -73,3 +73,12 @@ permissions: [Pages.PersonnelAdministration.EmployeeOvertimes.Create]
 **لماذا يهم.** تصرف الرواتب هذه الساعات مضروبة في معدل العمل الإضافي. وإذا تُركت صفراً يملؤها محرك الوقت من الساعات المقاسة.
 
 **القواعد.** اختياري. رقم.
+
+## ExpectedOvertimeAmount {#EmployeeOvertime.ExpectedOvertimeAmount}
+<!-- alias: loc:ExpectedOvertimeAmount, dom:EmployeeOvertime_ExpectedOvertimeAmount -->
+
+**ما هو.** تقدير لأجر الساعات المعتمدة: الساعات مضروبة في معدل العمل الإضافي وفي أجر الموظف بالساعة.
+
+**مثال.** 3 ساعات بمعدل 1.25
+
+**لماذا يهم.** تقدير فقط ولا يُحفظ، والمبلغ الفعلي يُحتسب عند تشغيل الرواتب. يظهر صفراً إذا لم يكن لنوع العمل الإضافي نوع أجر.

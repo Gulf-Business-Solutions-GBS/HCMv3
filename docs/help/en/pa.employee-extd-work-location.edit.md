@@ -16,7 +16,7 @@ An additional work location the employee may work at for a period, besides the o
 A new record starts and ends today until you change the dates. The same location cannot be recorded twice for overlapping dates, nor for dates on which it is already the employee's work location in their org assignment.
 
 ## Employee {#EmployeeExtdWorkLocation.EmployeeId}
-<!-- alias: loc:Employee, dom:EmployeeExtdWorkLocation_EmployeeId -->
+<!-- alias: loc:Employee, dom:EmployeeExtdWorkLocation_EmployeeId, dom:EmployeeExtdWorkLocation_EmployeeName -->
 
 **What it is.** The employee who may also work at the location. Chosen from the list of employees when the record is opened from the Extended Worklocation screen; fixed when it is opened from the employee's own record.
 

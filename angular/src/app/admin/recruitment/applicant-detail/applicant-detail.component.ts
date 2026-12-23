@@ -13,11 +13,12 @@ import { TabsetComponent, TabDirective } from 'ngx-bootstrap/tabs';
 import { SubHeaderComponent } from '@app/shared/common/sub-header/sub-header.component';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { ApplicantCvComponent } from './cv/applicant-cv.component';
+import { HelpPageDirective } from '@app/shared/help/help-page.directive';
 
 @Component({
     templateUrl: './applicant-detail.component.html',
     animations: [appModuleAnimation()],
-    imports: [SubHeaderComponent, TabsetComponent, TabDirective, LocalizePipe, ApplicantCvComponent],
+    imports: [HelpPageDirective, SubHeaderComponent, TabsetComponent, TabDirective, LocalizePipe, ApplicantCvComponent],
 })
 export class ApplicantDetailComponent extends AppComponentBase implements OnInit {
     private _route = inject(ActivatedRoute);

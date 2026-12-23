@@ -26,17 +26,6 @@ The fields on this form are the grade's general settings for overtime, air ticke
 
 **Rules.** Required. Chosen from a list.
 
-## TicketClass {#EmployeeSubGroup.TicketClassId}
-<!-- alias: loc:TicketClass, dom:EmployeeSubGroup_TicketClassId -->
-
-**What it is.** The class of air travel the grade is entitled to.
-
-**Example.** Economy
-
-**Why it matters.** When the air ticket pay type is *FareAmount*, the ticket is priced from the fare for this class on the employee's ticket route. Left blank, a fare-priced ticket is worth 0.
-
-**Rules.** Optional. Chosen from a list.
-
 ## PayOvertime {#EmployeeSubGroup.PayOvertime}
 <!-- alias: loc:PayOvertime, dom:EmployeeSubGroup_PayOvertime -->
 
@@ -59,20 +48,18 @@ With it ticked, a day with overtime needs an overtime type -- set on the duty, o
 
 **Why it matters.** *FareAmount* prices the ticket from the fare table for the ticket class and the employee's route. *Fix Amount* uses the fixed amount on the grade's ticket rule. *Actual Amount* divides what was actually paid by the number of tickets, falling back to the rule's maximum amount when nothing was paid. *ActualAmountWithinMaxlimit* does the same division but never goes above the rule's maximum amount. The average-ticket wagetype is priced this way.
 
-**Rules.** Required. One of: FareAmount, Fix Amount, Actual Amount, ActualAmountWithinMaxlimit.
+**Rules.** Required. One of: Fare Amount, Fix Amount, Actual Amount, Actual Amount Within Max Limit.
 
-## AutoPayAirTicket {#EmployeeSubGroup.AutoPayAirTicket}
-<!-- alias: loc:AutoPayAirTicket, dom:EmployeeSubGroup_AutoPayAirTicket -->
+## HealthInsurancePeriod {#EmployeeSubGroup.HealthInsurancePeriod}
+<!-- alias: loc:HealthInsurancePeriod, dom:EmployeeSubGroup_HealthInsurancePeriod -->
 
-**What it is.** Whether air tickets are paid automatically when they fall due.
+**What it is.** The month the health insurance year starts.
 
-**Why it matters.** Ticked, the time engine adds an employee ticket for each ticket type on the first day of that ticket's accrual period -- the employee's own ticket and their dependants' -- without anyone entering it. Benefit exceptions for the employee or a dependant are respected; an exception of 0 means not entitled.
+**Example.** January
 
-**Rules.** Yes or no.
+**Why it matters.** The reimbursement quota resets every year from the first of this month. *None* makes each employee's year run from their joining date instead.
 
-:::admin
-A ticket type with no ticket rule on the grade is paid automatically only when the employee has an exception for it.
-:::
+**Rules.** Required. One of: None, January, February, March, April, May, June, July, August, September, October, November, December.
 
 ## MaxDependantAirTicketCount {#EmployeeSubGroup.MaxDependantAirTicketCount}
 <!-- alias: loc:MaxDependantAirTicketCount, dom:EmployeeSubGroup_MaxDependantAirTicketCount -->
@@ -96,16 +83,29 @@ A ticket type with no ticket rule on the grade is paid automatically only when t
 
 **Rules.** Optional. Number.
 
-## HealthInsurancePeriod {#EmployeeSubGroup.HealthInsurancePeriod}
-<!-- alias: loc:HealthInsurancePeriod, dom:EmployeeSubGroup_HealthInsurancePeriod -->
+## AutoPayAirTicket {#EmployeeSubGroup.AutoPayAirTicket}
+<!-- alias: loc:AutoPayAirTicket, dom:EmployeeSubGroup_AutoPayAirTicket -->
 
-**What it is.** The month the health insurance year starts.
+**What it is.** Whether air tickets are paid automatically when they fall due.
 
-**Example.** January
+**Why it matters.** Ticked, the time engine adds an employee ticket for each ticket type on the first day of that ticket's accrual period -- the employee's own ticket and their dependants' -- without anyone entering it. Benefit exceptions for the employee or a dependant are respected; an exception of 0 means not entitled.
 
-**Why it matters.** The reimbursement quota resets every year from the first of this month. *None* makes each employee's year run from their joining date instead.
+**Rules.** Yes or no.
 
-**Rules.** Required. One of: None, January, February, March, April, May, June, July, August, September, October, November, December.
+:::admin
+A ticket type with no ticket rule on the grade is paid automatically only when the employee has an exception for it.
+:::
+
+## TicketClass {#EmployeeSubGroup.TicketClassId}
+<!-- alias: loc:TicketClass, dom:EmployeeSubGroup_TicketClassId -->
+
+**What it is.** The class of air travel the grade is entitled to.
+
+**Example.** Economy
+
+**Why it matters.** When the air ticket pay type is *FareAmount*, the ticket is priced from the fare for this class on the employee's ticket route. Left blank, a fare-priced ticket is worth 0.
+
+**Rules.** Optional. Chosen from a list.
 
 ## MaxDependantHealthReimburseCount {#EmployeeSubGroup.MaxDependantHealthReimburseCount}
 <!-- alias: loc:MaxDependantHealthReimburseCount, dom:EmployeeSubGroup_MaxDependantHealthReimburseCount -->

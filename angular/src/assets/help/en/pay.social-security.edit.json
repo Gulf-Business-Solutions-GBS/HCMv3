@@ -7,12 +7,12 @@
   "aliasIndex": {
     "loc:NationalityId": "SocialSecurity.NationalityId",
     "dom:SocialSecurity_NationalityId": "SocialSecurity.NationalityId",
-    "loc:EarningsCap": "SocialSecurity.EarningsCap",
-    "dom:SocialSecurity_EarningsCap": "SocialSecurity.EarningsCap",
     "loc:StartDate": "SocialSecurity.StartDate",
     "dom:SocialSecurity_StartDate": "SocialSecurity.StartDate",
     "loc:EndDate": "SocialSecurity.EndDate",
     "dom:SocialSecurity_EndDate": "SocialSecurity.EndDate",
+    "loc:EarningsCap": "SocialSecurity.EarningsCap",
+    "dom:SocialSecurity_EarningsCap": "SocialSecurity.EarningsCap",
     "loc:ChildAllowance": "SocialSecurity.ChildAllowance",
     "dom:SocialSecurity_ChildAllowance": "SocialSecurity.ChildAllowance",
     "loc:SpecialNeedChildAllowance": "SocialSecurity.SpecialNeedChildAllowance",
@@ -30,20 +30,6 @@
       "rules": "Required. Chosen from Nationality master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The nationality this setup is for.</p><p><strong>Example.</strong> Kuwaiti</p><p><strong>Why it matters.</strong> Employees of other nationalities are not covered by it.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "SocialSecurity.EarningsCap",
-      "label": "EarningsCap",
-      "section": "SocialSecurities",
-      "aliases": [
-        "loc:EarningsCap",
-        "dom:SocialSecurity_EarningsCap"
-      ],
-      "rules": "Optional. Number.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The most social security that can be deducted in a month.</p><p><strong>Example.</strong> <code>450</code></p><p><strong>Why it matters.</strong> Despite its name it caps the deduction, not the earnings: a deduction worked out above this amount is reduced to it. 0 means no cap.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -72,6 +58,20 @@
       "rules": "Required. Date value. Cannot be before the start date.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The last day this record applies.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "SocialSecurity.EarningsCap",
+      "label": "EarningsCap",
+      "section": "SocialSecurities",
+      "aliases": [
+        "loc:EarningsCap",
+        "dom:SocialSecurity_EarningsCap"
+      ],
+      "rules": "Optional. Number.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The most social security that can be deducted in a month.</p><p><strong>Example.</strong> <code>450</code></p><p><strong>Why it matters.</strong> Despite its name it caps the deduction, not the earnings: a deduction worked out above this amount is reduced to it. 0 means no cap.</p>",
       "adminHtml": "",
       "stub": false
     },

@@ -16,7 +16,7 @@ permissions: [Pages.PersonnelAdministration.EmployeeAttendances.Create]
 يقرأ محرك الوقت هذه السجلات عند بناء كل يوم. وتصرف الرواتب العادية الحضور من تلك الأيام، أما الرواتب خارج الدورة فتقرأ السجلات مباشرة.
 
 ## AttendanceTypeId {#EmployeeAttendance.AttendanceTypeId}
-<!-- alias: loc:AttendanceTypeId, dom:EmployeeAttendance_AttendanceTypeId -->
+<!-- alias: loc:AttendanceType, dom:EmployeeAttendance_AttendanceTypeId -->
 
 **ما هو.** نوع الحضور.
 
@@ -41,17 +41,6 @@ permissions: [Pages.PersonnelAdministration.EmployeeAttendances.Create]
 
 **القواعد.** إلزامي. إحدى القيم: فترة، اليوم، ساعات.
 
-## AttendanceHours {#EmployeeAttendance.AttendanceHours}
-<!-- alias: loc:AttendanceHours, dom:EmployeeAttendance_AttendanceHours -->
-
-**ما هو.** عدد الساعات، للحضور المسجل بالساعات.
-
-**مثال.** 3
-
-**لماذا يهم.** يظهر في تقرير الحضور وفي إشعار الاعتماد.
-
-**القواعد.** اختياري. رقم.
-
 ## StartTime {#EmployeeAttendance.StartTime}
 <!-- alias: loc:StartTime, dom:EmployeeAttendance_StartTime -->
 
@@ -71,6 +60,17 @@ permissions: [Pages.PersonnelAdministration.EmployeeAttendances.Create]
 **مثال.** 12:00
 
 **القواعد.** اختياري. تاريخ.
+
+## AttendanceHours {#EmployeeAttendance.AttendanceHours}
+<!-- alias: loc:AttendanceHours, dom:EmployeeAttendance_AttendanceHours -->
+
+**ما هو.** عدد الساعات، للحضور المسجل بالساعات.
+
+**مثال.** 3
+
+**لماذا يهم.** يظهر في تقرير الحضور وفي إشعار الاعتماد.
+
+**القواعد.** اختياري. رقم.
 
 ## TotalAttendDays {#EmployeeAttendance.TotalAttendDays}
 <!-- alias: loc:TotalAttendDays, dom:EmployeeAttendance_TotalAttendDays -->

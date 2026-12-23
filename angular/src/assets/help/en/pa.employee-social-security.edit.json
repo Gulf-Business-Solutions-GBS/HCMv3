@@ -5,10 +5,10 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeSocialSecurity",
   "overviewHtml": "<p>The employee's social security (PIFSS) registration for a period.</p><p>Payroll calculates social security allowances and deductions for a month only when a registration with Contributes ticked covers that month's end.</p>",
   "aliasIndex": {
-    "loc:StartDate": "EmployeeSocialSecurity.StartDate",
+    "loc:Employee": "EmployeeSocialSecurity.EmployeeId",
+    "dom:EmployeeSocialSecurity_EmployeeId": "EmployeeSocialSecurity.EmployeeId",
+    "loc:EffectiveDate": "EmployeeSocialSecurity.StartDate",
     "dom:EmployeeSocialSecurity_StartDate": "EmployeeSocialSecurity.StartDate",
-    "loc:EndDate": "EmployeeSocialSecurity.EndDate",
-    "dom:EmployeeSocialSecurity_EndDate": "EmployeeSocialSecurity.EndDate",
     "loc:SocialSecurityNum": "EmployeeSocialSecurity.SocialSecurityNum",
     "dom:EmployeeSocialSecurity_SocialSecurityNum": "EmployeeSocialSecurity.SocialSecurityNum",
     "loc:SocialSecurityContrib": "EmployeeSocialSecurity.SocialSecurityContrib",
@@ -16,30 +16,30 @@
   },
   "fields": [
     {
-      "id": "EmployeeSocialSecurity.StartDate",
-      "label": "StartDate",
+      "id": "EmployeeSocialSecurity.EmployeeId",
+      "label": "Employee",
       "section": "EmployeeSocialSecurities",
       "aliases": [
-        "loc:StartDate",
-        "dom:EmployeeSocialSecurity_StartDate"
+        "loc:Employee",
+        "dom:EmployeeSocialSecurity_EmployeeId"
       ],
-      "rules": "Required. Date value.",
+      "rules": "Required. Chosen from the employee list.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> The first day this record applies.</p>",
+      "html": "<p><strong>What it is.</strong> The employee this record belongs to. Opened from an employee's own file, the employee is already filled in and cannot be changed.</p><p><strong>Example.</strong> E-1042 - Ahmad Al-Salem</p>",
       "adminHtml": "",
       "stub": false
     },
     {
-      "id": "EmployeeSocialSecurity.EndDate",
-      "label": "EndDate",
+      "id": "EmployeeSocialSecurity.StartDate",
+      "label": "EffectiveDate",
       "section": "EmployeeSocialSecurities",
       "aliases": [
-        "loc:EndDate",
-        "dom:EmployeeSocialSecurity_EndDate"
+        "loc:EffectiveDate",
+        "dom:EmployeeSocialSecurity_StartDate"
       ],
-      "rules": "Required. Date value.",
+      "rules": "Required. Date value. No two records for the same employee can start on the same date.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> The last day this record applies.</p>",
+      "html": "<p><strong>What it is.</strong> The first day this record applies.</p>",
       "adminHtml": "",
       "stub": false
     },

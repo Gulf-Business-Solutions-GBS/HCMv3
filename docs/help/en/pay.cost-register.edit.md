@@ -16,20 +16,11 @@ An employee's payroll cost for one month and run, split across ledger accounts a
 Details on a register in the list opens its own page: the employee, period and run type at the top, with Edit, and below them its cost lines, with a column for each cost element type in use. Lines can be added, changed and removed there.
 
 ## EmployeeId {#CostRegister.EmployeeId}
-<!-- alias: loc:EmployeeId, dom:CostRegister_EmployeeId -->
+<!-- alias: loc:Employee, dom:CostRegister_EmployeeId -->
 
 **What it is.** The employee.
 
 **Rules.** Required. Chosen from the employee list.
-
-## Period {#CostRegister.Period}
-<!-- alias: loc:Period, dom:CostRegister_Period -->
-
-**What it is.** The month the cost is for.
-
-**Example.** `2026-04-30`
-
-**Rules.** Required. Date value.
 
 ## PayrollRunType {#CostRegister.PayrollRunType}
 <!-- alias: loc:PayrollRunType, dom:CostRegister_PayrollRunType -->
@@ -39,3 +30,12 @@ Details on a register in the list opens its own page: the employee, period and r
 **Example.** Regular
 
 **Rules.** Required. One of: Regular, Off Cycle.
+
+## Period {#CostRegister.Period}
+<!-- alias: loc:Period, dom:CostRegister_Period -->
+
+**What it is.** The month the cost is for.
+
+**Example.** `2026-04-30`
+
+**Rules.** Required. Date value.

@@ -75,7 +75,7 @@ The run's log is the same table the Project Cost Engine and Post JV use, and eve
 **Why it matters.** Refused while another finance run is in progress, naming who started it and when. Needs the right to run the Cost Engine.
 
 ## Stop Costing File / Stop Post JV {#pay.finance.stop}
-<!-- alias: Stop Process -->
+<!-- alias:  -->
 
 **What it is.** Asks the run in progress to stop: **Stop Costing File** a cost run, **Stop Post JV** a posting run.
 
@@ -114,15 +114,6 @@ The run's log is the same table the Project Cost Engine and Post JV use, and eve
 **Example.** Send it to finance to import by hand.
 
 **Why it matters.** Needs the right to export the costing file.
-
-## Post JV {#pay.post-jv.post}
-<!-- alias:  -->
-
-**What it is.** Sends the previewed JV to Dynamics 365 Finance, after you confirm. Available only when a balanced preview is on screen and the area has its FI company and FI bank; otherwise hovering over the button shows why.
-
-**Example.** Regular run for April: one salary journal, "Payroll/Salary JV Posted Successfully.", with its journal batch number.
-
-**Why it matters.** Refused, before the run is queued and again before the first journal is sent, when posting to Dynamics 365 Finance is switched off in the **Integration Center** or the JV has changed since it was previewed. A **Regular** run posts the area as one journal, or two (salary and provision) when *Separate Provision Posting* is on. An **Off Cycle** run posts one journal per employee. If a journal fails part-way, what has already reached Dynamics 365 stays there and is not reversed: the failure line in **Show details** names the journals already posted. Needs the right to post JVs.
 
 ## Run Progress {#pay.finance.run-status}
 <!-- alias:  -->

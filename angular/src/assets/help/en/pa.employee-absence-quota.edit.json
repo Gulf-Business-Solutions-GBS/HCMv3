@@ -5,10 +5,10 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeAbsenceQuota",
   "overviewHtml": "<p>The employee's leave entitlement for one leave type over an entitlement period: how much accrued, and how much was used, adjusted or forfeited.</p><p>The self-service leave balance is built from the quota whose entitlement period covers the date. For annual leave, the time engine adds each day's accrual to Quota Accrued as it runs.</p><p>When an existing quota is opened, <strong>Quota Balance</strong> shows what is left of it, as on the list: accrued, less used, adjusted and forfeited. It is calculated and cannot be typed in.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeAbsenceQuota.EmployeeId",
+    "dom:EmployeeAbsenceQuota_EmployeeId": "EmployeeAbsenceQuota.EmployeeId",
     "loc:AbsenceTypeId": "EmployeeAbsenceQuota.AbsenceTypeId",
     "dom:EmployeeAbsenceQuota_AbsenceTypeId": "EmployeeAbsenceQuota.AbsenceTypeId",
-    "loc:NotificationSent": "EmployeeAbsenceQuota.NotificationSent",
-    "dom:EmployeeAbsenceQuota_NotificationSent": "EmployeeAbsenceQuota.NotificationSent",
     "loc:EntitlementFrom": "EmployeeAbsenceQuota.EntitlementFrom",
     "dom:EmployeeAbsenceQuota_EntitlementFrom": "EmployeeAbsenceQuota.EntitlementFrom",
     "loc:EntitlementTo": "EmployeeAbsenceQuota.EntitlementTo",
@@ -24,9 +24,25 @@
     "loc:QuotaAdjusted": "EmployeeAbsenceQuota.QuotaAdjusted",
     "dom:EmployeeAbsenceQuota_QuotaAdjusted": "EmployeeAbsenceQuota.QuotaAdjusted",
     "loc:QuotaForfeited": "EmployeeAbsenceQuota.QuotaForfeited",
-    "dom:EmployeeAbsenceQuota_QuotaForfeited": "EmployeeAbsenceQuota.QuotaForfeited"
+    "dom:EmployeeAbsenceQuota_QuotaForfeited": "EmployeeAbsenceQuota.QuotaForfeited",
+    "loc:QuotaBalance": "EmployeeAbsenceQuota.QuotaBalance",
+    "dom:EmployeeAbsenceQuota_QuotaBalance": "EmployeeAbsenceQuota.QuotaBalance"
   },
   "fields": [
+    {
+      "id": "EmployeeAbsenceQuota.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeAbsenceQuotas",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeAbsenceQuota_EmployeeId"
+      ],
+      "rules": "Required. Chosen from the employee list.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee this record belongs to. Opened from an employee's own file, the employee is already filled in and cannot be changed.</p><p><strong>Example.</strong> E-1042 - Ahmad Al-Salem</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeeAbsenceQuota.AbsenceTypeId",
       "label": "AbsenceTypeId",
@@ -39,20 +55,6 @@
       "when": null,
       "html": "<p><strong>What it is.</strong> The leave type this quota is for.</p><p><strong>Example.</strong> Annual Leave</p>",
       "adminHtml": "<p>Maintained under Payroll Management → Leave Types.</p>",
-      "stub": false
-    },
-    {
-      "id": "EmployeeAbsenceQuota.NotificationSent",
-      "label": "NotificationSent",
-      "section": "EmployeeAbsenceQuotas",
-      "aliases": [
-        "loc:NotificationSent",
-        "dom:EmployeeAbsenceQuota_NotificationSent"
-      ],
-      "rules": "Yes or no.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> Whether the annual-leave maximum-limit notification has been sent.</p><p><strong>Why it matters.</strong> The time engine clears it once the balance drops back below the notification threshold, so the notification can be sent again.</p>",
-      "adminHtml": "",
       "stub": false
     },
     {
@@ -164,6 +166,21 @@
       "rules": "Optional. Number.",
       "when": null,
       "html": "<p><strong>What it is.</strong> Days lost from this quota.</p><p><strong>Example.</strong> 3</p><p><strong>Why it matters.</strong> Leave forfeiture calculations update it. Saving a manual forfeit does not.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeAbsenceQuota.QuotaBalance",
+      "label": "QuotaBalance",
+      "section": "EmployeeAbsenceQuotas",
+      "aliases": [
+        "loc:QuotaBalance",
+        "dom:EmployeeAbsenceQuota_QuotaBalance"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The days still available on this quota: accrued, less used, adjusted and forfeited.</p><p><strong>Example.</strong> 30 accrued, 12 used = 18</p><p><strong>Why it matters.</strong> Leave requests and the final settlement work from this same calculation.</p>",
       "adminHtml": "",
       "stub": false
     }

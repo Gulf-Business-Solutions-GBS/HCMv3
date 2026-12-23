@@ -25,3 +25,12 @@ When punches arrive from an address that no access unit has, a new unit is creat
 **Why it matters.** It is how imported punches are matched to this unit. If the device's address changes, change it here too -- otherwise the next import creates a second unit for the new address.
 
 **Rules.** Optional.
+
+## TimeEventDataSource {#AccessUnit.TimeEventDataSourceId}
+<!-- alias: loc:TimeEventDataSource, dom:AccessUnit_TimeEventDataSourceId -->
+
+**What it is.** The source this device's punches come from. Optional.
+
+**Why it matters.** Two access units may not share the same English name, IP address and source. The punch import matches devices by IP address and does not use this field.
+
+**Rules.** Optional. Chosen from Time Event Data Source master data.

@@ -7,43 +7,45 @@
   "aliasIndex": {
     "loc:Code": "Vacancy.Code",
     "dom:Vacancy_Code": "Vacancy.Code",
-    "loc:VacancyTitle": "Vacancy.VacancyTitle",
-    "dom:Vacancy_VacancyTitle": "Vacancy.VacancyTitle",
+    "loc:SlaDaysToFill": "Vacancy.SLADaysToFill",
+    "dom:Vacancy_SlaDaysToFill": "Vacancy.SLADaysToFill",
+    "loc:IsBudgeted": "Vacancy.IsBudgeted",
+    "dom:Vacancy_IsBudgeted": "Vacancy.IsBudgeted",
+    "loc:VacancyTemplate": "Vacancy.TemplateOnbGroupId",
+    "dom:Vacancy_TemplateOnbGroupId": "Vacancy.TemplateOnbGroupId",
+    "loc:Position": "Vacancy.PositionId",
+    "dom:Vacancy_PositionId": "Vacancy.PositionId",
+    "loc:VacancyStatus": "Vacancy.VacancyStatus",
+    "dom:Vacancy_VacancyStatus": "Vacancy.VacancyStatus",
     "loc:JobTitle": "Vacancy.JobTitleId",
     "dom:Vacancy_JobTitleId": "Vacancy.JobTitleId",
-    "loc:OrganizationUnit": "Vacancy.OrganizationUnitId",
-    "dom:Vacancy_OrganizationUnitId": "Vacancy.OrganizationUnitId",
     "loc:RequestionDate": "Vacancy.RequestionDate",
     "dom:Vacancy_RequestionDate": "Vacancy.RequestionDate",
     "loc:PublishOn": "Vacancy.PublishOn",
     "dom:Vacancy_PublishOn": "Vacancy.PublishOn",
     "loc:ClosingDate": "Vacancy.ClosingDate",
     "dom:Vacancy_ClosingDate": "Vacancy.ClosingDate",
-    "loc:VacancyStatus": "Vacancy.VacancyStatus",
-    "dom:Vacancy_VacancyStatus": "Vacancy.VacancyStatus",
-    "loc:EmploymentType": "Vacancy.EmploymentType",
-    "dom:Vacancy_EmploymentType": "Vacancy.EmploymentType",
-    "loc:SlaDaysToFill": "Vacancy.SLADaysToFill",
-    "dom:Vacancy_SlaDaysToFill": "Vacancy.SLADaysToFill",
-    "loc:TotalVacancy": "Vacancy.TotalVacancy",
-    "dom:Vacancy_TotalVacancy": "Vacancy.TotalVacancy",
-    "loc:YearsOfExperience": "Vacancy.YearsOfExperience",
-    "dom:Vacancy_YearsOfExperience": "Vacancy.YearsOfExperience",
-    "loc:MonthlySalaryRange": "Vacancy.MonthlySalaryRange",
-    "dom:Vacancy_MonthlySalaryRange": "Vacancy.MonthlySalaryRange",
-    "loc:Qualification": "Vacancy.QualificationId",
-    "dom:Vacancy_QualificationId": "Vacancy.QualificationId",
-    "loc:Position": "Vacancy.PositionId",
-    "dom:Vacancy_PositionId": "Vacancy.PositionId",
+    "loc:OrganizationUnit": "Vacancy.OrganizationUnitId",
+    "dom:Vacancy_OrganizationUnitId": "Vacancy.OrganizationUnitId",
     "loc:Recruiter": "Vacancy.RecruiterId",
     "dom:Vacancy_RecruiterId": "Vacancy.RecruiterId",
+    "loc:VacancyTitle": "Vacancy.VacancyTitle",
+    "dom:Vacancy_VacancyTitle": "Vacancy.VacancyTitle",
+    "loc:ActualDaysToFill": "Vacancy.ActualDaysToFill",
+    "dom:Vacancy_ActualDaysToFill": "Vacancy.ActualDaysToFill",
     "loc:Location": "Vacancy.WorkLocationId",
     "dom:Vacancy_WorkLocationId": "Vacancy.WorkLocationId",
-    "loc:IsBudgeted": "Vacancy.IsBudgeted",
-    "dom:Vacancy_IsBudgeted": "Vacancy.IsBudgeted",
-    "loc:TemplateOnbGroupId": "Vacancy.TemplateOnbGroupId",
-    "dom:Vacancy_TemplateOnbGroupId": "Vacancy.TemplateOnbGroupId",
-    "loc:OnbGroup": "Vacancy.OnbGroupId",
+    "loc:TotalVacancy": "Vacancy.TotalVacancy",
+    "dom:Vacancy_TotalVacancy": "Vacancy.TotalVacancy",
+    "loc:MonthlySalaryRange": "Vacancy.MonthlySalaryRange",
+    "dom:Vacancy_MonthlySalaryRange": "Vacancy.MonthlySalaryRange",
+    "loc:EmploymentType": "Vacancy.EmploymentType",
+    "dom:Vacancy_EmploymentType": "Vacancy.EmploymentType",
+    "loc:YearsOfExperience": "Vacancy.YearsOfExperience",
+    "dom:Vacancy_YearsOfExperience": "Vacancy.YearsOfExperience",
+    "loc:Qualification": "Vacancy.QualificationId",
+    "dom:Vacancy_QualificationId": "Vacancy.QualificationId",
+    "loc:VacancyOnbGroup": "Vacancy.OnbGroupId",
     "dom:Vacancy_OnbGroupId": "Vacancy.OnbGroupId",
     "loc:JobDescription": "Vacancy.JobDescription",
     "dom:Vacancy_JobDescription": "Vacancy.JobDescription"
@@ -64,16 +66,72 @@
       "stub": false
     },
     {
-      "id": "Vacancy.VacancyTitle",
-      "label": "VacancyTitle",
+      "id": "Vacancy.SLADaysToFill",
+      "label": "SlaDaysToFill",
       "section": "Vacancies",
       "aliases": [
-        "loc:VacancyTitle",
-        "dom:Vacancy_VacancyTitle"
+        "loc:SlaDaysToFill",
+        "dom:Vacancy_SlaDaysToFill"
       ],
-      "rules": "Required.",
+      "rules": "Optional. Whole number.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> The vacancy's title.</p><p><strong>Example.</strong> Senior Accountant</p><p><strong>Why it matters.</strong> Shown and searched on the careers site.</p>",
+      "html": "<p><strong>What it is.</strong> The days allowed to fill the vacancy.</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Vacancy.IsBudgeted",
+      "label": "IsBudgeted",
+      "section": "Vacancies",
+      "aliases": [
+        "loc:IsBudgeted",
+        "dom:Vacancy_IsBudgeted"
+      ],
+      "rules": "Yes or no.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Whether the post is in the budget.</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Vacancy.TemplateOnbGroupId",
+      "label": "VacancyTemplate",
+      "section": "Vacancies",
+      "aliases": [
+        "loc:VacancyTemplate",
+        "dom:Vacancy_TemplateOnbGroupId"
+      ],
+      "rules": "Optional. Chosen from a list.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> An onboarding group template for the vacancy.</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Vacancy.PositionId",
+      "label": "Position",
+      "section": "Vacancies",
+      "aliases": [
+        "loc:Position",
+        "dom:Vacancy_PositionId"
+      ],
+      "rules": "Optional. Chosen from Position master data.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The position the vacancy is to fill.</p><p><strong>Example.</strong> <code>P-0142</code> - Senior Accountant, Finance</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Vacancy.VacancyStatus",
+      "label": "VacancyStatus",
+      "section": "Vacancies",
+      "aliases": [
+        "loc:VacancyStatus",
+        "dom:Vacancy_VacancyStatus"
+      ],
+      "rules": "Required. One of: Open, Filled, OnHold, Dropped.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Where the vacancy stands.</p><p><strong>Example.</strong> Open</p><p><strong>Why it matters.</strong> Only <em>Open</em> vacancies are shown on the careers site.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -88,20 +146,6 @@
       "rules": "Required. Chosen from Job Title master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The job title the vacancy is for.</p><p><strong>Why it matters.</strong> Candidates on the careers site can filter vacancies by it.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "Vacancy.OrganizationUnitId",
-      "label": "OrganizationUnit",
-      "section": "Vacancies",
-      "aliases": [
-        "loc:OrganizationUnit",
-        "dom:Vacancy_OrganizationUnitId"
-      ],
-      "rules": "Required. Chosen from a list.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The department the vacancy is in.</p><p><strong>Why it matters.</strong> Shown as the department on the careers site.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -127,7 +171,7 @@
         "loc:PublishOn",
         "dom:Vacancy_PublishOn"
       ],
-      "rules": "Optional. Date value.",
+      "rules": "Required. Date value.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The date the vacancy is published.</p><p><strong>Why it matters.</strong> Shown on the careers site and in the vacancy reports. It does not hide the vacancy before that date.</p>",
       "adminHtml": "",
@@ -141,121 +185,23 @@
         "loc:ClosingDate",
         "dom:Vacancy_ClosingDate"
       ],
-      "rules": "Optional. Date value.",
+      "rules": "Required. Date value.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The last day candidates can see the vacancy.</p><p><strong>Example.</strong> <code>2026-05-31</code></p><p><strong>Why it matters.</strong> After it, the vacancy drops off the careers site.</p>",
       "adminHtml": "",
       "stub": false
     },
     {
-      "id": "Vacancy.VacancyStatus",
-      "label": "VacancyStatus",
+      "id": "Vacancy.OrganizationUnitId",
+      "label": "OrganizationUnit",
       "section": "Vacancies",
       "aliases": [
-        "loc:VacancyStatus",
-        "dom:Vacancy_VacancyStatus"
+        "loc:OrganizationUnit",
+        "dom:Vacancy_OrganizationUnitId"
       ],
-      "rules": "Required. One of: Open, Filled, On Hold, Dropped.",
+      "rules": "Required. Chosen from a list.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> Where the vacancy stands.</p><p><strong>Example.</strong> Open</p><p><strong>Why it matters.</strong> Only <em>Open</em> vacancies are shown on the careers site.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "Vacancy.EmploymentType",
-      "label": "EmploymentType",
-      "section": "Vacancies",
-      "aliases": [
-        "loc:EmploymentType",
-        "dom:Vacancy_EmploymentType"
-      ],
-      "rules": "Required. One of: FullTime, PartTime.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> Full time or part time.</p><p><strong>Why it matters.</strong> Shown on the careers site.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "Vacancy.SLADaysToFill",
-      "label": "SlaDaysToFill",
-      "section": "Vacancies",
-      "aliases": [
-        "loc:SlaDaysToFill",
-        "dom:Vacancy_SlaDaysToFill"
-      ],
-      "rules": "Optional. Whole number.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The days allowed to fill the vacancy.</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "Vacancy.TotalVacancy",
-      "label": "TotalVacancy",
-      "section": "Vacancies",
-      "aliases": [
-        "loc:TotalVacancy",
-        "dom:Vacancy_TotalVacancy"
-      ],
-      "rules": "Optional. Whole number.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> How many posts the vacancy is for.</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "Vacancy.YearsOfExperience",
-      "label": "YearsOfExperience",
-      "section": "Vacancies",
-      "aliases": [
-        "loc:YearsOfExperience",
-        "dom:Vacancy_YearsOfExperience"
-      ],
-      "rules": "Optional. Whole number.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The years of experience asked for.</p><p><strong>Why it matters.</strong> Shown on the careers site.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "Vacancy.MonthlySalaryRange",
-      "label": "MonthlySalaryRange",
-      "section": "Vacancies",
-      "aliases": [
-        "loc:MonthlySalaryRange",
-        "dom:Vacancy_MonthlySalaryRange"
-      ],
-      "rules": "Optional. Maximum 100 characters.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The salary range offered.</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "Vacancy.QualificationId",
-      "label": "Qualification",
-      "section": "Vacancies",
-      "aliases": [
-        "loc:Qualification",
-        "dom:Vacancy_QualificationId"
-      ],
-      "rules": "Optional. Chosen from Qualification master data.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The qualification asked for.</p><p><strong>Why it matters.</strong> Shown on the careers site.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "Vacancy.PositionId",
-      "label": "Position",
-      "section": "Vacancies",
-      "aliases": [
-        "loc:Position",
-        "dom:Vacancy_PositionId"
-      ],
-      "rules": "Optional. Chosen from Position master data.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The position the vacancy is to fill.</p><p><strong>Example.</strong> <code>P-0142</code> - Senior Accountant, Finance</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
+      "html": "<p><strong>What it is.</strong> The department the vacancy is in.</p><p><strong>Why it matters.</strong> Shown as the department on the careers site.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -274,6 +220,35 @@
       "stub": false
     },
     {
+      "id": "Vacancy.VacancyTitle",
+      "label": "VacancyTitle",
+      "section": "Vacancies",
+      "aliases": [
+        "loc:VacancyTitle",
+        "dom:Vacancy_VacancyTitle"
+      ],
+      "rules": "Required.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The vacancy's title.</p><p><strong>Example.</strong> Senior Accountant</p><p><strong>Why it matters.</strong> Shown and searched on the careers site.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Vacancy.ActualDaysToFill",
+      "label": "ActualDaysToFill",
+      "section": "Vacancies",
+      "aliases": [
+        "loc:ActualDaysToFill",
+        "dom:Vacancy_ActualDaysToFill"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The days from publishing the vacancy to the latest joining date among applicants who joined. Worked out by the system.</p><p><strong>Example.</strong> 42</p><p><strong>Why it matters.</strong> Zero until someone has joined.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "Vacancy.WorkLocationId",
       "label": "Location",
       "section": "Vacancies",
@@ -288,39 +263,81 @@
       "stub": false
     },
     {
-      "id": "Vacancy.IsBudgeted",
-      "label": "IsBudgeted",
+      "id": "Vacancy.TotalVacancy",
+      "label": "TotalVacancy",
       "section": "Vacancies",
       "aliases": [
-        "loc:IsBudgeted",
-        "dom:Vacancy_IsBudgeted"
+        "loc:TotalVacancy",
+        "dom:Vacancy_TotalVacancy"
       ],
-      "rules": "Yes or no.",
+      "rules": "Optional. Whole number.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> Whether the post is in the budget.</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
+      "html": "<p><strong>What it is.</strong> How many posts the vacancy is for.</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
       "adminHtml": "",
       "stub": false
     },
     {
-      "id": "Vacancy.TemplateOnbGroupId",
-      "label": "TemplateOnbGroupId",
+      "id": "Vacancy.MonthlySalaryRange",
+      "label": "MonthlySalaryRange",
       "section": "Vacancies",
       "aliases": [
-        "loc:TemplateOnbGroupId",
-        "dom:Vacancy_TemplateOnbGroupId"
+        "loc:MonthlySalaryRange",
+        "dom:Vacancy_MonthlySalaryRange"
       ],
-      "rules": "Optional. Chosen from a list.",
+      "rules": "Optional. Maximum 100 characters.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> An onboarding group template for the vacancy.</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
+      "html": "<p><strong>What it is.</strong> The salary range offered.</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Vacancy.EmploymentType",
+      "label": "EmploymentType",
+      "section": "Vacancies",
+      "aliases": [
+        "loc:EmploymentType",
+        "dom:Vacancy_EmploymentType"
+      ],
+      "rules": "Required. One of: FullTime, PartTime.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Full time or part time.</p><p><strong>Why it matters.</strong> Shown on the careers site.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Vacancy.YearsOfExperience",
+      "label": "YearsOfExperience",
+      "section": "Vacancies",
+      "aliases": [
+        "loc:YearsOfExperience",
+        "dom:Vacancy_YearsOfExperience"
+      ],
+      "rules": "Optional. Whole number.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The years of experience asked for.</p><p><strong>Why it matters.</strong> Shown on the careers site.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Vacancy.QualificationId",
+      "label": "Qualification",
+      "section": "Vacancies",
+      "aliases": [
+        "loc:Qualification",
+        "dom:Vacancy_QualificationId"
+      ],
+      "rules": "Optional. Chosen from Qualification master data.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The qualification asked for.</p><p><strong>Why it matters.</strong> Shown on the careers site.</p>",
       "adminHtml": "",
       "stub": false
     },
     {
       "id": "Vacancy.OnbGroupId",
-      "label": "OnbGroup",
+      "label": "VacancyOnbGroup",
       "section": "Vacancies",
       "aliases": [
-        "loc:OnbGroup",
+        "loc:VacancyOnbGroup",
         "dom:Vacancy_OnbGroupId"
       ],
       "rules": "Optional. Chosen from Onboarding Group master data.",
@@ -337,7 +354,11 @@
         "loc:JobDescription",
         "dom:Vacancy_JobDescription"
       ],
-      "rules": "Optional.",
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.Recruitment.Vacancy",
+        "property": "JobDescription"
+      },
       "when": null,
       "html": "<p><strong>What it is.</strong> The job description.</p><p><strong>Why it matters.</strong> Shown on the vacancy's page on the careers site.</p>",
       "adminHtml": "",

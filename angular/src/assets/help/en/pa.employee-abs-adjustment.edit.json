@@ -5,20 +5,36 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeAbsAdjustment",
   "overviewHtml": "<p>A manual change to the employee's leave — days encashed, adjusted or rounded.</p><p>Payroll pays annual-leave encashment and fractional adjustments falling in the pay period as leave encashment. The as-on-date leave quota used by payroll counts every adjustment except those marked No Impact On Quota.</p><p>Saving an adjustment does not update the employee's leave quota record, so the self-service balance does not change.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeAbsAdjustment.EmployeeId",
+    "dom:EmployeeAbsAdjustment_EmployeeId": "EmployeeAbsAdjustment.EmployeeId",
     "loc:EffectiveDate": "EmployeeAbsAdjustment.EffectiveDate",
     "dom:EmployeeAbsAdjustment_EffectiveDate": "EmployeeAbsAdjustment.EffectiveDate",
-    "loc:AbsenceTypeId": "EmployeeAbsAdjustment.AbsenceTypeId",
+    "loc:AbsenceType": "EmployeeAbsAdjustment.AbsenceTypeId",
     "dom:EmployeeAbsAdjustment_AbsenceTypeId": "EmployeeAbsAdjustment.AbsenceTypeId",
     "loc:AdjustmentType": "EmployeeAbsAdjustment.AdjustmentType",
     "dom:EmployeeAbsAdjustment_AdjustmentType": "EmployeeAbsAdjustment.AdjustmentType",
-    "loc:AdjustmentPaymentType": "EmployeeAbsAdjustment.AdjustmentPaymentType",
-    "dom:EmployeeAbsAdjustment_AdjustmentPaymentType": "EmployeeAbsAdjustment.AdjustmentPaymentType",
     "loc:QuotaAdjusted": "EmployeeAbsAdjustment.QuotaAdjusted",
     "dom:EmployeeAbsAdjustment_QuotaAdjusted": "EmployeeAbsAdjustment.QuotaAdjusted",
+    "loc:AdjustmentPaymentType": "EmployeeAbsAdjustment.AdjustmentPaymentType",
+    "dom:EmployeeAbsAdjustment_AdjustmentPaymentType": "EmployeeAbsAdjustment.AdjustmentPaymentType",
     "loc:Comments": "EmployeeAbsAdjustment.Comments",
     "dom:EmployeeAbsAdjustment_Comments": "EmployeeAbsAdjustment.Comments"
   },
   "fields": [
+    {
+      "id": "EmployeeAbsAdjustment.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeAbsAdjustments",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeAbsAdjustment_EmployeeId"
+      ],
+      "rules": "Required. Chosen from the employee list.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee this record belongs to. Opened from an employee's own file, the employee is already filled in and cannot be changed.</p><p><strong>Example.</strong> E-1042 - Ahmad Al-Salem</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeeAbsAdjustment.EffectiveDate",
       "label": "EffectiveDate",
@@ -35,10 +51,10 @@
     },
     {
       "id": "EmployeeAbsAdjustment.AbsenceTypeId",
-      "label": "AbsenceTypeId",
+      "label": "AbsenceType",
       "section": "EmployeeAbsAdjustments",
       "aliases": [
-        "loc:AbsenceTypeId",
+        "loc:AbsenceType",
         "dom:EmployeeAbsAdjustment_AbsenceTypeId"
       ],
       "rules": "Required. Chosen from Leave Type master data.",
@@ -62,20 +78,6 @@
       "stub": false
     },
     {
-      "id": "EmployeeAbsAdjustment.AdjustmentPaymentType",
-      "label": "AdjustmentPaymentType",
-      "section": "EmployeeAbsAdjustments",
-      "aliases": [
-        "loc:AdjustmentPaymentType",
-        "dom:EmployeeAbsAdjustment_AdjustmentPaymentType"
-      ],
-      "rules": "Required. One of: Pay With Payroll, Pay In Advance.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> When an encashment is paid.</p><p><strong>Example.</strong> Pay With Payroll</p><p><strong>Why it matters.</strong> Pay In Advance adjustments are picked up by off-cycle payroll runs.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "EmployeeAbsAdjustment.QuotaAdjusted",
       "label": "QuotaAdjusted",
       "section": "EmployeeAbsAdjustments",
@@ -86,6 +88,20 @@
       "rules": "Optional. Number.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The number of days adjusted.</p><p><strong>Example.</strong> 5</p><p><strong>Why it matters.</strong> For encashment, the days payroll pays out.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeAbsAdjustment.AdjustmentPaymentType",
+      "label": "AdjustmentPaymentType",
+      "section": "EmployeeAbsAdjustments",
+      "aliases": [
+        "loc:AdjustmentPaymentType",
+        "dom:EmployeeAbsAdjustment_AdjustmentPaymentType"
+      ],
+      "rules": "Required. One of: Pay With Payroll, Pay In Advance.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> When an encashment is paid.</p><p><strong>Example.</strong> Pay With Payroll</p><p><strong>Why it matters.</strong> Pay In Advance adjustments are picked up by off-cycle payroll runs.</p>",
       "adminHtml": "",
       "stub": false
     },

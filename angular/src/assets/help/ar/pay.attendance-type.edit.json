@@ -7,18 +7,14 @@
   "aliasIndex": {
     "loc:Code": "AttendanceType.Code",
     "dom:AttendanceType_Code": "AttendanceType.Code",
-    "loc:NameEn": "AttendanceType.NameEn",
-    "dom:AttendanceType_NameEn": "AttendanceType.NameEn",
-    "loc:NameAr": "AttendanceType.NameAr",
-    "dom:AttendanceType_NameAr": "AttendanceType.NameAr",
-    "loc:WageType": "AttendanceType.WageTypeId",
-    "dom:AttendanceType_WageTypeId": "AttendanceType.WageTypeId",
-    "loc:AccrualPeriod": "AttendanceType.AccrualPeriod",
-    "dom:AttendanceType_AccrualPeriod": "AttendanceType.AccrualPeriod",
     "loc:LinkLeaveQuota": "AttendanceType.LinkLeaveQuotaId",
     "dom:AttendanceType_LinkLeaveQuotaId": "AttendanceType.LinkLeaveQuotaId",
+    "loc:NameEn": "AttendanceType.NameEn",
+    "dom:AttendanceType_NameEn": "AttendanceType.NameEn",
     "loc:IncludePublicHoliday": "AttendanceType.IncludePublicHoliday",
     "dom:AttendanceType_IncludePublicHoliday": "AttendanceType.IncludePublicHoliday",
+    "loc:NameAr": "AttendanceType.NameAr",
+    "dom:AttendanceType_NameAr": "AttendanceType.NameAr",
     "loc:HaveQuotaAccrual": "AttendanceType.HaveQuotaAccrual",
     "dom:AttendanceType_HaveQuotaAccrual": "AttendanceType.HaveQuotaAccrual"
   },
@@ -38,62 +34,6 @@
       "stub": false
     },
     {
-      "id": "AttendanceType.NameEn",
-      "label": "NameEn",
-      "section": "AttendanceTypes",
-      "aliases": [
-        "loc:NameEn",
-        "dom:AttendanceType_NameEn"
-      ],
-      "rules": "إلزامي. يجب ألا يتكرر في هذه القائمة.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> اسم البند بالإنجليزية.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "AttendanceType.NameAr",
-      "label": "NameAr",
-      "section": "AttendanceTypes",
-      "aliases": [
-        "loc:NameAr",
-        "dom:AttendanceType_NameAr"
-      ],
-      "rules": "إلزامي. يجب ألا يتكرر في هذه القائمة.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> اسم البند بالعربية.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "AttendanceType.WageTypeId",
-      "label": "WageType",
-      "section": "AttendanceTypes",
-      "aliases": [
-        "loc:WageType",
-        "dom:AttendanceType_WageTypeId"
-      ],
-      "rules": "اختياري. يُختار من قائمة.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> نوع الأجر الذي تُصرف تحته المواظبة من هذا النوع.</p><p><strong>مثال.</strong> بدل مهمة عمل</p><p><strong>لماذا يهم.</strong> الموظف الذي لديه مواظبة من هذا النوع في فترة الدفع يُحتسب له نوع الأجر هذا أجراً للحضور.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "AttendanceType.AccrualPeriod",
-      "label": "AccrualPeriod",
-      "section": "AttendanceTypes",
-      "aliases": [
-        "loc:AccrualPeriod",
-        "dom:AttendanceType_AccrualPeriod"
-      ],
-      "rules": "إلزامي. إحدى القيم: بلا تراكم، السنة الميلادية، السنة المالية، سنة العمل، نصف سنوي، لكل فترة توظيف، مخصص.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> فترة استحقاق لنوع المواظبة.</p><p><strong>لماذا يهم.</strong> لا يُقرأ حالياً.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "AttendanceType.LinkLeaveQuotaId",
       "label": "LinkLeaveQuota",
       "section": "AttendanceTypes",
@@ -108,6 +48,20 @@
       "stub": false
     },
     {
+      "id": "AttendanceType.NameEn",
+      "label": "NameEn",
+      "section": "AttendanceTypes",
+      "aliases": [
+        "loc:NameEn",
+        "dom:AttendanceType_NameEn"
+      ],
+      "rules": "إلزامي. يجب ألا يتكرر في هذه القائمة.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> اسم البند بالإنجليزية.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "AttendanceType.IncludePublicHoliday",
       "label": "IncludePublicHoliday",
       "section": "AttendanceTypes",
@@ -118,6 +72,20 @@
       "rules": "نعم أو لا.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> ما إذا كانت المواظبة في العطلة الرسمية تُحتسب.</p><p><strong>لماذا يهم.</strong> إذا أُشِّر عليه يُحتسب اليوم مواظبةً ولا يعود يُعامل عطلةً في سجل الوقت. وإلا فلا تضيف المواظبة من هذا النوع في العطلة الرسمية أي وقت.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "AttendanceType.NameAr",
+      "label": "NameAr",
+      "section": "AttendanceTypes",
+      "aliases": [
+        "loc:NameAr",
+        "dom:AttendanceType_NameAr"
+      ],
+      "rules": "إلزامي. يجب ألا يتكرر في هذه القائمة.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> اسم البند بالعربية.</p>",
       "adminHtml": "",
       "stub": false
     },

@@ -18,7 +18,7 @@ For health reimbursement, the amount replaces the employee's share from their gr
 A new exception starts today and has no end (31/12/9999) until you change the dates. Two exceptions for the same employee and benefit cannot cover the same dates; a ticket exception and a health reimbursement exception can.
 
 ## Employee {#EmployeeBenefitException.EmployeeId}
-<!-- alias: loc:Employee, dom:EmployeeBenefitException_EmployeeId -->
+<!-- alias: loc:Employee, dom:EmployeeBenefitException_EmployeeId, dom:EmployeeBenefitException_EmployeeName -->
 
 **What it is.** The employee whose entitlement is overridden. Chosen from the list of employees when the record is opened from the Benefit Exception screen; fixed when it is opened from the employee's own record.
 

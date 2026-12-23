@@ -7,6 +7,7 @@
   "aliasIndex": {
     "loc:Employee": "EmployeeBank.EmployeeId",
     "dom:EmployeeBank_EmployeeId": "EmployeeBank.EmployeeId",
+    "dom:EmployeeBank_Employee": "EmployeeBank.EmployeeId",
     "loc:Bank": "EmployeeBank.BankId",
     "dom:EmployeeBank_BankId": "EmployeeBank.BankId",
     "loc:EffectiveDate": "EmployeeBank.StartDate",
@@ -33,7 +34,8 @@
       "section": "EmployeeBanks",
       "aliases": [
         "loc:Employee",
-        "dom:EmployeeBank_EmployeeId"
+        "dom:EmployeeBank_EmployeeId",
+        "dom:EmployeeBank_Employee"
       ],
       "rules": "Required. Chosen from the employee list.",
       "when": null,

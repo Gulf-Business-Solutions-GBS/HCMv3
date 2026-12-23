@@ -1,4 +1,4 @@
-<div [@routerTransition]>
+<div [@routerTransition] [helpPage]="'rec.application-status.edit'">
     <sub-header [title]="title()" [description]="'ApplicationStatuses' | localize">
         <div role="actions">
             @if (canEdit && summary()) {

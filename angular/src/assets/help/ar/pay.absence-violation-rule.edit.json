@@ -1,0 +1,62 @@
+{
+  "helpId": "pay.absence-violation-rule.edit",
+  "lang": "ar",
+  "title": "قواعد مخالفات الغياب — إنشاء / تحرير",
+  "entity": "HCMv3.PayrollManagement.AbsenceViolationRule",
+  "overviewHtml": "<p>قاعدة للغياب بدون إذن. تُحدد تفاصيلها واستثناءاتها في القوائم الموجودة في الشاشة نفسها.</p>",
+  "aliasIndex": {
+    "loc:Code": "AbsenceViolationRule.Code",
+    "dom:AbsenceViolationRule_Code": "AbsenceViolationRule.Code",
+    "loc:NameEn": "AbsenceViolationRule.NameEn",
+    "dom:AbsenceViolationRule_NameEn": "AbsenceViolationRule.NameEn",
+    "loc:NameAr": "AbsenceViolationRule.NameAr",
+    "dom:AbsenceViolationRule_NameAr": "AbsenceViolationRule.NameAr"
+  },
+  "fields": [
+    {
+      "id": "AbsenceViolationRule.Code",
+      "label": "Code",
+      "section": "AbsenceViolationRules",
+      "aliases": [
+        "loc:Code",
+        "dom:AbsenceViolationRule_Code"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> رمز قصير يعرّف هذا البند في قائمته.</p><p><strong>مثال.</strong> <code>001</code></p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "AbsenceViolationRule.NameEn",
+      "label": "NameEn",
+      "section": "AbsenceViolationRules",
+      "aliases": [
+        "loc:NameEn",
+        "dom:AbsenceViolationRule_NameEn"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> اسم البند بالإنجليزية.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "AbsenceViolationRule.NameAr",
+      "label": "NameAr",
+      "section": "AbsenceViolationRules",
+      "aliases": [
+        "loc:NameAr",
+        "dom:AbsenceViolationRule_NameAr"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> اسم البند بالعربية.</p>",
+      "adminHtml": "",
+      "stub": false
+    }
+  ]
+}

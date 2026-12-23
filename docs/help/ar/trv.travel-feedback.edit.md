@@ -17,6 +17,13 @@ permissions: [Pages.TravelManagement.TravelFeedbacks.Create]
 
 مطالبة الموظف المُدخلة هنا تذهب إلى الموافقة إذا كانت مطالبات السفر مُعدّة للاعتماد، وتُحفظ مباشرة إذا لم تكن كذلك. أما مطالبة المتقدم لوظيفة فتُحفظ مباشرة دائماً، لأن مسار الموافقة يُحدَّد بالموظف الذي يخصه الطلب، والمتقدم لا مدير له ولا وحدة يُوجَّه الطلب من خلالها. والمطالبة التي أُرسلت للاعتماد لا يمكن نقلها لاحقاً من الموظف إلى متقدم لوظيفة.
 
+## Employee {#TravelFeedback.PartyType}
+<!-- alias: loc:Employee, dom:TravelFeedback_PartyType_Employee, dom:TravelFeedback_PartyType_Applicant -->
+
+**ما هو.** يحدد ما إذا كان التقرير من موظف أو من متقدم لوظيفة. اختيار أحدهما يمسح الآخر ويحصر قائمة السفر في سفرات ذلك الشخص.
+
+**لماذا يهم.** تقرير المتقدم يُحفظ بدون اعتماد.
+
 ## Employee {#TravelFeedback.EmployeeId}
 <!-- alias: loc:Employee, dom:TravelFeedback_EmployeeId -->
 
@@ -57,3 +64,12 @@ permissions: [Pages.TravelManagement.TravelFeedbacks.Create]
 **مثال.** 75.500
 
 **القواعد.** إلزامي. رقم.
+
+## TravelFeedbackText {#TravelFeedback.Feedback}
+<!-- alias: loc:TravelFeedbackText, dom:TravelFeedback_Feedback -->
+
+**ما هو.** ما تم خلال السفرة ونتائجها. للتسجيل فقط.
+
+**مثال.** تم الاتفاق على شروط العقد والتوقيع في مايو
+
+**القواعد.** اختياري.

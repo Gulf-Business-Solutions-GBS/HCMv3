@@ -5,6 +5,9 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeAttendanceQuota",
   "overviewHtml": "<p>An attendance entitlement for the employee over a period.</p><p>It is recorded for reference; no calculation reads it at present.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeAttendanceQuota.EmployeeId",
+    "dom:EmployeeAttendanceQuota_EmployeeId": "EmployeeAttendanceQuota.EmployeeId",
+    "dom:EmployeeAttendanceQuota_EmployeeName": "EmployeeAttendanceQuota.EmployeeId",
     "loc:EntitlementFrom": "EmployeeAttendanceQuota.EntitlementFrom",
     "dom:EmployeeAttendanceQuota_EntitlementFrom": "EmployeeAttendanceQuota.EntitlementFrom",
     "loc:EntitlementTo": "EmployeeAttendanceQuota.EntitlementTo",
@@ -19,6 +22,21 @@
     "dom:EmployeeAttendanceQuota_QuotaUsed": "EmployeeAttendanceQuota.QuotaUsed"
   },
   "fields": [
+    {
+      "id": "EmployeeAttendanceQuota.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeAttendanceQuotas",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeAttendanceQuota_EmployeeId",
+        "dom:EmployeeAttendanceQuota_EmployeeName"
+      ],
+      "rules": "Required. Chosen from the employee list.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee this record belongs to. Opened from an employee's own file, the employee is already filled in and cannot be changed.</p><p><strong>Example.</strong> E-1042 - Ahmad Al-Salem</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeeAttendanceQuota.EntitlementFrom",
       "label": "EntitlementFrom",

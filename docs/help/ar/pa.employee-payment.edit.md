@@ -39,15 +39,6 @@ permissions: [Pages.PersonnelAdministration.EmployeePayments.Create]
 
 **القواعد.** إلزامي. تاريخ.
 
-## Amount {#EmployeePayment.Amount}
-<!-- alias: loc:Amount, dom:EmployeePayment_Amount -->
-
-**ما هو.** المبلغ، أو عدد الأيام أو الساعات، حسب نوع الوحدة.
-
-**مثال.** 250.000
-
-**القواعد.** إلزامي. رقم.
-
 ## CurrencyId {#EmployeePayment.CurrencyId}
 <!-- alias: loc:CurrencyId, dom:EmployeePayment_CurrencyId -->
 
@@ -55,7 +46,7 @@ permissions: [Pages.PersonnelAdministration.EmployeePayments.Create]
 
 **مثال.** KWD
 
-**القواعد.** اختياري. يُختار من قائمة العملات.
+**القواعد.** إلزامي. يُختار من قائمة العملات.
 
 ## UnitType {#EmployeePayment.UnitType}
 <!-- alias: loc:UnitType, dom:EmployeePayment_UnitType -->
@@ -68,6 +59,22 @@ permissions: [Pages.PersonnelAdministration.EmployeePayments.Create]
 
 **القواعد.** إلزامي. إحدى القيم: المبلغ، اليوم، ساعة.
 
+## Amount {#EmployeePayment.Amount}
+<!-- alias: loc:Number, dom:EmployeePayment_Amount -->
+
+**ما هو.** المبلغ، أو عدد الأيام أو الساعات، حسب نوع الوحدة.
+
+**مثال.** 250.000
+
+**القواعد.** إلزامي. رقم.
+
+## BillingType {#EmployeePayment.BillingType}
+<!-- alias: loc:BillingType, dom:EmployeePayment_BillingType -->
+
+**ما هو.** يبيّن ما إذا كان نوع الأجر يضاف إلى الراتب (استحقاق) أو يُخصم منه (استقطاع). يؤخذ من نوع الأجر ولا يمكن تغييره هنا. يظهر فقط إذا فُعّل في إعدادات الرواتب.
+
+**مثال.** استحقاق
+
 ## CostCenterId {#EmployeePayment.CostCenterId}
 <!-- alias: loc:CostCenterId, dom:EmployeePayment_CostCenterId -->
 
@@ -78,3 +85,12 @@ permissions: [Pages.PersonnelAdministration.EmployeePayments.Create]
 **لماذا يهم.** يُسجَّل فقط، ولا تقرؤه قيود التكلفة حالياً.
 
 **القواعد.** اختياري. يُختار من قائمة مراكز التكلفة.
+
+## ExpectedAmount {#EmployeePayment.ExpectedAmount}
+<!-- alias: loc:ExpectedAmount, dom:EmployeePayment_ExpectedAmount -->
+
+**ما هو.** تقدير لقيمة هذه الدفعة عند إدخالها بالأيام أو الساعات، بضرب الأيام أو الساعات في أجر الموظف اليومي.
+
+**مثال.** يومان = 96.154
+
+**لماذا يهم.** تقدير فقط ولا يُحفظ، والمبلغ الفعلي يُحتسب عند تشغيل الرواتب. يظهر صفراً إذا كان نوع الأجر بمبلغ ثابت أو لم يكن للموظف راتب أساسي.

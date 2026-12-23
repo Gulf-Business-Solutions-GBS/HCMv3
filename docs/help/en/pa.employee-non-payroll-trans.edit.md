@@ -16,7 +16,7 @@ A payment made to the employee outside payroll -- for example a bonus paid by ch
 Payroll does not pay it. The average bonus calculation does count non-payroll amounts of the bonus wagetype within the period it averages, and the bonus and non-payroll reports show them.
 
 ## WageTypeId {#EmployeeNonPayrollTrans.WageTypeId}
-<!-- alias: loc:WageTypeId, dom:EmployeeNonPayrollTran_WageTypeId -->
+<!-- alias: loc:WageType, dom:EmployeeNonPayrollTran_WageTypeId -->
 
 **What it is.** The pay element the payment is recorded against.
 
@@ -28,15 +28,6 @@ Payroll does not pay it. The average bonus calculation does count non-payroll am
 Maintained under Payroll Management → Wagetypes.
 :::
 
-## PaymentDate {#EmployeeNonPayrollTrans.PaymentDate}
-<!-- alias: loc:PaymentDate, dom:EmployeeNonPayrollTran_PaymentDate -->
-
-**What it is.** The date the payment was made.
-
-**Example.** 15 Mar 2026
-
-**Rules.** Required. Date value.
-
 ## Amount {#EmployeeNonPayrollTrans.Amount}
 <!-- alias: loc:Amount, dom:EmployeeNonPayrollTran_Amount -->
 
@@ -47,13 +38,31 @@ Maintained under Payroll Management → Wagetypes.
 **Rules.** Required. Number.
 
 ## CurrencyId {#EmployeeNonPayrollTrans.CurrencyId}
-<!-- alias: loc:CurrencyId, dom:EmployeeNonPayrollTran_CurrencyId -->
+<!-- alias: loc:Currency, dom:EmployeeNonPayrollTran_CurrencyId -->
 
 **What it is.** The currency of the payment.
 
 **Example.** KWD
 
-**Rules.** Optional. Chosen from Currency master data.
+**Rules.** Required. Chosen from Currency master data.
+
+## PaymentDate {#EmployeeNonPayrollTrans.PaymentDate}
+<!-- alias: loc:PaymentDate, dom:EmployeeNonPayrollTran_PaymentDate -->
+
+**What it is.** The date the payment was made.
+
+**Example.** 15 Mar 2026
+
+**Rules.** Required. Date value.
+
+## IsLocked {#EmployeeNonPayrollTrans.IsLocked}
+<!-- alias: loc:IsLocked, dom:EmployeeNonPayrollTran_IsLocked -->
+
+**What it is.** Marks the record as locked.
+
+**Why it matters.** Shown on the non-payroll report; it does not stop the record being edited.
+
+**Rules.** Yes or no.
 
 ## PayableBy {#EmployeeNonPayrollTrans.PayableBy}
 <!-- alias: loc:PayableBy, dom:EmployeeNonPayrollTran_PayableBy -->
@@ -76,21 +85,3 @@ Maintained under Payroll Management → Wagetypes.
 **Why it matters.** Shown on the non-payroll report.
 
 **Rules.** Optional. Maximum 256 characters.
-
-## IsLocked {#EmployeeNonPayrollTrans.IsLocked}
-<!-- alias: loc:IsLocked, dom:EmployeeNonPayrollTran_IsLocked -->
-
-**What it is.** Marks the record as locked.
-
-**Why it matters.** Shown on the non-payroll report; it does not stop the record being edited.
-
-**Rules.** Yes or no.
-
-## NotificationSent {#EmployeeNonPayrollTrans.NotificationSent}
-<!-- alias: loc:NotificationSent, dom:EmployeeNonPayrollTran_NotificationSent -->
-
-**What it is.** Marks that the employee has been notified.
-
-**Why it matters.** Recorded only; nothing sends or reads it at present.
-
-**Rules.** Yes or no.

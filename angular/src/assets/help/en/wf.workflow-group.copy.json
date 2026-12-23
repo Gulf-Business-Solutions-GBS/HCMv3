@@ -1,0 +1,62 @@
+{
+  "helpId": "wf.workflow-group.copy",
+  "lang": "en",
+  "title": "Copy Workflow Group",
+  "entity": null,
+  "overviewHtml": "<p>Creates a new workflow group with the same lines as an existing one.</p>",
+  "aliasIndex": {
+    "dom:CopyWorkflowGroup_Source": "wf.workflow-group.copy.source",
+    "dom:CopyWorkflowGroup_NameEn": "wf.workflow-group.copy.name-en",
+    "dom:CopyWorkflowGroup_NameAr": "wf.workflow-group.copy.name-ar"
+  },
+  "fields": [
+    {
+      "id": "wf.workflow-group.copy.source",
+      "label": "WorkflowGroup",
+      "section": "WorkflowGroups",
+      "aliases": [
+        "dom:CopyWorkflowGroup_Source"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The workflow group to copy. All its lines are copied with their approval chains and field access.</p><p><strong>Why it matters.</strong> Employees stay in the original group, and the copy is never the default group.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "wf.workflow-group.copy.name-en",
+      "label": "NameEn",
+      "section": "WorkflowGroups",
+      "aliases": [
+        "dom:CopyWorkflowGroup_NameEn"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.Workflow.WorkflowGroup",
+        "property": "NameEn"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The English name of the new workflow group. It must not already be in use.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "wf.workflow-group.copy.name-ar",
+      "label": "NameAr",
+      "section": "WorkflowGroups",
+      "aliases": [
+        "dom:CopyWorkflowGroup_NameAr"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.Workflow.WorkflowGroup",
+        "property": "NameAr"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The Arabic name of the new workflow group.</p>",
+      "adminHtml": "",
+      "stub": false
+    }
+  ]
+}

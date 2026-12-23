@@ -8,7 +8,11 @@
     "loc:Employee": "ProjectRegister.EmployeeId",
     "dom:ProjectRegister_EmployeeId": "ProjectRegister.EmployeeId",
     "loc:Period": "ProjectRegister.Period",
-    "dom:ProjectRegister_Period": "ProjectRegister.Period"
+    "dom:ProjectRegister_Period": "ProjectRegister.Period",
+    "loc:Project": "ProjectRegisterDetail.ProjectId",
+    "loc:WageType": "ProjectRegisterDetail.WageTypeId",
+    "loc:Number": "ProjectRegisterDetail.Number",
+    "loc:Amount": "ProjectRegisterDetail.Amount"
   },
   "fields": [
     {
@@ -36,6 +40,74 @@
       "rules": "Required. Date value.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The payroll period.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "ProjectRegisterDetail.ProjectId",
+      "label": "Project",
+      "section": "ProjectRegisterDetails",
+      "aliases": [
+        "loc:Project"
+      ],
+      "rules": "Required. Chosen from Project master data.",
+      "column": {
+        "entity": "HCMv3.ProjectManagement.ProjectRegisterDetail",
+        "property": "ProjectId"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The project.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "ProjectRegisterDetail.WageTypeId",
+      "label": "WageType",
+      "section": "ProjectRegisterDetails",
+      "aliases": [
+        "loc:WageType"
+      ],
+      "rules": "Required. Chosen from Wage Type master data.",
+      "column": {
+        "entity": "HCMv3.ProjectManagement.ProjectRegisterDetail",
+        "property": "WageTypeId"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The wagetype.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "ProjectRegisterDetail.Number",
+      "label": "Number",
+      "section": "ProjectRegisterDetails",
+      "aliases": [
+        "loc:Number"
+      ],
+      "rules": "Required. Number.",
+      "column": {
+        "entity": "HCMv3.ProjectManagement.ProjectRegisterDetail",
+        "property": "Number"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The share of the pay line's quantity, such as days.</p><p><strong>Example.</strong> 12</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "ProjectRegisterDetail.Amount",
+      "label": "Amount",
+      "section": "ProjectRegisterDetails",
+      "aliases": [
+        "loc:Amount"
+      ],
+      "rules": "Required. Number.",
+      "column": {
+        "entity": "HCMv3.ProjectManagement.ProjectRegisterDetail",
+        "property": "Amount"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The share of the pay line's amount.</p><p><strong>Example.</strong> 450.000</p>",
       "adminHtml": "",
       "stub": false
     }

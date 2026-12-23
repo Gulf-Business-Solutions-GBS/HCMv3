@@ -13,13 +13,6 @@ permissions: [Pages.GeneralMasterInfo.PayeeBankDetails.Create]
 
 للبنك الدافع، الرمز الذي يستخدمه لكل بنك آخر في ملف تحويل الرواتب. وعند إنشاء ملف التحويل لبنك دافع، يُبحث هنا عن بنك كل موظف لمعرفة الرمز الذي يُكتب.
 
-## Bank {#PayeeBankDetail.BankId}
-<!-- alias: loc:Bank, dom:PayeeBankDetail_BankId -->
-
-**ما هو.** البنك الدافع.
-
-**القواعد.** اختياري. يُختار من قائمة البنوك.
-
 ## PayeeBank {#PayeeBankDetail.PayeeBankId}
 <!-- alias: loc:PayeeBank, dom:PayeeBankDetail_PayeeBankId -->
 

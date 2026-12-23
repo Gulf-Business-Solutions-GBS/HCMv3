@@ -5,7 +5,11 @@
   "entity": "HCMv3.TravelManagement.Travel",
   "overviewHtml": "<p>A business trip, with its legs and their costs. Leave the code blank to have the next number given. Trips are not paid through payroll.</p><p><strong>Employee or Applicant</strong> at the top says who is travelling: one of your employees, or a job applicant you are flying in, for example for an interview. A trip is for exactly one of the two; switching clears the other.</p><p>An employee's trip goes to approval exactly like one the employee requests in self-service, and is judged by the same rules: at least one leg is needed, the end date cannot be before the start date, and the dates cannot overlap another trip of the employee's that is approved or waiting for approval. The approver sees the destination, dates and total cost.</p><p>An applicant's trip is saved straight away, without approval: approval is routed through the employee a request is about — their manager, their unit — and an applicant has none. Only the end-date rule applies to it. A trip that has been sent for approval cannot later be moved from the employee to an applicant.</p>",
   "aliasIndex": {
-    "loc:Employee": "Travel.EmployeeId",
+    "loc:Code": "Travel.Code",
+    "dom:Travel_Code": "Travel.Code",
+    "loc:Employee": "Travel.PartyType",
+    "dom:Travel_PartyType_Employee": "Travel.PartyType",
+    "dom:Travel_PartyType_Applicant": "Travel.PartyType",
     "dom:Travel_EmployeeId": "Travel.EmployeeId",
     "loc:Applicant": "Travel.ApplicantId",
     "dom:Travel_ApplicantId": "Travel.ApplicantId",
@@ -17,10 +21,88 @@
     "dom:Travel_EndDate": "Travel.EndDate",
     "loc:TotalTravelCost": "Travel.TotalTravelCost",
     "dom:Travel_TotalTravelCost": "Travel.TotalTravelCost",
+    "loc:TravelPurpose": "Travel.TravelPurpose",
+    "dom:Travel_TravelPurpose": "Travel.TravelPurpose",
     "loc:Comments": "Travel.Comments",
-    "dom:Travel_Comments": "Travel.Comments"
+    "dom:Travel_Comments": "Travel.Comments",
+    "loc:Departure": "TravelDetail.DepartureId",
+    "dom:TravelLeg_DepartureId": "TravelDetail.DepartureId",
+    "loc:Arrival": "TravelDetail.ArrivalId",
+    "dom:TravelLeg_ArrivalId": "TravelDetail.ArrivalId",
+    "loc:DepartureDate": "TravelDetail.DepartureDate",
+    "dom:TravelLeg_DepartureDate": "TravelDetail.DepartureDate",
+    "loc:ArrivalDate": "TravelDetail.ArrivalDate",
+    "dom:TravelLeg_ArrivalDate": "TravelDetail.ArrivalDate",
+    "loc:DepartureTime": "TravelDetail.DepartureTime",
+    "dom:TravelLeg_DepartureTime": "TravelDetail.DepartureTime",
+    "loc:ArrivalTime": "TravelDetail.ArrivalTime",
+    "dom:TravelLeg_ArrivalTime": "TravelDetail.ArrivalTime",
+    "loc:Hotel": "TravelDetail.HotelId",
+    "dom:TravelLeg_HotelId": "TravelDetail.HotelId",
+    "loc:TravelAirline": "TravelDetail.TravelAirlineId",
+    "dom:TravelLeg_TravelAirlineId": "TravelDetail.TravelAirlineId",
+    "loc:TotalNights": "TravelDetail.TotalNights",
+    "dom:TravelLeg_TotalNights": "TravelDetail.TotalNights",
+    "loc:NightStay": "TravelDetail.NightStay",
+    "dom:TravelLeg_NightStay": "TravelDetail.NightStay",
+    "loc:PerDiemPayPercentage": "TravelDetail.PerDiemPayPercentage",
+    "dom:TravelLeg_PerDiemPayPercentage": "TravelDetail.PerDiemPayPercentage",
+    "loc:VisaRequired": "TravelDetail.IsVisaRequired",
+    "dom:TravelLeg_IsVisaRequired": "TravelDetail.IsVisaRequired",
+    "loc:VisaComments": "TravelDetail.VisaComments",
+    "dom:TravelLeg_VisaComments": "TravelDetail.VisaComments",
+    "loc:HotelRequired": "TravelDetail.IsHotelRequired",
+    "dom:TravelLeg_IsHotelRequired": "TravelDetail.IsHotelRequired",
+    "loc:HotelComments": "TravelDetail.HotelComments",
+    "dom:TravelLeg_HotelComments": "TravelDetail.HotelComments",
+    "loc:AnyOtherExpense": "TravelDetail.AnyOtherExpense",
+    "dom:TravelLeg_AnyOtherExpense": "TravelDetail.AnyOtherExpense",
+    "loc:OtherComments": "TravelDetail.OtherComments",
+    "dom:TravelLeg_OtherComments": "TravelDetail.OtherComments",
+    "dom:TravelLeg_Comments": "TravelDetail.Comments",
+    "loc:TotalAmount": "TravelDetail.TotalAmount",
+    "dom:TravelLeg_TotalAmount": "TravelDetail.TotalAmount",
+    "loc:PerDiemRate": "TravelDetail.PerDiemRate",
+    "dom:TravelLeg_PerDiemRate": "TravelDetail.PerDiemRate",
+    "loc:PerDiemAmount": "TravelDetail.PerDiemAmount",
+    "dom:TravelLeg_PerDiemAmount": "TravelDetail.PerDiemAmount",
+    "loc:PerDiemPayAmount": "TravelDetail.PerDiemPayAmount",
+    "dom:TravelLeg_PerDiemPayAmount": "TravelDetail.PerDiemPayAmount",
+    "loc:ExpenseType": "TravelDetailCost.ExpenseTypeId",
+    "loc:Currency": "TravelDetailCost.CurrencyId",
+    "loc:Amount": "TravelDetailCost.Amount"
   },
   "fields": [
+    {
+      "id": "Travel.Code",
+      "label": "Code",
+      "section": "Travels",
+      "aliases": [
+        "loc:Code",
+        "dom:Travel_Code"
+      ],
+      "rules": "Optional. Left blank, the next number is assigned when the record is saved. Must be unique in this list.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> A short code that identifies this item in its list.</p><p><strong>Example.</strong> <code>001</code></p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Travel.PartyType",
+      "label": "Employee",
+      "section": "Travels",
+      "aliases": [
+        "loc:Employee",
+        "dom:Travel_PartyType_Employee",
+        "dom:Travel_PartyType_Applicant"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Whether the trip is for an employee or a job applicant. Choosing one clears the other.</p><p><strong>Why it matters.</strong> An applicant's trip is saved without approval and earns no per diem. Once a trip is sent for approval it cannot be moved to an applicant.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "Travel.EmployeeId",
       "label": "Employee",
@@ -106,6 +188,20 @@
       "stub": false
     },
     {
+      "id": "Travel.TravelPurpose",
+      "label": "TravelPurpose",
+      "section": "Travels",
+      "aliases": [
+        "loc:TravelPurpose",
+        "dom:Travel_TravelPurpose"
+      ],
+      "rules": "Optional. Maximum 4000 characters.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Why the trip is being made, in your own words.</p><p><strong>Example.</strong> Annual supplier review</p><p><strong>Why it matters.</strong> The employee sees it in My Travel. For information only.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "Travel.Comments",
       "label": "Comments",
       "section": "Travels",
@@ -116,6 +212,444 @@
       "rules": "Optional. Maximum 500 characters.",
       "when": null,
       "html": "<p><strong>What it is.</strong> Free-text notes about this record.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.DepartureId",
+      "label": "Departure",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:Departure",
+        "dom:TravelLeg_DepartureId"
+      ],
+      "rules": "Required. Chosen from Travel Destination master data.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "DepartureId"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Where the leg starts.</p><p><strong>Example.</strong> Kuwait</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.ArrivalId",
+      "label": "Arrival",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:Arrival",
+        "dom:TravelLeg_ArrivalId"
+      ],
+      "rules": "Required. Chosen from Travel Destination master data.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "ArrivalId"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Where the leg ends.</p><p><strong>Example.</strong> Dubai</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.DepartureDate",
+      "label": "DepartureDate",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:DepartureDate",
+        "dom:TravelLeg_DepartureDate"
+      ],
+      "rules": "Required. Date value.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "DepartureDate"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The departure date.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.ArrivalDate",
+      "label": "ArrivalDate",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:ArrivalDate",
+        "dom:TravelLeg_ArrivalDate"
+      ],
+      "rules": "Required. Date value.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "ArrivalDate"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The arrival date.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.DepartureTime",
+      "label": "DepartureTime",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:DepartureTime",
+        "dom:TravelLeg_DepartureTime"
+      ],
+      "rules": "Required. Date value.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "DepartureTime"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The departure time.</p><p><strong>Example.</strong> 09:45</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.ArrivalTime",
+      "label": "ArrivalTime",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:ArrivalTime",
+        "dom:TravelLeg_ArrivalTime"
+      ],
+      "rules": "Required. Date value.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "ArrivalTime"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The arrival time.</p><p><strong>Example.</strong> 09:45</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.HotelId",
+      "label": "Hotel",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:Hotel",
+        "dom:TravelLeg_HotelId"
+      ],
+      "rules": "Optional. Chosen from Hotel master data.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "HotelId"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The hotel, if any.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.TravelAirlineId",
+      "label": "TravelAirline",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:TravelAirline",
+        "dom:TravelLeg_TravelAirlineId"
+      ],
+      "rules": "Optional. Chosen from Airline master data.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "TravelAirlineId"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The airline, if any.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.TotalNights",
+      "label": "TotalNights",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:TotalNights",
+        "dom:TravelLeg_TotalNights"
+      ],
+      "rules": "Optional. Whole number.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "TotalNights"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> How many nights are spent at the destination. Used for the expected per diem.</p><p><strong>Example.</strong> 3</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.NightStay",
+      "label": "NightStay",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:NightStay",
+        "dom:TravelLeg_NightStay"
+      ],
+      "rules": "Yes or no.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "NightStay"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Whether the leg includes an overnight stay.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.PerDiemPayPercentage",
+      "label": "PerDiemPayPercentage",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:PerDiemPayPercentage",
+        "dom:TravelLeg_PerDiemPayPercentage"
+      ],
+      "rules": "Optional. Number.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "PerDiemPayPercentage"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The share of this leg's per diem that is to be paid, as a percentage. New legs start at 100.</p><p><strong>Example.</strong> <code>50</code> — half the per diem, for a leg where meals are provided.</p><p><strong>Why it matters.</strong> It does not change the per diem itself, which is the nights times the rate. The expected per diem panel shows both the per diem and the amount to be paid at this percentage. Values below 0 or above 100 are refused. Payroll does not pay travel per diem yet, so nothing is paid from it at present.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.IsVisaRequired",
+      "label": "VisaRequired",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:VisaRequired",
+        "dom:TravelLeg_IsVisaRequired"
+      ],
+      "rules": "Yes or no.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "IsVisaRequired"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Marks that this leg needs a visa, and opens a box for visa notes.</p><p><strong>Why it matters.</strong> For information only: it does not start a visa request or add a cost.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.VisaComments",
+      "label": "VisaComments",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:VisaComments",
+        "dom:TravelLeg_VisaComments"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "VisaComments"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Notes about the visa for this leg. Shown while Visa Required is ticked.</p><p><strong>Example.</strong> Single entry, 30 days</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.IsHotelRequired",
+      "label": "HotelRequired",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:HotelRequired",
+        "dom:TravelLeg_IsHotelRequired"
+      ],
+      "rules": "Yes or no.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "IsHotelRequired"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Marks that this leg needs a hotel, and opens a box for hotel notes.</p><p><strong>Why it matters.</strong> For information only: nothing is booked and no cost is added.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.HotelComments",
+      "label": "HotelComments",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:HotelComments",
+        "dom:TravelLeg_HotelComments"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "HotelComments"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Notes about the hotel for this leg. Shown while Hotel Required is ticked.</p><p><strong>Example.</strong> Near the training center</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.AnyOtherExpense",
+      "label": "AnyOtherExpense",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:AnyOtherExpense",
+        "dom:TravelLeg_AnyOtherExpense"
+      ],
+      "rules": "Yes or no.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "AnyOtherExpense"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Marks that other expenses are expected on this leg, and opens a box to describe them.</p><p><strong>Why it matters.</strong> For information only. To count an expense in the total, add it as a cost line.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.OtherComments",
+      "label": "OtherComments",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:OtherComments",
+        "dom:TravelLeg_OtherComments"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "OtherComments"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> What the other expected expenses are. Shown while Other Expenses Expected is ticked.</p><p><strong>Example.</strong> Conference registration</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.Comments",
+      "label": "Comments",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:Comments",
+        "dom:TravelLeg_Comments"
+      ],
+      "rules": "Optional. Maximum 500 characters.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "Comments"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Free-text notes about this record.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.TotalAmount",
+      "label": "TotalAmount",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:TotalAmount",
+        "dom:TravelLeg_TotalAmount"
+      ],
+      "rules": "Optional. Number.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetail",
+        "property": "TotalAmount"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The sum of this leg's cost lines. The trip's total adds up its legs.</p><p><strong>Example.</strong> 430.000</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.PerDiemRate",
+      "label": "PerDiemRate",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:PerDiemRate",
+        "dom:TravelLeg_PerDiemRate"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The daily allowance for this route, found from the destination and the employee's salary profile and grade on the departure date.</p><p><strong>Example.</strong> 25.000</p><p><strong>Why it matters.</strong> Zero means no matching Travel Per Diem line exists, or the trip is for an applicant.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.PerDiemAmount",
+      "label": "PerDiemAmount",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:PerDiemAmount",
+        "dom:TravelLeg_PerDiemAmount"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The full daily allowance for the leg: Total Nights times the rate.</p><p><strong>Example.</strong> 4 x 25.000 = 100.000</p><p><strong>Why it matters.</strong> A new leg gets a cost line for this amount. Changing the leg later does not update that line, so correct it yourself.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetail.PerDiemPayAmount",
+      "label": "PerDiemPayAmount",
+      "section": "TravelDetails",
+      "aliases": [
+        "loc:PerDiemPayAmount",
+        "dom:TravelLeg_PerDiemPayAmount"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The part of the daily allowance paid with salary: Per Diem Amount times the pay percentage.</p><p><strong>Example.</strong> 100.000 at 50% = 50.000</p><p><strong>Why it matters.</strong> Payroll works it out again in the month the trip starts, for trips in effect.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetailCost.ExpenseTypeId",
+      "label": "ExpenseType",
+      "section": "TravelDetailCosts",
+      "aliases": [
+        "loc:ExpenseType"
+      ],
+      "rules": "Required. Chosen from Expense Type master data.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetailCost",
+        "property": "ExpenseTypeId"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The kind of cost.</p><p><strong>Example.</strong> Air fare</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetailCost.CurrencyId",
+      "label": "Currency",
+      "section": "TravelDetailCosts",
+      "aliases": [
+        "loc:Currency"
+      ],
+      "rules": "Optional. Chosen from Currency master data.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetailCost",
+        "property": "CurrencyId"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The currency the cost was paid in. Optional.</p><p><strong>Example.</strong> USD</p><p><strong>Why it matters.</strong> Totals do not convert currencies; they simply add the amounts. Enter amounts in your own currency if you rely on the total.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelDetailCost.Amount",
+      "label": "Amount",
+      "section": "TravelDetailCosts",
+      "aliases": [
+        "loc:Amount"
+      ],
+      "rules": "Required. Number.",
+      "column": {
+        "entity": "HCMv3.TravelManagement.TravelDetailCost",
+        "property": "Amount"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The amount.</p><p><strong>Example.</strong> 180.000</p>",
       "adminHtml": "",
       "stub": false
     }

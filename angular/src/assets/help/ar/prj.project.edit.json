@@ -18,7 +18,8 @@
     "loc:EndDate": "Project.EndDate",
     "dom:Project_EndDate": "Project.EndDate",
     "loc:Comments": "Project.Comments",
-    "dom:Project_Comments": "Project.Comments"
+    "dom:Project_Comments": "Project.Comments",
+    "loc:WageType": "ProjectWageType.WageTypeId"
   },
   "fields": [
     {
@@ -116,6 +117,23 @@
       "rules": "اختياري. الحد الأقصى 500 حرف.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> ملاحظات نصية حرة عن هذا السجل.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "ProjectWageType.WageTypeId",
+      "label": "WageType",
+      "section": "ProjectWageTypes",
+      "aliases": [
+        "loc:WageType"
+      ],
+      "rules": "إلزامي. يُختار من قائمة أنواع الأجور.",
+      "column": {
+        "entity": "HCMv3.ProjectManagement.ProjectWageType",
+        "property": "WageTypeId"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> نوع الأجر.</p><p><strong>مثال.</strong> الراتب الأساسي</p>",
       "adminHtml": "",
       "stub": false
     }

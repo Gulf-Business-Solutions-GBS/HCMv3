@@ -12,7 +12,10 @@
     "loc:StartDate": "EmployeeProject.StartDate",
     "dom:EmployeeProject_StartDate": "EmployeeProject.StartDate",
     "loc:EndDate": "EmployeeProject.EndDate",
-    "dom:EmployeeProject_EndDate": "EmployeeProject.EndDate"
+    "dom:EmployeeProject_EndDate": "EmployeeProject.EndDate",
+    "loc:Project": "EmployeeProjectDetail.ProjectId",
+    "loc:CalendarDays": "EmployeeProjectDetail.CalendarDays",
+    "loc:WorkDays": "EmployeeProjectDetail.WorkDays"
   },
   "fields": [
     {
@@ -68,6 +71,85 @@
       "rules": "إلزامي. تاريخ.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> آخر يوم يسري فيه هذا السجل.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeProjectDetail.ProjectId",
+      "label": "Project",
+      "section": "EmployeeProjectDetails",
+      "aliases": [
+        "loc:Project"
+      ],
+      "rules": "إلزامي. يُختار من قائمة المشاريع.",
+      "column": {
+        "entity": "HCMv3.ProjectManagement.EmployeeProjectDetail",
+        "property": "ProjectId"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> المشروع.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeProjectDetail.StartDate",
+      "label": "StartDate",
+      "section": "EmployeeProjectDetails",
+      "aliases": [
+        "loc:StartDate"
+      ],
+      "rules": "إلزامي. تاريخ. لا يجوز أن تتداخل فترته مع سجل آخر لمشروع الموظف نفسه والمشروع نفسه.",
+      "column": {
+        "entity": "HCMv3.ProjectManagement.EmployeeProjectDetail",
+        "property": "StartDate"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> أول يوم يسري فيه هذا السجل.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeProjectDetail.EndDate",
+      "label": "EndDate",
+      "section": "EmployeeProjectDetails",
+      "aliases": [
+        "loc:EndDate"
+      ],
+      "rules": "إلزامي. تاريخ.",
+      "column": {
+        "entity": "HCMv3.ProjectManagement.EmployeeProjectDetail",
+        "property": "EndDate"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> آخر يوم يسري فيه هذا السجل.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeProjectDetail.CalendarDays",
+      "label": "CalendarDays",
+      "section": "EmployeeProjectDetails",
+      "aliases": [
+        "loc:CalendarDays"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> جميع الأيام من تاريخ البداية إلى تاريخ النهاية شاملةً اليومين.</p><p><strong>مثال.</strong> 31</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeProjectDetail.WorkDays",
+      "label": "WorkDays",
+      "section": "EmployeeProjectDetails",
+      "aliases": [
+        "loc:WorkDays"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الأيام المحتسبة من سجل وقت الموظف في هذه الفترة: أيام العمل والعطل الرسمية وأيام الراحة.</p><p><strong>مثال.</strong> 26</p><p><strong>لماذا يهم.</strong> الأيام التي ليس لها سجل وقت تُحتسب صفراً، لذا شغّل محرك الوقت أولاً.</p>",
       "adminHtml": "",
       "stub": false
     }

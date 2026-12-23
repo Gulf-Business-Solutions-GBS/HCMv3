@@ -6735,6 +6735,7 @@
     <text name="HelpMaxLength">Maximum length</text>
     <text name="HelpReferences">References</text>
     <text name="HelpPrimaryKey">Primary key</text>
+    <text name="HelpNotStored">Not kept in a database column of its own: it is worked out on the screen, or only guides what the screen does.</text>
     <text name="Copied">Copied</text>
     <text name="HelpSimpleLists">Simple lists</text>
     <text name="GoLiveRowBankMissing">An IBAN is given but no bank. Pick the bank the IBAN is at.</text>

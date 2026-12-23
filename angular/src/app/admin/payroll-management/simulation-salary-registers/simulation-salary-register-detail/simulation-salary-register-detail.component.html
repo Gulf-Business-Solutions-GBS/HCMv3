@@ -1,4 +1,4 @@
-<div [@routerTransition]>
+<div [@routerTransition] [helpPage]="'pay.simulation-salary-register.edit'">
     <sub-header [title]="title()" [description]="'PayrollManagement' | localize">
         <div role="actions">
             @if (canEdit && register()) {

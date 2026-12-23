@@ -18,7 +18,8 @@
     "loc:EndDate": "Project.EndDate",
     "dom:Project_EndDate": "Project.EndDate",
     "loc:Comments": "Project.Comments",
-    "dom:Project_Comments": "Project.Comments"
+    "dom:Project_Comments": "Project.Comments",
+    "loc:WageType": "ProjectWageType.WageTypeId"
   },
   "fields": [
     {
@@ -116,6 +117,23 @@
       "rules": "Optional. Maximum 500 characters.",
       "when": null,
       "html": "<p><strong>What it is.</strong> Free-text notes about this record.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "ProjectWageType.WageTypeId",
+      "label": "WageType",
+      "section": "ProjectWageTypes",
+      "aliases": [
+        "loc:WageType"
+      ],
+      "rules": "Required. Chosen from Wage Type master data.",
+      "column": {
+        "entity": "HCMv3.ProjectManagement.ProjectWageType",
+        "property": "WageTypeId"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The wagetype.</p><p><strong>Example.</strong> Basic Salary</p>",
       "adminHtml": "",
       "stub": false
     }

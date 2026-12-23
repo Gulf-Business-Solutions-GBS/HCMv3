@@ -45,39 +45,39 @@ permissions: [Pages.AccommodationManagement.EmployeeAccommodations.Create]
 
 **ما هو.** الموقع.
 
-**القواعد.** إلزامي. يُختار من قائمة المواقع.
+**القواعد.** اختياري. يُختار من قائمة المواقع.
 
 ## Building {#EmployeeAccommodation.BuildingId}
 <!-- alias: loc:Building, dom:EmployeeAccommodation_BuildingId -->
 
 **ما هو.** المبنى.
 
-**القواعد.** إلزامي. يُختار من قائمة المباني.
+**القواعد.** اختياري. يُختار من قائمة المباني.
 
 ## Floor {#EmployeeAccommodation.FloorId}
 <!-- alias: loc:Floor, dom:EmployeeAccommodation_FloorId -->
 
 **ما هو.** الطابق.
 
-**القواعد.** إلزامي. يُختار من قائمة الطوابق.
+**القواعد.** اختياري. يُختار من قائمة الطوابق.
 
 ## Flat {#EmployeeAccommodation.FlatId}
 <!-- alias: loc:Flat, dom:EmployeeAccommodation_FlatId -->
 
 **ما هو.** الشقة.
 
-**القواعد.** إلزامي. يُختار من قائمة الشقق.
+**القواعد.** اختياري. يُختار من قائمة الشقق.
 
 ## Room {#EmployeeAccommodation.RoomId}
 <!-- alias: loc:Room, dom:EmployeeAccommodation_RoomId -->
 
 **ما هو.** الغرفة.
 
-**القواعد.** إلزامي. يُختار من قائمة الغرف.
+**القواعد.** اختياري. يُختار من قائمة الغرف.
 
 ## Bed {#EmployeeAccommodation.BedId}
 <!-- alias: loc:Bed, dom:EmployeeAccommodation_BedId -->
 
 **ما هو.** السرير.
 
-**القواعد.** إلزامي. يُختار من قائمة الأسرّة.
+**القواعد.** اختياري. يُختار من قائمة الأسرّة.

@@ -5,29 +5,29 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeRemuneration",
   "overviewHtml": "<p>أيام أو ساعات يُدفع أجرها للموظف في تاريخ معين، للموظفين الذين يُدفع لهم باليوم أو بالساعة.</p><p>عندما تكون دورية الأجر الأساسي للموظف يومية أو بالساعة، تجمع الرواتب الأيام أو الساعات المسجلة هنا خلال الشهر وتصرفها بمعدل الأجر الأساسي.</p>",
   "aliasIndex": {
-    "loc:WageTypeId": "EmployeeRemuneration.WageTypeId",
-    "dom:EmployeeRemuneration_WageTypeId": "EmployeeRemuneration.WageTypeId",
+    "loc:Employee": "EmployeeRemuneration.EmployeeId",
+    "dom:EmployeeRemuneration_EmployeeId": "EmployeeRemuneration.EmployeeId",
     "loc:PaymentDate": "EmployeeRemuneration.PaymentDate",
     "dom:EmployeeRemuneration_PaymentDate": "EmployeeRemuneration.PaymentDate",
-    "loc:PaymentNumber": "EmployeeRemuneration.PaymentNumber",
-    "dom:EmployeeRemuneration_PaymentNumber": "EmployeeRemuneration.PaymentNumber",
     "loc:PaymentUnit": "EmployeeRemuneration.PaymentUnit",
     "dom:EmployeeRemuneration_PaymentUnit": "EmployeeRemuneration.PaymentUnit",
+    "loc:PaymentNumber": "EmployeeRemuneration.PaymentNumber",
+    "dom:EmployeeRemuneration_PaymentNumber": "EmployeeRemuneration.PaymentNumber",
     "loc:Comments": "EmployeeRemuneration.Comments",
     "dom:EmployeeRemuneration_Comments": "EmployeeRemuneration.Comments"
   },
   "fields": [
     {
-      "id": "EmployeeRemuneration.WageTypeId",
-      "label": "WageTypeId",
+      "id": "EmployeeRemuneration.EmployeeId",
+      "label": "Employee",
       "section": "EmployeeRemunerations",
       "aliases": [
-        "loc:WageTypeId",
-        "dom:EmployeeRemuneration_WageTypeId"
+        "loc:Employee",
+        "dom:EmployeeRemuneration_EmployeeId"
       ],
-      "rules": "اختياري. يُختار من قائمة أنواع الأجور.",
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
       "when": null,
-      "html": "<p><strong>ما هو.</strong> نوع أجر يُسجَّل مع القيد.</p><p><strong>مثال.</strong> الراتب الأساسي</p><p><strong>لماذا يهم.</strong> يحتسب الاحتساب اليومي وبالساعة كل قيود الشهر أياً كان نوع الأجر فيها.</p>",
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يعود إليه هذا السجل. عند فتح النموذج من ملف الموظف نفسه يكون الموظف محدداً مسبقاً ولا يمكن تغييره.</p><p><strong>مثال.</strong> E-1042 - أحمد السالم</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -46,20 +46,6 @@
       "stub": false
     },
     {
-      "id": "EmployeeRemuneration.PaymentNumber",
-      "label": "PaymentNumber",
-      "section": "EmployeeRemunerations",
-      "aliases": [
-        "loc:PaymentNumber",
-        "dom:EmployeeRemuneration_PaymentNumber"
-      ],
-      "rules": "إلزامي. رقم.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> عدد الأيام أو الساعات.</p><p><strong>مثال.</strong> 22</p><p><strong>لماذا يهم.</strong> لا يجوز أن يكون صفراً. وتُحوَّل الساعات إلى أيام بحسب ساعات عمل الموظف في اليوم.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "EmployeeRemuneration.PaymentUnit",
       "label": "PaymentUnit",
       "section": "EmployeeRemunerations",
@@ -70,6 +56,20 @@
       "rules": "إلزامي. إحدى القيم: أيام، ساعات.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> هل العدد أيام أم ساعات.</p><p><strong>مثال.</strong> أيام</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeRemuneration.PaymentNumber",
+      "label": "PaymentNumber",
+      "section": "EmployeeRemunerations",
+      "aliases": [
+        "loc:PaymentNumber",
+        "dom:EmployeeRemuneration_PaymentNumber"
+      ],
+      "rules": "إلزامي. رقم.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> عدد الأيام أو الساعات.</p><p><strong>مثال.</strong> 22</p><p><strong>لماذا يهم.</strong> لا يجوز أن يكون صفراً. وتُحوَّل الساعات إلى أيام بحسب ساعات عمل الموظف في اليوم.</p>",
       "adminHtml": "",
       "stub": false
     },

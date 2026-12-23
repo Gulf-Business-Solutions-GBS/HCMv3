@@ -18,4 +18,4 @@ A room in a flat. Company housing is set up as a tree: location, building, floor
 
 **What it is.** The flat the room is in.
 
-**Rules.** Required. Chosen from Flat master data.
+**Rules.** Optional. Chosen from Flat master data.

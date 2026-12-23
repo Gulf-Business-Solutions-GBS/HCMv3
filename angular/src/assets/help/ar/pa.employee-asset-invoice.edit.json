@@ -5,6 +5,8 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeAssetInvoice",
   "overviewHtml": "<p>فاتورة شهرية لعهدة يحملها الموظف — كفاتورة الهاتف النقال أو كشف بطاقة الوقود — والجزء الذي يتحمله الموظف منها. وتُفتح من قسم فواتير العهد في سجل الموظف.</p><p>لا يجوز أن يكون للموظف أكثر من فاتورة واحدة للعهدة نفسها في الشهر الواحد (حسب تاريخ الفاتورة). وتُدخل المبالغ كلها يدوياً: فلا يُحتسب شيء منها من بدل العهدة للموظف، ولا تخصم الرواتب شيئاً بناءً على هذه السجلات. ويعرضها تقرير فواتير عهد الموظفين، ويُظهر تقرير خصومات الموظفين المطبوع مبلغ الخصم لكل فاتورة مؤشَّر عليها في شهرها.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeAssetInvoice.EmployeeId",
+    "dom:EmployeeAssetInvoice_EmployeeId": "EmployeeAssetInvoice.EmployeeId",
     "loc:AssetId": "EmployeeAssetInvoice.AssetId",
     "dom:EmployeeAssetInvoice_AssetId": "EmployeeAssetInvoice.AssetId",
     "loc:InvoiceDate": "EmployeeAssetInvoice.InvoiceDate",
@@ -21,6 +23,20 @@
     "dom:EmployeeAssetInvoice_Comments": "EmployeeAssetInvoice.Comments"
   },
   "fields": [
+    {
+      "id": "EmployeeAssetInvoice.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeAssetInvoices",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeAssetInvoice_EmployeeId"
+      ],
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يعود إليه هذا السجل. عند فتح النموذج من ملف الموظف نفسه يكون الموظف محدداً مسبقاً ولا يمكن تغييره.</p><p><strong>مثال.</strong> E-1042 - أحمد السالم</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeeAssetInvoice.AssetId",
       "label": "AssetId",

@@ -29,7 +29,7 @@ Rotations and roster groups apply only when the time setting *EnableRosterDuty* 
 **Rules.** Optional. Chosen from Holiday Calendar master data.
 
 ## Sunday {#DutyPeriod.SundayDutyId}
-<!-- alias: loc:Sunday, dom:DutyPeriod_SundayDutyId -->
+<!-- alias: loc:SundayDuty, dom:DutyPeriod_SundayDutyId -->
 
 **What it is.** The duty on Sundays.
 
@@ -37,10 +37,10 @@ Rotations and roster groups apply only when the time setting *EnableRosterDuty* 
 
 **Why it matters.** Left blank, the employee has no duty that day.
 
-**Rules.** Optional. Chosen from Duty master data.
+**Rules.** Required. Chosen from Duty master data.
 
 ## Monday {#DutyPeriod.MondayDutyId}
-<!-- alias: loc:Monday, dom:DutyPeriod_MondayDutyId -->
+<!-- alias: loc:MondayDuty, dom:DutyPeriod_MondayDutyId -->
 
 **What it is.** The duty on Mondays.
 
@@ -48,10 +48,10 @@ Rotations and roster groups apply only when the time setting *EnableRosterDuty* 
 
 **Why it matters.** Left blank, the employee has no duty that day.
 
-**Rules.** Optional. Chosen from Duty master data.
+**Rules.** Required. Chosen from Duty master data.
 
 ## Tuesday {#DutyPeriod.TuesdayDutyId}
-<!-- alias: loc:Tuesday, dom:DutyPeriod_TuesdayDutyId -->
+<!-- alias: loc:TuesdayDuty, dom:DutyPeriod_TuesdayDutyId -->
 
 **What it is.** The duty on Tuesdays.
 
@@ -59,10 +59,10 @@ Rotations and roster groups apply only when the time setting *EnableRosterDuty* 
 
 **Why it matters.** Left blank, the employee has no duty that day.
 
-**Rules.** Optional. Chosen from Duty master data.
+**Rules.** Required. Chosen from Duty master data.
 
 ## Wednesday {#DutyPeriod.WednesdayDutyId}
-<!-- alias: loc:Wednesday, dom:DutyPeriod_WednesdayDutyId -->
+<!-- alias: loc:WednesdayDuty, dom:DutyPeriod_WednesdayDutyId -->
 
 **What it is.** The duty on Wednesdays.
 
@@ -70,10 +70,10 @@ Rotations and roster groups apply only when the time setting *EnableRosterDuty* 
 
 **Why it matters.** Left blank, the employee has no duty that day.
 
-**Rules.** Optional. Chosen from Duty master data.
+**Rules.** Required. Chosen from Duty master data.
 
 ## Thursday {#DutyPeriod.ThursdayDutyId}
-<!-- alias: loc:Thursday, dom:DutyPeriod_ThursdayDutyId -->
+<!-- alias: loc:ThursdayDuty, dom:DutyPeriod_ThursdayDutyId -->
 
 **What it is.** The duty on Thursdays.
 
@@ -81,10 +81,10 @@ Rotations and roster groups apply only when the time setting *EnableRosterDuty* 
 
 **Why it matters.** Left blank, the employee has no duty that day.
 
-**Rules.** Optional. Chosen from Duty master data.
+**Rules.** Required. Chosen from Duty master data.
 
 ## Friday {#DutyPeriod.FridayDutyId}
-<!-- alias: loc:Friday, dom:DutyPeriod_FridayDutyId -->
+<!-- alias: loc:FridayDuty, dom:DutyPeriod_FridayDutyId -->
 
 **What it is.** The duty on Fridays.
 
@@ -92,10 +92,10 @@ Rotations and roster groups apply only when the time setting *EnableRosterDuty* 
 
 **Why it matters.** Left blank, the employee has no duty that day.
 
-**Rules.** Optional. Chosen from Duty master data.
+**Rules.** Required. Chosen from Duty master data.
 
 ## Saturday {#DutyPeriod.SaturdayDutyId}
-<!-- alias: loc:Saturday, dom:DutyPeriod_SaturdayDutyId -->
+<!-- alias: loc:SaturdayDuty, dom:DutyPeriod_SaturdayDutyId -->
 
 **What it is.** The duty on Saturdays.
 
@@ -103,4 +103,4 @@ Rotations and roster groups apply only when the time setting *EnableRosterDuty* 
 
 **Why it matters.** Left blank, the employee has no duty that day.
 
-**Rules.** Optional. Chosen from Duty master data.
+**Rules.** Required. Chosen from Duty master data.

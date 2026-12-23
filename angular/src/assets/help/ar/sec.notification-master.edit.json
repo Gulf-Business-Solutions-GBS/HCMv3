@@ -12,7 +12,9 @@
     "loc:Criterion": "NotificationMaster.Criterion",
     "dom:NotificationMaster_Criterion": "NotificationMaster.Criterion",
     "loc:IsEnabled": "NotificationMaster.IsEnabled",
-    "dom:NotificationMaster_IsEnabled": "NotificationMaster.IsEnabled"
+    "dom:NotificationMaster_IsEnabled": "NotificationMaster.IsEnabled",
+    "loc:NotificationSubType": "NotificationMaster.NotificationSubTypeId",
+    "dom:NotificationMaster_NotificationSubTypeId": "NotificationMaster.NotificationSubTypeId"
   },
   "fields": [
     {
@@ -68,6 +70,24 @@
       "rules": "نعم أو لا.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> ما إذا كانت القاعدة تعمل.</p><p><strong>مثال.</strong> موقوف ما دمت تختبر المعيار بالمعاينة.</p><p><strong>لماذا يهم.</strong> لا تعمل إلا القواعد المفعّلة. وتعمل المعاينة و\"اعتبارها مُرسلة\" سواء كانت القاعدة مفعّلة أم لا، فيمكنك إعداد القاعدة كاملة قبل تشغيلها.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "NotificationMaster.NotificationSubTypeId",
+      "label": "NotificationSubType",
+      "section": "NotificationMasters",
+      "aliases": [
+        "loc:NotificationSubType",
+        "dom:NotificationMaster_NotificationSubTypeId"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.SystemSecurity.NotificationMaster",
+        "property": "NotificationSubTypeId"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> يحصر الإشعار في نوع واحد ضمن المصدر المختار، مثل نوع معيّن من المستندات. ويتغير عنوان الحقل حسب المصدر. تركه فارغاً يعني جميع الأنواع.</p><p><strong>مثال.</strong> جواز السفر</p><p><strong>لماذا يهم.</strong> لا يمكن اختياره إلا إذا كان للمصدر أنواع فرعية.</p>",
       "adminHtml": "",
       "stub": false
     }

@@ -7,10 +7,12 @@
   "aliasIndex": {
     "loc:Vacancy": "ApplicationStatus.VacancyId",
     "dom:ApplicationStatus_VacancyId": "ApplicationStatus.VacancyId",
-    "loc:ApplicantCVs": "ApplicationStatus.ApplicantCVId",
+    "loc:ApplicantCV": "ApplicationStatus.ApplicantCVId",
     "dom:ApplicationStatus_ApplicantCVId": "ApplicationStatus.ApplicantCVId",
     "loc:AppStatus": "ApplicationStatus.AppStatus",
     "dom:ApplicationStatus_AppStatus": "ApplicationStatus.AppStatus",
+    "loc:FullNameEn": "ApplicationStatus.ApplicantFullNameEn",
+    "dom:ApplicationStatus_ApplicantFullNameEn": "ApplicationStatus.ApplicantFullNameEn",
     "loc:CoverLetter": "ApplicationStatus.CoverLetter",
     "dom:ApplicationStatus_CoverLetter": "ApplicationStatus.CoverLetter"
   },
@@ -31,10 +33,10 @@
     },
     {
       "id": "ApplicationStatus.ApplicantCVId",
-      "label": "ApplicantCVs",
+      "label": "ApplicantCV",
       "section": "ApplicationStatuses",
       "aliases": [
-        "loc:ApplicantCVs",
+        "loc:ApplicantCV",
         "dom:ApplicationStatus_ApplicantCVId"
       ],
       "rules": "اختياري. يُختار من قائمة السير الذاتية للمتقدمين.",
@@ -51,10 +53,25 @@
         "loc:AppStatus",
         "dom:ApplicationStatus_AppStatus"
       ],
-      "rules": "إلزامي. إحدى القيم: تم التقديم، مدرج في القائمة المختصرة، تمت المقابلة، عرض وظيفي، تم التعيين، مرفوض، باشر العمل.",
+      "rules": "إلزامي. إحدى القيم: تم التقديم، مدرج في القائمة المختصرة، تمت المقابلة، عرض وظيفي، تم التعيين، مرفوض، باشر العمل، Interview2، Interview3، OfferAccepted، OfferAcceptedNoShow، RejectOffer، معلق، InternalHire.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> المرحلة التي بلغها الطلب.</p><p><strong>مثال.</strong> القائمة المختصرة</p><p><strong>لماذا يهم.</strong> تنشئ مرحلة <em>التحق</em> الموظف. ويمكن لتقرير حالة الشواغر التصفية بها.</p>",
       "adminHtml": "<p>يحصل الموظف المُنشأ عند <em>التحق</em> على رمز الموظف التالي، ويُبنى اسماه الكاملان من كل أجزاء الاسم، تماماً كما يحدث عند الحفظ في شاشة الموظف. ولا يُنشأ موظف إذا وُجد موظف له الأسماء الإنجليزية نفسها وتاريخ الميلاد نفسه. ويُرفض تغيير الحالة ولا يُنشأ موظف إذا لم تكن للمتقدم جنسية، أو إذا لم يكن تاريخ الالتحاق بعد تاريخ الميلاد، أو إذا كان لموظف نشط الرقم المدني نفسه. صحّح بيانات المتقدم ثم اضبط <em>التحق</em> مرة أخرى.</p>",
+      "stub": false
+    },
+    {
+      "id": "ApplicationStatus.ApplicantFullNameEn",
+      "label": "FullNameEn",
+      "section": "ApplicationStatuses",
+      "aliases": [
+        "loc:FullNameEn",
+        "dom:ApplicationStatus_ApplicantFullNameEn"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> اسم المتقدم صاحب السيرة الذاتية المختارة. يتبع السيرة الذاتية ولا يمكن إدخاله.</p>",
+      "adminHtml": "",
       "stub": false
     },
     {

@@ -183,7 +183,8 @@ So a page may **declare its own topics** instead:
 | `id` | The canonical id, and the Markdown anchor: `## Clock In and Clock Out {#ess.geo-punch.clock}` |
 | `label` | The drawer heading. **A localization key** — the drawer runs it through the localize pipe, so a literal English phrase here would show in English to an Arabic reader. Defaults to `loc`. |
 | `loc` | The `data-help-loc` marker on the template that F1 resolves from. Optional. |
-| `dom` | An input id, for the rare self-service form that has one. Optional. |
+| `dom` | An input id, or a list of them. Optional. |
+| `column` | `Entity.Property` the control is saved to, for the technical panel. Optional; without it the panel says the value is not stored. |
 
 `entity` is optional on such a page, and **no Rules line is generated** — there is no column to read
 a rule off, so anything a topic claims about a limit is prose a human wrote and a human must keep
@@ -197,6 +198,26 @@ half a screen would silently hide the other half's help.
 Conditional topics are the reason to annotate rather than not: the "no duty today" and "out of range"
 warnings carry their markers on the alert elements themselves, so their help appears exactly when the
 warning does.
+
+### 5.5 What is on a form but not in its entity
+
+A form shows more than its entity's columns. All of it is documented:
+
+- **Worked-out values and save options** (Current Balance, Settle Fractional Balance). `extract` picks up any
+  label with an input whose id names no property and gives it a topic, `Entity.InputName`. The technical
+  panel says it is not stored.
+- **Another entity's columns**, usually the lines of a grid. List them on the page as `extraFields`:
+  `{ "id": "SurveyDetail.Question", "label": "Question", "section": "SurveyDetails" }`. The topic is the
+  one on the line entity's own page if it has one. `dom` names the input ids when there are any; a trailing
+  `#` stands for a number (`EmployeeOrgAssignment_OrgLevel#`). `"formOnly": true` marks one that is not stored.
+- `ignoreInputs` still leaves an input out altogether. Nothing uses it at present.
+
+### 5.6 What F1 looks at
+
+F1 answers for what was last clicked, else the focused control, else what the pointer is over. From that
+element the drawer tries, in order: its own id or `data-help-loc`; for a label, the input it is `for`; for a
+grid cell, its column heading; and finally the caption's own words, matched against the page's field labels
+in the user's language. So a label needs no annotation, but its text must be the field's localization key.
 
 ## 6. Channels
 

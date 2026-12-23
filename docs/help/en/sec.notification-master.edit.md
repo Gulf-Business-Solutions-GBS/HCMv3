@@ -70,3 +70,12 @@ Next to it, the **sub type** narrows the rule to one kind of record, and its lab
 **Why it matters.** Only enabled rules run. Preview and Mark these as sent work whether the rule is on or off, so you can prepare a rule fully before switching it on.
 
 **Rules.** Yes or no.
+
+## NotificationSubType {#NotificationMaster.NotificationSubTypeId}
+<!-- alias: loc:NotificationSubType, dom:NotificationMaster_NotificationSubTypeId -->
+
+**What it is.** Limits the notification to one type within the chosen source, such as one kind of document. The label changes to match the source. Empty means all types.
+
+**Example.** Passport
+
+**Why it matters.** It can be chosen only when the source has sub types.

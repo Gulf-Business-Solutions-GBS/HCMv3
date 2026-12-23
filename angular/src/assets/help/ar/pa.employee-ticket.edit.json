@@ -5,6 +5,8 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeTicket",
   "overviewHtml": "<p>استحقاق تذكرة طيران أُخذ أو صُرف للموظف أو أحد المعالين.</p><p>عندما تصرف الدرجة للموظف تذاكر الطيران تلقائياً، ينشئ محرك الوقت هذه السجلات بنفسه في يوم بدء فترة تراكم كل تذكرة. ويقرأ احتساب متوسط التذكرة في الرواتب التذاكرَ في أحدث تاريخ دفع. ولا تحتسب رواتب HCMv3 حالياً صرف تذاكر الطيران من هذه السجلات.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeTicket.EmployeeId",
+    "dom:EmployeeTicket_EmployeeId": "EmployeeTicket.EmployeeId",
     "loc:TicketTypeId": "EmployeeTicket.TicketTypeId",
     "dom:EmployeeTicket_TicketTypeId": "EmployeeTicket.TicketTypeId",
     "loc:TicketDate": "EmployeeTicket.TicketDate",
@@ -17,14 +19,26 @@
     "dom:EmployeeTicket_TicketPaymentType": "EmployeeTicket.TicketPaymentType",
     "loc:Amount": "EmployeeTicket.Amount",
     "dom:EmployeeTicket_Amount": "EmployeeTicket.Amount",
-    "loc:AdvancedTicketPaid": "EmployeeTicket.AdvancedTicketPaid",
-    "dom:EmployeeTicket_AdvancedTicketPaid": "EmployeeTicket.AdvancedTicketPaid",
-    "loc:OverrideAmount": "EmployeeTicket.OverrideAmount",
-    "dom:EmployeeTicket_OverrideAmount": "EmployeeTicket.OverrideAmount",
     "loc:Comments": "EmployeeTicket.Comments",
-    "dom:EmployeeTicket_Comments": "EmployeeTicket.Comments"
+    "dom:EmployeeTicket_Comments": "EmployeeTicket.Comments",
+    "loc:OverrideAmount": "EmployeeTicket.OverrideAmount",
+    "dom:EmployeeTicket_OverrideAmount": "EmployeeTicket.OverrideAmount"
   },
   "fields": [
+    {
+      "id": "EmployeeTicket.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeTickets",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeTicket_EmployeeId"
+      ],
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يعود إليه هذا السجل. عند فتح النموذج من ملف الموظف نفسه يكون الموظف محدداً مسبقاً ولا يمكن تغييره.</p><p><strong>مثال.</strong> E-1042 - أحمد السالم</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeeTicket.TicketTypeId",
       "label": "TicketTypeId",
@@ -75,7 +89,7 @@
         "loc:Compensate",
         "dom:EmployeeTicket_Compensate"
       ],
-      "rules": "اختياري. رقم.",
+      "rules": "إلزامي. رقم.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> عدد التذاكر.</p><p><strong>مثال.</strong> 1</p><p><strong>لماذا يهم.</strong> يطرحه محرك الوقت من الاستحقاق، ويضربه احتساب متوسط التذكرة في أجرة المسار.</p>",
       "adminHtml": "",
@@ -110,16 +124,16 @@
       "stub": false
     },
     {
-      "id": "EmployeeTicket.AdvancedTicketPaid",
-      "label": "AdvancedTicketPaid",
+      "id": "EmployeeTicket.Comments",
+      "label": "Comments",
       "section": "EmployeeTickets",
       "aliases": [
-        "loc:AdvancedTicketPaid",
-        "dom:EmployeeTicket_AdvancedTicketPaid"
+        "loc:Comments",
+        "dom:EmployeeTicket_Comments"
       ],
-      "rules": "اختياري. رقم صحيح.",
+      "rules": "اختياري. الحد الأقصى 4000 حرف.",
       "when": null,
-      "html": "<p><strong>ما هو.</strong> علامة لدفعة تذكرة مقدمة.</p><p><strong>لماذا يهم.</strong> يُسجَّل فقط، ولا تقرؤه الرواتب ولا التقارير حالياً.</p>",
+      "html": "<p><strong>ما هو.</strong> ملاحظات نصية حرة عن هذا السجل.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -134,20 +148,6 @@
       "rules": "نعم أو لا.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> هل يحل المبلغ محل أجرة المسار.</p><p><strong>لماذا يهم.</strong> يحدده محرك الوقت عندما يأخذ المبلغ من استثناء.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "EmployeeTicket.Comments",
-      "label": "Comments",
-      "section": "EmployeeTickets",
-      "aliases": [
-        "loc:Comments",
-        "dom:EmployeeTicket_Comments"
-      ],
-      "rules": "اختياري. الحد الأقصى 4000 حرف.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> ملاحظات نصية حرة عن هذا السجل.</p>",
       "adminHtml": "",
       "stub": false
     }

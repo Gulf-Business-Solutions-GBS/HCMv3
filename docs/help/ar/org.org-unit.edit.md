@@ -13,6 +13,15 @@ permissions: [Pages.OrganizationManagement.OrgUnits]
 
 وحدة في شجرة المنظمة -- الشركة أو القطاع أو القسم وما إلى ذلك -- مع اسميها بالإنجليزية والعربية والوحدة الأم. ولا يجوز أن تتجاوز الشجرة 10 مستويات. اترك الرمز فارغاً ليُعطى الرقم التالي. ويوضع الموظفون في وحدة في تعيينهم التنظيمي، وتجد التقارير وحدة الموظف في كل مستوى بالصعود من تلك الوحدة.
 
+## ParentOrgUnit {#OrgUnitProfile.ParentId}
+<!-- alias: loc:ParentOrgUnit, dom:OrgUnit_ParentId -->
+
+**ما هو.** الوحدة التي تتبعها هذه الوحدة. اتركها فارغة إذا كانت الوحدة في المستوى الأعلى.
+
+**مثال.** المالية
+
+**لماذا يهم.** تغييرها ينقل الوحدة مع كل ما يتبعها إلى موقع جديد في الهيكل. ولا يمكن أن يتجاوز الهيكل 10 مستويات.
+
 ## OrganizationUnitType {#OrgUnitProfile.OrganizationUnitTypeId}
 <!-- alias: loc:OrganizationUnitType, dom:OrgUnit_OrganizationUnitTypeId -->
 

@@ -5,6 +5,8 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeDisciplinary",
   "overviewHtml": "<p>A disciplinary offence recorded against the employee.</p><p>Violation records can be routed for approval. When they are, the reporting employee and work location are required, and on approval the deduction type is set from the violation type's tiers according to how many earlier offences of the same type fall within its repeat period. No deduction is taken in payroll at present.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeDisciplinary.EmployeeId",
+    "dom:EmployeeDisciplinary_EmployeeId": "EmployeeDisciplinary.EmployeeId",
     "loc:OrganizationUnitId": "EmployeeDisciplinary.OrganizationUnitId",
     "dom:EmployeeDisciplinary_OrganizationUnitId": "EmployeeDisciplinary.OrganizationUnitId",
     "loc:WorkLocationId": "EmployeeDisciplinary.WorkLocationId",
@@ -29,6 +31,20 @@
     "dom:EmployeeDisciplinary_Comments": "EmployeeDisciplinary.Comments"
   },
   "fields": [
+    {
+      "id": "EmployeeDisciplinary.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeDisciplinaries",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeDisciplinary_EmployeeId"
+      ],
+      "rules": "Required. Chosen from the employee list.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee this record belongs to. Opened from an employee's own file, the employee is already filled in and cannot be changed.</p><p><strong>Example.</strong> E-1042 - Ahmad Al-Salem</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeeDisciplinary.OrganizationUnitId",
       "label": "OrganizationUnitId",
@@ -121,7 +137,7 @@
         "loc:Severity",
         "dom:EmployeeDisciplinary_Severity"
       ],
-      "rules": "Required. One of: Low, High.",
+      "rules": "Required. One of: Minor, Moderate, Serious, Critical.",
       "when": null,
       "html": "<p><strong>What it is.</strong> How serious the offence is.</p><p><strong>Example.</strong> Low</p>",
       "adminHtml": "",
@@ -135,9 +151,10 @@
         "loc:DisciplinaryDeductionTypeId",
         "dom:EmployeeDisciplinary_DisciplinaryDeductionTypeId"
       ],
-      "rules": "Optional. Chosen from Violation Deduction Type master data.",
+      "rules": null,
+      "column": null,
       "when": null,
-      "html": "<p><strong>What it is.</strong> The penalty applied.</p><p><strong>Example.</strong> One day's pay</p><p><strong>Why it matters.</strong> Set from the violation type's tiers on approval when the record is routed. Not deducted in payroll at present.</p>",
+      "html": "<p><strong>What it is.</strong> The deduction that applies to this violation, worked out from the violation type's escalation steps. View only and not saved.</p>",
       "adminHtml": "",
       "stub": false
     },

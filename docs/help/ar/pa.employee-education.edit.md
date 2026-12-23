@@ -37,17 +37,6 @@ permissions: [Pages.PersonnelAdministration.EmployeeEducations.Create]
 
 **القواعد.** إلزامي. يُختار من قائمة EducationBranch.
 
-## University {#EmployeeEducation.UniversityId}
-<!-- alias: loc:University, dom:EmployeeEducation_UniversityId -->
-
-**ما هو.** الجامعة.
-
-**مثال.** جامعة الكويت
-
-**لماذا يهم.** يُسجَّل للرجوع إليه، ولا يقرؤه أي احتساب أو تقرير حالياً.
-
-**القواعد.** اختياري. يُختار من قائمة الجامعات.
-
 ## Institution {#EmployeeEducation.InstitutionId}
 <!-- alias: loc:Institution, dom:EmployeeEducation_InstitutionId -->
 
@@ -59,6 +48,26 @@ permissions: [Pages.PersonnelAdministration.EmployeeEducations.Create]
 
 **القواعد.** اختياري. يُختار من قائمة الجهات التعليمية.
 
+## University {#EmployeeEducation.UniversityId}
+<!-- alias: loc:University, dom:EmployeeEducation_UniversityId -->
+
+**ما هو.** الجامعة.
+
+**مثال.** جامعة الكويت
+
+**لماذا يهم.** يُسجَّل للرجوع إليه، ولا يقرؤه أي احتساب أو تقرير حالياً.
+
+**القواعد.** اختياري. يُختار من قائمة الجامعات.
+
+## Location {#EmployeeEducation.Location}
+<!-- alias: loc:Location, dom:EmployeeEducation_Location -->
+
+**ما هو.** مكان الدراسة، كنص حر.
+
+**مثال.** الشويخ
+
+**القواعد.** اختياري. الحد الأقصى 256 حرفاً.
+
 ## Country {#EmployeeEducation.CountryId}
 <!-- alias: loc:Country, dom:EmployeeEducation_CountryId -->
 
@@ -69,15 +78,6 @@ permissions: [Pages.PersonnelAdministration.EmployeeEducations.Create]
 **لماذا يهم.** يُسجَّل للرجوع إليه، ولا يقرؤه أي احتساب أو تقرير حالياً.
 
 **القواعد.** اختياري. يُختار من قائمة الدول.
-
-## Location {#EmployeeEducation.Location}
-<!-- alias: loc:Location, dom:EmployeeEducation_Location -->
-
-**ما هو.** مكان الدراسة، كنص حر.
-
-**مثال.** الشويخ
-
-**القواعد.** اختياري. الحد الأقصى 256 حرفاً.
 
 ## DurationOfCourse {#EmployeeEducation.DurationOfCourse}
 <!-- alias: loc:DurationOfCourse, dom:EmployeeEducation_DurationOfCourse -->

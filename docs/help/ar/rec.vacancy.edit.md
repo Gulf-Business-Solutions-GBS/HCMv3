@@ -15,16 +15,54 @@ permissions: [Pages.Recruitment.Vacancies.Create]
 
 ويُعرض تاريخ النشر للمرشحين لكنه لا يخفي الشاغر قبله -- فالشاغر يظهر منذ لحظة فتحه. ويسرد تقرير حالة الشواغر الشواغرَ ومتقدميها.
 
-## VacancyTitle {#Vacancy.VacancyTitle}
-<!-- alias: loc:VacancyTitle, dom:Vacancy_VacancyTitle -->
+## SlaDaysToFill {#Vacancy.SLADaysToFill}
+<!-- alias: loc:SlaDaysToFill, dom:Vacancy_SlaDaysToFill -->
 
-**ما هو.** مسمى الشاغر.
+**ما هو.** الأيام المسموح بها لشغل الشاغر.
 
-**مثال.** محاسب أول
+**لماذا يهم.** لا يُقرأ حالياً -- يُحفظ للرجوع إليه.
 
-**لماذا يهم.** يُعرض ويُبحث عنه في موقع الوظائف.
+**القواعد.** اختياري. رقم صحيح.
 
-**القواعد.** إلزامي.
+## IsBudgeted {#Vacancy.IsBudgeted}
+<!-- alias: loc:IsBudgeted, dom:Vacancy_IsBudgeted -->
+
+**ما هو.** ما إذا كانت الوظيفة ضمن الموازنة.
+
+**لماذا يهم.** لا يُقرأ حالياً -- يُحفظ للرجوع إليه.
+
+**القواعد.** نعم أو لا.
+
+## TemplateOnbGroupId {#Vacancy.TemplateOnbGroupId}
+<!-- alias: loc:VacancyTemplate, dom:Vacancy_TemplateOnbGroupId -->
+
+**ما هو.** نموذج مجموعة تهيئة للشاغر.
+
+**لماذا يهم.** لا يُقرأ حالياً -- يُحفظ للرجوع إليه.
+
+**القواعد.** اختياري. يُختار من قائمة.
+
+## Position {#Vacancy.PositionId}
+<!-- alias: loc:Position, dom:Vacancy_PositionId -->
+
+**ما هو.** الوظيفة التي يُراد شغلها بهذا الشاغر.
+
+**مثال.** `P-0142` - محاسب أول، المالية
+
+**لماذا يهم.** لا يُقرأ حالياً -- يُحفظ للرجوع إليه.
+
+**القواعد.** اختياري. يُختار من قائمة الوظائف.
+
+## VacancyStatus {#Vacancy.VacancyStatus}
+<!-- alias: loc:VacancyStatus, dom:Vacancy_VacancyStatus -->
+
+**ما هو.** وضع الشاغر.
+
+**مثال.** مفتوح
+
+**لماذا يهم.** لا تُعرض في موقع الوظائف إلا الشواغر *المفتوحة*.
+
+**القواعد.** إلزامي. إحدى القيم: مفتوح، Filled، معلق، Dropped.
 
 ## JobTitle {#Vacancy.JobTitleId}
 <!-- alias: loc:JobTitle, dom:Vacancy_JobTitleId -->
@@ -34,15 +72,6 @@ permissions: [Pages.Recruitment.Vacancies.Create]
 **لماذا يهم.** يمكن للمرشحين في موقع الوظائف تصفية الشواغر به.
 
 **القواعد.** إلزامي. يُختار من قائمة المسميات الوظيفية.
-
-## OrganizationUnit {#Vacancy.OrganizationUnitId}
-<!-- alias: loc:OrganizationUnit, dom:Vacancy_OrganizationUnitId -->
-
-**ما هو.** الإدارة التي يتبعها الشاغر.
-
-**لماذا يهم.** يُعرض إدارةً في موقع الوظائف.
-
-**القواعد.** إلزامي. يُختار من قائمة.
 
 ## RequestionDate {#Vacancy.RequestionDate}
 <!-- alias: loc:RequestionDate, dom:Vacancy_RequestionDate -->
@@ -60,7 +89,7 @@ permissions: [Pages.Recruitment.Vacancies.Create]
 
 **لماذا يهم.** يُعرض في موقع الوظائف وفي تقارير الشواغر، ولا يخفي الشاغر قبل ذلك التاريخ.
 
-**القواعد.** اختياري. تاريخ.
+**القواعد.** إلزامي. تاريخ.
 
 ## ClosingDate {#Vacancy.ClosingDate}
 <!-- alias: loc:ClosingDate, dom:Vacancy_ClosingDate -->
@@ -71,83 +100,16 @@ permissions: [Pages.Recruitment.Vacancies.Create]
 
 **لماذا يهم.** بعده يختفي الشاغر من موقع الوظائف.
 
-**القواعد.** اختياري. تاريخ.
+**القواعد.** إلزامي. تاريخ.
 
-## VacancyStatus {#Vacancy.VacancyStatus}
-<!-- alias: loc:VacancyStatus, dom:Vacancy_VacancyStatus -->
+## OrganizationUnit {#Vacancy.OrganizationUnitId}
+<!-- alias: loc:OrganizationUnit, dom:Vacancy_OrganizationUnitId -->
 
-**ما هو.** وضع الشاغر.
+**ما هو.** الإدارة التي يتبعها الشاغر.
 
-**مثال.** مفتوح
+**لماذا يهم.** يُعرض إدارةً في موقع الوظائف.
 
-**لماذا يهم.** لا تُعرض في موقع الوظائف إلا الشواغر *المفتوحة*.
-
-**القواعد.** إلزامي. إحدى القيم: مفتوح، Filled، معلق، Dropped.
-
-## EmploymentType {#Vacancy.EmploymentType}
-<!-- alias: loc:EmploymentType, dom:Vacancy_EmploymentType -->
-
-**ما هو.** دوام كامل أو جزئي.
-
-**لماذا يهم.** يُعرض في موقع الوظائف.
-
-**القواعد.** إلزامي. إحدى القيم: FullTime، PartTime.
-
-## SlaDaysToFill {#Vacancy.SLADaysToFill}
-<!-- alias: loc:SlaDaysToFill, dom:Vacancy_SlaDaysToFill -->
-
-**ما هو.** الأيام المسموح بها لشغل الشاغر.
-
-**لماذا يهم.** لا يُقرأ حالياً -- يُحفظ للرجوع إليه.
-
-**القواعد.** اختياري. رقم صحيح.
-
-## TotalVacancy {#Vacancy.TotalVacancy}
-<!-- alias: loc:TotalVacancy, dom:Vacancy_TotalVacancy -->
-
-**ما هو.** عدد الوظائف التي يخصها الشاغر.
-
-**لماذا يهم.** لا يُقرأ حالياً -- يُحفظ للرجوع إليه.
-
-**القواعد.** اختياري. رقم صحيح.
-
-## YearsOfExperience {#Vacancy.YearsOfExperience}
-<!-- alias: loc:YearsOfExperience, dom:Vacancy_YearsOfExperience -->
-
-**ما هو.** سنوات الخبرة المطلوبة.
-
-**لماذا يهم.** يُعرض في موقع الوظائف.
-
-**القواعد.** اختياري. رقم صحيح.
-
-## MonthlySalaryRange {#Vacancy.MonthlySalaryRange}
-<!-- alias: loc:MonthlySalaryRange, dom:Vacancy_MonthlySalaryRange -->
-
-**ما هو.** نطاق الراتب المعروض.
-
-**لماذا يهم.** لا يُقرأ حالياً -- يُحفظ للرجوع إليه.
-
-**القواعد.** اختياري. الحد الأقصى 100 حرف.
-
-## Qualification {#Vacancy.QualificationId}
-<!-- alias: loc:Qualification, dom:Vacancy_QualificationId -->
-
-**ما هو.** المؤهل المطلوب.
-
-**لماذا يهم.** يُعرض في موقع الوظائف.
-
-**القواعد.** اختياري. يُختار من قائمة المؤهلات.
-
-## Position {#Vacancy.PositionId}
-<!-- alias: loc:Position, dom:Vacancy_PositionId -->
-
-**ما هو.** الوظيفة التي يُراد شغلها بهذا الشاغر.
-
-**مثال.** `P-0142` - محاسب أول، المالية
-
-**لماذا يهم.** لا يُقرأ حالياً -- يُحفظ للرجوع إليه.
-
-**القواعد.** اختياري. يُختار من قائمة الوظائف.
+**القواعد.** إلزامي. يُختار من قائمة.
 
 ## Recruiter {#Vacancy.RecruiterId}
 <!-- alias: loc:Recruiter, dom:Vacancy_RecruiterId -->
@@ -157,6 +119,26 @@ permissions: [Pages.Recruitment.Vacancies.Create]
 **لماذا يهم.** لا يُقرأ حالياً -- يُحفظ للرجوع إليه.
 
 **القواعد.** اختياري. يُختار من قائمة الموظفين.
+
+## VacancyTitle {#Vacancy.VacancyTitle}
+<!-- alias: loc:VacancyTitle, dom:Vacancy_VacancyTitle -->
+
+**ما هو.** مسمى الشاغر.
+
+**مثال.** محاسب أول
+
+**لماذا يهم.** يُعرض ويُبحث عنه في موقع الوظائف.
+
+**القواعد.** إلزامي.
+
+## ActualDaysToFill {#Vacancy.ActualDaysToFill}
+<!-- alias: loc:ActualDaysToFill, dom:Vacancy_ActualDaysToFill -->
+
+**ما هو.** عدد الأيام من نشر الشاغر حتى آخر تاريخ التحاق بين المتقدمين الذين التحقوا بالعمل. يحتسبه النظام.
+
+**مثال.** 42
+
+**لماذا يهم.** يبقى صفراً حتى يلتحق أحد المتقدمين.
 
 ## Location {#Vacancy.WorkLocationId}
 <!-- alias: loc:Location, dom:Vacancy_WorkLocationId -->
@@ -169,26 +151,53 @@ permissions: [Pages.Recruitment.Vacancies.Create]
 
 **القواعد.** اختياري. يُختار من قائمة.
 
-## IsBudgeted {#Vacancy.IsBudgeted}
-<!-- alias: loc:IsBudgeted, dom:Vacancy_IsBudgeted -->
+## TotalVacancy {#Vacancy.TotalVacancy}
+<!-- alias: loc:TotalVacancy, dom:Vacancy_TotalVacancy -->
 
-**ما هو.** ما إذا كانت الوظيفة ضمن الموازنة.
-
-**لماذا يهم.** لا يُقرأ حالياً -- يُحفظ للرجوع إليه.
-
-**القواعد.** نعم أو لا.
-
-## TemplateOnbGroupId {#Vacancy.TemplateOnbGroupId}
-<!-- alias: loc:TemplateOnbGroupId, dom:Vacancy_TemplateOnbGroupId -->
-
-**ما هو.** نموذج مجموعة تهيئة للشاغر.
+**ما هو.** عدد الوظائف التي يخصها الشاغر.
 
 **لماذا يهم.** لا يُقرأ حالياً -- يُحفظ للرجوع إليه.
 
-**القواعد.** اختياري. يُختار من قائمة.
+**القواعد.** اختياري. رقم صحيح.
+
+## MonthlySalaryRange {#Vacancy.MonthlySalaryRange}
+<!-- alias: loc:MonthlySalaryRange, dom:Vacancy_MonthlySalaryRange -->
+
+**ما هو.** نطاق الراتب المعروض.
+
+**لماذا يهم.** لا يُقرأ حالياً -- يُحفظ للرجوع إليه.
+
+**القواعد.** اختياري. الحد الأقصى 100 حرف.
+
+## EmploymentType {#Vacancy.EmploymentType}
+<!-- alias: loc:EmploymentType, dom:Vacancy_EmploymentType -->
+
+**ما هو.** دوام كامل أو جزئي.
+
+**لماذا يهم.** يُعرض في موقع الوظائف.
+
+**القواعد.** إلزامي. إحدى القيم: FullTime، PartTime.
+
+## YearsOfExperience {#Vacancy.YearsOfExperience}
+<!-- alias: loc:YearsOfExperience, dom:Vacancy_YearsOfExperience -->
+
+**ما هو.** سنوات الخبرة المطلوبة.
+
+**لماذا يهم.** يُعرض في موقع الوظائف.
+
+**القواعد.** اختياري. رقم صحيح.
+
+## Qualification {#Vacancy.QualificationId}
+<!-- alias: loc:Qualification, dom:Vacancy_QualificationId -->
+
+**ما هو.** المؤهل المطلوب.
+
+**لماذا يهم.** يُعرض في موقع الوظائف.
+
+**القواعد.** اختياري. يُختار من قائمة المؤهلات.
 
 ## OnbGroup {#Vacancy.OnbGroupId}
-<!-- alias: loc:OnbGroup, dom:Vacancy_OnbGroupId -->
+<!-- alias: loc:VacancyOnbGroup, dom:Vacancy_OnbGroupId -->
 
 **ما هو.** مجموعة التهيئة لمن يُعيَّنون على الشاغر.
 

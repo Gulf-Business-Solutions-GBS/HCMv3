@@ -13,26 +13,6 @@ permissions: [Pages.PayrollManagement.AttendanceTypes.Create]
 
 A kind of attendance away from the normal routine -- business trip, training, on-site duty -- recorded as employee attendance. It decides whether those days count as paid time, whether they fall on weekends and holidays, and whether they earn leave.
 
-## WageType {#AttendanceType.WageTypeId}
-<!-- alias: loc:WageType, dom:AttendanceType_WageTypeId -->
-
-**What it is.** The wagetype attendance of this type is paid under.
-
-**Example.** Business Trip Allowance
-
-**Why it matters.** An employee with attendance of this type in the pay period has this wagetype calculated as attendance pay.
-
-**Rules.** Optional. Chosen from a list.
-
-## AccrualPeriod {#AttendanceType.AccrualPeriod}
-<!-- alias: loc:AccrualPeriod, dom:AttendanceType_AccrualPeriod -->
-
-**What it is.** An accrual period for the attendance type.
-
-**Why it matters.** Not read at present.
-
-**Rules.** Required. One of: No Accrual, Calendar Year, Fiscal Year, Work Year, Bi-Annual, Per Employment, Custom.
-
 ## LinkLeaveQuota {#AttendanceType.LinkLeaveQuotaId}
 <!-- alias: loc:LinkLeaveQuota, dom:AttendanceType_LinkLeaveQuotaId -->
 

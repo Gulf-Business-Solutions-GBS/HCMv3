@@ -7,12 +7,12 @@
   "aliasIndex": {
     "loc:Company": "CVWorkExp.Company",
     "dom:CVWorkExp_Company": "CVWorkExp.Company",
-    "loc:Position": "CVWorkExp.Position",
-    "dom:CVWorkExp_Position": "CVWorkExp.Position",
     "loc:StartDate": "CVWorkExp.StartDate",
     "dom:CVWorkExp_StartDate": "CVWorkExp.StartDate",
     "loc:EndDate": "CVWorkExp.EndDate",
     "dom:CVWorkExp_EndDate": "CVWorkExp.EndDate",
+    "loc:Position": "CVWorkExp.Position",
+    "dom:CVWorkExp_Position": "CVWorkExp.Position",
     "loc:Responsibilities": "CVWorkExp.Responsibilities",
     "dom:CVWorkExp_Responsibilities": "CVWorkExp.Responsibilities"
   },
@@ -28,20 +28,6 @@
       "rules": "اختياري. الحد الأقصى 256 حرفاً.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> جهة العمل.</p><p><strong>مثال.</strong> شركة الخليج التجارية</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "CVWorkExp.Position",
-      "label": "Position",
-      "section": "CVWorkExps",
-      "aliases": [
-        "loc:Position",
-        "dom:CVWorkExp_Position"
-      ],
-      "rules": "اختياري. الحد الأقصى 256 حرفاً.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> الوظيفة المشغولة.</p><p><strong>مثال.</strong> محاسب</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -70,6 +56,20 @@
       "rules": "اختياري. تاريخ.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> آخر يوم يسري فيه هذا السجل.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "CVWorkExp.Position",
+      "label": "Position",
+      "section": "CVWorkExps",
+      "aliases": [
+        "loc:Position",
+        "dom:CVWorkExp_Position"
+      ],
+      "rules": "اختياري. الحد الأقصى 256 حرفاً.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الوظيفة المشغولة.</p><p><strong>مثال.</strong> محاسب</p>",
       "adminHtml": "",
       "stub": false
     },

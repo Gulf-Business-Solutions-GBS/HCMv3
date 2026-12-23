@@ -35,28 +35,6 @@ One working day's pattern: when the shift starts and ends, its break, and whethe
 
 **Rules.** Optional. Time of day.
 
-## FlexiStartTime {#Duty.FlexiStartTime}
-<!-- alias: loc:FlexiStartTime, dom:Duty_FlexiStartTime -->
-
-**What it is.** The start of the window for reading punches on a flexible day.
-
-**Example.** `06:00`
-
-**Why it matters.** For employees whose time policy is flexi time or planned time, the time engine reads the day's clock-in and clock-out from between the flexi start and flexi end.
-
-**Rules.** Optional. Time of day.
-
-## FlexiEndTime {#Duty.FlexiEndTime}
-<!-- alias: loc:FlexiEndTime, dom:Duty_FlexiEndTime -->
-
-**What it is.** The end of the window for reading punches on a flexible day.
-
-**Example.** `20:00`
-
-**Why it matters.** An end earlier than the start means the window runs past midnight.
-
-**Rules.** Optional. Time of day.
-
 ## BreakShift {#Duty.BreakShiftId}
 <!-- alias: loc:BreakShift, dom:Duty_BreakShiftId -->
 
@@ -79,21 +57,36 @@ One working day's pattern: when the shift starts and ends, its break, and whethe
 
 **Rules.** Optional. Chosen from Overtime Type master data.
 
-## AllowTransStart {#Duty.AllowTransStart}
-<!-- alias: loc:AllowTransStart, dom:Duty_AllowTransStart -->
+## FlexiStartTime {#Duty.FlexiStartTime}
+<!-- alias: loc:FlexiStartTime, dom:Duty_FlexiStartTime -->
 
-**What it is.** Whether a leave may start on this duty's days when they are off days.
+**What it is.** The start of the window for reading punches on a flexible day.
 
-**Why it matters.** Not read at present.
+**Example.** `06:00`
 
-**Rules.** Yes or no.
+**Why it matters.** For employees whose time policy is flexi time or planned time, the time engine reads the day's clock-in and clock-out from between the flexi start and flexi end.
 
-## AllowTransEnd {#Duty.AllowTransEnd}
-<!-- alias: loc:AllowTransEnd, dom:Duty_AllowTransEnd -->
+**Rules.** Optional. Time of day.
 
-**What it is.** Whether weekly offs and rest days on this duty can count towards a leave's days.
+## FlexiEndTime {#Duty.FlexiEndTime}
+<!-- alias: loc:FlexiEndTime, dom:Duty_FlexiEndTime -->
 
-**Why it matters.** When the system counts days forward to find where a leave ends, a weekly off or rest day on a duty without this ticked is skipped. Public holidays are always skipped.
+**What it is.** The end of the window for reading punches on a flexible day.
+
+**Example.** `20:00`
+
+**Why it matters.** An end earlier than the start means the window runs past midnight.
+
+**Rules.** Optional. Time of day.
+
+## IsActive {#Duty.IsActive}
+<!-- alias: loc:IsActive, dom:Duty_IsActive -->
+
+**What it is.** Whether the duty is still in use.
+
+**Example.** Unticked for a Ramadan shift outside Ramadan.
+
+**Why it matters.** Only active duties are offered in the duty pickers -- substitute duty, duty periods and time registers. A record that already names an inactive duty keeps showing it. New duties start active.
 
 **Rules.** Yes or no.
 
@@ -126,22 +119,29 @@ One working day's pattern: when the shift starts and ends, its break, and whethe
 
 **Rules.** Yes or no.
 
+## AllowTransStart {#Duty.AllowTransStart}
+<!-- alias: loc:AllowTransStart, dom:Duty_AllowTransStart -->
+
+**What it is.** Whether a leave may start on this duty's days when they are off days.
+
+**Why it matters.** Not read at present.
+
+**Rules.** Yes or no.
+
+## AllowTransEnd {#Duty.AllowTransEnd}
+<!-- alias: loc:AllowTransEnd, dom:Duty_AllowTransEnd -->
+
+**What it is.** Whether weekly offs and rest days on this duty can count towards a leave's days.
+
+**Why it matters.** When the system counts days forward to find where a leave ends, a weekly off or rest day on a duty without this ticked is skipped. Public holidays are always skipped.
+
+**Rules.** Yes or no.
+
 ## IsHalfDay {#Duty.IsHalfDay}
 <!-- alias: loc:IsHalfDay, dom:Duty_IsHalfDay -->
 
 **What it is.** Whether this duty is a half working day.
 
 **Why it matters.** Shown on the roster schedule viewer only; the time engine does not treat the day differently.
-
-**Rules.** Yes or no.
-
-## IsActive {#Duty.IsActive}
-<!-- alias: loc:IsActive, dom:Duty_IsActive -->
-
-**What it is.** Whether the duty is still in use.
-
-**Example.** Unticked for a Ramadan shift outside Ramadan.
-
-**Why it matters.** Only active duties are offered in the duty pickers -- substitute duty, duty periods and time registers. A record that already names an inactive duty keeps showing it. New duties start active.
 
 **Rules.** Yes or no.

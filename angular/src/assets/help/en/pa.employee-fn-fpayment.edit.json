@@ -5,36 +5,70 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeFnFPayment",
   "overviewHtml": "<p>The employee's full and final settlement at the end of service.</p><p>An end-of-service payroll run includes employees whose compensation date falls in its period, and needs a settlement whose compensation date equals the run's payment date. The amounts, days and counts on this form are recorded for reference: payroll calculates the settlement itself and does not read them at present.</p><p>When the employee still owes on a loan, the form shows <strong>Settle the open loans in this payment</strong>. Tick it to recover the whole remaining loan balance on the compensation date; without it, an employee with an open loan cannot be settled.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeFnFPayment.EmployeeId",
+    "dom:EmployeeFnFPayment_EmployeeId": "EmployeeFnFPayment.EmployeeId",
+    "dom:EmployeeFnFPayment_EmployeeName": "EmployeeFnFPayment.EmployeeId",
     "loc:CompensationDate": "EmployeeFnFPayment.CompensationDate",
     "dom:EmployeeFnFPayment_CompensationDate": "EmployeeFnFPayment.CompensationDate",
-    "loc:EmployeeActionId": "EmployeeFnFPayment.EmployeeActionId",
-    "dom:EmployeeFnFPayment_EmployeeActionId": "EmployeeFnFPayment.EmployeeActionId",
-    "loc:EmployeeBasicPayDetailId": "EmployeeFnFPayment.EmployeeBasicPayDetailId",
-    "dom:EmployeeFnFPayment_EmployeeBasicPayDetailId": "EmployeeFnFPayment.EmployeeBasicPayDetailId",
+    "loc:LeaveAccrualDays": "EmployeeFnFPayment.LeaveAccrualDays",
+    "dom:EmployeeFnFPayment_LeaveAccrualDays": "EmployeeFnFPayment.LeaveAccrualDays",
+    "loc:LeaveRemainingDays": "EmployeeFnFPayment.LeaveRemainingDays",
+    "dom:EmployeeFnFPayment_LeaveRemainingDays": "EmployeeFnFPayment.LeaveRemainingDays",
     "loc:LeaveCompensateDays": "EmployeeFnFPayment.LeaveCompensateDays",
     "dom:EmployeeFnFPayment_LeaveCompensateDays": "EmployeeFnFPayment.LeaveCompensateDays",
+    "loc:ExpectedLeaveAmount": "EmployeeFnFPayment.ExpectedLeaveAmount",
+    "dom:EmployeeFnFPayment_ExpectedLeaveAmount": "EmployeeFnFPayment.ExpectedLeaveAmount",
+    "loc:IndemnityAccrualDays": "EmployeeFnFPayment.GratuityAccrualDays",
+    "dom:EmployeeFnFPayment_GratuityAccrualDays": "EmployeeFnFPayment.GratuityAccrualDays",
+    "loc:IndemnityRemainingDays": "EmployeeFnFPayment.GratuityRemDays",
+    "dom:EmployeeFnFPayment_GratuityRemDays": "EmployeeFnFPayment.GratuityRemDays",
     "loc:GratuityCompensateDays": "EmployeeFnFPayment.GratuityCompensateDays",
     "dom:EmployeeFnFPayment_GratuityCompensateDays": "EmployeeFnFPayment.GratuityCompensateDays",
+    "loc:SuggestedCompensateDays": "EmployeeFnFPayment.SuggestedCompensateDays",
+    "dom:EmployeeFnFPayment_SuggestedCompensateDays": "EmployeeFnFPayment.SuggestedCompensateDays",
     "loc:IndemnityCompensateAmount": "EmployeeFnFPayment.IndemnityCompensateAmount",
     "dom:EmployeeFnFPayment_IndemnityCompensateAmount": "EmployeeFnFPayment.IndemnityCompensateAmount",
+    "loc:SuggestedCompensateAmount": "EmployeeFnFPayment.SuggestedCompensateAmount",
+    "dom:EmployeeFnFPayment_SuggestedCompensateAmount": "EmployeeFnFPayment.SuggestedCompensateAmount",
     "loc:IndemnityPayAdjustment": "EmployeeFnFPayment.IndemnityPayAdjustment",
     "dom:EmployeeFnFPayment_IndemnityPayAdjustment": "EmployeeFnFPayment.IndemnityPayAdjustment",
-    "loc:TicketCompensateCount": "EmployeeFnFPayment.TicketCompensateCount",
-    "dom:EmployeeFnFPayment_TicketCompensateCount": "EmployeeFnFPayment.TicketCompensateCount",
-    "loc:Dependant1TicketCompensateCount": "EmployeeFnFPayment.Dependant1TicketCompensateCount",
-    "dom:EmployeeFnFPayment_Dependant1TicketCompensateCount": "EmployeeFnFPayment.Dependant1TicketCompensateCount",
-    "loc:Dependant2TicketCompensateCount": "EmployeeFnFPayment.Dependant2TicketCompensateCount",
-    "dom:EmployeeFnFPayment_Dependant2TicketCompensateCount": "EmployeeFnFPayment.Dependant2TicketCompensateCount",
-    "loc:Dependant3TicketCompensateCount": "EmployeeFnFPayment.Dependant3TicketCompensateCount",
-    "dom:EmployeeFnFPayment_Dependant3TicketCompensateCount": "EmployeeFnFPayment.Dependant3TicketCompensateCount",
-    "loc:CompensateLoanAmount": "EmployeeFnFPayment.CompensateLoanAmount",
-    "dom:EmployeeFnFPayment_CompensateLoanAmount": "EmployeeFnFPayment.CompensateLoanAmount",
+    "loc:TotalIndemnityPay": "EmployeeFnFPayment.TotalIndemnityPay",
+    "dom:EmployeeFnFPayment_TotalIndemnityPay": "EmployeeFnFPayment.TotalIndemnityPay",
+    "loc:JoiningDate": "EmployeeFnFPayment.JoiningDate",
+    "dom:EmployeeFnFPayment_JoiningDate": "EmployeeFnFPayment.JoiningDate",
+    "loc:LastDayInService": "EmployeeFnFPayment.LastDayInService",
+    "dom:EmployeeFnFPayment_LastDayInService": "EmployeeFnFPayment.LastDayInService",
+    "loc:TotalUnpaidDays": "EmployeeFnFPayment.TotalUnpaidDays",
+    "dom:EmployeeFnFPayment_TotalUnpaidDays": "EmployeeFnFPayment.TotalUnpaidDays",
+    "loc:BasicPayStart": "EmployeeFnFPayment.BasicPayStart",
+    "dom:EmployeeFnFPayment_BasicPayStart": "EmployeeFnFPayment.BasicPayStart",
+    "loc:BasicPayEnd": "EmployeeFnFPayment.BasicPayEnd",
+    "dom:EmployeeFnFPayment_BasicPayEnd": "EmployeeFnFPayment.BasicPayEnd",
+    "loc:BasicTotal": "EmployeeFnFPayment.BasicTotal",
+    "dom:EmployeeFnFPayment_BasicTotal": "EmployeeFnFPayment.BasicTotal",
+    "loc:SuggestedBonusPay": "EmployeeFnFPayment.SuggestedBonusPay",
+    "dom:EmployeeFnFPayment_SuggestedBonusPay": "EmployeeFnFPayment.SuggestedBonusPay",
     "loc:CompensateBonusPay": "EmployeeFnFPayment.CompensateBonusPay",
     "dom:EmployeeFnFPayment_CompensateBonusPay": "EmployeeFnFPayment.CompensateBonusPay",
     "loc:Comments": "EmployeeFnFPayment.Comments",
     "dom:EmployeeFnFPayment_Comments": "EmployeeFnFPayment.Comments"
   },
   "fields": [
+    {
+      "id": "EmployeeFnFPayment.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeFnFPayments",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeFnFPayment_EmployeeId",
+        "dom:EmployeeFnFPayment_EmployeeName"
+      ],
+      "rules": "Required. Chosen from the employee list.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee this record belongs to. Opened from an employee's own file, the employee is already filled in and cannot be changed.</p><p><strong>Example.</strong> E-1042 - Ahmad Al-Salem</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeeFnFPayment.CompensationDate",
       "label": "CompensationDate",
@@ -50,30 +84,32 @@
       "stub": false
     },
     {
-      "id": "EmployeeFnFPayment.EmployeeActionId",
-      "label": "EmployeeActionId",
+      "id": "EmployeeFnFPayment.LeaveAccrualDays",
+      "label": "LeaveAccrualDays",
       "section": "EmployeeFnFPayments",
       "aliases": [
-        "loc:EmployeeActionId",
-        "dom:EmployeeFnFPayment_EmployeeActionId"
+        "loc:LeaveAccrualDays",
+        "dom:EmployeeFnFPayment_LeaveAccrualDays"
       ],
-      "rules": "Optional. Chosen from a list.",
+      "rules": null,
+      "column": null,
       "when": null,
-      "html": "<p><strong>What it is.</strong> The personnel action this settlement belongs to, if any.</p><p><strong>Why it matters.</strong> Recorded only; payroll and reports do not read it at present.</p>",
+      "html": "<p><strong>What it is.</strong> All the annual leave days the employee has earned.</p><p><strong>Example.</strong> 120.50</p>",
       "adminHtml": "",
       "stub": false
     },
     {
-      "id": "EmployeeFnFPayment.EmployeeBasicPayDetailId",
-      "label": "EmployeeBasicPayDetailId",
+      "id": "EmployeeFnFPayment.LeaveRemainingDays",
+      "label": "LeaveRemainingDays",
       "section": "EmployeeFnFPayments",
       "aliases": [
-        "loc:EmployeeBasicPayDetailId",
-        "dom:EmployeeFnFPayment_EmployeeBasicPayDetailId"
+        "loc:LeaveRemainingDays",
+        "dom:EmployeeFnFPayment_LeaveRemainingDays"
       ],
-      "rules": "Optional. Chosen from a list.",
+      "rules": null,
+      "column": null,
       "when": null,
-      "html": "<p><strong>What it is.</strong> The basic pay line the settlement is based on, if any.</p><p><strong>Why it matters.</strong> Recorded only; payroll and reports do not read it at present.</p>",
+      "html": "<p><strong>What it is.</strong> The annual leave days still untaken: earned, less used, adjusted and forfeited.</p><p><strong>Example.</strong> 18.50</p><p><strong>Why it matters.</strong> You cannot pay out more leave days than this.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -92,6 +128,51 @@
       "stub": false
     },
     {
+      "id": "EmployeeFnFPayment.ExpectedLeaveAmount",
+      "label": "ExpectedLeaveAmount",
+      "section": "EmployeeFnFPayments",
+      "aliases": [
+        "loc:ExpectedLeaveAmount",
+        "dom:EmployeeFnFPayment_ExpectedLeaveAmount"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> What the leave days being paid out come to: the days times the employee's daily leave pay on the compensation date.</p><p><strong>Example.</strong> 18.5 days = 889.423</p><p><strong>Why it matters.</strong> It is zero until the days and the compensation date are entered.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeFnFPayment.GratuityAccrualDays",
+      "label": "IndemnityAccrualDays",
+      "section": "EmployeeFnFPayments",
+      "aliases": [
+        "loc:IndemnityAccrualDays",
+        "dom:EmployeeFnFPayment_GratuityAccrualDays"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> All the indemnity days earned up to the last day in service, after unpaid days are taken out. It is the full entitlement, before any reduction for resigning.</p><p><strong>Example.</strong> 75</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeFnFPayment.GratuityRemDays",
+      "label": "IndemnityRemainingDays",
+      "section": "EmployeeFnFPayments",
+      "aliases": [
+        "loc:IndemnityRemainingDays",
+        "dom:EmployeeFnFPayment_GratuityRemDays"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The indemnity days on the employee's quota that have not been paid yet.</p><p><strong>Example.</strong> 60</p><p><strong>Why it matters.</strong> You cannot pay out more indemnity days than this.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "EmployeeFnFPayment.GratuityCompensateDays",
       "label": "GratuityCompensateDays",
       "section": "EmployeeFnFPayments",
@@ -102,6 +183,21 @@
       "rules": "Optional. Number.",
       "when": null,
       "html": "<p><strong>What it is.</strong> Indemnity days compensated.</p><p><strong>Example.</strong> 255</p><p><strong>Why it matters.</strong> Recorded only; payroll and reports do not read it at present.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeFnFPayment.SuggestedCompensateDays",
+      "label": "SuggestedCompensateDays",
+      "section": "EmployeeFnFPayments",
+      "aliases": [
+        "loc:SuggestedCompensateDays",
+        "dom:EmployeeFnFPayment_SuggestedCompensateDays"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The indemnity days the system suggests paying: the days earned, times the percentage due for this kind of separation and length of service.</p><p><strong>Example.</strong> 75 days at 50% = 37.5</p><p><strong>Why it matters.</strong> It is zero if no indemnity rule matches the employee.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -120,6 +216,21 @@
       "stub": false
     },
     {
+      "id": "EmployeeFnFPayment.SuggestedCompensateAmount",
+      "label": "SuggestedCompensateAmount",
+      "section": "EmployeeFnFPayments",
+      "aliases": [
+        "loc:SuggestedCompensateAmount",
+        "dom:EmployeeFnFPayment_SuggestedCompensateAmount"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The value of the suggested indemnity days, using the pay lines that count towards indemnity.</p><p><strong>Example.</strong> 1,802.885</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "EmployeeFnFPayment.IndemnityPayAdjustment",
       "label": "IndemnityPayAdjustment",
       "section": "EmployeeFnFPayments",
@@ -134,72 +245,122 @@
       "stub": false
     },
     {
-      "id": "EmployeeFnFPayment.TicketCompensateCount",
-      "label": "TicketCompensateCount",
+      "id": "EmployeeFnFPayment.TotalIndemnityPay",
+      "label": "TotalIndemnityPay",
       "section": "EmployeeFnFPayments",
       "aliases": [
-        "loc:TicketCompensateCount",
-        "dom:EmployeeFnFPayment_TicketCompensateCount"
+        "loc:TotalIndemnityPay",
+        "dom:EmployeeFnFPayment_TotalIndemnityPay"
       ],
-      "rules": "Optional. Number.",
+      "rules": null,
+      "column": null,
       "when": null,
-      "html": "<p><strong>What it is.</strong> Employee tickets compensated.</p><p><strong>Example.</strong> 1</p><p><strong>Why it matters.</strong> Recorded only; payroll and reports do not read it at present.</p>",
+      "html": "<p><strong>What it is.</strong> The indemnity that will be paid: the compensated amount plus any adjustment you entered.</p><p><strong>Example.</strong> 1,850.000</p>",
       "adminHtml": "",
       "stub": false
     },
     {
-      "id": "EmployeeFnFPayment.Dependant1TicketCompensateCount",
-      "label": "Dependant1TicketCompensateCount",
+      "id": "EmployeeFnFPayment.JoiningDate",
+      "label": "JoiningDate",
       "section": "EmployeeFnFPayments",
       "aliases": [
-        "loc:Dependant1TicketCompensateCount",
-        "dom:EmployeeFnFPayment_Dependant1TicketCompensateCount"
+        "loc:JoiningDate",
+        "dom:EmployeeFnFPayment_JoiningDate"
       ],
-      "rules": "Optional. Number.",
+      "rules": null,
+      "column": null,
       "when": null,
-      "html": "<p><strong>What it is.</strong> Tickets compensated for the first dependant.</p><p><strong>Example.</strong> 1</p><p><strong>Why it matters.</strong> Recorded only; payroll and reports do not read it at present.</p>",
+      "html": "<p><strong>What it is.</strong> The day the employee joined, from the employee's file.</p>",
       "adminHtml": "",
       "stub": false
     },
     {
-      "id": "EmployeeFnFPayment.Dependant2TicketCompensateCount",
-      "label": "Dependant2TicketCompensateCount",
+      "id": "EmployeeFnFPayment.LastDayInService",
+      "label": "LastDayInService",
       "section": "EmployeeFnFPayments",
       "aliases": [
-        "loc:Dependant2TicketCompensateCount",
-        "dom:EmployeeFnFPayment_Dependant2TicketCompensateCount"
+        "loc:LastDayInService",
+        "dom:EmployeeFnFPayment_LastDayInService"
       ],
-      "rules": "Optional. Number.",
+      "rules": null,
+      "column": null,
       "when": null,
-      "html": "<p><strong>What it is.</strong> Tickets compensated for the second dependant.</p><p><strong>Example.</strong> 1</p><p><strong>Why it matters.</strong> Recorded only; payroll and reports do not read it at present.</p>",
+      "html": "<p><strong>What it is.</strong> The employee's last day, from the latest separation that has not been revoked.</p><p><strong>Why it matters.</strong> If it is wrong, correct the separation record, not this form.</p>",
       "adminHtml": "",
       "stub": false
     },
     {
-      "id": "EmployeeFnFPayment.Dependant3TicketCompensateCount",
-      "label": "Dependant3TicketCompensateCount",
+      "id": "EmployeeFnFPayment.TotalUnpaidDays",
+      "label": "TotalUnpaidDays",
       "section": "EmployeeFnFPayments",
       "aliases": [
-        "loc:Dependant3TicketCompensateCount",
-        "dom:EmployeeFnFPayment_Dependant3TicketCompensateCount"
+        "loc:TotalUnpaidDays",
+        "dom:EmployeeFnFPayment_TotalUnpaidDays"
       ],
-      "rules": "Optional. Number.",
+      "rules": null,
+      "column": null,
       "when": null,
-      "html": "<p><strong>What it is.</strong> Tickets compensated for the third dependant.</p><p><strong>Example.</strong> 0</p><p><strong>Why it matters.</strong> Recorded only; payroll and reports do not read it at present.</p>",
+      "html": "<p><strong>What it is.</strong> The unpaid and absent days between the start of the first contract and the last day in service. They reduce the service counted for indemnity.</p><p><strong>Example.</strong> 14</p>",
       "adminHtml": "",
       "stub": false
     },
     {
-      "id": "EmployeeFnFPayment.CompensateLoanAmount",
-      "label": "CompensateLoanAmount",
+      "id": "EmployeeFnFPayment.BasicPayStart",
+      "label": "BasicPayStart",
       "section": "EmployeeFnFPayments",
       "aliases": [
-        "loc:CompensateLoanAmount",
-        "dom:EmployeeFnFPayment_CompensateLoanAmount"
+        "loc:BasicPayStart",
+        "dom:EmployeeFnFPayment_BasicPayStart"
       ],
-      "rules": "Optional. Number.",
+      "rules": null,
+      "column": null,
       "when": null,
-      "html": "<p><strong>What it is.</strong> The loan amount settled.</p><p><strong>Example.</strong> 300.000</p><p><strong>Why it matters.</strong> Recorded only; payroll and reports do not read it at present.</p>",
+      "html": "<p><strong>What it is.</strong> The start date of the basic pay record in force today.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeFnFPayment.BasicPayEnd",
+      "label": "BasicPayEnd",
+      "section": "EmployeeFnFPayments",
+      "aliases": [
+        "loc:BasicPayEnd",
+        "dom:EmployeeFnFPayment_BasicPayEnd"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The end date of the basic pay record in force today.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeFnFPayment.BasicTotal",
+      "label": "BasicTotal",
+      "section": "EmployeeFnFPayments",
+      "aliases": [
+        "loc:BasicTotal",
+        "dom:EmployeeFnFPayment_BasicTotal"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The total of the basic pay record in force today.</p><p><strong>Example.</strong> 1,250.000</p><p><strong>Why it matters.</strong> If pay changed after the compensation date, this can differ from the pay the settlement uses.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeFnFPayment.SuggestedBonusPay",
+      "label": "SuggestedBonusPay",
+      "section": "EmployeeFnFPayments",
+      "aliases": [
+        "loc:SuggestedBonusPay",
+        "dom:EmployeeFnFPayment_SuggestedBonusPay"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The most that can be settled as bonus: the average of the bonus payments recorded for the employee while in service.</p><p><strong>Example.</strong> 400.000</p><p><strong>Why it matters.</strong> Compensate Bonus Pay cannot be more than this.</p>",
       "adminHtml": "",
       "stub": false
     },

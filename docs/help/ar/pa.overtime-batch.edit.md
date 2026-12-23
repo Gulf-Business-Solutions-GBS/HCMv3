@@ -58,6 +58,11 @@ permissions: [Pages.PersonnelAdministration.OvertimeBatches.Create]
 
 **القواعد.** إلزامي. تاريخ.
 
+## OnlyOvertimeDays {#OvertimeBatch.OnlyOvertimeDays}
+<!-- alias: loc:OnlyOvertimeDays, dom:OvertimeBatch_OnlyOvertimeDays -->
+
+**ما هو.** عند تفعيله يجلب النظام الأيام التي فيها عمل إضافي فقط، وعند إلغائه يجلب جميع أيام الفترة. لا يُحفظ هذا الاختيار.
+
 ## RequestComments {#OvertimeBatch.Comments}
 <!-- alias: loc:RequestComments, dom:OvertimeBatch_Comments -->
 
@@ -66,3 +71,87 @@ permissions: [Pages.PersonnelAdministration.OvertimeBatches.Create]
 **مثال.** عطلة نهاية أسبوع للجرد، والعمل الإضافي متفق عليه مع مدير المستودع.
 
 **القواعد.** اختياري. الحد الأقصى 4000 حرف.
+
+## Employee {#OvertimeBatchDetail.EmployeeId}
+<!-- alias: loc:Employee -->
+
+**ما هو.** الموظف صاحب اليوم. يُحمّل الموظفون الفعّالون في الإدارة المختارة والوحدات التابعة لها.
+
+## Date {#OvertimeBatchDetail.Date}
+<!-- alias: loc:Date -->
+
+**ما هو.** يوم العمل. لا تظهر الأيام الموجودة في دفعة أخرى، وتُقفل الأيام التي لها عمل إضافي مسجل.
+
+## ShiftStart {#OvertimeBatchDetail.ShiftStart}
+<!-- alias: loc:ShiftStart -->
+
+**ما هو.** الوقت المقرر لبداية وردية الموظف، من سجل الوقت.
+
+**مثال.** 08:00
+
+## ShiftEnd {#OvertimeBatchDetail.ShiftEnd}
+<!-- alias: loc:ShiftEnd -->
+
+**ما هو.** الوقت المقرر لنهاية وردية الموظف، من سجل الوقت.
+
+**مثال.** 16:00
+
+## SignIn {#OvertimeBatchDetail.SignIn}
+<!-- alias: loc:SignIn -->
+
+**ما هو.** وقت حضور الموظف الفعلي. فارغ إذا لم توجد بصمة.
+
+**مثال.** 07:55
+
+## SignOut {#OvertimeBatchDetail.SignOut}
+<!-- alias: loc:SignOut -->
+
+**ما هو.** وقت انصراف الموظف الفعلي. فارغ إذا لم توجد بصمة.
+
+**مثال.** 18:30
+
+## PlannedHours {#OvertimeBatchDetail.PlannedHours}
+<!-- alias: loc:PlannedHours -->
+
+**ما هو.** الساعات المقررة لعمل الموظف في ذلك اليوم.
+
+**مثال.** 8
+
+## OvertimeHours {#OvertimeBatchDetail.TotalHours}
+<!-- alias: loc:OvertimeHours -->
+
+**ما هو.** ساعات العمل الإضافي المحتسبة لليوم من سجل الوقت.
+
+**مثال.** 2.5
+
+**لماذا يهم.** يُصرف الأجر بناءً على الساعات المعتمدة وليس على هذا الرقم.
+
+## LateIn {#OvertimeBatchDetail.LateIn}
+<!-- alias: loc:LateIn -->
+
+**ما هو.** مدة تأخر الموظف في الحضور بالدقائق.
+
+**مثال.** 10
+
+## EarlyOut {#OvertimeBatchDetail.EarlyOut}
+<!-- alias: loc:EarlyOut -->
+
+**ما هو.** مدة خروج الموظف المبكر بالدقائق.
+
+**مثال.** 0
+
+## OvertimeType {#OvertimeBatchDetail.OvertimeTypeId}
+<!-- alias: loc:OvertimeType -->
+
+**ما هو.** نوع العمل الإضافي لليوم. تؤخذ قيمته الأولى من سجل الوقت.
+
+**لماذا يهم.** يبقى في هذا السطر فقط. عند اعتماد الدفعة تُسجل جميع السطور تحت نوع العمل الإضافي ذي الرمز 4 أياً كان الاختيار هنا، ويفشل الاعتماد إذا لم يكن هذا النوع موجوداً.
+
+## ApprovedHours {#OvertimeBatchDetail.ApprovedHours}
+<!-- alias: loc:ApprovedHours -->
+
+**ما هو.** ساعات العمل الإضافي التي توافق على صرفها عن اليوم، بأرباع الساعة وبحد أقصى 24.
+
+**مثال.** 2.25
+
+**لماذا يهم.** هذا ما يُصرف مع الراتب. ولا تُحفظ السطور التي ليس لها ساعات معتمدة ولا تعليق.

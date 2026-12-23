@@ -5,7 +5,7 @@
   "entity": "HCMv3.PayrollManagement.PayrollCalendar",
   "overviewHtml": "<p>One payroll month of a payroll area, with the dates it runs from and to.</p><p>A payroll run is refused when there is no calendar row for the month and year of its pay date (\"Payroll Calender does not have record for Payroll month you are running.\"). The end-of-service report uses the row's end date as its report period.</p>",
   "aliasIndex": {
-    "loc:PayrollAreaId": "PayrollCalendar.PayrollAreaId",
+    "loc:PayrollArea": "PayrollCalendar.PayrollAreaId",
     "dom:PayrollCalendar_PayrollAreaId": "PayrollCalendar.PayrollAreaId",
     "loc:PayrollMonth": "PayrollCalendar.PayrollMonth",
     "dom:PayrollCalendar_PayrollMonth": "PayrollCalendar.PayrollMonth",
@@ -19,10 +19,10 @@
   "fields": [
     {
       "id": "PayrollCalendar.PayrollAreaId",
-      "label": "PayrollAreaId",
+      "label": "PayrollArea",
       "section": "PayrollCalendars",
       "aliases": [
-        "loc:PayrollAreaId",
+        "loc:PayrollArea",
         "dom:PayrollCalendar_PayrollAreaId"
       ],
       "rules": "Required. Chosen from Payroll Area master data.",

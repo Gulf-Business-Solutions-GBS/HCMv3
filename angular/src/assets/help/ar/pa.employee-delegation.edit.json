@@ -7,6 +7,7 @@
   "aliasIndex": {
     "loc:Employee": "EmployeeDelegation.EmployeeId",
     "dom:EmployeeDelegation_EmployeeId": "EmployeeDelegation.EmployeeId",
+    "dom:EmployeeDelegation_EmployeeName": "EmployeeDelegation.EmployeeId",
     "loc:DelegateTo": "EmployeeDelegation.DelegateToId",
     "dom:EmployeeDelegation_DelegateToId": "EmployeeDelegation.DelegateToId",
     "loc:StartDate": "EmployeeDelegation.StartDate",
@@ -23,7 +24,8 @@
       "section": "EmployeeDelegations",
       "aliases": [
         "loc:Employee",
-        "dom:EmployeeDelegation_EmployeeId"
+        "dom:EmployeeDelegation_EmployeeId",
+        "dom:EmployeeDelegation_EmployeeName"
       ],
       "rules": "إلزامي. يُختار من قائمة الموظفين.",
       "when": null,

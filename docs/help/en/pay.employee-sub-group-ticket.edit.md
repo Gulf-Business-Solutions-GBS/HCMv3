@@ -37,6 +37,17 @@ How a ticket is valued is chosen on the grade itself (**Air Ticket Pay Type**); 
 
 **Rules.** Optional. Whole number.
 
+## AccrualPeriod {#EmployeeSubGroupTicket.AccrualPeriod}
+<!-- alias: loc:AccrualPeriod, dom:EmployeeSubGroupTicket_AccrualPeriod -->
+
+**What it is.** The period the ticket entitlement runs over.
+
+**Example.** Work Year
+
+**Why it matters.** Automatic ticket pay adds the ticket on the first day of each period. *Bi-Annual* spreads the accrual over two years.
+
+**Rules.** Required. One of: No Accrual, Calendar Year, Fiscal Year, Work Year, Bi-Annual, Per Employment, Custom.
+
 ## MaxAmount {#EmployeeSubGroupTicket.MaxAmount}
 <!-- alias: loc:MaxAmount, dom:EmployeeSubGroupTicket_MaxAmount -->
 
@@ -80,14 +91,3 @@ How a ticket is valued is chosen on the grade itself (**Air Ticket Pay Type**); 
 :::admin
 An age limit of 0 means no dependant qualifies -- it is not "no limit". Set the oldest age that is entitled.
 :::
-
-## AccrualPeriod {#EmployeeSubGroupTicket.AccrualPeriod}
-<!-- alias: loc:AccrualPeriod, dom:EmployeeSubGroupTicket_AccrualPeriod -->
-
-**What it is.** The period the ticket entitlement runs over.
-
-**Example.** Work Year
-
-**Why it matters.** Automatic ticket pay adds the ticket on the first day of each period. *Bi-Annual* spreads the accrual over two years.
-
-**Rules.** Required. One of: No Accrual, Calendar Year, Fiscal Year, Work Year, Bi-Annual, Per Employment, Custom.

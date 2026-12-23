@@ -1,0 +1,82 @@
+{
+  "helpId": "gmi.loan-type.copy",
+  "lang": "ar",
+  "title": "Copy Loan Type",
+  "entity": null,
+  "overviewHtml": "<p>ينشئ نوع قرض جديداً من نوع قائم، بالإعدادات والبنود التفصيلية نفسها.</p>",
+  "aliasIndex": {
+    "dom:CopyLoanType_NameEn": "gmi.loan-type.copy.name-en",
+    "dom:CopyLoanType_NameAr": "gmi.loan-type.copy.name-ar",
+    "dom:CopyLoanType_WageType_Link": "gmi.loan-type.copy.wage-type",
+    "dom:CopyLoanType_WageType_CopyAndCreate": "gmi.loan-type.copy.wage-type",
+    "dom:CopyLoanType_WageTypeName": "gmi.loan-type.copy.wage-type-name"
+  },
+  "fields": [
+    {
+      "id": "gmi.loan-type.copy.name-en",
+      "label": "NameEn",
+      "section": "LoanTypes",
+      "aliases": [
+        "dom:CopyLoanType_NameEn"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.GeneralMasterInfo.LoanType",
+        "property": "NameEn"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الاسم باللغة الإنجليزية لنوع القرض الجديد. تُنسخ إعداداته وبنوده التفصيلية من النوع الأصلي، ويحصل على رمز خاص به.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "gmi.loan-type.copy.name-ar",
+      "label": "NameAr",
+      "section": "LoanTypes",
+      "aliases": [
+        "dom:CopyLoanType_NameAr"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.GeneralMasterInfo.LoanType",
+        "property": "NameAr"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الاسم باللغة العربية لنوع القرض الجديد.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "gmi.loan-type.copy.wage-type",
+      "label": "WageTypeForCopy",
+      "section": "LoanTypes",
+      "aliases": [
+        "dom:CopyLoanType_WageType_Link",
+        "dom:CopyLoanType_WageType_CopyAndCreate"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> يحدد ما إذا كان نوع القرض المنسوخ يستخدم نوع الأجر الأصلي نفسه أو يحصل على نوع أجر جديد. يظهر فقط إذا كان للنوع الأصلي نوع أجر.</p><p><strong>لماذا يهم.</strong> يبدأ نوع الأجر الجديد بالإعدادات نفسها، بما فيها أدوار الصلاحيات، ويحصل على رمز خاص به. وفي الحالتين تحتفظ البنود التفصيلية بأنواع أجورها الأصلية.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "gmi.loan-type.copy.wage-type-name",
+      "label": "NewWageTypeName",
+      "section": "LoanTypes",
+      "aliases": [
+        "dom:CopyLoanType_WageTypeName"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.PayrollManagement.WageType",
+        "property": "NameEn"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> اسم نوع الأجر الذي سيتم إنشاؤه، ويُستخدم للغتين. يظهر ويكون إلزامياً فقط عند إنشاء نوع أجر جديد.</p><p><strong>مثال.</strong> Car Loan Deduction</p><p><strong>لماذا يهم.</strong> إذا كان لنوع الأجر الأصلي نوع أجر للمتأخرات فيُنسخ أيضاً مع إضافة كلمة Arrear إلى هذا الاسم.</p>",
+      "adminHtml": "",
+      "stub": false
+    }
+  ]
+}

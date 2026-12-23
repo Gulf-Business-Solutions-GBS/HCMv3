@@ -33,20 +33,20 @@ permissions: [Pages.SystemSettings.ManageFIPostingSettings]
 
 **القواعد.** نعم أو لا.
 
-## AllowDuplicateCodeInCostElement {#ManageFIPostingSettings.AllowDuplicateCodeInCostElement}
-<!-- alias: loc:AllowDuplicateCodeInCostElement, dom:FIPostingSettings_AllowDuplicateCodeInCostElement -->
-
-**ما هو.** ما إذا كان يجوز أن يشترك عنصرا تكلفة في رمز واحد.
-
-**لماذا يهم.** لا يُقرأ حالياً -- تغييره لا أثر له.
-
-**القواعد.** نعم أو لا.
-
 ## FIPostingAfterPayrollExit {#ManageFIPostingSettings.FiPostingAfterPayrollExit}
 <!-- alias: loc:FIPostingAfterPayrollExit, dom:FIPostingSettings_FIPostingAfterPayrollExit -->
 
 **ما هو.** ما إذا كان لا يجوز إنتاج ملفات البنك إلا لفترات الرواتب المقفلة.
 
 **لماذا يهم.** رغم اسمه فإنه يتحكم في ملفات البنك: إذا أُشِّر عليه يُرفض ملف البنك الذي تاريخ نهايته بعد آخر فترة مقفلة لمنطقة الرواتب. وإلا فيمكن إنتاج ملفات البنك لأي تواريخ.
+
+**القواعد.** نعم أو لا.
+
+## AllowDuplicateCodeInCostElement {#ManageFIPostingSettings.AllowDuplicateCodeInCostElement}
+<!-- alias: loc:AllowDuplicateCodeInCostElement, dom:FIPostingSettings_AllowDuplicateCodeInCostElement -->
+
+**ما هو.** ما إذا كان يجوز أن يشترك عنصرا تكلفة في رمز واحد.
+
+**لماذا يهم.** لا يُقرأ حالياً -- تغييره لا أثر له.
 
 **القواعد.** نعم أو لا.

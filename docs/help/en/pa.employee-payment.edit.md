@@ -39,15 +39,6 @@ Maintained under Payroll Management → Wagetypes.
 
 **Rules.** Required. Date value.
 
-## Amount {#EmployeePayment.Amount}
-<!-- alias: loc:Amount, dom:EmployeePayment_Amount -->
-
-**What it is.** The amount, or the number of days or hours, depending on the unit type.
-
-**Example.** 250.000
-
-**Rules.** Required. Number.
-
 ## CurrencyId {#EmployeePayment.CurrencyId}
 <!-- alias: loc:CurrencyId, dom:EmployeePayment_CurrencyId -->
 
@@ -55,7 +46,7 @@ Maintained under Payroll Management → Wagetypes.
 
 **Example.** KWD
 
-**Rules.** Optional. Chosen from Currency master data.
+**Rules.** Required. Chosen from Currency master data.
 
 ## UnitType {#EmployeePayment.UnitType}
 <!-- alias: loc:UnitType, dom:EmployeePayment_UnitType -->
@@ -68,6 +59,22 @@ Maintained under Payroll Management → Wagetypes.
 
 **Rules.** Required. One of: Amount, Day, Hour.
 
+## Amount {#EmployeePayment.Amount}
+<!-- alias: loc:Number, dom:EmployeePayment_Amount -->
+
+**What it is.** The amount, or the number of days or hours, depending on the unit type.
+
+**Example.** 250.000
+
+**Rules.** Required. Number.
+
+## BillingType {#EmployeePayment.BillingType}
+<!-- alias: loc:BillingType, dom:EmployeePayment_BillingType -->
+
+**What it is.** Whether this wage type adds to pay (Earning) or takes from it (Deduction). It comes from the wage type and cannot be changed here. Shown only if Payroll Settings say so.
+
+**Example.** Earning
+
 ## CostCenterId {#EmployeePayment.CostCenterId}
 <!-- alias: loc:CostCenterId, dom:EmployeePayment_CostCenterId -->
 
@@ -78,3 +85,12 @@ Maintained under Payroll Management → Wagetypes.
 **Why it matters.** Recorded only; cost postings do not read it at present.
 
 **Rules.** Optional. Chosen from Cost Center master data.
+
+## ExpectedAmount {#EmployeePayment.ExpectedAmount}
+<!-- alias: loc:ExpectedAmount, dom:EmployeePayment_ExpectedAmount -->
+
+**What it is.** An estimate of what this payment will come to, for payments entered in days or hours. It multiplies the days or hours by the employee's daily pay.
+
+**Example.** 2 days = 96.154
+
+**Why it matters.** An estimate only and not saved; payroll works out the real amount. It shows zero for a fixed-amount wage type or if the employee has no basic pay.

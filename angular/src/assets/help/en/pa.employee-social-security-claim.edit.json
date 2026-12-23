@@ -5,6 +5,8 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeSocialSecurityClaim",
   "overviewHtml": "<p>A social security claim or reimbursement recorded for the employee. At least one of the two contribution amounts must be entered.</p><p>It is recorded for reference; payroll does not read it at present.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeSocialSecurityClaim.EmployeeId",
+    "dom:EmployeeSocialSecurityClaim_EmployeeId": "EmployeeSocialSecurityClaim.EmployeeId",
     "loc:ClaimDate": "EmployeeSocialSecurityClaim.ClaimDate",
     "dom:EmployeeSocialSecurityClaim_ClaimDate": "EmployeeSocialSecurityClaim.ClaimDate",
     "loc:EmployeeContributionAmount": "EmployeeSocialSecurityClaim.EmployeeContributionAmount",
@@ -13,6 +15,20 @@
     "dom:EmployeeSocialSecurityClaim_EmployerContributionAmount": "EmployeeSocialSecurityClaim.EmployerContributionAmount"
   },
   "fields": [
+    {
+      "id": "EmployeeSocialSecurityClaim.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeSocialSecurityClaims",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeSocialSecurityClaim_EmployeeId"
+      ],
+      "rules": "Required. Chosen from the employee list.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee this record belongs to. Opened from an employee's own file, the employee is already filled in and cannot be changed.</p><p><strong>Example.</strong> E-1042 - Ahmad Al-Salem</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeeSocialSecurityClaim.ClaimDate",
       "label": "ClaimDate",

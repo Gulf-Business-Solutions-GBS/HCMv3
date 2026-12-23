@@ -5,18 +5,20 @@
   "entity": "HCMv3.SurveyManagement.EmployeeSurvey",
   "overviewHtml": "<p>استجابة موظف لاستبيان. تُنشأ في أول مرة تُقدَّم فيها الإجابات في شاشة تعبئة الاستبيان، وتُحدِّث التقديمات اللاحقة الإجابات نفسها.</p>",
   "aliasIndex": {
-    "loc:Employees": "EmployeeSurvey.EmployeeId",
+    "loc:Employee": "EmployeeSurvey.EmployeeId",
     "dom:EmployeeSurvey_EmployeeId": "EmployeeSurvey.EmployeeId",
-    "loc:Surveys": "EmployeeSurvey.SurveyId",
-    "dom:EmployeeSurvey_SurveyId": "EmployeeSurvey.SurveyId"
+    "loc:Survey": "EmployeeSurvey.SurveyId",
+    "dom:EmployeeSurvey_SurveyId": "EmployeeSurvey.SurveyId",
+    "loc:Question": "EmployeeSurveyDetail.QuestionId",
+    "loc:Answer": "EmployeeSurveyDetail.Answer"
   },
   "fields": [
     {
       "id": "EmployeeSurvey.EmployeeId",
-      "label": "Employees",
+      "label": "Employee",
       "section": "EmployeeSurveys",
       "aliases": [
-        "loc:Employees",
+        "loc:Employee",
         "dom:EmployeeSurvey_EmployeeId"
       ],
       "rules": "إلزامي. يُختار من قائمة الموظفين.",
@@ -27,15 +29,49 @@
     },
     {
       "id": "EmployeeSurvey.SurveyId",
-      "label": "Surveys",
+      "label": "Survey",
       "section": "EmployeeSurveys",
       "aliases": [
-        "loc:Surveys",
+        "loc:Survey",
         "dom:EmployeeSurvey_SurveyId"
       ],
-      "rules": "إلزامي. يُختار من قائمة الاستبيانات.",
+      "rules": "إلزامي. يُختار من قائمة الاستبيان.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الاستبيان.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeSurveyDetail.QuestionId",
+      "label": "Question",
+      "section": "EmployeeSurveyDetails",
+      "aliases": [
+        "loc:Question"
+      ],
+      "rules": "إلزامي. يُختار من قائمة أسئلة الاستبيان.",
+      "column": {
+        "entity": "HCMv3.SurveyManagement.EmployeeSurveyDetail",
+        "property": "QuestionId"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> السؤال.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "EmployeeSurveyDetail.Answer",
+      "label": "Answer",
+      "section": "EmployeeSurveyDetails",
+      "aliases": [
+        "loc:Answer"
+      ],
+      "rules": "اختياري. الحد الأقصى 2000 حرف.",
+      "column": {
+        "entity": "HCMv3.SurveyManagement.EmployeeSurveyDetail",
+        "property": "Answer"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الإجابة المقدمة.</p><p><strong>مثال.</strong> راضٍ</p>",
       "adminHtml": "",
       "stub": false
     }

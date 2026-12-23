@@ -12,7 +12,9 @@
     "loc:Criterion": "NotificationMaster.Criterion",
     "dom:NotificationMaster_Criterion": "NotificationMaster.Criterion",
     "loc:IsEnabled": "NotificationMaster.IsEnabled",
-    "dom:NotificationMaster_IsEnabled": "NotificationMaster.IsEnabled"
+    "dom:NotificationMaster_IsEnabled": "NotificationMaster.IsEnabled",
+    "loc:NotificationSubType": "NotificationMaster.NotificationSubTypeId",
+    "dom:NotificationMaster_NotificationSubTypeId": "NotificationMaster.NotificationSubTypeId"
   },
   "fields": [
     {
@@ -68,6 +70,24 @@
       "rules": "Yes or no.",
       "when": null,
       "html": "<p><strong>What it is.</strong> Whether the rule runs.</p><p><strong>Example.</strong> Off while you are still testing the criterion with Preview.</p><p><strong>Why it matters.</strong> Only enabled rules run. Preview and Mark these as sent work whether the rule is on or off, so you can prepare a rule fully before switching it on.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "NotificationMaster.NotificationSubTypeId",
+      "label": "NotificationSubType",
+      "section": "NotificationMasters",
+      "aliases": [
+        "loc:NotificationSubType",
+        "dom:NotificationMaster_NotificationSubTypeId"
+      ],
+      "rules": null,
+      "column": {
+        "entity": "HCMv3.SystemSecurity.NotificationMaster",
+        "property": "NotificationSubTypeId"
+      },
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Limits the notification to one type within the chosen source, such as one kind of document. The label changes to match the source. Empty means all types.</p><p><strong>Example.</strong> Passport</p><p><strong>Why it matters.</strong> It can be chosen only when the source has sub types.</p>",
       "adminHtml": "",
       "stub": false
     }

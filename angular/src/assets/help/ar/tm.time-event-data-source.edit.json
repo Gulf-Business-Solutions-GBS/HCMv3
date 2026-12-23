@@ -1,0 +1,107 @@
+{
+  "helpId": "tm.time-event-data-source.edit",
+  "lang": "ar",
+  "title": "مصادر بيانات أحداث الوقت — إنشاء / تحرير",
+  "entity": "HCMv3.TimeManagement.TimeEventDataSource",
+  "overviewHtml": "<p>جهة تأتي منها بصمات الحضور، ويمكن ربط وحدات الدخول بها.</p>",
+  "aliasIndex": {
+    "loc:Code": "TimeEventDataSource.Code",
+    "dom:TimeEventDataSource_Code": "TimeEventDataSource.Code",
+    "loc:IsActive": "TimeEventDataSource.IsActive",
+    "dom:TimeEventDataSource_IsActive": "TimeEventDataSource.IsActive",
+    "loc:NameEn": "TimeEventDataSource.NameEn",
+    "dom:TimeEventDataSource_NameEn": "TimeEventDataSource.NameEn",
+    "loc:NameAr": "TimeEventDataSource.NameAr",
+    "dom:TimeEventDataSource_NameAr": "TimeEventDataSource.NameAr",
+    "loc:SourceType": "TimeEventDataSource.SourceType",
+    "dom:TimeEventDataSource_SourceType": "TimeEventDataSource.SourceType",
+    "loc:TimeAttAPI": "TimeEventDataSource.TimeAttAPIId",
+    "dom:TimeEventDataSource_TimeAttAPIId": "TimeEventDataSource.TimeAttAPIId"
+  },
+  "fields": [
+    {
+      "id": "TimeEventDataSource.Code",
+      "label": "Code",
+      "section": "TimeEventDataSources",
+      "aliases": [
+        "loc:Code",
+        "dom:TimeEventDataSource_Code"
+      ],
+      "rules": "إلزامي.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> رمز قصير يعرّف هذا البند في قائمته.</p><p><strong>مثال.</strong> <code>001</code></p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TimeEventDataSource.IsActive",
+      "label": "IsActive",
+      "section": "TimeEventDataSources",
+      "aliases": [
+        "loc:IsActive",
+        "dom:TimeEventDataSource_IsActive"
+      ],
+      "rules": "نعم أو لا.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> يبيّن ما إذا كان هذا المصدر مستخدماً. للتسجيل فقط: يمكن اختيار المصادر غير المفعّلة في وحدة الدخول، ولا يتحقق منه استيراد البصمات.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TimeEventDataSource.NameEn",
+      "label": "NameEn",
+      "section": "TimeEventDataSources",
+      "aliases": [
+        "loc:NameEn",
+        "dom:TimeEventDataSource_NameEn"
+      ],
+      "rules": "إلزامي.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> اسم البند بالإنجليزية.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TimeEventDataSource.NameAr",
+      "label": "NameAr",
+      "section": "TimeEventDataSources",
+      "aliases": [
+        "loc:NameAr",
+        "dom:TimeEventDataSource_NameAr"
+      ],
+      "rules": "إلزامي.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> اسم البند بالعربية.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TimeEventDataSource.SourceType",
+      "label": "SourceType",
+      "section": "TimeEventDataSources",
+      "aliases": [
+        "loc:SourceType",
+        "dom:TimeEventDataSource_SourceType"
+      ],
+      "rules": "إلزامي. إحدى القيم: قاعدة بيانات، واجهة BioTime.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> مصدر البصمات: قاعدة بيانات أو خدمة BioTime للحضور.</p><p><strong>مثال.</strong> BioTimeAPI</p><p><strong>لماذا يهم.</strong> اختيار BioTimeAPI يجعل حقل واجهة ربط أجهزة البصمة إلزامياً. أما استيراد البصمات نفسه فلا يقرأ هذا الخيار حالياً.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TimeEventDataSource.TimeAttAPIId",
+      "label": "TimeAttAPI",
+      "section": "TimeEventDataSources",
+      "aliases": [
+        "loc:TimeAttAPI",
+        "dom:TimeEventDataSource_TimeAttAPIId"
+      ],
+      "rules": "اختياري. يُختار من قائمة واجهات ربط أجهزة البصمة.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> إعدادات الاتصال بخدمة الحضور. إلزامي عندما يكون نوع المصدر BioTimeAPI.</p><p><strong>لماذا يهم.</strong> يستخدم استيراد البصمات حالياً أول سجل لواجهة ربط أجهزة البصمة، وليس السجل المختار هنا.</p>",
+      "adminHtml": "",
+      "stub": false
+    }
+  ]
+}

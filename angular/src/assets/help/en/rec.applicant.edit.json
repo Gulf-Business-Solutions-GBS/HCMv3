@@ -9,6 +9,10 @@
     "dom:Applicant_Code": "Applicant.Code",
     "loc:Title": "Applicant.TitleId",
     "dom:Applicant_TitleId": "Applicant.TitleId",
+    "loc:Gender": "Applicant.Gender",
+    "dom:Applicant_Gender": "Applicant.Gender",
+    "loc:JobTitle": "Applicant.JobTitleId",
+    "dom:Applicant_JobTitleId": "Applicant.JobTitleId",
     "loc:FirstNameEn": "Applicant.FirstNameEn",
     "dom:Applicant_FirstNameEn": "Applicant.FirstNameEn",
     "loc:SecondNameEn": "Applicant.SecondNameEn",
@@ -17,6 +21,8 @@
     "dom:Applicant_ThirdNameEn": "Applicant.ThirdNameEn",
     "loc:LastNameEn": "Applicant.LastNameEn",
     "dom:Applicant_LastNameEn": "Applicant.LastNameEn",
+    "loc:FullNameEn": "Applicant.FullNameEn",
+    "dom:Applicant_FullNameEn": "Applicant.FullNameEn",
     "loc:FirstNameAr": "Applicant.FirstNameAr",
     "dom:Applicant_FirstNameAr": "Applicant.FirstNameAr",
     "loc:SecondNameAr": "Applicant.SecondNameAr",
@@ -25,66 +31,64 @@
     "dom:Applicant_ThirdNameAr": "Applicant.ThirdNameAr",
     "loc:LastNameAr": "Applicant.LastNameAr",
     "dom:Applicant_LastNameAr": "Applicant.LastNameAr",
+    "loc:FullNameAr": "Applicant.FullNameAr",
+    "dom:Applicant_FullNameAr": "Applicant.FullNameAr",
     "loc:BirthDate": "Applicant.BirthDate",
     "dom:Applicant_BirthDate": "Applicant.BirthDate",
-    "loc:Gender": "Applicant.Gender",
-    "dom:Applicant_Gender": "Applicant.Gender",
+    "loc:JoiningDate": "Applicant.JoiningDate",
+    "dom:Applicant_JoiningDate": "Applicant.JoiningDate",
+    "loc:ProbationEndDate": "Applicant.ProbationEndDate",
+    "dom:Applicant_ProbationEndDate": "Applicant.ProbationEndDate",
+    "loc:CivilID": "Applicant.CivilID",
+    "dom:Applicant_CivilID": "Applicant.CivilID",
     "loc:MaritalStatus": "Applicant.MaritalStatusId",
     "dom:Applicant_MaritalStatusId": "Applicant.MaritalStatusId",
     "loc:Nationality": "Applicant.NationalityId",
     "dom:Applicant_NationalityId": "Applicant.NationalityId",
-    "loc:Religion": "Applicant.ReligionId",
-    "dom:Applicant_ReligionId": "Applicant.ReligionId",
-    "loc:Qualification": "Applicant.QualificationId",
-    "dom:Applicant_QualificationId": "Applicant.QualificationId",
-    "loc:JobTitle": "Applicant.JobTitleId",
-    "dom:Applicant_JobTitleId": "Applicant.JobTitleId",
-    "loc:BloodGroup": "Applicant.BloodGroup",
-    "dom:Applicant_BloodGroup": "Applicant.BloodGroup",
-    "loc:CivilID": "Applicant.CivilID",
-    "dom:Applicant_CivilID": "Applicant.CivilID",
     "loc:Country": "Applicant.CountryId",
     "dom:Applicant_CountryId": "Applicant.CountryId",
-    "loc:PassportNum": "Applicant.PassportNum",
-    "dom:Applicant_PassportNum": "Applicant.PassportNum",
+    "loc:Religion": "Applicant.ReligionId",
+    "dom:Applicant_ReligionId": "Applicant.ReligionId",
     "loc:PlaceOfBirth": "Applicant.PlaceOfBirth",
     "dom:Applicant_PlaceOfBirth": "Applicant.PlaceOfBirth",
-    "loc:DrivingLicense": "Applicant.DrivingLicense",
-    "dom:Applicant_DrivingLicense": "Applicant.DrivingLicense",
-    "loc:Photo": "Applicant.PhotoPath",
-    "dom:Applicant_Photo": "Applicant.PhotoPath",
-    "loc:CurrentAddress": "Applicant.CurrentAddress",
-    "dom:Applicant_CurrentAddress": "Applicant.CurrentAddress",
-    "loc:PermanentAddress": "Applicant.PermanentAddress",
-    "dom:Applicant_PermanentAddress": "Applicant.PermanentAddress",
-    "loc:Address1": "Applicant.Address1",
-    "dom:Applicant_Address1": "Applicant.Address1",
-    "loc:Address2": "Applicant.Address2",
-    "dom:Applicant_Address2": "Applicant.Address2",
+    "loc:BloodGroup": "Applicant.BloodGroup",
+    "dom:Applicant_BloodGroup": "Applicant.BloodGroup",
+    "loc:Qualification": "Applicant.QualificationId",
+    "dom:Applicant_QualificationId": "Applicant.QualificationId",
+    "loc:PassportNum": "Applicant.PassportNum",
+    "dom:Applicant_PassportNum": "Applicant.PassportNum",
+    "loc:Comments": "Applicant.Comments",
+    "dom:Applicant_Comments": "Applicant.Comments",
     "loc:Telephone": "Applicant.Telephone",
     "dom:Applicant_Telephone": "Applicant.Telephone",
     "loc:Mobile": "Applicant.Mobile",
     "dom:Applicant_Mobile": "Applicant.Mobile",
     "loc:Email": "Applicant.Email",
     "dom:Applicant_Email": "Applicant.Email",
-    "loc:JoiningDate": "Applicant.JoiningDate",
-    "dom:Applicant_JoiningDate": "Applicant.JoiningDate",
-    "loc:ProbationEndDate": "Applicant.ProbationEndDate",
-    "dom:Applicant_ProbationEndDate": "Applicant.ProbationEndDate",
-    "loc:IsAgency": "Applicant.IsAgency",
-    "dom:Applicant_IsAgency": "Applicant.IsAgency",
-    "loc:Comments": "Applicant.Comments",
-    "dom:Applicant_Comments": "Applicant.Comments",
+    "loc:DrivingLicense": "Applicant.DrivingLicense",
+    "dom:Applicant_DrivingLicense": "Applicant.DrivingLicense",
+    "loc:PermanentAddress": "Applicant.PermanentAddress",
+    "dom:Applicant_PermanentAddress": "Applicant.PermanentAddress",
+    "loc:CurrentAddress": "Applicant.CurrentAddress",
+    "dom:Applicant_CurrentAddress": "Applicant.CurrentAddress",
     "loc:CompletionPoints": "Applicant.CompletionPoints",
     "dom:Applicant_CompletionPoints": "Applicant.CompletionPoints",
     "loc:IsOnbdStarted": "Applicant.IsOnbdStarted",
     "dom:Applicant_IsOnbdStarted": "Applicant.IsOnbdStarted",
+    "loc:IsAgency": "Applicant.IsAgency",
+    "dom:Applicant_IsAgency": "Applicant.IsAgency",
     "loc:IsOnbdInit": "Applicant.IsOnbdInit",
     "dom:Applicant_IsOnbdInit": "Applicant.IsOnbdInit",
     "loc:OnbCoordinator": "Applicant.OnbCoordinatorId",
     "dom:Applicant_OnbCoordinatorId": "Applicant.OnbCoordinatorId",
     "loc:OnbBuddy": "Applicant.OnbBuddyId",
-    "dom:Applicant_OnbBuddyId": "Applicant.OnbBuddyId"
+    "dom:Applicant_OnbBuddyId": "Applicant.OnbBuddyId",
+    "loc:Photo": "Applicant.PhotoPath",
+    "dom:Applicant_Photo": "Applicant.PhotoPath",
+    "loc:Address1": "Applicant.Address1",
+    "dom:Applicant_Address1": "Applicant.Address1",
+    "loc:Address2": "Applicant.Address2",
+    "dom:Applicant_Address2": "Applicant.Address2"
   },
   "fields": [
     {
@@ -112,6 +116,34 @@
       "rules": "Optional. Chosen from Title master data.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The applicant's title.</p><p><strong>Example.</strong> Mr</p><p><strong>Why it matters.</strong> Copied to the new employee when the applicant joins.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Applicant.Gender",
+      "label": "Gender",
+      "section": "Applicants",
+      "aliases": [
+        "loc:Gender",
+        "dom:Applicant_Gender"
+      ],
+      "rules": "Required. One of: Male, Female.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Male or female.</p><p><strong>Why it matters.</strong> Copied to the new employee when the applicant joins. The applicant search report can filter by it.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Applicant.JobTitleId",
+      "label": "JobTitle",
+      "section": "Applicants",
+      "aliases": [
+        "loc:JobTitle",
+        "dom:Applicant_JobTitleId"
+      ],
+      "rules": "Optional. Chosen from Job Title master data.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The job title the applicant is looking for.</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -172,6 +204,21 @@
       "stub": false
     },
     {
+      "id": "Applicant.FullNameEn",
+      "label": "FullNameEn",
+      "section": "Applicants",
+      "aliases": [
+        "loc:FullNameEn",
+        "dom:Applicant_FullNameEn"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The applicant's English names put together as you type them. To change it, change the names.</p><p><strong>Example.</strong> Ahmad Khaled Al-Salem</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "Applicant.FirstNameAr",
       "label": "FirstNameAr",
       "section": "Applicants",
@@ -228,6 +275,21 @@
       "stub": false
     },
     {
+      "id": "Applicant.FullNameAr",
+      "label": "FullNameAr",
+      "section": "Applicants",
+      "aliases": [
+        "loc:FullNameAr",
+        "dom:Applicant_FullNameAr"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The applicant's Arabic names put together as you type them. To change it, change the names.</p><p><strong>Example.</strong> أحمد خالد السالم</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "Applicant.BirthDate",
       "label": "BirthDate",
       "section": "Applicants",
@@ -242,16 +304,44 @@
       "stub": false
     },
     {
-      "id": "Applicant.Gender",
-      "label": "Gender",
+      "id": "Applicant.JoiningDate",
+      "label": "JoiningDate",
       "section": "Applicants",
       "aliases": [
-        "loc:Gender",
-        "dom:Applicant_Gender"
+        "loc:JoiningDate",
+        "dom:Applicant_JoiningDate"
       ],
-      "rules": "Required. One of: Male, Female.",
+      "rules": "Optional. Date value.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> Male or female.</p><p><strong>Why it matters.</strong> Copied to the new employee when the applicant joins. The applicant search report can filter by it.</p>",
+      "html": "<p><strong>What it is.</strong> The date the applicant joins, once hired.</p><p><strong>Why it matters.</strong> Must be filled in before an application can be set to <em>Joined</em>; it becomes the employee's joining date.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Applicant.ProbationEndDate",
+      "label": "ProbationEndDate",
+      "section": "Applicants",
+      "aliases": [
+        "loc:ProbationEndDate",
+        "dom:Applicant_ProbationEndDate"
+      ],
+      "rules": "Optional. Date value.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The end of probation, once hired.</p><p><strong>Why it matters.</strong> Must be filled in before an application can be set to <em>Joined</em>.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Applicant.CivilID",
+      "label": "CivilID",
+      "section": "Applicants",
+      "aliases": [
+        "loc:CivilID",
+        "dom:Applicant_CivilID"
+      ],
+      "rules": "Required. Whole number.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The Kuwait Civil ID number.</p><p><strong>Why it matters.</strong> Copied to the new employee when the applicant joins. Counts towards the profile strength shown to the candidate on the careers site.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -284,76 +374,6 @@
       "stub": false
     },
     {
-      "id": "Applicant.ReligionId",
-      "label": "Religion",
-      "section": "Applicants",
-      "aliases": [
-        "loc:Religion",
-        "dom:Applicant_ReligionId"
-      ],
-      "rules": "Optional. Chosen from Religion master data.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The religion.</p><p><strong>Why it matters.</strong> Copied to the new employee when the applicant joins.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "Applicant.QualificationId",
-      "label": "Qualification",
-      "section": "Applicants",
-      "aliases": [
-        "loc:Qualification",
-        "dom:Applicant_QualificationId"
-      ],
-      "rules": "Optional. Chosen from Qualification master data.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The highest qualification.</p><p><strong>Why it matters.</strong> Copied to the new employee when the applicant joins.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "Applicant.JobTitleId",
-      "label": "JobTitle",
-      "section": "Applicants",
-      "aliases": [
-        "loc:JobTitle",
-        "dom:Applicant_JobTitleId"
-      ],
-      "rules": "Optional. Chosen from Job Title master data.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The job title the applicant is looking for.</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "Applicant.BloodGroup",
-      "label": "BloodGroup",
-      "section": "Applicants",
-      "aliases": [
-        "loc:BloodGroup",
-        "dom:Applicant_BloodGroup"
-      ],
-      "rules": "Optional. Maximum 50 characters.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The blood group.</p><p><strong>Example.</strong> <code>O+</code></p><p><strong>Why it matters.</strong> Copied to the new employee when the applicant joins.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "Applicant.CivilID",
-      "label": "CivilID",
-      "section": "Applicants",
-      "aliases": [
-        "loc:CivilID",
-        "dom:Applicant_CivilID"
-      ],
-      "rules": "Required. Whole number.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The Kuwait Civil ID number.</p><p><strong>Why it matters.</strong> Copied to the new employee when the applicant joins. Counts towards the profile strength shown to the candidate on the careers site.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "Applicant.CountryId",
       "label": "Country",
       "section": "Applicants",
@@ -368,16 +388,16 @@
       "stub": false
     },
     {
-      "id": "Applicant.PassportNum",
-      "label": "PassportNum",
+      "id": "Applicant.ReligionId",
+      "label": "Religion",
       "section": "Applicants",
       "aliases": [
-        "loc:PassportNum",
-        "dom:Applicant_PassportNum"
+        "loc:Religion",
+        "dom:Applicant_ReligionId"
       ],
-      "rules": "Optional. Maximum 100 characters.",
+      "rules": "Optional. Chosen from Religion master data.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> The passport number.</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
+      "html": "<p><strong>What it is.</strong> The religion.</p><p><strong>Why it matters.</strong> Copied to the new employee when the applicant joins.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -396,86 +416,58 @@
       "stub": false
     },
     {
-      "id": "Applicant.DrivingLicense",
-      "label": "DrivingLicense",
+      "id": "Applicant.BloodGroup",
+      "label": "BloodGroup",
       "section": "Applicants",
       "aliases": [
-        "loc:DrivingLicense",
-        "dom:Applicant_DrivingLicense"
+        "loc:BloodGroup",
+        "dom:Applicant_BloodGroup"
       ],
-      "rules": "Optional. Whole number.",
+      "rules": "Optional. Maximum 50 characters.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> The driving licence number.</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
+      "html": "<p><strong>What it is.</strong> The blood group.</p><p><strong>Example.</strong> <code>O+</code></p><p><strong>Why it matters.</strong> Copied to the new employee when the applicant joins.</p>",
       "adminHtml": "",
       "stub": false
     },
     {
-      "id": "Applicant.PhotoPath",
-      "label": "Photo",
+      "id": "Applicant.QualificationId",
+      "label": "Qualification",
       "section": "Applicants",
       "aliases": [
-        "loc:Photo",
-        "dom:Applicant_Photo"
+        "loc:Qualification",
+        "dom:Applicant_QualificationId"
       ],
-      "rules": "Optional. Maximum 512 characters.",
+      "rules": "Optional. Chosen from Qualification master data.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> A photo of the applicant.</p><p><strong>Why it matters.</strong> Counts towards the profile strength shown to the candidate on the careers site.</p>",
+      "html": "<p><strong>What it is.</strong> The highest qualification.</p><p><strong>Why it matters.</strong> Copied to the new employee when the applicant joins.</p>",
       "adminHtml": "",
       "stub": false
     },
     {
-      "id": "Applicant.CurrentAddress",
-      "label": "CurrentAddress",
+      "id": "Applicant.PassportNum",
+      "label": "PassportNum",
       "section": "Applicants",
       "aliases": [
-        "loc:CurrentAddress",
-        "dom:Applicant_CurrentAddress"
+        "loc:PassportNum",
+        "dom:Applicant_PassportNum"
+      ],
+      "rules": "Optional. Maximum 100 characters.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The passport number.</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Applicant.Comments",
+      "label": "Comments",
+      "section": "Applicants",
+      "aliases": [
+        "loc:Comments",
+        "dom:Applicant_Comments"
       ],
       "rules": "Optional.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> The current address.</p><p><strong>Why it matters.</strong> Copied to the new employee when the applicant joins.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "Applicant.PermanentAddress",
-      "label": "PermanentAddress",
-      "section": "Applicants",
-      "aliases": [
-        "loc:PermanentAddress",
-        "dom:Applicant_PermanentAddress"
-      ],
-      "rules": "Optional.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The permanent address.</p><p><strong>Why it matters.</strong> Copied to the new employee when the applicant joins. Counts towards the profile strength shown to the candidate on the careers site.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "Applicant.Address1",
-      "label": "Address1",
-      "section": "Applicants",
-      "aliases": [
-        "loc:Address1",
-        "dom:Applicant_Address1"
-      ],
-      "rules": "Optional.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> An address line.</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "Applicant.Address2",
-      "label": "Address2",
-      "section": "Applicants",
-      "aliases": [
-        "loc:Address2",
-        "dom:Applicant_Address2"
-      ],
-      "rules": "Optional.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> An address line.</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
+      "html": "<p><strong>What it is.</strong> Free-text notes about this record.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -522,58 +514,44 @@
       "stub": false
     },
     {
-      "id": "Applicant.JoiningDate",
-      "label": "JoiningDate",
+      "id": "Applicant.DrivingLicense",
+      "label": "DrivingLicense",
       "section": "Applicants",
       "aliases": [
-        "loc:JoiningDate",
-        "dom:Applicant_JoiningDate"
+        "loc:DrivingLicense",
+        "dom:Applicant_DrivingLicense"
       ],
-      "rules": "Required. Date value.",
+      "rules": "Optional. Whole number.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> The date the applicant joins, once hired.</p><p><strong>Why it matters.</strong> Must be filled in before an application can be set to <em>Joined</em>; it becomes the employee's joining date.</p>",
+      "html": "<p><strong>What it is.</strong> The driving licence number.</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
       "adminHtml": "",
       "stub": false
     },
     {
-      "id": "Applicant.ProbationEndDate",
-      "label": "ProbationEndDate",
+      "id": "Applicant.PermanentAddress",
+      "label": "PermanentAddress",
       "section": "Applicants",
       "aliases": [
-        "loc:ProbationEndDate",
-        "dom:Applicant_ProbationEndDate"
-      ],
-      "rules": "Optional. Date value.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The end of probation, once hired.</p><p><strong>Why it matters.</strong> Must be filled in before an application can be set to <em>Joined</em>.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "Applicant.IsAgency",
-      "label": "IsAgency",
-      "section": "Applicants",
-      "aliases": [
-        "loc:IsAgency",
-        "dom:Applicant_IsAgency"
-      ],
-      "rules": "Yes or no.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> Whether the applicant came through an agency.</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "Applicant.Comments",
-      "label": "Comments",
-      "section": "Applicants",
-      "aliases": [
-        "loc:Comments",
-        "dom:Applicant_Comments"
+        "loc:PermanentAddress",
+        "dom:Applicant_PermanentAddress"
       ],
       "rules": "Optional.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> Free-text notes about this record.</p>",
+      "html": "<p><strong>What it is.</strong> The permanent address.</p><p><strong>Why it matters.</strong> Copied to the new employee when the applicant joins. Counts towards the profile strength shown to the candidate on the careers site.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Applicant.CurrentAddress",
+      "label": "CurrentAddress",
+      "section": "Applicants",
+      "aliases": [
+        "loc:CurrentAddress",
+        "dom:Applicant_CurrentAddress"
+      ],
+      "rules": "Optional.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The current address.</p><p><strong>Why it matters.</strong> Copied to the new employee when the applicant joins.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -602,6 +580,20 @@
       "rules": "Yes or no.",
       "when": null,
       "html": "<p><strong>What it is.</strong> Whether onboarding may start for this applicant.</p><p><strong>Why it matters.</strong> Recorded only. Nothing reads it at present.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Applicant.IsAgency",
+      "label": "IsAgency",
+      "section": "Applicants",
+      "aliases": [
+        "loc:IsAgency",
+        "dom:Applicant_IsAgency"
+      ],
+      "rules": "Yes or no.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Whether the applicant came through an agency.</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -644,6 +636,48 @@
       "rules": "Optional. Chosen from a list.",
       "when": null,
       "html": "<p><strong>What it is.</strong> The employee who looks after the new joiner during onboarding.</p><p><strong>Example.</strong> Ahmed Khan</p><p><strong>Why it matters.</strong> Recorded only. Nothing reads it at present.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Applicant.PhotoPath",
+      "label": "Photo",
+      "section": "Applicants",
+      "aliases": [
+        "loc:Photo",
+        "dom:Applicant_Photo"
+      ],
+      "rules": "Optional. Maximum 512 characters.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> A photo of the applicant.</p><p><strong>Why it matters.</strong> Counts towards the profile strength shown to the candidate on the careers site.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Applicant.Address1",
+      "label": "Address1",
+      "section": "Applicants",
+      "aliases": [
+        "loc:Address1",
+        "dom:Applicant_Address1"
+      ],
+      "rules": "Optional.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> An address line.</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Applicant.Address2",
+      "label": "Address2",
+      "section": "Applicants",
+      "aliases": [
+        "loc:Address2",
+        "dom:Applicant_Address2"
+      ],
+      "rules": "Optional.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> An address line.</p><p><strong>Why it matters.</strong> Not read at present — stored for reference.</p>",
       "adminHtml": "",
       "stub": false
     }

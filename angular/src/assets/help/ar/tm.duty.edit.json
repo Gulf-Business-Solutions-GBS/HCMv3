@@ -5,12 +5,12 @@
   "entity": "HCMv3.TimeManagement.Duty",
   "overviewHtml": "<p>نمط يوم عمل واحد: متى تبدأ المناوبة وتنتهي، واستراحتها، وما إذا كان اليوم يوم عمل أو راحة أسبوعية أو يوم راحة. وتُرتّب الدوامات في فترات دوام تعطي كل موظف دواماً لكل يوم.</p>",
   "aliasIndex": {
-    "loc:Code": "Duty.Code",
-    "dom:Duty_Code": "Duty.Code",
     "loc:NameEn": "Duty.NameEn",
     "dom:Duty_NameEn": "Duty.NameEn",
     "loc:NameAr": "Duty.NameAr",
     "dom:Duty_NameAr": "Duty.NameAr",
+    "loc:Code": "Duty.Code",
+    "dom:Duty_Code": "Duty.Code",
     "loc:StartDate": "Duty.StartDate",
     "dom:Duty_StartDate": "Duty.StartDate",
     "loc:EndDate": "Duty.EndDate",
@@ -19,44 +19,30 @@
     "dom:Duty_StartTime": "Duty.StartTime",
     "loc:EndTime": "Duty.EndTime",
     "dom:Duty_EndTime": "Duty.EndTime",
-    "loc:FlexiStartTime": "Duty.FlexiStartTime",
-    "dom:Duty_FlexiStartTime": "Duty.FlexiStartTime",
-    "loc:FlexiEndTime": "Duty.FlexiEndTime",
-    "dom:Duty_FlexiEndTime": "Duty.FlexiEndTime",
     "loc:BreakShift": "Duty.BreakShiftId",
     "dom:Duty_BreakShiftId": "Duty.BreakShiftId",
     "loc:OvertimeType": "Duty.OvertimeTypeId",
     "dom:Duty_OvertimeTypeId": "Duty.OvertimeTypeId",
-    "loc:AllowTransStart": "Duty.AllowTransStart",
-    "dom:Duty_AllowTransStart": "Duty.AllowTransStart",
-    "loc:AllowTransEnd": "Duty.AllowTransEnd",
-    "dom:Duty_AllowTransEnd": "Duty.AllowTransEnd",
+    "loc:FlexiStartTime": "Duty.FlexiStartTime",
+    "dom:Duty_FlexiStartTime": "Duty.FlexiStartTime",
+    "loc:FlexiEndTime": "Duty.FlexiEndTime",
+    "dom:Duty_FlexiEndTime": "Duty.FlexiEndTime",
+    "loc:IsActive": "Duty.IsActive",
+    "dom:Duty_IsActive": "Duty.IsActive",
     "loc:IsNightShift": "Duty.IsNightShift",
     "dom:Duty_IsNightShift": "Duty.IsNightShift",
     "loc:IsWeeklyOff": "Duty.IsWeeklyOff",
     "dom:Duty_IsWeeklyOff": "Duty.IsWeeklyOff",
     "loc:IsRestDay": "Duty.IsRestDay",
     "dom:Duty_IsRestDay": "Duty.IsRestDay",
+    "loc:AllowTransStart": "Duty.AllowTransStart",
+    "dom:Duty_AllowTransStart": "Duty.AllowTransStart",
+    "loc:AllowTransEnd": "Duty.AllowTransEnd",
+    "dom:Duty_AllowTransEnd": "Duty.AllowTransEnd",
     "loc:IsHalfDay": "Duty.IsHalfDay",
-    "dom:Duty_IsHalfDay": "Duty.IsHalfDay",
-    "loc:IsActive": "Duty.IsActive",
-    "dom:Duty_IsActive": "Duty.IsActive"
+    "dom:Duty_IsHalfDay": "Duty.IsHalfDay"
   },
   "fields": [
-    {
-      "id": "Duty.Code",
-      "label": "Code",
-      "section": "Duties",
-      "aliases": [
-        "loc:Code",
-        "dom:Duty_Code"
-      ],
-      "rules": "اختياري. إذا تُرك فارغاً، يُمنح الرقم التالي عند حفظ السجل. يجب ألا يتكرر في هذه القائمة.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> رمز قصير يعرّف هذا البند في قائمته.</p><p><strong>مثال.</strong> <code>001</code></p>",
-      "adminHtml": "",
-      "stub": false
-    },
     {
       "id": "Duty.NameEn",
       "label": "NameEn",
@@ -82,6 +68,20 @@
       "rules": "إلزامي. يجب ألا يتكرر في هذه القائمة.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> اسم البند بالعربية.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Duty.Code",
+      "label": "Code",
+      "section": "Duties",
+      "aliases": [
+        "loc:Code",
+        "dom:Duty_Code"
+      ],
+      "rules": "اختياري. إذا تُرك فارغاً، يُمنح الرقم التالي عند حفظ السجل. يجب ألا يتكرر في هذه القائمة.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> رمز قصير يعرّف هذا البند في قائمته.</p><p><strong>مثال.</strong> <code>001</code></p>",
       "adminHtml": "",
       "stub": false
     },
@@ -142,34 +142,6 @@
       "stub": false
     },
     {
-      "id": "Duty.FlexiStartTime",
-      "label": "FlexiStartTime",
-      "section": "Duties",
-      "aliases": [
-        "loc:FlexiStartTime",
-        "dom:Duty_FlexiStartTime"
-      ],
-      "rules": "اختياري. وقت من اليوم.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> بداية نافذة قراءة البصمات في اليوم المرن.</p><p><strong>مثال.</strong> <code>06:00</code></p><p><strong>لماذا يهم.</strong> للموظفين الذين سياسة وقتهم وقت مرن أو وقت مخطط، يقرأ محرك الوقت بصمتي الدخول والخروج لليوم من بين بداية المرونة ونهايتها.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "Duty.FlexiEndTime",
-      "label": "FlexiEndTime",
-      "section": "Duties",
-      "aliases": [
-        "loc:FlexiEndTime",
-        "dom:Duty_FlexiEndTime"
-      ],
-      "rules": "اختياري. وقت من اليوم.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> نهاية نافذة قراءة البصمات في اليوم المرن.</p><p><strong>مثال.</strong> <code>20:00</code></p><p><strong>لماذا يهم.</strong> إذا كانت النهاية أبكر من البداية فالنافذة تمتد بعد منتصف الليل.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
       "id": "Duty.BreakShiftId",
       "label": "BreakShift",
       "section": "Duties",
@@ -198,30 +170,44 @@
       "stub": false
     },
     {
-      "id": "Duty.AllowTransStart",
-      "label": "AllowTransStart",
+      "id": "Duty.FlexiStartTime",
+      "label": "FlexiStartTime",
       "section": "Duties",
       "aliases": [
-        "loc:AllowTransStart",
-        "dom:Duty_AllowTransStart"
+        "loc:FlexiStartTime",
+        "dom:Duty_FlexiStartTime"
       ],
-      "rules": "نعم أو لا.",
+      "rules": "اختياري. وقت من اليوم.",
       "when": null,
-      "html": "<p><strong>ما هو.</strong> ما إذا كان يجوز أن تبدأ الإجازة في أيام هذا الدوام إذا كانت أيام راحة.</p><p><strong>لماذا يهم.</strong> لا يُقرأ حالياً.</p>",
+      "html": "<p><strong>ما هو.</strong> بداية نافذة قراءة البصمات في اليوم المرن.</p><p><strong>مثال.</strong> <code>06:00</code></p><p><strong>لماذا يهم.</strong> للموظفين الذين سياسة وقتهم وقت مرن أو وقت مخطط، يقرأ محرك الوقت بصمتي الدخول والخروج لليوم من بين بداية المرونة ونهايتها.</p>",
       "adminHtml": "",
       "stub": false
     },
     {
-      "id": "Duty.AllowTransEnd",
-      "label": "AllowTransEnd",
+      "id": "Duty.FlexiEndTime",
+      "label": "FlexiEndTime",
       "section": "Duties",
       "aliases": [
-        "loc:AllowTransEnd",
-        "dom:Duty_AllowTransEnd"
+        "loc:FlexiEndTime",
+        "dom:Duty_FlexiEndTime"
+      ],
+      "rules": "اختياري. وقت من اليوم.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> نهاية نافذة قراءة البصمات في اليوم المرن.</p><p><strong>مثال.</strong> <code>20:00</code></p><p><strong>لماذا يهم.</strong> إذا كانت النهاية أبكر من البداية فالنافذة تمتد بعد منتصف الليل.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Duty.IsActive",
+      "label": "IsActive",
+      "section": "Duties",
+      "aliases": [
+        "loc:IsActive",
+        "dom:Duty_IsActive"
       ],
       "rules": "نعم أو لا.",
       "when": null,
-      "html": "<p><strong>ما هو.</strong> ما إذا كان يمكن احتساب أيام الراحة الأسبوعية وأيام الراحة في هذا الدوام ضمن أيام الإجازة.</p><p><strong>لماذا يهم.</strong> عندما يعدّ النظام الأيام إلى الأمام لتحديد نهاية الإجازة، يتجاوز يوم الراحة الأسبوعية أو يوم الراحة في دوام غير مؤشَّر عليه هذا. أما العطلات الرسمية فتُتجاوز دائماً.</p>",
+      "html": "<p><strong>ما هو.</strong> ما إذا كان الدوام لا يزال مستخدماً.</p><p><strong>مثال.</strong> غير مفعّل لدوام رمضان في غير شهر رمضان.</p><p><strong>لماذا يهم.</strong> لا تُعرض إلا الدوامات المفعّلة في قوائم اختيار الدوام — الدوام البديل وفترات الدوام وسجلات الوقت. ويظل السجل الذي يحمل دواماً غير مفعّل يعرضه. ويبدأ الدوام الجديد مفعّلاً.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -268,6 +254,34 @@
       "stub": false
     },
     {
+      "id": "Duty.AllowTransStart",
+      "label": "AllowTransStart",
+      "section": "Duties",
+      "aliases": [
+        "loc:AllowTransStart",
+        "dom:Duty_AllowTransStart"
+      ],
+      "rules": "نعم أو لا.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> ما إذا كان يجوز أن تبدأ الإجازة في أيام هذا الدوام إذا كانت أيام راحة.</p><p><strong>لماذا يهم.</strong> لا يُقرأ حالياً.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "Duty.AllowTransEnd",
+      "label": "AllowTransEnd",
+      "section": "Duties",
+      "aliases": [
+        "loc:AllowTransEnd",
+        "dom:Duty_AllowTransEnd"
+      ],
+      "rules": "نعم أو لا.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> ما إذا كان يمكن احتساب أيام الراحة الأسبوعية وأيام الراحة في هذا الدوام ضمن أيام الإجازة.</p><p><strong>لماذا يهم.</strong> عندما يعدّ النظام الأيام إلى الأمام لتحديد نهاية الإجازة، يتجاوز يوم الراحة الأسبوعية أو يوم الراحة في دوام غير مؤشَّر عليه هذا. أما العطلات الرسمية فتُتجاوز دائماً.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "Duty.IsHalfDay",
       "label": "IsHalfDay",
       "section": "Duties",
@@ -278,20 +292,6 @@
       "rules": "نعم أو لا.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> ما إذا كان هذا الدوام نصف يوم عمل.</p><p><strong>لماذا يهم.</strong> يظهر في عارض جدول المناوبات فقط، ولا يعامل محرك الوقت اليوم بطريقة مختلفة.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "Duty.IsActive",
-      "label": "IsActive",
-      "section": "Duties",
-      "aliases": [
-        "loc:IsActive",
-        "dom:Duty_IsActive"
-      ],
-      "rules": "نعم أو لا.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> ما إذا كان الدوام لا يزال مستخدماً.</p><p><strong>مثال.</strong> غير مفعّل لدوام رمضان في غير شهر رمضان.</p><p><strong>لماذا يهم.</strong> لا تُعرض إلا الدوامات المفعّلة في قوائم اختيار الدوام — الدوام البديل وفترات الدوام وسجلات الوقت. ويظل السجل الذي يحمل دواماً غير مفعّل يعرضه. ويبدأ الدوام الجديد مفعّلاً.</p>",
       "adminHtml": "",
       "stub": false
     }

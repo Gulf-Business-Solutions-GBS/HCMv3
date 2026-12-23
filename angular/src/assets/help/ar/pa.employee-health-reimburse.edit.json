@@ -5,6 +5,9 @@
   "entity": "HCMv3.PersonnelAdministration.EmployeeHealthReimburse",
   "overviewHtml": "<p>طلب تعويض مصاريف صحية للموظف. وتصرف الرواتب الطلبات التي يقع تاريخ دفعها في الشهر الذي تعالجه.</p><p>يُتحقق عند كل حفظ من الطلب مقابل استحقاق الموظف في التاريخ، سواء أُدخل هنا أو طُلب عبر الخدمة الذاتية: فيُرفض الطلب إذا لم يكن للموظف استحقاق، أو كان المبلغ صفراً، أو وُجد طلب آخر في التاريخ نفسه. وعند توجيه نوع الطلب للاعتماد، ينتظر الطلب المُدخل هنا الاعتماد أيضاً.</p>",
   "aliasIndex": {
+    "loc:Employee": "EmployeeHealthReimburse.EmployeeId",
+    "dom:EmployeeHealthReimburse_EmployeeId": "EmployeeHealthReimburse.EmployeeId",
+    "dom:EmployeeHealthReimburse_EmployeeName": "EmployeeHealthReimburse.EmployeeId",
     "loc:PaymentDate": "EmployeeHealthReimburse.PaymentDate",
     "dom:EmployeeHealthReimburse_PaymentDate": "EmployeeHealthReimburse.PaymentDate",
     "loc:Amount": "EmployeeHealthReimburse.Amount",
@@ -13,6 +16,21 @@
     "dom:EmployeeHealthReimburse_Comments": "EmployeeHealthReimburse.Comments"
   },
   "fields": [
+    {
+      "id": "EmployeeHealthReimburse.EmployeeId",
+      "label": "Employee",
+      "section": "EmployeeHealthReimburses",
+      "aliases": [
+        "loc:Employee",
+        "dom:EmployeeHealthReimburse_EmployeeId",
+        "dom:EmployeeHealthReimburse_EmployeeName"
+      ],
+      "rules": "إلزامي. يُختار من قائمة الموظفين.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يعود إليه هذا السجل. عند فتح النموذج من ملف الموظف نفسه يكون الموظف محدداً مسبقاً ولا يمكن تغييره.</p><p><strong>مثال.</strong> E-1042 - أحمد السالم</p>",
+      "adminHtml": "",
+      "stub": false
+    },
     {
       "id": "EmployeeHealthReimburse.PaymentDate",
       "label": "PaymentDate",

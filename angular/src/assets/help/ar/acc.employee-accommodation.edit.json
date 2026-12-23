@@ -28,7 +28,8 @@
     "loc:Bed": "EmployeeAccommodation.BedId",
     "dom:EmployeeAccommodation_BedId": "EmployeeAccommodation.BedId",
     "loc:Comments": "EmployeeAccommodation.Comments",
-    "dom:EmployeeAccommodation_Comments": "EmployeeAccommodation.Comments"
+    "dom:EmployeeAccommodation_Comments": "EmployeeAccommodation.Comments",
+    "loc:AccommodationServiceType": "AccommodationServices.AccommodationServiceTypeId"
   },
   "fields": [
     {
@@ -67,7 +68,7 @@
         "loc:StartDate",
         "dom:EmployeeAccommodation_StartDate"
       ],
-      "rules": "إلزامي. تاريخ. لا يجوز أن تتداخل فترته مع سجل آخر للموظف نفسه.",
+      "rules": "إلزامي. تاريخ.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> أول يوم يسري فيه هذا السجل.</p>",
       "adminHtml": "",
@@ -109,7 +110,7 @@
         "loc:Location",
         "dom:EmployeeAccommodation_LocationId"
       ],
-      "rules": "إلزامي. يُختار من قائمة المواقع.",
+      "rules": "اختياري. يُختار من قائمة المواقع.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الموقع.</p>",
       "adminHtml": "",
@@ -123,7 +124,7 @@
         "loc:Building",
         "dom:EmployeeAccommodation_BuildingId"
       ],
-      "rules": "إلزامي. يُختار من قائمة المباني.",
+      "rules": "اختياري. يُختار من قائمة المباني.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> المبنى.</p>",
       "adminHtml": "",
@@ -137,7 +138,7 @@
         "loc:Floor",
         "dom:EmployeeAccommodation_FloorId"
       ],
-      "rules": "إلزامي. يُختار من قائمة الطوابق.",
+      "rules": "اختياري. يُختار من قائمة الطوابق.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الطابق.</p>",
       "adminHtml": "",
@@ -151,7 +152,7 @@
         "loc:Flat",
         "dom:EmployeeAccommodation_FlatId"
       ],
-      "rules": "إلزامي. يُختار من قائمة الشقق.",
+      "rules": "اختياري. يُختار من قائمة الشقق.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الشقة.</p>",
       "adminHtml": "",
@@ -165,7 +166,7 @@
         "loc:Room",
         "dom:EmployeeAccommodation_RoomId"
       ],
-      "rules": "إلزامي. يُختار من قائمة الغرف.",
+      "rules": "اختياري. يُختار من قائمة الغرف.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> الغرفة.</p>",
       "adminHtml": "",
@@ -179,7 +180,7 @@
         "loc:Bed",
         "dom:EmployeeAccommodation_BedId"
       ],
-      "rules": "إلزامي. يُختار من قائمة الأسرّة.",
+      "rules": "اختياري. يُختار من قائمة الأسرّة.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> السرير.</p>",
       "adminHtml": "",
@@ -194,6 +195,74 @@
         "dom:EmployeeAccommodation_Comments"
       ],
       "rules": "اختياري.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> ملاحظات نصية حرة عن هذا السجل.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "AccommodationServices.AccommodationServiceTypeId",
+      "label": "AccommodationServiceType",
+      "section": "AccommodationServices",
+      "aliases": [
+        "loc:AccommodationServiceType"
+      ],
+      "rules": "إلزامي. يُختار من قائمة أنواع خدمات السكن.",
+      "column": {
+        "entity": "HCMv3.AccommodationManagement.AccommodationServices",
+        "property": "AccommodationServiceTypeId"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الخدمة.</p><p><strong>مثال.</strong> الغسيل</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "AccommodationServices.StartDate",
+      "label": "StartDate",
+      "section": "AccommodationServices",
+      "aliases": [
+        "loc:StartDate"
+      ],
+      "rules": "إلزامي. تاريخ.",
+      "column": {
+        "entity": "HCMv3.AccommodationManagement.AccommodationServices",
+        "property": "StartDate"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> أول يوم يسري فيه هذا السجل.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "AccommodationServices.EndDate",
+      "label": "EndDate",
+      "section": "AccommodationServices",
+      "aliases": [
+        "loc:EndDate"
+      ],
+      "rules": "إلزامي. تاريخ.",
+      "column": {
+        "entity": "HCMv3.AccommodationManagement.AccommodationServices",
+        "property": "EndDate"
+      },
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> آخر يوم يسري فيه هذا السجل.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "AccommodationServices.Comments",
+      "label": "Comments",
+      "section": "AccommodationServices",
+      "aliases": [
+        "loc:Comments"
+      ],
+      "rules": "اختياري.",
+      "column": {
+        "entity": "HCMv3.AccommodationManagement.AccommodationServices",
+        "property": "Comments"
+      },
       "when": null,
       "html": "<p><strong>ما هو.</strong> ملاحظات نصية حرة عن هذا السجل.</p>",
       "adminHtml": "",

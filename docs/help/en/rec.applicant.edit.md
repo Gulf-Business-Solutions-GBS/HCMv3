@@ -28,6 +28,24 @@ The birth date must be in the past, the joining date after the birth date and pr
 
 **Rules.** Optional. Chosen from Title master data.
 
+## Gender {#Applicant.Gender}
+<!-- alias: loc:Gender, dom:Applicant_Gender -->
+
+**What it is.** Male or female.
+
+**Why it matters.** Copied to the new employee when the applicant joins. The applicant search report can filter by it.
+
+**Rules.** Required. One of: Male, Female.
+
+## JobTitle {#Applicant.JobTitleId}
+<!-- alias: loc:JobTitle, dom:Applicant_JobTitleId -->
+
+**What it is.** The job title the applicant is looking for.
+
+**Why it matters.** Not read at present -- stored for reference.
+
+**Rules.** Optional. Chosen from Job Title master data.
+
 ## FirstNameEn {#Applicant.FirstNameEn}
 <!-- alias: loc:FirstNameEn, dom:Applicant_FirstNameEn -->
 
@@ -63,6 +81,13 @@ The birth date must be in the past, the joining date after the birth date and pr
 **Why it matters.** Copied to the new employee when the applicant joins.
 
 **Rules.** Required.
+
+## FullNameEn {#Applicant.FullNameEn}
+<!-- alias: loc:FullNameEn, dom:Applicant_FullNameEn -->
+
+**What it is.** The applicant's English names put together as you type them. To change it, change the names.
+
+**Example.** Ahmad Khaled Al-Salem
 
 ## FirstNameAr {#Applicant.FirstNameAr}
 <!-- alias: loc:FirstNameAr, dom:Applicant_FirstNameAr -->
@@ -100,6 +125,13 @@ The birth date must be in the past, the joining date after the birth date and pr
 
 **Rules.** Required.
 
+## FullNameAr {#Applicant.FullNameAr}
+<!-- alias: loc:FullNameAr, dom:Applicant_FullNameAr -->
+
+**What it is.** The applicant's Arabic names put together as you type them. To change it, change the names.
+
+**Example.** أحمد خالد السالم
+
 ## BirthDate {#Applicant.BirthDate}
 <!-- alias: loc:BirthDate, dom:Applicant_BirthDate -->
 
@@ -109,14 +141,32 @@ The birth date must be in the past, the joining date after the birth date and pr
 
 **Rules.** Required. Date value.
 
-## Gender {#Applicant.Gender}
-<!-- alias: loc:Gender, dom:Applicant_Gender -->
+## JoiningDate {#Applicant.JoiningDate}
+<!-- alias: loc:JoiningDate, dom:Applicant_JoiningDate -->
 
-**What it is.** Male or female.
+**What it is.** The date the applicant joins, once hired.
 
-**Why it matters.** Copied to the new employee when the applicant joins. The applicant search report can filter by it.
+**Why it matters.** Must be filled in before an application can be set to *Joined*; it becomes the employee's joining date.
 
-**Rules.** Required. One of: Male, Female.
+**Rules.** Optional. Date value.
+
+## ProbationEndDate {#Applicant.ProbationEndDate}
+<!-- alias: loc:ProbationEndDate, dom:Applicant_ProbationEndDate -->
+
+**What it is.** The end of probation, once hired.
+
+**Why it matters.** Must be filled in before an application can be set to *Joined*.
+
+**Rules.** Optional. Date value.
+
+## CivilID {#Applicant.CivilID}
+<!-- alias: loc:CivilID, dom:Applicant_CivilID -->
+
+**What it is.** The Kuwait Civil ID number.
+
+**Why it matters.** Copied to the new employee when the applicant joins. Counts towards the profile strength shown to the candidate on the careers site.
+
+**Rules.** Required. Whole number.
 
 ## MaritalStatus {#Applicant.MaritalStatusId}
 <!-- alias: loc:MaritalStatus, dom:Applicant_MaritalStatusId -->
@@ -136,6 +186,15 @@ The birth date must be in the past, the joining date after the birth date and pr
 
 **Rules.** Required. Chosen from Nationality master data.
 
+## Country {#Applicant.CountryId}
+<!-- alias: loc:Country, dom:Applicant_CountryId -->
+
+**What it is.** The country of residence.
+
+**Why it matters.** Copied to the new employee when the applicant joins.
+
+**Rules.** Optional. Chosen from Country master data.
+
 ## Religion {#Applicant.ReligionId}
 <!-- alias: loc:Religion, dom:Applicant_ReligionId -->
 
@@ -145,23 +204,14 @@ The birth date must be in the past, the joining date after the birth date and pr
 
 **Rules.** Optional. Chosen from Religion master data.
 
-## Qualification {#Applicant.QualificationId}
-<!-- alias: loc:Qualification, dom:Applicant_QualificationId -->
+## PlaceOfBirth {#Applicant.PlaceOfBirth}
+<!-- alias: loc:PlaceOfBirth, dom:Applicant_PlaceOfBirth -->
 
-**What it is.** The highest qualification.
-
-**Why it matters.** Copied to the new employee when the applicant joins.
-
-**Rules.** Optional. Chosen from Qualification master data.
-
-## JobTitle {#Applicant.JobTitleId}
-<!-- alias: loc:JobTitle, dom:Applicant_JobTitleId -->
-
-**What it is.** The job title the applicant is looking for.
+**What it is.** The place of birth.
 
 **Why it matters.** Not read at present -- stored for reference.
 
-**Rules.** Optional. Chosen from Job Title master data.
+**Rules.** Optional. Maximum 256 characters.
 
 ## BloodGroup {#Applicant.BloodGroup}
 <!-- alias: loc:BloodGroup, dom:Applicant_BloodGroup -->
@@ -174,23 +224,14 @@ The birth date must be in the past, the joining date after the birth date and pr
 
 **Rules.** Optional. Maximum 50 characters.
 
-## CivilID {#Applicant.CivilID}
-<!-- alias: loc:CivilID, dom:Applicant_CivilID -->
+## Qualification {#Applicant.QualificationId}
+<!-- alias: loc:Qualification, dom:Applicant_QualificationId -->
 
-**What it is.** The Kuwait Civil ID number.
-
-**Why it matters.** Copied to the new employee when the applicant joins. Counts towards the profile strength shown to the candidate on the careers site.
-
-**Rules.** Required. Whole number.
-
-## Country {#Applicant.CountryId}
-<!-- alias: loc:Country, dom:Applicant_CountryId -->
-
-**What it is.** The country of residence.
+**What it is.** The highest qualification.
 
 **Why it matters.** Copied to the new employee when the applicant joins.
 
-**Rules.** Optional. Chosen from Country master data.
+**Rules.** Optional. Chosen from Qualification master data.
 
 ## PassportNum {#Applicant.PassportNum}
 <!-- alias: loc:PassportNum, dom:Applicant_PassportNum -->
@@ -200,69 +241,6 @@ The birth date must be in the past, the joining date after the birth date and pr
 **Why it matters.** Not read at present -- stored for reference.
 
 **Rules.** Optional. Maximum 100 characters.
-
-## PlaceOfBirth {#Applicant.PlaceOfBirth}
-<!-- alias: loc:PlaceOfBirth, dom:Applicant_PlaceOfBirth -->
-
-**What it is.** The place of birth.
-
-**Why it matters.** Not read at present -- stored for reference.
-
-**Rules.** Optional. Maximum 256 characters.
-
-## DrivingLicense {#Applicant.DrivingLicense}
-<!-- alias: loc:DrivingLicense, dom:Applicant_DrivingLicense -->
-
-**What it is.** The driving licence number.
-
-**Why it matters.** Not read at present -- stored for reference.
-
-**Rules.** Optional. Whole number.
-
-## Photo {#Applicant.PhotoPath}
-<!-- alias: loc:Photo, dom:Applicant_Photo -->
-
-**What it is.** A photo of the applicant.
-
-**Why it matters.** Counts towards the profile strength shown to the candidate on the careers site.
-
-**Rules.** Optional. Maximum 512 characters.
-
-## CurrentAddress {#Applicant.CurrentAddress}
-<!-- alias: loc:CurrentAddress, dom:Applicant_CurrentAddress -->
-
-**What it is.** The current address.
-
-**Why it matters.** Copied to the new employee when the applicant joins.
-
-**Rules.** Optional.
-
-## PermanentAddress {#Applicant.PermanentAddress}
-<!-- alias: loc:PermanentAddress, dom:Applicant_PermanentAddress -->
-
-**What it is.** The permanent address.
-
-**Why it matters.** Copied to the new employee when the applicant joins. Counts towards the profile strength shown to the candidate on the careers site.
-
-**Rules.** Optional.
-
-## Address1 {#Applicant.Address1}
-<!-- alias: loc:Address1, dom:Applicant_Address1 -->
-
-**What it is.** An address line.
-
-**Why it matters.** Not read at present -- stored for reference.
-
-**Rules.** Optional.
-
-## Address2 {#Applicant.Address2}
-<!-- alias: loc:Address2, dom:Applicant_Address2 -->
-
-**What it is.** An address line.
-
-**Why it matters.** Not read at present -- stored for reference.
-
-**Rules.** Optional.
 
 ## Telephone {#Applicant.Telephone}
 <!-- alias: loc:Telephone, dom:Applicant_Telephone -->
@@ -293,32 +271,32 @@ The birth date must be in the past, the joining date after the birth date and pr
 
 **Rules.** Optional. Maximum 256 characters.
 
-## JoiningDate {#Applicant.JoiningDate}
-<!-- alias: loc:JoiningDate, dom:Applicant_JoiningDate -->
+## DrivingLicense {#Applicant.DrivingLicense}
+<!-- alias: loc:DrivingLicense, dom:Applicant_DrivingLicense -->
 
-**What it is.** The date the applicant joins, once hired.
-
-**Why it matters.** Must be filled in before an application can be set to *Joined*; it becomes the employee's joining date.
-
-**Rules.** Required. Date value.
-
-## ProbationEndDate {#Applicant.ProbationEndDate}
-<!-- alias: loc:ProbationEndDate, dom:Applicant_ProbationEndDate -->
-
-**What it is.** The end of probation, once hired.
-
-**Why it matters.** Must be filled in before an application can be set to *Joined*.
-
-**Rules.** Optional. Date value.
-
-## IsAgency {#Applicant.IsAgency}
-<!-- alias: loc:IsAgency, dom:Applicant_IsAgency -->
-
-**What it is.** Whether the applicant came through an agency.
+**What it is.** The driving licence number.
 
 **Why it matters.** Not read at present -- stored for reference.
 
-**Rules.** Yes or no.
+**Rules.** Optional. Whole number.
+
+## PermanentAddress {#Applicant.PermanentAddress}
+<!-- alias: loc:PermanentAddress, dom:Applicant_PermanentAddress -->
+
+**What it is.** The permanent address.
+
+**Why it matters.** Copied to the new employee when the applicant joins. Counts towards the profile strength shown to the candidate on the careers site.
+
+**Rules.** Optional.
+
+## CurrentAddress {#Applicant.CurrentAddress}
+<!-- alias: loc:CurrentAddress, dom:Applicant_CurrentAddress -->
+
+**What it is.** The current address.
+
+**Why it matters.** Copied to the new employee when the applicant joins.
+
+**Rules.** Optional.
 
 ## CompletionPoints {#Applicant.CompletionPoints}
 <!-- alias: loc:CompletionPoints, dom:Applicant_CompletionPoints -->
@@ -337,6 +315,15 @@ The birth date must be in the past, the joining date after the birth date and pr
 **What it is.** Whether onboarding may start for this applicant.
 
 **Why it matters.** Recorded only. Nothing reads it at present.
+
+**Rules.** Yes or no.
+
+## IsAgency {#Applicant.IsAgency}
+<!-- alias: loc:IsAgency, dom:Applicant_IsAgency -->
+
+**What it is.** Whether the applicant came through an agency.
+
+**Why it matters.** Not read at present -- stored for reference.
 
 **Rules.** Yes or no.
 
@@ -370,3 +357,30 @@ The birth date must be in the past, the joining date after the birth date and pr
 **Why it matters.** Recorded only. Nothing reads it at present.
 
 **Rules.** Optional. Chosen from a list.
+
+## Photo {#Applicant.PhotoPath}
+<!-- alias: loc:Photo, dom:Applicant_Photo -->
+
+**What it is.** A photo of the applicant.
+
+**Why it matters.** Counts towards the profile strength shown to the candidate on the careers site.
+
+**Rules.** Optional. Maximum 512 characters.
+
+## Address1 {#Applicant.Address1}
+<!-- alias: loc:Address1, dom:Applicant_Address1 -->
+
+**What it is.** An address line.
+
+**Why it matters.** Not read at present -- stored for reference.
+
+**Rules.** Optional.
+
+## Address2 {#Applicant.Address2}
+<!-- alias: loc:Address2, dom:Applicant_Address2 -->
+
+**What it is.** An address line.
+
+**Why it matters.** Not read at present -- stored for reference.
+
+**Rules.** Optional.

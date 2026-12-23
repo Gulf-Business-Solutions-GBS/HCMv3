@@ -16,7 +16,7 @@ Time the employee spends away from their normal duty but still counted as attend
 The time engine reads these records when it builds each day. Regular payroll pays attendance from those days; off-cycle payroll reads the records directly.
 
 ## AttendanceTypeId {#EmployeeAttendance.AttendanceTypeId}
-<!-- alias: loc:AttendanceTypeId, dom:EmployeeAttendance_AttendanceTypeId -->
+<!-- alias: loc:AttendanceType, dom:EmployeeAttendance_AttendanceTypeId -->
 
 **What it is.** The kind of attendance.
 
@@ -41,17 +41,6 @@ Maintained under Payroll Management → Attendance Types.
 
 **Rules.** Required. One of: Period, Day, Hours.
 
-## AttendanceHours {#EmployeeAttendance.AttendanceHours}
-<!-- alias: loc:AttendanceHours, dom:EmployeeAttendance_AttendanceHours -->
-
-**What it is.** The number of hours, for attendance recorded in hours.
-
-**Example.** 3
-
-**Why it matters.** Shown on the attendance report and in the approval notification.
-
-**Rules.** Optional. Number.
-
 ## StartTime {#EmployeeAttendance.StartTime}
 <!-- alias: loc:StartTime, dom:EmployeeAttendance_StartTime -->
 
@@ -71,6 +60,17 @@ Maintained under Payroll Management → Attendance Types.
 **Example.** 12:00
 
 **Rules.** Optional. Date value.
+
+## AttendanceHours {#EmployeeAttendance.AttendanceHours}
+<!-- alias: loc:AttendanceHours, dom:EmployeeAttendance_AttendanceHours -->
+
+**What it is.** The number of hours, for attendance recorded in hours.
+
+**Example.** 3
+
+**Why it matters.** Shown on the attendance report and in the approval notification.
+
+**Rules.** Optional. Number.
 
 ## TotalAttendDays {#EmployeeAttendance.TotalAttendDays}
 <!-- alias: loc:TotalAttendDays, dom:EmployeeAttendance_TotalAttendDays -->

@@ -36,6 +36,7 @@
         "loc:Dashboard_Showing"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> The line in the toolbar that says whose data the dashboard is built from, and how many employees that is. You never choose it: it follows from who you are.</p><p><strong>How it is worked out.</strong> The employees you see are:</p><ul><li>everyone, if you hold the <strong>Admin</strong> role;</li><li>otherwise the employees in the organization units given to your roles in row-level security, including every unit below them, <strong>plus</strong> your own team — you and everybody below you in the manager hierarchy, at every level;</li><li>nobody, if neither gives anyone. The dashboard then shows nothing, never everything.</li></ul><p><strong>Example.</strong> \"Showing: Finance + Payroll + your team (123 employees)\" — you are an HR officer for Finance and Payroll, and also manage a team of your own.</p><p><strong>Why it matters.</strong> Two people can open the same dashboard and see different numbers, and both are right. Every figure, chart, list and download on the page is limited to these employees — changing a filter can narrow them further but never widen them.</p>",
       "adminHtml": "<p>Resolved by <code>IDashboardScopeService</code> for every dashboard. The row-level security on/off switch in Security Settings is deliberately not consulted: with nothing assigned the user sees nothing, whatever the switch says. The Admin rule matches the static tenant role name <code>Admin</code>.</p>",
@@ -49,6 +50,7 @@
         "loc:Filter"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> The window behind the <strong>Filter</strong> button: the period and the organization unit. Nothing changes until you press <strong>Apply</strong>; <strong>Reset</strong> goes back to the defaults.</p><p><strong>How the period works.</strong></p><ul><li><strong>This year to date</strong> (the default): 1 January of this year up to today.</li><li><strong>This year</strong> and <strong>Last year</strong>: 1 January to 31 December.</li><li><strong>This month</strong>: the first to the last day of the current month.</li><li><strong>Custom</strong>: any From and To dates you choose. A period longer than five years is shortened to the last five.</li></ul><p><strong>Example.</strong> Pick <strong>Last year</strong> to see 2025 while this year's data is still thin.</p><p><strong>Why it matters.</strong> Figures \"as of today\" (who is on leave today, headcount) do not depend on the period; figures \"in the period\" (leave days, joiners, leavers, turnover) do. Choosing an organization unit includes every unit below it. Clicking a bar or a slice on a chart adds another filter, shown as a chip next to <strong>Showing</strong> — remove it with its <strong>×</strong>, or all of them with <strong>Clear filters</strong>.</p>",
       "adminHtml": "",
@@ -62,6 +64,7 @@
         "loc:Download"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> The download icon on the toolbar and on every tile. Clicking it offers three formats.</p><p><strong>What each format contains.</strong></p><ul><li><strong>PDF</strong> and <strong>JPEG</strong>: a picture of the tile exactly as it looks on screen, charts included. From the toolbar, a picture of the whole dashboard.</li><li><strong>XLSX</strong>: the data behind the tile, with the same filters. From the toolbar, a workbook with a <strong>Summary</strong> sheet (whose data, the period, the headline figures) and one sheet per tile.</li></ul><p><strong>Example.</strong> Send the <strong>Leave by type</strong> chart as a JPEG in an email; give payroll the <strong>Not returned from leave</strong> list as XLSX.</p><p><strong>Why it matters.</strong> Whatever you download contains only what you are allowed to see, and exactly what the screen shows for the filters you have applied.</p>",
       "adminHtml": "",
@@ -75,6 +78,7 @@
         "loc:WorkforceDashboard_Headcount"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> How many employees are employed on the as-of date, with the split between men and women. Click it for the list.</p><p><strong>How it is calculated.</strong> <code>Employees employed on the as-of date</code></p><ul><li><strong>% male</strong> = men ÷ headcount × 100, and the same for women, rounded to whole numbers. Employees with no gender recorded are in the headcount but in neither percentage.</li></ul><p><strong>Example.</strong> 835 — 62% male · 38% female.</p><p><strong>Why it matters.</strong> Every other figure on the dashboard is a share of this one.</p>",
       "adminHtml": "",
@@ -88,6 +92,7 @@
         "loc:WorkforceDashboard_AverageAge"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> The mean age of the headcount on the as-of date.</p><p><strong>How it is calculated.</strong> <code>Sum of completed years of age ÷ number of employees with a birth date</code></p><ul><li>Completed years: a birthday later in the year has not counted yet, so someone born 1 July 1990 is 35 on 30 June 2026, not 36.</li><li>Employees with no usable birth date are left out of the average.</li><li>Rounded to one decimal.</li></ul><p><strong>Example.</strong> 38.4 years.</p><p><strong>Why it matters.</strong> Together with <strong>Age distribution</strong> it shows where retirements and succession planning will be needed.</p>",
       "adminHtml": "",
@@ -101,6 +106,7 @@
         "loc:WorkforceDashboard_AverageService"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> The mean length of service of the headcount on the as-of date, and how many nationalities they hold.</p><p><strong>How it is calculated.</strong> <code>Sum of completed years since joining date ÷ headcount</code>, rounded to one decimal.</p><ul><li><strong>Nationalities</strong> = the number of different nationalities in the headcount.</li></ul><p><strong>Example.</strong> 6.2 years · Nationalities: 24.</p><p><strong>Why it matters.</strong> Long average service means experience to keep; short means induction and training load.</p>",
       "adminHtml": "",
@@ -114,6 +120,7 @@
         "loc:WorkforceDashboard_Joiners"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> Employees who joined during the period. Click it for the list.</p><p><strong>How it is calculated.</strong> <code>Employees whose joining date is between the start of the period and the as-of date</code></p><p><strong>Example.</strong> 41 joiners this year to date.</p><p><strong>Why it matters.</strong> Set against <strong>Leavers</strong>, it tells you whether the workforce is growing or shrinking.</p>",
       "adminHtml": "",
@@ -127,6 +134,7 @@
         "loc:WorkforceDashboard_Leavers"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> Employees who left during the period, split into resignations and terminations. Click it for the list.</p><p><strong>How it is calculated.</strong> <code>Employees whose last day in service is between the start of the period and the as-of date</code></p><ul><li>Only recorded separations count, and a revoked separation does not.</li><li><strong>Resigned</strong> and <strong>terminated</strong> come from the separation type.</li></ul><p><strong>Example.</strong> 18 — 14 resigned · 4 terminated.</p><p><strong>Why it matters.</strong> It is the top half of the turnover formula. Employees made inactive without a separation are not counted, so record separations to keep this true.</p>",
       "adminHtml": "",
@@ -140,6 +148,7 @@
         "loc:WorkforceDashboard_Turnover"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> The share of the workforce that left during the period.</p><p><strong>How it is calculated.</strong> <code>Leavers ÷ average headcount × 100</code></p><ul><li><strong>Average headcount</strong> = (headcount on the first day of the period + headcount on the as-of date) ÷ 2, shown under the percentage.</li><li>Rounded to one decimal. Shown as \"—\" when the average headcount is 0.</li></ul><p><strong>Example.</strong> 18 leavers ÷ ((820 + 835) ÷ 2) × 100 = 18 ÷ 827.5 × 100 = <strong>2.2%</strong>.</p><p><strong>Why it matters.</strong> It is the standard HR measure of how many people you lose, comparable between departments and between years whatever their size.</p>",
       "adminHtml": "<p>Legacy never produced a correct turnover: the ESS Turnover page ran on hard-coded sample employees, and the DevExpress HR Dashboard counted expired contract rows as resignations and divided integers. This figure is new; exits come only from unrevoked <code>EmployeeSeparation</code> rows.</p>",
@@ -153,6 +162,7 @@
         "loc:WorkforceDashboard_ByAge"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> The headcount in age groups: Under 21, 21 - 30, 31 - 40, 41 - 50 and Above 50, plus <strong>Unknown</strong> when anyone has no birth date.</p><p><strong>How it is calculated.</strong> <code>Employees in each group</code>, by completed years of age on the as-of date.</p><p><strong>Example.</strong> Click <strong>31 - 40</strong> and every tile shows only employees in their thirties.</p><p><strong>Why it matters.</strong> It shows the age profile at a glance — a heavy <strong>Above 50</strong> bar means retirements coming.</p>",
       "adminHtml": "",
@@ -166,6 +176,7 @@
         "loc:WorkforceDashboard_ByGender"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> The headcount split into male, female and not specified.</p><p><strong>How it is calculated.</strong> <code>Employees of each gender ÷ headcount</code></p><p><strong>Example.</strong> Click <strong>Female</strong> to see the rest of the dashboard for women only.</p><p><strong>Why it matters.</strong> It supports diversity reporting and any quota a regulator sets.</p>",
       "adminHtml": "",
@@ -179,6 +190,7 @@
         "loc:WorkforceDashboard_ByService"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> The headcount in length-of-service groups: 0 - 4, 5 - 10, 11 - 15, 16 - 19, and 20 years and above.</p><p><strong>How it is calculated.</strong> <code>Employees in each group</code>, by completed years since the joining date, on the as-of date.</p><p><strong>Example.</strong> A tall <strong>0 - 4 years</strong> bar is a young workforce, or a lot of recent hiring.</p><p><strong>Why it matters.</strong> Long-service groups drive end-of-service indemnity; short-service groups drive training.</p>",
       "adminHtml": "",
@@ -192,6 +204,7 @@
         "loc:WorkforceDashboard_ByNationality"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> The headcount by nationality: the ten largest, then everyone else together as <strong>Others</strong>.</p><p><strong>How it is calculated.</strong> <code>Employees of each nationality</code>, largest first.</p><p><strong>Example.</strong> Click <strong>Kuwaiti</strong> to see every tile for Kuwaiti employees only. <strong>Others</strong> cannot be clicked, because it is many nationalities together.</p><p><strong>Why it matters.</strong> It is the basis for workforce nationalisation targets and for visa and residency planning.</p>",
       "adminHtml": "",
@@ -205,6 +218,7 @@
         "loc:WorkforceDashboard_ByDepartment"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> Headcount, leavers and turnover per department, one organization level at a time.</p><p><strong>How it is calculated.</strong> Each unit uses the dashboard's own formulas, applied to the employees in it:</p><ul><li><strong>Headcount</strong> = employed on the as-of date.</li><li><strong>Leavers</strong> = left during the period.</li><li><strong>Turnover %</strong> = <code>leavers ÷ ((headcount on the first day + headcount on the as-of date) ÷ 2) × 100</code>.</li><li>An employee belongs to the unit of their organization assignment in force on the as-of date. \"(own staff)\" is people assigned directly to the unit you are in.</li></ul><p><strong>Example.</strong> Click <strong>ABC Software</strong> to see its departments and which one is losing people.</p><p><strong>Why it matters.</strong> Company turnover can look healthy while one department loses a quarter of its staff.</p>",
       "adminHtml": "",
@@ -218,6 +232,7 @@
         "loc:WorkforceDashboard_ByMonth"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> One pair of bars per month of the period: how many joined and how many left.</p><p><strong>How it is calculated.</strong> For each month: <code>joiners = joining dates in the month</code>, <code>leavers = last days in service in the month</code>. The first and last months are cut to the period.</p><p><strong>Example.</strong> A spike of leavers in August after the summer.</p><p><strong>Why it matters.</strong> It shows when people leave, which helps time retention efforts and hiring.</p>",
       "adminHtml": "",
@@ -231,6 +246,7 @@
         "loc:WorkforceDashboard_TurnoverTrend"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> The turnover percentage month by month.</p><p><strong>How it is calculated.</strong> For each month: <code>leavers in the month ÷ ((headcount on its first day + headcount on its last day) ÷ 2) × 100</code></p><p><strong>Example.</strong> 0.4% most months, 1.8% in August.</p><p><strong>Why it matters.</strong> A monthly line shows whether turnover is getting better or worse, which the period's single figure cannot.</p>",
       "adminHtml": "",
@@ -244,6 +260,7 @@
         "loc:WorkforceDashboard_ByQualification"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> The headcount by highest qualification recorded: the ten largest, then <strong>Others</strong>. <strong>Not recorded</strong> is employees with no qualification on file.</p><p><strong>How it is calculated.</strong> <code>Employees with each qualification</code>, largest first.</p><p><strong>Example.</strong> Click <strong>Bachelor</strong> to narrow every tile to graduates.</p><p><strong>Why it matters.</strong> It shows the skills base, and a large <strong>Not recorded</strong> bar shows where employee records need completing.</p>",
       "adminHtml": "",
@@ -257,6 +274,7 @@
         "loc:WorkforceDashboard_ByJobTitle"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> The headcount by job title: the ten largest, then <strong>Others</strong>.</p><p><strong>How it is calculated.</strong> <code>Employees with each job title</code>, taken from their organization assignment in force on the as-of date.</p><p><strong>Example.</strong> Click <strong>Accountant</strong> to see how accountants split by age, nationality and service.</p><p><strong>Why it matters.</strong> It shows which roles hold the most people, and where one role depends on very few.</p>",
       "adminHtml": "",
@@ -270,6 +288,7 @@
         "loc:WorkforceDashboard_EmployeesList"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> The list behind <strong>Headcount</strong>, <strong>Joiners</strong> or <strong>Leavers</strong>, with every filter applied: code, name, department, job title, nationality, gender, age, years of service, joining date, and for leavers the last day in service. Click a row to open the employee.</p><p><strong>How it is calculated.</strong> The same rule as the figure you clicked, so the list always has exactly as many rows as the number said.</p><p><strong>Example.</strong> Click <strong>Leavers</strong> after clicking <strong>Female</strong> on the gender chart: the women who left this year.</p><p><strong>Why it matters.</strong> It is the evidence under the numbers, and it downloads as XLSX with the same filters.</p>",
       "adminHtml": "",
@@ -283,6 +302,7 @@
         "loc:WorkforceDashboard_Movements"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> Five counts from legacy's Employee Status screen: pay on hold today, and who rejoined, left, was paid a final settlement or is still waiting for one. Click a bar to see who.</p><p><strong>How it is calculated.</strong></p><ul><li><strong>Pay on hold</strong> = <code>employees with a pay hold whose start and end dates cover the as-of date</code>.</li><li><strong>Rejoined</strong> = <code>employees with a rejoin date in the period</code>.</li><li><strong>Separated</strong> = <code>employees whose last day in service, on an unrevoked separation, falls in the period</code> — the same people as <strong>Leavers</strong>.</li><li><strong>Final settlement paid</strong> = <code>employees with a final-settlement payment dated in the period</code>.</li><li><strong>Awaiting final settlement</strong> = <code>employees whose last day in service has passed, with no final-settlement payment since their separation was submitted and no rejoin since</code>. This one is not limited to the period: someone who left last year and was never settled still shows.</li></ul><p>Each person counts once per bar. The unit and clicked-bar filters apply as on every other tile.</p><p><strong>Example.</strong> Pay on hold 3 · rejoined 2 · separated 11 · final settlement paid 8 · awaiting final settlement 4.</p><p><strong>Why it matters.</strong> Everyone under <strong>Awaiting final settlement</strong> is owed money; the list is the follow-up for payroll.</p>",
       "adminHtml": "",
@@ -296,6 +316,7 @@
         "loc:WorkforceDashboard_Documents"
       ],
       "rules": null,
+      "column": null,
       "when": null,
       "html": "<p><strong>What it is.</strong> Documents of the employees working today — passports, civil IDs, residence permits and so on — that have expired or will soon, by document type. Click a bar segment for that type and status, a legend entry for one status across all types, or <strong>Documents expired or expiring</strong> for the whole list.</p><p><strong>How it is calculated.</strong> For each employee and document type, only the <strong>latest</strong> document counts (the one with the latest expiry), so a renewed passport hides the old one.</p><ul><li><strong>Expired</strong> = <code>expiry date before the as-of date</code>.</li><li><strong>Expiring</strong> = <code>expiry date from the as-of date up to the type's notification period ahead</code>; a type with no notification period set looks 30 days ahead.</li></ul><p>Only approved documents count. People who have left are not included.</p><p><strong>Example.</strong> Civil ID: 5 expired · 12 expiring (30 days).</p><p><strong>Why it matters.</strong> An expired residence or work document is a legal risk; this is the renewal list.</p>",
       "adminHtml": "",

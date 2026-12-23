@@ -112,6 +112,10 @@
       "pa.employee.personal-info",
       "pa.employee.edit"
     ],
+    "Employee_ProbationEndDate": [
+      "pa.employee.personal-info",
+      "pa.employee.edit"
+    ],
     "Employee_RecruitmentTypeId": [
       "pa.employee.personal-info",
       "pa.employee.edit"
@@ -234,6 +238,9 @@
     "AccessUnit_IPAddress": [
       "gmi.access-unit.edit"
     ],
+    "AccessUnit_TimeEventDataSourceId": [
+      "gmi.access-unit.edit"
+    ],
     "Asset_Code": [
       "gmi.asset.edit"
     ],
@@ -247,6 +254,9 @@
       "gmi.asset.edit"
     ],
     "Asset_Model": [
+      "gmi.asset.edit"
+    ],
+    "Asset_Year": [
       "gmi.asset.edit"
     ],
     "Asset_Color": [
@@ -264,7 +274,16 @@
     "Asset_Barcode": [
       "gmi.asset.edit"
     ],
-    "Asset_Year": [
+    "Asset_Status": [
+      "gmi.asset.edit"
+    ],
+    "Asset_EarningWageTypeId": [
+      "gmi.asset.edit"
+    ],
+    "Asset_DeductionWageTypeId": [
+      "gmi.asset.edit"
+    ],
+    "Asset_AssetTypeId": [
       "gmi.asset.edit"
     ],
     "Asset_ExpiryDate": [
@@ -273,19 +292,7 @@
     "Asset_Value": [
       "gmi.asset.edit"
     ],
-    "Asset_AssetTypeId": [
-      "gmi.asset.edit"
-    ],
-    "Asset_Status": [
-      "gmi.asset.edit"
-    ],
     "Asset_AssetAllocationStatus": [
-      "gmi.asset.edit"
-    ],
-    "Asset_EarningWageTypeId": [
-      "gmi.asset.edit"
-    ],
-    "Asset_DeductionWageTypeId": [
       "gmi.asset.edit"
     ],
     "Bank_Code": [
@@ -648,9 +655,6 @@
     "OvertimeType_WageTypeId": [
       "gmi.overtime-type.edit"
     ],
-    "PayeeBankDetail_BankId": [
-      "gmi.payee-bank-detail.edit"
-    ],
     "PayeeBankDetail_PayeeBankId": [
       "gmi.payee-bank-detail.edit"
     ],
@@ -747,15 +751,6 @@
     "EmployeeBasicPayDetail_CurrencyId": [
       "pa.employee-basic-pay-detail.edit"
     ],
-    "EmployeeBasicPayDetail_DependantUnit": [
-      "pa.employee-basic-pay-detail.edit"
-    ],
-    "EmployeeBasicPayDetail_DependantNumber": [
-      "pa.employee-basic-pay-detail.edit"
-    ],
-    "EmployeeBasicPayDetail_DependantWageTypeId": [
-      "pa.employee-basic-pay-detail.edit"
-    ],
     "EmployeeDependantException_EmployeeDependantId": [
       "pa.employee-dependant-exception.edit"
     ],
@@ -771,6 +766,9 @@
     "EmployeeDependantException_Amount": [
       "pa.employee-dependant-exception.edit"
     ],
+    "EmployeeAbsAdjustment_EmployeeId": [
+      "pa.employee-abs-adjustment.edit"
+    ],
     "EmployeeAbsAdjustment_EffectiveDate": [
       "pa.employee-abs-adjustment.edit"
     ],
@@ -780,10 +778,10 @@
     "EmployeeAbsAdjustment_AdjustmentType": [
       "pa.employee-abs-adjustment.edit"
     ],
-    "EmployeeAbsAdjustment_AdjustmentPaymentType": [
+    "EmployeeAbsAdjustment_QuotaAdjusted": [
       "pa.employee-abs-adjustment.edit"
     ],
-    "EmployeeAbsAdjustment_QuotaAdjusted": [
+    "EmployeeAbsAdjustment_AdjustmentPaymentType": [
       "pa.employee-abs-adjustment.edit"
     ],
     "EmployeeAbsAdjustment_Comments": [
@@ -798,13 +796,16 @@
     "EmployeeAbsQuotaForfeit_QuotaForfeited": [
       "pa.employee-abs-quota-forfeit.edit"
     ],
+    "EmployeeAbsQuotaForfeit_DontUpdateQuotaBalance": [
+      "pa.employee-abs-quota-forfeit.edit"
+    ],
     "EmployeeAbsQuotaForfeit_Comments": [
       "pa.employee-abs-quota-forfeit.edit"
     ],
-    "EmployeeAbsenceQuota_AbsenceTypeId": [
+    "EmployeeAbsenceQuota_EmployeeId": [
       "pa.employee-absence-quota.edit"
     ],
-    "EmployeeAbsenceQuota_NotificationSent": [
+    "EmployeeAbsenceQuota_AbsenceTypeId": [
       "pa.employee-absence-quota.edit"
     ],
     "EmployeeAbsenceQuota_EntitlementFrom": [
@@ -831,13 +832,43 @@
     "EmployeeAbsenceQuota_QuotaForfeited": [
       "pa.employee-absence-quota.edit"
     ],
+    "EmployeeAbsenceQuota_QuotaBalance": [
+      "pa.employee-absence-quota.edit"
+    ],
+    "EmployeeAbsence_EmployeeId": [
+      "pa.employee-absence.edit"
+    ],
+    "EmployeeAbsence_EmployeeName": [
+      "pa.employee-absence.edit"
+    ],
+    "EmployeeAbsence_AbsenceTypeId": [
+      "pa.employee-absence.edit"
+    ],
     "EmployeeAbsence_StartDate": [
+      "pa.employee-absence.edit"
+    ],
+    "EmployeeAbsence_CalendarDays": [
+      "pa.employee-absence.edit"
+    ],
+    "EmployeeAbsence_LeavePaymentType": [
       "pa.employee-absence.edit"
     ],
     "EmployeeAbsence_EndDate": [
       "pa.employee-absence.edit"
     ],
-    "EmployeeAbsence_AbsenceTypeId": [
+    "EmployeeAbsence_TotalLeaveDays": [
+      "pa.employee-absence.edit"
+    ],
+    "EmployeeAbsence_PaymentDate": [
+      "pa.employee-absence.edit"
+    ],
+    "EmployeeAbsence_IsTravelling": [
+      "pa.employee-absence.edit"
+    ],
+    "EmployeeAbsence_CurrentBalance": [
+      "pa.employee-absence.edit"
+    ],
+    "EmployeeAbsence_SettleFractionalBalance": [
       "pa.employee-absence.edit"
     ],
     "EmployeeAbsence_HalfdayType": [
@@ -849,31 +880,55 @@
     "EmployeeAbsence_EndTime": [
       "pa.employee-absence.edit"
     ],
-    "EmployeeAbsence_LeavePaymentType": [
+    "EmployeeAbsence_AbsenceHours": [
       "pa.employee-absence.edit"
     ],
-    "EmployeeAbsence_PaymentDate": [
-      "pa.employee-absence.edit"
-    ],
-    "EmployeeAbsence_ReturnDate": [
-      "pa.employee-absence.edit"
-    ],
-    "EmployeeAbsence_IsTravelling": [
-      "pa.employee-absence.edit"
-    ],
-    "EmployeeAbsence_AdvanceLeavePaid": [
-      "pa.employee-absence.edit"
-    ],
-    "EmployeeAbsence_IsReturned": [
-      "pa.employee-absence.edit"
-    ],
-    "EmployeeAbsence_ExtAbsenceTypeId": [
+    "EmployeeAbsence_ExtAbsenceTypeName": [
       "pa.employee-absence.edit"
     ],
     "EmployeeAbsence_ExtStartDate": [
       "pa.employee-absence.edit"
     ],
     "EmployeeAbsence_ExtEndDate": [
+      "pa.employee-absence.edit"
+    ],
+    "EmployeeAbsence_ExtTotalLeaveDays": [
+      "pa.employee-absence.edit"
+    ],
+    "EmployeeAbsence_ExtCalendarDays": [
+      "pa.employee-absence.edit"
+    ],
+    "EmployeeAbsence_ReturnDate": [
+      "pa.employee-absence.edit"
+    ],
+    "EmployeeAbsence_IsReturned": [
+      "pa.employee-absence.edit"
+    ],
+    "EmployeeAbsence_DaysDifference": [
+      "pa.employee-absence.edit"
+    ],
+    "EmployeeAbsence_PaidStartDate": [
+      "pa.employee-absence.edit"
+    ],
+    "EmployeeAbsence_PaidEndDate": [
+      "pa.employee-absence.edit"
+    ],
+    "EmployeeAbsence_PaidCalendarDays": [
+      "pa.employee-absence.edit"
+    ],
+    "EmployeeAbsence_DeductFromQuota": [
+      "pa.employee-absence.edit"
+    ],
+    "EmployeeAbsence_UnpaidStartDate": [
+      "pa.employee-absence.edit"
+    ],
+    "EmployeeAbsence_UnpaidEndDate": [
+      "pa.employee-absence.edit"
+    ],
+    "EmployeeAbsence_UnpaidCalendarDays": [
+      "pa.employee-absence.edit"
+    ],
+    "EmployeeAbsence_UnpaidDays": [
       "pa.employee-absence.edit"
     ],
     "EmployeeAbsence_Comments": [
@@ -924,13 +979,16 @@
     "EmployeeAction_Comments": [
       "pa.employee-action.edit"
     ],
+    "EmployeeAsset_EmployeeId": [
+      "pa.employee-asset.edit"
+    ],
+    "EmployeeAsset_AssetId": [
+      "pa.employee-asset.edit"
+    ],
     "EmployeeAsset_StartDate": [
       "pa.employee-asset.edit"
     ],
     "EmployeeAsset_EndDate": [
-      "pa.employee-asset.edit"
-    ],
-    "EmployeeAsset_AssetId": [
       "pa.employee-asset.edit"
     ],
     "EmployeeAsset_AssetDeductionMode": [
@@ -938,6 +996,12 @@
     ],
     "EmployeeAsset_Comments": [
       "pa.employee-asset.edit"
+    ],
+    "EmployeeAttendanceQuota_EmployeeId": [
+      "pa.employee-attendance-quota.edit"
+    ],
+    "EmployeeAttendanceQuota_EmployeeName": [
+      "pa.employee-attendance-quota.edit"
     ],
     "EmployeeAttendanceQuota_EntitlementFrom": [
       "pa.employee-attendance-quota.edit"
@@ -957,25 +1021,31 @@
     "EmployeeAttendanceQuota_QuotaUsed": [
       "pa.employee-attendance-quota.edit"
     ],
+    "EmployeeAttendance_EmployeeId": [
+      "pa.employee-attendance.edit"
+    ],
+    "EmployeeAttendance_EmployeeName": [
+      "pa.employee-attendance.edit"
+    ],
+    "EmployeeAttendance_AttendanceTypeId": [
+      "pa.employee-attendance.edit"
+    ],
     "EmployeeAttendance_StartDate": [
       "pa.employee-attendance.edit"
     ],
     "EmployeeAttendance_EndDate": [
       "pa.employee-attendance.edit"
     ],
-    "EmployeeAttendance_AttendanceTypeId": [
-      "pa.employee-attendance.edit"
-    ],
     "EmployeeAttendance_AttendanceUnit": [
-      "pa.employee-attendance.edit"
-    ],
-    "EmployeeAttendance_AttendanceHours": [
       "pa.employee-attendance.edit"
     ],
     "EmployeeAttendance_StartTime": [
       "pa.employee-attendance.edit"
     ],
     "EmployeeAttendance_EndTime": [
+      "pa.employee-attendance.edit"
+    ],
+    "EmployeeAttendance_AttendanceHours": [
       "pa.employee-attendance.edit"
     ],
     "EmployeeAttendance_TotalAttendDays": [
@@ -987,16 +1057,13 @@
     "EmployeeBank_EmployeeId": [
       "pa.employee-bank.edit"
     ],
-    "EmployeeBank_StartDate": [
-      "pa.employee-bank.edit"
-    ],
-    "EmployeeBank_EndDate": [
+    "EmployeeBank_Employee": [
       "pa.employee-bank.edit"
     ],
     "EmployeeBank_BankId": [
       "pa.employee-bank.edit"
     ],
-    "EmployeeBank_PayerBankId": [
+    "EmployeeBank_StartDate": [
       "pa.employee-bank.edit"
     ],
     "EmployeeBank_BankCountryId": [
@@ -1005,10 +1072,10 @@
     "EmployeeBank_PaymentType": [
       "pa.employee-bank.edit"
     ],
-    "EmployeeBank_PaymentCurrencyId": [
+    "EmployeeBank_AccountNum": [
       "pa.employee-bank.edit"
     ],
-    "EmployeeBank_AccountNum": [
+    "EmployeeBank_PaymentCurrencyId": [
       "pa.employee-bank.edit"
     ],
     "EmployeeBank_Iban": [
@@ -1017,22 +1084,28 @@
     "EmployeeBank_BankBranch": [
       "pa.employee-bank.edit"
     ],
-    "EmployeeBasicPay_StartDate": [
-      "pa.employee-basic-pay.edit"
+    "EmployeeBank_PayerBankId": [
+      "pa.employee-bank.edit"
     ],
-    "EmployeeBasicPay_EndDate": [
+    "EmployeeBasicPay_StartDate": [
       "pa.employee-basic-pay.edit"
     ],
     "EmployeeBasicPay_PayType": [
       "pa.employee-basic-pay.edit"
     ],
+    "EmployeeBasicPay_TotalAmount": [
+      "pa.employee-basic-pay.edit"
+    ],
     "EmployeeBasicPay_PayInterval": [
       "pa.employee-basic-pay.edit"
     ],
-    "EmployeeBasicPay_EmployeeActionId": [
-      "pa.employee-basic-pay.edit"
-    ],
     "EmployeeBenefitException_EmployeeId": [
+      "pa.employee-benefit-exception.edit"
+    ],
+    "EmployeeBenefitException_EmployeeName": [
+      "pa.employee-benefit-exception.edit"
+    ],
+    "EmployeeBenefitException_ExceptionBenefitType": [
       "pa.employee-benefit-exception.edit"
     ],
     "EmployeeBenefitException_StartDate": [
@@ -1041,14 +1114,17 @@
     "EmployeeBenefitException_EndDate": [
       "pa.employee-benefit-exception.edit"
     ],
-    "EmployeeBenefitException_ExceptionBenefitType": [
-      "pa.employee-benefit-exception.edit"
-    ],
     "EmployeeBenefitException_Amount": [
       "pa.employee-benefit-exception.edit"
     ],
     "EmployeeBenefitException_Comments": [
       "pa.employee-benefit-exception.edit"
+    ],
+    "EmployeeCertification_EmployeeId": [
+      "pa.employee-certification.edit"
+    ],
+    "EmployeeCertification_EmployeeName": [
+      "pa.employee-certification.edit"
     ],
     "EmployeeCertification_StartDate": [
       "pa.employee-certification.edit"
@@ -1065,13 +1141,13 @@
     "EmployeeCertification_Duration": [
       "pa.employee-certification.edit"
     ],
+    "EmployeeCertification_CertificationType": [
+      "pa.employee-certification.edit"
+    ],
     "EmployeeCertification_Certificate": [
       "pa.employee-certification.edit"
     ],
     "EmployeeCertification_Grade": [
-      "pa.employee-certification.edit"
-    ],
-    "EmployeeCertification_CertificationType": [
       "pa.employee-certification.edit"
     ],
     "EmployeeContract_ContractTypeId": [
@@ -1110,22 +1186,22 @@
     "EmployeeDelegation_EmployeeId": [
       "pa.employee-delegation.edit"
     ],
+    "EmployeeDelegation_EmployeeName": [
+      "pa.employee-delegation.edit"
+    ],
+    "EmployeeDelegation_DelegateToId": [
+      "pa.employee-delegation.edit"
+    ],
     "EmployeeDelegation_StartDate": [
       "pa.employee-delegation.edit"
     ],
     "EmployeeDelegation_EndDate": [
       "pa.employee-delegation.edit"
     ],
-    "EmployeeDelegation_DelegateToId": [
-      "pa.employee-delegation.edit"
-    ],
     "EmployeeDelegation_Comments": [
       "pa.employee-delegation.edit"
     ],
-    "EmployeeDependant_StartDate": [
-      "pa.employee-dependant.edit"
-    ],
-    "EmployeeDependant_EndDate": [
+    "EmployeeDependant_EmployeeId": [
       "pa.employee-dependant.edit"
     ],
     "EmployeeDependant_NameEn": [
@@ -1143,6 +1219,12 @@
     "EmployeeDependant_TicketTypeId": [
       "pa.employee-dependant.edit"
     ],
+    "EmployeeDependant_StartDate": [
+      "pa.employee-dependant.edit"
+    ],
+    "EmployeeDependant_EndDate": [
+      "pa.employee-dependant.edit"
+    ],
     "EmployeeDependant_SpecialNeed": [
       "pa.employee-dependant.edit"
     ],
@@ -1151,6 +1233,9 @@
     ],
     "EmployeeDependant_IncludeInHealthInsurance": [
       "pa.employee-dependant.edit"
+    ],
+    "EmployeeDisciplinary_EmployeeId": [
+      "pa.employee-disciplinary.edit"
     ],
     "EmployeeDisciplinary_OrganizationUnitId": [
       "pa.employee-disciplinary.edit"
@@ -1185,13 +1270,16 @@
     "EmployeeDisciplinary_Comments": [
       "pa.employee-disciplinary.edit"
     ],
+    "EmployeeDocument_EmployeeId": [
+      "pa.employee-document.edit"
+    ],
     "EmployeeDocument_DocumentTypeId": [
       "pa.employee-document.edit"
     ],
-    "EmployeeDocument_DocumentNum": [
+    "EmployeeDocument_IssueDate": [
       "pa.employee-document.edit"
     ],
-    "EmployeeDocument_IssueDate": [
+    "EmployeeDocument_DocumentNum": [
       "pa.employee-document.edit"
     ],
     "EmployeeDocument_ExpiryDate": [
@@ -1200,11 +1288,20 @@
     "EmployeeDocument_DocPlaceId": [
       "pa.employee-document.edit"
     ],
+    "EmployeeDocument_Comments": [
+      "pa.employee-document.edit"
+    ],
     "EmployeeDocument_Description": [
       "pa.employee-document.edit"
     ],
-    "EmployeeDocument_Comments": [
-      "pa.employee-document.edit"
+    "EmployeeDottedLineManager_EmployeeId": [
+      "pa.employee-dotted-line-manager.edit"
+    ],
+    "EmployeeDottedLineManager_EmployeeName": [
+      "pa.employee-dotted-line-manager.edit"
+    ],
+    "EmployeeDottedLineManager_ManagerId": [
+      "pa.employee-dotted-line-manager.edit"
     ],
     "EmployeeDottedLineManager_StartDate": [
       "pa.employee-dotted-line-manager.edit"
@@ -1212,13 +1309,16 @@
     "EmployeeDottedLineManager_EndDate": [
       "pa.employee-dotted-line-manager.edit"
     ],
-    "EmployeeDottedLineManager_ManagerId": [
-      "pa.employee-dotted-line-manager.edit"
+    "EmployeeDutyPeriod_EmployeeId": [
+      "pa.employee-duty-period.edit"
+    ],
+    "EmployeeDutyPeriod_DutyPeriodId": [
+      "pa.employee-duty-period.edit"
     ],
     "EmployeeDutyPeriod_StartDate": [
       "pa.employee-duty-period.edit"
     ],
-    "EmployeeDutyPeriod_DutyPeriodId": [
+    "EmployeeDutyPeriod_StartPoint": [
       "pa.employee-duty-period.edit"
     ],
     "EmployeeDutySchedule_EmployeeId": [
@@ -1233,10 +1333,10 @@
     "EmployeeDutySchedule_RosterDutyScheduleId": [
       "pa.employee-duty-schedule.edit"
     ],
-    "EmployeeEducation_StartDate": [
+    "EmployeeEducation_EmployeeId": [
       "pa.employee-education.edit"
     ],
-    "EmployeeEducation_EndDate": [
+    "EmployeeEducation_StartDate": [
       "pa.employee-education.edit"
     ],
     "EmployeeEducation_EducationId": [
@@ -1245,16 +1345,16 @@
     "EmployeeEducation_EducationBranchId": [
       "pa.employee-education.edit"
     ],
-    "EmployeeEducation_UniversityId": [
-      "pa.employee-education.edit"
-    ],
     "EmployeeEducation_InstitutionId": [
       "pa.employee-education.edit"
     ],
-    "EmployeeEducation_CountryId": [
+    "EmployeeEducation_UniversityId": [
       "pa.employee-education.edit"
     ],
     "EmployeeEducation_Location": [
+      "pa.employee-education.edit"
+    ],
+    "EmployeeEducation_CountryId": [
       "pa.employee-education.edit"
     ],
     "EmployeeEducation_DurationOfCourse": [
@@ -1269,49 +1369,82 @@
     "EmployeeExtdWorkLocation_EmployeeId": [
       "pa.employee-extd-work-location.edit"
     ],
+    "EmployeeExtdWorkLocation_EmployeeName": [
+      "pa.employee-extd-work-location.edit"
+    ],
+    "EmployeeExtdWorkLocation_WorkLocationId": [
+      "pa.employee-extd-work-location.edit"
+    ],
     "EmployeeExtdWorkLocation_StartDate": [
       "pa.employee-extd-work-location.edit"
     ],
     "EmployeeExtdWorkLocation_EndDate": [
       "pa.employee-extd-work-location.edit"
     ],
-    "EmployeeExtdWorkLocation_WorkLocationId": [
-      "pa.employee-extd-work-location.edit"
+    "EmployeeFnFPayment_EmployeeId": [
+      "pa.employee-fn-fpayment.edit"
+    ],
+    "EmployeeFnFPayment_EmployeeName": [
+      "pa.employee-fn-fpayment.edit"
     ],
     "EmployeeFnFPayment_CompensationDate": [
       "pa.employee-fn-fpayment.edit"
     ],
-    "EmployeeFnFPayment_EmployeeActionId": [
+    "EmployeeFnFPayment_LeaveAccrualDays": [
       "pa.employee-fn-fpayment.edit"
     ],
-    "EmployeeFnFPayment_EmployeeBasicPayDetailId": [
+    "EmployeeFnFPayment_LeaveRemainingDays": [
       "pa.employee-fn-fpayment.edit"
     ],
     "EmployeeFnFPayment_LeaveCompensateDays": [
       "pa.employee-fn-fpayment.edit"
     ],
+    "EmployeeFnFPayment_ExpectedLeaveAmount": [
+      "pa.employee-fn-fpayment.edit"
+    ],
+    "EmployeeFnFPayment_GratuityAccrualDays": [
+      "pa.employee-fn-fpayment.edit"
+    ],
+    "EmployeeFnFPayment_GratuityRemDays": [
+      "pa.employee-fn-fpayment.edit"
+    ],
     "EmployeeFnFPayment_GratuityCompensateDays": [
+      "pa.employee-fn-fpayment.edit"
+    ],
+    "EmployeeFnFPayment_SuggestedCompensateDays": [
       "pa.employee-fn-fpayment.edit"
     ],
     "EmployeeFnFPayment_IndemnityCompensateAmount": [
       "pa.employee-fn-fpayment.edit"
     ],
+    "EmployeeFnFPayment_SuggestedCompensateAmount": [
+      "pa.employee-fn-fpayment.edit"
+    ],
     "EmployeeFnFPayment_IndemnityPayAdjustment": [
       "pa.employee-fn-fpayment.edit"
     ],
-    "EmployeeFnFPayment_TicketCompensateCount": [
+    "EmployeeFnFPayment_TotalIndemnityPay": [
       "pa.employee-fn-fpayment.edit"
     ],
-    "EmployeeFnFPayment_Dependant1TicketCompensateCount": [
+    "EmployeeFnFPayment_JoiningDate": [
       "pa.employee-fn-fpayment.edit"
     ],
-    "EmployeeFnFPayment_Dependant2TicketCompensateCount": [
+    "EmployeeFnFPayment_LastDayInService": [
       "pa.employee-fn-fpayment.edit"
     ],
-    "EmployeeFnFPayment_Dependant3TicketCompensateCount": [
+    "EmployeeFnFPayment_TotalUnpaidDays": [
       "pa.employee-fn-fpayment.edit"
     ],
-    "EmployeeFnFPayment_CompensateLoanAmount": [
+    "EmployeeFnFPayment_BasicPayStart": [
+      "pa.employee-fn-fpayment.edit"
+    ],
+    "EmployeeFnFPayment_BasicPayEnd": [
+      "pa.employee-fn-fpayment.edit"
+    ],
+    "EmployeeFnFPayment_BasicTotal": [
+      "pa.employee-fn-fpayment.edit"
+    ],
+    "EmployeeFnFPayment_SuggestedBonusPay": [
       "pa.employee-fn-fpayment.edit"
     ],
     "EmployeeFnFPayment_CompensateBonusPay": [
@@ -1320,10 +1453,25 @@
     "EmployeeFnFPayment_Comments": [
       "pa.employee-fn-fpayment.edit"
     ],
+    "EmployeeFund_EmployeeId": [
+      "pa.employee-fund.edit"
+    ],
+    "EmployeeFund_EmployeeName": [
+      "pa.employee-fund.edit"
+    ],
     "EmployeeFund_StartDate": [
       "pa.employee-fund.edit"
     ],
     "EmployeeFund_EndDate": [
+      "pa.employee-fund.edit"
+    ],
+    "EmployeeFund_Amount": [
+      "pa.employee-fund.edit"
+    ],
+    "EmployeeFund_PaidAmount": [
+      "pa.employee-fund.edit"
+    ],
+    "EmployeeFund_BalanceAmount": [
       "pa.employee-fund.edit"
     ],
     "EmployeeFund_Comments": [
@@ -1362,6 +1510,9 @@
     "EmployeeGratuityQuota_QuotaAdjusted": [
       "pa.employee-gratuity-quota.edit"
     ],
+    "EmployeeGratuityQuota_QuotaBalance": [
+      "pa.employee-gratuity-quota.edit"
+    ],
     "EmployeeGrievance_GrievanceTypeId": [
       "pa.employee-grievance.edit"
     ],
@@ -1370,6 +1521,12 @@
     ],
     "EmployeeGrievance_Comments": [
       "pa.employee-grievance.edit"
+    ],
+    "EmployeeHealthReimburse_EmployeeId": [
+      "pa.employee-health-reimburse.edit"
+    ],
+    "EmployeeHealthReimburse_EmployeeName": [
+      "pa.employee-health-reimburse.edit"
     ],
     "EmployeeHealthReimburse_PaymentDate": [
       "pa.employee-health-reimburse.edit"
@@ -1428,16 +1585,25 @@
     "EmployeeInsurance_BalanceEmployeeContribution": [
       "pa.employee-insurance.edit"
     ],
-    "EmployeeLoan_StartDate": [
+    "EmployeeLoan_EmployeeId": [
       "pa.employee-loan.edit"
     ],
-    "EmployeeLoan_EndDate": [
+    "EmployeeLoan_EmployeeName": [
       "pa.employee-loan.edit"
     ],
     "EmployeeLoan_LoanTypeId": [
       "pa.employee-loan.edit"
     ],
+    "EmployeeLoan_IncludeInLoanPay": [
+      "pa.employee-loan.edit"
+    ],
+    "EmployeeLoan_StartDate": [
+      "pa.employee-loan.edit"
+    ],
     "EmployeeLoan_RecoveryStartDate": [
+      "pa.employee-loan.edit"
+    ],
+    "EmployeeLoan_EndDate": [
       "pa.employee-loan.edit"
     ],
     "EmployeeLoan_ActualAmount": [
@@ -1446,13 +1612,10 @@
     "EmployeeLoan_DueAmount": [
       "pa.employee-loan.edit"
     ],
-    "EmployeeLoan_FixedAmount": [
+    "EmployeeLoan_BalanceDueAmount": [
       "pa.employee-loan.edit"
     ],
     "EmployeeLoan_RecoverFracInLastTrans": [
-      "pa.employee-loan.edit"
-    ],
-    "EmployeeLoan_IncludeInLoanPay": [
       "pa.employee-loan.edit"
     ],
     "EmployeeLoan_Comments": [
@@ -1464,6 +1627,12 @@
     "EmployeeManager_ManagerId": [
       "pa.employee-manager.edit"
     ],
+    "EmployeeOnHold_EmployeeId": [
+      "pa.employee-on-hold.edit"
+    ],
+    "EmployeeOnHold_EmployeeName": [
+      "pa.employee-on-hold.edit"
+    ],
     "EmployeeOnHold_StartDate": [
       "pa.employee-on-hold.edit"
     ],
@@ -1471,9 +1640,6 @@
       "pa.employee-on-hold.edit"
     ],
     "EmployeeOnHold_BankTransfer": [
-      "pa.employee-on-hold.edit"
-    ],
-    "EmployeeOnHold_EmployeeActionId": [
       "pa.employee-on-hold.edit"
     ],
     "EmployeeOnHold_OnHold": [
@@ -1506,22 +1672,13 @@
     "EmployeeOrgAssignment_StartDate": [
       "pa.employee-org-assignment.edit"
     ],
+    "EmployeeOrgAssignment_PayrollAreaId": [
+      "pa.employee-org-assignment.edit"
+    ],
+    "EmployeeOrgAssignment_PositionId": [
+      "pa.employee-org-assignment.edit"
+    ],
     "EmployeeOrgAssignment_JobTitleId": [
-      "pa.employee-org-assignment.edit"
-    ],
-    "EmployeeOrgAssignment_CostCenterId": [
-      "pa.employee-org-assignment.edit"
-    ],
-    "EmployeeOrgAssignment_WorkLocationId": [
-      "pa.employee-org-assignment.edit"
-    ],
-    "EmployeeOrgAssignment_PostingGroupId": [
-      "pa.employee-org-assignment.edit"
-    ],
-    "EmployeeOrgAssignment_BudgetingGroupId": [
-      "pa.employee-org-assignment.edit"
-    ],
-    "EmployeeOrgAssignment_OrganizationUnitId": [
       "pa.employee-org-assignment.edit"
     ],
     "EmployeeOrgAssignment_EmployeeGroupId": [
@@ -1530,11 +1687,26 @@
     "EmployeeOrgAssignment_EmployeeSubGroupId": [
       "pa.employee-org-assignment.edit"
     ],
-    "EmployeeOrgAssignment_PayrollAreaId": [
+    "EmployeeOrgAssignment_WorkLocationId": [
+      "pa.employee-org-assignment.edit"
+    ],
+    "EmployeeOrgAssignment_CostCenterId": [
       "pa.employee-org-assignment.edit"
     ],
     "EmployeeOrgAssignment_WorkflowGroupId": [
       "pa.employee-org-assignment.edit"
+    ],
+    "EmployeeOrgAssignment_BudgetingGroupId": [
+      "pa.employee-org-assignment.edit"
+    ],
+    "EmployeeOrgAssignment_PostingGroupId": [
+      "pa.employee-org-assignment.edit"
+    ],
+    "EmployeeOrgAssignment_OrgLevel#": [
+      "pa.employee-org-assignment.edit"
+    ],
+    "EmployeeOvertime_EmployeeId": [
+      "pa.employee-overtime.edit"
     ],
     "EmployeeOvertime_EffectiveDate": [
       "pa.employee-overtime.edit"
@@ -1554,13 +1726,16 @@
     "EmployeeOvertime_Comments": [
       "pa.employee-overtime.edit"
     ],
+    "EmployeeOvertime_ExpectedOvertimeAmount": [
+      "pa.employee-overtime.edit"
+    ],
+    "EmployeePayment_EmployeeId": [
+      "pa.employee-payment.edit"
+    ],
     "EmployeePayment_WageTypeId": [
       "pa.employee-payment.edit"
     ],
     "EmployeePayment_PaymentDate": [
-      "pa.employee-payment.edit"
-    ],
-    "EmployeePayment_Amount": [
       "pa.employee-payment.edit"
     ],
     "EmployeePayment_CurrencyId": [
@@ -1569,7 +1744,16 @@
     "EmployeePayment_UnitType": [
       "pa.employee-payment.edit"
     ],
+    "EmployeePayment_Amount": [
+      "pa.employee-payment.edit"
+    ],
+    "EmployeePayment_BillingType": [
+      "pa.employee-payment.edit"
+    ],
     "EmployeePayment_CostCenterId": [
+      "pa.employee-payment.edit"
+    ],
+    "EmployeePayment_ExpectedAmount": [
       "pa.employee-payment.edit"
     ],
     "EmployeePayment_Comments": [
@@ -1647,10 +1831,13 @@
     "EmpPotentialAssessment_NineBoxRatingId": [
       "pa.emp-potential-assessment.edit"
     ],
-    "EmployeeRejoin_RejoinDate": [
+    "EmployeeRejoin_EmployeeId": [
       "pa.employee-rejoin.edit"
     ],
-    "EmployeeRejoin_Comments": [
+    "EmployeeRejoin_EmployeeName": [
+      "pa.employee-rejoin.edit"
+    ],
+    "EmployeeRejoin_RejoinDate": [
       "pa.employee-rejoin.edit"
     ],
     "EmployeeRejoin_CreateNewEmployeeCode": [
@@ -1668,10 +1855,13 @@
     "EmployeeRejoin_CarryForwardLoanBalance": [
       "pa.employee-rejoin.edit"
     ],
-    "EmployeeRelationship_StartDate": [
+    "EmployeeRejoin_Comments": [
+      "pa.employee-rejoin.edit"
+    ],
+    "EmployeeRelationship_EmployeeId": [
       "pa.employee-relationship.edit"
     ],
-    "EmployeeRelationship_EndDate": [
+    "EmployeeRelationship_EmployeeName": [
       "pa.employee-relationship.edit"
     ],
     "EmployeeRelationship_RelationshipTypeId": [
@@ -1680,16 +1870,22 @@
     "EmployeeRelationship_RelatedEmployeeId": [
       "pa.employee-relationship.edit"
     ],
-    "EmployeeRemuneration_WageTypeId": [
+    "EmployeeRelationship_StartDate": [
+      "pa.employee-relationship.edit"
+    ],
+    "EmployeeRelationship_EndDate": [
+      "pa.employee-relationship.edit"
+    ],
+    "EmployeeRemuneration_EmployeeId": [
       "pa.employee-remuneration.edit"
     ],
     "EmployeeRemuneration_PaymentDate": [
       "pa.employee-remuneration.edit"
     ],
-    "EmployeeRemuneration_PaymentNumber": [
+    "EmployeeRemuneration_PaymentUnit": [
       "pa.employee-remuneration.edit"
     ],
-    "EmployeeRemuneration_PaymentUnit": [
+    "EmployeeRemuneration_PaymentNumber": [
       "pa.employee-remuneration.edit"
     ],
     "EmployeeRemuneration_Comments": [
@@ -1707,28 +1903,28 @@
     "EmployeeReward_Comments": [
       "pa.employee-reward.edit"
     ],
+    "EmployeeSeparation_EmployeeId": [
+      "pa.employee-separation.edit"
+    ],
+    "EmployeeSeparation_EmployeeName": [
+      "pa.employee-separation.edit"
+    ],
     "EmployeeSeparation_SubmissionDate": [
-      "pa.employee-separation.edit"
-    ],
-    "EmployeeSeparation_LastDayInService": [
-      "pa.employee-separation.edit"
-    ],
-    "EmployeeSeparation_NoticePeriodDays": [
       "pa.employee-separation.edit"
     ],
     "EmployeeSeparation_PlannedLastDayInService": [
       "pa.employee-separation.edit"
     ],
+    "EmployeeSeparation_LastDayInService": [
+      "pa.employee-separation.edit"
+    ],
     "EmployeeSeparation_SeparationType": [
       "pa.employee-separation.edit"
     ],
+    "EmployeeSeparation_NoticePeriodDays": [
+      "pa.employee-separation.edit"
+    ],
     "EmployeeSeparation_SeparationReasonId": [
-      "pa.employee-separation.edit"
-    ],
-    "EmployeeSeparation_RevokeDate": [
-      "pa.employee-separation.edit"
-    ],
-    "EmployeeSeparation_RevokeComments": [
       "pa.employee-separation.edit"
     ],
     "EmployeeSeparation_OnHoldFromDate": [
@@ -1746,9 +1942,6 @@
     "EmployeeSeparation_onHoldBasicPay": [
       "pa.employee-separation.edit"
     ],
-    "EmployeeSeparation_onHoldLeavePay": [
-      "pa.employee-separation.edit"
-    ],
     "EmployeeSeparation_onHoldIndemnityPay": [
       "pa.employee-separation.edit"
     ],
@@ -1756,6 +1949,9 @@
       "pa.employee-separation.edit"
     ],
     "EmployeeSeparation_onHoldLoanDeduction": [
+      "pa.employee-separation.edit"
+    ],
+    "EmployeeSeparation_onHoldLeavePay": [
       "pa.employee-separation.edit"
     ],
     "EmployeeSeparation_onHoldAllEarnings": [
@@ -1767,13 +1963,19 @@
     "EmployeeSeparation_Comments": [
       "pa.employee-separation.edit"
     ],
+    "EmployeeSeparation_RevokeDate": [
+      "pa.employee-separation.edit"
+    ],
+    "EmployeeSeparation_RevokeComments": [
+      "pa.employee-separation.edit"
+    ],
     "EmployeeSignature_Signature": [
       "pa.employee-signature.edit"
     ],
-    "EmployeeSocialSecurity_StartDate": [
+    "EmployeeSocialSecurity_EmployeeId": [
       "pa.employee-social-security.edit"
     ],
-    "EmployeeSocialSecurity_EndDate": [
+    "EmployeeSocialSecurity_StartDate": [
       "pa.employee-social-security.edit"
     ],
     "EmployeeSocialSecurity_SocialSecurityNum": [
@@ -1781,6 +1983,9 @@
     ],
     "EmployeeSocialSecurity_SocialSecurityContrib": [
       "pa.employee-social-security.edit"
+    ],
+    "EmployeeSocialSecurityClaim_EmployeeId": [
+      "pa.employee-social-security-claim.edit"
     ],
     "EmployeeSocialSecurityClaim_ClaimDate": [
       "pa.employee-social-security-claim.edit"
@@ -1818,10 +2023,13 @@
     "EmployeeSponsor_WorkVisaTypeId": [
       "pa.employee-sponsor.edit"
     ],
-    "EmployeeSubstituteDuty_SubstituteDate": [
+    "EmployeeSubstituteDuty_EmployeeId": [
       "pa.employee-substitute-duty.edit"
     ],
     "EmployeeSubstituteDuty_DutyId": [
+      "pa.employee-substitute-duty.edit"
+    ],
+    "EmployeeSubstituteDuty_SubstituteDate": [
       "pa.employee-substitute-duty.edit"
     ],
     "EmployeeTalentFlag_RiskOfLossId": [
@@ -1911,6 +2119,9 @@
     "EmployeeTicketRoute_TicketRouteId": [
       "pa.employee-ticket-route.edit"
     ],
+    "EmployeeTicket_EmployeeId": [
+      "pa.employee-ticket.edit"
+    ],
     "EmployeeTicket_TicketTypeId": [
       "pa.employee-ticket.edit"
     ],
@@ -1929,14 +2140,14 @@
     "EmployeeTicket_Amount": [
       "pa.employee-ticket.edit"
     ],
-    "EmployeeTicket_AdvancedTicketPaid": [
+    "EmployeeTicket_Comments": [
       "pa.employee-ticket.edit"
     ],
     "EmployeeTicket_OverrideAmount": [
       "pa.employee-ticket.edit"
     ],
-    "EmployeeTicket_Comments": [
-      "pa.employee-ticket.edit"
+    "EmployeeTimePolicy_EmployeeId": [
+      "pa.employee-time-policy.edit"
     ],
     "EmployeeTimePolicy_StartDate": [
       "pa.employee-time-policy.edit"
@@ -1968,7 +2179,10 @@
     "EmployeeTimesheet_Comments": [
       "pa.employee-timesheet.edit"
     ],
-    "EmployeeTktAdjustment_EffectiveDate": [
+    "EmployeeTktAdjustment_EmployeeId": [
+      "pa.employee-tkt-adjustment.edit"
+    ],
+    "EmployeeTktAdjustment_EmployeeName": [
       "pa.employee-tkt-adjustment.edit"
     ],
     "EmployeeTktAdjustment_TicketTypeId": [
@@ -1977,13 +2191,16 @@
     "EmployeeTktAdjustment_AdjustmentType": [
       "pa.employee-tkt-adjustment.edit"
     ],
-    "EmployeeTktAdjustment_TicketPaymentType": [
+    "EmployeeTktAdjustment_EffectiveDate": [
       "pa.employee-tkt-adjustment.edit"
     ],
     "EmployeeTktAdjustment_QuotaAccrued": [
       "pa.employee-tkt-adjustment.edit"
     ],
     "EmployeeTktAdjustment_QuotaAdjusted": [
+      "pa.employee-tkt-adjustment.edit"
+    ],
+    "EmployeeTktAdjustment_TicketPaymentType": [
       "pa.employee-tkt-adjustment.edit"
     ],
     "EmployeeTktAdjustment_Comments": [
@@ -1995,13 +2212,16 @@
     "EmployeeWageAccGroup_WageAccGroupId": [
       "pa.employee-wage-acc-group.edit"
     ],
+    "EmployeeWageAccount_EmployeeId": [
+      "pa.employee-wage-account.edit"
+    ],
+    "EmployeeWageAccount_EmployeeName": [
+      "pa.employee-wage-account.edit"
+    ],
     "EmployeeWageAccount_StartDate": [
       "pa.employee-wage-account.edit"
     ],
     "EmployeeWageAccount_WageTypeId": [
-      "pa.employee-wage-account.edit"
-    ],
-    "EmployeeWageAccount_EmployeeId": [
       "pa.employee-wage-account.edit"
     ],
     "EmployeeWageAccount_CostPercentage": [
@@ -2037,10 +2257,19 @@
     "EmployeeWageAccount_costElement7Id": [
       "pa.employee-wage-account.edit"
     ],
+    "EmployeeWorkExperience_EmployeeId": [
+      "pa.employee-work-experience.edit"
+    ],
+    "EmployeeWorkExperience_EmployeeName": [
+      "pa.employee-work-experience.edit"
+    ],
     "EmployeeWorkExperience_StartDate": [
       "pa.employee-work-experience.edit"
     ],
     "EmployeeWorkExperience_EndDate": [
+      "pa.employee-work-experience.edit"
+    ],
+    "EmployeeWorkExperience_TotalExperience": [
       "pa.employee-work-experience.edit"
     ],
     "EmployeeWorkExperience_Company": [
@@ -2127,16 +2356,34 @@
     "LoanInstallment_InstallmentStatus": [
       "pa.loan-installment.edit"
     ],
+    "Announcement_NewsTypeId": [
+      "pa.news.edit"
+    ],
+    "Announcement_OrganizationUnitTypeId": [
+      "pa.news.edit"
+    ],
     "Announcement_Title": [
       "pa.news.edit"
     ],
     "Announcement_TitleAr": [
       "pa.news.edit"
     ],
+    "Announcement_OrganizationUnitId": [
+      "pa.news.edit"
+    ],
     "Announcement_IssueDate": [
       "pa.news.edit"
     ],
+    "Announcement_SendEmail": [
+      "pa.news.edit"
+    ],
     "Announcement_ExpiryDate": [
+      "pa.news.edit"
+    ],
+    "Announcement_SendNotification": [
+      "pa.news.edit"
+    ],
+    "Announcement_EmailSetup": [
       "pa.news.edit"
     ],
     "Announcement_Comments": [
@@ -2145,16 +2392,13 @@
     "Announcement_CommentAr": [
       "pa.news.edit"
     ],
-    "Announcement_SendNotification": [
-      "pa.news.edit"
-    ],
-    "Announcement_SendEmail": [
+    "Announcement_DocumentHtml": [
       "pa.news.edit"
     ],
     "Mvmt_HandOverDate": [
       "pa.employee-document-mvmt.edit"
     ],
-    "Mvmt_ActualReturnDate": [
+    "Mvmt_RecordReturnDate": [
       "pa.employee-document-mvmt.edit"
     ],
     "Mvmt_ReturnRemarks": [
@@ -2166,13 +2410,19 @@
     "Mvmt_ReturnDate": [
       "pa.employee-document-mvmt.edit"
     ],
+    "Mvmt_ActualReturnDate": [
+      "pa.employee-document-mvmt.edit"
+    ],
     "Mvmt_Comments": [
       "pa.employee-document-mvmt.edit"
     ],
-    "EmployeeNonPayrollTran_WageTypeId": [
+    "EmployeeNonPayrollTran_EmployeeId": [
       "pa.employee-non-payroll-trans.edit"
     ],
-    "EmployeeNonPayrollTran_PaymentDate": [
+    "EmployeeNonPayrollTran_EmployeeName": [
+      "pa.employee-non-payroll-trans.edit"
+    ],
+    "EmployeeNonPayrollTran_WageTypeId": [
       "pa.employee-non-payroll-trans.edit"
     ],
     "EmployeeNonPayrollTran_Amount": [
@@ -2181,40 +2431,25 @@
     "EmployeeNonPayrollTran_CurrencyId": [
       "pa.employee-non-payroll-trans.edit"
     ],
+    "EmployeeNonPayrollTran_PaymentDate": [
+      "pa.employee-non-payroll-trans.edit"
+    ],
+    "EmployeeNonPayrollTran_IsLocked": [
+      "pa.employee-non-payroll-trans.edit"
+    ],
     "EmployeeNonPayrollTran_PayableBy": [
       "pa.employee-non-payroll-trans.edit"
     ],
     "EmployeeNonPayrollTran_PaymentMethod": [
       "pa.employee-non-payroll-trans.edit"
     ],
-    "EmployeeNonPayrollTran_IsLocked": [
-      "pa.employee-non-payroll-trans.edit"
-    ],
-    "EmployeeNonPayrollTran_NotificationSent": [
-      "pa.employee-non-payroll-trans.edit"
-    ],
     "EmployeeNonPayrollTran_Comments": [
       "pa.employee-non-payroll-trans.edit"
     ],
-    "VisaInfo_CurrentFileNo": [
+    "VisaInfo_EmployeeId": [
       "pa.employee-visa-info.edit"
     ],
-    "VisaInfo_CurrentContractNo": [
-      "pa.employee-visa-info.edit"
-    ],
-    "VisaInfo_CurrentLicenseNo": [
-      "pa.employee-visa-info.edit"
-    ],
-    "VisaInfo_OldFileNo": [
-      "pa.employee-visa-info.edit"
-    ],
-    "VisaInfo_OldContractNo": [
-      "pa.employee-visa-info.edit"
-    ],
-    "VisaInfo_OldLicenseNo": [
-      "pa.employee-visa-info.edit"
-    ],
-    "VisaInfo_MoiFileNumber": [
+    "VisaInfo_EmployeeName": [
       "pa.employee-visa-info.edit"
     ],
     "VisaInfo_VisaNum": [
@@ -2223,16 +2458,19 @@
     "VisaInfo_ResidencyNum": [
       "pa.employee-visa-info.edit"
     ],
+    "VisaInfo_PassportTypeId": [
+      "pa.employee-visa-info.edit"
+    ],
+    "VisaInfo_IssuePlacePassport": [
+      "pa.employee-visa-info.edit"
+    ],
+    "VisaInfo_PassportIssueDate": [
+      "pa.employee-visa-info.edit"
+    ],
+    "VisaInfo_PassportExpiryDate": [
+      "pa.employee-visa-info.edit"
+    ],
     "VisaInfo_AuthorizedSign": [
-      "pa.employee-visa-info.edit"
-    ],
-    "VisaInfo_PreviousResidencyPeriod": [
-      "pa.employee-visa-info.edit"
-    ],
-    "VisaInfo_CurrentResidencyPeriod": [
-      "pa.employee-visa-info.edit"
-    ],
-    "VisaInfo_OldContractSalary": [
       "pa.employee-visa-info.edit"
     ],
     "VisaInfo_CurrentContractSalary": [
@@ -2244,28 +2482,28 @@
     "VisaInfo_NewProfessionAr": [
       "pa.employee-visa-info.edit"
     ],
-    "VisaInfo_OldProfession": [
-      "pa.employee-visa-info.edit"
-    ],
     "VisaInfo_OldCompany": [
       "pa.employee-visa-info.edit"
     ],
     "VisaInfo_OldSponser": [
       "pa.employee-visa-info.edit"
     ],
-    "VisaInfo_PassportTypeId": [
+    "VisaInfo_OldProfession": [
       "pa.employee-visa-info.edit"
     ],
-    "VisaInfo_TypeOfPassport": [
+    "VisaInfo_OldFileNo": [
       "pa.employee-visa-info.edit"
     ],
-    "VisaInfo_IssuePlacePassport": [
+    "VisaInfo_OldContractNo": [
       "pa.employee-visa-info.edit"
     ],
-    "VisaInfo_PassportIssueDate": [
+    "VisaInfo_OldLicenseNo": [
       "pa.employee-visa-info.edit"
     ],
-    "VisaInfo_PassportExpiryDate": [
+    "VisaInfo_OldContractSalary": [
+      "pa.employee-visa-info.edit"
+    ],
+    "VisaInfo_PreviousResidencyPeriod": [
       "pa.employee-visa-info.edit"
     ],
     "VisaInfo_EntryDate": [
@@ -2571,22 +2809,16 @@
     "AttendanceType_Code": [
       "pay.attendance-type.edit"
     ],
-    "AttendanceType_NameEn": [
-      "pay.attendance-type.edit"
-    ],
-    "AttendanceType_NameAr": [
-      "pay.attendance-type.edit"
-    ],
-    "AttendanceType_WageTypeId": [
-      "pay.attendance-type.edit"
-    ],
-    "AttendanceType_AccrualPeriod": [
-      "pay.attendance-type.edit"
-    ],
     "AttendanceType_LinkLeaveQuotaId": [
       "pay.attendance-type.edit"
     ],
+    "AttendanceType_NameEn": [
+      "pay.attendance-type.edit"
+    ],
     "AttendanceType_IncludePublicHoliday": [
+      "pay.attendance-type.edit"
+    ],
+    "AttendanceType_NameAr": [
       "pay.attendance-type.edit"
     ],
     "AttendanceType_HaveQuotaAccrual": [
@@ -2631,10 +2863,10 @@
     "CostRegister_EmployeeId": [
       "pay.cost-register.edit"
     ],
-    "CostRegister_Period": [
+    "CostRegister_PayrollRunType": [
       "pay.cost-register.edit"
     ],
-    "CostRegister_PayrollRunType": [
+    "CostRegister_Period": [
       "pay.cost-register.edit"
     ],
     "EmployeeGroup_Code": [
@@ -2661,9 +2893,6 @@
     "EmployeeSubGroupAbsence_AbsenceTypeId": [
       "pay.employee-sub-group-absence.edit"
     ],
-    "EmployeeSubGroupAbsence_AbsenceDeductionRuleId": [
-      "pay.employee-sub-group-absence.edit"
-    ],
     "EmployeeSubGroupAbsence_StartDate": [
       "pay.employee-sub-group-absence.edit"
     ],
@@ -2677,6 +2906,9 @@
       "pay.employee-sub-group-absence.edit"
     ],
     "EmployeeSubGroupAbsence_MaxLimit": [
+      "pay.employee-sub-group-absence.edit"
+    ],
+    "EmployeeSubGroupAbsence_AbsenceDeductionRuleId": [
       "pay.employee-sub-group-absence.edit"
     ],
     "EmployeeSubGroupAbsence_MaxLimitReachNotificationInDays": [
@@ -2793,13 +3025,16 @@
     "EmployeeSubGroupTicket_TicketTypeId": [
       "pay.employee-sub-group-ticket.edit"
     ],
-    "EmployeeSubGroupTicket_TicketCount": [
-      "pay.employee-sub-group-ticket.edit"
-    ],
     "EmployeeSubGroupTicket_StartDate": [
       "pay.employee-sub-group-ticket.edit"
     ],
     "EmployeeSubGroupTicket_EndDate": [
+      "pay.employee-sub-group-ticket.edit"
+    ],
+    "EmployeeSubGroupTicket_TicketCount": [
+      "pay.employee-sub-group-ticket.edit"
+    ],
+    "EmployeeSubGroupTicket_AccrualPeriod": [
       "pay.employee-sub-group-ticket.edit"
     ],
     "EmployeeSubGroupTicket_MaxAmount": [
@@ -2814,9 +3049,6 @@
     "EmployeeSubGroupTicket_AgeLimit": [
       "pay.employee-sub-group-ticket.edit"
     ],
-    "EmployeeSubGroupTicket_AccrualPeriod": [
-      "pay.employee-sub-group-ticket.edit"
-    ],
     "EmployeeSubGroupWageType_WageTypeId": [
       "pay.employee-sub-group-wage-type.edit"
     ],
@@ -2826,22 +3058,16 @@
     "EmployeeSubGroup_Code": [
       "pay.employee-sub-group.edit"
     ],
-    "EmployeeSubGroup_TicketClassId": [
-      "pay.employee-sub-group.edit"
-    ],
-    "EmployeeSubGroup_NameEn": [
-      "pay.employee-sub-group.edit"
-    ],
-    "EmployeeSubGroup_NameAr": [
-      "pay.employee-sub-group.edit"
-    ],
     "EmployeeSubGroup_PayOvertime": [
       "pay.employee-sub-group.edit"
     ],
     "EmployeeSubGroup_AirTicketPayType": [
       "pay.employee-sub-group.edit"
     ],
-    "EmployeeSubGroup_AutoPayAirTicket": [
+    "EmployeeSubGroup_HealthInsurancePeriod": [
+      "pay.employee-sub-group.edit"
+    ],
+    "EmployeeSubGroup_NameEn": [
       "pay.employee-sub-group.edit"
     ],
     "EmployeeSubGroup_MaxDependantAirTicketCount": [
@@ -2850,7 +3076,13 @@
     "EmployeeSubGroup_MaxHealthReimburseAmount": [
       "pay.employee-sub-group.edit"
     ],
-    "EmployeeSubGroup_HealthInsurancePeriod": [
+    "EmployeeSubGroup_NameAr": [
+      "pay.employee-sub-group.edit"
+    ],
+    "EmployeeSubGroup_AutoPayAirTicket": [
+      "pay.employee-sub-group.edit"
+    ],
+    "EmployeeSubGroup_TicketClassId": [
       "pay.employee-sub-group.edit"
     ],
     "EmployeeSubGroup_MaxDependantHealthReimburseCount": [
@@ -3060,6 +3292,9 @@
     "SalaryRegisterDetail_Amount": [
       "pay.salary-register-detail.edit"
     ],
+    "SalaryRegister_Employee": [
+      "pay.salary-register.edit"
+    ],
     "SalaryRegister_EmployeeId": [
       "pay.salary-register.edit"
     ],
@@ -3135,13 +3370,13 @@
     "SocialSecurity_NationalityId": [
       "pay.social-security.edit"
     ],
-    "SocialSecurity_EarningsCap": [
-      "pay.social-security.edit"
-    ],
     "SocialSecurity_StartDate": [
       "pay.social-security.edit"
     ],
     "SocialSecurity_EndDate": [
+      "pay.social-security.edit"
+    ],
+    "SocialSecurity_EarningsCap": [
       "pay.social-security.edit"
     ],
     "SocialSecurity_ChildAllowance": [
@@ -3609,6 +3844,9 @@
     "PayrollEngine_IsSimulation": [
       "pay.payroll-engine.run"
     ],
+    "PayrollEngine_SimulationCurrent": [
+      "pay.payroll-engine.run"
+    ],
     "PayrollEngine_SimulationOther": [
       "pay.payroll-engine.run"
     ],
@@ -3687,13 +3925,13 @@
     "DailyDuty_AllowTransEnd": [
       "tm.daily-duty.edit"
     ],
-    "Duty_Code": [
-      "tm.duty.edit"
-    ],
     "Duty_NameEn": [
       "tm.duty.edit"
     ],
     "Duty_NameAr": [
+      "tm.duty.edit"
+    ],
+    "Duty_Code": [
       "tm.duty.edit"
     ],
     "Duty_StartDate": [
@@ -3708,22 +3946,19 @@
     "Duty_EndTime": [
       "tm.duty.edit"
     ],
-    "Duty_FlexiStartTime": [
-      "tm.duty.edit"
-    ],
-    "Duty_FlexiEndTime": [
-      "tm.duty.edit"
-    ],
     "Duty_BreakShiftId": [
       "tm.duty.edit"
     ],
     "Duty_OvertimeTypeId": [
       "tm.duty.edit"
     ],
-    "Duty_AllowTransStart": [
+    "Duty_FlexiStartTime": [
       "tm.duty.edit"
     ],
-    "Duty_AllowTransEnd": [
+    "Duty_FlexiEndTime": [
+      "tm.duty.edit"
+    ],
+    "Duty_IsActive": [
       "tm.duty.edit"
     ],
     "Duty_IsNightShift": [
@@ -3735,10 +3970,13 @@
     "Duty_IsRestDay": [
       "tm.duty.edit"
     ],
-    "Duty_IsHalfDay": [
+    "Duty_AllowTransStart": [
       "tm.duty.edit"
     ],
-    "Duty_IsActive": [
+    "Duty_AllowTransEnd": [
+      "tm.duty.edit"
+    ],
+    "Duty_IsHalfDay": [
       "tm.duty.edit"
     ],
     "DutyPeriodDetail_DutyPeriodId": [
@@ -3768,13 +4006,13 @@
     "DutyPeriodDetail_Day7DutyId": [
       "tm.duty-period-detail.edit"
     ],
-    "DutyPeriod_Code": [
-      "tm.duty-period.edit"
-    ],
     "DutyPeriod_NameEn": [
       "tm.duty-period.edit"
     ],
     "DutyPeriod_NameAr": [
+      "tm.duty-period.edit"
+    ],
+    "DutyPeriod_Code": [
       "tm.duty-period.edit"
     ],
     "DutyPeriod_StartDate": [
@@ -4176,124 +4414,124 @@
     "TimeLog_Message": [
       "tm.time-log.edit"
     ],
-    "TimePolicy_Code": [
-      "tm.time-policy.edit"
-    ],
     "TimePolicy_NameEn": [
       "tm.time-policy.edit"
     ],
     "TimePolicy_NameAr": [
       "tm.time-policy.edit"
     ],
+    "TimePolicy_Code": [
+      "tm.time-policy.edit"
+    ],
+    "TimePolicy_markWeekoffOnHoliday": [
+      "tm.time-policy.edit"
+    ],
+    "TimePolicy_allowPunchInFromWorkLocationOnly": [
+      "tm.time-policy.edit"
+    ],
+    "TimePolicy_allowPunchOutFromWorkLocationOnly": [
+      "tm.time-policy.edit"
+    ],
     "TimePolicy_TimeMgmtStatus": [
+      "tm.time-policy.edit"
+    ],
+    "TimePolicy_allowPunchInFromExtWorklocation": [
       "tm.time-policy.edit"
     ],
     "TimePolicy_TimeEventRule": [
       "tm.time-policy.edit"
     ],
+    "TimePolicy_allowPunchOutFromExtWorklocation": [
+      "tm.time-policy.edit"
+    ],
     "TimePolicy_MonthlyToleranceType": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_MonthlyAfterTolerance": [
+    "TimePolicy_monthlyAfterTolerance": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_OtMinLimit": [
+    "TimePolicy_otMinLimit": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_MarkWeekoffOnHoliday": [
+    "TimePolicy_isFaceRequired": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_AllowPunchInFromWorkLocationOnly": [
+    "TimePolicy_shouldSignIn": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_AllowPunchOutFromWorkLocationOnly": [
+    "TimePolicy_shouldSignOut": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_AllowPunchInFromExtWorklocation": [
+    "TimePolicy_calcLateInAfterTolerance": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_AllowPunchOutFromExtWorklocation": [
+    "TimePolicy_calcEarlyOutAfterTolerance": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_IsFaceRequired": [
+    "TimePolicy_clockInLimit": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_ShouldSignIn": [
+    "TimePolicy_clockOutLimit": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_ShouldSignOut": [
+    "TimePolicy_lateInTolerance": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_CalcLateInAfterTolerance": [
+    "TimePolicy_earlyOutTolerance": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_CalcEarlyOutAfterTolerance": [
+    "TimePolicy_monthlyLateInTolerance": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_ClockInLimit": [
+    "TimePolicy_monthlyEarlyOutTolerance": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_ClockOutLimit": [
+    "TimePolicy_isMissedPunchInNotiEnabled": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_LateInTolerance": [
+    "TimePolicy_isLatePunchInNotiEnabled": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_EarlyOutTolerance": [
+    "TimePolicy_isMissedPunchOutNotiEnabled": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_MonthlyLateInTolerance": [
+    "TimePolicy_isEarlyPunchOutNotiEnabled": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_MonthlyEarlyOutTolerance": [
+    "TimePolicy_missedPunchInNotiTimeLimit": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_IsMissedPunchInNotiEnabled": [
+    "TimePolicy_latePunchInNotiTimeLimit": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_MissedPunchInNotiTimeLimit": [
+    "TimePolicy_missedPunchOutNotiTimeLimit": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_IsLatePunchInNotiEnabled": [
+    "TimePolicy_earlyPunchOutNotiTimeLimit": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_LatePunchInNotiTimeLimit": [
+    "TimePolicy_shouldBreakSignIn": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_IsMissedPunchOutNotiEnabled": [
+    "TimePolicy_shouldBreakSignOut": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_MissedPunchOutNotiTimeLimit": [
+    "TimePolicy_calcBreakLateInAfterTolerance": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_IsEarlyPunchOutNotiEnabled": [
+    "TimePolicy_calcBreakEarlyOutAfterTolerance": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_EarlyPunchOutNotiTimeLimit": [
+    "TimePolicy_breakInLimit": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_ShouldBreakSignIn": [
+    "TimePolicy_breakOutLimit": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_BreakInLimit": [
+    "TimePolicy_breakLateInTolerance": [
       "tm.time-policy.edit"
     ],
-    "TimePolicy_ShouldBreakSignOut": [
-      "tm.time-policy.edit"
-    ],
-    "TimePolicy_BreakOutLimit": [
-      "tm.time-policy.edit"
-    ],
-    "TimePolicy_CalcBreakLateInAfterTolerance": [
-      "tm.time-policy.edit"
-    ],
-    "TimePolicy_BreakLateInTolerance": [
-      "tm.time-policy.edit"
-    ],
-    "TimePolicy_CalcBreakEarlyOutAfterTolerance": [
-      "tm.time-policy.edit"
-    ],
-    "TimePolicy_BreakEarlyOutTolerance": [
+    "TimePolicy_breakEarlyOutTolerance": [
       "tm.time-policy.edit"
     ],
     "TimeRegister_EmployeeId": [
@@ -4623,19 +4861,19 @@
     "AppraisalSettings_AppraisalCycle": [
       "sys.appraisal-settings.edit"
     ],
-    "AppraisalSettings_MarksOn": [
-      "sys.appraisal-settings.edit"
-    ],
     "AppraisalSettings_EnablePAPeerReview": [
-      "sys.appraisal-settings.edit"
-    ],
-    "AppraisalSettings_EnableMarksInPAReview": [
       "sys.appraisal-settings.edit"
     ],
     "AppraisalSettings_SetPeerMinLimit": [
       "sys.appraisal-settings.edit"
     ],
     "AppraisalSettings_SetPeerMaxLimit": [
+      "sys.appraisal-settings.edit"
+    ],
+    "AppraisalSettings_EnableMarksInPAReview": [
+      "sys.appraisal-settings.edit"
+    ],
+    "AppraisalSettings_MarksOn": [
       "sys.appraisal-settings.edit"
     ],
     "DocumentSettings_EnableDocSaveInFileSystem": [
@@ -4665,34 +4903,34 @@
     "FIPostingSettings_EnableAutoWageAccountEntry": [
       "sys.fi-posting-settings.edit"
     ],
-    "FIPostingSettings_AllowDuplicateCodeInCostElement": [
-      "sys.fi-posting-settings.edit"
-    ],
     "FIPostingSettings_FIPostingAfterPayrollExit": [
       "sys.fi-posting-settings.edit"
     ],
-    "GeneralSettings_DateEditMask": [
-      "sys.general-settings.edit"
-    ],
-    "GeneralSettings_DateDisplayFormat": [
-      "sys.general-settings.edit"
-    ],
-    "GeneralSettings_TimeEditMask": [
-      "sys.general-settings.edit"
-    ],
-    "GeneralSettings_TimeDisplayFormat": [
-      "sys.general-settings.edit"
+    "FIPostingSettings_AllowDuplicateCodeInCostElement": [
+      "sys.fi-posting-settings.edit"
     ],
     "GeneralSettings_StartupDashboard": [
-      "sys.general-settings.edit"
-    ],
-    "GeneralSettings_AutoFilterColumnCondition": [
       "sys.general-settings.edit"
     ],
     "GeneralSettings_DisableAutoEmpcode": [
       "sys.general-settings.edit"
     ],
+    "GeneralSettings_DateEditMask": [
+      "sys.general-settings.edit"
+    ],
+    "GeneralSettings_TimeEditMask": [
+      "sys.general-settings.edit"
+    ],
+    "GeneralSettings_DateDisplayFormat": [
+      "sys.general-settings.edit"
+    ],
+    "GeneralSettings_TimeDisplayFormat": [
+      "sys.general-settings.edit"
+    ],
     "GeneralSettings_NoticePeriodDaysExcludingSubmissionDate": [
+      "sys.general-settings.edit"
+    ],
+    "GeneralSettings_AutoFilterColumnCondition": [
       "sys.general-settings.edit"
     ],
     "GeneralSettings_EnableGridDataAccessModeServer": [
@@ -4824,13 +5062,13 @@
     "PayrollSettings_OffcycleBankFileCutoff": [
       "sys.payroll-settings.edit"
     ],
-    "PayrollSettings_AllowBankFileWithoutNetPay": [
-      "sys.payroll-settings.edit"
-    ],
     "PayrollSettings_BankFileMinAmount": [
       "sys.payroll-settings.edit"
     ],
     "PayrollSettings_PickOffcyclePayment": [
+      "sys.payroll-settings.edit"
+    ],
+    "PayrollSettings_AllowBankFileWithoutNetPay": [
       "sys.payroll-settings.edit"
     ],
     "PayrollSettings_RunOffCycleForFutureDate": [
@@ -5475,6 +5713,9 @@
     "PAForm_AppraiseeSignedOff": [
       "perf.paform.edit"
     ],
+    "PAForm_PeerSubmitted": [
+      "perf.paform.edit"
+    ],
     "PAForm_AppraiseeStrength": [
       "perf.paform.edit"
     ],
@@ -5601,13 +5842,13 @@
     "CVWorkExp_Company": [
       "rec.cvwork-exp.edit"
     ],
-    "CVWorkExp_Position": [
-      "rec.cvwork-exp.edit"
-    ],
     "CVWorkExp_StartDate": [
       "rec.cvwork-exp.edit"
     ],
     "CVWorkExp_EndDate": [
+      "rec.cvwork-exp.edit"
+    ],
+    "CVWorkExp_Position": [
       "rec.cvwork-exp.edit"
     ],
     "CVWorkExp_Responsibilities": [
@@ -5617,6 +5858,12 @@
       "rec.applicant.edit"
     ],
     "Applicant_TitleId": [
+      "rec.applicant.edit"
+    ],
+    "Applicant_Gender": [
+      "rec.applicant.edit"
+    ],
+    "Applicant_JobTitleId": [
       "rec.applicant.edit"
     ],
     "Applicant_FirstNameEn": [
@@ -5631,6 +5878,9 @@
     "Applicant_LastNameEn": [
       "rec.applicant.edit"
     ],
+    "Applicant_FullNameEn": [
+      "rec.applicant.edit"
+    ],
     "Applicant_FirstNameAr": [
       "rec.applicant.edit"
     ],
@@ -5643,10 +5893,19 @@
     "Applicant_LastNameAr": [
       "rec.applicant.edit"
     ],
+    "Applicant_FullNameAr": [
+      "rec.applicant.edit"
+    ],
     "Applicant_BirthDate": [
       "rec.applicant.edit"
     ],
-    "Applicant_Gender": [
+    "Applicant_JoiningDate": [
+      "rec.applicant.edit"
+    ],
+    "Applicant_ProbationEndDate": [
+      "rec.applicant.edit"
+    ],
+    "Applicant_CivilID": [
       "rec.applicant.edit"
     ],
     "Applicant_MaritalStatusId": [
@@ -5655,46 +5914,25 @@
     "Applicant_NationalityId": [
       "rec.applicant.edit"
     ],
-    "Applicant_ReligionId": [
-      "rec.applicant.edit"
-    ],
-    "Applicant_QualificationId": [
-      "rec.applicant.edit"
-    ],
-    "Applicant_JobTitleId": [
-      "rec.applicant.edit"
-    ],
-    "Applicant_BloodGroup": [
-      "rec.applicant.edit"
-    ],
-    "Applicant_CivilID": [
-      "rec.applicant.edit"
-    ],
     "Applicant_CountryId": [
       "rec.applicant.edit"
     ],
-    "Applicant_PassportNum": [
+    "Applicant_ReligionId": [
       "rec.applicant.edit"
     ],
     "Applicant_PlaceOfBirth": [
       "rec.applicant.edit"
     ],
-    "Applicant_DrivingLicense": [
+    "Applicant_BloodGroup": [
       "rec.applicant.edit"
     ],
-    "Applicant_Photo": [
+    "Applicant_QualificationId": [
       "rec.applicant.edit"
     ],
-    "Applicant_CurrentAddress": [
+    "Applicant_PassportNum": [
       "rec.applicant.edit"
     ],
-    "Applicant_PermanentAddress": [
-      "rec.applicant.edit"
-    ],
-    "Applicant_Address1": [
-      "rec.applicant.edit"
-    ],
-    "Applicant_Address2": [
+    "Applicant_Comments": [
       "rec.applicant.edit"
     ],
     "Applicant_Telephone": [
@@ -5706,22 +5944,22 @@
     "Applicant_Email": [
       "rec.applicant.edit"
     ],
-    "Applicant_JoiningDate": [
+    "Applicant_DrivingLicense": [
       "rec.applicant.edit"
     ],
-    "Applicant_ProbationEndDate": [
+    "Applicant_PermanentAddress": [
       "rec.applicant.edit"
     ],
-    "Applicant_IsAgency": [
-      "rec.applicant.edit"
-    ],
-    "Applicant_Comments": [
+    "Applicant_CurrentAddress": [
       "rec.applicant.edit"
     ],
     "Applicant_CompletionPoints": [
       "rec.applicant.edit"
     ],
     "Applicant_IsOnbdStarted": [
+      "rec.applicant.edit"
+    ],
+    "Applicant_IsAgency": [
       "rec.applicant.edit"
     ],
     "Applicant_IsOnbdInit": [
@@ -5733,6 +5971,15 @@
     "Applicant_OnbBuddyId": [
       "rec.applicant.edit"
     ],
+    "Applicant_Photo": [
+      "rec.applicant.edit"
+    ],
+    "Applicant_Address1": [
+      "rec.applicant.edit"
+    ],
+    "Applicant_Address2": [
+      "rec.applicant.edit"
+    ],
     "ApplicationStatus_VacancyId": [
       "rec.application-status.edit"
     ],
@@ -5740,6 +5987,9 @@
       "rec.application-status.edit"
     ],
     "ApplicationStatus_AppStatus": [
+      "rec.application-status.edit"
+    ],
+    "ApplicationStatus_ApplicantFullNameEn": [
       "rec.application-status.edit"
     ],
     "ApplicationStatus_CoverLetter": [
@@ -5760,16 +6010,16 @@
     "InterviewDetails_Interviewer1Id": [
       "rec.interview-details.edit"
     ],
-    "InterviewDetails_Interviewer2Id": [
-      "rec.interview-details.edit"
-    ],
-    "InterviewDetails_Interviewer3Id": [
-      "rec.interview-details.edit"
-    ],
     "InterviewDetails_Comments1": [
       "rec.interview-details.edit"
     ],
+    "InterviewDetails_Interviewer2Id": [
+      "rec.interview-details.edit"
+    ],
     "InterviewDetails_Comments2": [
+      "rec.interview-details.edit"
+    ],
+    "InterviewDetails_Interviewer3Id": [
       "rec.interview-details.edit"
     ],
     "InterviewDetails_Comments3": [
@@ -5826,13 +6076,22 @@
     "Vacancy_Code": [
       "rec.vacancy.edit"
     ],
-    "Vacancy_VacancyTitle": [
+    "Vacancy_SlaDaysToFill": [
+      "rec.vacancy.edit"
+    ],
+    "Vacancy_IsBudgeted": [
+      "rec.vacancy.edit"
+    ],
+    "Vacancy_TemplateOnbGroupId": [
+      "rec.vacancy.edit"
+    ],
+    "Vacancy_PositionId": [
+      "rec.vacancy.edit"
+    ],
+    "Vacancy_VacancyStatus": [
       "rec.vacancy.edit"
     ],
     "Vacancy_JobTitleId": [
-      "rec.vacancy.edit"
-    ],
-    "Vacancy_OrganizationUnitId": [
       "rec.vacancy.edit"
     ],
     "Vacancy_RequestionDate": [
@@ -5844,40 +6103,34 @@
     "Vacancy_ClosingDate": [
       "rec.vacancy.edit"
     ],
-    "Vacancy_VacancyStatus": [
-      "rec.vacancy.edit"
-    ],
-    "Vacancy_EmploymentType": [
-      "rec.vacancy.edit"
-    ],
-    "Vacancy_SlaDaysToFill": [
-      "rec.vacancy.edit"
-    ],
-    "Vacancy_TotalVacancy": [
-      "rec.vacancy.edit"
-    ],
-    "Vacancy_YearsOfExperience": [
-      "rec.vacancy.edit"
-    ],
-    "Vacancy_MonthlySalaryRange": [
-      "rec.vacancy.edit"
-    ],
-    "Vacancy_QualificationId": [
-      "rec.vacancy.edit"
-    ],
-    "Vacancy_PositionId": [
+    "Vacancy_OrganizationUnitId": [
       "rec.vacancy.edit"
     ],
     "Vacancy_RecruiterId": [
       "rec.vacancy.edit"
     ],
+    "Vacancy_VacancyTitle": [
+      "rec.vacancy.edit"
+    ],
+    "Vacancy_ActualDaysToFill": [
+      "rec.vacancy.edit"
+    ],
     "Vacancy_WorkLocationId": [
       "rec.vacancy.edit"
     ],
-    "Vacancy_IsBudgeted": [
+    "Vacancy_TotalVacancy": [
       "rec.vacancy.edit"
     ],
-    "Vacancy_TemplateOnbGroupId": [
+    "Vacancy_MonthlySalaryRange": [
+      "rec.vacancy.edit"
+    ],
+    "Vacancy_EmploymentType": [
+      "rec.vacancy.edit"
+    ],
+    "Vacancy_YearsOfExperience": [
+      "rec.vacancy.edit"
+    ],
+    "Vacancy_QualificationId": [
       "rec.vacancy.edit"
     ],
     "Vacancy_OnbGroupId": [
@@ -6051,6 +6304,9 @@
     "NotificationMaster_IsEnabled": [
       "sec.notification-master.edit"
     ],
+    "NotificationMaster_NotificationSubTypeId": [
+      "sec.notification-master.edit"
+    ],
     "PayslipConfig_EmailTemplateId": [
       "sec.payslip-config.edit"
     ],
@@ -6180,6 +6436,9 @@
     "RequestDetail_ApproverPerson": [
       "wf.request-detail.edit"
     ],
+    "RequestDetail_RequestPersonField": [
+      "wf.request-detail.edit"
+    ],
     "RequestDetail_EscalateAfterDays": [
       "wf.request-detail.edit"
     ],
@@ -6303,19 +6562,19 @@
     "WorkFlowApprover_IsApproved": [
       "wf.work-flow-approver.edit"
     ],
-    "WorkflowGroupDetail_RequestMasterId": [
-      "wf.workflow-group-detail.edit"
-    ],
     "WorkflowGroupDetail_RequestTypeName": [
-      "wf.workflow-group-detail.edit"
-    ],
-    "WorkflowGroupDetail_RequestSubTypeId": [
       "wf.workflow-group-detail.edit"
     ],
     "WorkflowGroupDetail_CustomSubTypeId": [
       "wf.workflow-group-detail.edit"
     ],
+    "WorkflowGroupDetail_RequestMasterId": [
+      "wf.workflow-group-detail.edit"
+    ],
     "WorkflowGroupDetail_RequestAction": [
+      "wf.workflow-group-detail.edit"
+    ],
+    "WorkflowGroupDetail_RequestSubTypeId": [
       "wf.workflow-group-detail.edit"
     ],
     "WorkflowGroupFieldAccess_Step": [
@@ -6336,13 +6595,13 @@
     "WorkflowGroup_Code": [
       "wf.workflow-group.edit"
     ],
-    "WorkflowGroup_IsDefault": [
-      "wf.workflow-group.edit"
-    ],
     "WorkflowGroup_NameEn": [
       "wf.workflow-group.edit"
     ],
     "WorkflowGroup_NameAr": [
+      "wf.workflow-group.edit"
+    ],
+    "WorkflowGroup_IsDefault": [
       "wf.workflow-group.edit"
     ],
     "WorkflowRemark_WorkflowRequestId": [
@@ -6375,16 +6634,25 @@
     "WorkflowRole_Code": [
       "wf.workflow-role.edit"
     ],
-    "WorkflowRole_WorkflowRoleGroup": [
-      "wf.workflow-role.edit"
-    ],
     "WorkflowRole_NameEn": [
       "wf.workflow-role.edit"
     ],
     "WorkflowRole_NameAr": [
       "wf.workflow-role.edit"
     ],
+    "WorkflowRole_WorkflowRoleGroup": [
+      "wf.workflow-role.edit"
+    ],
+    "WorkflowRole_Group": [
+      "wf.workflow-role.edit"
+    ],
     "WorkflowRole_WorkflowRoleOrgId": [
+      "wf.workflow-role.edit"
+    ],
+    "WorkflowRole_OrgUnit": [
+      "wf.workflow-role.edit"
+    ],
+    "WorkflowRoleMember_#": [
       "wf.workflow-role.edit"
     ],
     "AccommodationServiceType_Code": [
@@ -7632,6 +7900,9 @@
     "TravelDetailCost_ExpenseTypeId": [
       "trv.travel-detail-cost.edit"
     ],
+    "TravelDetailCost_CurrencyId": [
+      "trv.travel-detail-cost.edit"
+    ],
     "TravelDetailCost_Amount": [
       "trv.travel-detail-cost.edit"
     ],
@@ -7674,8 +7945,35 @@
     "TravelDetail_NightStay": [
       "trv.travel-detail.edit"
     ],
+    "TravelDetail_IsVisaRequired": [
+      "trv.travel-detail.edit"
+    ],
+    "TravelDetail_IsHotelRequired": [
+      "trv.travel-detail.edit"
+    ],
+    "TravelDetail_AnyOtherExpense": [
+      "trv.travel-detail.edit"
+    ],
     "TravelDetail_Comments": [
       "trv.travel-detail.edit"
+    ],
+    "TravelDetail_PerDiemRate": [
+      "trv.travel-detail.edit"
+    ],
+    "TravelDetail_PerDiemAmount": [
+      "trv.travel-detail.edit"
+    ],
+    "TravelDetail_PerDiemPayAmount": [
+      "trv.travel-detail.edit"
+    ],
+    "TravelDetail_TotalAmount": [
+      "trv.travel-detail.edit"
+    ],
+    "TravelFeedback_PartyType_Employee": [
+      "trv.travel-feedback.edit"
+    ],
+    "TravelFeedback_PartyType_Applicant": [
+      "trv.travel-feedback.edit"
     ],
     "TravelFeedback_EmployeeId": [
       "trv.travel-feedback.edit"
@@ -7690,6 +7988,9 @@
       "trv.travel-feedback.edit"
     ],
     "TravelFeedback_ClaimAmount": [
+      "trv.travel-feedback.edit"
+    ],
+    "TravelFeedback_Feedback": [
       "trv.travel-feedback.edit"
     ],
     "TravelFeedback_Comments": [
@@ -7722,6 +8023,15 @@
     "TravelType_NameAr": [
       "trv.travel-type.edit"
     ],
+    "Travel_Code": [
+      "trv.travel.edit"
+    ],
+    "Travel_PartyType_Employee": [
+      "trv.travel.edit"
+    ],
+    "Travel_PartyType_Applicant": [
+      "trv.travel.edit"
+    ],
     "Travel_EmployeeId": [
       "trv.travel.edit"
     ],
@@ -7740,7 +8050,76 @@
     "Travel_TotalTravelCost": [
       "trv.travel.edit"
     ],
+    "Travel_TravelPurpose": [
+      "trv.travel.edit"
+    ],
     "Travel_Comments": [
+      "trv.travel.edit"
+    ],
+    "TravelLeg_DepartureId": [
+      "trv.travel.edit"
+    ],
+    "TravelLeg_ArrivalId": [
+      "trv.travel.edit"
+    ],
+    "TravelLeg_DepartureDate": [
+      "trv.travel.edit"
+    ],
+    "TravelLeg_ArrivalDate": [
+      "trv.travel.edit"
+    ],
+    "TravelLeg_DepartureTime": [
+      "trv.travel.edit"
+    ],
+    "TravelLeg_ArrivalTime": [
+      "trv.travel.edit"
+    ],
+    "TravelLeg_HotelId": [
+      "trv.travel.edit"
+    ],
+    "TravelLeg_TravelAirlineId": [
+      "trv.travel.edit"
+    ],
+    "TravelLeg_TotalNights": [
+      "trv.travel.edit"
+    ],
+    "TravelLeg_NightStay": [
+      "trv.travel.edit"
+    ],
+    "TravelLeg_PerDiemPayPercentage": [
+      "trv.travel.edit"
+    ],
+    "TravelLeg_IsVisaRequired": [
+      "trv.travel.edit"
+    ],
+    "TravelLeg_VisaComments": [
+      "trv.travel.edit"
+    ],
+    "TravelLeg_IsHotelRequired": [
+      "trv.travel.edit"
+    ],
+    "TravelLeg_HotelComments": [
+      "trv.travel.edit"
+    ],
+    "TravelLeg_AnyOtherExpense": [
+      "trv.travel.edit"
+    ],
+    "TravelLeg_OtherComments": [
+      "trv.travel.edit"
+    ],
+    "TravelLeg_Comments": [
+      "trv.travel.edit"
+    ],
+    "TravelLeg_TotalAmount": [
+      "trv.travel.edit"
+    ],
+    "TravelLeg_PerDiemRate": [
+      "trv.travel.edit"
+    ],
+    "TravelLeg_PerDiemAmount": [
+      "trv.travel.edit"
+    ],
+    "TravelLeg_PerDiemPayAmount": [
       "trv.travel.edit"
     ],
     "ManpowerPlanningDetail_JobTitleId": [
@@ -8004,6 +8383,12 @@
     "TrainingSchedule_EndDate": [
       "trn.training-schedule.edit"
     ],
+    "TrainingSchedule_Unit": [
+      "trn.training-schedule.edit"
+    ],
+    "TrainingSchedule_Number": [
+      "trn.training-schedule.edit"
+    ],
     "CompanyInsuranceDetail_EmployeeInsuranceId": [
       "ben.company-insurance-detail.edit"
     ],
@@ -8052,7 +8437,13 @@
     "OrgUnit_Code": [
       "org.org-unit.edit"
     ],
+    "OrgUnit_NameEn": [
+      "org.org-unit.edit"
+    ],
     "OrgUnit_NameAr": [
+      "org.org-unit.edit"
+    ],
+    "OrgUnit_ParentId": [
       "org.org-unit.edit"
     ],
     "OrgUnit_OrganizationUnitTypeId": [
@@ -8079,10 +8470,19 @@
     "BusinessRule_IsActive": [
       "br.business-rule.edit"
     ],
-    "AssetType_WageTypeId": [
+    "AssetType_Code": [
+      "gmi.asset-type.edit"
+    ],
+    "AssetType_NameEn": [
+      "gmi.asset-type.edit"
+    ],
+    "AssetType_NameAr": [
       "gmi.asset-type.edit"
     ],
     "AssetType_IncludeInWorkflow": [
+      "gmi.asset-type.edit"
+    ],
+    "AssetType_WageTypeId": [
       "gmi.asset-type.edit"
     ],
     "JobTitleDetail_JobTitleId": [
@@ -8091,10 +8491,7 @@
     "JobTitleDetail_WorkflowRoleId": [
       "org.job-title-detail.edit"
     ],
-    "EmployeeRecurringPayment_WageTypeId": [
-      "pa.employee-recurring-payment.edit"
-    ],
-    "EmployeeRecurringPayment_PayInterval": [
+    "EmployeeRecurringPayment_EmployeeId": [
       "pa.employee-recurring-payment.edit"
     ],
     "EmployeeRecurringPayment_StartDate": [
@@ -8103,11 +8500,20 @@
     "EmployeeRecurringPayment_EndDate": [
       "pa.employee-recurring-payment.edit"
     ],
+    "EmployeeRecurringPayment_WageTypeId": [
+      "pa.employee-recurring-payment.edit"
+    ],
     "EmployeeRecurringPayment_Amount": [
       "pa.employee-recurring-payment.edit"
     ],
     "EmployeeRecurringPayment_Comments": [
       "pa.employee-recurring-payment.edit"
+    ],
+    "EmployeeRecurringPayment_PayInterval": [
+      "pa.employee-recurring-payment.edit"
+    ],
+    "EmployeeAssetInvoice_EmployeeId": [
+      "pa.employee-asset-invoice.edit"
     ],
     "EmployeeAssetInvoice_AssetId": [
       "pa.employee-asset-invoice.edit"
@@ -8137,6 +8543,9 @@
       "pa.overtime-batch.edit"
     ],
     "OvertimeBatch_EndDate": [
+      "pa.overtime-batch.edit"
+    ],
+    "OvertimeBatch_OnlyOvertimeDays": [
       "pa.overtime-batch.edit"
     ],
     "OvertimeBatch_Comments": [
@@ -8184,26 +8593,209 @@
     "AppraisalStepSetting_CanViewOverallAverageRating": [
       "perf.appraisal-step-setting.edit"
     ],
-    "EmployeeDottedLineManager_EmployeeId": [
-      "pa.employee-dotted-line-manager.edit"
+    "AppraisalStepSetting_Relationship_#": [
+      "perf.appraisal-step-setting.edit"
     ],
-    "EmployeeRelationship_EmployeeId": [
-      "pa.employee-relationship.edit"
+    "EmployeeWorkflowRole_EmployeeId": [
+      "wf.employee-workflow-role.edit"
     ],
-    "EmployeeWorkExperience_EmployeeId": [
-      "pa.employee-work-experience.edit"
+    "EmployeeWorkflowRole_EmployeeName": [
+      "wf.employee-workflow-role.edit"
     ],
-    "Announcement_NewsTypeId": [
-      "pa.news.edit"
+    "EmployeeWorkflowRole_WorkflowRoleId": [
+      "wf.employee-workflow-role.edit"
     ],
-    "Announcement_OrganizationUnitTypeId": [
-      "pa.news.edit"
+    "EmployeeWorkflowRole_StartDate": [
+      "wf.employee-workflow-role.edit"
     ],
-    "Announcement_OrganizationUnitId": [
-      "pa.news.edit"
+    "EmployeeWorkflowRole_EndDate": [
+      "wf.employee-workflow-role.edit"
     ],
-    "Announcement_DocumentHtml": [
-      "pa.news.edit"
+    "TimeEventDataSource_Code": [
+      "tm.time-event-data-source.edit"
+    ],
+    "TimeEventDataSource_IsActive": [
+      "tm.time-event-data-source.edit"
+    ],
+    "TimeEventDataSource_NameEn": [
+      "tm.time-event-data-source.edit"
+    ],
+    "TimeEventDataSource_NameAr": [
+      "tm.time-event-data-source.edit"
+    ],
+    "TimeEventDataSource_SourceType": [
+      "tm.time-event-data-source.edit"
+    ],
+    "TimeEventDataSource_TimeAttAPIId": [
+      "tm.time-event-data-source.edit"
+    ],
+    "TravelCancellationRequest_TravelId": [
+      "trv.travel-cancellation-request.edit"
+    ],
+    "TravelCancellationRequest_Employee": [
+      "trv.travel-cancellation-request.edit"
+    ],
+    "TravelCancellationRequest_Applicant": [
+      "trv.travel-cancellation-request.edit"
+    ],
+    "TravelCancellationRequest_TravelType": [
+      "trv.travel-cancellation-request.edit"
+    ],
+    "TravelCancellationRequest_StartDate": [
+      "trv.travel-cancellation-request.edit"
+    ],
+    "TravelCancellationRequest_EndDate": [
+      "trv.travel-cancellation-request.edit"
+    ],
+    "TravelCancellationRequest_TravelCancelReasonId": [
+      "trv.travel-cancellation-request.edit"
+    ],
+    "TravelCancellationRequest_RequestComments": [
+      "trv.travel-cancellation-request.edit"
+    ],
+    "WorkflowTransactionType_Code": [
+      "wf.workflow-transaction-type.edit"
+    ],
+    "WorkflowTransactionType_DisplayOrder": [
+      "wf.workflow-transaction-type.edit"
+    ],
+    "WorkflowTransactionType_NameEn": [
+      "wf.workflow-transaction-type.edit"
+    ],
+    "WorkflowTransactionType_NameAr": [
+      "wf.workflow-transaction-type.edit"
+    ],
+    "WorkflowTransactionType_DefaultRequestMasterId": [
+      "wf.workflow-transaction-type.edit"
+    ],
+    "WorkflowTransactionType_EssRoute": [
+      "wf.workflow-transaction-type.edit"
+    ],
+    "WorkflowTransactionType_EssPermissionName": [
+      "wf.workflow-transaction-type.edit"
+    ],
+    "WorkflowTransactionType_IconClass": [
+      "wf.workflow-transaction-type.edit"
+    ],
+    "WorkflowTransactionType_SubTypeSource": [
+      "wf.workflow-transaction-type.edit"
+    ],
+    "WorkflowTransactionType_IsActive": [
+      "wf.workflow-transaction-type.edit"
+    ],
+    "WorkflowTransactionType_IsWorkflowEnabled": [
+      "wf.workflow-transaction-type.edit"
+    ],
+    "WorkflowTransactionType_AllowDirectEntry": [
+      "wf.workflow-transaction-type.edit"
+    ],
+    "WorkflowTransactionType_IsEssEnabled": [
+      "wf.workflow-transaction-type.edit"
+    ],
+    "CopyLoanType_NameEn": [
+      "gmi.loan-type.copy"
+    ],
+    "CopyLoanType_NameAr": [
+      "gmi.loan-type.copy"
+    ],
+    "CopyLoanType_WageType_Link": [
+      "gmi.loan-type.copy"
+    ],
+    "CopyLoanType_WageType_CopyAndCreate": [
+      "gmi.loan-type.copy"
+    ],
+    "CopyLoanType_WageTypeName": [
+      "gmi.loan-type.copy"
+    ],
+    "CopyGrade_EmployeeGroupId": [
+      "pay.employee-sub-group.copy"
+    ],
+    "CopyGrade_SourceEmployeeSubGroupId": [
+      "pay.employee-sub-group.copy"
+    ],
+    "CopyGrade_NameEn": [
+      "pay.employee-sub-group.copy"
+    ],
+    "CopyGrade_NameAr": [
+      "pay.employee-sub-group.copy"
+    ],
+    "CopyGrade_copyLeave": [
+      "pay.employee-sub-group.copy"
+    ],
+    "CopyGrade_copyIndemnity": [
+      "pay.employee-sub-group.copy"
+    ],
+    "CopyGrade_copyAirTicket": [
+      "pay.employee-sub-group.copy"
+    ],
+    "CopyGrade_copyPayment": [
+      "pay.employee-sub-group.copy"
+    ],
+    "CopyGrade_copyFund": [
+      "pay.employee-sub-group.copy"
+    ],
+    "CopyGrade_copyBenefit": [
+      "pay.employee-sub-group.copy"
+    ],
+    "CopyGrade_copyHealthReimburse": [
+      "pay.employee-sub-group.copy"
+    ],
+    "CopyGrade_copyAssetAllowance": [
+      "pay.employee-sub-group.copy"
+    ],
+    "CopyGrade_copyCommission": [
+      "pay.employee-sub-group.copy"
+    ],
+    "CopyGrade_copyLeaveTypes": [
+      "pay.employee-sub-group.copy"
+    ],
+    "CopyGrade_copyBonus": [
+      "pay.employee-sub-group.copy"
+    ],
+    "CopyGrade_copyWageType": [
+      "pay.employee-sub-group.copy"
+    ],
+    "EmployeeWageAccountCopy_CopyType": [
+      "pay.employee-wage-account.copy"
+    ],
+    "EmployeeWageAccountCopy_FromEmployeeId": [
+      "pay.employee-wage-account.copy"
+    ],
+    "EmployeeWageAccountCopy_ToEmployeeId": [
+      "pay.employee-wage-account.copy"
+    ],
+    "EmployeeWageAccountCopy_ToEffectiveDate": [
+      "pay.employee-wage-account.copy"
+    ],
+    "EmployeeWageAccountCopy_FromWageTypeId": [
+      "pay.employee-wage-account.copy"
+    ],
+    "EmployeeWageAccountCopy_ToWageTypeId": [
+      "pay.employee-wage-account.copy"
+    ],
+    "CopyWorkflowGroup_Source": [
+      "wf.workflow-group.copy"
+    ],
+    "CopyWorkflowGroup_NameEn": [
+      "wf.workflow-group.copy"
+    ],
+    "CopyWorkflowGroup_NameAr": [
+      "wf.workflow-group.copy"
+    ],
+    "WorkflowRequestAction_NewApproverEmployeeId": [
+      "wf.workflow-request.remark"
+    ],
+    "WorkflowRequestAction_Remark": [
+      "wf.workflow-request.remark"
+    ],
+    "AbsenceViolationRule_Code": [
+      "pay.absence-violation-rule.edit"
+    ],
+    "AbsenceViolationRule_NameEn": [
+      "pay.absence-violation-rule.edit"
+    ],
+    "AbsenceViolationRule_NameAr": [
+      "pay.absence-violation-rule.edit"
     ]
   },
   "hosts": {
@@ -8310,7 +8902,7 @@
     "createoreditannouncementmodal": "pa.news.edit",
     "employee-document-movements-modal": "pa.employee-document-mvmt.edit",
     "createoreditemployeenonpayrolltranmodal": "pa.employee-non-payroll-trans.edit",
-    "employee-visa-info": "pa.employee-visa-info.edit",
+    "createoreditemployeevisainfomodal": "pa.employee-visa-info.edit",
     "createoreditabsencededruledetailmodal": "pay.absence-ded-rule-detail.edit",
     "createoreditabsencedeductionrulemodal": "pay.absence-deduction-rule.edit",
     "createoreditabsencepaymentmodal": "pay.absence-payment.edit",
@@ -8595,6 +9187,15 @@
     "createoreditemployeeassetinvoicemodal": "pa.employee-asset-invoice.edit",
     "createoreditovertimebatchmodal": "pa.overtime-batch.edit",
     "leave-plans": "pa.leave-plans",
-    "createoreditappraisalstepsettingmodal": "perf.appraisal-step-setting.edit"
+    "createoreditappraisalstepsettingmodal": "perf.appraisal-step-setting.edit",
+    "createoreditemployeeworkflowrolemodal": "wf.employee-workflow-role.edit",
+    "createoredittimeeventdatasourcemodal": "tm.time-event-data-source.edit",
+    "createoredittravelcancellationrequestmodal": "trv.travel-cancellation-request.edit",
+    "createoreditworkflowtransactiontypemodal": "wf.workflow-transaction-type.edit",
+    "copyloantypemodal": "gmi.loan-type.copy",
+    "copyemployeesubgroupmodal": "pay.employee-sub-group.copy",
+    "copyemployeewageaccountsmodal": "pay.employee-wage-account.copy",
+    "copyworkflowgroupmodal": "wf.workflow-group.copy",
+    "workflowrequestremarkmodal": "wf.workflow-request.remark"
   }
 }

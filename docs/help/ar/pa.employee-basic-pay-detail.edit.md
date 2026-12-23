@@ -23,7 +23,7 @@ permissions: [Pages.PersonnelAdministration.EmployeeBasicPayDetails.Create]
 **القواعد.** إلزامي. يُختار من قائمة.
 
 ## WageTypeId {#EmployeeBasicPayDetail.WageTypeId}
-<!-- alias: loc:WageTypeId, dom:EmployeeBasicPayDetail_WageTypeId -->
+<!-- alias: loc:WageType, dom:EmployeeBasicPayDetail_WageTypeId -->
 
 **ما هو.** عنصر الأجر الذي يدفعه هذا البند.
 
@@ -49,7 +49,7 @@ permissions: [Pages.PersonnelAdministration.EmployeeBasicPayDetails.Create]
 **القواعد.** اختياري. رقم.
 
 ## CurrencyId {#EmployeeBasicPayDetail.CurrencyId}
-<!-- alias: loc:CurrencyId, dom:EmployeeBasicPayDetail_CurrencyId -->
+<!-- alias: loc:CurrencyId, dom:EmployeeBasicPayDetail_CurrencyId, loc:Currency -->
 
 **ما هو.** عملة المبلغ.
 
@@ -58,36 +58,3 @@ permissions: [Pages.PersonnelAdministration.EmployeeBasicPayDetails.Create]
 **لماذا يهم.** يقرؤها ملف القيود المحاسبية لترحيل أجر الموظف بهذه العملة.
 
 **القواعد.** إلزامي. يُختار من قائمة العملات.
-
-## DependantUnit {#EmployeeBasicPayDetail.DependantUnit}
-<!-- alias: loc:DependantUnit, dom:EmployeeBasicPayDetail_DependantUnit -->
-
-**ما هو.** هل يعتمد هذا البند على نوع أجر آخر، وكيف.
-
-**مثال.** نسبة مئوية
-
-**لماذا يهم.** لا يُستخدم إلا عند اختيار نوع أجر معتمَد عليه.
-
-**القواعد.** إلزامي. إحدى القيم: لا شيء، النسبة المئوية.
-
-## DependantNumber {#EmployeeBasicPayDetail.DependantNumber}
-<!-- alias: loc:DependantNumber, dom:EmployeeBasicPayDetail_DependantNumber -->
-
-**ما هو.** النسبة المئوية من مبلغ نوع الأجر المعتمَد عليه.
-
-**مثال.** 25
-
-**القواعد.** اختياري. رقم.
-
-## DependantWageTypeId {#EmployeeBasicPayDetail.DependantWageTypeId}
-<!-- alias: loc:DependantWageTypeId, dom:EmployeeBasicPayDetail_DependantWageTypeId -->
-
-**ما هو.** نوع أجر آخر يُحتسب منه هذا البند.
-
-**مثال.** الراتب الأساسي
-
-**القواعد.** اختياري. يُختار من قائمة أنواع الأجور.
-
-:::admin
-عند تحديد هذا الحقل، تحتسب الرواتب النسبة من مبلغ نوع الأجر ذاك، لكنها تحفظ الناتج في عدد بند الرواتب لا في مبلغه -- وهو سلوك منقول من النظام السابق. لذلك لا يدفع البند حالياً النسبة المحتسبة.
-:::

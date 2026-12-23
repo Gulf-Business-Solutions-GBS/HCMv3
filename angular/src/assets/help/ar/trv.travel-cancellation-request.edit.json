@@ -1,0 +1,143 @@
+{
+  "helpId": "trv.travel-cancellation-request.edit",
+  "lang": "ar",
+  "title": "طلبات إلغاء السفر — إنشاء / تحرير",
+  "entity": "HCMv3.TravelManagement.TravelCancellationRequest",
+  "overviewHtml": "<p>طلب لإلغاء سفرة مقررة. وعند اعتماده تُزال السفرة مع مراحلها وتكاليفها.</p>",
+  "aliasIndex": {
+    "loc:Travel": "TravelCancellationRequest.TravelId",
+    "dom:TravelCancellationRequest_TravelId": "TravelCancellationRequest.TravelId",
+    "loc:Employee": "TravelCancellationRequest.EmployeeId",
+    "dom:TravelCancellationRequest_Employee": "TravelCancellationRequest.EmployeeId",
+    "loc:Applicant": "TravelCancellationRequest.Applicant",
+    "dom:TravelCancellationRequest_Applicant": "TravelCancellationRequest.Applicant",
+    "loc:TravelType": "TravelCancellationRequest.TravelType",
+    "dom:TravelCancellationRequest_TravelType": "TravelCancellationRequest.TravelType",
+    "loc:StartDate": "TravelCancellationRequest.StartDate",
+    "dom:TravelCancellationRequest_StartDate": "TravelCancellationRequest.StartDate",
+    "loc:EndDate": "TravelCancellationRequest.EndDate",
+    "dom:TravelCancellationRequest_EndDate": "TravelCancellationRequest.EndDate",
+    "loc:TravelCancelReason": "TravelCancellationRequest.TravelCancelReasonId",
+    "dom:TravelCancellationRequest_TravelCancelReasonId": "TravelCancellationRequest.TravelCancelReasonId",
+    "loc:RequestComments": "TravelCancellationRequest.RequestComments",
+    "dom:TravelCancellationRequest_RequestComments": "TravelCancellationRequest.RequestComments"
+  },
+  "fields": [
+    {
+      "id": "TravelCancellationRequest.TravelId",
+      "label": "Travel",
+      "section": "TravelCancellationRequests",
+      "aliases": [
+        "loc:Travel",
+        "dom:TravelCancellationRequest_TravelId"
+      ],
+      "rules": "إلزامي. يُختار من قائمة السفريات.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> السفرة المراد إلغاؤها. تُعرض فقط السفرات النافذة التي ليس لها طلب إلغاء آخر قائم أو معتمد. لا يمكن تغييرها بعد الحفظ.</p><p><strong>لماذا يهم.</strong> عند اعتماد الطلب تُزال السفرة مع مراحلها وتكاليفها. وإذا لم يكن الاعتماد مطلوباً فيتم ذلك عند الحفظ.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelCancellationRequest.EmployeeId",
+      "label": "Employee",
+      "section": "TravelCancellationRequests",
+      "aliases": [
+        "loc:Employee",
+        "dom:TravelCancellationRequest_Employee"
+      ],
+      "rules": "اختياري. يُختار من قائمة الموظفين.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف المسافر، ويُعبّأ من السفرة. ويتبع الطلب سلسلة اعتماد هذا الموظف.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelCancellationRequest.Applicant",
+      "label": "Applicant",
+      "section": "TravelCancellationRequests",
+      "aliases": [
+        "loc:Applicant",
+        "dom:TravelCancellationRequest_Applicant"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> المتقدم للوظيفة الذي كان سيسافر، ويُعبّأ من السفرة. ولا يتطلب إلغاء سفرة المتقدم اعتماداً.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelCancellationRequest.TravelType",
+      "label": "TravelType",
+      "section": "TravelCancellationRequests",
+      "aliases": [
+        "loc:TravelType",
+        "dom:TravelCancellationRequest_TravelType"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> نوع السفر، ويُعبّأ من السفرة.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelCancellationRequest.StartDate",
+      "label": "StartDate",
+      "section": "TravelCancellationRequests",
+      "aliases": [
+        "loc:StartDate",
+        "dom:TravelCancellationRequest_StartDate"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> اليوم المقرر لبداية السفرة، ويُعبّأ منها.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelCancellationRequest.EndDate",
+      "label": "EndDate",
+      "section": "TravelCancellationRequests",
+      "aliases": [
+        "loc:EndDate",
+        "dom:TravelCancellationRequest_EndDate"
+      ],
+      "rules": null,
+      "column": null,
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> اليوم المقرر لنهاية السفرة، ويُعبّأ منها.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelCancellationRequest.TravelCancelReasonId",
+      "label": "TravelCancelReason",
+      "section": "TravelCancellationRequests",
+      "aliases": [
+        "loc:TravelCancelReason",
+        "dom:TravelCancellationRequest_TravelCancelReasonId"
+      ],
+      "rules": "اختياري. يُختار من قائمة أسباب إلغاء السفر.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> سبب إلغاء السفرة. اختياري وللاطلاع فقط.</p><p><strong>مثال.</strong> تأجيل الاجتماع</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "TravelCancellationRequest.RequestComments",
+      "label": "RequestComments",
+      "section": "TravelCancellationRequests",
+      "aliases": [
+        "loc:RequestComments",
+        "dom:TravelCancellationRequest_RequestComments"
+      ],
+      "rules": "اختياري. الحد الأقصى 1000 حرف.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> أي ملاحظات أخرى حول الإلغاء. للاطلاع فقط.</p>",
+      "adminHtml": "",
+      "stub": false
+    }
+  ]
+}

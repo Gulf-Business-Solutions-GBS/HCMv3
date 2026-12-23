@@ -18,4 +18,4 @@ A flat on a floor. Company housing is set up as a tree: location, building, floo
 
 **What it is.** The floor the flat is on.
 
-**Rules.** Required. Chosen from Floor master data.
+**Rules.** Optional. Chosen from Floor master data.

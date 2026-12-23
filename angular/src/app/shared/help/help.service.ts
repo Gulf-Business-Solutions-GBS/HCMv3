@@ -1,4 +1,4 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, OnDestroy, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { PermissionCheckerService } from 'abp-ng2-module';
 import {
@@ -6,6 +6,7 @@ import {
     HelpMetadataServiceProxy,
     PropertySchemaDto,
 } from '@shared/service-proxies/service-proxies';
+import { AppConsts } from '@shared/AppConsts';
 
 /** Must match AppPermissions.Pages_Administration_HelpTechnicalInfo. */
 const TECHNICAL_INFO_PERMISSION = 'Pages.Administration.HelpTechnicalInfo';
@@ -17,6 +18,11 @@ export interface HelpField {
     section: string;
     aliases: string[];
     rules: string | null;
+    /**
+     * Where the value is stored, when that is not the page's own entity. Absent: the page's entity, in the
+     * property the id names. null: nowhere -- it is worked out on the screen or only steers the save.
+     */
+    column?: { entity: string; property: string } | null;
     when: string | null;
     html: string;
     adminHtml: string;
@@ -40,6 +46,14 @@ interface DomIndex {
     hosts?: Record<string, string>;
 }
 
+/** What the technical panel can say about a field: its column, that it has none, or nothing yet. */
+export interface TechnicalInfo {
+    state: 'stored' | 'notStored' | 'loading' | 'failed';
+    entity?: string;
+    table?: EntitySchemaDto;
+    column?: PropertySchemaDto;
+}
+
 interface RegisteredPage {
     helpId: string;
     host: HTMLElement;
@@ -59,7 +73,7 @@ interface RegisteredPage {
  * never shown. No second copy of the entitlement rules.
  */
 @Injectable({ providedIn: 'root' })
-export class HelpService {
+export class HelpService implements OnDestroy {
     private _http = inject(HttpClient);
     private _cache = new Map<string, HelpPageContent>();
 
@@ -87,8 +101,14 @@ export class HelpService {
      */
     private _screenPage: RegisteredPage | null = null;
     private _lastHover: Element | null = null;
-    private _pendingToken: string | null = null;
-    private _pendingTechnical = false;
+
+    /**
+     * What the user last clicked, until they move on with the keyboard. Clicking a label focuses its
+     * input only when the two are wired together and the input is enabled, so the focus alone would
+     * answer for the previous field.
+     */
+    private _lastClick: Element | null = null;
+    private _pendingTokens: string[] = [];
     private _domIndex: Record<string, string[]> | null = null;
     private _hostIndex: Record<string, string> = {};
     private _domIndexLoad: Promise<void> | null = null;
@@ -97,18 +117,24 @@ export class HelpService {
 
     private _permission = inject(PermissionCheckerService);
     private _metadata = inject(HelpMetadataServiceProxy);
-    private _schemaCache = new Map<string, EntitySchemaDto>();
 
-    /** Storage schema of the current page's entity; loaded only when someone asks for it. */
-    readonly schema = signal<EntitySchemaDto | null>(null);
-    readonly schemaFailed = signal(false);
+    /** Storage schemas by entity, null for one that has none; each loaded only when someone asks for it. */
+    private readonly _schemas = signal<ReadonlyMap<string, EntitySchemaDto | null>>(new Map());
+    private _schemaLoads = new Set<string>();
 
     /** Topics whose technical panel is open. */
     readonly expandedTechnical = signal<ReadonlySet<string>>(new Set());
 
     constructor() {
         document.addEventListener('mouseover', this._onMouseOver, true);
+        document.addEventListener('mousedown', this._onMouseDown, true);
         document.addEventListener('keydown', this._onKeyDown, true);
+    }
+
+    ngOnDestroy(): void {
+        document.removeEventListener('mouseover', this._onMouseOver, true);
+        document.removeEventListener('mousedown', this._onMouseDown, true);
+        document.removeEventListener('keydown', this._onKeyDown, true);
     }
 
     // -- page registration ---------------------------------------------------------------------
@@ -145,21 +171,42 @@ export class HelpService {
     }
 
     /**
-     * `token` is a raw DOM marker (`loc:Nationality`, `dom:Employee_Code`) or an explicit canonical
-     * id -- never something that needed the alias index to produce. The index only exists after the
-     * content request finishes, and the first F1 on a screen necessarily happens before that, so
-     * resolving at capture time silently targeted nothing on exactly the press that matters most.
+     * `tokens` are raw markers in order of preference (`dom:Employee_Code`, `loc:Nationality`,
+     * `text:Nationality`) or an explicit canonical id -- never something that needed the alias index to
+     * produce. The index only exists after the content request finishes, and the first F1 on a screen
+     * necessarily happens before that, so resolving at capture time silently targeted nothing on
+     * exactly the press that matters most.
      */
-    openField(token: string | null): void {
-        this._pendingToken = token;
-        this.activeFieldId.set(token ? this._resolveToken(token) : null);
+    openField(tokens: string | string[] | null): void {
+        this._pendingTokens = [tokens ?? []].flat();
+        this.activeFieldId.set(this._resolveTokens(this._pendingTokens));
         void this._open();
     }
 
-    private _resolveToken(token: string): string | null {
-        const index = this.content()?.aliasIndex;
-        if (!index) return null;
-        return index[token] ?? (token.includes(':') ? null : token);
+    private _resolveTokens(tokens: string[]): string | null {
+        const doc = this.content();
+        if (!doc) return null;
+        for (const token of tokens) {
+            const id = token.startsWith('text:')
+                ? doc.fields.find((f) => this._labelText(f) === token.slice(5))?.id
+                : // One picker per organization level, one box per relationship: `…_OrgLevel3` is documented as `…_OrgLevel#`.
+                  doc.aliasIndex[token] ??
+                  doc.aliasIndex[token.replace(/\d+$/, '#')] ??
+                  (token.includes(':') ? null : token);
+            if (id) return id;
+        }
+        return null;
+    }
+
+    /** A field's label as the screen shows it, in the user's language. */
+    private _labelText(field: HelpField): string {
+        const source = AppConsts.localization.defaultLocalizationSourceName;
+        return this._normalize((window as any).abp?.localization?.localize?.(field.label, source) ?? field.label);
+    }
+
+    /** Label text without the decoration a form adds: the required star, a trailing colon, spacing. */
+    private _normalize(text: string | null | undefined): string {
+        return (text ?? '').replace(/\s+/g, ' ').replace(/[\s*:]+$/, '').trim();
     }
 
     close(): void {
@@ -182,16 +229,13 @@ export class HelpService {
         await this._load(page.helpId);
 
         // The index exists now, so a marker captured before the fetch can finally be named.
-        if (this._pendingToken) {
-            this.activeFieldId.set(this._resolveToken(this._pendingToken));
-            this._pendingToken = null;
+        if (this._pendingTokens.length) {
+            this.activeFieldId.set(this._resolveTokens(this._pendingTokens));
+            this._pendingTokens = [];
         }
-        // Ctrl+F1: the same topic, with its technical panel already open.
+        // The field asked about opens with its table and column shown, for those allowed to see them.
         const target = this.activeFieldId();
-        if (this._pendingTechnical && target && !this.expandedTechnical().has(target)) {
-            this.toggleTechnical(target);
-        }
-        this._pendingTechnical = false;
+        if (target && this.canSeeTechnical() && !this.expandedTechnical().has(target)) this.toggleTechnical(target);
         this._snapshotVisibleFields();
     }
 
@@ -215,41 +259,43 @@ export class HelpService {
         if (next.has(fieldId)) next.delete(fieldId);
         else next.add(fieldId);
         this.expandedTechnical.set(next);
-        if (next.size) void this._loadSchema();
+        const entity = next.has(fieldId) ? this._columnOf(fieldId)?.entity : null;
+        if (entity) void this._loadSchema(entity);
     }
 
-    /** `Employee.NationalityId` -> the NationalityId column, once the schema has arrived. */
-    propertySchema(fieldId: string): PropertySchemaDto | undefined {
-        const schema = this.schema();
-        if (!schema || schema.entityFullName !== this.content()?.entity) return undefined;
-        const property = fieldId.slice(fieldId.indexOf('.') + 1);
-        return schema.properties?.find((p) => p.propertyName === property);
+    /** What to show in a field's technical panel right now. */
+    technicalInfo(fieldId: string): TechnicalInfo {
+        const at = this._columnOf(fieldId);
+        if (!at) return { state: 'notStored' };
+        const table = this._schemas().get(at.entity);
+        if (table === undefined) return { state: 'loading' };
+        if (table === null) return { state: 'failed', entity: at.entity };
+        const column = table.properties?.find((p) => p.propertyName === at.property);
+        return column ? { state: 'stored', table, column } : { state: 'notStored' };
+    }
+
+    /** `Employee.NationalityId` on a page about Employee -> the NationalityId property of that entity. */
+    private _columnOf(fieldId: string): { entity: string; property: string } | null {
+        const doc = this.content();
+        const field = doc?.fields.find((f) => f.id === fieldId);
+        if (!doc || !field) return null;
+        if (field.column !== undefined) return field.column;
+        return doc.entity ? { entity: doc.entity, property: fieldId.slice(fieldId.indexOf('.') + 1) } : null;
     }
 
     /** One request per entity per session, and only for someone who opened a technical panel. */
-    private async _loadSchema(): Promise<void> {
-        const entity = this.content()?.entity;
-        if (!entity || !this.canSeeTechnical()) return;
+    private async _loadSchema(entity: string): Promise<void> {
+        if (!this.canSeeTechnical() || this._schemas().get(entity) || this._schemaLoads.has(entity)) return;
 
-        const cached = this._schemaCache.get(entity);
-        if (cached) {
-            this.schema.set(cached);
-            return;
-        }
-
-        this.schemaFailed.set(false);
+        this._schemaLoads.add(entity);
         const schema = await new Promise<EntitySchemaDto | null>((resolve) => {
             this._metadata.getEntitySchema(entity).subscribe({
                 next: (s) => resolve(s),
                 error: () => resolve(null),
             });
         });
-        if (!schema) {
-            this.schemaFailed.set(true);
-            return;
-        }
-        this._schemaCache.set(entity, schema);
-        this.schema.set(schema);
+        this._schemaLoads.delete(entity);
+        this._schemas.set(new Map(this._schemas()).set(entity, schema));
     }
 
     // -- content loading -----------------------------------------------------------------------
@@ -325,6 +371,14 @@ export class HelpService {
             if (id) found.add(id);
         });
 
+        // A field with no marker of its own -- a grid column, a label wired to nothing -- is on screen when
+        // its caption is.
+        if (found.size && doc) {
+            const captions = new Set<string>();
+            page.host.querySelectorAll('label, th, dt, legend, .text-muted').forEach((el) => captions.add(this._normalize(el.textContent)));
+            for (const field of doc.fields) if (captions.has(this._labelText(field))) found.add(field.id);
+        }
+
         this.visibleIds.set(found.size ? found : null);
     }
 
@@ -332,6 +386,12 @@ export class HelpService {
 
     private _onMouseOver = (e: Event): void => {
         this._lastHover = e.target as Element;
+    };
+
+    private _onMouseDown = (e: Event): void => {
+        const target = e.target as Element;
+        // Reading the drawer is not pointing at a field.
+        if (!target.closest?.('help-drawer')) this._lastClick = target;
     };
 
     private _onKeyDown = (e: KeyboardEvent): void => {
@@ -342,7 +402,11 @@ export class HelpService {
             return;
         }
         const isHelpKey = e.key === 'F1' || (e.altKey && (e.key === 'h' || e.key === 'H'));
-        if (!isHelpKey) return;
+        if (!isHelpKey) {
+            // Typing or tabbing: from here on the focused control is what the user is at.
+            if (!['Control', 'Alt', 'Shift', 'Meta'].includes(e.key)) this._lastClick = null;
+            return;
+        }
 
         // A dialog in front answers for itself; otherwise the screen behind it does.
         const scope = this._modalInFront() ?? this._page?.host ?? null;
@@ -355,21 +419,33 @@ export class HelpService {
             return;
         }
 
-        // Ctrl+F1 asks for the technical panel; without the permission it is plain F1, not a refusal.
-        this._pendingTechnical = e.key === 'F1' && e.ctrlKey && this.canSeeTechnical();
-
         // F1 otherwise opens the browser's own help in Chrome and Edge.
         e.preventDefault();
         e.stopPropagation();
-        this.openField(this._resolveTarget(scope));
+        this.openField(this._targetTokens(scope));
     };
 
     private async _openForScreen(): Promise<void> {
         await this._ensureDomIndex();
-        const page = this._screenPageFor();
+        const tokens = this._targetTokens(document.body);
+        const page = this._screenPageOf(tokens) ?? this._screenPageFor();
         if (page?.helpId !== this._screenPage?.helpId) this.expandedTechnical.set(new Set());
         this._screenPage = page;
-        if (page) this.openPage();
+        if (page) this.openField(tokens);
+    }
+
+    /**
+     * The page documenting the form the pointed-at field is in. A detail screen edits its record straight
+     * on the page (a violation type above its steps), and the dialog it hosts is about the lines, so the
+     * field's own input id says more than the hosted dialog does.
+     */
+    private _screenPageOf(tokens: string[]): RegisteredPage | null {
+        const id = tokens.find((t) => t.startsWith('dom:') && this._domIndex?.[t.slice(4)])?.slice(4);
+        const input = id && document.getElementById(id);
+        if (!input) return null;
+        const host = input.closest<HTMLElement>('form, .card') ?? document.body;
+        const helpId = this._helpIdFor(host);
+        return helpId ? { helpId, host } : null;
     }
 
     /**
@@ -385,16 +461,15 @@ export class HelpService {
         return null;
     }
 
-    private _resolveTarget(scope: HTMLElement): string | null {
-        const start = this._startElement();
-        return start && scope.contains(start) ? this._tokenFor(start) : null;
-    }
-
-    /** What the user was pointing at: the focused control, or failing that whatever is under the pointer. */
-    private _startElement(): Element | null {
-        const active = document.activeElement;
-        if (active && active !== document.body) return active;
-        return this._lastHover;
+    /** Markers for what the user was pointing at: what they clicked, the focused control, or what is hovered. */
+    private _targetTokens(scope: HTMLElement): string[] {
+        for (const el of [this._lastClick, document.activeElement, this._lastHover]) {
+            // The focus rests on the dialog itself until a field is entered, which says nothing.
+            if (!el || el === document.body || !scope.contains(el)) continue;
+            const tokens = this._tokensFor(el);
+            if (tokens.length) return tokens;
+        }
+        return [];
     }
 
     // -- dialogs -------------------------------------------------------------------------------
@@ -405,7 +480,8 @@ export class HelpService {
      * front is the one with the highest.
      */
     private _modalInFront(): HTMLElement | null {
-        const start = this._startElement();
+        const active = document.activeElement;
+        const start = active && active !== document.body ? active : this._lastHover;
         const own = start?.closest?.('.modal.show') as HTMLElement | null | undefined;
         if (own) return own;
 
@@ -484,28 +560,78 @@ export class HelpService {
     }
 
     /**
+     * Every way to name the field the element belongs to, best first. An input is named by its id; a
+     * caption by the input it is `for`, or failing that by its own words; a grid cell by its column
+     * heading. The words are what make F1 work on a label nobody wired to anything.
+     */
+    private _tokensFor(el: Element): string[] {
+        const tokens: string[] = [];
+        const own = this._markerOn(el);
+        if (own) tokens.push(own);
+
+        const caption = el.closest('label, th, dt, legend');
+        if (caption) tokens.push(...this._captionTokens(caption));
+        else if (el.closest('td')) tokens.push(...this._columnTokens(el.closest('td')!));
+        else tokens.push(...this._readOnlyTokens(el), ...this._nearbyLabelTokens(el));
+
+        tokens.push(...this._outwardTokens(el));
+        return [...new Set(tokens)];
+    }
+
+    private _captionTokens(caption: Element): string[] {
+        const tokens: string[] = [];
+        const marker = this._markerOn(caption);
+        if (marker) tokens.push(marker);
+        const control = (caption as HTMLLabelElement).htmlFor || caption.querySelector('input, select, textarea')?.id;
+        if (control) tokens.push(`dom:${control}`);
+        const text = this._normalize(caption.textContent);
+        if (text) tokens.push(`text:${text}`);
+        return tokens;
+    }
+
+    private _columnTokens(cell: Element): string[] {
+        const index = Array.from(cell.parentElement?.children ?? []).indexOf(cell);
+        const heading = cell.closest('table')?.querySelectorAll('thead tr:last-child > *')[index];
+        return heading ? this._captionTokens(heading) : [];
+    }
+
+    /** A read-only header draws "Code" over "E-100" as two plain lines: either one names the field. */
+    private _readOnlyTokens(el: Element): string[] {
+        if (el.childElementCount) return [];
+        return [el, el.previousElementSibling]
+            .map((e) => this._normalize(e?.textContent))
+            .filter((text) => text && text.length < 80)
+            .map((text) => `text:${text}`);
+    }
+
+    /** The label in the closest box around the control that has one -- unless it has several to choose from. */
+    private _nearbyLabelTokens(control: Element): string[] {
+        let box = control.parentElement;
+        for (let i = 0; box && i < 4; i++, box = box.parentElement) {
+            const labels = box.querySelectorAll('label');
+            if (labels.length) return labels.length === 1 ? this._captionTokens(labels[0]) : [];
+        }
+        return [];
+    }
+
+    /**
      * Walk outwards from the pointed-at element. A description list is the awkward case: the
      * marker sits on the `<dt>` but the pointer is usually over the `<dd>` beside it, which is a
      * sibling rather than a descendant.
      */
-    private _tokenFor(el: Element): string | null {
-        let node: Element | null = el;
-
-        while (node && node !== document.body) {
+    private _outwardTokens(el: Element): string[] {
+        const tokens: string[] = [];
+        for (let node: Element | null = el; node && node !== document.body; node = node.parentElement) {
             const direct = this._markerOn(node);
-            if (direct) return direct;
+            if (direct) tokens.push(direct);
 
             if (node.tagName === 'DD') {
                 let prev = node.previousElementSibling;
                 while (prev && prev.tagName !== 'DT') prev = prev.previousElementSibling;
-                if (prev) {
-                    const viaDt = this._markerOn(prev);
-                    if (viaDt) return viaDt;
-                }
+                if (prev) tokens.push(...this._captionTokens(prev));
             }
-            node = node.parentElement;
         }
-        return null;
+        return tokens;
     }
 
     /** Reads markers only -- no index lookup, so this works before content has loaded. */
