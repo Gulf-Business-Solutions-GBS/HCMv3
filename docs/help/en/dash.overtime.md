@@ -12,7 +12,7 @@ permissions: [Pages.Dashboards.Overtime]
 
 How much overtime people worked over a period, what it cost, and where it went: approved hours against what was claimed, the cost payroll paid, and the split by month, overtime type, department and employee. It opens on this year to date.
 
-**Hours** come from the approved overtime entries whose month falls in the period. An entry still waiting for approval is not counted in the hours; it appears only in **Awaiting approval**. **Cost** comes from payroll, not from the hours: it is what each month's payroll paid under the wage type set on each overtime type, so a month payroll has not been run for has hours but no cost yet.
+**Hours** come from the approved overtime entries whose month falls in the period. An entry still waiting for approval is not counted in the hours; it appears only in **Awaiting approval**. **Cost** comes from payroll, not from the hours: it is what each month's payroll paid under the wagetype set on each overtime type, so a month payroll has not been run for has hours but no cost yet.
 
 Click an overtime type to show every tile for that type only, a month to list its entries, a department to see the units inside it, and a name to show only that employee. Each choice appears as a chip in the toolbar; remove the chip to go back. A period longer than five years is shortened to the last five.
 
@@ -73,10 +73,10 @@ Click an overtime type to show every tile for that type only, a month to list it
 
 **What it is.** What payroll paid for overtime in the period.
 
-**How it is calculated.** `Sum of payroll amounts under each overtime type's wage type, from each month's regular payroll result`
+**How it is calculated.** `Sum of payroll amounts under each overtime type's wagetype, from each month's regular payroll result`
 
 - Only the result calculated in its own month is used (in-period equals for-period). A retroactive recalculation of an earlier month is not added again, so a month is never counted twice.
-- The wage type is the one set on each overtime type; nothing is hard-coded.
+- The wagetype is the one set on each overtime type; nothing is hard-coded.
 - Shown with three decimals.
 
 **Example.** 18,452.750.
@@ -115,7 +115,7 @@ Click an overtime type to show every tile for that type only, a month to list it
 
 **What it is.** How the approved hours split across overtime types. Click a type to show every tile for that type only.
 
-**How it is calculated.** `Sum of approved hours per overtime type`, largest first; each type's cost comes from its own wage type.
+**How it is calculated.** `Sum of approved hours per overtime type`, largest first; each type's cost comes from its own wagetype.
 
 **Example.** Normal day 72%, weekend 21%, public holiday 7%.
 

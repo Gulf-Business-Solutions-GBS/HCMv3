@@ -27,7 +27,7 @@ Percentages attached to a loan type. Not used at present: they belong to the var
 
 **Example.** 1001 - Basic Salary, with Percent 25
 
-**Why it matters.** For a Variable loan, the monthly instalment is the sum, over all rows, of this wage type's amount on the employee's payslip times the row's percent, never more than the balance still owed. A wage type the employee is not paid that month adds nothing. Each wage type can be listed only once per loan type, and the percent must be more than 0 and no more than 100.
+**Why it matters.** For a Variable loan, the monthly instalment is the sum, over all rows, of this wagetype's amount on the employee's payslip times the row's percent, never more than the balance still owed. A wagetype the employee is not paid that month adds nothing. Each wagetype can be listed only once per loan type, and the percent must be more than 0 and no more than 100.
 
 **Rules.** Required. Chosen from Wage Type master data.
 

@@ -57,7 +57,7 @@
       "rules": null,
       "column": null,
       "when": null,
-      "html": "<p><strong>What it is.</strong> Whether the copied loan type shares the original's wage type or gets a new one. Shown only when the original has a wage type.</p><p><strong>Why it matters.</strong> A new wage type starts with the same settings, including its security roles, and gets its own code. The detail lines keep their original wage types either way.</p>",
+      "html": "<p><strong>What it is.</strong> Whether the copied loan type shares the original's wagetype or gets a new one. Shown only when the original has a wagetype.</p><p><strong>Why it matters.</strong> A new wagetype starts with the same settings, including its security roles, and gets its own code. The detail lines keep their original wagetypes either way.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -74,7 +74,7 @@
         "property": "NameEn"
       },
       "when": null,
-      "html": "<p><strong>What it is.</strong> The name of the wage type to create, used for both languages. Shown and required only when a new wage type is being created.</p><p><strong>Example.</strong> Car Loan Deduction</p><p><strong>Why it matters.</strong> If the original wage type has an arrear wage type, that is copied too, with \"Arrear\" added to this name.</p>",
+      "html": "<p><strong>What it is.</strong> The name of the wagetype to create, used for both languages. Shown and required only when a new wagetype is being created.</p><p><strong>Example.</strong> Car Loan Deduction</p><p><strong>Why it matters.</strong> If the original wagetype has an arrear wagetype, that is copied too, with \"Arrear\" added to this name.</p>",
       "adminHtml": "",
       "stub": false
     }

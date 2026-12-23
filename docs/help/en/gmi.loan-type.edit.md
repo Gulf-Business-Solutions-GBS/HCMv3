@@ -40,11 +40,11 @@ Do not use Variable yet. The payroll calculation does not support it, and stops 
 ## WageType {#LoanType.WageTypeId}
 <!-- alias: loc:WageType, dom:LoanType_WageTypeId -->
 
-**What it is.** The deduction wage type on which payroll recovers the instalments of loans of this type.
+**What it is.** The deduction wagetype on which payroll recovers the instalments of loans of this type.
 
 **Example.** 2001 - Loan Recovery Deduction
 
-**Why it matters.** Payroll recovers a loan only through this wage type: each month it adds the instalments due on the employee's loans of this type to this line of the payslip. Left blank, loans of this type are never deducted. Several loan types can share one wage type; their instalments are then added together. The list offers only active deduction wage types that are not basic, calculated or arrear pay and are not already used by a leave, overtime or violation type.
+**Why it matters.** Payroll recovers a loan only through this wagetype: each month it adds the instalments due on the employee's loans of this type to this line of the payslip. Left blank, loans of this type are never deducted. Several loan types can share one wagetype; their instalments are then added together. The list offers only active deduction wagetypes that are not basic, calculated or arrear pay and are not already used by a leave, overtime or violation type.
 
 **Rules.** Optional. Chosen from Wage Type master data.
 

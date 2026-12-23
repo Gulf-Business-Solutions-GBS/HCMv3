@@ -71,7 +71,7 @@ Maintained under Payroll Management → Wagetypes.
 ## BillingType {#EmployeePayment.BillingType}
 <!-- alias: loc:BillingType, dom:EmployeePayment_BillingType -->
 
-**What it is.** Whether this wage type adds to pay (Earning) or takes from it (Deduction). It comes from the wage type and cannot be changed here. Shown only if Payroll Settings say so.
+**What it is.** Whether this wagetype adds to pay (Earning) or takes from it (Deduction). It comes from the wagetype and cannot be changed here. Shown only if Payroll Settings say so.
 
 **Example.** Earning
 
@@ -93,4 +93,4 @@ Maintained under Payroll Management → Wagetypes.
 
 **Example.** 2 days = 96.154
 
-**Why it matters.** An estimate only and not saved; payroll works out the real amount. It shows zero for a fixed-amount wage type or if the employee has no basic pay.
+**Why it matters.** An estimate only and not saved; payroll works out the real amount. It shows zero for a fixed-amount wagetype or if the employee has no basic pay.

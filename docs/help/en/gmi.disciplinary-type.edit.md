@@ -27,10 +27,10 @@ The kinds of disciplinary offence -- late arrival, absence without leave and so 
 ## WageType {#DisciplinaryType.WageTypeId}
 <!-- alias: loc:WageType, dom:DisciplinaryType_WageTypeId -->
 
-**What it is.** The deduction wage type a violation of this type is meant to be charged through.
+**What it is.** The deduction wagetype a violation of this type is meant to be charged through.
 
 **Example.** Violation Deduction
 
-**Why it matters.** The list offers active deduction wage types that are not basic, calculated or arrear pay and are not Net Pay. A wage type chosen here is no longer offered as a loan type's wage type. Payroll does not yet post violation deductions through it.
+**Why it matters.** The list offers active deduction wagetypes that are not basic, calculated or arrear pay and are not Net Pay. A wagetype chosen here is no longer offered as a loan type's wagetype. Payroll does not yet post violation deductions through it.
 
 **Rules.** Optional. Chosen from Wage Type master data.

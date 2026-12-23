@@ -25,15 +25,15 @@ Creates a new loan type from an existing one, with the same settings and detail 
 ## WageTypeForCopy {#gmi.loan-type.copy.wage-type}
 <!-- alias: dom:CopyLoanType_WageType_Link, dom:CopyLoanType_WageType_CopyAndCreate -->
 
-**What it is.** Whether the copied loan type shares the original's wage type or gets a new one. Shown only when the original has a wage type.
+**What it is.** Whether the copied loan type shares the original's wagetype or gets a new one. Shown only when the original has a wagetype.
 
-**Why it matters.** A new wage type starts with the same settings, including its security roles, and gets its own code. The detail lines keep their original wage types either way.
+**Why it matters.** A new wagetype starts with the same settings, including its security roles, and gets its own code. The detail lines keep their original wagetypes either way.
 
 ## NewWageTypeName {#gmi.loan-type.copy.wage-type-name}
 <!-- alias: dom:CopyLoanType_WageTypeName -->
 
-**What it is.** The name of the wage type to create, used for both languages. Shown and required only when a new wage type is being created.
+**What it is.** The name of the wagetype to create, used for both languages. Shown and required only when a new wagetype is being created.
 
 **Example.** Car Loan Deduction
 
-**Why it matters.** If the original wage type has an arrear wage type, that is copied too, with "Arrear" added to this name.
+**Why it matters.** If the original wagetype has an arrear wagetype, that is copied too, with "Arrear" added to this name.

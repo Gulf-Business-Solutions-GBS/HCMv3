@@ -3,7 +3,7 @@
   "lang": "en",
   "title": "Asset Types — Create / Edit",
   "entity": "HCMv3.GeneralMasterInfo.AssetType",
-  "overviewHtml": "<p>The kinds of company asset — vehicles, laptops, phones and so on. Each asset names its type, and the type decides whether employees can ask for assets of that kind in self-service.</p><p>Besides the code and English and Arabic names, a type has a wage type and the Include In Workflow switch. The code is assigned automatically when left blank, and codes and names must be unique.</p>",
+  "overviewHtml": "<p>The kinds of company asset — vehicles, laptops, phones and so on. Each asset names its type, and the type decides whether employees can ask for assets of that kind in self-service.</p><p>Besides the code and English and Arabic names, a type has a wagetype and the Include In Workflow switch. The code is assigned automatically when left blank, and codes and names must be unique.</p>",
   "aliasIndex": {
     "loc:Code": "AssetType.Code",
     "dom:AssetType_Code": "AssetType.Code",
@@ -86,7 +86,7 @@
       ],
       "rules": "Optional. Chosen from Wage Type master data.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> The wage type meant for payments for assets of this type.</p><p><strong>Example.</strong> Car Allowance</p><p><strong>Why it matters.</strong> Recorded only; payroll and the asset reports do not read it at present.</p>",
+      "html": "<p><strong>What it is.</strong> The wagetype meant for payments for assets of this type.</p><p><strong>Example.</strong> Car Allowance</p><p><strong>Why it matters.</strong> Recorded only; payroll and the asset reports do not read it at present.</p>",
       "adminHtml": "",
       "stub": false
     }

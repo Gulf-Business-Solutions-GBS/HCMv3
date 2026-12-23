@@ -14,7 +14,7 @@ Makes the salary transfer file to send to the bank, in the layout the paying ban
 
 Choose who is paid (a payroll area, a sponsor, a MOSAL ID or employee codes: at least one is needed), the period, the run type and the **Payment Bank**, then press **Generate Bank File**. The file downloads at once; with **Generate a separate file per employee bank** it is a zip holding one file per employee bank. A summary then shows the format, the period, the number of payees and the total amount.
 
-Only salary registers that have lines are paid, and a register whose net pay (wage type 9000) is zero is left out. Each filter narrows the list further, in this order: payroll area, sponsor, MOSAL ID, payment type, employee bank, payment bank. Every bank, sponsor and org assignment record is read as in force on the period's end date.
+Only salary registers that have lines are paid, and a register whose net pay (wagetype 9000) is zero is left out. Each filter narrows the list further, in this order: payroll area, sponsor, MOSAL ID, payment type, employee bank, payment bank. Every bank, sponsor and org assignment record is read as in force on the period's end date.
 
 When the payroll setting **Lock Salary Register On Payroll Exit** is on, making the file locks every selected salary register that is still unlocked, regular and off-cycle alike, including those the file leaves out (on hold, no account), so they can no longer be changed. The summary says how many were locked.
 

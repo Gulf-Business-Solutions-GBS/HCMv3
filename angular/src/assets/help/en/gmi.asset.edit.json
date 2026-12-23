@@ -221,7 +221,7 @@
       ],
       "rules": "Optional. Chosen from Wage Type master data.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> The earning wage type meant for payments made for this asset, such as an allowance to the employee who holds it.</p><p><strong>Example.</strong> Car Allowance</p><p><strong>Why it matters.</strong> Recorded only; payroll does not read it at present.</p>",
+      "html": "<p><strong>What it is.</strong> The earning wagetype meant for payments made for this asset, such as an allowance to the employee who holds it.</p><p><strong>Example.</strong> Car Allowance</p><p><strong>Why it matters.</strong> Recorded only; payroll does not read it at present.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -235,7 +235,7 @@
       ],
       "rules": "Optional. Chosen from Wage Type master data.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> The deduction wage type meant for recovering charges for this asset from the employee, such as damage or loss.</p><p><strong>Example.</strong> Asset Recovery Deduction</p><p><strong>Why it matters.</strong> Recorded only; payroll does not read it at present.</p>",
+      "html": "<p><strong>What it is.</strong> The deduction wagetype meant for recovering charges for this asset from the employee, such as damage or loss.</p><p><strong>Example.</strong> Asset Recovery Deduction</p><p><strong>Why it matters.</strong> Recorded only; payroll does not read it at present.</p>",
       "adminHtml": "",
       "stub": false
     },

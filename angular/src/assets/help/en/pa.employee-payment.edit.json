@@ -122,7 +122,7 @@
       "rules": null,
       "column": null,
       "when": null,
-      "html": "<p><strong>What it is.</strong> Whether this wage type adds to pay (Earning) or takes from it (Deduction). It comes from the wage type and cannot be changed here. Shown only if Payroll Settings say so.</p><p><strong>Example.</strong> Earning</p>",
+      "html": "<p><strong>What it is.</strong> Whether this wagetype adds to pay (Earning) or takes from it (Deduction). It comes from the wagetype and cannot be changed here. Shown only if Payroll Settings say so.</p><p><strong>Example.</strong> Earning</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -151,7 +151,7 @@
       "rules": null,
       "column": null,
       "when": null,
-      "html": "<p><strong>What it is.</strong> An estimate of what this payment will come to, for payments entered in days or hours. It multiplies the days or hours by the employee's daily pay.</p><p><strong>Example.</strong> 2 days = 96.154</p><p><strong>Why it matters.</strong> An estimate only and not saved; payroll works out the real amount. It shows zero for a fixed-amount wage type or if the employee has no basic pay.</p>",
+      "html": "<p><strong>What it is.</strong> An estimate of what this payment will come to, for payments entered in days or hours. It multiplies the days or hours by the employee's daily pay.</p><p><strong>Example.</strong> 2 days = 96.154</p><p><strong>Why it matters.</strong> An estimate only and not saved; payroll works out the real amount. It shows zero for a fixed-amount wagetype or if the employee has no basic pay.</p>",
       "adminHtml": "",
       "stub": false
     },

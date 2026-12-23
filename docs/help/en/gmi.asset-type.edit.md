@@ -13,7 +13,7 @@ permissions: [Pages.GeneralMasterInfo.AssetTypes.Create]
 
 The kinds of company asset -- vehicles, laptops, phones and so on. Each asset names its type, and the type decides whether employees can ask for assets of that kind in self-service.
 
-Besides the code and English and Arabic names, a type has a wage type and the Include In Workflow switch. The code is assigned automatically when left blank, and codes and names must be unique.
+Besides the code and English and Arabic names, a type has a wagetype and the Include In Workflow switch. The code is assigned automatically when left blank, and codes and names must be unique.
 
 ## IncludeInWorkflow {#AssetType.IncludeInWorkflow}
 <!-- alias: loc:IncludeInWorkflow, dom:AssetType_IncludeInWorkflow -->
@@ -29,7 +29,7 @@ Besides the code and English and Arabic names, a type has a wage type and the In
 ## WageType {#AssetType.WageTypeId}
 <!-- alias: loc:WageType, dom:AssetType_WageTypeId -->
 
-**What it is.** The wage type meant for payments for assets of this type.
+**What it is.** The wagetype meant for payments for assets of this type.
 
 **Example.** Car Allowance
 

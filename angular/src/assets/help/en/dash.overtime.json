@@ -3,7 +3,7 @@
   "lang": "en",
   "title": "Overtime Dashboard",
   "entity": null,
-  "overviewHtml": "<p>How much overtime people worked over a period, what it cost, and where it went: approved hours against what was claimed, the cost payroll paid, and the split by month, overtime type, department and employee. It opens on this year to date.</p><p><strong>Hours</strong> come from the approved overtime entries whose month falls in the period. An entry still waiting for approval is not counted in the hours; it appears only in <strong>Awaiting approval</strong>. <strong>Cost</strong> comes from payroll, not from the hours: it is what each month's payroll paid under the wage type set on each overtime type, so a month payroll has not been run for has hours but no cost yet.</p><p>Click an overtime type to show every tile for that type only, a month to list its entries, a department to see the units inside it, and a name to show only that employee. Each choice appears as a chip in the toolbar; remove the chip to go back. A period longer than five years is shortened to the last five.</p>",
+  "overviewHtml": "<p>How much overtime people worked over a period, what it cost, and where it went: approved hours against what was claimed, the cost payroll paid, and the split by month, overtime type, department and employee. It opens on this year to date.</p><p><strong>Hours</strong> come from the approved overtime entries whose month falls in the period. An entry still waiting for approval is not counted in the hours; it appears only in <strong>Awaiting approval</strong>. <strong>Cost</strong> comes from payroll, not from the hours: it is what each month's payroll paid under the wagetype set on each overtime type, so a month payroll has not been run for has hours but no cost yet.</p><p>Click an overtime type to show every tile for that type only, a month to list its entries, a department to see the units inside it, and a name to show only that employee. Each choice appears as a chip in the toolbar; remove the chip to go back. A period longer than five years is shortened to the last five.</p>",
   "aliasIndex": {
     "loc:Dashboard_Showing": "dash.common.showing",
     "loc:Filter": "dash.common.filter",
@@ -130,7 +130,7 @@
       "rules": null,
       "column": null,
       "when": null,
-      "html": "<p><strong>What it is.</strong> What payroll paid for overtime in the period.</p><p><strong>How it is calculated.</strong> <code>Sum of payroll amounts under each overtime type's wage type, from each month's regular payroll result</code></p><ul><li>Only the result calculated in its own month is used (in-period equals for-period). A retroactive recalculation of an earlier month is not added again, so a month is never counted twice.</li><li>The wage type is the one set on each overtime type; nothing is hard-coded.</li><li>Shown with three decimals.</li></ul><p><strong>Example.</strong> 18,452.750.</p><p><strong>Why it matters.</strong> It is the real money, including rates that differ by employee and by type, which hours alone cannot show.</p>",
+      "html": "<p><strong>What it is.</strong> What payroll paid for overtime in the period.</p><p><strong>How it is calculated.</strong> <code>Sum of payroll amounts under each overtime type's wagetype, from each month's regular payroll result</code></p><ul><li>Only the result calculated in its own month is used (in-period equals for-period). A retroactive recalculation of an earlier month is not added again, so a month is never counted twice.</li><li>The wagetype is the one set on each overtime type; nothing is hard-coded.</li><li>Shown with three decimals.</li></ul><p><strong>Example.</strong> 18,452.750.</p><p><strong>Why it matters.</strong> It is the real money, including rates that differ by employee and by type, which hours alone cannot show.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -172,7 +172,7 @@
       "rules": null,
       "column": null,
       "when": null,
-      "html": "<p><strong>What it is.</strong> How the approved hours split across overtime types. Click a type to show every tile for that type only.</p><p><strong>How it is calculated.</strong> <code>Sum of approved hours per overtime type</code>, largest first; each type's cost comes from its own wage type.</p><p><strong>Example.</strong> Normal day 72%, weekend 21%, public holiday 7%.</p><p><strong>Why it matters.</strong> Types are paid at different rates, so the mix drives the cost as much as the hours.</p>",
+      "html": "<p><strong>What it is.</strong> How the approved hours split across overtime types. Click a type to show every tile for that type only.</p><p><strong>How it is calculated.</strong> <code>Sum of approved hours per overtime type</code>, largest first; each type's cost comes from its own wagetype.</p><p><strong>Example.</strong> Normal day 72%, weekend 21%, public holiday 7%.</p><p><strong>Why it matters.</strong> Types are paid at different rates, so the mix drives the cost as much as the hours.</p>",
       "adminHtml": "",
       "stub": false
     },
