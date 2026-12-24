@@ -4206,6 +4206,8 @@
     <text name="CitizenGovtJobTitleQuotaNotAvailable">حصة المسمى الوظيفي الحكومي للمواطنين غير متاحة. المتاح فقط {0} للكفيل: {1}، المسمى الوظيفي الحكومي: {2}</text>
     <text name="NonCitizenGovtJobTitleQuotaNotAvailable">حصة المسمى الوظيفي الحكومي لغير المواطنين غير متاحة. المتاح فقط {0} للكفيل: {1}، المسمى الوظيفي الحكومي: {2}</text>
     <text name="ProjectCostingSettings">إعدادات تكاليف المشاريع</text>
+    <text name="CalculateNetPayProjectWise">احتساب صافي الراتب حسب المشروع</text>
+    <text name="CalculateNetPayProjectWiseHint">لاحتساب صافي الراتب كمجموع مبالغ كل مشروع في سجل تكاليف المشاريع</text>
     <text name="SecuritySettings">إعدادات الأمان</text>
     <text name="SelfServiceSettings">إعدادات الخدمة الذاتية</text>
     <text name="TimeSettings">إعدادات الوقت</text>

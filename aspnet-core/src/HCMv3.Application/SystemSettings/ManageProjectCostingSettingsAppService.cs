@@ -9,6 +9,7 @@ using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
 using HCMv3.SystemSettings.Dto;
+using HCMv3.SystemSettings.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace HCMv3.SystemSettings;
@@ -17,19 +18,32 @@ namespace HCMv3.SystemSettings;
 /// Application service for <see cref="ManageProjectCostingSettings"/> (ported from legacy XAF
 /// <c>HCM10.Module.BusinessObjects.SysSettings.ManageProjectCostingSettings</c>). Legacy <c>OnDeleting</c>
 /// unconditionally throws -- ported to <see cref="DeleteProjectCostingSettings"/>.
+///
+/// <para>
+/// Legacy keeps ONE record per tenant: <c>SysService.GetProjectCostingSettings</c> creates it on the first read
+/// and <c>CustomizeAllActionController</c> switches New and Delete off for the settings screens. So the list
+/// read creates the record when it is missing, and a second record is refused.
+/// </para>
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_SystemSettings_ProjectCostingSettings)]
 public class ManageProjectCostingSettingsAppService : HCMv3AppServiceBase, IManageProjectCostingSettingsAppService
 {
     private readonly IRepository<ManageProjectCostingSettings> _repository;
+    private readonly ISysSettingsAccessor _sysSettingsAccessor;
 
-    public ManageProjectCostingSettingsAppService(IRepository<ManageProjectCostingSettings> repository)
+    public ManageProjectCostingSettingsAppService(
+        IRepository<ManageProjectCostingSettings> repository,
+        ISysSettingsAccessor sysSettingsAccessor)
     {
         _repository = repository;
+        _sysSettingsAccessor = sysSettingsAccessor;
     }
 
     public async Task<PagedResultDto<ProjectCostingSettingsListDto>> GetProjectCostingSettingsList(PagedAndSortedResultRequestDto input)
     {
+        // Legacy GetProjectCostingSettings: the first read creates the tenant's record.
+        await _sysSettingsAccessor.GetProjectCostingSettingsAsync();
+
         var query = _repository.GetAll();
 
         var totalCount = await query.CountAsync();
@@ -71,6 +85,11 @@ public class ManageProjectCostingSettingsAppService : HCMv3AppServiceBase, IMana
 
     private async Task CreateAsync(ProjectCostingSettingsEditDto input)
     {
+        if (await _repository.GetAll().AnyAsync())
+        {
+            throw new UserFriendlyException(L("SystemSettingsRecordAlreadyExists"));
+        }
+
         var entity = MapToEntity(input, new ManageProjectCostingSettings());
         entity.TenantId = AbpSession.TenantId ?? 0;
 

@@ -4267,6 +4267,8 @@
     <text name="CitizenGovtJobTitleQuotaNotAvailable">Citizen GovtJobtitle quota not available. Only {0} quota available for Sponsor : {1}, GovtJobtitle : {2}</text>
     <text name="NonCitizenGovtJobTitleQuotaNotAvailable">NonCitizen GovtJobtitle quota not available. Only {0} quota available for Sponsor : {1}, GovtJobtitle : {2}</text>
     <text name="ProjectCostingSettings">Project costing settings</text>
+    <text name="CalculateNetPayProjectWise">Calculate Net Pay Project Wise</text>
+    <text name="CalculateNetPayProjectWiseHint">To calculate Net Pay as total of project wise sum in project cost register</text>
     <text name="SecuritySettings">Security settings</text>
     <text name="SelfServiceSettings">Self service settings</text>
     <text name="TimeSettings">Time settings</text>
