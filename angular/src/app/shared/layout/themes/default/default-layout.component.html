@@ -28,7 +28,9 @@
                 class="app-container container-fluid d-flex align-items-stretch justify-content-between"
                 id="kt_app_header_container">
                 <!--begin::sidebar mobile toggle-->
-                <div class="d-flex align-items-center d-lg-none ms-n2 me-2">
+                <!-- With the module menu the burger beside it opens the modules and then this drawer, so one
+                     button is enough; the themes with their own top menu keep this one. -->
+                <div class="align-items-center d-lg-none ms-n2 me-2" [class.d-flex]="appSession.theme.isTopMenuUsed" [class.d-none]="!appSession.theme.isTopMenuUsed">
                     <!--
                       A real button, and Angular owns what it does. It used to be a div that Metronic's drawer
                       script found through a listener delegated on document.body -- on iPhone Safari that chain
@@ -63,8 +65,12 @@
                     </button>
                 </div>
                 <!--end::sidebar mobile toggle-->
-                @if (!appSession.theme.isTopMenuUsed && moduleMenuStyle === 'burger') {
-                    <module-menu-burger class="d-none d-lg-flex align-items-center" />
+                @if (!appSession.theme.isTopMenuUsed) {
+                    <!-- Below lg the tabs of the top menu do not fit, so both styles use the burger there. -->
+                    <module-menu-burger
+                        class="d-flex align-items-center"
+                        [class.d-lg-none]="moduleMenuStyle !== 'burger'"
+                        (chosen)="onModuleChosen()" />
                 }
                 <!--begin::Logo-->
                 <div class="d-flex align-items-center flex-grow-1 flex-lg-grow-0">

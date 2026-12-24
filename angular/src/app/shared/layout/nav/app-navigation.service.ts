@@ -114,8 +114,8 @@ export class AppNavigationService {
                     // Directly under Workflow, not inside a group -- as legacy has Skip Punch Request.
                     new AppMenuItem('EssMyAppraisals', 'Ess.MyAppraisals', 'flaticon-medal', '/app/main/ess/appraisal'),
                     new AppMenuItem('EssMyPunches', 'Ess.MyPunches', 'flaticon-alarm', '/app/main/ess/punch').governedBy('TimeEvent'),
-                    new AppMenuItem('Travel', '', 'flaticon-airplane', '', [], [
-                        new AppMenuItem('EssMyTravel', 'Ess.MyTravel', 'flaticon-airplane', '/app/main/ess/travel').governedBy('Travel'),
+                    new AppMenuItem('Travel', '', 'flaticon-earth-globe', '', [], [
+                        new AppMenuItem('EssMyTravel', 'Ess.MyTravel', 'flaticon-earth-globe', '/app/main/ess/travel').governedBy('Travel'),
                         new AppMenuItem('EssMyTravelClaims', 'Ess.MyTravelClaims', 'flaticon-map', '/app/main/ess/travel-claim').governedBy('TravelFeedback'),
                     ]),
                     new AppMenuItem('Payroll', '', 'flaticon-coins', '', [], [
@@ -2835,7 +2835,7 @@ export class AppNavigationService {
             new AppMenuItem(
                 'TravelManagement',
                 '',
-                'flaticon-airplane',
+                'flaticon-earth-globe',
                 '',
                 [],
                 [

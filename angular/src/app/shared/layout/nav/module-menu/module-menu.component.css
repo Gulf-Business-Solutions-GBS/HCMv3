@@ -62,8 +62,13 @@
 }
 
 .module-list__item--active,
+.module-list__item--active:hover {
+    background: var(--bs-primary);
+}
+
+.module-list__item--active,
 .module-list__item--active i {
-    color: var(--bs-primary);
+    color: var(--bs-primary-inverse, #ffffff);
     font-weight: 600;
 }
 

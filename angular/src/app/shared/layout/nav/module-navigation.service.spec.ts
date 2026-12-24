@@ -148,6 +148,16 @@ describe('ModuleNavigationService', () => {
         expect(navigate.calls.mostRecent().args[0]).toEqual(['/app/main/home']);
     });
 
+    it('shows a module in the left menu without leaving the page', () => {
+        const service = build('/app/admin/time-events');
+        navigate.calls.reset();
+
+        service.show(named(service, 'Recruitment'));
+
+        expect(service.activeModule().name).toBe('Recruitment');
+        expect(navigate).not.toHaveBeenCalled();
+    });
+
     it('tells an overview from a screen', () => {
         const service = build();
 

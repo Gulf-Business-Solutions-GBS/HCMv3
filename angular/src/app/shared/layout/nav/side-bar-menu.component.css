@@ -137,8 +137,7 @@
     color: var(--bs-gray-900);
 }
 
-[data-kt-app-layout='dark-sidebar'] .menu-module-name,
-[data-kt-app-layout='dark-sidebar'] .menu-module-option {
+[data-kt-app-layout='dark-sidebar'] .menu-module-name {
     color: #ffffff;
 }
 
@@ -146,28 +145,6 @@
 [data-kt-app-sidebar-minimize='on'] .app-sidebar:not(:hover) .menu-module-name {
     visibility: hidden;
     white-space: nowrap;
-}
-
-.menu-module-picker,
-.menu-module-option {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    border: 0;
-    background: transparent;
-    text-align: start;
-}
-
-.menu-module-picker {
-    justify-content: space-between;
-}
-
-.menu-module-option {
-    min-height: 40px;
-    padding: 6px 16px;
-    font-size: 13px;
-    color: var(--bs-gray-800);
 }
 
 /* ---------- one module's menu: plain rows and an arrow ---------- */
@@ -209,4 +186,43 @@ body:not([data-kt-app-sidebar-minimize='on']) .menu-by-module .menu-icon,
 
 [data-kt-app-sidebar-minimize='on'] .app-sidebar:not(:hover) .menu-by-module .menu-chevron {
     display: none;
+}
+
+/*
+ * The left pane in the colour of the header above it, with light text. Every mode: the header is this blue
+ * in light and dark alike, and the navy skin sets --hcm-header-bg to its own navy.
+ * !important because Metronic colours the sidebar and its links through longer selectors per layout.
+ */
+.hcm-module-shell #kt_app_sidebar {
+    background-color: var(--hcm-header-bg) !important;
+    border: 0 !important;
+}
+
+.hcm-module-shell .menu-by-module .menu-module-name,
+.hcm-module-shell .menu-by-module .menu-link .menu-title,
+.hcm-module-shell .menu-by-module .menu-link .menu-chevron,
+.hcm-module-shell .menu-by-module .menu-link .menu-icon i {
+    color: #ffffff !important;
+}
+
+.hcm-module-shell .menu-by-module .menu-link:hover,
+.hcm-module-shell .menu-by-module .menu-item.show > .menu-link {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* The page you are on. */
+.hcm-module-shell .menu-by-module .menu-link.active {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* The drawer's own logo row on a phone: the logo is drawn for a light page, so it keeps a white plate. */
+.hcm-module-shell #kt_app_sidebar_logo img {
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: #ffffff;
+    box-sizing: content-box;
+}
+
+.hcm-module-shell #kt_app_sidebar_logo button:not(#kt_app_sidebar_toggle) {
+    color: #ffffff;
 }

@@ -1,9 +1,9 @@
 import { PermissionCheckerService } from 'abp-ng2-module';
-import { Component, OnInit, ViewEncapsulation, AfterViewInit, effect, inject, input, computed, signal } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation, AfterViewInit, effect, inject, input, computed } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { AppMenu } from './app-menu';
 import { AppNavigationService } from './app-navigation.service';
-import { AppModule, ModuleNavigationService } from './module-navigation.service';
+import { ModuleNavigationService } from './module-navigation.service';
 import { ScreenNavigationService } from './screen-navigation.service';
 import { ScreenDto } from '@shared/service-proxies/service-proxies';
 import { NavigationEnd, NavigationCancel, Router, RouterLinkActive, RouterLink } from '@angular/router';
@@ -40,8 +40,6 @@ export class SideBarMenuComponent extends AppComponentBase implements OnInit, Af
      */
     readonly byModule = input(false);
 
-    /** On a phone the drawer is the only menu there is, so the module is picked inside it. */
-    readonly isPickingModule = signal(false);
     readonly menuClass = input('menu menu-column menu-rounded menu-sub-indention px-3');
 
     menu: AppMenu = null;
@@ -111,15 +109,10 @@ export class SideBarMenuComponent extends AppComponentBase implements OnInit, Af
         // Metronic wires up expanding groups by scanning the page, so a module's groups do nothing until it
         // has scanned them.
         effect(() => {
-            if (this.byModule() && this.moduleNavigation.activeModule() && !this.isPickingModule()) {
+            if (this.byModule() && this.moduleNavigation.activeModule()) {
                 setTimeout(() => MenuComponent.reinitialization(), 50);
             }
         });
-    }
-
-    pickModule(module: AppModule): void {
-        this.isPickingModule.set(false);
-        this.moduleNavigation.select(module);
     }
 
     ngOnInit() {

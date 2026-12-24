@@ -916,7 +916,7 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
     },
     {
         name: 'TravelManagement',
-        icon: 'flaticon-airplane',
+        icon: 'flaticon-earth-globe',
         groups: [
             {
                 name: '',
