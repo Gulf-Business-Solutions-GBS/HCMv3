@@ -92,6 +92,11 @@ export class ModuleNavigationService {
         return url.startsWith(ModuleNavigationService.OverviewPath);
     }
 
+    /** Fills the left menu with a module and leaves the page alone: on a phone the menu covers the page anyway. */
+    show(module: AppModule): void {
+        this._activeName.set(module.name);
+    }
+
     /** Opens a module: its left menu, and its overview beside it. */
     select(module: AppModule): void {
         this._activeName.set(module.name);

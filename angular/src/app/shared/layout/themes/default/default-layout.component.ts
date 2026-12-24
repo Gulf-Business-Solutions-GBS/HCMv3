@@ -250,6 +250,13 @@ export class DefaultLayoutComponent extends ThemesLayoutBaseComponent implements
      * The menu is closed by the X, the backdrop, Escape, or tapping a page in it -- never by this button.
      */
 
+    /** A module was chosen in the burger menu: on a phone its sub-menus are in the drawer, so open it. */
+    onModuleChosen(): void {
+        if (this.mobileQuery.matches) {
+            this.openMobileSidebar();
+        }
+    }
+
     /**
      * Tapping a page in the open menu closes it, whether or not the page changes.
      *

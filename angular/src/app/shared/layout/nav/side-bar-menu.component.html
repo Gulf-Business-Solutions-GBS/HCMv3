@@ -5,41 +5,18 @@
          happens in the menu, the pinned list is read on the dashboard. -->
 
     @if (byModule() && moduleNavigation.activeModule(); as module) {
-        <div class="menu-module-name d-none d-lg-block"><span class="menu-title">{{ module.name | localize }}</span></div>
+        <div class="menu-module-name"><span class="menu-title">{{ module.name | localize }}</span></div>
 
-        <!-- Below lg there is no burger menu or top menu: the module is changed here, in the drawer. -->
-        <button
-            type="button"
-            class="menu-module-name menu-module-picker d-lg-none"
-            [attr.aria-expanded]="isPickingModule()"
-            (click)="isPickingModule.set(!isPickingModule())">
-            <span class="menu-title">{{ module.name | localize }}</span>
-            <i class="fa" [class.fa-chevron-down]="!isPickingModule()" [class.fa-chevron-up]="isPickingModule()" aria-hidden="true"></i>
-        </button>
-    }
-
-    @if (isPickingModule()) {
-        <div class="d-lg-none">
-            @for (module of moduleNavigation.modules(); track module.name) {
-                <button type="button" class="menu-module-option" (click)="pickModule(module)">
-                    <i [ngClass]="module.icon" aria-hidden="true"></i>
-                    <span class="menu-title">{{ module.name | localize }}</span>
-                </button>
-            }
-        </div>
-    } @else {
-        @if (byModule() && moduleNavigation.activeModule(); as module) {
-            @if (moduleNavigation.overviewRoute(module); as overview) {
-                <div class="menu-item">
-                    <a [routerLink]="overview" routerLinkActive="active" class="menu-link without-sub">
-                        <span class="menu-icon m-auto"><i class="flaticon-squares" aria-hidden="true"></i></span>
-                        <span class="menu-title">{{ 'Overview' | localize }}</span>
-                    </a>
-                </div>
-            }
+        @if (moduleNavigation.overviewRoute(module); as overview) {
+            <div class="menu-item">
+                <a [routerLink]="overview" routerLinkActive="active" class="menu-link without-sub">
+                    <span class="menu-icon m-auto"><i class="flaticon-squares" aria-hidden="true"></i></span>
+                    <span class="menu-title">{{ 'Overview' | localize }}</span>
+                </a>
+            </div>
         }
-        <ng-container [ngTemplateOutlet]="menuListTemplate" />
     }
+    <ng-container [ngTemplateOutlet]="menuListTemplate" />
 </div>
 
 <!-- </div> -->
