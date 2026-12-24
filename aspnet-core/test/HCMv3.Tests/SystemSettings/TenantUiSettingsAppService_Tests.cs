@@ -72,4 +72,24 @@ public class TenantUiSettingsAppService_Tests : AppTestBase
 
         (await _appService.GetTenantUiSettings()).DecimalInReports.ShouldBe(3);
     }
+
+    /// <summary>Legacy hid the To Month / To Year pickers of each report unless its switch was on.</summary>
+    [Fact]
+    public async Task Should_Return_The_Report_Period_Switches()
+    {
+        UsingDbContext(context =>
+        {
+            var report = context.Set<ManageReportSettings>().FirstOrDefault(s => s.TenantId == TenantId)
+                         ?? context.Set<ManageReportSettings>().Add(new ManageReportSettings { TenantId = TenantId }).Entity;
+            report.ShowPeriodInPayrollSheet = true;
+            report.ShowPeriodInLeaveProvision = false;
+            report.ShowPeriodInIndemnityProvision = true;
+        });
+
+        var settings = await _appService.GetTenantUiSettings();
+
+        settings.ShowPeriodInPayrollSheet.ShouldBeTrue();
+        settings.ShowPeriodInLeaveProvision.ShouldBeFalse();
+        settings.ShowPeriodInIndemnityProvision.ShouldBeTrue();
+    }
 }

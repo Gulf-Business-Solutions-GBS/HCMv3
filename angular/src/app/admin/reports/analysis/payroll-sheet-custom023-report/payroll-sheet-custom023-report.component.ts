@@ -17,6 +17,7 @@ import {
     PayrollRunType,
     PayrollSheetCustom023ReportRowDto,
     PayrollSheetCustom023ReportServiceProxy,
+    TenantUiSettingsServiceProxy,
 } from '@shared/service-proxies/service-proxies';
 import { GridReportFilterComponent } from '../shared/grid-report-filter.component';
 import { injectOrgLevelCaptions } from '../shared/org-level-captions';
@@ -74,6 +75,10 @@ interface PayrollSheetCustom023Column {
 export class PayrollSheetCustom023ReportComponent extends AppComponentBase {
     private readonly _reportService = inject(PayrollSheetCustom023ReportServiceProxy);
     private readonly _fileDownloadService = inject(FileDownloadService);
+    private readonly _tenantUiSettingsService = inject(TenantUiSettingsServiceProxy);
+
+    /** Legacy ManageReportSettings.ShowPeriodInPayrollSheet: only then does the panel offer a To period. */
+    readonly showPeriod = signal<boolean>(false);
 
     readonly dataTable = viewChild<Table>('dataTable');
     readonly paginator = viewChild<Paginator>('paginator');
@@ -132,7 +137,12 @@ export class PayrollSheetCustom023ReportComponent extends AppComponentBase {
     readonly orgLevels = injectOrgLevelCaptions((key, ...args) => this.l(key, ...args));
     readonly displayColumns = this.orgLevels.columns(() => this.columns());
 
-    // No ngOnInit fetch on purpose: the table's (onLazyLoad) fires the first getRecords().
+    // No table fetch here on purpose: the table's (onLazyLoad) fires the first getRecords().
+    ngOnInit(): void {
+        this._tenantUiSettingsService
+            .getTenantUiSettings()
+            .subscribe((settings) => this.showPeriod.set(!!settings?.showPeriodInPayrollSheet));
+    }
 
     getRecords(event?: LazyLoadEvent): void {
         if (this.primengTableHelper.shouldResetPaging(event)) {

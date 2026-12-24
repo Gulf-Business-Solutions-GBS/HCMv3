@@ -371972,6 +371972,9 @@ export class TenantUiSettingsDto implements ITenantUiSettingsDto {
     editableAutoFillFnFCompensation!: boolean;
     allowSimulationRun!: boolean;
     decimalInReports!: number;
+    showPeriodInPayrollSheet!: boolean;
+    showPeriodInLeaveProvision!: boolean;
+    showPeriodInIndemnityProvision!: boolean;
     disableAutoEmpcode!: boolean;
     enableIsTravelling!: boolean;
     enableAutoHalfDayLeave!: boolean;
@@ -371997,6 +372000,9 @@ export class TenantUiSettingsDto implements ITenantUiSettingsDto {
             this.editableAutoFillFnFCompensation = _data["editableAutoFillFnFCompensation"];
             this.allowSimulationRun = _data["allowSimulationRun"];
             this.decimalInReports = _data["decimalInReports"];
+            this.showPeriodInPayrollSheet = _data["showPeriodInPayrollSheet"];
+            this.showPeriodInLeaveProvision = _data["showPeriodInLeaveProvision"];
+            this.showPeriodInIndemnityProvision = _data["showPeriodInIndemnityProvision"];
             this.disableAutoEmpcode = _data["disableAutoEmpcode"];
             this.enableIsTravelling = _data["enableIsTravelling"];
             this.enableAutoHalfDayLeave = _data["enableAutoHalfDayLeave"];
@@ -372022,6 +372028,9 @@ export class TenantUiSettingsDto implements ITenantUiSettingsDto {
         data["editableAutoFillFnFCompensation"] = this.editableAutoFillFnFCompensation;
         data["allowSimulationRun"] = this.allowSimulationRun;
         data["decimalInReports"] = this.decimalInReports;
+        data["showPeriodInPayrollSheet"] = this.showPeriodInPayrollSheet;
+        data["showPeriodInLeaveProvision"] = this.showPeriodInLeaveProvision;
+        data["showPeriodInIndemnityProvision"] = this.showPeriodInIndemnityProvision;
         data["disableAutoEmpcode"] = this.disableAutoEmpcode;
         data["enableIsTravelling"] = this.enableIsTravelling;
         data["enableAutoHalfDayLeave"] = this.enableAutoHalfDayLeave;
@@ -372040,6 +372049,9 @@ export interface ITenantUiSettingsDto {
     editableAutoFillFnFCompensation: boolean;
     allowSimulationRun: boolean;
     decimalInReports: number;
+    showPeriodInPayrollSheet: boolean;
+    showPeriodInLeaveProvision: boolean;
+    showPeriodInIndemnityProvision: boolean;
     disableAutoEmpcode: boolean;
     enableIsTravelling: boolean;
     enableAutoHalfDayLeave: boolean;

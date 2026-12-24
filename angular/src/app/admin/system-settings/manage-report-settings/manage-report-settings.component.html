@@ -1,16 +1,5 @@
 <div [@routerTransition]>
-    <sub-header [title]="'ReportSettings' | localize" [description]="'SystemSettings' | localize">
-        <div role="actions">
-            @if ('Pages.SystemSettings.ReportSettings.Create' | permission) {
-                <button (click)="createRecord()" class="btn btn-primary float-end">
-                    <i class="fa fa-plus btn-md-icon"></i>
-                    <span class="d-none d-md-inline-block">
-                        {{ 'CreateNew' | localize }}
-                    </span>
-                </button>
-            }
-        </div>
-    </sub-header>
+    <sub-header [title]="'ReportSettings' | localize" [description]="'SystemSettings' | localize" />
 
     <div [class]="containerClass">
         <div class="card card-custom">
@@ -35,7 +24,7 @@
                                 <tr>
                                     <th
                                         style="width: 130px"
-                                        [hidden]="!(['Pages.SystemSettings.ReportSettings.Edit', 'Pages.SystemSettings.ReportSettings.Delete'] | permissionAny)">
+                                        [hidden]="!('Pages.SystemSettings.ReportSettings.Edit' | permission)">
                                         {{ 'Actions' | localize }}
                                     </th>
                                     <th style="min-width: 170px">{{ 'ShowSubordinatesPayslip' | localize }}</th>
@@ -56,7 +45,7 @@
                                 <tr>
                                     <td
                                         style="width: 130px"
-                                        [hidden]="!(['Pages.SystemSettings.ReportSettings.Edit', 'Pages.SystemSettings.ReportSettings.Delete'] | permissionAny)">
+                                        [hidden]="!('Pages.SystemSettings.ReportSettings.Edit' | permission)">
                                         <button
                                             type="button"
                                             class="btn btn-primary btn-sm dropdown-toggle"
@@ -69,7 +58,7 @@
                                     <td style="min-width: 170px"><i class="fa" [ngClass]="record.exportGridReportWithHeader ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
                                     <td style="min-width: 170px"><i class="fa" [ngClass]="record.exportGridReportWithFooter ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
                                     <td style="min-width: 150px">{{ record.showPayslipOnDay }}</td>
-                                    <td style="min-width: 150px">{{ record.showPayslipFromDate | luxonFormat:'yyyy-MM-dd' }}</td>
+                                    <td style="min-width: 150px">{{ record.showPayslipFromDate?.year > 1 ? (record.showPayslipFromDate | luxonFormat:'yyyy-MM-dd') : '' }}</td>
                                     <td style="min-width: 140px">{{ record.decimalInReports }}</td>
                                     <td style="min-width: 170px"><i class="fa" [ngClass]="record.showPeriodInPayrollSheet ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
                                     <td style="min-width: 180px"><i class="fa" [ngClass]="record.showPeriodInLeaveProvision ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>

@@ -22,22 +22,25 @@
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body" style="max-height: 75vh; overflow-y: auto">
-                        <fieldset>
-                            <legend>{{ 'Payslip' | localize }}</legend>
-                            <div class="row">
-                                <div class="col-md-4 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="ReportSettings_ShowSubordinatesPayslip"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="ShowSubordinatesPayslip"
-                                            [ngModel]="record().showSubordinatesPayslip"
-                                            (ngModelChange)="updateField('showSubordinatesPayslip', $event)" />
-                                        <label class="form-check-label" for="ReportSettings_ShowSubordinatesPayslip">{{ 'ShowSubordinatesPayslip' | localize }}</label>
-                                    </div>
+                        <!--
+                            Legacy ManageReportSettings_DetailView: two columns, no group captions. The narrow
+                            left column holds the six number/date fields, the right column the six tick boxes,
+                            each in the legacy order. The legacy tooltips are the hints under each field.
+                        -->
+                        <div class="row">
+                            <div class="col-md-5">
+                                <div class="mb-5">
+                                    <label class="form-label" for="ReportSettings_DecimalInReports">{{ 'DecimalInReports' | localize }}</label>
+                                    <input
+                                        id="ReportSettings_DecimalInReports"
+                                        type="number"
+                                        class="form-control"
+                                        name="DecimalInReports"
+                                        [ngModel]="record().decimalInReports"
+                                        (ngModelChange)="updateNumberField('decimalInReports', $event)" />
+                                    <div class="form-text">{{ 'DecimalInReportsHint' | localize }}</div>
                                 </div>
-                                <div class="col-md-4 mb-5">
+                                <div class="mb-5">
                                     <label class="form-label" for="ReportSettings_ShowPayslipOnDay">{{ 'ShowPayslipOnDay' | localize }}</label>
                                     <input
                                         id="ReportSettings_ShowPayslipOnDay"
@@ -46,23 +49,55 @@
                                         name="ShowPayslipOnDay"
                                         [ngModel]="record().showPayslipOnDay"
                                         (ngModelChange)="updateNumberField('showPayslipOnDay', $event)" />
+                                    <div class="form-text">{{ 'ShowPayslipOnDayHint' | localize }}</div>
                                 </div>
-                                <div class="col-md-4 mb-5">
+                                <div class="mb-5">
                                     <label class="form-label" for="ReportSettings_ShowPayslipFromDate">{{ 'ShowPayslipFromDate' | localize }}</label>
                                     <input
                                         id="ReportSettings_ShowPayslipFromDate"
                                         type="date"
                                         class="form-control"
                                         name="ShowPayslipFromDate"
-                                        [ngModel]="record().showPayslipFromDate?.toISODate()"
+                                        [ngModel]="payslipFromDateIso()"
                                         (ngModelChange)="updateDateField('showPayslipFromDate', $event)" />
+                                    <div class="form-text">{{ 'ShowPayslipFromDateHint' | localize }}</div>
+                                </div>
+                                <div class="mb-5">
+                                    <label class="form-label" for="ReportSettings_PeriodMonthLimitInPayrollSheet">{{ 'PeriodMonthLimitInPayrollSheet' | localize }}</label>
+                                    <input
+                                        id="ReportSettings_PeriodMonthLimitInPayrollSheet"
+                                        type="number"
+                                        class="form-control"
+                                        name="PeriodMonthLimitInPayrollSheet"
+                                        [ngModel]="record().periodMonthLimitInPayrollSheet"
+                                        (ngModelChange)="updateNumberField('periodMonthLimitInPayrollSheet', $event)" />
+                                    <div class="form-text">{{ 'PeriodMonthLimitInPayrollSheetHint' | localize }}</div>
+                                </div>
+                                <div class="mb-5">
+                                    <label class="form-label" for="ReportSettings_PeriodMonthLimitInLeaveProvision">{{ 'PeriodMonthLimitInLeaveProvision' | localize }}</label>
+                                    <input
+                                        id="ReportSettings_PeriodMonthLimitInLeaveProvision"
+                                        type="number"
+                                        class="form-control"
+                                        name="PeriodMonthLimitInLeaveProvision"
+                                        [ngModel]="record().periodMonthLimitInLeaveProvision"
+                                        (ngModelChange)="updateNumberField('periodMonthLimitInLeaveProvision', $event)" />
+                                    <div class="form-text">{{ 'PeriodMonthLimitInLeaveProvisionHint' | localize }}</div>
+                                </div>
+                                <div class="mb-5">
+                                    <label class="form-label" for="ReportSettings_PeriodMonthLimitInIndemnityProvision">{{ 'PeriodMonthLimitInIndemnityProvision' | localize }}</label>
+                                    <input
+                                        id="ReportSettings_PeriodMonthLimitInIndemnityProvision"
+                                        type="number"
+                                        class="form-control"
+                                        name="PeriodMonthLimitInIndemnityProvision"
+                                        [ngModel]="record().periodMonthLimitInIndemnityProvision"
+                                        (ngModelChange)="updateNumberField('periodMonthLimitInIndemnityProvision', $event)" />
+                                    <div class="form-text">{{ 'PeriodMonthLimitInIndemnityProvisionHint' | localize }}</div>
                                 </div>
                             </div>
-                        </fieldset>
-                        <fieldset>
-                            <legend>{{ 'GridReportExport' | localize }}</legend>
-                            <div class="row">
-                                <div class="col-md-4 mb-5 d-flex align-items-end">
+                            <div class="col-md-7">
+                                <div class="mb-5">
                                     <div class="form-check form-switch">
                                         <input
                                             id="ReportSettings_ExportGridReportWithHeader"
@@ -73,8 +108,9 @@
                                             (ngModelChange)="updateField('exportGridReportWithHeader', $event)" />
                                         <label class="form-check-label" for="ReportSettings_ExportGridReportWithHeader">{{ 'ExportGridReportWithHeader' | localize }}</label>
                                     </div>
+                                    <div class="form-text">{{ 'ExportGridReportWithHeaderHint' | localize }}</div>
                                 </div>
-                                <div class="col-md-4 mb-5 d-flex align-items-end">
+                                <div class="mb-5">
                                     <div class="form-check form-switch">
                                         <input
                                             id="ReportSettings_ExportGridReportWithFooter"
@@ -85,23 +121,9 @@
                                             (ngModelChange)="updateField('exportGridReportWithFooter', $event)" />
                                         <label class="form-check-label" for="ReportSettings_ExportGridReportWithFooter">{{ 'ExportGridReportWithFooter' | localize }}</label>
                                     </div>
+                                    <div class="form-text">{{ 'ExportGridReportWithFooterHint' | localize }}</div>
                                 </div>
-                                <div class="col-md-4 mb-5">
-                                    <label class="form-label" for="ReportSettings_DecimalInReports">{{ 'DecimalInReports' | localize }}</label>
-                                    <input
-                                        id="ReportSettings_DecimalInReports"
-                                        type="number"
-                                        class="form-control"
-                                        name="DecimalInReports"
-                                        [ngModel]="record().decimalInReports"
-                                        (ngModelChange)="updateNumberField('decimalInReports', $event)" />
-                                </div>
-                            </div>
-                        </fieldset>
-                        <fieldset>
-                            <legend>{{ 'PeriodDisplay' | localize }}</legend>
-                            <div class="row">
-                                <div class="col-md-4 mb-5 d-flex align-items-end">
+                                <div class="mb-5">
                                     <div class="form-check form-switch">
                                         <input
                                             id="ReportSettings_ShowPeriodInPayrollSheet"
@@ -112,8 +134,9 @@
                                             (ngModelChange)="updateField('showPeriodInPayrollSheet', $event)" />
                                         <label class="form-check-label" for="ReportSettings_ShowPeriodInPayrollSheet">{{ 'ShowPeriodInPayrollSheet' | localize }}</label>
                                     </div>
+                                    <div class="form-text">{{ 'ShowPeriodInPayrollSheetHint' | localize }}</div>
                                 </div>
-                                <div class="col-md-4 mb-5 d-flex align-items-end">
+                                <div class="mb-5">
                                     <div class="form-check form-switch">
                                         <input
                                             id="ReportSettings_ShowPeriodInLeaveProvision"
@@ -124,8 +147,9 @@
                                             (ngModelChange)="updateField('showPeriodInLeaveProvision', $event)" />
                                         <label class="form-check-label" for="ReportSettings_ShowPeriodInLeaveProvision">{{ 'ShowPeriodInLeaveProvision' | localize }}</label>
                                     </div>
+                                    <div class="form-text">{{ 'ShowPeriodInLeaveProvisionHint' | localize }}</div>
                                 </div>
-                                <div class="col-md-4 mb-5 d-flex align-items-end">
+                                <div class="mb-5">
                                     <div class="form-check form-switch">
                                         <input
                                             id="ReportSettings_ShowPeriodInIndemnityProvision"
@@ -136,41 +160,23 @@
                                             (ngModelChange)="updateField('showPeriodInIndemnityProvision', $event)" />
                                         <label class="form-check-label" for="ReportSettings_ShowPeriodInIndemnityProvision">{{ 'ShowPeriodInIndemnityProvision' | localize }}</label>
                                     </div>
+                                    <div class="form-text">{{ 'ShowPeriodInIndemnityProvisionHint' | localize }}</div>
+                                </div>
+                                <div class="mb-5">
+                                    <div class="form-check form-switch">
+                                        <input
+                                            id="ReportSettings_ShowSubordinatesPayslip"
+                                            type="checkbox"
+                                            class="form-check-input"
+                                            name="ShowSubordinatesPayslip"
+                                            [ngModel]="record().showSubordinatesPayslip"
+                                            (ngModelChange)="updateField('showSubordinatesPayslip', $event)" />
+                                        <label class="form-check-label" for="ReportSettings_ShowSubordinatesPayslip">{{ 'ShowSubordinatesPayslip' | localize }}</label>
+                                    </div>
+                                    <div class="form-text">{{ 'ShowSubordinatesPayslipHint' | localize }}</div>
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-md-4 mb-5">
-                                    <label class="form-label" for="ReportSettings_PeriodMonthLimitInPayrollSheet">{{ 'PeriodMonthLimitInPayrollSheet' | localize }}</label>
-                                    <input
-                                        id="ReportSettings_PeriodMonthLimitInPayrollSheet"
-                                        type="number"
-                                        class="form-control"
-                                        name="PeriodMonthLimitInPayrollSheet"
-                                        [ngModel]="record().periodMonthLimitInPayrollSheet"
-                                        (ngModelChange)="updateNumberField('periodMonthLimitInPayrollSheet', $event)" />
-                                </div>
-                                <div class="col-md-4 mb-5">
-                                    <label class="form-label" for="ReportSettings_PeriodMonthLimitInLeaveProvision">{{ 'PeriodMonthLimitInLeaveProvision' | localize }}</label>
-                                    <input
-                                        id="ReportSettings_PeriodMonthLimitInLeaveProvision"
-                                        type="number"
-                                        class="form-control"
-                                        name="PeriodMonthLimitInLeaveProvision"
-                                        [ngModel]="record().periodMonthLimitInLeaveProvision"
-                                        (ngModelChange)="updateNumberField('periodMonthLimitInLeaveProvision', $event)" />
-                                </div>
-                                <div class="col-md-4 mb-5">
-                                    <label class="form-label" for="ReportSettings_PeriodMonthLimitInIndemnityProvision">{{ 'PeriodMonthLimitInIndemnityProvision' | localize }}</label>
-                                    <input
-                                        id="ReportSettings_PeriodMonthLimitInIndemnityProvision"
-                                        type="number"
-                                        class="form-control"
-                                        name="PeriodMonthLimitInIndemnityProvision"
-                                        [ngModel]="record().periodMonthLimitInIndemnityProvision"
-                                        (ngModelChange)="updateNumberField('periodMonthLimitInIndemnityProvision', $event)" />
-                                </div>
-                            </div>
-                        </fieldset>
+                        </div>
                     </div>
                     <div class="modal-footer">
                         <button [disabled]="saving()" type="button" class="btn btn-light-primary fw-bold" (click)="close()">

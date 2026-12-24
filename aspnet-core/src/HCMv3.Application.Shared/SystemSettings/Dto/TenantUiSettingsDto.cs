@@ -35,6 +35,15 @@ public class TenantUiSettingsDto
     /// <summary>Legacy <c>ManageReportSettings.DecimalInReports</c>: decimals shown in grid reports (3 when unset).</summary>
     public int DecimalInReports { get; set; }
 
+    /// <summary>Legacy <c>ManageReportSettings.ShowPeriodInPayrollSheet</c>: the payroll sheet reports offer To Month / To Year.</summary>
+    public bool ShowPeriodInPayrollSheet { get; set; }
+
+    /// <summary>Legacy <c>ManageReportSettings.ShowPeriodInLeaveProvision</c>: the leave provision report offers a To period.</summary>
+    public bool ShowPeriodInLeaveProvision { get; set; }
+
+    /// <summary>Legacy <c>ManageReportSettings.ShowPeriodInIndemnityProvision</c>: the indemnity provision report offers a To period.</summary>
+    public bool ShowPeriodInIndemnityProvision { get; set; }
+
     /// <summary>Legacy <c>ManageGeneralSettings.DisableAutoEmpcode</c>: the employee code is entered by hand.</summary>
     public bool DisableAutoEmpcode { get; set; }
 

@@ -54,6 +54,9 @@ export class GridReportFilterComponent extends AppComponentBase {
     readonly employeeStatus = model<EmployeeStatus | undefined>(undefined);
 
     readonly showDateRange = input<boolean>(true);
+
+    /** Off when the report covers the From month alone (legacy hid its To Month / To Year pickers). */
+    readonly showToDate = input<boolean>(true);
     readonly showEmployeeCode = input<boolean>(true);
     readonly showEmployeeStatus = input<boolean>(true);
     readonly showExport = input<boolean>(true);

@@ -12,16 +12,18 @@
                     styleClass="w-100" />
             </div>
 
-            <div class="col-md-2">
-                <label class="form-label">{{ 'ToDate' | localize }}</label>
-                <p-datepicker
-                    [ngModel]="toDate()"
-                    (ngModelChange)="toDate.set($event)"
-                    name="gridReportToDate"
-                    dateFormat="dd/mm/yy"
-                    [showIcon]="true"
-                    styleClass="w-100" />
-            </div>
+            @if (showToDate()) {
+                <div class="col-md-2">
+                    <label class="form-label">{{ 'ToDate' | localize }}</label>
+                    <p-datepicker
+                        [ngModel]="toDate()"
+                        (ngModelChange)="toDate.set($event)"
+                        name="gridReportToDate"
+                        dateFormat="dd/mm/yy"
+                        [showIcon]="true"
+                        styleClass="w-100" />
+                </div>
+            }
         }
 
         @if (showEmployeeStatus()) {

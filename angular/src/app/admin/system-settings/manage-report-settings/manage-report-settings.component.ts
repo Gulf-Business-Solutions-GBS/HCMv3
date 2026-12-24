@@ -15,7 +15,6 @@ import { SubHeaderComponent } from '@app/shared/common/sub-header/sub-header.com
 import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
-import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 
 @Component({
@@ -33,7 +32,6 @@ import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
         CreateOrEditManageReportSettingsModalComponent,
         LocalizePipe,
         PermissionPipe,
-        PermissionAnyPipe,
         LuxonFormatPipe,
     ],
 })
@@ -77,15 +75,12 @@ export class ManageReportSettingsComponent extends AppComponentBase implements O
         this.getRecords({ first: this.paginator().getPage() * rows, rows } as LazyLoadEvent);
     }
 
-    createRecord(): void {
-        this.createOrEditModal().show();
-    }
-
     showMenu(event: Event, record: ReportSettingsListDto, menu: any): void {
         this.activeMenuItems.set(this.getMenuItems(record));
         menu.toggle(event);
     }
 
+    /** Edit only: legacy keeps one settings record per tenant, with New and Delete switched off. */
     getMenuItems(record: ReportSettingsListDto): MenuItem[] {
         const items: MenuItem[] = [];
 
@@ -97,25 +92,6 @@ export class ManageReportSettingsComponent extends AppComponentBase implements O
             });
         }
 
-        if (this.permission.isGranted('Pages.SystemSettings.ReportSettings.Delete')) {
-            items.push({
-                label: this.l('Delete'),
-                icon: 'pi pi-trash',
-                command: () => this.deleteRecord(record),
-            });
-        }
-
         return items;
-    }
-
-    deleteRecord(record: ReportSettingsListDto): void {
-        this.message.confirm(this.l('AreYouSure'), this.l('AreYouSure'), (isConfirmed) => {
-            if (isConfirmed) {
-                this._service.deleteReportSettings(record.id).subscribe(() => {
-                    this.reloadPage();
-                    this.notify.success(this.l('SuccessfullyDeleted'));
-                });
-            }
-        });
     }
 }

@@ -60,7 +60,13 @@ export class CreateOrEditManageReportSettingsModalComponent extends AppComponent
     }
 
     onShown(): void {
-        document.getElementById('ReportSettings_ShowPayslipOnDay')?.focus();
+        document.getElementById('ReportSettings_DecimalInReports')?.focus();
+    }
+
+    /** Legacy left the date editor empty while the date was unset (DateTime.MinValue); so does this. */
+    payslipFromDateIso(): string {
+        const date = this.record().showPayslipFromDate;
+        return date && date.isValid && date.year > 1 ? date.toISODate() : '';
     }
 
     save(): void {

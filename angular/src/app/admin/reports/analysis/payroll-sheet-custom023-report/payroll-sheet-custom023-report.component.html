@@ -38,29 +38,31 @@
                             (keydown.enter)="reloadPage()" />
                     </div>
 
-                    <div class="col-md-1">
-                        <label class="form-label">{{ 'ToMonth' | localize }}</label>
-                        <input
-                            type="number"
-                            class="form-control"
-                            name="payrollSheetC23ToMonth"
-                            min="1"
-                            max="12"
-                            [ngModel]="toMonth()"
-                            (ngModelChange)="toMonth.set($event)"
-                            (keydown.enter)="reloadPage()" />
-                    </div>
+                    @if (showPeriod()) {
+                        <div class="col-md-1">
+                            <label class="form-label">{{ 'ToMonth' | localize }}</label>
+                            <input
+                                type="number"
+                                class="form-control"
+                                name="payrollSheetC23ToMonth"
+                                min="1"
+                                max="12"
+                                [ngModel]="toMonth()"
+                                (ngModelChange)="toMonth.set($event)"
+                                (keydown.enter)="reloadPage()" />
+                        </div>
 
-                    <div class="col-md-1">
-                        <label class="form-label">{{ 'ToYear' | localize }}</label>
-                        <input
-                            type="number"
-                            class="form-control"
-                            name="payrollSheetC23ToYear"
-                            [ngModel]="toYear()"
-                            (ngModelChange)="toYear.set($event)"
-                            (keydown.enter)="reloadPage()" />
-                    </div>
+                        <div class="col-md-1">
+                            <label class="form-label">{{ 'ToYear' | localize }}</label>
+                            <input
+                                type="number"
+                                class="form-control"
+                                name="payrollSheetC23ToYear"
+                                [ngModel]="toYear()"
+                                (ngModelChange)="toYear.set($event)"
+                                (keydown.enter)="reloadPage()" />
+                        </div>
+                    }
 
                     <div class="col-md-2">
                         <label class="form-label">{{ 'RunType' | localize }}</label>

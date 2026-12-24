@@ -9,6 +9,7 @@ using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
 using HCMv3.SystemSettings.Dto;
+using HCMv3.SystemSettings.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace HCMv3.SystemSettings;
@@ -17,19 +18,34 @@ namespace HCMv3.SystemSettings;
 /// Application service for <see cref="ManageReportSettings"/> (ported from legacy XAF
 /// <c>HCM10.Module.BusinessObjects.SysSettings.ManageReportSettings</c>). Legacy <c>OnDeleting</c>
 /// unconditionally throws -- ported to <see cref="DeleteReportSettings"/>.
+///
+/// <para>
+/// Legacy keeps ONE record per tenant: <c>SysService.GetReportSettings</c> creates it on the first read
+/// (seeding the three payslip values from <c>SysTenantConfig</c>) and <c>CustomizeAllActionController</c>
+/// switches New and Delete off for the settings screens. So the list read creates the record when it is
+/// missing, and a second record is refused.
+/// </para>
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_SystemSettings_ReportSettings)]
 public class ManageReportSettingsAppService : HCMv3AppServiceBase, IManageReportSettingsAppService
 {
     private readonly IRepository<ManageReportSettings> _repository;
 
-    public ManageReportSettingsAppService(IRepository<ManageReportSettings> repository)
+    private readonly ISysSettingsAccessor _sysSettingsAccessor;
+
+    public ManageReportSettingsAppService(
+        IRepository<ManageReportSettings> repository,
+        ISysSettingsAccessor sysSettingsAccessor)
     {
         _repository = repository;
+        _sysSettingsAccessor = sysSettingsAccessor;
     }
 
     public async Task<PagedResultDto<ReportSettingsListDto>> GetReportSettingsList(PagedAndSortedResultRequestDto input)
     {
+        // Legacy GetReportSettings: the first read creates the tenant's record.
+        await _sysSettingsAccessor.GetReportSettingsAsync();
+
         var query = _repository.GetAll();
 
         var totalCount = await query.CountAsync();
@@ -71,6 +87,11 @@ public class ManageReportSettingsAppService : HCMv3AppServiceBase, IManageReport
 
     private async Task CreateAsync(ReportSettingsEditDto input)
     {
+        if (await _repository.GetAll().AnyAsync())
+        {
+            throw new UserFriendlyException(L("SystemSettingsRecordAlreadyExists"));
+        }
+
         var entity = MapToEntity(input, new ManageReportSettings());
         entity.TenantId = AbpSession.TenantId ?? 0;
 
