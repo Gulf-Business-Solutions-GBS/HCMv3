@@ -175,7 +175,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                 name: 'JobsAndPositions',
                 screens: [
                     '/app/admin/job-titles',
-                    '/app/admin/job-title-details',
                 ],
             },
             {
@@ -189,7 +188,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                 screens: [
                     '/app/admin/cost-centers',
                     '/app/admin/budgeting-groups',
-                    '/app/admin/budgeting-group-rate-details',
                     '/app/admin/cost-center-groups',
                 ],
             },
@@ -248,7 +246,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                 name: 'AttendanceManagement',
                 screens: [
                     '/app/admin/time-events',
-                    '/app/admin/time-logs',
                 ],
             },
             {
@@ -260,10 +257,8 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                     '/app/admin/employee-duty-schedules',
                     '/app/admin/roster-daily-duties',
                     '/app/admin/roster-duty-periods',
-                    '/app/admin/roster-duty-period-details',
                     '/app/admin/roster-duty-schedules',
                     '/app/admin/roster-groups',
-                    '/app/admin/roster-group-details',
                     '/app/admin/roster-group-schedules',
                     '/app/admin/roster-schedule-viewer',
                     '/app/admin/work-location-duty-periods',
@@ -274,12 +269,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                 screens: [
                     '/app/admin/time-engine',
                     '/app/admin/time-registers',
-                    '/app/admin/monthly-time-registers',
-                    '/app/admin/monthly-time-register-details',
-                    '/app/admin/yearly-time-registers',
-                    '/app/admin/yearly-time-register-details',
-                    '/app/admin/simulation-time-registers',
-                    '/app/admin/simulation-time-register-details',
                     '/app/admin/time-transfers',
                 ],
             },
@@ -320,7 +309,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                     '/app/admin/employee-recurring-payments',
                     '/app/admin/employee-loans',
                     '/app/admin/employee-overtimes',
-                    '/app/admin/overtime-batches',
                     '/app/admin/employee-asset-invoices',
                 ],
             },
@@ -335,15 +323,12 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                 name: 'PayrollProcessing',
                 screens: [
                     '/app/admin/payroll-engine',
-                    '/app/admin/simulation-salary-registers',
-                    '/app/admin/payroll-logs',
                 ],
             },
             {
                 name: 'PayrollResults',
                 screens: [
                     '/app/admin/salary-registers',
-                    '/app/admin/wagetype-registers',
                 ],
             },
             {
@@ -370,9 +355,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                     '/app/admin/employee-health-reimburses',
                     '/app/admin/employee-insurance-details',
                     '/app/admin/company-insurance-details',
-                    '/app/admin/ticket-accrual-summaries',
-                    '/app/admin/gratuity-accrual-summaries',
-                    '/app/admin/leave-accrual-summaries',
                 ],
             },
             {
@@ -396,9 +378,7 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                     '/app/admin/wagetypes',
                     '/app/admin/wage-accounts',
                     '/app/admin/wage-acc-groups',
-                    '/app/admin/wage-acc-group-details',
                     '/app/admin/indemnity-pay-rules',
-                    '/app/admin/indemnity-pay-rule-details',
                     '/app/admin/insurance-plans',
                     '/app/admin/insurance-providers',
                     '/app/admin/bank-files',
@@ -469,9 +449,7 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                 name: 'GoalsAndObjectives',
                 screens: [
                     '/app/admin/kpi-by-org-units',
-                    '/app/admin/kpi-by-org-unit-details',
                     '/app/admin/kpi-by-job-titles',
-                    '/app/admin/kpi-by-job-title-details',
                 ],
             },
             {
@@ -753,7 +731,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                 name: 'SecurityAndPermissions',
                 screens: [
                     '/app/admin/print-report-permissions',
-                    '/app/admin/print-report-permission-details',
                     '/app/admin/sys-objects',
                     '/app/admin/manage-security-settings',
                     '/app/admin/sys-user-org-unit-datas',
@@ -771,10 +748,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                     '/app/admin/manage-workflow-settings',
                     '/app/admin/workflow-transaction-types',
                     '/app/admin/workflow-requests',
-                    '/app/admin/request-logs',
-                    '/app/admin/work-flow-approvers',
-                    '/app/admin/workflow-remarks',
-                    '/app/admin/wf-read-logs',
                     '/app/admin/copy-workflow-setup',
                     '/app/admin/transfer-approvals',
                 ],
@@ -862,10 +835,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                 screens: [
                     '/app/admin/auditLogs',
                     '/app/admin/retro-reason-logs',
-                    '/app/admin/punch-notification-logs',
-                    '/app/admin/bulk-upload-logs',
-                    '/app/admin/execution-logs',
-                    '/app/admin/email-notification-logs',
                     '/app/admin/health-check-ui',
                     '/app/admin/background-jobs',
                 ],
@@ -874,15 +843,12 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                 name: 'ReportManagement',
                 screens: [
                     '/app/admin/report-masters',
-                    '/app/admin/report-details',
                     '/app/admin/report-settings',
-                    '/app/admin/report-setting-details',
                     '/app/admin/manage-report-settings',
                     '/app/admin/print-reports',
                     '/app/admin/domain-types',
                     '/app/admin/report-types',
                     '/app/admin/report-infos',
-                    '/app/admin/report-info-details',
                 ],
             },
             {
@@ -943,7 +909,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                     '/app/admin/competency-by-job-titles',
                     '/app/admin/competency-types',
                     '/app/admin/cd-periods',
-                    '/app/admin/competency-by-job-title-details',
                     '/app/admin/cd-ratings',
                 ],
             },
@@ -965,8 +930,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                     '/app/admin/expense-types',
                     '/app/admin/travel-airlines',
                     '/app/admin/travel-cancel-reasons',
-                    '/app/admin/travel-details',
-                    '/app/admin/travel-detail-costs',
                     '/app/admin/travel-cancellation-requests',
                 ],
             },
@@ -983,7 +946,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                     '/app/admin/employee-projects',
                     '/app/admin/projects',
                     '/app/admin/project-types',
-                    '/app/admin/project-logs',
                     '/app/admin/project-cost-engine',
                 ],
             },
