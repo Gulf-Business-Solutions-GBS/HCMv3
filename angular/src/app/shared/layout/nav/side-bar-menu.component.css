@@ -170,7 +170,7 @@
     color: var(--bs-gray-800);
 }
 
-/* ---------- one module's menu: plain rows, a count and an arrow ---------- */
+/* ---------- one module's menu: plain rows and an arrow ---------- */
 .menu-by-module .menu-module-name {
     padding: 4px 10px 10px;
     font-size: 15px;
@@ -184,14 +184,8 @@
     font-weight: 500;
 }
 
-.menu-by-module .menu-count {
-    margin-inline-start: auto;
-    padding-inline: 8px;
-    font-size: 12px;
-    color: var(--bs-gray-600);
-}
-
 .menu-by-module .menu-chevron {
+    margin-inline-start: auto;
     width: 10px;
     font-size: 16px;
     text-align: center;
@@ -213,7 +207,6 @@ body:not([data-kt-app-sidebar-minimize='on']) .menu-by-module .menu-icon,
     display: none;
 }
 
-[data-kt-app-sidebar-minimize='on'] .app-sidebar:not(:hover) .menu-by-module .menu-count,
 [data-kt-app-sidebar-minimize='on'] .app-sidebar:not(:hover) .menu-by-module .menu-chevron {
     display: none;
 }

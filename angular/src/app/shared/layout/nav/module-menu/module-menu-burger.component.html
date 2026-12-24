@@ -2,10 +2,11 @@
     type="button"
     class="module-burger btn btn-sm btn-active-color-primary"
     aria-controls="module-burger-list"
+    [attr.aria-label]="'UiCustomization_Menu' | localize"
+    [title]="'UiCustomization_Menu' | localize"
     [attr.aria-expanded]="isOpen()"
     (click)="toggle()">
     <i class="fa fa-bars" aria-hidden="true"></i>
-    <span>{{ 'UiCustomization_Menu' | localize }}</span>
 </button>
 
 @if (isOpen()) {

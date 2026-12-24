@@ -1411,12 +1411,6 @@ export class AppNavigationService {
                     ),
                     new AppMenuItem('Banks', 'Pages.GeneralMasterInfo.Banks', 'flaticon-list-3', '/app/admin/banks'),
                     new AppMenuItem(
-                        'BudgetingGroupRateDetails',
-                        'Pages.GeneralMasterInfo.BudgetingGroupRateDetails',
-                        'flaticon-list-3',
-                        '/app/admin/budgeting-group-rate-details'
-                    ),
-                    new AppMenuItem(
                         'ClearanceRequestFields',
                         'Pages.GeneralMasterInfo.ClearanceRequestFields',
                         'flaticon-list-3',
@@ -1492,12 +1486,6 @@ export class AppNavigationService {
                         'Pages.OrganizationManagement.JobTitles',
                         'flaticon-list-3',
                         '/app/admin/job-titles'
-                    ),
-                    new AppMenuItem(
-                        'JobTitleDetails',
-                        'Pages.OrganizationManagement.JobTitleDetails',
-                        'flaticon-list-3',
-                        '/app/admin/job-title-details'
                     ),
                     new AppMenuItem(
                         'CostCenters',
@@ -1600,12 +1588,6 @@ export class AppNavigationService {
                         '/app/admin/roster-duty-periods'
                     ),
                     new AppMenuItem(
-                        'RosterDutyPeriodDetails',
-                        'Pages.TimeManagement.RosterDutyPeriodDetails',
-                        'flaticon-list-3',
-                        '/app/admin/roster-duty-period-details'
-                    ),
-                    new AppMenuItem(
                         'RosterDutySchedules',
                         'Pages.TimeManagement.RosterDutySchedules',
                         'flaticon-list-3',
@@ -1622,12 +1604,6 @@ export class AppNavigationService {
                         'Pages.TimeManagement.RosterGroups',
                         'flaticon-list-3',
                         '/app/admin/roster-groups'
-                    ),
-                    new AppMenuItem(
-                        'RosterGroupDetails',
-                        'Pages.TimeManagement.RosterGroupDetails',
-                        'flaticon-list-3',
-                        '/app/admin/roster-group-details'
                     ),
                     new AppMenuItem(
                         'RosterGroupSchedules',
@@ -1672,52 +1648,10 @@ export class AppNavigationService {
                         '/app/admin/time-event-data-sources'
                     ),
                     new AppMenuItem(
-                        'TimeLogs',
-                        'Pages.TimeManagement.TimeLogs',
-                        'flaticon-list-3',
-                        '/app/admin/time-logs'
-                    ),
-                    new AppMenuItem(
                         'TimeRegisters',
                         'Pages.TimeManagement.TimeRegisters',
                         'flaticon-list-3',
                         '/app/admin/time-registers'
-                    ),
-                    new AppMenuItem(
-                        'MonthlyTimeRegisters',
-                        'Pages.TimeManagement.MonthlyTimeRegisters',
-                        'flaticon-list-3',
-                        '/app/admin/monthly-time-registers'
-                    ),
-                    new AppMenuItem(
-                        'MonthlyTimeRegisterDetails',
-                        'Pages.TimeManagement.MonthlyTimeRegisterDetails',
-                        'flaticon-list-3',
-                        '/app/admin/monthly-time-register-details'
-                    ),
-                    new AppMenuItem(
-                        'YearlyTimeRegisters',
-                        'Pages.TimeManagement.YearlyTimeRegisters',
-                        'flaticon-list-3',
-                        '/app/admin/yearly-time-registers'
-                    ),
-                    new AppMenuItem(
-                        'YearlyTimeRegisterDetails',
-                        'Pages.TimeManagement.YearlyTimeRegisterDetails',
-                        'flaticon-list-3',
-                        '/app/admin/yearly-time-register-details'
-                    ),
-                    new AppMenuItem(
-                        'SimulationTimeRegisters',
-                        'Pages.TimeManagement.SimulationTimeRegisters',
-                        'flaticon-list-3',
-                        '/app/admin/simulation-time-registers'
-                    ),
-                    new AppMenuItem(
-                        'SimulationTimeRegisterDetails',
-                        'Pages.TimeManagement.SimulationTimeRegisterDetails',
-                        'flaticon-list-3',
-                        '/app/admin/simulation-time-register-details'
                     ),
                     new AppMenuItem(
                         'TimeTransfers',
@@ -1862,34 +1796,16 @@ export class AppNavigationService {
                         '/app/admin/wage-acc-groups'
                     ),
                     new AppMenuItem(
-                        'WageAccGroupDetails',
-                        'Pages.PayrollManagement.WageAccGroupDetails',
-                        'flaticon-list-3',
-                        '/app/admin/wage-acc-group-details'
-                    ),
-                    new AppMenuItem(
                         'WageAccounts',
                         'Pages.PayrollManagement.WageAccounts',
                         'flaticon-list-3',
                         '/app/admin/wage-accounts'
                     ),
                     new AppMenuItem(
-                        'WageTypeRegisters',
-                        'Pages.PayrollManagement.WageTypeRegisters',
-                        'flaticon-list-3',
-                        '/app/admin/wagetype-registers'
-                    ),
-                    new AppMenuItem(
                         'IndemnityPayRules',
                         'Pages.PayrollManagement.IndemnityPayRules',
                         'flaticon-list-3',
                         '/app/admin/indemnity-pay-rules'
-                    ),
-                    new AppMenuItem(
-                        'IndemnityPayRuleDetails',
-                        'Pages.PayrollManagement.IndemnityPayRuleDetails',
-                        'flaticon-list-3',
-                        '/app/admin/indemnity-pay-rule-details'
                     ),
                     new AppMenuItem(
                         'OrgUnitWageAccGroups',
@@ -1924,12 +1840,6 @@ export class AppNavigationService {
                         '/app/admin/ticket-fares'
                     ),
                     new AppMenuItem(
-                        'TicketAccrualSummaries',
-                        'Pages.PayrollManagement.TicketAccrualSummaries',
-                        'flaticon-list-3',
-                        '/app/admin/ticket-accrual-summaries'
-                    ),
-                    new AppMenuItem(
                         'TempBenefitTypes',
                         'Pages.PayrollManagement.TempBenefitTypes',
                         'flaticon-list-3',
@@ -1940,12 +1850,6 @@ export class AppNavigationService {
                         'Pages.PayrollManagement.TempEmployeeBenefits',
                         'flaticon-list-3',
                         '/app/admin/temp-employee-benefits'
-                    ),
-                    new AppMenuItem(
-                        'PayrollLogs',
-                        'Pages.PayrollManagement.PayrollLogs',
-                        'flaticon-list-3',
-                        '/app/admin/payroll-logs'
                     ),
                     new AppMenuItem(
                         'CostRegisters',
@@ -1961,26 +1865,8 @@ export class AppNavigationService {
                     ),
                     // Salary Register Details / Days Details have no menu item: a register's lines are shown on
                     // the register's own page (legacy parity). Their routes stay for direct links.
-                    new AppMenuItem(
-                        'SimulationSalaryRegisters',
-                        'Pages.PayrollManagement.SimulationSalaryRegisters',
-                        'flaticon-list-3',
-                        '/app/admin/simulation-salary-registers'
-                    ),
                     // As in LHRMS, Simulation Salary Register Details are a tab on the register page and each line's
                     // Days Detail opens under that line. No menu items; their routes stay for direct links.
-                    new AppMenuItem(
-                        'GratuityAccrualSummaries',
-                        'Pages.PayrollManagement.GratuityAccrualSummaries',
-                        'flaticon-list-3',
-                        '/app/admin/gratuity-accrual-summaries'
-                    ),
-                    new AppMenuItem(
-                        'LeaveAccrualSummaries',
-                        'Pages.PayrollManagement.LeaveAccrualSummaries',
-                        'flaticon-list-3',
-                        '/app/admin/leave-accrual-summaries'
-                    ),
                 ]
             ),
             new AppMenuItem(
@@ -2556,12 +2442,6 @@ export class AppNavigationService {
                         'flaticon-calendar',
                         '/app/admin/leave-planner'
                     ),
-                    new AppMenuItem(
-                        'OvertimeBatches',
-                        'Pages.PersonnelAdministration.OvertimeBatches',
-                        'flaticon-alarm',
-                        '/app/admin/overtime-batches'
-                    ),
                     // Every employee's remuneration (legacy Payroll Transaction > "Remuneration"); also on each
                     // employee's Remunerations tab.
                     new AppMenuItem(
@@ -2762,12 +2642,6 @@ export class AppNavigationService {
                         '/app/admin/project-registers'
                     ),
                     new AppMenuItem(
-                        'ProjectLogs',
-                        'Pages.ProjectManagement.ProjectLogs',
-                        'flaticon-list-3',
-                        '/app/admin/project-logs'
-                    ),
-                    new AppMenuItem(
                         'ProjectCostEngine',
                         'Pages.ProjectManagement.ProjectCostEngine',
                         'flaticon-settings',
@@ -2817,30 +2691,6 @@ export class AppNavigationService {
                         'Pages.Workflow.WorkflowRequests',
                         'flaticon-list-3',
                         '/app/admin/workflow-requests'
-                    ),
-                    new AppMenuItem(
-                        'RequestLogs',
-                        'Pages.Workflow.RequestLogs',
-                        'flaticon-list-3',
-                        '/app/admin/request-logs'
-                    ),
-                    new AppMenuItem(
-                        'WorkFlowApprovers',
-                        'Pages.Workflow.WorkFlowApprovers',
-                        'flaticon-list-3',
-                        '/app/admin/work-flow-approvers'
-                    ),
-                    new AppMenuItem(
-                        'WorkflowRemarks',
-                        'Pages.Workflow.WorkflowRemarks',
-                        'flaticon-list-3',
-                        '/app/admin/workflow-remarks'
-                    ),
-                    new AppMenuItem(
-                        'WFReadLogs',
-                        'Pages.Workflow.WFReadLogs',
-                        'flaticon-list-3',
-                        '/app/admin/wf-read-logs'
                     ),
                 ]
             ),
@@ -3033,18 +2883,6 @@ export class AppNavigationService {
                         '/app/admin/travels'
                     ),
                     new AppMenuItem(
-                        'TravelDetails',
-                        'Pages.TravelManagement.TravelDetails',
-                        'flaticon-list-3',
-                        '/app/admin/travel-details'
-                    ),
-                    new AppMenuItem(
-                        'TravelDetailCosts',
-                        'Pages.TravelManagement.TravelDetailCosts',
-                        'flaticon-list-3',
-                        '/app/admin/travel-detail-costs'
-                    ),
-                    new AppMenuItem(
                         'TravelFeedbacks',
                         'Pages.TravelManagement.TravelFeedbacks',
                         'flaticon-list-3',
@@ -3126,22 +2964,10 @@ export class AppNavigationService {
                         '/app/admin/kpi-by-job-titles'
                     ),
                     new AppMenuItem(
-                        'KpiByJobTitleDetails',
-                        'Pages.PerformanceManagement.KpiByJobTitles',
-                        'flaticon-list-3',
-                        '/app/admin/kpi-by-job-title-details'
-                    ),
-                    new AppMenuItem(
                         'KpiByOrgUnits',
                         'Pages.PerformanceManagement.KpiByOrgUnits',
                         'flaticon-list-3',
                         '/app/admin/kpi-by-org-units'
-                    ),
-                    new AppMenuItem(
-                        'KpiByOrgUnitDetails',
-                        'Pages.PerformanceManagement.KpiByOrgUnits',
-                        'flaticon-list-3',
-                        '/app/admin/kpi-by-org-unit-details'
                     ),
                     new AppMenuItem(
                         'PAForms',
@@ -3193,12 +3019,6 @@ export class AppNavigationService {
                         'Pages.CompetencyDevelopment.CompetencyByJobTitles',
                         'flaticon-list-3',
                         '/app/admin/competency-by-job-titles'
-                    ),
-                    new AppMenuItem(
-                        'CompetencyByJobTitleDetails',
-                        'Pages.CompetencyDevelopment.CompetencyByJobTitles',
-                        'flaticon-list-3',
-                        '/app/admin/competency-by-job-title-details'
                     ),
                     new AppMenuItem(
                         'CDPeriods',
@@ -3590,30 +3410,6 @@ export class AppNavigationService {
                         '/app/admin/retro-reason-logs'
                     ),
                     new AppMenuItem(
-                        'PunchNotificationLogs',
-                        'Pages.SystemSecurity.PunchNotificationLogs',
-                        'flaticon-list-3',
-                        '/app/admin/punch-notification-logs'
-                    ),
-                    new AppMenuItem(
-                        'BulkUploadLogs',
-                        'Pages.SystemSecurity.BulkUploadLogs',
-                        'flaticon-list-3',
-                        '/app/admin/bulk-upload-logs'
-                    ),
-                    new AppMenuItem(
-                        'ExecutionLogs',
-                        'Pages.SystemSecurity.ExecutionLogs',
-                        'flaticon-list-3',
-                        '/app/admin/execution-logs'
-                    ),
-                    new AppMenuItem(
-                        'EmailNotificationLogs',
-                        'Pages.SystemSecurity.EmailNotificationLogs',
-                        'flaticon-list-3',
-                        '/app/admin/email-notification-logs'
-                    ),
-                    new AppMenuItem(
                         'SysTenantConfigs',
                         'Pages.SystemSecurity.SysTenantConfigs',
                         'flaticon-list-3',
@@ -3653,22 +3449,10 @@ export class AppNavigationService {
                         '/app/admin/print-report-permissions'
                     ),
                     new AppMenuItem(
-                        'PrintReportPermissionDetails',
-                        'Pages.ReportManagement.PrintReportPermissionDetails',
-                        'flaticon-list-3',
-                        '/app/admin/print-report-permission-details'
-                    ),
-                    new AppMenuItem(
                         'ReportMasters',
                         'Pages.ReportManagement.ReportMasters',
                         'flaticon-list-3',
                         '/app/admin/report-masters'
-                    ),
-                    new AppMenuItem(
-                        'ReportDetails',
-                        'Pages.ReportManagement.ReportDetails',
-                        'flaticon-list-3',
-                        '/app/admin/report-details'
                     ),
                     new AppMenuItem(
                         'ReportSettings',
@@ -3677,22 +3461,10 @@ export class AppNavigationService {
                         '/app/admin/report-settings'
                     ),
                     new AppMenuItem(
-                        'ReportSettingDetails',
-                        'Pages.ReportManagement.ReportSettingDetails',
-                        'flaticon-list-3',
-                        '/app/admin/report-setting-details'
-                    ),
-                    new AppMenuItem(
                         'ReportInfos',
                         'Pages.ReportManagement.ReportInfos',
                         'flaticon-list-3',
                         '/app/admin/report-infos'
-                    ),
-                    new AppMenuItem(
-                        'ReportInfoDetails',
-                        'Pages.ReportManagement.ReportInfoDetails',
-                        'flaticon-list-3',
-                        '/app/admin/report-info-details'
                     ),
                 ]
             ),

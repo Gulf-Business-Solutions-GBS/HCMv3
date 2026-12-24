@@ -202,7 +202,6 @@
             <!-- if menu item has submenu child then put arrow icon -->
             @if (item.items.length && (!iconMenu() || parentItem != null)) {
                 @if (byModule()) {
-                    <span class="menu-count">{{ screenCount(item) }}</span>
                     <i class="fa fa-angle-right menu-chevron" aria-hidden="true"></i>
                 } @else {
                     <span class="menu-arrow"></span>
