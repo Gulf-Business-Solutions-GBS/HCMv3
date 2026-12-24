@@ -29,6 +29,7 @@ public class EmployeeSeparationExitService : HCMv3DomainServiceBase, IEmployeeSe
     private readonly IRepository<EmployeeContract> _contractRepository;
     private readonly IRepository<TimeRegister> _timeRegisterRepository;
     private readonly IRepository<EmployeeAbsenceQuota> _absenceQuotaRepository;
+    private readonly IRepository<EmployeeAbsence> _absenceRepository;
     private readonly IRepository<User, long> _userRepository;
     private readonly ISysSettingsAccessor _sysSettingsAccessor;
     private readonly IPayrollRetroTrigger _retroTrigger;
@@ -42,6 +43,7 @@ public class EmployeeSeparationExitService : HCMv3DomainServiceBase, IEmployeeSe
         IRepository<EmployeeContract> contractRepository,
         IRepository<TimeRegister> timeRegisterRepository,
         IRepository<EmployeeAbsenceQuota> absenceQuotaRepository,
+        IRepository<EmployeeAbsence> absenceRepository,
         IRepository<User, long> userRepository,
         ISysSettingsAccessor sysSettingsAccessor,
         IPayrollRetroTrigger retroTrigger,
@@ -54,6 +56,7 @@ public class EmployeeSeparationExitService : HCMv3DomainServiceBase, IEmployeeSe
         _contractRepository = contractRepository;
         _timeRegisterRepository = timeRegisterRepository;
         _absenceQuotaRepository = absenceQuotaRepository;
+        _absenceRepository = absenceRepository;
         _userRepository = userRepository;
         _sysSettingsAccessor = sysSettingsAccessor;
         _retroTrigger = retroTrigger;
@@ -136,6 +139,149 @@ public class EmployeeSeparationExitService : HCMv3DomainServiceBase, IEmployeeSe
                 EmployeeLabel(employee.Code, employee.FullNameEn),
                 other.SubmissionDate.ToString("dd/MM/yyyy")));
         }
+    }
+
+    /// <inheritdoc/>
+    public async Task EnsureLeaveReturnHandledAsync(EmployeeSeparation separation)
+    {
+        if (separation.RevokeDate.HasValue)
+        {
+            return;
+        }
+
+        if (!separation.ExitWithoutLeaveReturn)
+        {
+            var pending = await GetPendingLeaveReturnAsync(separation.EmployeeId, separation.LastDayInService);
+            if (pending != null)
+            {
+                throw new UserFriendlyException(L(
+                    "SeparationEmployeeNotReturnedFromLeave",
+                    await EmployeeLabelAsync(separation.EmployeeId),
+                    pending.LeaveType,
+                    pending.StartDate.ToString("dd/MM/yyyy"),
+                    pending.EndDate.ToString("dd/MM/yyyy")));
+            }
+
+            return;
+        }
+
+        var payrollSettings = await _sysSettingsAccessor.GetPayrollSettingsAsync();
+        if (payrollSettings == null || !payrollSettings.EnableNotReturnFromLeaveLogic)
+        {
+            return;
+        }
+
+        // The latest leave (return date mandatory) from which the employee has not returned.
+        var notReturnedLeave = await NotReturnedLeaves(separation.EmployeeId)
+            .OrderByDescending(r => r.EndDate)
+            .Select(r => new PendingLeaveReturn
+            {
+                LeaveType = r.AbsenceType.NameEn,
+                StartDate = r.StartDate,
+                EndDate = r.EndDate
+            })
+            .FirstOrDefaultAsync();
+
+        if (notReturnedLeave == null)
+        {
+            throw new UserFriendlyException(L(
+                "SeparationExitWithoutLeaveReturnNeedsPendingLeave",
+                await EmployeeLabelAsync(separation.EmployeeId)));
+        }
+
+        if (separation.SubmissionDate.Date != notReturnedLeave.EndDate.Date
+            || separation.LastDayInService.Date != notReturnedLeave.EndDate.Date)
+        {
+            throw new UserFriendlyException(L(
+                "SeparationExitWithoutLeaveReturnDatesMustBeLeaveEnd",
+                await EmployeeLabelAsync(separation.EmployeeId),
+                notReturnedLeave.LeaveType,
+                notReturnedLeave.StartDate.ToString("dd/MM/yyyy"),
+                notReturnedLeave.EndDate.ToString("dd/MM/yyyy"),
+                separation.SubmissionDate.ToString("dd/MM/yyyy"),
+                separation.LastDayInService.ToString("dd/MM/yyyy")));
+        }
+    }
+
+    /// <inheritdoc/>
+    public async Task<PendingLeaveReturn> GetPendingLeaveReturnAsync(int employeeId, DateTime lastDayInService)
+    {
+        if (lastDayInService == default)
+        {
+            return null;
+        }
+
+        var payrollSettings = await _sysSettingsAccessor.GetPayrollSettingsAsync();
+        if (payrollSettings == null || !payrollSettings.EnableNotReturnFromLeaveLogic)
+        {
+            return null;
+        }
+
+        var today = Clock.Now.Date;
+        var lastDay = lastDayInService.Date;
+
+        // The leave has already ended (return overdue), or it ends on or after the last day in service (the
+        // employee cannot return before the exit).
+        return await NotReturnedLeaves(employeeId)
+            .Where(r => r.StartDate <= lastDay && (r.EndDate < today || r.EndDate >= lastDay))
+            .OrderBy(r => r.StartDate)
+            .Select(r => new PendingLeaveReturn
+            {
+                LeaveType = r.AbsenceType.NameEn,
+                StartDate = r.StartDate,
+                EndDate = r.EndDate
+            })
+            .FirstOrDefaultAsync();
+    }
+
+    /// <inheritdoc/>
+    public async Task EnsureLeaveReturnHandledBeforeFullAndFinalAsync(int employeeId)
+    {
+        var currentExit = await _separationRepository.GetAll()
+            .Where(s => s.EmployeeId == employeeId && s.RevokeDate == null)
+            .OrderByDescending(s => s.SubmissionDate)
+            .Select(s => new { s.ExitWithoutLeaveReturn, s.LastDayInService })
+            .FirstOrDefaultAsync();
+        if (currentExit == null || currentExit.ExitWithoutLeaveReturn)
+        {
+            return;
+        }
+
+        var pending = await GetPendingLeaveReturnAsync(employeeId, currentExit.LastDayInService);
+        if (pending != null)
+        {
+            throw new UserFriendlyException(L(
+                "FnFEmployeeNotReturnedFromLeave",
+                await EmployeeLabelAsync(employeeId),
+                pending.LeaveType,
+                pending.StartDate.ToString("dd/MM/yyyy"),
+                pending.EndDate.ToString("dd/MM/yyyy")));
+        }
+    }
+
+    /// <summary>
+    /// Leave with a mandatory return date that has none yet, hourly leave excluded: the same rows the payroll
+    /// engine's "Check if Any Not Return From Leave Exists" reads.
+    /// </summary>
+    private IQueryable<EmployeeAbsence> NotReturnedLeaves(int employeeId)
+    {
+        return _absenceRepository.GetAll()
+            .Where(r => r.EmployeeId == employeeId
+                        && r.AbsenceType != null
+                        && r.AbsenceType.IsReturnDateRequired
+                        && r.ReturnDate == default(DateTime)
+                        && !r.IsReturned
+                        && r.AbsenceHours == 0);
+    }
+
+    private async Task<string> EmployeeLabelAsync(int employeeId)
+    {
+        var employee = await _employeeRepository.GetAll()
+            .Where(e => e.Id == employeeId)
+            .Select(e => new { e.Code, e.FullNameEn })
+            .FirstOrDefaultAsync();
+
+        return employee == null ? string.Empty : EmployeeLabel(employee.Code, employee.FullNameEn);
     }
 
     /// <inheritdoc/>

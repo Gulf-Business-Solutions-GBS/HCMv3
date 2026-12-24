@@ -270,11 +270,12 @@ public partial class PayrollEngineService
                 isNewRegister = true;
             }
 
-            #region << Not-return-from-leave abort (legacy lines 1348-1362) >>
+            #region << Not-return-from-leave abort (legacy lines 1377-1400) >>
 
-            // NOTE: the off-cycle arm ignores GenerateRegisterOnNotReturnFromLeave entirely and instead
-            // exempts only end-of-service runs. Legacy's, preserved.
-            if (isNotReturnFromLeave && input.OffCycleReason != PayrollOffCycleReasons.EndOfService)
+            // NOTE: the off-cycle arm ignores GenerateRegisterOnNotReturnFromLeave entirely. Legacy #6007: End Of
+            // Service is no longer exempt here (it used to produce a register of zero amounts). For an exit marked
+            // "Exit Without Leave Return" the flag is already false; otherwise the run stops with a clear message.
+            if (isNotReturnFromLeave)
             {
                 if (isNewRegister)
                 {
@@ -282,7 +283,9 @@ public partial class PayrollEngineService
                 }
 
                 throw new UserFriendlyException(string.Format(
-                    "ReturnDate not found for LeaveType : '{0}', StartDate : '{1}', EndDate : '{2}' For Employee : {3}",
+                    input.OffCycleReason == PayrollOffCycleReasons.EndOfService
+                        ? "ReturnDate not found for LeaveType : '{0}', StartDate : '{1}', EndDate : '{2}' For Employee : {3}. Enter the Return Date, or check 'Exit Without Leave Return' in Employee Exit to process End Of Service."
+                        : "ReturnDate not found for LeaveType : '{0}', StartDate : '{1}', EndDate : '{2}' For Employee : {3}",
                     notReturnAbsence?.AbsenceType?.NameEn,
                     notReturnAbsence?.StartDate.ToString("dd/MM/yyyy"),
                     notReturnAbsence?.EndDate.ToString("dd/MM/yyyy"),

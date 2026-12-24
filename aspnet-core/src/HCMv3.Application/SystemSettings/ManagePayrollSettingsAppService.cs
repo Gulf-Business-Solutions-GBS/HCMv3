@@ -9,6 +9,7 @@ using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
 using HCMv3.SystemSettings.Dto;
+using HCMv3.SystemSettings.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace HCMv3.SystemSettings;
@@ -17,19 +18,39 @@ namespace HCMv3.SystemSettings;
 /// Application service for <see cref="ManagePayrollSettings"/>. Legacy <c>OnDeleting</c> unconditionally
 /// throws ("You can't delete record. Please contact administrator."), so <see cref="DeletePayrollSettings"/>
 /// always throws here too. Legacy <c>PerformValidation</c> was empty (no real business rule to replicate).
+///
+/// <para>
+/// ONE RECORD PER TENANT, as legacy: its screen had New and Delete switched off
+/// (<c>CustomizeAllActionController</c>) and <c>SysService.GetPayrollSettings</c> created the record from
+/// the tenant's config keys the first time anything read it. So the list creates it through
+/// <see cref="ISysSettingsAccessor"/> when it is missing, and a second record is refused.
+/// </para>
+///
+/// <para>
+/// <c>ClientId</c> is read-only on the legacy screen (its Appearance rule disables the editor); it is set
+/// when the record is created and an update leaves it as stored.
+/// </para>
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_SystemSettings_PayrollSettings)]
 public class ManagePayrollSettingsAppService : HCMv3AppServiceBase, IManagePayrollSettingsAppService
 {
     private readonly IRepository<ManagePayrollSettings> _repository;
 
-    public ManagePayrollSettingsAppService(IRepository<ManagePayrollSettings> repository)
+    private readonly ISysSettingsAccessor _sysSettingsAccessor;
+
+    public ManagePayrollSettingsAppService(
+        IRepository<ManagePayrollSettings> repository,
+        ISysSettingsAccessor sysSettingsAccessor)
     {
         _repository = repository;
+        _sysSettingsAccessor = sysSettingsAccessor;
     }
 
     public async Task<PagedResultDto<PayrollSettingsListDto>> GetPayrollSettingsList(PagedAndSortedResultRequestDto input)
     {
+        // Legacy GetPayrollSettings: the first read creates the tenant's record from its config keys.
+        await _sysSettingsAccessor.GetPayrollSettingsAsync();
+
         var query = _repository.GetAll();
 
         var totalCount = await query.CountAsync();
@@ -71,8 +92,14 @@ public class ManagePayrollSettingsAppService : HCMv3AppServiceBase, IManagePayro
     [AbpAuthorize(AppPermissions.Pages_SystemSettings_PayrollSettings_Create)]
     protected virtual async Task CreateAsync(PayrollSettingsEditDto input)
     {
+        if (await _repository.GetAll().AnyAsync())
+        {
+            throw new UserFriendlyException(L("SystemSettingsRecordAlreadyExists"));
+        }
+
         var entity = new ManagePayrollSettings();
         MapToEntity(input, entity);
+        entity.ClientId = input.ClientId;
         entity.TenantId = AbpSession.TenantId ?? 0;
 
         await _repository.InsertAsync(entity);
@@ -89,7 +116,6 @@ public class ManagePayrollSettingsAppService : HCMv3AppServiceBase, IManagePayro
 
     private static void MapToEntity(PayrollSettingsEditDto input, ManagePayrollSettings entity)
     {
-        entity.ClientId = input.ClientId;
         entity.DefaultWorkingHours = input.DefaultWorkingHours;
         entity.PayslipSignature = input.PayslipSignature;
         entity.LeaveAdvPaymentdateBefore15 = input.LeaveAdvPaymentdateBefore15;
@@ -145,7 +171,11 @@ public class ManagePayrollSettingsAppService : HCMv3AppServiceBase, IManagePayro
             Id = entity.Id,
             ClientId = entity.ClientId,
             DefaultWorkingHours = entity.DefaultWorkingHours,
-            PayslipSignature = entity.PayslipSignature
+            PayslipSignature = entity.PayslipSignature,
+            RegularLeaveEncashOnBasicPayOnly = entity.RegularLeaveEncashOnBasicPayOnly,
+            FnFLeaveEncashOnBasicPayOnly = entity.FnFLeaveEncashOnBasicPayOnly,
+            ShowBillingTypeInPaymentScreen = entity.ShowBillingTypeInPaymentScreen,
+            AutoUpdateLoanRecoveryEndDate = entity.AutoUpdateLoanRecoveryEndDate
         };
     }
 

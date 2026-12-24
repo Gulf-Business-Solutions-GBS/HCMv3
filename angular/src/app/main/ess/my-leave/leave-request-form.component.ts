@@ -68,6 +68,9 @@ export interface LeaveFormValue {
     startTime: string;
     endTime: string;
     leavePaymentType: LeavePaymentType;
+
+    /** Set once the Payroll Settings' Default Leave Payment Type has been put on a new request. */
+    paymentTypeDefaulted?: boolean;
     paymentDate: string;
     isTravelling: boolean;
     primaryDelegate: LeaveDelegateOption | null;
@@ -200,7 +203,10 @@ export class LeaveRequestFormComponent extends AppComponentBase implements OnIni
         effect(() => {
             const value = this.value();
             if (!this.readOnly() && value) {
-                queueMicrotask(() => this.refresh());
+                queueMicrotask(() => {
+                    this.applyDefaultPaymentType();
+                    this.refresh();
+                });
             }
         });
     }
@@ -220,7 +226,10 @@ export class LeaveRequestFormComponent extends AppComponentBase implements OnIni
         });
 
         this._myLeaveService.getLeaveFormSettings().subscribe({
-            next: (result) => this.settings.set(result),
+            next: (result) => {
+                this.settings.set(result);
+                this.applyDefaultPaymentType();
+            },
             error: () => undefined,
         });
 
@@ -228,6 +237,27 @@ export class LeaveRequestFormComponent extends AppComponentBase implements OnIni
             next: (result) => this.colleagues.set(result ?? []),
             error: () => this.colleagues.set([]),
         });
+    }
+
+    /**
+     * Legacy ESS RequestForm: a brand-new request starts on the Payroll Settings' Default Leave Payment Type,
+     * or on None when that type is not on offer (Pay Full With Payroll with its Time Setting off). A reopened
+     * draft and an amendment keep their own value.
+     */
+    private applyDefaultPaymentType(): void {
+        const value = this.value();
+        const settings = this.settings();
+        if (this.readOnly() || !settings || !value || !this.isNew() || value.leaveId || value.paymentTypeDefaulted) {
+            return;
+        }
+
+        const preferred = settings.defaultLeavePaymentType ?? LeavePaymentType.None;
+        value.leavePaymentType =
+            preferred === LeavePaymentType.PayFullWithPayroll && !settings.enablePayFullWithPayroll
+                ? LeavePaymentType.None
+                : preferred;
+        value.paymentTypeDefaulted = true;
+        this.refresh();
     }
 
     // ------------------------------------------------------------------ what is shown

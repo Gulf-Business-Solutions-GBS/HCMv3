@@ -77,8 +77,13 @@
                                 </select>
                             } @else {
                                 <select class="form-select" [(ngModel)]="value().leavePaymentType" (ngModelChange)="refresh()">
+                                    <!-- The legacy ESS list: None, Pay With Payroll, Pay In Advance, and Pay Full With Payroll when Time Settings switch it on. -->
+                                    <option [ngValue]="PaymentType.None">{{ 'LeavePaymentType_None' | localize }}</option>
                                     <option [ngValue]="PaymentType.PayWithPayroll">{{ 'LeavePaymentType_PayWithPayroll' | localize }}</option>
                                     <option [ngValue]="PaymentType.PayInAdvance">{{ 'LeavePaymentType_PayInAdvance' | localize }}</option>
+                                    @if (settings()?.enablePayFullWithPayroll) {
+                                        <option [ngValue]="PaymentType.PayFullWithPayroll">{{ 'LeavePaymentType_PayFullWithPayroll' | localize }}</option>
+                                    }
                                 </select>
                             }
                         </div>

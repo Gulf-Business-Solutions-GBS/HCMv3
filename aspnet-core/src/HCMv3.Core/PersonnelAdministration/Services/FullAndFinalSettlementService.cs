@@ -110,6 +110,7 @@ public class FullAndFinalSettlementService : HCMv3DomainServiceBase, IFullAndFin
     private readonly IRepository<EmployeeFnFPayment> _fnfPaymentRepository;
     private readonly IRepository<SalaryRegister> _salaryRegisterRepository;
     private readonly IRepository<PayrollControlRecord> _payrollControlRecordRepository;
+    private readonly IEmployeeSeparationExitService _separationExitService;
     private readonly ISysSettingsAccessor _settings;
     private readonly IAccrualService _accrualService;
     private readonly ICurrencyService _currencyService;
@@ -154,7 +155,8 @@ public class FullAndFinalSettlementService : HCMv3DomainServiceBase, IFullAndFin
         IEmployeeTktAdjustmentQuotaService tktAdjustmentQuotaService,
         IRepository<WageTypeLeave> wageTypeLeaveRepository,
         IRepository<EmployeeBasicPay> basicPayRepository,
-        IRepository<EmployeeBasicPayDetail> basicPayDetailRepository)
+        IRepository<EmployeeBasicPayDetail> basicPayDetailRepository,
+        IEmployeeSeparationExitService separationExitService)
     {
         _employeeRepository = employeeRepository;
         _separationRepository = separationRepository;
@@ -189,6 +191,7 @@ public class FullAndFinalSettlementService : HCMv3DomainServiceBase, IFullAndFin
         _wageTypeLeaveRepository = wageTypeLeaveRepository;
         _basicPayRepository = basicPayRepository;
         _basicPayDetailRepository = basicPayDetailRepository;
+        _separationExitService = separationExitService;
     }
 
     #region << Balances and the indemnity suggestion >>
@@ -803,6 +806,13 @@ public class FullAndFinalSettlementService : HCMv3DomainServiceBase, IFullAndFin
                 + Environment.NewLine
                 + "Please ensure the exit details are recorded before processing compensation." + Environment.NewLine
                 + "Employee : " + CodeWithFullNameEn(employee) + Environment.NewLine);
+        }
+
+        // Legacy #6007 (lines 817-836): the exit cannot be edited after the Full & Final, so a pending return from
+        // leave must be dealt with in the exit first. New entries only, as legacy (Session.IsNewObject).
+        if (previous == null)
+        {
+            await _separationExitService.EnsureLeaveReturnHandledBeforeFullAndFinalAsync(employee.Id);
         }
 
         await ValidateBalancesAsync(current, previous);

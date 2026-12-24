@@ -16,6 +16,9 @@ public class PayrollControlRecordsAppService_Tests : PayrollManagementAppService
     private readonly HCMv3.PayrollManagement.Services.IPayrollPeriodNotificationService _periodNotifications =
         Substitute.For<HCMv3.PayrollManagement.Services.IPayrollPeriodNotificationService>();
 
+    private readonly HCMv3.SystemSettings.Services.ISysSettingsAccessor _sysSettings =
+        Substitute.For<HCMv3.SystemSettings.Services.ISysSettingsAccessor>();
+
     private PayrollControlRecordsAppService CreateAppService()
     {
         return CreateService(() => new PayrollControlRecordsAppService(
@@ -26,7 +29,7 @@ public class PayrollControlRecordsAppService_Tests : PayrollManagementAppService
             Substitute.For<IRepository<HCMv3.Authorization.Users.User, long>>(),
             Substitute.For<IRepository<SalaryRegister>>(),
             Substitute.For<IRepository<HCMv3.PersonnelAdministration.EmployeeOrgAssignment>>(),
-            Substitute.For<HCMv3.SystemSettings.Services.ISysSettingsAccessor>(),
+            _sysSettings,
             _periodNotifications));
     }
 
@@ -151,5 +154,45 @@ public class PayrollControlRecordsAppService_Tests : PayrollManagementAppService
         });
 
         _periodNotifications.ReceivedCalls().ShouldBeEmpty();
+    }
+
+    /// <summary>
+    /// Legacy locks the registers in the control record's OnSaving, so a save that leaves the period closed or
+    /// released for payroll reaches the "Lock salary register on payroll exit" rule without the state buttons.
+    /// </summary>
+    [Theory]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    public async Task Should_Apply_The_Register_Lock_Rule_On_A_Direct_Save(bool periodLocked, bool periodClosed)
+    {
+        var payrollAreaId = CreatePayrollArea("Jan-Dec", "PCR6");
+        var service = CreateAppService();
+
+        await service.CreateOrEdit(new CreateOrEditPayrollControlRecordDto
+        {
+            PayrollAreaId = payrollAreaId,
+            PayrollMonth = 1,
+            PayrollYear = 2025,
+            PeriodLocked = periodLocked,
+            PeriodClosed = periodClosed
+        });
+
+        await _sysSettings.Received(1).GetPayrollSettingsAsync();
+    }
+
+    [Fact]
+    public async Task Should_Not_Apply_The_Register_Lock_Rule_When_The_Period_Is_Open()
+    {
+        var payrollAreaId = CreatePayrollArea("Jan-Dec", "PCR7");
+        var service = CreateAppService();
+
+        await service.CreateOrEdit(new CreateOrEditPayrollControlRecordDto
+        {
+            PayrollAreaId = payrollAreaId,
+            PayrollMonth = 1,
+            PayrollYear = 2025
+        });
+
+        await _sysSettings.DidNotReceive().GetPayrollSettingsAsync();
     }
 }

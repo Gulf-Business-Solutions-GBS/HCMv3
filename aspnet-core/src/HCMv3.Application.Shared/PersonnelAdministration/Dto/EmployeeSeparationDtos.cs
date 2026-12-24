@@ -18,6 +18,7 @@ public class EmployeeSeparationDto : EntityDto<int>
     public SeparationType SeparationType { get; set; }
     public int SeparationReasonId { get; set; }
     public string SeparationReasonName { get; set; }
+    public bool ExitWithoutLeaveReturn { get; set; }
     public DateTime? RevokeDate { get; set; }
     public DateTime? OnHoldFromDate { get; set; }
     public DateTime? OnHoldTillDate { get; set; }
@@ -47,6 +48,12 @@ public class CreateOrEditEmployeeSeparationDto
 
     [Range(1, int.MaxValue)]
     public int SeparationReasonId { get; set; }
+
+    /// <summary>
+    /// Legacy #6007 "Exit Without Leave Return": the employee leaves without coming back from a leave that needs
+    /// a return date. Submission date and last day in service must then both be that leave's end date.
+    /// </summary>
+    public bool ExitWithoutLeaveReturn { get; set; }
 
     public DateTime? RevokeDate { get; set; }
 

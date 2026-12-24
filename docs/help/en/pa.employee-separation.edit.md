@@ -87,6 +87,19 @@ Once a later on-hold has been entered for the employee — one starting after th
 Maintained under General Master Info → Separation Reasons.
 :::
 
+## ExitWithoutLeaveReturn {#EmployeeSeparation.ExitWithoutLeaveReturn}
+<!-- alias: loc:ExitWithoutLeaveReturn, dom:EmployeeSeparation_ExitWithoutLeaveReturn -->
+
+**What it is.** Tick when the employee leaves without coming back from a leave that needs a return date, for example absconding or resigning while on leave. End Of Service payroll is then calculated although the leave has no return date.
+
+**Example.** Ticked for an employee who never came back from annual leave ending 20/03/2023.
+
+**Rules.** Optional. Without the tick, the exit is refused while the employee has a leave that still needs its return date. With the tick, Submission Date and Last Day In Service must both be that leave's end date.
+
+:::admin
+Applies only when Enable Not Return From Leave Logic is on in Payroll Settings. The same check runs when a Full & Final payment is created, because the exit cannot be changed after that.
+:::
+
 ## OnHoldFromDate {#EmployeeSeparation.OnHoldFromDate}
 <!-- alias: loc:OnHoldFromDate, dom:EmployeeSeparation_OnHoldFromDate -->
 

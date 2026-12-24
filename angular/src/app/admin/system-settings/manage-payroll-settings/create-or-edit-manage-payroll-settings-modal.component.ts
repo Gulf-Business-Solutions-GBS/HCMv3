@@ -13,10 +13,10 @@ import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
 import { AppBsModalDirective } from '@shared/common/appBsModal/app-bs-modal.directive';
 import { FormsModule } from '@angular/forms';
-import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
+import { TabsetComponent, TabDirective } from 'ngx-bootstrap/tabs';
 
 @Component({
     selector: 'createOrEditManagePayrollSettingsModal',
@@ -25,9 +25,10 @@ import { DateTime } from 'luxon';
         DateInputDirective,
         AppBsModalDirective,
         FormsModule,
-        ValidationMessagesComponent,
         ButtonBusyDirective,
         LocalizePipe,
+        TabsetComponent,
+        TabDirective,
     ],
 })
 export class CreateOrEditManagePayrollSettingsModalComponent extends AppComponentBase {
@@ -124,7 +125,7 @@ export class CreateOrEditManagePayrollSettingsModalComponent extends AppComponen
     }
 
     onShown(): void {
-        document.getElementById('PayrollSettings_ClientId')?.focus();
+        document.getElementById('PayrollSettings_DefaultWorkingHours')?.focus();
     }
 
     save(): void {

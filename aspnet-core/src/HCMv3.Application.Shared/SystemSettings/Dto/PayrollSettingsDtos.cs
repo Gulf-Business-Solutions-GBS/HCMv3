@@ -11,6 +11,14 @@ public class PayrollSettingsListDto : EntityDto
     public double DefaultWorkingHours { get; set; }
 
     public bool PayslipSignature { get; set; }
+
+    public bool RegularLeaveEncashOnBasicPayOnly { get; set; }
+
+    public bool FnFLeaveEncashOnBasicPayOnly { get; set; }
+
+    public bool ShowBillingTypeInPaymentScreen { get; set; }
+
+    public bool AutoUpdateLoanRecoveryEndDate { get; set; }
 }
 
 public class PayrollSettingsEditDto : EntityDto

@@ -445,6 +445,51 @@ public class PayrollEngineService_OffCycleOrchestration_Tests
 
     #endregion
 
+    #region << #6007: Exit Without Leave Return >>
+
+    private static Harness EndOfServiceWithALeaveMissingItsReturnDate(bool exitWithoutLeaveReturn)
+    {
+        var harness = Harness.EndOfServiceAutorun();
+        harness.NotReturnFromLeaveLogicEnabled = true;
+        harness.AddSeparation(Harness.EmployeeId, submission: new DateTime(2024, 5, 20), lastDay: new DateTime(2024, 5, 20));
+        harness.Separations.Single().ExitWithoutLeaveReturn = exitWithoutLeaveReturn;
+        harness.Absences.Add(new EmployeeAbsence
+        {
+            Id = 90,
+            EmployeeId = Harness.EmployeeId,
+            AbsenceType = new AbsenceType { Id = 9, NameEn = "Annual Leave", IsReturnDateRequired = true },
+            StartDate = new DateTime(2024, 5, 1),
+            EndDate = new DateTime(2024, 5, 20)
+        });
+        return harness;
+    }
+
+    [Fact]
+    public async Task Should_Stop_End_Of_Service_When_The_Leave_Has_No_Return_Date()
+    {
+        var harness = EndOfServiceWithALeaveMissingItsReturnDate(exitWithoutLeaveReturn: false);
+
+        var result = await harness.Build().RunAsync(harness.EndOfServiceInput());
+
+        result.EmployeeResults.Single(r => r.EmployeeCode == "E1").Message
+            .ShouldContain("check 'Exit Without Leave Return' in Employee Exit to process End Of Service");
+        harness.SalaryRegisters.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task Should_Calculate_End_Of_Service_For_An_Exit_Marked_Exit_Without_Leave_Return()
+    {
+        var harness = EndOfServiceWithALeaveMissingItsReturnDate(exitWithoutLeaveReturn: true);
+
+        var result = await harness.Build().RunAsync(harness.EndOfServiceInput());
+
+        (result.EmployeeResults.Single(r => r.EmployeeCode == "E1").Message ?? string.Empty)
+            .ShouldNotContain("ReturnDate not found");
+        harness.SalaryRegisters.ShouldNotBeEmpty();
+    }
+
+    #endregion
+
     #region << Harness >>
 
     /// <summary>
@@ -487,6 +532,8 @@ public class PayrollEngineService_OffCycleOrchestration_Tests
         public bool AutorunEnabled { get; set; }
 
         public bool TimeRegisterApprovalEnabled { get; set; }
+
+        public bool NotReturnFromLeaveLogicEnabled { get; set; }
 
         public Harness()
         {
@@ -666,7 +713,11 @@ public class PayrollEngineService_OffCycleOrchestration_Tests
         public PayrollEngineService Build()
         {
             var settingsAccessor = Substitute.For<ISysSettingsAccessor>();
-            settingsAccessor.GetPayrollSettingsAsync().Returns(new ManagePayrollSettings { DecimalInSalaryRegister = 6 });
+            settingsAccessor.GetPayrollSettingsAsync().Returns(new ManagePayrollSettings
+            {
+                DecimalInSalaryRegister = 6,
+                EnableNotReturnFromLeaveLogic = NotReturnFromLeaveLogicEnabled
+            });
             settingsAccessor.GetTimeSettingsAsync().Returns(new ManageTimeSettings
             {
                 EnableTimeEngineAutorun = AutorunEnabled,

@@ -2000,6 +2000,8 @@
     <text name="LeavePaymentTypeLabel">نوع دفع الإجازة</text>
     <text name="LeavePaymentType_PayWithPayroll">الدفع مع الراتب</text>
     <text name="LeavePaymentType_PayInAdvance">الدفع مقدماً</text>
+    <text name="LeavePaymentType_None">لا شيء</text>
+    <text name="LeavePaymentType_PayFullWithPayroll">الدفع كاملاً مع الرواتب</text>
     <text name="PaymentDateLabel">تاريخ الدفع</text>
     <text name="LeaveDatesCannotBeEmpty">تاريخا بداية ونهاية الإجازة مطلوبان.</text>
     <text name="PartialLeaveNotAllowedForLeaveType">الإجازة الجزئية (بالساعات) غير مسموحة لنوع الإجازة: {0}.</text>
@@ -4323,6 +4325,8 @@
     <text name="OvertimeAndSocialSecurity">العمل الإضافي والتأمينات الاجتماعية</text>
     <text name="OffcycleAndBank">خارج الدورة والبنك</text>
     <text name="FnFAndMisc">التسوية النهائية وأخرى</text>
+    <text name="PresentDayCalculation">احتساب أيام الحضور</text>
+    <text name="Benefits">المزايا</text>
     <text name="SysUserOrgUnitData">بيانات وحدات الشركة للمستخدم</text>
     <text name="EmailTemplates">قوالب البريد الإلكتروني</text>
     <text name="EmailTokens">رموز البريد الإلكتروني</text>
@@ -7844,6 +7848,12 @@
     <text name="SeparationBlockedByLaterOnHold">تم إدخال إيقاف صرف لهذا الموظف مسبقاً (من {0} إلى {1}). لا يمكن إضافة سجل إنهاء الخدمة أو تعديله أو حذفه.</text>
     <text name="SeparationBlockedByFullAndFinalPayment">تمت معالجة دفعة نهاية الخدمة النهائية لهذا الموظف ({0}، تاريخ التعويض {1}). لا يمكنك إضافة أو تعديل أو حذف قيد الخروج.</text>
     <text name="SeparationAlreadyEntered">تم إدخال قيد خروج لهذا الموظف مسبقاً ({0}، تاريخ التقديم {1}).</text>
+    <text name="ExitWithoutLeaveReturn">خروج بدون العودة من الإجازة</text>
+    <text name="ExitWithoutLeaveReturnHint">حدد هذا الخيار عندما يغادر الموظف دون العودة من إجازة تتطلب تاريخ عودة. يجب عندها أن يكون تاريخ التقديم وآخر يوم في الخدمة هو تاريخ نهاية الإجازة.</text>
+    <text name="SeparationEmployeeNotReturnedFromLeave">لم يعد الموظف من الإجازة. يرجى إدخال تاريخ العودة من الإجازة، أو تحديد 'خروج بدون العودة من الإجازة' لمتابعة قيد الخروج. الموظف: {0}. نوع الإجازة: {1}، تاريخ بداية الإجازة: {2}، تاريخ نهاية الإجازة: {3}.</text>
+    <text name="SeparationExitWithoutLeaveReturnNeedsPendingLeave">لا يمكن تحديد 'خروج بدون العودة من الإجازة' إلا إذا كان للموظف إجازة بانتظار تاريخ العودة. الموظف: {0}.</text>
+    <text name="SeparationExitWithoutLeaveReturnDatesMustBeLeaveEnd">عند تحديد 'خروج بدون العودة من الإجازة' يجب أن يكون تاريخ التقديم وآخر يوم في الخدمة مطابقين لتاريخ نهاية الإجازة. الموظف: {0}. نوع الإجازة: {1}، تاريخ بداية الإجازة: {2}، تاريخ نهاية الإجازة: {3}. تاريخ التقديم: {4}، آخر يوم في الخدمة: {5}.</text>
+    <text name="FnFEmployeeNotReturnedFromLeave">لم يعد الموظف من الإجازة. يرجى إدخال تاريخ العودة من الإجازة، أو تحديد 'خروج بدون العودة من الإجازة' في خروج الموظف قبل معالجة دفعة التسوية النهائية. الموظف: {0}. نوع الإجازة: {1}، تاريخ بداية الإجازة: {2}، تاريخ نهاية الإجازة: {3}.</text>
     <text name="SubmissionDateCannotBeBlank">لا يمكن ترك تاريخ التقديم فارغاً.</text>
     <text name="LastDayInServiceCannotBeBlank">لا يمكن ترك آخر يوم في الخدمة فارغاً.</text>
     <text name="EmployeeExitList">خروج الموظف</text>

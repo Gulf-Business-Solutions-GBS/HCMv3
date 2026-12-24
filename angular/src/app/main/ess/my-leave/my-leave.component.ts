@@ -264,7 +264,7 @@ export class MyLeaveComponent extends AppComponentBase implements OnInit {
             form.halfdayType = leave.halfdayType ?? HalfdayType.None;
             form.startTime = form.halfdayType === HalfdayType.None ? (leave.startTime ?? '') : '';
             form.endTime = form.halfdayType === HalfdayType.None ? (leave.endTime ?? '') : '';
-            form.leavePaymentType = leave.leavePaymentType || LeavePaymentType.PayWithPayroll;
+            form.leavePaymentType = leave.leavePaymentType ?? LeavePaymentType.None;
             form.paymentDate = this.toInputDate(leave.paymentDate);
             form.isTravelling = !!leave.isTravelling;
             form.primaryDelegate = person(leave.primaryDelegateId, leave.primaryDelegateName);

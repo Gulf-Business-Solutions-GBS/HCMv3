@@ -46,6 +46,14 @@ public class EmployeeSeparation : FullAuditedEntity, IMustHaveTenant
     public virtual SeparationReason SeparationReason { get; set; }
 
     /// <summary>
+    /// Legacy #6007: the employee exits without returning from a leave whose return date is mandatory
+    /// (absconding, resigned while on leave). When ticked, the End Of Service off-cycle payroll is calculated
+    /// although the leave has no return date. Checked on save by
+    /// <see cref="Services.IEmployeeSeparationExitService.EnsureLeaveReturnHandledAsync"/>.
+    /// </summary>
+    public virtual bool ExitWithoutLeaveReturn { get; set; }
+
+    /// <summary>
     /// Set when this separation record is revoked; <c>null</c> means still active/effective.
     /// </summary>
     public virtual DateTime? RevokeDate { get; set; }

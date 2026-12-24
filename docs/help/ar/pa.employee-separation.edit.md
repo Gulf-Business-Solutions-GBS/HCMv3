@@ -87,6 +87,19 @@ permissions: [Pages.PersonnelAdministration.EmployeeSeparations.Create]
 تُدار من البيانات الأساسية العامة ← أسباب الفصل.
 :::
 
+## ExitWithoutLeaveReturn {#EmployeeSeparation.ExitWithoutLeaveReturn}
+<!-- alias: loc:ExitWithoutLeaveReturn, dom:EmployeeSeparation_ExitWithoutLeaveReturn -->
+
+**ما هو.** حدد هذا الخيار عندما يغادر الموظف دون العودة من إجازة تتطلب تاريخ عودة، مثل الانقطاع عن العمل أو الاستقالة أثناء الإجازة. عندها تُحتسب رواتب نهاية الخدمة رغم عدم وجود تاريخ عودة للإجازة.
+
+**مثال.** يُحدد لموظف لم يعد من إجازة سنوية انتهت في 20/03/2023.
+
+**القواعد.** اختياري. بدون التحديد يُرفض قيد الخروج ما دام للموظف إجازة بانتظار تاريخ العودة. مع التحديد يجب أن يكون تاريخ التقديم وآخر يوم في الخدمة هما تاريخ نهاية تلك الإجازة.
+
+:::admin
+يُطبق فقط عند تفعيل منطق عدم العودة من الإجازة في إعدادات الرواتب. يُجرى الفحص نفسه عند إنشاء دفعة التسوية النهائية، لأن قيد الخروج لا يمكن تعديله بعدها.
+:::
+
 ## OnHoldFromDate {#EmployeeSeparation.OnHoldFromDate}
 <!-- alias: loc:OnHoldFromDate, dom:EmployeeSeparation_OnHoldFromDate -->
 

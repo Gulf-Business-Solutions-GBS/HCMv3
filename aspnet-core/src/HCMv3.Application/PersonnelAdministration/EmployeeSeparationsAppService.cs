@@ -29,7 +29,8 @@ namespace HCMv3.PersonnelAdministration;
 /// and does not move on later edits.</description></item>
 /// <item><description><b>PerformValidations</b>: last day not before submission; the stored record's employee must not
 /// be settled or have a later on-hold (<c>ValidatePreviousEntry</c>); the employee being saved must not be settled,
-/// must not already have an un-revoked exit, and must not have a later on-hold.</description></item>
+/// must not already have an un-revoked exit, must not have a later on-hold, and must not be on a leave that still
+/// needs its return date unless "Exit Without Leave Return" is ticked (#6007).</description></item>
 /// <item><description><b>SaveOtherInfo</b>: contract end date, on-hold row, time register days after the last day,
 /// payroll retro date, and advance end of service.</description></item>
 /// <item><description>A newly revoked exit reactivates the employee (<c>ReactivateAfterExitRemoval</c>).</description></item>
@@ -105,6 +106,7 @@ public class EmployeeSeparationsAppService : HCMv3AppServiceBase, IEmployeeSepar
                 PlannedLastDayInService = entity.PlannedLastDayInService,
                 SeparationType = entity.SeparationType,
                 SeparationReasonId = entity.SeparationReasonId,
+                ExitWithoutLeaveReturn = entity.ExitWithoutLeaveReturn,
                 RevokeDate = entity.RevokeDate,
                 OnHoldFromDate = entity.OnHoldFromDate,
                 OnHoldTillDate = entity.OnHoldTillDate,
@@ -150,6 +152,7 @@ public class EmployeeSeparationsAppService : HCMv3AppServiceBase, IEmployeeSepar
         await _exitService.EnsureNotSettledAsync(entity.EmployeeId, entity.SubmissionDate);
         await _exitService.EnsureNoOtherActiveExitAsync(entity.EmployeeId, entity.SubmissionDate, null);
         await _separationOnHoldService.EnsureNoLaterOnHoldAsync(entity, null, null);
+        await _exitService.EnsureLeaveReturnHandledAsync(entity);
 
         // SaveOtherInfo. The exit is saved first so the retro-reason line can name it.
         entity.Id = await _repository.InsertAndGetIdAsync(entity);
@@ -185,6 +188,7 @@ public class EmployeeSeparationsAppService : HCMv3AppServiceBase, IEmployeeSepar
         await _exitService.EnsureNotSettledAsync(entity.EmployeeId, entity.SubmissionDate);
         await _exitService.EnsureNoOtherActiveExitAsync(entity.EmployeeId, entity.SubmissionDate, entity.Id);
         await _separationOnHoldService.EnsureNoLaterOnHoldAsync(entity, previousEmployeeId, previousOnHoldFromDate);
+        await _exitService.EnsureLeaveReturnHandledAsync(entity);
 
         // SaveOtherInfo.
         await _exitService.ApplyAsync(entity);
@@ -291,6 +295,7 @@ public class EmployeeSeparationsAppService : HCMv3AppServiceBase, IEmployeeSepar
             : input.LastDayInService.Date;
         entity.SeparationType = input.SeparationType;
         entity.SeparationReasonId = input.SeparationReasonId;
+        entity.ExitWithoutLeaveReturn = input.ExitWithoutLeaveReturn;
         entity.RevokeDate = input.RevokeDate?.Date;
         entity.OnHoldFromDate = input.OnHoldFromDate?.Date;
         entity.OnHoldTillDate = input.OnHoldTillDate?.Date;
@@ -323,6 +328,7 @@ public class EmployeeSeparationsAppService : HCMv3AppServiceBase, IEmployeeSepar
             SeparationType = entity.SeparationType,
             SeparationReasonId = entity.SeparationReasonId,
             SeparationReasonName = entity.SeparationReason?.NameEn,
+            ExitWithoutLeaveReturn = entity.ExitWithoutLeaveReturn,
             RevokeDate = entity.RevokeDate,
             OnHoldFromDate = entity.OnHoldFromDate,
             OnHoldTillDate = entity.OnHoldTillDate,

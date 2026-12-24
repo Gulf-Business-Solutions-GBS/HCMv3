@@ -113,6 +113,10 @@ public class PayrollControlRecordsAppService : HCMv3AppServiceBase, IPayrollCont
         await ValidateAndComputeCalendarRangeAsync(entity);
 
         await _payrollControlRecordRepository.InsertAsync(entity);
+
+        // Legacy locks the registers in OnSaving, so on ANY save that leaves the period closed or released for
+        // payroll -- not only on the state buttons.
+        await LockRegistersForStateAsync(entity, entity.PeriodState);
     }
 
     [AbpAuthorize(AppPermissions.Pages_PayrollManagement_PayrollControlRecords_Edit)]
@@ -124,6 +128,9 @@ public class PayrollControlRecordsAppService : HCMv3AppServiceBase, IPayrollCont
         await ValidateAndComputeCalendarRangeAsync(entity);
 
         await _payrollControlRecordRepository.UpdateAsync(entity);
+
+        // As in CreateAsync: legacy OnSaving locks the registers whenever the saved flags say closed or released.
+        await LockRegistersForStateAsync(entity, entity.PeriodState);
     }
 
     /// <summary>

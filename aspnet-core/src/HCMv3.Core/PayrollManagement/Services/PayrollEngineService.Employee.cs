@@ -171,6 +171,24 @@ public partial class PayrollEngineService
                                    && notReturnAbsence != null
                                    && notReturnAbsence.EndDate < payInDate;
 
+        // Legacy #6007 (lines 959-966, and SimulationPayrollHelper 844-849): End Of Service for an exit marked
+        // "Exit Without Leave Return" is calculated normally. The days after the leave's end are already Absent
+        // in the time register, so only the amounts actually due are paid.
+        if (isNotReturnFromLeave
+            && input.PayrollRunType == PayrollRunType.OffCycle
+            && input.OffCycleReason == PayrollOffCycleReasons.EndOfService)
+        {
+            var exitWithoutLeaveReturn = _employeeSeparationRepository.GetAll()
+                .Where(r => r.EmployeeId == employee.Id && r.RevokeDate == null)
+                .OrderByDescending(r => r.SubmissionDate)
+                .Select(r => (bool?)r.ExitWithoutLeaveReturn)
+                .FirstOrDefault();
+            if (exitWithoutLeaveReturn == true)
+            {
+                isNotReturnFromLeave = false;
+            }
+        }
+
         if (IsSimulationRun(input))
         {
             // Legacy SimulationPayrollHelper.CreateSimulationSalaryRegister lines 838-1105: the simulation's

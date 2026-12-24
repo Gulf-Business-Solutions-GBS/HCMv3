@@ -201019,6 +201019,7 @@ export class CreateOrEditEmployeeSeparationDto implements ICreateOrEditEmployeeS
     plannedLastDayInService!: DateTime;
     separationType!: SeparationType;
     separationReasonId!: number;
+    exitWithoutLeaveReturn!: boolean;
     revokeDate!: DateTime | undefined;
     onHoldFromDate!: DateTime | undefined;
     onHoldTillDate!: DateTime | undefined;
@@ -201053,6 +201054,7 @@ export class CreateOrEditEmployeeSeparationDto implements ICreateOrEditEmployeeS
             this.plannedLastDayInService = _data["plannedLastDayInService"] ? DateTime.fromISO(_data["plannedLastDayInService"].toString()) : undefined as any;
             this.separationType = _data["separationType"];
             this.separationReasonId = _data["separationReasonId"];
+            this.exitWithoutLeaveReturn = _data["exitWithoutLeaveReturn"];
             this.revokeDate = _data["revokeDate"] ? DateTime.fromISO(_data["revokeDate"].toString()) : undefined as any;
             this.onHoldFromDate = _data["onHoldFromDate"] ? DateTime.fromISO(_data["onHoldFromDate"].toString()) : undefined as any;
             this.onHoldTillDate = _data["onHoldTillDate"] ? DateTime.fromISO(_data["onHoldTillDate"].toString()) : undefined as any;
@@ -201087,6 +201089,7 @@ export class CreateOrEditEmployeeSeparationDto implements ICreateOrEditEmployeeS
         data["plannedLastDayInService"] = this.plannedLastDayInService ? this.plannedLastDayInService.toString() : undefined as any;
         data["separationType"] = this.separationType;
         data["separationReasonId"] = this.separationReasonId;
+        data["exitWithoutLeaveReturn"] = this.exitWithoutLeaveReturn;
         data["revokeDate"] = this.revokeDate ? this.revokeDate.toString() : undefined as any;
         data["onHoldFromDate"] = this.onHoldFromDate ? this.onHoldFromDate.toString() : undefined as any;
         data["onHoldTillDate"] = this.onHoldTillDate ? this.onHoldTillDate.toString() : undefined as any;
@@ -201114,6 +201117,7 @@ export interface ICreateOrEditEmployeeSeparationDto {
     plannedLastDayInService: DateTime;
     separationType: SeparationType;
     separationReasonId: number;
+    exitWithoutLeaveReturn: boolean;
     revokeDate: DateTime | undefined;
     onHoldFromDate: DateTime | undefined;
     onHoldTillDate: DateTime | undefined;
@@ -233195,6 +233199,7 @@ export class EmployeeSeparationDto implements IEmployeeSeparationDto {
     separationType!: SeparationType;
     separationReasonId!: number;
     separationReasonName!: string | undefined;
+    exitWithoutLeaveReturn!: boolean;
     revokeDate!: DateTime | undefined;
     onHoldFromDate!: DateTime | undefined;
     onHoldTillDate!: DateTime | undefined;
@@ -233223,6 +233228,7 @@ export class EmployeeSeparationDto implements IEmployeeSeparationDto {
             this.separationType = _data["separationType"];
             this.separationReasonId = _data["separationReasonId"];
             this.separationReasonName = _data["separationReasonName"];
+            this.exitWithoutLeaveReturn = _data["exitWithoutLeaveReturn"];
             this.revokeDate = _data["revokeDate"] ? DateTime.fromISO(_data["revokeDate"].toString()) : undefined as any;
             this.onHoldFromDate = _data["onHoldFromDate"] ? DateTime.fromISO(_data["onHoldFromDate"].toString()) : undefined as any;
             this.onHoldTillDate = _data["onHoldTillDate"] ? DateTime.fromISO(_data["onHoldTillDate"].toString()) : undefined as any;
@@ -233251,6 +233257,7 @@ export class EmployeeSeparationDto implements IEmployeeSeparationDto {
         data["separationType"] = this.separationType;
         data["separationReasonId"] = this.separationReasonId;
         data["separationReasonName"] = this.separationReasonName;
+        data["exitWithoutLeaveReturn"] = this.exitWithoutLeaveReturn;
         data["revokeDate"] = this.revokeDate ? this.revokeDate.toString() : undefined as any;
         data["onHoldFromDate"] = this.onHoldFromDate ? this.onHoldFromDate.toString() : undefined as any;
         data["onHoldTillDate"] = this.onHoldTillDate ? this.onHoldTillDate.toString() : undefined as any;
@@ -233272,6 +233279,7 @@ export interface IEmployeeSeparationDto {
     separationType: SeparationType;
     separationReasonId: number;
     separationReasonName: string | undefined;
+    exitWithoutLeaveReturn: boolean;
     revokeDate: DateTime | undefined;
     onHoldFromDate: DateTime | undefined;
     onHoldTillDate: DateTime | undefined;
@@ -351167,6 +351175,10 @@ export class PayrollSettingsListDto implements IPayrollSettingsListDto {
     clientId!: string | undefined;
     defaultWorkingHours!: number;
     payslipSignature!: boolean;
+    regularLeaveEncashOnBasicPayOnly!: boolean;
+    fnFLeaveEncashOnBasicPayOnly!: boolean;
+    showBillingTypeInPaymentScreen!: boolean;
+    autoUpdateLoanRecoveryEndDate!: boolean;
 
     constructor(data?: IPayrollSettingsListDto) {
         if (data) {
@@ -351183,6 +351195,10 @@ export class PayrollSettingsListDto implements IPayrollSettingsListDto {
             this.clientId = _data["clientId"];
             this.defaultWorkingHours = _data["defaultWorkingHours"];
             this.payslipSignature = _data["payslipSignature"];
+            this.regularLeaveEncashOnBasicPayOnly = _data["regularLeaveEncashOnBasicPayOnly"];
+            this.fnFLeaveEncashOnBasicPayOnly = _data["fnFLeaveEncashOnBasicPayOnly"];
+            this.showBillingTypeInPaymentScreen = _data["showBillingTypeInPaymentScreen"];
+            this.autoUpdateLoanRecoveryEndDate = _data["autoUpdateLoanRecoveryEndDate"];
         }
     }
 
@@ -351199,6 +351215,10 @@ export class PayrollSettingsListDto implements IPayrollSettingsListDto {
         data["clientId"] = this.clientId;
         data["defaultWorkingHours"] = this.defaultWorkingHours;
         data["payslipSignature"] = this.payslipSignature;
+        data["regularLeaveEncashOnBasicPayOnly"] = this.regularLeaveEncashOnBasicPayOnly;
+        data["fnFLeaveEncashOnBasicPayOnly"] = this.fnFLeaveEncashOnBasicPayOnly;
+        data["showBillingTypeInPaymentScreen"] = this.showBillingTypeInPaymentScreen;
+        data["autoUpdateLoanRecoveryEndDate"] = this.autoUpdateLoanRecoveryEndDate;
         return data;
     }
 }
@@ -351208,6 +351228,10 @@ export interface IPayrollSettingsListDto {
     clientId: string | undefined;
     defaultWorkingHours: number;
     payslipSignature: boolean;
+    regularLeaveEncashOnBasicPayOnly: boolean;
+    fnFLeaveEncashOnBasicPayOnly: boolean;
+    showBillingTypeInPaymentScreen: boolean;
+    autoUpdateLoanRecoveryEndDate: boolean;
 }
 
 export class PayrollSheetCustom023ReportOutput implements IPayrollSheetCustom023ReportOutput {

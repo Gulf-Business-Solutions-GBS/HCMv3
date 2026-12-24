@@ -79,6 +79,80 @@ public class EmployeeFnFPaymentsAppService_Tests : FullAndFinalTestBase
         UsingDbContext(context => context.Set<EmployeeFnFPayment>().Any(f => f.EmployeeId == seeded.EmployeeId && !f.IsDeleted).ShouldBeFalse());
     }
 
+    /// <summary>A leave 01/05/2024-20/05/2024 with a mandatory return date and none entered (legacy #6007).</summary>
+    private void SeedLeaveWithoutReturnDate(int employeeId)
+    {
+        var tenantId = AbpSession.TenantId ?? 1;
+        UsingDbContext(context =>
+        {
+            var settings = context.Set<HCMv3.SystemSettings.ManagePayrollSettings>().FirstOrDefault(s => s.TenantId == tenantId)
+                           ?? context.Set<HCMv3.SystemSettings.ManagePayrollSettings>()
+                               .Add(new HCMv3.SystemSettings.ManagePayrollSettings { TenantId = tenantId }).Entity;
+            settings.EnableNotReturnFromLeaveLogic = true;
+        });
+
+        var absenceTypeId = UsingDbContext(context => context.Set<HCMv3.PayrollManagement.AbsenceType>().Add(new HCMv3.PayrollManagement.AbsenceType
+        {
+            TenantId = tenantId,
+            NameEn = "Annual " + Guid.NewGuid(),
+            NameAr = "AT",
+            IsActive = true,
+            IsPaid = true,
+            IsReturnDateRequired = true
+        }).Entity).Id;
+
+        UsingDbContext(context => context.Set<EmployeeAbsence>().Add(new EmployeeAbsence
+        {
+            TenantId = tenantId,
+            EmployeeId = employeeId,
+            AbsenceTypeId = absenceTypeId,
+            StartDate = new DateTime(2024, 5, 1),
+            EndDate = new DateTime(2024, 5, 20),
+            InitialEndDate = new DateTime(2024, 5, 20),
+            CalendarDays = 20,
+            TotalLeaveDays = 20
+        }));
+    }
+
+    [Fact]
+    public async Task Should_Reject_Create_While_The_Leaver_Has_Not_Returned_From_Leave()
+    {
+        //Arrange
+        var seeded = SeedLeaver(new DateTime(2020, 7, 1), LastDay, SeparationType.Termination);
+        SeedLeaveWithoutReturnDate(seeded.EmployeeId);
+
+        //Act
+        var ex = await Should.ThrowAsync<UserFriendlyException>(() => _appService.CreateOrEdit(new CreateOrEditEmployeeFnFPaymentDto
+        {
+            EmployeeId = seeded.EmployeeId,
+            CompensationDate = LastDay
+        }));
+
+        //Assert
+        ex.Message.ShouldContain("has not returned from leave");
+        ex.Message.ShouldContain("Full & Final");
+        UsingDbContext(context => context.Set<EmployeeFnFPayment>().Any(f => f.EmployeeId == seeded.EmployeeId && !f.IsDeleted).ShouldBeFalse());
+    }
+
+    [Fact]
+    public async Task Should_Create_When_The_Exit_Is_Marked_Exit_Without_Leave_Return()
+    {
+        //Arrange
+        var seeded = SeedLeaver(new DateTime(2020, 7, 1), LastDay, SeparationType.Termination);
+        SeedLeaveWithoutReturnDate(seeded.EmployeeId);
+        UsingDbContext(context => context.Set<EmployeeSeparation>().Find(seeded.SeparationId).ExitWithoutLeaveReturn = true);
+
+        //Act
+        await _appService.CreateOrEdit(new CreateOrEditEmployeeFnFPaymentDto
+        {
+            EmployeeId = seeded.EmployeeId,
+            CompensationDate = LastDay
+        });
+
+        //Assert
+        UsingDbContext(context => context.Set<EmployeeFnFPayment>().Any(f => f.EmployeeId == seeded.EmployeeId && !f.IsDeleted).ShouldBeTrue());
+    }
+
     [Fact]
     public async Task Should_Update_FnFPayment_And_Replace_The_Gratuity_Row()
     {

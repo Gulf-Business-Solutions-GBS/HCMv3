@@ -2015,6 +2015,8 @@
     <text name="LeavePaymentTypeLabel">Leave Payment Type</text>
     <text name="LeavePaymentType_PayWithPayroll">Pay With Payroll</text>
     <text name="LeavePaymentType_PayInAdvance">Pay In Advance</text>
+    <text name="LeavePaymentType_None">None</text>
+    <text name="LeavePaymentType_PayFullWithPayroll">Pay Full With Payroll</text>
     <text name="PaymentDateLabel">Payment Date</text>
     <text name="LeaveDatesCannotBeEmpty">The leave start and end dates are required.</text>
     <text name="PartialLeaveNotAllowedForLeaveType">Partial (hourly) leave is not allowed for leave type: {0}.</text>
@@ -4344,9 +4346,9 @@
     <text name="ApplyAnnualleaveNoImpactLogic">Apply Annual Leave No Impact Logic</text>
     <text name="EnablePayrollEngineAutorun">Enable Payroll Engine Autorun</text>
     <text name="Decimal6RoundingFrom">Decimal 6 Rounding From</text>
-    <text name="FullMonthLeaveAdjForFixedDays">Full Month Leave Adjustment For Fixed Days</text>
-    <text name="PayLeaveAsPerCutoff">Pay Leave As Per Cutoff</text>
-    <text name="DecimalInSalaryRegister">Decimal In Salary Register</text>
+    <text name="FullMonthLeaveAdjForFixedDays">Full Month Leave Adjustment (For Fixed Days)</text>
+    <text name="PayLeaveAsPerCutoff">Pay Leave As Per Cutoff (Not Return From Leave)</text>
+    <text name="DecimalInSalaryRegister">Calculate decimal places in salary register</text>
     <text name="DefaultLeavePaymentType">Default Leave Payment Type</text>
     <text name="AllowDeleteBackdatedSalaryRegister">Allow Delete Backdated Salary Register</text>
     <text name="AutoFillFnFCompensation">Auto Fill FnF Compensation</text>
@@ -4384,6 +4386,8 @@
     <text name="OvertimeAndSocialSecurity">Overtime And Social Security</text>
     <text name="OffcycleAndBank">Offcycle And Bank</text>
     <text name="FnFAndMisc">FnF And Misc</text>
+    <text name="PresentDayCalculation">Present Day Calculation</text>
+    <text name="Benefits">Benefits</text>
     <text name="SysUserOrgUnitData">User Org Unit Data (RLS)</text>
     <text name="EmailTemplates">Email Templates</text>
     <text name="EmailTokens">Email Tokens</text>
@@ -8009,6 +8013,12 @@
     <text name="SeparationBlockedByLaterOnHold">An on-hold has already been entered for this employee (from {0} to {1}). You cannot add, edit, or delete the exit entry.</text>
     <text name="SeparationBlockedByFullAndFinalPayment">The Full &amp; Final payment has already been processed for this employee ({0}, compensation date {1}). You cannot add, edit, or delete the exit entry.</text>
     <text name="SeparationAlreadyEntered">An exit entry has already been made for this employee ({0}, submission date {1}).</text>
+    <text name="ExitWithoutLeaveReturn">Exit Without Leave Return</text>
+    <text name="ExitWithoutLeaveReturnHint">Tick when the employee leaves without coming back from a leave that needs a return date. Submission date and last day in service must then be the leave end date.</text>
+    <text name="SeparationEmployeeNotReturnedFromLeave">Employee has not returned from leave. Please enter the Return Date of the leave, or check 'Exit Without Leave Return' to proceed with the exit entry. Employee: {0}. Leave Type: {1}, Leave Start Date: {2}, Leave End Date: {3}.</text>
+    <text name="SeparationExitWithoutLeaveReturnNeedsPendingLeave">'Exit Without Leave Return' can be checked only when employee has a leave with pending Return Date. Employee: {0}.</text>
+    <text name="SeparationExitWithoutLeaveReturnDatesMustBeLeaveEnd">When 'Exit Without Leave Return' is checked, Submission Date and Last Day In Service must be same as Leave End Date. Employee: {0}. Leave Type: {1}, Leave Start Date: {2}, Leave End Date: {3}. Submission Date: {4}, Last Day In Service: {5}.</text>
+    <text name="FnFEmployeeNotReturnedFromLeave">Employee has not returned from leave. Please enter the Return Date of the leave, or check 'Exit Without Leave Return' in Employee Exit before processing the Full &amp; Final payment. Employee: {0}. Leave Type: {1}, Leave Start Date: {2}, Leave End Date: {3}.</text>
     <text name="SubmissionDateCannotBeBlank">Submission Date cannot be blank.</text>
     <text name="LastDayInServiceCannotBeBlank">Last Day In Service cannot be blank.</text>
     <text name="EmployeeExitList">Employee Exit</text>
