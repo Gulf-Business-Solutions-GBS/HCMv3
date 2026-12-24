@@ -144,7 +144,7 @@ public class EmployeeSeparationsAppService_LeaveReturn_Tests : AppTestBase
 
         // Assert
         ex.Message.ShouldContain("has not returned from leave");
-        ex.Message.ShouldContain("20/03/2023");
+        ex.Message.ShouldContain(LeaveEnd.ToString("dd/MM/yyyy"));
         StoredExit(employeeId).ShouldBeNull();
     }
 

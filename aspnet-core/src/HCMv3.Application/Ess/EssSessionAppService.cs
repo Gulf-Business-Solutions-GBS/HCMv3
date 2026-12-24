@@ -54,6 +54,13 @@ public class EssSessionAppService : HCMv3AppServiceBase, IEssSessionAppService
             EmployeeId = employeeId
         };
 
+        // Before the unlinked return, deliberately. Which transactions the tenant has switched on is a fact
+        // about the tenant and this user's permissions, not about their employee record -- and the menu
+        // hides every entry that is not in this list. Left empty for an unlinked user (an administrator,
+        // typically), it emptied the whole self-service menu down to group headings with nothing under
+        // them, so the screens that explain the missing link could not be reached at all.
+        result.AvailableTransactionTypes = await GetAvailableTransactionTypesAsync();
+
         // Returned rather than thrown. An unlinked user is a setup gap for HR to close, not an error the
         // employee did anything to cause -- the shell shows an explanation instead of a stack trace or a
         // silently empty page.
@@ -105,8 +112,6 @@ public class EssSessionAppService : HCMv3AppServiceBase, IEssSessionAppService
                              && r.WorkflowRequest.RequestStatus == RequestStatus.Open);
 
         result.PendingApprovalCount = pendingApprovals + pendingFeedback;
-
-        result.AvailableTransactionTypes = await GetAvailableTransactionTypesAsync();
 
         // The other side of the workflow: what this employee is waiting on somebody else for. Most people
         // are on both sides, so the landing page has to distinguish the two counts rather than show one

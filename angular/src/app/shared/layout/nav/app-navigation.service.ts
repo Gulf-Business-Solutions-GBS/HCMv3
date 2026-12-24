@@ -3658,6 +3658,15 @@ export class AppNavigationService {
         for (let i = 0; i < menuItem.items.length; i++) {
             let subMenuItem = menuItem.items[i];
 
+            // A self-service entry whose transaction is switched off is hidden by showMenuItem, so it must
+            // not keep its group alive either -- or the group renders as a heading with nothing under it.
+            if (
+                subMenuItem.transactionTypes?.length &&
+                !subMenuItem.transactionTypes.some((type) => this._essMenuCatalog.isEnabled(type))
+            ) {
+                continue;
+            }
+
             if (subMenuItem.permissionName === '' || subMenuItem.permissionName === null) {
                 if (subMenuItem.route) {
                     return true;

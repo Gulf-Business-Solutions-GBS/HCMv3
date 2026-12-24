@@ -96,6 +96,19 @@ public class EssSessionAppService_Tests : AppTestBase
     }
 
     [Fact]
+    public async Task Should_Offer_Switched_On_Transaction_Types_To_An_Unlinked_User()
+    {
+        // The menu hides every entry missing from this list. An administrator with no employee record
+        // would otherwise see the self-service groups with nothing under them.
+        EnableEssForType("EmployeeAbsence");
+
+        var context = await _essSessionAppService.GetEssContext();
+
+        context.IsLinkedToEmployee.ShouldBeFalse();
+        context.AvailableTransactionTypes.ShouldContain(t => t.Code == "EmployeeAbsence");
+    }
+
+    [Fact]
     public async Task Should_Resolve_The_Signed_In_User_To_Their_Employee()
     {
         var employeeId = CreateCurrentUserEmployee("ESS100");

@@ -60,6 +60,12 @@ public class EssContextDto
     /// The transaction types this user may raise: ESS-enabled and active in the catalog, and permitted to
     /// them. Ordered for display. The menu is built from this rather than hardcoded, so enabling a seventh
     /// transaction type is a catalog row, not a menu code change.
+    ///
+    /// <para>
+    /// Filled in for an unlinked user as well. They still cannot raise anything -- every screen checks
+    /// <see cref="IsLinkedToEmployee"/> and says so -- but the menu must be able to lead them to that
+    /// explanation rather than show groups with nothing in them.
+    /// </para>
     /// </summary>
     public List<EssTransactionTypeDto> AvailableTransactionTypes { get; set; } = new List<EssTransactionTypeDto>();
 }
