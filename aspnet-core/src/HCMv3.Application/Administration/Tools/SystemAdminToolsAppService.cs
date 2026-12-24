@@ -37,12 +37,15 @@ public class SystemAdminToolsAppService : HCMv3AppServiceBase, ISystemAdminTools
     private readonly IRepository<Employee> _employeeRepository;
     private readonly ISysSettingsAccessor _sysSettingsAccessor;
     private readonly ITimeAttendanceIntegrationService _timeAttendanceIntegrationService;
+    private readonly HCMv3.PersonnelAdministration.Services.IProbationEndDateService _probationEndDateService;
 
     public SystemAdminToolsAppService(
         IRepository<Employee> employeeRepository,
         ISysSettingsAccessor sysSettingsAccessor,
-        ITimeAttendanceIntegrationService timeAttendanceIntegrationService)
+        ITimeAttendanceIntegrationService timeAttendanceIntegrationService,
+        HCMv3.PersonnelAdministration.Services.IProbationEndDateService probationEndDateService)
     {
+        _probationEndDateService = probationEndDateService;
         _employeeRepository = employeeRepository;
         _sysSettingsAccessor = sysSettingsAccessor;
         _timeAttendanceIntegrationService = timeAttendanceIntegrationService;
@@ -62,16 +65,9 @@ public class SystemAdminToolsAppService : HCMv3AppServiceBase, ISystemAdminTools
             throw new UserFriendlyException(L("PersonnelSettingsNotConfigured"));
         }
 
-        // Legacy Employee.GetProbationEndDate (HCM10.Module Employee.cs line 2159) has two branches. Only
-        // the CalendarDays branch is available in this port: Employee.ProbationEndDate's own XML docs record
-        // that the WorkingDays branch (which walks DutyPeriod/HolidayCalendar/unpaid EmployeeAbsence rows,
-        // legacy lines 2169-2230) was not ported. Failing loudly beats silently writing calendar-day dates
-        // over every employee of a working-days tenant.
-        if (personnelSettings.ProbationDaysCalculation != ProbationDaysCalculation.CalendarDays)
-        {
-            throw new UserFriendlyException(L("ProbationRecalculationSupportsCalendarDaysOnly"));
-        }
-
+        // Legacy uscSystemConfigPanel line 746: emp.GetProbationEndDate() for every active employee, in whichever
+        // mode ManagePersonnelSettings.ProbationDaysCalculation selects. IProbationEndDateService covers both:
+        // joining date plus the probation days in Calendar Days mode, the working-days walk otherwise.
         var employees = _employeeRepository.GetAll()
             .Where(r => r.Status == EmployeeStatus.Active)
             .OrderBy(r => r.Code)
@@ -79,7 +75,7 @@ public class SystemAdminToolsAppService : HCMv3AppServiceBase, ISystemAdminTools
 
         foreach (var employee in employees)
         {
-            var newProbationEndDate = employee.JoiningDate.AddDays(employee.ProbationDays);
+            var newProbationEndDate = await _probationEndDateService.CalculateAsync(employee.Id);
             if (employee.ProbationEndDate == newProbationEndDate)
             {
                 result.SkippedCount++;

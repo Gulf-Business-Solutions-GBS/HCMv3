@@ -37,6 +37,8 @@ public class EmployeesAppService : HCMv3AppServiceBase, IEmployeesAppService
     private readonly IActiveEmployeeLimitChecker _activeEmployeeLimitChecker;
     private readonly HCMv3.PersonnelAdministration.Services.IEmployeeJoiningDateChangeService _joiningDateChangeService;
 
+    private readonly HCMv3.PersonnelAdministration.Services.IProbationEndDateService _probationEndDateService;
+
     public EmployeesAppService(
         IRepository<Employee> employeeRepository,
         IEmployeeCodeGenerator employeeCodeGenerator,
@@ -45,8 +47,10 @@ public class EmployeesAppService : HCMv3AppServiceBase, IEmployeesAppService
         HCMv3.SystemSettings.Services.ISysSettingsAccessor sysSettingsAccessor,
         IRepository<HCMv3.PayrollManagement.EmployeeWageAccount> employeeWageAccountRepository,
         IActiveEmployeeLimitChecker activeEmployeeLimitChecker,
-        HCMv3.PersonnelAdministration.Services.IEmployeeJoiningDateChangeService joiningDateChangeService)
+        HCMv3.PersonnelAdministration.Services.IEmployeeJoiningDateChangeService joiningDateChangeService,
+        HCMv3.PersonnelAdministration.Services.IProbationEndDateService probationEndDateService)
     {
+        _probationEndDateService = probationEndDateService;
         _joiningDateChangeService = joiningDateChangeService;
         _activeEmployeeLimitChecker = activeEmployeeLimitChecker;
         _employeeWageAccountRepository = employeeWageAccountRepository;
@@ -172,6 +176,34 @@ public class EmployeesAppService : HCMv3AppServiceBase, IEmployeesAppService
             EntityImageKinds.EmployeePhoto, employee.TenantId, employee.Id, null, input.Photo);
 
         await CopyWageAccountsOnHireAsync(employee, input.CopyWageAccountsFromEmployeeId);
+
+        await ApplyWorkingDaysProbationAsync(employee);
+    }
+
+    /// <summary>
+    /// Legacy <c>Employee.GetProbationEndDate</c>, "Working Days" branch: with
+    /// <c>ManagePersonnelSettings.ProbationDaysCalculation</c> = Working Days, holidays, week-offs, rest days,
+    /// unpaid leave and absent days do not count towards the probation days, so the end date moves out.
+    /// <see cref="ApplyComputedFields"/> has already stored the calendar-days date, which is the answer in
+    /// Calendar Days mode and legacy's own fallback.
+    /// </summary>
+    private async Task ApplyWorkingDaysProbationAsync(Employee employee)
+    {
+        var personnelSettings = await _sysSettingsAccessor.GetPersonnelSettingsAsync();
+        if (personnelSettings == null
+            || personnelSettings.ProbationDaysCalculation != HCMv3.SystemSettings.ProbationDaysCalculation.WorkingDays)
+        {
+            return;
+        }
+
+        // The walk reads the employee, duty periods and leave back by query, so pending changes go in first.
+        await CurrentUnitOfWork.SaveChangesAsync();
+
+        var probationEndDate = await _probationEndDateService.CalculateAsync(employee.Id);
+        if (probationEndDate != default)
+        {
+            employee.ProbationEndDate = probationEndDate;
+        }
     }
 
     /// <summary>
@@ -262,6 +294,8 @@ public class EmployeesAppService : HCMv3AppServiceBase, IEmployeesAppService
         await _joiningDateChangeService.ApplyAsync(employee, previousJoiningDate);
 
         await _employeeRepository.UpdateAsync(employee);
+
+        await ApplyWorkingDaysProbationAsync(employee);
     }
 
     [AbpAuthorize(AppPermissions.Pages_PersonnelAdministration_Employees_Delete)]
@@ -299,8 +333,8 @@ public class EmployeesAppService : HCMv3AppServiceBase, IEmployeesAppService
     {
         employee.ApplyFullNames();
 
-        // Calendar-days probation calculation only (legacy "Working Days" branch depends on
-        // DutyPeriod/HolidayCalendar/TimeRegister -- Wave B/TimeManagement, not available yet).
+        // The calendar-days date. In Working Days mode ApplyWorkingDaysProbationAsync replaces it once the
+        // employee is saved.
         employee.ProbationEndDate = employee.JoiningDate.AddDays(employee.ProbationDays);
     }
 

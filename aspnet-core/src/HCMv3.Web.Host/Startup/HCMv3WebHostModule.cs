@@ -139,6 +139,11 @@ public class HCMv3WebHostModule : AbpModule
         // Policy has a notification switched on and the matching Notification Config exists.
         workManager.Add(IocManager.Resolve<MissedPunchNotificationWorker>());
 
+        // The daily sponsor / government job title quota recount (legacy Hangfire job
+        // CalculateSponsorJobTitleQuota); a no-op per tenant unless
+        // ManagePersonnelSettings.EnableSponsorGovtJobTitleQuota is on.
+        workManager.Add(IocManager.Resolve<HCMv3.GovtRelationsManagement.SponsorJobTitleQuotaBackgroundWorker>());
+
         // The access-control database transfer, middle-tier dump and MySQL import (legacy Hangfire jobs); each is
         // a no-op per tenant unless its ManageTimeSettings flag is on and the Integration Center holds the
         // connection string.

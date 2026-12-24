@@ -187,4 +187,79 @@ public class ProbationEndDate_Tests : EssLeaveWorkflowTestBase
 
         ProbationEndOf(employeeId).ShouldBe(joining.AddDays(30));
     }
+
+    /// <summary>
+    /// Legacy <c>Employee.OnChanged</c>: saving the employee stores <c>GetProbationEndDate()</c>, which in Working
+    /// Days mode skips the week-offs -- not the plain joining date plus probation days.
+    /// </summary>
+    [Fact]
+    public async Task Saving_The_Employee_In_Working_Days_Mode_Should_Store_The_Working_Days_Date()
+    {
+        var joining = NextSunday(DateTime.Today.AddDays(-40));
+        var employeeId = GivenAnEmployeeOnProbation("PRB160", joining, probationDays: 10);
+        SetupFridaySaturdayWeekend(employeeId);
+        SetProbationMode(ProbationDaysCalculation.WorkingDays);
+
+        var employees = Resolve<IEmployeesAppService>();
+        var forEdit = await employees.GetEmployeeForEdit(new Abp.Application.Services.Dto.EntityDto(employeeId));
+        forEdit.Employee.CivilID = 286010112345;
+
+        await employees.CreateOrEdit(forEdit.Employee);
+
+        ProbationEndOf(employeeId).ShouldBe(joining.AddDays(12));
+    }
+
+    [Fact]
+    public async Task Saving_The_Employee_In_Calendar_Days_Mode_Should_Store_Joining_Plus_Probation_Days()
+    {
+        var joining = NextSunday(DateTime.Today.AddDays(-40));
+        var employeeId = GivenAnEmployeeOnProbation("PRB170", joining, probationDays: 10);
+        SetupFridaySaturdayWeekend(employeeId);
+        SetProbationMode(ProbationDaysCalculation.CalendarDays);
+
+        var employees = Resolve<IEmployeesAppService>();
+        var forEdit = await employees.GetEmployeeForEdit(new Abp.Application.Services.Dto.EntityDto(employeeId));
+        forEdit.Employee.CivilID = 286010112346;
+
+        await employees.CreateOrEdit(forEdit.Employee);
+
+        ProbationEndOf(employeeId).ShouldBe(joining.AddDays(10));
+    }
+
+    /// <summary>Legacy uscSystemConfigPanel "Recalculate ProbationDays": works in Working Days mode too.</summary>
+    [Fact]
+    public async Task The_Recalculate_Tool_Should_Use_The_Working_Days_Calculation_When_That_Mode_Is_Set()
+    {
+        var joining = NextSunday(DateTime.Today.AddDays(-40));
+        var employeeId = GivenAnEmployeeOnProbation("PRB180", joining, probationDays: 10);
+        SetupFridaySaturdayWeekend(employeeId);
+        UsingDbContext(context => context.Set<Employee>().Single(e => e.Id == employeeId).Status = EmployeeStatus.Active);
+        SetProbationMode(ProbationDaysCalculation.WorkingDays);
+
+        var tools = Resolve<HCMv3.Administration.Tools.ISystemAdminToolsAppService>();
+        var result = await tools.RecalculateProbationEndDates();
+
+        result.AffectedCount.ShouldBeGreaterThanOrEqualTo(1);
+        ProbationEndOf(employeeId).ShouldBe(joining.AddDays(12));
+    }
+
+    [Fact]
+    public async Task The_Recalculate_Tool_Should_Use_Calendar_Days_When_That_Mode_Is_Set()
+    {
+        var joining = NextSunday(DateTime.Today.AddDays(-40));
+        var employeeId = GivenAnEmployeeOnProbation("PRB190", joining, probationDays: 10);
+        SetupFridaySaturdayWeekend(employeeId);
+        UsingDbContext(context =>
+        {
+            var employee = context.Set<Employee>().Single(e => e.Id == employeeId);
+            employee.Status = EmployeeStatus.Active;
+            employee.ProbationEndDate = joining.AddDays(99);
+        });
+        SetProbationMode(ProbationDaysCalculation.CalendarDays);
+
+        var tools = Resolve<HCMv3.Administration.Tools.ISystemAdminToolsAppService>();
+        await tools.RecalculateProbationEndDates();
+
+        ProbationEndOf(employeeId).ShouldBe(joining.AddDays(10));
+    }
 }

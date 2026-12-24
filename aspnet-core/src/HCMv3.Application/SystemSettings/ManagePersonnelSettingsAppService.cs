@@ -9,6 +9,7 @@ using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
 using HCMv3.SystemSettings.Dto;
+using HCMv3.SystemSettings.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace HCMv3.SystemSettings;
@@ -18,19 +19,32 @@ namespace HCMv3.SystemSettings;
 /// <c>HCM10.Module.BusinessObjects.SysSettings.ManagePersonnelSettings</c>). Legacy <c>OnDeleting</c>
 /// unconditionally throws ("You can't delete record. Please contact administrator.") -- ported to
 /// <see cref="DeletePersonnelSettings"/>.
+///
+/// <para>
+/// Legacy keeps ONE record per tenant: <c>SysService.GetPersonnelSettings</c> creates it on the first read and
+/// <c>CustomizeAllActionController</c> switches New and Delete off for the settings screens. So the list read
+/// creates the record when it is missing, and a second record is refused.
+/// </para>
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_SystemSettings_PersonnelSettings)]
 public class ManagePersonnelSettingsAppService : HCMv3AppServiceBase, IManagePersonnelSettingsAppService
 {
     private readonly IRepository<ManagePersonnelSettings> _repository;
+    private readonly ISysSettingsAccessor _sysSettingsAccessor;
 
-    public ManagePersonnelSettingsAppService(IRepository<ManagePersonnelSettings> repository)
+    public ManagePersonnelSettingsAppService(
+        IRepository<ManagePersonnelSettings> repository,
+        ISysSettingsAccessor sysSettingsAccessor)
     {
         _repository = repository;
+        _sysSettingsAccessor = sysSettingsAccessor;
     }
 
     public async Task<PagedResultDto<PersonnelSettingsListDto>> GetPersonnelSettingsList(PagedAndSortedResultRequestDto input)
     {
+        // Legacy GetPersonnelSettings: the first read creates the tenant's record.
+        await _sysSettingsAccessor.GetPersonnelSettingsAsync();
+
         var query = _repository.GetAll();
 
         var totalCount = await query.CountAsync();
@@ -72,6 +86,11 @@ public class ManagePersonnelSettingsAppService : HCMv3AppServiceBase, IManagePer
 
     private async Task CreateAsync(PersonnelSettingsEditDto input)
     {
+        if (await _repository.GetAll().AnyAsync())
+        {
+            throw new UserFriendlyException(L("SystemSettingsRecordAlreadyExists"));
+        }
+
         var entity = MapToEntity(input, new ManagePersonnelSettings());
         entity.TenantId = AbpSession.TenantId ?? 0;
 

@@ -19,7 +19,6 @@ import { SubHeaderComponent } from '@app/shared/common/sub-header/sub-header.com
 import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
-import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 
 @Component({
     templateUrl: './manage-personnel-settings.component.html',
@@ -36,7 +35,6 @@ import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
         CreateOrEditManagePersonnelSettingsModalComponent,
         LocalizePipe,
         PermissionPipe,
-        PermissionAnyPipe,
     ],
 })
 export class ManagePersonnelSettingsComponent extends AppComponentBase implements OnInit {
@@ -84,15 +82,12 @@ export class ManagePersonnelSettingsComponent extends AppComponentBase implement
         this.getRecords({ first: this.paginator().getPage() * rows, rows } as LazyLoadEvent);
     }
 
-    createRecord(): void {
-        this.createOrEditModal().show();
-    }
-
     showMenu(event: Event, record: PersonnelSettingsListDto, menu: any): void {
         this.activeMenuItems.set(this.getMenuItems(record));
         menu.toggle(event);
     }
 
+    /** Edit only: legacy keeps one settings record per tenant, with New and Delete switched off. */
     getMenuItems(record: PersonnelSettingsListDto): MenuItem[] {
         const items: MenuItem[] = [];
 
@@ -104,25 +99,6 @@ export class ManagePersonnelSettingsComponent extends AppComponentBase implement
             });
         }
 
-        if (this.permission.isGranted('Pages.SystemSettings.PersonnelSettings.Delete')) {
-            items.push({
-                label: this.l('Delete'),
-                icon: 'pi pi-trash',
-                command: () => this.deleteRecord(record),
-            });
-        }
-
         return items;
-    }
-
-    deleteRecord(record: PersonnelSettingsListDto): void {
-        this.message.confirm(this.l('AreYouSure'), this.l('AreYouSure'), (isConfirmed) => {
-            if (isConfirmed) {
-                this._service.deletePersonnelSettings(record.id).subscribe(() => {
-                    this.reloadPage();
-                    this.notify.success(this.l('SuccessfullyDeleted'));
-                });
-            }
-        });
     }
 }

@@ -248,10 +248,10 @@ public class Employee : FullAuditedEntity, IMustHaveTenant
     public virtual int ProbationDays { get; set; }
 
     /// <summary>
-    /// Stored, recomputed on every save as <c>JoiningDate.AddDays(ProbationDays)</c> (legacy
-    /// <c>GetProbationEndDate</c> "CalendarDays" branch parity). The legacy "Working Days" branch depends
-    /// on DutyPeriod/HolidayCalendar/TimeRegister, which are Wave B/TimeManagement -- not available yet,
-    /// so only the calendar-days calculation is ported here.
+    /// Stored, recomputed on every save (legacy <c>GetProbationEndDate</c>). With
+    /// <c>ManagePersonnelSettings.ProbationDaysCalculation</c> = Calendar Days it is
+    /// <c>JoiningDate.AddDays(ProbationDays)</c>; with Working Days it is worked out by
+    /// <c>IProbationEndDateService</c>, which skips holidays, week-offs, rest days, unpaid leave and absences.
     /// </summary>
     public virtual DateTime ProbationEndDate { get; set; }
 

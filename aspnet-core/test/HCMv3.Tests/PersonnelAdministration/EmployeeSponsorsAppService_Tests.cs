@@ -207,92 +207,238 @@ public class EmployeeSponsorsAppService_Tests : AppTestBase
         return currency;
     }
 
-    [Fact]
-    public async Task Should_Increment_CitizenQuotaUsed_On_Create_And_Decrement_On_Delete()
+    private void EnableSponsorQuota(bool enabled)
     {
-        //Arrange
-        var citizenGroup = CreateNationalityGroup("CGZ100", "Citizen");
-        var nationality = CreateNationality("NZ100", citizenGroup.Id);
-        var employee = CreateTestEmployee("ESP100", nationality.Id);
-        var sponsor = CreateTestSponsor("SPZ100");
-        var jobTitle = CreateTestGovtJobTitle("JTZ100");
-        var sponsorJobTitle = CreateTestSponsorJobTitle(sponsor.Id, jobTitle.Id, 10, 50, 50);
-        var workVisaType = CreateTestWorkVisaType("WVZ100");
-        var currency = CreateTestCurrency("CURZ100");
-
-        //Act
-        await _appService.CreateOrEdit(new CreateOrEditEmployeeSponsorDto
-        {
-            EmployeeId = employee.Id,
-            SponsorId = sponsor.Id,
-            GovtJobTitleId = jobTitle.Id,
-            StartDate = new DateTime(2024, 1, 1),
-            EndDate = new DateTime(2024, 12, 31),
-            SalaryCurrencyId = currency.Id,
-            WorkVisaTypeId = workVisaType.Id
-        });
-
-        //Assert: CitizenQuotaUsed incremented
         UsingDbContext(context =>
         {
-            var updated = context.Set<SponsorJobTitle>().Find(sponsorJobTitle.Id);
-            updated.CitizenQuotaUsed.ShouldBe(1);
-            updated.NonCitizenQuotaUsed.ShouldBe(0);
-        });
-
-        var created = await _appService.GetAll(new GetAllEmployeeSponsorsInput { EmployeeId = employee.Id });
-        var id = created.Items[0].Id;
-
-        //Act: delete
-        await _appService.Delete(new Abp.Application.Services.Dto.EntityDto(id));
-
-        //Assert: CitizenQuotaUsed decremented back to 0
-        UsingDbContext(context =>
-        {
-            var updated = context.Set<SponsorJobTitle>().Find(sponsorJobTitle.Id);
-            updated.CitizenQuotaUsed.ShouldBe(0);
+            context.Set<HCMv3.SystemSettings.ManagePersonnelSettings>().Add(new HCMv3.SystemSettings.ManagePersonnelSettings
+            {
+                TenantId = AbpSession.TenantId ?? 1,
+                EnableSponsorGovtJobTitleQuota = enabled
+            });
         });
     }
 
-    [Fact]
-    public async Task Should_Not_Decrement_CitizenQuotaUsed_Below_Zero()
+    private (int CitizenUsed, int NonCitizenUsed) UsedOf(int sponsorJobTitleId) =>
+        UsingDbContext(context =>
+        {
+            var row = context.Set<SponsorJobTitle>().Find(sponsorJobTitleId);
+            return (row.CitizenQuotaUsed, row.NonCitizenQuotaUsed);
+        });
+
+    private static readonly DateTime InForceFrom = DateTime.Today.AddDays(-30);
+    private static readonly DateTime InForceTo = DateTime.Today.AddDays(30);
+
+    private CreateOrEditEmployeeSponsorDto Assignment(int employeeId, int sponsorId, int jobTitleId, string suffix,
+        DateTime? start = null, DateTime? end = null)
     {
-        //Arrange: SponsorJobTitle starts at CitizenQuotaUsed == 0, and an EmployeeSponsor row is inserted
-        //directly (bypassing CreateOrEdit, so the Used counter was never incremented for it) -- this
-        //simulates an out-of-order/inconsistent state where Delete must not push the counter negative.
-        var citizenGroup = CreateNationalityGroup("CGZ200", "Citizen");
-        var nationality = CreateNationality("NZ200", citizenGroup.Id);
+        return new CreateOrEditEmployeeSponsorDto
+        {
+            EmployeeId = employeeId,
+            SponsorId = sponsorId,
+            GovtJobTitleId = jobTitleId,
+            StartDate = start ?? InForceFrom,
+            EndDate = end ?? InForceTo,
+            SalaryCurrencyId = CreateTestCurrency("CUR" + suffix).Id,
+            WorkVisaTypeId = CreateTestWorkVisaType("WV" + suffix).Id
+        };
+    }
+
+    private async Task<int> IdOfAssignmentAsync(int employeeId) =>
+        (await _appService.GetAll(new GetAllEmployeeSponsorsInput { EmployeeId = employeeId })).Items[0].Id;
+
+    [Fact]
+    public async Task Should_Take_A_Citizen_Place_On_Create_And_Give_It_Back_On_Delete()
+    {
+        EnableSponsorQuota(true);
+        var nationality = CreateNationality("NZ100", CreateNationalityGroup("CGZ100", "Citizen").Id);
+        var employee = CreateTestEmployee("ESP100", nationality.Id);
+        var sponsor = CreateTestSponsor("SPZ100");
+        var jobTitle = CreateTestGovtJobTitle("JTZ100");
+        var quota = CreateTestSponsorJobTitle(sponsor.Id, jobTitle.Id, 10, 50, 50);
+
+        await _appService.CreateOrEdit(Assignment(employee.Id, sponsor.Id, jobTitle.Id, "Z100"));
+
+        UsedOf(quota.Id).ShouldBe((1, 0));
+
+        await _appService.Delete(new Abp.Application.Services.Dto.EntityDto(await IdOfAssignmentAsync(employee.Id)));
+
+        UsedOf(quota.Id).ShouldBe((0, 0));
+    }
+
+    [Fact]
+    public async Task Should_Count_A_Non_Citizen_Against_The_Non_Citizen_Quota()
+    {
+        EnableSponsorQuota(true);
+        var nationality = CreateNationality("NZ110", CreateNationalityGroup("EXZ110", "Expatriate").Id);
+        var employee = CreateTestEmployee("ESP110", nationality.Id);
+        var sponsor = CreateTestSponsor("SPZ110");
+        var jobTitle = CreateTestGovtJobTitle("JTZ110");
+        var quota = CreateTestSponsorJobTitle(sponsor.Id, jobTitle.Id, 10, 50, 50);
+
+        await _appService.CreateOrEdit(Assignment(employee.Id, sponsor.Id, jobTitle.Id, "Z110"));
+
+        UsedOf(quota.Id).ShouldBe((0, 1));
+    }
+
+    /// <summary>Legacy: a nationality with no group is in neither list, so nothing is counted.</summary>
+    [Fact]
+    public async Task Should_Count_Nothing_For_A_Nationality_Without_A_Group()
+    {
+        EnableSponsorQuota(true);
+        var employee = CreateTestEmployee("ESP120", CreateNationality("NZ120", null).Id);
+        var sponsor = CreateTestSponsor("SPZ120");
+        var jobTitle = CreateTestGovtJobTitle("JTZ120");
+        var quota = CreateTestSponsorJobTitle(sponsor.Id, jobTitle.Id, 10, 50, 50);
+
+        await _appService.CreateOrEdit(Assignment(employee.Id, sponsor.Id, jobTitle.Id, "Z120"));
+
+        UsedOf(quota.Id).ShouldBe((0, 0));
+    }
+
+    [Fact]
+    public async Task Should_Leave_The_Quota_Alone_When_The_Setting_Is_Off()
+    {
+        EnableSponsorQuota(false);
+        var nationality = CreateNationality("NZ130", CreateNationalityGroup("CGZ130", "Citizen").Id);
+        var employee = CreateTestEmployee("ESP130", nationality.Id);
+        var sponsor = CreateTestSponsor("SPZ130");
+        var jobTitle = CreateTestGovtJobTitle("JTZ130");
+        var quota = CreateTestSponsorJobTitle(sponsor.Id, jobTitle.Id, 10, 50, 50);
+
+        await _appService.CreateOrEdit(Assignment(employee.Id, sponsor.Id, jobTitle.Id, "Z130"));
+        UsedOf(quota.Id).ShouldBe((0, 0));
+
+        await _appService.Delete(new Abp.Application.Services.Dto.EntityDto(await IdOfAssignmentAsync(employee.Id)));
+        UsedOf(quota.Id).ShouldBe((0, 0));
+    }
+
+    /// <summary>With the setting off, a Sponsor + Govt. Job Title pair needs no quota row at all.</summary>
+    [Fact]
+    public async Task Should_Save_Without_A_Quota_Row_When_The_Setting_Is_Off()
+    {
+        EnableSponsorQuota(false);
+        var employee = CreateTestEmployee("ESP140", CreateNationality("NZ140", null).Id);
+        var sponsor = CreateTestSponsor("SPZ140");
+        var jobTitle = CreateTestGovtJobTitle("JTZ140");
+
+        await _appService.CreateOrEdit(Assignment(employee.Id, sponsor.Id, jobTitle.Id, "Z140"));
+
+        (await _appService.GetAll(new GetAllEmployeeSponsorsInput { EmployeeId = employee.Id })).TotalCount.ShouldBe(1);
+    }
+
+    [Fact]
+    public async Task Should_Refuse_An_Assignment_In_Force_When_The_Pair_Has_No_Quota_Row()
+    {
+        EnableSponsorQuota(true);
+        var nationality = CreateNationality("NZ150", CreateNationalityGroup("CGZ150", "Citizen").Id);
+        var employee = CreateTestEmployee("ESP150", nationality.Id);
+        var sponsor = CreateTestSponsor("SPZ150");
+        var jobTitle = CreateTestGovtJobTitle("JTZ150");
+
+        await Should.ThrowAsync<Abp.UI.UserFriendlyException>(() =>
+            _appService.CreateOrEdit(Assignment(employee.Id, sponsor.Id, jobTitle.Id, "Z150")));
+    }
+
+    /// <summary>Legacy counts an assignment only while its dates cover today.</summary>
+    [Fact]
+    public async Task Should_Not_Count_An_Assignment_That_Is_Not_In_Force_Today()
+    {
+        EnableSponsorQuota(true);
+        var nationality = CreateNationality("NZ160", CreateNationalityGroup("CGZ160", "Citizen").Id);
+        var employee = CreateTestEmployee("ESP160", nationality.Id);
+        var sponsor = CreateTestSponsor("SPZ160");
+        var jobTitle = CreateTestGovtJobTitle("JTZ160");
+        var quota = CreateTestSponsorJobTitle(sponsor.Id, jobTitle.Id, 10, 50, 50);
+
+        await _appService.CreateOrEdit(Assignment(employee.Id, sponsor.Id, jobTitle.Id, "Z160",
+            DateTime.Today.AddDays(10), DateTime.Today.AddDays(40)));
+
+        UsedOf(quota.Id).ShouldBe((0, 0));
+    }
+
+    [Fact]
+    public async Task Should_Refuse_When_No_Citizen_Quota_Is_Left()
+    {
+        EnableSponsorQuota(true);
+        var nationality = CreateNationality("NZ170", CreateNationalityGroup("CGZ170", "Citizen").Id);
+        var first = CreateTestEmployee("ESP170", nationality.Id);
+        var second = CreateTestEmployee("ESP171", nationality.Id);
+        var sponsor = CreateTestSponsor("SPZ170");
+        var jobTitle = CreateTestGovtJobTitle("JTZ170");
+        // 2 positions at 50% citizen: one citizen place.
+        var quota = CreateTestSponsorJobTitle(sponsor.Id, jobTitle.Id, 2, 50, 50);
+
+        await _appService.CreateOrEdit(Assignment(first.Id, sponsor.Id, jobTitle.Id, "Z170"));
+
+        await Should.ThrowAsync<Abp.UI.UserFriendlyException>(() =>
+            _appService.CreateOrEdit(Assignment(second.Id, sponsor.Id, jobTitle.Id, "Z171")));
+
+        UsedOf(quota.Id).ShouldBe((1, 0));
+    }
+
+    /// <summary>Legacy "If Same Sponsor, Same GovtJobTitle": re-saving the holder of the last place is allowed.</summary>
+    [Fact]
+    public async Task Should_Allow_Editing_The_Assignment_That_Holds_The_Last_Place()
+    {
+        EnableSponsorQuota(true);
+        var nationality = CreateNationality("NZ180", CreateNationalityGroup("CGZ180", "Citizen").Id);
+        var employee = CreateTestEmployee("ESP180", nationality.Id);
+        var sponsor = CreateTestSponsor("SPZ180");
+        var jobTitle = CreateTestGovtJobTitle("JTZ180");
+        var quota = CreateTestSponsorJobTitle(sponsor.Id, jobTitle.Id, 2, 50, 50);
+
+        await _appService.CreateOrEdit(Assignment(employee.Id, sponsor.Id, jobTitle.Id, "Z180"));
+
+        var forEdit = await _appService.GetEmployeeSponsorForEdit(
+            new Abp.Application.Services.Dto.EntityDto(await IdOfAssignmentAsync(employee.Id)));
+        forEdit.EmployeeSponsor.ContractSalary = 500;
+        await _appService.CreateOrEdit(forEdit.EmployeeSponsor);
+
+        UsedOf(quota.Id).ShouldBe((1, 0));
+    }
+
+    [Fact]
+    public async Task Should_Move_The_Place_When_The_Govt_Job_Title_Changes()
+    {
+        EnableSponsorQuota(true);
+        var nationality = CreateNationality("NZ190", CreateNationalityGroup("CGZ190", "Citizen").Id);
+        var employee = CreateTestEmployee("ESP190", nationality.Id);
+        var sponsor = CreateTestSponsor("SPZ190");
+        var oldTitle = CreateTestGovtJobTitle("JTZ190");
+        var newTitle = CreateTestGovtJobTitle("JTZ191");
+        var oldQuota = CreateTestSponsorJobTitle(sponsor.Id, oldTitle.Id, 10, 50, 50);
+        var newQuota = CreateTestSponsorJobTitle(sponsor.Id, newTitle.Id, 10, 50, 50);
+
+        await _appService.CreateOrEdit(Assignment(employee.Id, sponsor.Id, oldTitle.Id, "Z190"));
+
+        var forEdit = await _appService.GetEmployeeSponsorForEdit(
+            new Abp.Application.Services.Dto.EntityDto(await IdOfAssignmentAsync(employee.Id)));
+        forEdit.EmployeeSponsor.GovtJobTitleId = newTitle.Id;
+        await _appService.CreateOrEdit(forEdit.EmployeeSponsor);
+
+        UsedOf(oldQuota.Id).ShouldBe((0, 0));
+        UsedOf(newQuota.Id).ShouldBe((1, 0));
+    }
+
+    /// <summary>Ending an assignment before today takes it out of the count.</summary>
+    [Fact]
+    public async Task Should_Give_The_Place_Back_When_The_Assignment_Is_Ended_In_The_Past()
+    {
+        EnableSponsorQuota(true);
+        var nationality = CreateNationality("NZ200", CreateNationalityGroup("CGZ200", "Citizen").Id);
         var employee = CreateTestEmployee("ESP200", nationality.Id);
         var sponsor = CreateTestSponsor("SPZ200");
         var jobTitle = CreateTestGovtJobTitle("JTZ200");
-        var sponsorJobTitle = CreateTestSponsorJobTitle(sponsor.Id, jobTitle.Id, 10, 50, 50);
-        var workVisaType = CreateTestWorkVisaType("WVZ200");
-        var currency = CreateTestCurrency("CURZ200");
+        var quota = CreateTestSponsorJobTitle(sponsor.Id, jobTitle.Id, 10, 50, 50);
 
-        EmployeeSponsor employeeSponsor = null;
-        UsingDbContext(context =>
-        {
-            employeeSponsor = context.Set<EmployeeSponsor>().Add(new EmployeeSponsor
-            {
-                TenantId = AbpSession.TenantId ?? 1,
-                EmployeeId = employee.Id,
-                SponsorId = sponsor.Id,
-                GovtJobTitleId = jobTitle.Id,
-                StartDate = new DateTime(2024, 1, 1),
-                EndDate = new DateTime(2024, 12, 31),
-                SalaryCurrencyId = currency.Id,
-                WorkVisaTypeId = workVisaType.Id
-            }).Entity;
-        });
+        await _appService.CreateOrEdit(Assignment(employee.Id, sponsor.Id, jobTitle.Id, "Z200"));
 
-        //Act
-        await _appService.Delete(new Abp.Application.Services.Dto.EntityDto(employeeSponsor.Id));
+        var forEdit = await _appService.GetEmployeeSponsorForEdit(
+            new Abp.Application.Services.Dto.EntityDto(await IdOfAssignmentAsync(employee.Id)));
+        forEdit.EmployeeSponsor.EndDate = DateTime.Today.AddDays(-1);
+        await _appService.CreateOrEdit(forEdit.EmployeeSponsor);
 
-        //Assert: floored at 0, not -1
-        UsingDbContext(context =>
-        {
-            var updated = context.Set<SponsorJobTitle>().Find(sponsorJobTitle.Id);
-            updated.CitizenQuotaUsed.ShouldBe(0);
-        });
+        UsedOf(quota.Id).ShouldBe((0, 0));
     }
 }

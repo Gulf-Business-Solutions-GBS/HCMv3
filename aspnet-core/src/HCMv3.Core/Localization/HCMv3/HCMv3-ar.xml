@@ -4195,6 +4195,16 @@
     <text name="OrgSettings">إعدادات الهيكل التنظيمي</text>
     <text name="PayrollSettings">إعدادات الرواتب</text>
     <text name="PersonnelSettings">إعدادات شؤون الموظفين</text>
+    <text name="EnableSponsorGovtJobTitleQuota">تفعيل حصة المسمى الوظيفي الحكومي للكفيل</text>
+    <text name="EnableSponsorGovtJobTitleQuotaHint">لتفعيل حصة المسمى الوظيفي الحكومي للكفيل</text>
+    <text name="MaxPhotoSize">الحد الأقصى لحجم الصورة</text>
+    <text name="MaxPhotoSizeHint">الحد الأقصى لحجم صورة الموظف بالكيلوبايت</text>
+    <text name="ProbationDaysCalculation">احتساب أيام فترة الاختبار</text>
+    <text name="ProbationDaysCalculationHint">يحدد تاريخ انتهاء فترة اختبار الموظف وفقًا لهذا الاحتساب</text>
+    <text name="AutoWageAssignOnHire">تعيين حسابات الأجور تلقائيًا عند التوظيف</text>
+    <text name="AutoWageAssignOnHireHint">لتفعيل إنشاء قيود حسابات الأجور تلقائيًا عند إنشاء موظف جديد</text>
+    <text name="CitizenGovtJobTitleQuotaNotAvailable">حصة المسمى الوظيفي الحكومي للمواطنين غير متاحة. المتاح فقط {0} للكفيل: {1}، المسمى الوظيفي الحكومي: {2}</text>
+    <text name="NonCitizenGovtJobTitleQuotaNotAvailable">حصة المسمى الوظيفي الحكومي لغير المواطنين غير متاحة. المتاح فقط {0} للكفيل: {1}، المسمى الوظيفي الحكومي: {2}</text>
     <text name="ProjectCostingSettings">إعدادات تكاليف المشاريع</text>
     <text name="SecuritySettings">إعدادات الأمان</text>
     <text name="SelfServiceSettings">إعدادات الخدمة الذاتية</text>

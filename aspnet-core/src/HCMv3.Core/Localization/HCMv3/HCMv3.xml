@@ -4256,6 +4256,16 @@
     <text name="OrgSettings">Organization settings</text>
     <text name="PayrollSettings">Payroll settings</text>
     <text name="PersonnelSettings">Personnel settings</text>
+    <text name="EnableSponsorGovtJobTitleQuota">Enable Sponsor Govt. Job Title Quota</text>
+    <text name="EnableSponsorGovtJobTitleQuotaHint">To enable Sponsor Govt. JobTitle Quota</text>
+    <text name="MaxPhotoSize">Max Photo Size</text>
+    <text name="MaxPhotoSizeHint">Max Photo Size in Kb for Employee Image</text>
+    <text name="ProbationDaysCalculation">Probation Days Calculation</text>
+    <text name="ProbationDaysCalculationHint">Set employee probation enddate as per this calculation</text>
+    <text name="AutoWageAssignOnHire">Auto Wage Assign On Hire</text>
+    <text name="AutoWageAssignOnHireHint">To enable auto wage account entries while creating new employee</text>
+    <text name="CitizenGovtJobTitleQuotaNotAvailable">Citizen GovtJobtitle quota not available. Only {0} quota available for Sponsor : {1}, GovtJobtitle : {2}</text>
+    <text name="NonCitizenGovtJobTitleQuotaNotAvailable">NonCitizen GovtJobtitle quota not available. Only {0} quota available for Sponsor : {1}, GovtJobtitle : {2}</text>
     <text name="ProjectCostingSettings">Project costing settings</text>
     <text name="SecuritySettings">Security settings</text>
     <text name="SelfServiceSettings">Self service settings</text>

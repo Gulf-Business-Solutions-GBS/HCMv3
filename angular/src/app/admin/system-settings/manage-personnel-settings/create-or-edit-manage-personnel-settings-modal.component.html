@@ -24,6 +24,35 @@
                     <div class="modal-body">
                         <fieldset>
                             <legend>{{ 'PersonnelSettings' | localize }}</legend>
+                            <!-- Legacy ManagePersonnelSettings_DetailView: one column, in this order. -->
+                            <div class="row">
+                                <div class="col-md-6 mb-5">
+                                    <div class="form-check form-switch">
+                                        <input
+                                            id="PersonnelSettings_EnableSponsorGovtJobTitleQuota"
+                                            type="checkbox"
+                                            class="form-check-input"
+                                            name="EnableSponsorGovtJobTitleQuota"
+                                            [ngModel]="record().enableSponsorGovtJobTitleQuota"
+                                            (ngModelChange)="updateField('enableSponsorGovtJobTitleQuota', $event)" />
+                                        <label class="form-check-label" for="PersonnelSettings_EnableSponsorGovtJobTitleQuota">{{ 'EnableSponsorGovtJobTitleQuota' | localize }}</label>
+                                    </div>
+                                    <div class="form-text">{{ 'EnableSponsorGovtJobTitleQuotaHint' | localize }}</div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-5">
+                                    <label class="form-label" for="PersonnelSettings_MaxPhotoSize">{{ 'MaxPhotoSize' | localize }}</label>
+                                    <input
+                                        id="PersonnelSettings_MaxPhotoSize"
+                                        type="number"
+                                        class="form-control"
+                                        name="MaxPhotoSize"
+                                        [ngModel]="record().maxPhotoSize"
+                                        (ngModelChange)="updateNumberField('maxPhotoSize', $event)" />
+                                    <div class="form-text">{{ 'MaxPhotoSizeHint' | localize }}</div>
+                                </div>
+                            </div>
                             <div class="row">
                                 <div class="col-md-6 mb-5">
                                     <label class="form-label" for="PersonnelSettings_ProbationDaysCalculation">{{ 'ProbationDaysCalculation' | localize }}</label>
@@ -37,32 +66,11 @@
                                             <option [ngValue]="option.value">{{ option.name | localize }}</option>
                                         }
                                     </select>
-                                </div>
-                                <div class="col-md-6 mb-5">
-                                    <label class="form-label" for="PersonnelSettings_MaxPhotoSize">{{ 'MaxPhotoSize' | localize }}</label>
-                                    <input
-                                        id="PersonnelSettings_MaxPhotoSize"
-                                        type="number"
-                                        class="form-control"
-                                        name="MaxPhotoSize"
-                                        [ngModel]="record().maxPhotoSize"
-                                        (ngModelChange)="updateNumberField('maxPhotoSize', $event)" />
+                                    <div class="form-text">{{ 'ProbationDaysCalculationHint' | localize }}</div>
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-6 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="PersonnelSettings_EnableSponsorGovtJobTitleQuota"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="EnableSponsorGovtJobTitleQuota"
-                                            [ngModel]="record().enableSponsorGovtJobTitleQuota"
-                                            (ngModelChange)="updateField('enableSponsorGovtJobTitleQuota', $event)" />
-                                        <label class="form-check-label" for="PersonnelSettings_EnableSponsorGovtJobTitleQuota">{{ 'EnableSponsorGovtJobTitleQuota' | localize }}</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-6 mb-5 d-flex align-items-end">
+                                <div class="col-md-6 mb-5">
                                     <div class="form-check form-switch">
                                         <input
                                             id="PersonnelSettings_AutoWageAssignOnHire"
@@ -73,6 +81,7 @@
                                             (ngModelChange)="updateField('autoWageAssignOnHire', $event)" />
                                         <label class="form-check-label" for="PersonnelSettings_AutoWageAssignOnHire">{{ 'AutoWageAssignOnHire' | localize }}</label>
                                     </div>
+                                    <div class="form-text">{{ 'AutoWageAssignOnHireHint' | localize }}</div>
                                 </div>
                             </div>
                         </fieldset>
