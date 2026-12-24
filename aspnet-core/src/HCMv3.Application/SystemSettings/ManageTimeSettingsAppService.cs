@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Dynamic.Core;
 using System.Threading.Tasks;
@@ -8,28 +9,50 @@ using Abp.Extensions;
 using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
+using HCMv3.GeneralMasterInfo.Dto;
+using HCMv3.PayrollManagement;
 using HCMv3.SystemSettings.Dto;
+using HCMv3.SystemSettings.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace HCMv3.SystemSettings;
 
 /// <summary>
 /// Application service for <see cref="ManageTimeSettings"/> (ported from legacy XAF
-/// <c>HCM10.Module.BusinessObjects.SysSettings.ManageTimeSettings</c>, 44 flat properties). Legacy
+/// <c>HCM10.Module.BusinessObjects.SysSettings.ManageTimeSettings</c>, 47 flat properties). Legacy
 /// <c>OnDeleting</c> unconditionally throws -- ported to <see cref="DeleteTimeSettings"/>.
+///
+/// <para>
+/// Legacy keeps ONE record per tenant: <c>SysService.GetTimeSettings</c> creates it on the first read
+/// (seeding it from <c>SysTenantConfig</c>) and <c>CustomizeAllActionController</c> switches New and Delete
+/// off for the settings screens. So the list read creates the record when it is missing, and a second
+/// record is refused.
+/// </para>
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_SystemSettings_TimeSettings)]
 public class ManageTimeSettingsAppService : HCMv3AppServiceBase, IManageTimeSettingsAppService
 {
     private readonly IRepository<ManageTimeSettings> _repository;
 
-    public ManageTimeSettingsAppService(IRepository<ManageTimeSettings> repository)
+    private readonly IRepository<AbsenceViolationRule> _absenceViolationRuleRepository;
+
+    private readonly ISysSettingsAccessor _sysSettingsAccessor;
+
+    public ManageTimeSettingsAppService(
+        IRepository<ManageTimeSettings> repository,
+        IRepository<AbsenceViolationRule> absenceViolationRuleRepository,
+        ISysSettingsAccessor sysSettingsAccessor)
     {
         _repository = repository;
+        _absenceViolationRuleRepository = absenceViolationRuleRepository;
+        _sysSettingsAccessor = sysSettingsAccessor;
     }
 
     public async Task<PagedResultDto<TimeSettingsListDto>> GetTimeSettingsList(PagedAndSortedResultRequestDto input)
     {
+        // Legacy GetTimeSettings: the first read creates the tenant's record.
+        await _sysSettingsAccessor.GetTimeSettingsAsync();
+
         var query = _repository.GetAll();
 
         var totalCount = await query.CountAsync();
@@ -39,9 +62,29 @@ public class ManageTimeSettingsAppService : HCMv3AppServiceBase, IManageTimeSett
             .PageBy(input)
             .ToListAsync();
 
-        return new PagedResultDto<TimeSettingsListDto>(
-            totalCount,
-            items.Select(ToListDto).ToList());
+        // Legacy lists the absence violation rule itself, so the list carries its name.
+        var ruleIds = items
+            .Where(i => i.AbsenceViolationRuleId.HasValue)
+            .Select(i => i.AbsenceViolationRuleId.Value)
+            .Distinct()
+            .ToList();
+        var ruleNames = ruleIds.Count == 0
+            ? new Dictionary<int, string>()
+            : await _absenceViolationRuleRepository.GetAll()
+                .Where(r => ruleIds.Contains(r.Id))
+                .ToDictionaryAsync(r => r.Id, r => r.NameEn);
+
+        var dtos = items.Select(ToListDto).ToList();
+        foreach (var dto in dtos)
+        {
+            if (dto.AbsenceViolationRuleId.HasValue
+                && ruleNames.TryGetValue(dto.AbsenceViolationRuleId.Value, out var ruleName))
+            {
+                dto.AbsenceViolationRuleName = ruleName;
+            }
+        }
+
+        return new PagedResultDto<TimeSettingsListDto>(totalCount, dtos);
     }
 
     public async Task<TimeSettingsEditDto> GetTimeSettingsForEdit(EntityDto input)
@@ -69,8 +112,28 @@ public class ManageTimeSettingsAppService : HCMv3AppServiceBase, IManageTimeSett
         throw new UserFriendlyException(L("CannotDeleteSystemSettingsRecord"));
     }
 
+    /// <summary>
+    /// The absence violation rules to pick from on the Violation Rule tab (legacy shows a lookup). Served
+    /// here so that the screen needs only its own permission, not the payroll master-data one.
+    /// </summary>
+    public async Task<List<SimpleLookupDto>> GetAbsenceViolationRulesForLookup()
+    {
+        var rules = await _absenceViolationRuleRepository.GetAll()
+            .OrderBy(r => r.NameEn)
+            .ToListAsync();
+
+        return rules
+            .Select(r => new SimpleLookupDto { Id = r.Id, Code = r.Code, NameEn = r.NameEn, NameAr = r.NameAr })
+            .ToList();
+    }
+
     private async Task CreateAsync(TimeSettingsEditDto input)
     {
+        if (await _repository.GetAll().AnyAsync())
+        {
+            throw new UserFriendlyException(L("SystemSettingsRecordAlreadyExists"));
+        }
+
         var entity = MapToEntity(input, new ManageTimeSettings());
         entity.TenantId = AbpSession.TenantId ?? 0;
 
@@ -90,6 +153,7 @@ public class ManageTimeSettingsAppService : HCMv3AppServiceBase, IManageTimeSett
         entity.EarliestEvaluationDate = input.EarliestEvaluationDate;
         entity.FutureEvaluationInDays = input.FutureEvaluationInDays;
         entity.EnableRosterDuty = input.EnableRosterDuty;
+        entity.ReadonlyFiltersInRosterPlanner = input.ReadonlyFiltersInRosterPlanner;
         entity.ExcludePaidLeaveAccrualOnAbsent = input.ExcludePaidLeaveAccrualOnAbsent;
         entity.EnableTimeAttendanceIntegration = input.EnableTimeAttendanceIntegration;
         entity.EnableMiddleTierTimeEvents = input.EnableMiddleTierTimeEvents;
@@ -130,6 +194,9 @@ public class ManageTimeSettingsAppService : HCMv3AppServiceBase, IManageTimeSett
         entity.AbsenceViolationRuleId = input.AbsenceViolationRuleId;
         entity.AbsenceViolationEffectiveDate = input.AbsenceViolationEffectiveDate;
         entity.EnableGeoFence = input.EnableGeoFence;
+        entity.HideDutyTimingsOnRosterPlanner = input.HideDutyTimingsOnRosterPlanner;
+        entity.AllowBackdatedRosterChange = input.AllowBackdatedRosterChange;
+        entity.BackdatedRosterChangeDays = input.BackdatedRosterChangeDays;
 
         return entity;
     }
@@ -142,6 +209,7 @@ public class ManageTimeSettingsAppService : HCMv3AppServiceBase, IManageTimeSett
             EarliestEvaluationDate = entity.EarliestEvaluationDate,
             FutureEvaluationInDays = entity.FutureEvaluationInDays,
             EnableRosterDuty = entity.EnableRosterDuty,
+            ReadonlyFiltersInRosterPlanner = entity.ReadonlyFiltersInRosterPlanner,
             ExcludePaidLeaveAccrualOnAbsent = entity.ExcludePaidLeaveAccrualOnAbsent,
             EnableTimeAttendanceIntegration = entity.EnableTimeAttendanceIntegration,
             EnableMiddleTierTimeEvents = entity.EnableMiddleTierTimeEvents,
@@ -181,7 +249,10 @@ public class ManageTimeSettingsAppService : HCMv3AppServiceBase, IManageTimeSett
             UseActualTransInPlannedTimePolicy = entity.UseActualTransInPlannedTimePolicy,
             AbsenceViolationRuleId = entity.AbsenceViolationRuleId,
             AbsenceViolationEffectiveDate = entity.AbsenceViolationEffectiveDate,
-            EnableGeoFence = entity.EnableGeoFence
+            EnableGeoFence = entity.EnableGeoFence,
+            HideDutyTimingsOnRosterPlanner = entity.HideDutyTimingsOnRosterPlanner,
+            AllowBackdatedRosterChange = entity.AllowBackdatedRosterChange,
+            BackdatedRosterChangeDays = entity.BackdatedRosterChangeDays
         };
     }
 
@@ -193,6 +264,7 @@ public class ManageTimeSettingsAppService : HCMv3AppServiceBase, IManageTimeSett
             EarliestEvaluationDate = entity.EarliestEvaluationDate,
             FutureEvaluationInDays = entity.FutureEvaluationInDays,
             EnableRosterDuty = entity.EnableRosterDuty,
+            ReadonlyFiltersInRosterPlanner = entity.ReadonlyFiltersInRosterPlanner,
             ExcludePaidLeaveAccrualOnAbsent = entity.ExcludePaidLeaveAccrualOnAbsent,
             EnableTimeAttendanceIntegration = entity.EnableTimeAttendanceIntegration,
             EnableMiddleTierTimeEvents = entity.EnableMiddleTierTimeEvents,
@@ -232,7 +304,10 @@ public class ManageTimeSettingsAppService : HCMv3AppServiceBase, IManageTimeSett
             UseActualTransInPlannedTimePolicy = entity.UseActualTransInPlannedTimePolicy,
             AbsenceViolationRuleId = entity.AbsenceViolationRuleId,
             AbsenceViolationEffectiveDate = entity.AbsenceViolationEffectiveDate,
-            EnableGeoFence = entity.EnableGeoFence
+            EnableGeoFence = entity.EnableGeoFence,
+            HideDutyTimingsOnRosterPlanner = entity.HideDutyTimingsOnRosterPlanner,
+            AllowBackdatedRosterChange = entity.AllowBackdatedRosterChange,
+            BackdatedRosterChangeDays = entity.BackdatedRosterChangeDays
         };
     }
 }

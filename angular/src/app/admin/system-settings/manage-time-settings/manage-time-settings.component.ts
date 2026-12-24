@@ -5,8 +5,6 @@ import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     TimeSettingsListDto,
     ManageTimeSettingsServiceProxy,
-    ForfeitRule,
-    RosterPlannerFrequency,
 } from '@shared/service-proxies/service-proxies';
 import { Table, TableModule } from 'primeng/table';
 import { Paginator, PaginatorModule } from 'primeng/paginator';
@@ -20,7 +18,6 @@ import { SubHeaderComponent } from '@app/shared/common/sub-header/sub-header.com
 import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
-import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 
 @Component({
@@ -38,7 +35,6 @@ import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
         CreateOrEditManageTimeSettingsModalComponent,
         LocalizePipe,
         PermissionPipe,
-        PermissionAnyPipe,
         LuxonFormatPipe,
     ],
 })
@@ -50,17 +46,6 @@ export class ManageTimeSettingsComponent extends AppComponentBase implements OnI
     readonly paginator = viewChild<Paginator>('paginator');
 
     readonly activeMenuItems = signal<MenuItem[]>([]);
-
-    readonly forfeitRuleLabels: Record<number, string> = {
-        [ForfeitRule.None]: 'None',
-        [ForfeitRule.Monthly]: 'Monthly',
-        [ForfeitRule.Yearly]: 'Yearly',
-    };
-
-    readonly rosterPlannerFrequencyLabels: Record<number, string> = {
-        [RosterPlannerFrequency.Weekly]: 'Weekly',
-        [RosterPlannerFrequency.Monthly]: 'Monthly',
-    };
 
     ngOnInit(): void {
         // Intentionally empty: the PrimeNG table's (onLazyLoad) triggers the first getRecords().
@@ -93,15 +78,12 @@ export class ManageTimeSettingsComponent extends AppComponentBase implements OnI
         this.getRecords({ first: this.paginator().getPage() * rows, rows } as LazyLoadEvent);
     }
 
-    createRecord(): void {
-        this.createOrEditModal().show();
-    }
-
     showMenu(event: Event, record: TimeSettingsListDto, menu: any): void {
         this.activeMenuItems.set(this.getMenuItems(record));
         menu.toggle(event);
     }
 
+    /** Edit only: legacy keeps one settings record per tenant, with New and Delete switched off. */
     getMenuItems(record: TimeSettingsListDto): MenuItem[] {
         const items: MenuItem[] = [];
 
@@ -113,25 +95,6 @@ export class ManageTimeSettingsComponent extends AppComponentBase implements OnI
             });
         }
 
-        if (this.permission.isGranted('Pages.SystemSettings.TimeSettings.Delete')) {
-            items.push({
-                label: this.l('Delete'),
-                icon: 'pi pi-trash',
-                command: () => this.deleteRecord(record),
-            });
-        }
-
         return items;
-    }
-
-    deleteRecord(record: TimeSettingsListDto): void {
-        this.message.confirm(this.l('AreYouSure'), this.l('AreYouSure'), (isConfirmed) => {
-            if (isConfirmed) {
-                this._service.deleteTimeSettings(record.id).subscribe(() => {
-                    this.reloadPage();
-                    this.notify.success(this.l('SuccessfullyDeleted'));
-                });
-            }
-        });
     }
 }

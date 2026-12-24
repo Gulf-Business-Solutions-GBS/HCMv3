@@ -1,16 +1,5 @@
 <div [@routerTransition]>
-    <sub-header [title]="'TimeSettings' | localize" [description]="'SystemSettings' | localize">
-        <div role="actions">
-            @if ('Pages.SystemSettings.TimeSettings.Create' | permission) {
-                <button (click)="createRecord()" class="btn btn-primary float-end">
-                    <i class="fa fa-plus btn-md-icon"></i>
-                    <span class="d-none d-md-inline-block">
-                        {{ 'CreateNew' | localize }}
-                    </span>
-                </button>
-            }
-        </div>
-    </sub-header>
+    <sub-header [title]="'TimeSettings' | localize" [description]="'SystemSettings' | localize" />
 
     <div [class]="containerClass">
         <div class="card card-custom">
@@ -19,6 +8,7 @@
                     <!--<Primeng-TurboTable-Start>-->
                     <p-tieredMenu #actionsMenu [model]="activeMenuItems()" [popup]="true" appendTo="body" />
                     <div class="primeng-datatable-container" [busyIf]="primengTableHelper.isLoading()">
+                        <!-- The columns of the legacy ManageTimeSettings_ListView, in its order. -->
                         <p-table
                             #dataTable
                             sortMode="multiple"
@@ -29,31 +19,38 @@
                             [lazy]="true"
                             [scrollable]="true"
                             scrollDirection="horizontal"
-                            [tableStyle]="{ 'min-width': '110rem' }"
+                            [tableStyle]="{ 'min-width': '200rem' }"
                             [resizableColumns]="primengTableHelper.resizableColumns">
                             <ng-template #header>
                                 <tr>
                                     <th
                                         style="width: 130px"
-                                        [hidden]="!(['Pages.SystemSettings.TimeSettings.Edit', 'Pages.SystemSettings.TimeSettings.Delete'] | permissionAny)">
+                                        [hidden]="!('Pages.SystemSettings.TimeSettings.Edit' | permission)">
                                         {{ 'Actions' | localize }}
                                     </th>
                                     <th style="min-width: 170px">{{ 'EarliestEvaluationDate' | localize }}</th>
                                     <th style="min-width: 170px">{{ 'FutureEvaluationInDays' | localize }}</th>
                                     <th style="min-width: 150px">{{ 'EnableRosterDuty' | localize }}</th>
-                                    <th style="min-width: 200px">{{ 'EnableTimeAttendanceIntegration' | localize }}</th>
-                                    <th style="min-width: 190px">{{ 'EnableOvertimeInTimeEngine' | localize }}</th>
-                                    <th style="min-width: 130px">{{ 'ForfeitRule' | localize }}</th>
-                                    <th style="min-width: 180px">{{ 'RosterPlannerFrequency' | localize }}</th>
-                                    <th style="min-width: 190px">{{ 'EnableTimeRegisterApproval' | localize }}</th>
+                                    <th style="min-width: 220px">{{ 'ReadonlyFiltersInRosterPlanner' | localize }}</th>
+                                    <th style="min-width: 240px">{{ 'ExcludePaidLeaveAccrualOnAbsent' | localize }}</th>
+                                    <th style="min-width: 230px">{{ 'EnableTimeAttendanceIntegration' | localize }}</th>
+                                    <th style="min-width: 210px">{{ 'EnableMiddleTierTimeEvents' | localize }}</th>
+                                    <th style="min-width: 200px">{{ 'EnableTimeEngineAutorun' | localize }}</th>
+                                    <th style="min-width: 220px">{{ 'EnableTimeAttIntegrationAPI' | localize }}</th>
+                                    <th style="min-width: 250px">{{ 'EnableBookingQuotaInLeaveRequest' | localize }}</th>
+                                    <th style="min-width: 260px">{{ 'UseActualTransInPlannedTimePolicy' | localize }}</th>
+                                    <th style="min-width: 190px">{{ 'AbsenceViolationRule' | localize }}</th>
                                     <th style="min-width: 140px">{{ 'EnableGeoFence' | localize }}</th>
+                                    <th style="min-width: 250px">{{ 'HideDutyTimingsOnRosterPlanner' | localize }}</th>
+                                    <th style="min-width: 220px">{{ 'AllowBackdatedRosterChange' | localize }}</th>
+                                    <th style="min-width: 220px">{{ 'BackdatedRosterChangeDays' | localize }}</th>
                                 </tr>
                             </ng-template>
                             <ng-template #body let-record="$implicit">
                                 <tr>
                                     <td
                                         style="width: 130px"
-                                        [hidden]="!(['Pages.SystemSettings.TimeSettings.Edit', 'Pages.SystemSettings.TimeSettings.Delete'] | permissionAny)">
+                                        [hidden]="!('Pages.SystemSettings.TimeSettings.Edit' | permission)">
                                         <button
                                             type="button"
                                             class="btn btn-primary btn-sm dropdown-toggle"
@@ -62,15 +59,22 @@
                                             {{ 'Actions' | localize }}
                                         </button>
                                     </td>
-                                    <td style="min-width: 170px">{{ record.earliestEvaluationDate | luxonFormat:'yyyy-MM-dd' }}</td>
+                                    <td style="min-width: 170px">{{ record.earliestEvaluationDate?.year > 1 ? (record.earliestEvaluationDate | luxonFormat:'yyyy-MM-dd') : '' }}</td>
                                     <td style="min-width: 170px">{{ record.futureEvaluationInDays }}</td>
                                     <td style="min-width: 150px"><i class="fa" [ngClass]="record.enableRosterDuty ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
-                                    <td style="min-width: 200px"><i class="fa" [ngClass]="record.enableTimeAttendanceIntegration ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
-                                    <td style="min-width: 190px"><i class="fa" [ngClass]="record.enableOvertimeInTimeEngine ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
-                                    <td style="min-width: 130px">{{ forfeitRuleLabels[record.forfeitRule] | localize }}</td>
-                                    <td style="min-width: 180px">{{ rosterPlannerFrequencyLabels[record.rosterPlannerFrequency] | localize }}</td>
-                                    <td style="min-width: 190px"><i class="fa" [ngClass]="record.enableTimeRegisterApproval ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 220px"><i class="fa" [ngClass]="record.readonlyFiltersInRosterPlanner ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 240px"><i class="fa" [ngClass]="record.excludePaidLeaveAccrualOnAbsent ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 230px"><i class="fa" [ngClass]="record.enableTimeAttendanceIntegration ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 210px"><i class="fa" [ngClass]="record.enableMiddleTierTimeEvents ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 200px"><i class="fa" [ngClass]="record.enableTimeEngineAutorun ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 220px"><i class="fa" [ngClass]="record.enableTimeAttIntegrationAPI ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 250px"><i class="fa" [ngClass]="record.enableBookingQuotaInLeaveRequest ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 260px"><i class="fa" [ngClass]="record.useActualTransInPlannedTimePolicy ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 190px">{{ record.absenceViolationRuleName }}</td>
                                     <td style="min-width: 140px"><i class="fa" [ngClass]="record.enableGeoFence ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 250px"><i class="fa" [ngClass]="record.hideDutyTimingsOnRosterPlanner ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 220px"><i class="fa" [ngClass]="record.allowBackdatedRosterChange ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 220px">{{ record.backdatedRosterChangeDays }}</td>
                                 </tr>
                             </ng-template>
                         </p-table>

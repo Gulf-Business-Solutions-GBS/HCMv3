@@ -11,6 +11,8 @@ public class TimeSettingsListDto : EntityDto
 
     public bool EnableRosterDuty { get; set; }
 
+    public bool ReadonlyFiltersInRosterPlanner { get; set; }
+
     public bool ExcludePaidLeaveAccrualOnAbsent { get; set; }
 
     public bool EnableTimeAttendanceIntegration { get; set; }
@@ -87,9 +89,18 @@ public class TimeSettingsListDto : EntityDto
 
     public int? AbsenceViolationRuleId { get; set; }
 
+    /// <summary>Name of the absence violation rule, for the list (legacy shows the rule, not its id).</summary>
+    public string AbsenceViolationRuleName { get; set; }
+
     public DateTime AbsenceViolationEffectiveDate { get; set; }
 
     public bool EnableGeoFence { get; set; }
+
+    public bool HideDutyTimingsOnRosterPlanner { get; set; }
+
+    public bool AllowBackdatedRosterChange { get; set; }
+
+    public int BackdatedRosterChangeDays { get; set; }
 }
 
 public class TimeSettingsEditDto : EntityDto
@@ -100,6 +111,8 @@ public class TimeSettingsEditDto : EntityDto
 
     public bool EnableRosterDuty { get; set; }
 
+    public bool ReadonlyFiltersInRosterPlanner { get; set; }
+
     public bool ExcludePaidLeaveAccrualOnAbsent { get; set; }
 
     public bool EnableTimeAttendanceIntegration { get; set; }
@@ -179,4 +192,10 @@ public class TimeSettingsEditDto : EntityDto
     public DateTime AbsenceViolationEffectiveDate { get; set; }
 
     public bool EnableGeoFence { get; set; }
+
+    public bool HideDutyTimingsOnRosterPlanner { get; set; }
+
+    public bool AllowBackdatedRosterChange { get; set; }
+
+    public int BackdatedRosterChangeDays { get; set; }
 }

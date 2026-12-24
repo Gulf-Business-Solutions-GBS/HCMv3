@@ -94545,6 +94545,64 @@ export class ManageTimeSettingsServiceProxy {
         }
         return _observableOf(null as any);
     }
+
+    /**
+     * @return OK
+     */
+    getAbsenceViolationRulesForLookup(): Observable<SimpleLookupDto[]> {
+        let url_ = this.baseUrl + "/api/services/app/ManageTimeSettings/GetAbsenceViolationRulesForLookup";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetAbsenceViolationRulesForLookup(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetAbsenceViolationRulesForLookup(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<SimpleLookupDto[]>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<SimpleLookupDto[]>;
+        }));
+    }
+
+    protected processGetAbsenceViolationRulesForLookup(response: HttpResponseBase): Observable<SimpleLookupDto[]> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (Array.isArray(resultData200)) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200!.push(SimpleLookupDto.fromJS(item));
+            }
+            else {
+                result200 = null as any;
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
 }
 
 @Injectable()
@@ -374636,6 +374694,7 @@ export class TimeSettingsEditDto implements ITimeSettingsEditDto {
     earliestEvaluationDate!: DateTime;
     futureEvaluationInDays!: number;
     enableRosterDuty!: boolean;
+    readonlyFiltersInRosterPlanner!: boolean;
     excludePaidLeaveAccrualOnAbsent!: boolean;
     enableTimeAttendanceIntegration!: boolean;
     enableMiddleTierTimeEvents!: boolean;
@@ -374676,6 +374735,9 @@ export class TimeSettingsEditDto implements ITimeSettingsEditDto {
     absenceViolationRuleId!: number | undefined;
     absenceViolationEffectiveDate!: DateTime;
     enableGeoFence!: boolean;
+    hideDutyTimingsOnRosterPlanner!: boolean;
+    allowBackdatedRosterChange!: boolean;
+    backdatedRosterChangeDays!: number;
 
     constructor(data?: ITimeSettingsEditDto) {
         if (data) {
@@ -374692,6 +374754,7 @@ export class TimeSettingsEditDto implements ITimeSettingsEditDto {
             this.earliestEvaluationDate = _data["earliestEvaluationDate"] ? DateTime.fromISO(_data["earliestEvaluationDate"].toString()) : undefined as any;
             this.futureEvaluationInDays = _data["futureEvaluationInDays"];
             this.enableRosterDuty = _data["enableRosterDuty"];
+            this.readonlyFiltersInRosterPlanner = _data["readonlyFiltersInRosterPlanner"];
             this.excludePaidLeaveAccrualOnAbsent = _data["excludePaidLeaveAccrualOnAbsent"];
             this.enableTimeAttendanceIntegration = _data["enableTimeAttendanceIntegration"];
             this.enableMiddleTierTimeEvents = _data["enableMiddleTierTimeEvents"];
@@ -374732,6 +374795,9 @@ export class TimeSettingsEditDto implements ITimeSettingsEditDto {
             this.absenceViolationRuleId = _data["absenceViolationRuleId"];
             this.absenceViolationEffectiveDate = _data["absenceViolationEffectiveDate"] ? DateTime.fromISO(_data["absenceViolationEffectiveDate"].toString()) : undefined as any;
             this.enableGeoFence = _data["enableGeoFence"];
+            this.hideDutyTimingsOnRosterPlanner = _data["hideDutyTimingsOnRosterPlanner"];
+            this.allowBackdatedRosterChange = _data["allowBackdatedRosterChange"];
+            this.backdatedRosterChangeDays = _data["backdatedRosterChangeDays"];
         }
     }
 
@@ -374748,6 +374814,7 @@ export class TimeSettingsEditDto implements ITimeSettingsEditDto {
         data["earliestEvaluationDate"] = this.earliestEvaluationDate ? this.earliestEvaluationDate.toString() : undefined as any;
         data["futureEvaluationInDays"] = this.futureEvaluationInDays;
         data["enableRosterDuty"] = this.enableRosterDuty;
+        data["readonlyFiltersInRosterPlanner"] = this.readonlyFiltersInRosterPlanner;
         data["excludePaidLeaveAccrualOnAbsent"] = this.excludePaidLeaveAccrualOnAbsent;
         data["enableTimeAttendanceIntegration"] = this.enableTimeAttendanceIntegration;
         data["enableMiddleTierTimeEvents"] = this.enableMiddleTierTimeEvents;
@@ -374788,6 +374855,9 @@ export class TimeSettingsEditDto implements ITimeSettingsEditDto {
         data["absenceViolationRuleId"] = this.absenceViolationRuleId;
         data["absenceViolationEffectiveDate"] = this.absenceViolationEffectiveDate ? this.absenceViolationEffectiveDate.toString() : undefined as any;
         data["enableGeoFence"] = this.enableGeoFence;
+        data["hideDutyTimingsOnRosterPlanner"] = this.hideDutyTimingsOnRosterPlanner;
+        data["allowBackdatedRosterChange"] = this.allowBackdatedRosterChange;
+        data["backdatedRosterChangeDays"] = this.backdatedRosterChangeDays;
         return data;
     }
 }
@@ -374797,6 +374867,7 @@ export interface ITimeSettingsEditDto {
     earliestEvaluationDate: DateTime;
     futureEvaluationInDays: number;
     enableRosterDuty: boolean;
+    readonlyFiltersInRosterPlanner: boolean;
     excludePaidLeaveAccrualOnAbsent: boolean;
     enableTimeAttendanceIntegration: boolean;
     enableMiddleTierTimeEvents: boolean;
@@ -374837,6 +374908,9 @@ export interface ITimeSettingsEditDto {
     absenceViolationRuleId: number | undefined;
     absenceViolationEffectiveDate: DateTime;
     enableGeoFence: boolean;
+    hideDutyTimingsOnRosterPlanner: boolean;
+    allowBackdatedRosterChange: boolean;
+    backdatedRosterChangeDays: number;
 }
 
 export class TimeSettingsListDto implements ITimeSettingsListDto {
@@ -374844,6 +374918,7 @@ export class TimeSettingsListDto implements ITimeSettingsListDto {
     earliestEvaluationDate!: DateTime;
     futureEvaluationInDays!: number;
     enableRosterDuty!: boolean;
+    readonlyFiltersInRosterPlanner!: boolean;
     excludePaidLeaveAccrualOnAbsent!: boolean;
     enableTimeAttendanceIntegration!: boolean;
     enableMiddleTierTimeEvents!: boolean;
@@ -374882,8 +374957,12 @@ export class TimeSettingsListDto implements ITimeSettingsListDto {
     allowDuplicateInTimeEvent!: boolean;
     useActualTransInPlannedTimePolicy!: boolean;
     absenceViolationRuleId!: number | undefined;
+    absenceViolationRuleName!: string | undefined;
     absenceViolationEffectiveDate!: DateTime;
     enableGeoFence!: boolean;
+    hideDutyTimingsOnRosterPlanner!: boolean;
+    allowBackdatedRosterChange!: boolean;
+    backdatedRosterChangeDays!: number;
 
     constructor(data?: ITimeSettingsListDto) {
         if (data) {
@@ -374900,6 +374979,7 @@ export class TimeSettingsListDto implements ITimeSettingsListDto {
             this.earliestEvaluationDate = _data["earliestEvaluationDate"] ? DateTime.fromISO(_data["earliestEvaluationDate"].toString()) : undefined as any;
             this.futureEvaluationInDays = _data["futureEvaluationInDays"];
             this.enableRosterDuty = _data["enableRosterDuty"];
+            this.readonlyFiltersInRosterPlanner = _data["readonlyFiltersInRosterPlanner"];
             this.excludePaidLeaveAccrualOnAbsent = _data["excludePaidLeaveAccrualOnAbsent"];
             this.enableTimeAttendanceIntegration = _data["enableTimeAttendanceIntegration"];
             this.enableMiddleTierTimeEvents = _data["enableMiddleTierTimeEvents"];
@@ -374938,8 +375018,12 @@ export class TimeSettingsListDto implements ITimeSettingsListDto {
             this.allowDuplicateInTimeEvent = _data["allowDuplicateInTimeEvent"];
             this.useActualTransInPlannedTimePolicy = _data["useActualTransInPlannedTimePolicy"];
             this.absenceViolationRuleId = _data["absenceViolationRuleId"];
+            this.absenceViolationRuleName = _data["absenceViolationRuleName"];
             this.absenceViolationEffectiveDate = _data["absenceViolationEffectiveDate"] ? DateTime.fromISO(_data["absenceViolationEffectiveDate"].toString()) : undefined as any;
             this.enableGeoFence = _data["enableGeoFence"];
+            this.hideDutyTimingsOnRosterPlanner = _data["hideDutyTimingsOnRosterPlanner"];
+            this.allowBackdatedRosterChange = _data["allowBackdatedRosterChange"];
+            this.backdatedRosterChangeDays = _data["backdatedRosterChangeDays"];
         }
     }
 
@@ -374956,6 +375040,7 @@ export class TimeSettingsListDto implements ITimeSettingsListDto {
         data["earliestEvaluationDate"] = this.earliestEvaluationDate ? this.earliestEvaluationDate.toString() : undefined as any;
         data["futureEvaluationInDays"] = this.futureEvaluationInDays;
         data["enableRosterDuty"] = this.enableRosterDuty;
+        data["readonlyFiltersInRosterPlanner"] = this.readonlyFiltersInRosterPlanner;
         data["excludePaidLeaveAccrualOnAbsent"] = this.excludePaidLeaveAccrualOnAbsent;
         data["enableTimeAttendanceIntegration"] = this.enableTimeAttendanceIntegration;
         data["enableMiddleTierTimeEvents"] = this.enableMiddleTierTimeEvents;
@@ -374994,8 +375079,12 @@ export class TimeSettingsListDto implements ITimeSettingsListDto {
         data["allowDuplicateInTimeEvent"] = this.allowDuplicateInTimeEvent;
         data["useActualTransInPlannedTimePolicy"] = this.useActualTransInPlannedTimePolicy;
         data["absenceViolationRuleId"] = this.absenceViolationRuleId;
+        data["absenceViolationRuleName"] = this.absenceViolationRuleName;
         data["absenceViolationEffectiveDate"] = this.absenceViolationEffectiveDate ? this.absenceViolationEffectiveDate.toString() : undefined as any;
         data["enableGeoFence"] = this.enableGeoFence;
+        data["hideDutyTimingsOnRosterPlanner"] = this.hideDutyTimingsOnRosterPlanner;
+        data["allowBackdatedRosterChange"] = this.allowBackdatedRosterChange;
+        data["backdatedRosterChangeDays"] = this.backdatedRosterChangeDays;
         return data;
     }
 }
@@ -375005,6 +375094,7 @@ export interface ITimeSettingsListDto {
     earliestEvaluationDate: DateTime;
     futureEvaluationInDays: number;
     enableRosterDuty: boolean;
+    readonlyFiltersInRosterPlanner: boolean;
     excludePaidLeaveAccrualOnAbsent: boolean;
     enableTimeAttendanceIntegration: boolean;
     enableMiddleTierTimeEvents: boolean;
@@ -375043,8 +375133,12 @@ export interface ITimeSettingsListDto {
     allowDuplicateInTimeEvent: boolean;
     useActualTransInPlannedTimePolicy: boolean;
     absenceViolationRuleId: number | undefined;
+    absenceViolationRuleName: string | undefined;
     absenceViolationEffectiveDate: DateTime;
     enableGeoFence: boolean;
+    hideDutyTimingsOnRosterPlanner: boolean;
+    allowBackdatedRosterChange: boolean;
+    backdatedRosterChangeDays: number;
 }
 
 export class TimeTransferDto implements ITimeTransferDto {

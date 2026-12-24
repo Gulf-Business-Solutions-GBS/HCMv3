@@ -30599,6 +30599,9 @@ namespace HCMv3.Migrations
                     b.Property<int?>("AbsenceViolationRuleId")
                         .HasColumnType("int");
 
+                    b.Property<bool>("AllowBackdatedRosterChange")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("AllowDuplicateInTimeEvent")
                         .HasColumnType("bit");
 
@@ -30610,6 +30613,9 @@ namespace HCMv3.Migrations
 
                     b.Property<bool>("AutoApproveTimeLog")
                         .HasColumnType("bit");
+
+                    b.Property<int>("BackdatedRosterChangeDays")
+                        .HasColumnType("int");
 
                     b.Property<bool>("CountRestDayOnPH")
                         .HasColumnType("bit");
@@ -30695,6 +30701,9 @@ namespace HCMv3.Migrations
                     b.Property<int>("FutureEvaluationInDays")
                         .HasColumnType("int");
 
+                    b.Property<bool>("HideDutyTimingsOnRosterPlanner")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("HourlyLeaveShouldSignIn")
                         .HasColumnType("bit");
 
@@ -30721,6 +30730,9 @@ namespace HCMv3.Migrations
 
                     b.Property<int>("MidTierSyncFreq")
                         .HasColumnType("int");
+
+                    b.Property<bool>("ReadonlyFiltersInRosterPlanner")
+                        .HasColumnType("bit");
 
                     b.Property<bool>("RestrictUnpaidleaveIfAnnualleaveAvailable")
                         .HasColumnType("bit");

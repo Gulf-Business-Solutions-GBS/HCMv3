@@ -6,7 +6,7 @@ namespace HCMv3.SystemSettings;
 
 /// <summary>
 /// Tenant-wide time/attendance engine configuration (ported from legacy XAF
-/// <c>HCM10.Module.BusinessObjects.SysSettings.ManageTimeSettings</c>, 44 flat properties). Legacy
+/// <c>HCM10.Module.BusinessObjects.SysSettings.ManageTimeSettings</c>, 47 flat properties). Legacy
 /// <c>OnDeleting</c> unconditionally throws -- enforced in
 /// <c>ManageTimeSettingsAppService.DeleteTimeSettings</c>, not here. Legacy <c>PerformValidation</c> was empty
 /// (no real business rule to replicate). Legacy <c>AbsenceViolationRule</c> navigation property
@@ -22,6 +22,9 @@ public class ManageTimeSettings : FullAuditedEntity, IMustHaveTenant
     public virtual int FutureEvaluationInDays { get; set; }
 
     public virtual bool EnableRosterDuty { get; set; }
+
+    /// <summary>Legacy: the roster planner's filters are locked to the planner's own organisation.</summary>
+    public virtual bool ReadonlyFiltersInRosterPlanner { get; set; }
 
     public virtual bool ExcludePaidLeaveAccrualOnAbsent { get; set; }
 
@@ -102,4 +105,16 @@ public class ManageTimeSettings : FullAuditedEntity, IMustHaveTenant
     public virtual DateTime AbsenceViolationEffectiveDate { get; set; }
 
     public virtual bool EnableGeoFence { get; set; }
+
+    /// <summary>Legacy: hides the duty timings on the roster planner dashboard.</summary>
+    public virtual bool HideDutyTimingsOnRosterPlanner { get; set; }
+
+    /// <summary>Legacy: lets a roster planner request change shifts on past days.</summary>
+    public virtual bool AllowBackdatedRosterChange { get; set; }
+
+    /// <summary>
+    /// How many past days a roster shift may be changed. Only read when
+    /// <see cref="AllowBackdatedRosterChange"/> is on (legacy disables the editor otherwise).
+    /// </summary>
+    public virtual int BackdatedRosterChangeDays { get; set; }
 }

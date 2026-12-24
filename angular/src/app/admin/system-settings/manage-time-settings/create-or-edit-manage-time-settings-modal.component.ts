@@ -4,6 +4,7 @@ import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     TimeSettingsEditDto,
     ManageTimeSettingsServiceProxy,
+    SimpleLookupDto,
     ForfeitRule,
     RosterPlannerFrequency,
 } from '@shared/service-proxies/service-proxies';
@@ -11,10 +12,10 @@ import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
 import { AppBsModalDirective } from '@shared/common/appBsModal/app-bs-modal.directive';
 import { FormsModule } from '@angular/forms';
-import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
+import { TabsetComponent, TabDirective } from 'ngx-bootstrap/tabs';
 
 @Component({
     selector: 'createOrEditManageTimeSettingsModal',
@@ -23,9 +24,10 @@ import { DateTime } from 'luxon';
         DateInputDirective,
         AppBsModalDirective,
         FormsModule,
-        ValidationMessagesComponent,
         ButtonBusyDirective,
         LocalizePipe,
+        TabsetComponent,
+        TabDirective,
     ],
 })
 export class CreateOrEditManageTimeSettingsModalComponent extends AppComponentBase {
@@ -37,6 +39,9 @@ export class CreateOrEditManageTimeSettingsModalComponent extends AppComponentBa
     readonly active = signal<boolean>(false);
     readonly saving = signal<boolean>(false);
     readonly record = signal<TimeSettingsEditDto>(new TimeSettingsEditDto());
+
+    /** The absence violation rules to pick from on the Violation Rule tab (legacy shows a lookup). */
+    readonly absenceViolationRules = signal<SimpleLookupDto[]>([]);
 
     readonly forfeitRuleOptions = [
         { value: ForfeitRule.None, name: 'None' },
@@ -51,11 +56,13 @@ export class CreateOrEditManageTimeSettingsModalComponent extends AppComponentBa
 
     show(id?: number): void {
         this.active.set(true);
+        this.loadAbsenceViolationRules();
 
         if (!id) {
             const record = new TimeSettingsEditDto();
             record.futureEvaluationInDays = 0;
             record.enableRosterDuty = false;
+            record.readonlyFiltersInRosterPlanner = false;
             record.excludePaidLeaveAccrualOnAbsent = false;
             record.enableTimeAttendanceIntegration = false;
             record.enableMiddleTierTimeEvents = false;
@@ -95,6 +102,9 @@ export class CreateOrEditManageTimeSettingsModalComponent extends AppComponentBa
             record.useActualTransInPlannedTimePolicy = false;
             record.absenceViolationRuleId = undefined;
             record.enableGeoFence = false;
+            record.hideDutyTimingsOnRosterPlanner = false;
+            record.allowBackdatedRosterChange = false;
+            record.backdatedRosterChangeDays = 0;
             this.record.set(record);
             this.modal().show();
         } else {
@@ -107,6 +117,12 @@ export class CreateOrEditManageTimeSettingsModalComponent extends AppComponentBa
 
     onShown(): void {
         document.getElementById('TimeSettings_EarliestEvaluationDate')?.focus();
+    }
+
+    /** Legacy left a date editor empty while the date was unset (DateTime.MinValue); so does this. */
+    dateIso(field: 'earliestEvaluationDate' | 'absenceViolationEffectiveDate'): string {
+        const date = this.record()[field];
+        return date && date.isValid && date.year > 1 ? date.toISODate() : '';
     }
 
     save(): void {
@@ -138,11 +154,12 @@ export class CreateOrEditManageTimeSettingsModalComponent extends AppComponentBa
         this.updateField(field, value !== null && value !== undefined && value !== '' ? Number(value) : 0);
     }
 
-    updateNullableNumberField(field: keyof TimeSettingsEditDto, value: string): void {
-        this.updateField(field, value !== null && value !== undefined && value !== '' ? Number(value) : undefined);
-    }
-
+    /** An emptied date is sent as unset, which the server stores as DateTime.MinValue, as legacy does. */
     updateDateField(field: keyof TimeSettingsEditDto, value: string): void {
         this.updateField(field, value ? DateTime.fromISO(value) : (undefined as any));
+    }
+
+    private loadAbsenceViolationRules(): void {
+        this._service.getAbsenceViolationRulesForLookup().subscribe((result) => this.absenceViolationRules.set(result));
     }
 }

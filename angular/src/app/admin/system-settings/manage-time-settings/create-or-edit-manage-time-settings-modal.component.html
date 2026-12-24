@@ -22,173 +22,553 @@
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body" style="max-height: 75vh; overflow-y: auto">
-                        <fieldset>
-                            <legend>{{ 'EvaluationAndRoster' | localize }}</legend>
-                            <div class="row">
-                                <div class="col-md-3 mb-5">
-                                    <label class="form-label" for="TimeSettings_EarliestEvaluationDate">{{ 'EarliestEvaluationDate' | localize }}</label>
-                                    <input
-                                        id="TimeSettings_EarliestEvaluationDate"
-                                        type="date"
-                                        class="form-control"
-                                        name="EarliestEvaluationDate"
-                                        [ngModel]="record().earliestEvaluationDate?.toISODate()"
-                                        (ngModelChange)="updateDateField('earliestEvaluationDate', $event)" />
-                                </div>
-                                <div class="col-md-3 mb-5">
-                                    <label class="form-label" for="TimeSettings_FutureEvaluationInDays">{{ 'FutureEvaluationInDays' | localize }}</label>
-                                    <input
-                                        id="TimeSettings_FutureEvaluationInDays"
-                                        type="number"
-                                        class="form-control"
-                                        name="FutureEvaluationInDays"
-                                        [ngModel]="record().futureEvaluationInDays"
-                                        (ngModelChange)="updateNumberField('futureEvaluationInDays', $event)" />
-                                </div>
-                                <div class="col-md-3 mb-5">
-                                    <label class="form-label" for="TimeSettings_RosterPlannerFrequency">{{ 'RosterPlannerFrequency' | localize }}</label>
-                                    <select
-                                        id="TimeSettings_RosterPlannerFrequency"
-                                        class="form-select"
-                                        name="RosterPlannerFrequency"
-                                        [ngModel]="record().rosterPlannerFrequency"
-                                        (ngModelChange)="updateField('rosterPlannerFrequency', $event)">
-                                        @for (option of rosterPlannerFrequencyOptions; track option.value) {
-                                            <option [ngValue]="option.value">{{ option.name | localize }}</option>
-                                        }
-                                    </select>
-                                </div>
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_EnableRosterDuty"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="EnableRosterDuty"
-                                            [ngModel]="record().enableRosterDuty"
-                                            (ngModelChange)="updateField('enableRosterDuty', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_EnableRosterDuty">{{ 'EnableRosterDuty' | localize }}</label>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_EnableTimeEngineAutorun"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="EnableTimeEngineAutorun"
-                                            [ngModel]="record().enableTimeEngineAutorun"
-                                            (ngModelChange)="updateField('enableTimeEngineAutorun', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_EnableTimeEngineAutorun">{{ 'EnableTimeEngineAutorun' | localize }}</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_EnableMiddleTierTimeEvents"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="EnableMiddleTierTimeEvents"
-                                            [ngModel]="record().enableMiddleTierTimeEvents"
-                                            (ngModelChange)="updateField('enableMiddleTierTimeEvents', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_EnableMiddleTierTimeEvents">{{ 'EnableMiddleTierTimeEvents' | localize }}</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_EnableGeoFence"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="EnableGeoFence"
-                                            [ngModel]="record().enableGeoFence"
-                                            (ngModelChange)="updateField('enableGeoFence', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_EnableGeoFence">{{ 'EnableGeoFence' | localize }}</label>
-                                    </div>
-                                </div>
-                            </div>
-                        </fieldset>
+                        <!--
+                            The legacy ManageTimeSettings_DetailView, tab for tab and field for field in its
+                            order: General, Time Engine, Leave, Time Attendance, Violation Rule. The legacy
+                            tooltips are the hints under each field.
 
-                        <fieldset>
-                            <legend>{{ 'AttendanceRules' | localize }}</legend>
-                            <div class="row">
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_EnableTimeAttendanceIntegration"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="EnableTimeAttendanceIntegration"
-                                            [ngModel]="record().enableTimeAttendanceIntegration"
-                                            (ngModelChange)="updateField('enableTimeAttendanceIntegration', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_EnableTimeAttendanceIntegration">{{ 'EnableTimeAttendanceIntegration' | localize }}</label>
+                            Legacy leaves RosterPlannerFrequency and HideDutyTimingsOnRosterPlanner off its
+                            layout although the roster planner reads them; they sit with the other roster
+                            fields on the Time Engine tab so that they can still be set.
+                        -->
+                        <tabset>
+                            <tab heading="{{ l('General') }}" class="p-5">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-5">
+                                            <label class="form-label" for="TimeSettings_EarliestEvaluationDate">{{ 'EarliestEvaluationDate' | localize }}</label>
+                                            <input
+                                                id="TimeSettings_EarliestEvaluationDate"
+                                                type="date"
+                                                class="form-control"
+                                                name="EarliestEvaluationDate"
+                                                [ngModel]="dateIso('earliestEvaluationDate')"
+                                                (ngModelChange)="updateDateField('earliestEvaluationDate', $event)" />
+                                            <div class="form-text">{{ 'EarliestEvaluationDateHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <label class="form-label" for="TimeSettings_FutureEvaluationInDays">{{ 'FutureEvaluationInDays' | localize }}</label>
+                                            <input
+                                                id="TimeSettings_FutureEvaluationInDays"
+                                                type="number"
+                                                class="form-control"
+                                                name="FutureEvaluationInDays"
+                                                [ngModel]="record().futureEvaluationInDays"
+                                                (ngModelChange)="updateNumberField('futureEvaluationInDays', $event)" />
+                                            <div class="form-text">{{ 'FutureEvaluationInDaysHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <label class="form-label" for="TimeSettings_ForfeitRule">{{ 'ForfeitRule' | localize }}</label>
+                                            <select
+                                                id="TimeSettings_ForfeitRule"
+                                                class="form-select"
+                                                name="ForfeitRule"
+                                                [ngModel]="record().forfeitRule"
+                                                (ngModelChange)="updateField('forfeitRule', $event)">
+                                                @for (option of forfeitRuleOptions; track option.value) {
+                                                    <option [ngValue]="option.value">{{ option.name | localize }}</option>
+                                                }
+                                            </select>
+                                            <div class="form-text">{{ 'ForfeitRuleHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <label class="form-label" for="TimeSettings_LeaveDeductionStartMonth">{{ 'LeaveDeductionStartMonth' | localize }}</label>
+                                            <input
+                                                id="TimeSettings_LeaveDeductionStartMonth"
+                                                type="number"
+                                                class="form-control"
+                                                name="LeaveDeductionStartMonth"
+                                                [ngModel]="record().leaveDeductionStartMonth"
+                                                (ngModelChange)="updateNumberField('leaveDeductionStartMonth', $event)" />
+                                            <div class="form-text">{{ 'LeaveDeductionStartMonthHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <label class="form-label" for="TimeSettings_TimeEventImportPath">{{ 'TimeEventImportPath' | localize }}</label>
+                                            <input
+                                                id="TimeSettings_TimeEventImportPath"
+                                                type="text"
+                                                class="form-control"
+                                                name="TimeEventImportPath"
+                                                maxlength="512"
+                                                [ngModel]="record().timeEventImportPath"
+                                                (ngModelChange)="updateField('timeEventImportPath', $event)" />
+                                            <div class="form-text">{{ 'TimeEventImportPathHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_UseActualTransInPlannedTimePolicy"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="UseActualTransInPlannedTimePolicy"
+                                                    [ngModel]="record().useActualTransInPlannedTimePolicy"
+                                                    (ngModelChange)="updateField('useActualTransInPlannedTimePolicy', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_UseActualTransInPlannedTimePolicy">{{ 'UseActualTransInPlannedTimePolicy' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'UseActualTransInPlannedTimePolicyHint' | localize }}</div>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_EnableAttendanceOnHoliday"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="EnableAttendanceOnHoliday"
-                                            [ngModel]="record().enableAttendanceOnHoliday"
-                                            (ngModelChange)="updateField('enableAttendanceOnHoliday', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_EnableAttendanceOnHoliday">{{ 'EnableAttendanceOnHoliday' | localize }}</label>
+                            </tab>
+                            <tab heading="{{ l('TimeEngine') }}" class="p-5">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_EnableTimeEngineAutorun"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="EnableTimeEngineAutorun"
+                                                    [ngModel]="record().enableTimeEngineAutorun"
+                                                    (ngModelChange)="updateField('enableTimeEngineAutorun', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_EnableTimeEngineAutorun">{{ 'EnableTimeEngineAutorun' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'EnableTimeEngineAutorunHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_EnableOvertimeInTimeEngine"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="EnableOvertimeInTimeEngine"
+                                                    [ngModel]="record().enableOvertimeInTimeEngine"
+                                                    (ngModelChange)="updateField('enableOvertimeInTimeEngine', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_EnableOvertimeInTimeEngine">{{ 'EnableOvertimeInTimeEngine' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'EnableOvertimeInTimeEngineHint' | localize }}</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-5">
+                                                    <div class="form-check form-switch">
+                                                        <input
+                                                            id="TimeSettings_EnableRosterDuty"
+                                                            type="checkbox"
+                                                            class="form-check-input"
+                                                            name="EnableRosterDuty"
+                                                            [ngModel]="record().enableRosterDuty"
+                                                            (ngModelChange)="updateField('enableRosterDuty', $event)" />
+                                                        <label class="form-check-label" for="TimeSettings_EnableRosterDuty">{{ 'EnableRosterDuty' | localize }}</label>
+                                                    </div>
+                                                    <div class="form-text">{{ 'EnableRosterDutyHint' | localize }}</div>
+                                                </div>
+                                                <div class="mb-5">
+                                                    <div class="form-check form-switch">
+                                                        <input
+                                                            id="TimeSettings_AllowBackdatedRosterChange"
+                                                            type="checkbox"
+                                                            class="form-check-input"
+                                                            name="AllowBackdatedRosterChange"
+                                                            [ngModel]="record().allowBackdatedRosterChange"
+                                                            (ngModelChange)="updateField('allowBackdatedRosterChange', $event)" />
+                                                        <label class="form-check-label" for="TimeSettings_AllowBackdatedRosterChange">{{ 'AllowBackdatedRosterChange' | localize }}</label>
+                                                    </div>
+                                                    <div class="form-text">{{ 'AllowBackdatedRosterChangeHint' | localize }}</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-5">
+                                                    <div class="form-check form-switch">
+                                                        <input
+                                                            id="TimeSettings_ReadonlyFiltersInRosterPlanner"
+                                                            type="checkbox"
+                                                            class="form-check-input"
+                                                            name="ReadonlyFiltersInRosterPlanner"
+                                                            [ngModel]="record().readonlyFiltersInRosterPlanner"
+                                                            (ngModelChange)="updateField('readonlyFiltersInRosterPlanner', $event)" />
+                                                        <label class="form-check-label" for="TimeSettings_ReadonlyFiltersInRosterPlanner">{{ 'ReadonlyFiltersInRosterPlanner' | localize }}</label>
+                                                    </div>
+                                                    <div class="form-text">{{ 'ReadonlyFiltersInRosterPlannerHint' | localize }}</div>
+                                                </div>
+                                                <!-- Legacy Appearance rule: the editor is disabled unless AllowBackdatedRosterChange is ticked. -->
+                                                <div class="mb-5">
+                                                    <label class="form-label" for="TimeSettings_BackdatedRosterChangeDays">{{ 'BackdatedRosterChangeDays' | localize }}</label>
+                                                    <input
+                                                        id="TimeSettings_BackdatedRosterChangeDays"
+                                                        type="number"
+                                                        class="form-control"
+                                                        name="BackdatedRosterChangeDays"
+                                                        min="0"
+                                                        [disabled]="!record().allowBackdatedRosterChange"
+                                                        [ngModel]="record().backdatedRosterChangeDays"
+                                                        (ngModelChange)="updateNumberField('backdatedRosterChangeDays', $event)" />
+                                                    <div class="form-text">{{ 'BackdatedRosterChangeDaysHint' | localize }}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-5">
+                                                    <div class="form-check form-switch">
+                                                        <input
+                                                            id="TimeSettings_HideDutyTimingsOnRosterPlanner"
+                                                            type="checkbox"
+                                                            class="form-check-input"
+                                                            name="HideDutyTimingsOnRosterPlanner"
+                                                            [ngModel]="record().hideDutyTimingsOnRosterPlanner"
+                                                            (ngModelChange)="updateField('hideDutyTimingsOnRosterPlanner', $event)" />
+                                                        <label class="form-check-label" for="TimeSettings_HideDutyTimingsOnRosterPlanner">{{ 'HideDutyTimingsOnRosterPlanner' | localize }}</label>
+                                                    </div>
+                                                    <div class="form-text">{{ 'HideDutyTimingsOnRosterPlannerHint' | localize }}</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-5">
+                                                    <label class="form-label" for="TimeSettings_RosterPlannerFrequency">{{ 'RosterPlannerFrequency' | localize }}</label>
+                                                    <select
+                                                        id="TimeSettings_RosterPlannerFrequency"
+                                                        class="form-select"
+                                                        name="RosterPlannerFrequency"
+                                                        [ngModel]="record().rosterPlannerFrequency"
+                                                        (ngModelChange)="updateField('rosterPlannerFrequency', $event)">
+                                                        @for (option of rosterPlannerFrequencyOptions; track option.value) {
+                                                            <option [ngValue]="option.value">{{ option.name | localize }}</option>
+                                                        }
+                                                    </select>
+                                                    <div class="form-text">{{ 'RosterPlannerFrequencyHint' | localize }}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_ExcludePaidLeaveAccrualOnAbsent"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="ExcludePaidLeaveAccrualOnAbsent"
+                                                    [ngModel]="record().excludePaidLeaveAccrualOnAbsent"
+                                                    (ngModelChange)="updateField('excludePaidLeaveAccrualOnAbsent', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_ExcludePaidLeaveAccrualOnAbsent">{{ 'ExcludePaidLeaveAccrualOnAbsent' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'ExcludePaidLeaveAccrualOnAbsentHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_EnableTimeRegisterApproval"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="EnableTimeRegisterApproval"
+                                                    [ngModel]="record().enableTimeRegisterApproval"
+                                                    (ngModelChange)="updateField('enableTimeRegisterApproval', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_EnableTimeRegisterApproval">{{ 'EnableTimeRegisterApproval' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'EnableTimeRegisterApprovalHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_AutoApproveTimeLog"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="AutoApproveTimeLog"
+                                                    [ngModel]="record().autoApproveTimeLog"
+                                                    (ngModelChange)="updateField('autoApproveTimeLog', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_AutoApproveTimeLog">{{ 'AutoApproveTimeLog' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'AutoApproveTimeLogHint' | localize }}</div>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_EnableAttendanceOnWeekOff"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="EnableAttendanceOnWeekOff"
-                                            [ngModel]="record().enableAttendanceOnWeekOff"
-                                            (ngModelChange)="updateField('enableAttendanceOnWeekOff', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_EnableAttendanceOnWeekOff">{{ 'EnableAttendanceOnWeekOff' | localize }}</label>
+                            </tab>
+                            <tab heading="{{ l('Leave') }}" class="p-5">
+                                <div class="row">
+                                    <div class="col-md-5">
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_AllowFutureDatedReturnFromLeave"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="AllowFutureDatedReturnFromLeave"
+                                                    [ngModel]="record().allowFutureDatedReturnFromLeave"
+                                                    (ngModelChange)="updateField('allowFutureDatedReturnFromLeave', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_AllowFutureDatedReturnFromLeave">{{ 'AllowFutureDatedReturnFromLeave' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'AllowFutureDatedReturnFromLeaveHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_EnablePayFullWithPayroll"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="EnablePayFullWithPayroll"
+                                                    [ngModel]="record().enablePayFullWithPayroll"
+                                                    (ngModelChange)="updateField('enablePayFullWithPayroll', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_EnablePayFullWithPayroll">{{ 'EnablePayFullWithPayroll' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'EnablePayFullWithPayrollHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_EnableAutoReturnInConsecutiveLeave"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="EnableAutoReturnInConsecutiveLeave"
+                                                    [ngModel]="record().enableAutoReturnInConsecutiveLeave"
+                                                    (ngModelChange)="updateField('enableAutoReturnInConsecutiveLeave', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_EnableAutoReturnInConsecutiveLeave">{{ 'EnableAutoReturnInConsecutiveLeave' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'EnableAutoReturnInConsecutiveLeaveHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_RestrictUnpaidleaveIfAnnualleaveAvailable"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="RestrictUnpaidleaveIfAnnualleaveAvailable"
+                                                    [ngModel]="record().restrictUnpaidleaveIfAnnualleaveAvailable"
+                                                    (ngModelChange)="updateField('restrictUnpaidleaveIfAnnualleaveAvailable', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_RestrictUnpaidleaveIfAnnualleaveAvailable">{{ 'RestrictUnpaidleaveIfAnnualleaveAvailable' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'RestrictUnpaidleaveIfAnnualleaveAvailableHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_EnableIsTravelling"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="EnableIsTravelling"
+                                                    [ngModel]="record().enableIsTravelling"
+                                                    (ngModelChange)="updateField('enableIsTravelling', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_EnableIsTravelling">{{ 'EnableIsTravelling' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'EnableIsTravellingHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_AllowPaidleaveBackdateEntry"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="AllowPaidleaveBackdateEntry"
+                                                    [ngModel]="record().allowPaidleaveBackdateEntry"
+                                                    (ngModelChange)="updateField('allowPaidleaveBackdateEntry', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_AllowPaidleaveBackdateEntry">{{ 'AllowPaidleaveBackdateEntry' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'AllowPaidleaveBackdateEntryHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_EnableSettleFractionalLeaveBalance"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="EnableSettleFractionalLeaveBalance"
+                                                    [ngModel]="record().enableSettleFractionalLeaveBalance"
+                                                    (ngModelChange)="updateField('enableSettleFractionalLeaveBalance', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_EnableSettleFractionalLeaveBalance">{{ 'EnableSettleFractionalLeaveBalance' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'EnableSettleFractionalLeaveBalanceHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_SickLeaveAttachMandatory"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="SickLeaveAttachMandatory"
+                                                    [ngModel]="record().sickLeaveAttachMandatory"
+                                                    (ngModelChange)="updateField('sickLeaveAttachMandatory', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_SickLeaveAttachMandatory">{{ 'SickLeaveAttachMandatory' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'SickLeaveAttachMandatoryHint' | localize }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_HourlyLeavelogicEnable"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="HourlyLeavelogicEnable"
+                                                    [ngModel]="record().hourlyLeavelogicEnable"
+                                                    (ngModelChange)="updateField('hourlyLeavelogicEnable', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_HourlyLeavelogicEnable">{{ 'HourlyLeavelogicEnable' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'HourlyLeavelogicEnableHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_HourlyLeaveShouldSignIn"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="HourlyLeaveShouldSignIn"
+                                                    [ngModel]="record().hourlyLeaveShouldSignIn"
+                                                    (ngModelChange)="updateField('hourlyLeaveShouldSignIn', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_HourlyLeaveShouldSignIn">{{ 'HourlyLeaveShouldSignIn' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'HourlyLeaveShouldSignInHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_HourlyLeaveShouldSignOut"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="HourlyLeaveShouldSignOut"
+                                                    [ngModel]="record().hourlyLeaveShouldSignOut"
+                                                    (ngModelChange)="updateField('hourlyLeaveShouldSignOut', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_HourlyLeaveShouldSignOut">{{ 'HourlyLeaveShouldSignOut' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'HourlyLeaveShouldSignOutHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_CountWeekoffOnPH"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="CountWeekoffOnPH"
+                                                    [ngModel]="record().countWeekoffOnPH"
+                                                    (ngModelChange)="updateField('countWeekoffOnPH', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_CountWeekoffOnPH">{{ 'CountWeekoffOnPH' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'CountWeekoffOnPHHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_CountRestDayOnPH"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="CountRestDayOnPH"
+                                                    [ngModel]="record().countRestDayOnPH"
+                                                    (ngModelChange)="updateField('countRestDayOnPH', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_CountRestDayOnPH">{{ 'CountRestDayOnPH' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'CountRestDayOnPHHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_EnableAttendanceOnHoliday"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="EnableAttendanceOnHoliday"
+                                                    [ngModel]="record().enableAttendanceOnHoliday"
+                                                    (ngModelChange)="updateField('enableAttendanceOnHoliday', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_EnableAttendanceOnHoliday">{{ 'EnableAttendanceOnHoliday' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'EnableAttendanceOnHolidayHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_EnableBookingQuotaInLeaveRequest"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="EnableBookingQuotaInLeaveRequest"
+                                                    [ngModel]="record().enableBookingQuotaInLeaveRequest"
+                                                    (ngModelChange)="updateField('enableBookingQuotaInLeaveRequest', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_EnableBookingQuotaInLeaveRequest">{{ 'EnableBookingQuotaInLeaveRequest' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'EnableBookingQuotaInLeaveRequestHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_EnableAutoHalfDayLeave"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="EnableAutoHalfDayLeave"
+                                                    [ngModel]="record().enableAutoHalfDayLeave"
+                                                    (ngModelChange)="updateField('enableAutoHalfDayLeave', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_EnableAutoHalfDayLeave">{{ 'EnableAutoHalfDayLeave' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'EnableAutoHalfDayLeaveHint' | localize }}</div>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_EnableAttendanceOnRestDay"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="EnableAttendanceOnRestDay"
-                                            [ngModel]="record().enableAttendanceOnRestDay"
-                                            (ngModelChange)="updateField('enableAttendanceOnRestDay', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_EnableAttendanceOnRestDay">{{ 'EnableAttendanceOnRestDay' | localize }}</label>
+                            </tab>
+                            <tab heading="{{ l('TimeAttendance') }}" class="p-5">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_EnableTimeAttendanceIntegration"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="EnableTimeAttendanceIntegration"
+                                                    [ngModel]="record().enableTimeAttendanceIntegration"
+                                                    (ngModelChange)="updateField('enableTimeAttendanceIntegration', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_EnableTimeAttendanceIntegration">{{ 'EnableTimeAttendanceIntegration' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'EnableTimeAttendanceIntegrationHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="form-check form-switch">
+                                                <input
+                                                    id="TimeSettings_EnableMiddleTierTimeEvents"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    name="EnableMiddleTierTimeEvents"
+                                                    [ngModel]="record().enableMiddleTierTimeEvents"
+                                                    (ngModelChange)="updateField('enableMiddleTierTimeEvents', $event)" />
+                                                <label class="form-check-label" for="TimeSettings_EnableMiddleTierTimeEvents">{{ 'EnableMiddleTierTimeEvents' | localize }}</label>
+                                            </div>
+                                            <div class="form-text">{{ 'EnableMiddleTierTimeEventsHint' | localize }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="mb-5">
+                                            <label class="form-label" for="TimeSettings_TimeEventSyncBatchCount">{{ 'TimeEventSyncBatchCount' | localize }}</label>
+                                            <input
+                                                id="TimeSettings_TimeEventSyncBatchCount"
+                                                type="number"
+                                                class="form-control"
+                                                name="TimeEventSyncBatchCount"
+                                                [ngModel]="record().timeEventSyncBatchCount"
+                                                (ngModelChange)="updateNumberField('timeEventSyncBatchCount', $event)" />
+                                            <div class="form-text">{{ 'TimeEventSyncBatchCountHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <label class="form-label" for="TimeSettings_MidTierSyncBatchCount">{{ 'MidTierSyncBatchCount' | localize }}</label>
+                                            <input
+                                                id="TimeSettings_MidTierSyncBatchCount"
+                                                type="number"
+                                                class="form-control"
+                                                name="MidTierSyncBatchCount"
+                                                [ngModel]="record().midTierSyncBatchCount"
+                                                (ngModelChange)="updateNumberField('midTierSyncBatchCount', $event)" />
+                                            <div class="form-text">{{ 'MidTierSyncBatchCountHint' | localize }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="mb-5">
+                                            <label class="form-label" for="TimeSettings_TimeEventSyncFreq">{{ 'TimeEventSyncFreq' | localize }}</label>
+                                            <input
+                                                id="TimeSettings_TimeEventSyncFreq"
+                                                type="number"
+                                                class="form-control"
+                                                name="TimeEventSyncFreq"
+                                                [ngModel]="record().timeEventSyncFreq"
+                                                (ngModelChange)="updateNumberField('timeEventSyncFreq', $event)" />
+                                            <div class="form-text">{{ 'TimeEventSyncFreqHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <label class="form-label" for="TimeSettings_MidTierSyncFreq">{{ 'MidTierSyncFreq' | localize }}</label>
+                                            <input
+                                                id="TimeSettings_MidTierSyncFreq"
+                                                type="number"
+                                                class="form-control"
+                                                name="MidTierSyncFreq"
+                                                [ngModel]="record().midTierSyncFreq"
+                                                (ngModelChange)="updateNumberField('midTierSyncFreq', $event)" />
+                                            <div class="form-text">{{ 'MidTierSyncFreqHint' | localize }}</div>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_CountWeekoffOnPH"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="CountWeekoffOnPH"
-                                            [ngModel]="record().countWeekoffOnPH"
-                                            (ngModelChange)="updateField('countWeekoffOnPH', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_CountWeekoffOnPH">{{ 'CountWeekoffOnPH' | localize }}</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_CountRestDayOnPH"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="CountRestDayOnPH"
-                                            [ngModel]="record().countRestDayOnPH"
-                                            (ngModelChange)="updateField('countRestDayOnPH', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_CountRestDayOnPH">{{ 'CountRestDayOnPH' | localize }}</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
+                                <div class="mb-5">
                                     <div class="form-check form-switch">
                                         <input
                                             id="TimeSettings_EnableTimeAttIntegrationAPI"
@@ -199,34 +579,35 @@
                                             (ngModelChange)="updateField('enableTimeAttIntegrationAPI', $event)" />
                                         <label class="form-check-label" for="TimeSettings_EnableTimeAttIntegrationAPI">{{ 'EnableTimeAttIntegrationAPI' | localize }}</label>
                                     </div>
+                                    <div class="form-text">{{ 'EnableTimeAttIntegrationAPIHint' | localize }}</div>
                                 </div>
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
+                                <div class="mb-5">
                                     <div class="form-check form-switch">
                                         <input
-                                            id="TimeSettings_AllowDuplicateInTimeEvent"
+                                            id="TimeSettings_EnableAttendanceOnRestDay"
                                             type="checkbox"
                                             class="form-check-input"
-                                            name="AllowDuplicateInTimeEvent"
-                                            [ngModel]="record().allowDuplicateInTimeEvent"
-                                            (ngModelChange)="updateField('allowDuplicateInTimeEvent', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_AllowDuplicateInTimeEvent">{{ 'AllowDuplicateInTimeEvent' | localize }}</label>
+                                            name="EnableAttendanceOnRestDay"
+                                            [ngModel]="record().enableAttendanceOnRestDay"
+                                            (ngModelChange)="updateField('enableAttendanceOnRestDay', $event)" />
+                                        <label class="form-check-label" for="TimeSettings_EnableAttendanceOnRestDay">{{ 'EnableAttendanceOnRestDay' | localize }}</label>
                                     </div>
+                                    <div class="form-text">{{ 'EnableAttendanceOnRestDayHint' | localize }}</div>
                                 </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
+                                <div class="mb-5">
                                     <div class="form-check form-switch">
                                         <input
-                                            id="TimeSettings_UseActualTransInPlannedTimePolicy"
+                                            id="TimeSettings_EnableAttendanceOnWeekOff"
                                             type="checkbox"
                                             class="form-check-input"
-                                            name="UseActualTransInPlannedTimePolicy"
-                                            [ngModel]="record().useActualTransInPlannedTimePolicy"
-                                            (ngModelChange)="updateField('useActualTransInPlannedTimePolicy', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_UseActualTransInPlannedTimePolicy">{{ 'UseActualTransInPlannedTimePolicy' | localize }}</label>
+                                            name="EnableAttendanceOnWeekOff"
+                                            [ngModel]="record().enableAttendanceOnWeekOff"
+                                            (ngModelChange)="updateField('enableAttendanceOnWeekOff', $event)" />
+                                        <label class="form-check-label" for="TimeSettings_EnableAttendanceOnWeekOff">{{ 'EnableAttendanceOnWeekOff' | localize }}</label>
                                     </div>
+                                    <div class="form-text">{{ 'EnableAttendanceOnWeekOffHint' | localize }}</div>
                                 </div>
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
+                                <div class="mb-5">
                                     <div class="form-check form-switch">
                                         <input
                                             id="TimeSettings_EnableMySqlIntegration"
@@ -237,333 +618,69 @@
                                             (ngModelChange)="updateField('enableMySqlIntegration', $event)" />
                                         <label class="form-check-label" for="TimeSettings_EnableMySqlIntegration">{{ 'EnableMySqlIntegration' | localize }}</label>
                                     </div>
+                                    <div class="form-text">{{ 'EnableMySqlIntegrationHint' | localize }}</div>
                                 </div>
-                                <div class="col-md-6 mb-5">
-                                    <label class="form-label" for="TimeSettings_TimeEventImportPath">{{ 'TimeEventImportPath' | localize }}</label>
-                                    <input
-                                        id="TimeSettings_TimeEventImportPath"
-                                        type="text"
-                                        class="form-control"
-                                        name="TimeEventImportPath"
-                                        maxlength="512"
-                                        [ngModel]="record().timeEventImportPath"
-                                        (ngModelChange)="updateField('timeEventImportPath', $event)" />
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-3 mb-5">
-                                    <label class="form-label" for="TimeSettings_TimeEventSyncBatchCount">{{ 'TimeEventSyncBatchCount' | localize }}</label>
-                                    <input
-                                        id="TimeSettings_TimeEventSyncBatchCount"
-                                        type="number"
-                                        class="form-control"
-                                        name="TimeEventSyncBatchCount"
-                                        [ngModel]="record().timeEventSyncBatchCount"
-                                        (ngModelChange)="updateNumberField('timeEventSyncBatchCount', $event)" />
-                                </div>
-                                <div class="col-md-3 mb-5">
-                                    <label class="form-label" for="TimeSettings_TimeEventSyncFreq">{{ 'TimeEventSyncFreq' | localize }}</label>
-                                    <input
-                                        id="TimeSettings_TimeEventSyncFreq"
-                                        type="number"
-                                        class="form-control"
-                                        name="TimeEventSyncFreq"
-                                        [ngModel]="record().timeEventSyncFreq"
-                                        (ngModelChange)="updateNumberField('timeEventSyncFreq', $event)" />
-                                </div>
-                                <div class="col-md-3 mb-5">
-                                    <label class="form-label" for="TimeSettings_MidTierSyncBatchCount">{{ 'MidTierSyncBatchCount' | localize }}</label>
-                                    <input
-                                        id="TimeSettings_MidTierSyncBatchCount"
-                                        type="number"
-                                        class="form-control"
-                                        name="MidTierSyncBatchCount"
-                                        [ngModel]="record().midTierSyncBatchCount"
-                                        (ngModelChange)="updateNumberField('midTierSyncBatchCount', $event)" />
-                                </div>
-                                <div class="col-md-3 mb-5">
-                                    <label class="form-label" for="TimeSettings_MidTierSyncFreq">{{ 'MidTierSyncFreq' | localize }}</label>
-                                    <input
-                                        id="TimeSettings_MidTierSyncFreq"
-                                        type="number"
-                                        class="form-control"
-                                        name="MidTierSyncFreq"
-                                        [ngModel]="record().midTierSyncFreq"
-                                        (ngModelChange)="updateNumberField('midTierSyncFreq', $event)" />
-                                </div>
-                            </div>
-                        </fieldset>
-
-                        <fieldset>
-                            <legend>{{ 'LeaveRules' | localize }}</legend>
-                            <div class="row">
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
+                                <div class="mb-5">
                                     <div class="form-check form-switch">
                                         <input
-                                            id="TimeSettings_ExcludePaidLeaveAccrualOnAbsent"
+                                            id="TimeSettings_AllowDuplicateInTimeEvent"
                                             type="checkbox"
                                             class="form-check-input"
-                                            name="ExcludePaidLeaveAccrualOnAbsent"
-                                            [ngModel]="record().excludePaidLeaveAccrualOnAbsent"
-                                            (ngModelChange)="updateField('excludePaidLeaveAccrualOnAbsent', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_ExcludePaidLeaveAccrualOnAbsent">{{ 'ExcludePaidLeaveAccrualOnAbsent' | localize }}</label>
+                                            name="AllowDuplicateInTimeEvent"
+                                            [ngModel]="record().allowDuplicateInTimeEvent"
+                                            (ngModelChange)="updateField('allowDuplicateInTimeEvent', $event)" />
+                                        <label class="form-check-label" for="TimeSettings_AllowDuplicateInTimeEvent">{{ 'AllowDuplicateInTimeEvent' | localize }}</label>
                                     </div>
+                                    <div class="form-text">{{ 'AllowDuplicateInTimeEventHint' | localize }}</div>
                                 </div>
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
+                                <div class="mb-5">
                                     <div class="form-check form-switch">
                                         <input
-                                            id="TimeSettings_HourlyLeavelogicEnable"
+                                            id="TimeSettings_EnableGeoFence"
                                             type="checkbox"
                                             class="form-check-input"
-                                            name="HourlyLeavelogicEnable"
-                                            [ngModel]="record().hourlyLeavelogicEnable"
-                                            (ngModelChange)="updateField('hourlyLeavelogicEnable', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_HourlyLeavelogicEnable">{{ 'HourlyLeavelogicEnable' | localize }}</label>
+                                            name="EnableGeoFence"
+                                            [ngModel]="record().enableGeoFence"
+                                            (ngModelChange)="updateField('enableGeoFence', $event)" />
+                                        <label class="form-check-label" for="TimeSettings_EnableGeoFence">{{ 'EnableGeoFence' | localize }}</label>
+                                    </div>
+                                    <div class="form-text">{{ 'EnableGeoFenceHint' | localize }}</div>
+                                </div>
+                            </tab>
+                            <tab heading="{{ l('ViolationRule') }}" class="p-5">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-5">
+                                            <label class="form-label" for="TimeSettings_AbsenceViolationEffectiveDate">{{ 'AbsenceViolationEffectiveDate' | localize }}</label>
+                                            <input
+                                                id="TimeSettings_AbsenceViolationEffectiveDate"
+                                                type="date"
+                                                class="form-control"
+                                                name="AbsenceViolationEffectiveDate"
+                                                [ngModel]="dateIso('absenceViolationEffectiveDate')"
+                                                (ngModelChange)="updateDateField('absenceViolationEffectiveDate', $event)" />
+                                            <div class="form-text">{{ 'AbsenceViolationEffectiveDateHint' | localize }}</div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <label class="form-label" for="TimeSettings_AbsenceViolationRuleId">{{ 'AbsenceViolationRule' | localize }}</label>
+                                            <!-- Legacy shows a lookup of the absence violation rules, not a bare id. -->
+                                            <select
+                                                id="TimeSettings_AbsenceViolationRuleId"
+                                                class="form-select"
+                                                name="AbsenceViolationRuleId"
+                                                [ngModel]="record().absenceViolationRuleId"
+                                                (ngModelChange)="updateField('absenceViolationRuleId', $event)">
+                                                <option [ngValue]="undefined"></option>
+                                                @for (rule of absenceViolationRules(); track rule.id) {
+                                                    <option [ngValue]="rule.id">{{ rule.nameEn }}</option>
+                                                }
+                                            </select>
+                                            <div class="form-text">{{ 'AbsenceViolationRuleHint' | localize }}</div>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_HourlyLeaveShouldSignIn"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="HourlyLeaveShouldSignIn"
-                                            [ngModel]="record().hourlyLeaveShouldSignIn"
-                                            (ngModelChange)="updateField('hourlyLeaveShouldSignIn', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_HourlyLeaveShouldSignIn">{{ 'HourlyLeaveShouldSignIn' | localize }}</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_HourlyLeaveShouldSignOut"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="HourlyLeaveShouldSignOut"
-                                            [ngModel]="record().hourlyLeaveShouldSignOut"
-                                            (ngModelChange)="updateField('hourlyLeaveShouldSignOut', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_HourlyLeaveShouldSignOut">{{ 'HourlyLeaveShouldSignOut' | localize }}</label>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_RestrictUnpaidleaveIfAnnualleaveAvailable"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="RestrictUnpaidleaveIfAnnualleaveAvailable"
-                                            [ngModel]="record().restrictUnpaidleaveIfAnnualleaveAvailable"
-                                            (ngModelChange)="updateField('restrictUnpaidleaveIfAnnualleaveAvailable', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_RestrictUnpaidleaveIfAnnualleaveAvailable">{{ 'RestrictUnpaidleaveIfAnnualleaveAvailable' | localize }}</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_AllowPaidleaveBackdateEntry"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="AllowPaidleaveBackdateEntry"
-                                            [ngModel]="record().allowPaidleaveBackdateEntry"
-                                            (ngModelChange)="updateField('allowPaidleaveBackdateEntry', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_AllowPaidleaveBackdateEntry">{{ 'AllowPaidleaveBackdateEntry' | localize }}</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_SickLeaveAttachMandatory"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="SickLeaveAttachMandatory"
-                                            [ngModel]="record().sickLeaveAttachMandatory"
-                                            (ngModelChange)="updateField('sickLeaveAttachMandatory', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_SickLeaveAttachMandatory">{{ 'SickLeaveAttachMandatory' | localize }}</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_EnableAutoReturnInConsecutiveLeave"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="EnableAutoReturnInConsecutiveLeave"
-                                            [ngModel]="record().enableAutoReturnInConsecutiveLeave"
-                                            (ngModelChange)="updateField('enableAutoReturnInConsecutiveLeave', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_EnableAutoReturnInConsecutiveLeave">{{ 'EnableAutoReturnInConsecutiveLeave' | localize }}</label>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_AllowFutureDatedReturnFromLeave"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="AllowFutureDatedReturnFromLeave"
-                                            [ngModel]="record().allowFutureDatedReturnFromLeave"
-                                            (ngModelChange)="updateField('allowFutureDatedReturnFromLeave', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_AllowFutureDatedReturnFromLeave">{{ 'AllowFutureDatedReturnFromLeave' | localize }}</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_EnableAutoHalfDayLeave"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="EnableAutoHalfDayLeave"
-                                            [ngModel]="record().enableAutoHalfDayLeave"
-                                            (ngModelChange)="updateField('enableAutoHalfDayLeave', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_EnableAutoHalfDayLeave">{{ 'EnableAutoHalfDayLeave' | localize }}</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_EnableSettleFractionalLeaveBalance"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="EnableSettleFractionalLeaveBalance"
-                                            [ngModel]="record().enableSettleFractionalLeaveBalance"
-                                            (ngModelChange)="updateField('enableSettleFractionalLeaveBalance', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_EnableSettleFractionalLeaveBalance">{{ 'EnableSettleFractionalLeaveBalance' | localize }}</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_EnableBookingQuotaInLeaveRequest"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="EnableBookingQuotaInLeaveRequest"
-                                            [ngModel]="record().enableBookingQuotaInLeaveRequest"
-                                            (ngModelChange)="updateField('enableBookingQuotaInLeaveRequest', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_EnableBookingQuotaInLeaveRequest">{{ 'EnableBookingQuotaInLeaveRequest' | localize }}</label>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-3 mb-5">
-                                    <label class="form-label" for="TimeSettings_LeaveDeductionStartMonth">{{ 'LeaveDeductionStartMonth' | localize }}</label>
-                                    <input
-                                        id="TimeSettings_LeaveDeductionStartMonth"
-                                        type="number"
-                                        class="form-control"
-                                        name="LeaveDeductionStartMonth"
-                                        [ngModel]="record().leaveDeductionStartMonth"
-                                        (ngModelChange)="updateNumberField('leaveDeductionStartMonth', $event)" />
-                                </div>
-                                <div class="col-md-3 mb-5">
-                                    <label class="form-label" for="TimeSettings_ForfeitRule">{{ 'ForfeitRule' | localize }}</label>
-                                    <select
-                                        id="TimeSettings_ForfeitRule"
-                                        class="form-select"
-                                        name="ForfeitRule"
-                                        [ngModel]="record().forfeitRule"
-                                        (ngModelChange)="updateField('forfeitRule', $event)">
-                                        @for (option of forfeitRuleOptions; track option.value) {
-                                            <option [ngValue]="option.value">{{ option.name | localize }}</option>
-                                        }
-                                    </select>
-                                </div>
-                                <div class="col-md-3 mb-5">
-                                    <label class="form-label" for="TimeSettings_AbsenceViolationRuleId">{{ 'AbsenceViolationRuleId' | localize }}</label>
-                                    <input
-                                        id="TimeSettings_AbsenceViolationRuleId"
-                                        type="number"
-                                        class="form-control"
-                                        name="AbsenceViolationRuleId"
-                                        [ngModel]="record().absenceViolationRuleId"
-                                        (ngModelChange)="updateNullableNumberField('absenceViolationRuleId', $event)" />
-                                </div>
-                                <div class="col-md-3 mb-5">
-                                    <label class="form-label" for="TimeSettings_AbsenceViolationEffectiveDate">{{ 'AbsenceViolationEffectiveDate' | localize }}</label>
-                                    <input
-                                        id="TimeSettings_AbsenceViolationEffectiveDate"
-                                        type="date"
-                                        class="form-control"
-                                        name="AbsenceViolationEffectiveDate"
-                                        [ngModel]="record().absenceViolationEffectiveDate?.toISODate()"
-                                        (ngModelChange)="updateDateField('absenceViolationEffectiveDate', $event)" />
-                                </div>
-                            </div>
-                        </fieldset>
-
-                        <fieldset>
-                            <legend>{{ 'OvertimeAndPayroll' | localize }}</legend>
-                            <div class="row">
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_EnableOvertimeInTimeEngine"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="EnableOvertimeInTimeEngine"
-                                            [ngModel]="record().enableOvertimeInTimeEngine"
-                                            (ngModelChange)="updateField('enableOvertimeInTimeEngine', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_EnableOvertimeInTimeEngine">{{ 'EnableOvertimeInTimeEngine' | localize }}</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_EnableIsTravelling"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="EnableIsTravelling"
-                                            [ngModel]="record().enableIsTravelling"
-                                            (ngModelChange)="updateField('enableIsTravelling', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_EnableIsTravelling">{{ 'EnableIsTravelling' | localize }}</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_EnablePayFullWithPayroll"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="EnablePayFullWithPayroll"
-                                            [ngModel]="record().enablePayFullWithPayroll"
-                                            (ngModelChange)="updateField('enablePayFullWithPayroll', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_EnablePayFullWithPayroll">{{ 'EnablePayFullWithPayroll' | localize }}</label>
-                                    </div>
-                                </div>
-                            </div>
-                        </fieldset>
-
-                        <fieldset>
-                            <legend>{{ 'Approval' | localize }}</legend>
-                            <div class="row">
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_EnableTimeRegisterApproval"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="EnableTimeRegisterApproval"
-                                            [ngModel]="record().enableTimeRegisterApproval"
-                                            (ngModelChange)="updateField('enableTimeRegisterApproval', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_EnableTimeRegisterApproval">{{ 'EnableTimeRegisterApproval' | localize }}</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-3 mb-5 d-flex align-items-end">
-                                    <div class="form-check form-switch">
-                                        <input
-                                            id="TimeSettings_AutoApproveTimeLog"
-                                            type="checkbox"
-                                            class="form-check-input"
-                                            name="AutoApproveTimeLog"
-                                            [ngModel]="record().autoApproveTimeLog"
-                                            (ngModelChange)="updateField('autoApproveTimeLog', $event)" />
-                                        <label class="form-check-label" for="TimeSettings_AutoApproveTimeLog">{{ 'AutoApproveTimeLog' | localize }}</label>
-                                    </div>
-                                </div>
-                            </div>
-                        </fieldset>
+                            </tab>
+                        </tabset>
                     </div>
                     <div class="modal-footer">
                         <button [disabled]="saving()" type="button" class="btn btn-light-primary fw-bold" (click)="close()">
