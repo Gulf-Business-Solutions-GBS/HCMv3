@@ -7,6 +7,25 @@ namespace HCMv3.Tests.PersonnelAdministration;
 // ReSharper disable once InconsistentNaming
 public class Employee_ApplyFullNames_Tests : AppTestBase
 {
+    [Theory]
+    [InlineData("Ahmed Ali", "Ahmed", null, null, "Ali")]
+    [InlineData("Ahmed Ali Hassan", "Ahmed", "Ali", null, "Hassan")]
+    [InlineData("  Ahmed  Ali Hassan\u00A0Salem ", "Ahmed", "Ali", "Hassan", "Salem")]
+    [InlineData("Ahmed Ali Hassan Al Salem", "Ahmed", "Ali", "Hassan", "Al Salem")]
+    public void SplitFullName_Should_Fill_The_Parts_In_Order(string full, string first, string second, string third, string last)
+    {
+        Employee.SplitFullName(full).ShouldBe((first, second, third, last));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData(" ")]
+    [InlineData("Ahmed")]
+    public void SplitFullName_Should_Refuse_Fewer_Than_Two_Words(string full)
+    {
+        Employee.SplitFullName(full).ShouldBeNull();
+    }
+
     [Fact]
     public void Should_Join_All_Four_Name_Parts_In_Both_Languages()
     {

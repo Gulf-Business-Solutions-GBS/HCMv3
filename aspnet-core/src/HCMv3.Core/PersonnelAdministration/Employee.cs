@@ -267,6 +267,26 @@ public class Employee : FullAuditedEntity, IMustHaveTenant
         FullNameAr = JoinNames(FirstNameAr, SecondNameAr, ThirdNameAr, LastNameAr);
     }
 
+    /// <summary>
+    /// The reverse of <see cref="ApplyFullNames"/>: one full name split on spaces into the four parts. Two words
+    /// are first and last; three are first, second and last; four are first, second, third and last. Anything
+    /// beyond a fourth word stays in the last name, so no part of the name is dropped. Null when there are fewer
+    /// than two words, because first and last name are both required.
+    /// </summary>
+    public static (string First, string Second, string Third, string Last)? SplitFullName(string fullName)
+    {
+        // A null separator splits on every kind of white space, including the non-breaking space Excel pastes in.
+        var words = (fullName ?? string.Empty).Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
+
+        return words.Length switch
+        {
+            < 2 => null,
+            2 => (words[0], null, null, words[1]),
+            3 => (words[0], words[1], null, words[2]),
+            _ => (words[0], words[1], words[2], string.Join(" ", words.Skip(3)))
+        };
+    }
+
     private static string JoinNames(params string[] parts) =>
         string.Join(" ", parts.Where(p => !string.IsNullOrWhiteSpace(p)));
 }

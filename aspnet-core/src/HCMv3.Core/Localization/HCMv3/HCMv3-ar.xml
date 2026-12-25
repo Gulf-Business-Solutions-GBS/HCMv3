@@ -4970,6 +4970,7 @@
     <text name="BulkImportRowError">صف Excel رقم: {0} - {1}</text>
     <text name="BulkImportReferenceNotFound">{0}: '{1}' غير موجود.</text>
     <text name="BulkImportValueNotValid">{0} غير صالح.</text>
+    <text name="BulkImportFullNameOneWord">{0} : '{1}' يجب أن يحتوي على الاسم الأول واسم العائلة على الأقل، تفصل بينهما مسافة.</text>
     <text name="BulkImportWorkbookHasNoSheet">الملف المرفوع لا يحتوي على أي ورقة عمل.</text>
     <text name="BulkImportWorkbookUnreadable">تعذّرت قراءة الملف المرفوع: {0}</text>
     <text name="BulkImportStopRequested">تم طلب الإيقاف من قبل المشغّل.</text>

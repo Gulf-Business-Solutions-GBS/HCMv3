@@ -5060,6 +5060,7 @@
     <text name="BulkImportRowError">Excel RowNo : {0} - {1}</text>
     <text name="BulkImportReferenceNotFound">{0} : '{1}' Not exists.</text>
     <text name="BulkImportValueNotValid">{0} is not valid.</text>
+    <text name="BulkImportFullNameOneWord">{0} : '{1}' must have at least a first name and a last name, separated by a space.</text>
     <text name="BulkImportWorkbookHasNoSheet">The uploaded workbook contains no worksheet.</text>
     <text name="BulkImportWorkbookUnreadable">The uploaded workbook could not be read: {0}</text>
     <text name="BulkImportStopRequested">Stop requested by the operator.</text>

@@ -179,11 +179,10 @@ public class BulkImportExportAppService : HCMv3AppServiceBase, IBulkImportExport
         var procEndId = lastLog.Id;
         var procEndTime = lastLog.RunTimeStamp;
 
+        // MAX over a nullable: DefaultIfEmpty(0) cannot be translated to SQL and failed every status call.
         var procStartId = await query
             .Where(r => r.RunTimeStamp < procEndTime.AddMinutes(-1))
-            .Select(r => r.Id)
-            .DefaultIfEmpty(0)
-            .MaxAsync();
+            .MaxAsync(r => (int?)r.Id) ?? 0;
 
         if (procStartId == 0)
         {

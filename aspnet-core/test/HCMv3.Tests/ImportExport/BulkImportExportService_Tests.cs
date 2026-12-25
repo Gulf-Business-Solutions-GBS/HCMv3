@@ -112,6 +112,119 @@ public class BulkImportExportService_Tests : AppTestBase
 
     #endregion
 
+    #region << Employee full names >>
+
+    private const string EmployeeTypeName = "HCMv3.PersonnelAdministration.Employee";
+
+    [Fact]
+    public void Employee_Sheet_Should_Have_Both_Full_Name_Columns()
+    {
+        var sheet = OpenFirstSheet(_service.BuildWorkbook(EmployeeTypeName, withData: false));
+        var headers = sheet.Row(1).CellsUsed().Select(c => c.GetString()).ToList();
+
+        headers.ShouldContain("FullNameEn");
+        headers.ShouldContain("FullNameAr");
+    }
+
+    [Fact]
+    public async Task Employee_Import_Should_Split_The_Full_Names_Into_Parts()
+    {
+        await CreateEmployeeForTimeEventAsync("FN-SEED");
+
+        var result = await ImportEmployeesAsync(
+            new[] { "Code", "FullNameEn", "FullNameAr", "Nationality", "FirstNameEn", "LastNameEn" },
+            new[] { "FN-2", "Ahmed Ali", "أحمد علي حسن", "NAT-FN-SEED", "", "" },
+            new[] { "FN-4", "Ahmed Ali Hassan Salem", "أحمد علي", "NAT-FN-SEED", "", "" },
+            new[] { "FN-P", "Ignored Full Name", "أحمد علي", "NAT-FN-SEED", "Typed", "Parts" });
+
+        result.Errors.ShouldBeEmpty();
+        result.Successfull.ShouldBe(3);
+
+        await UsingDbContextAsync(async ctx =>
+        {
+            var two = await ctx.Employees.SingleAsync(e => e.Code == "FN-2");
+            (two.FirstNameEn, two.SecondNameEn, two.ThirdNameEn, two.LastNameEn).ShouldBe(("Ahmed", null, null, "Ali"));
+            (two.FirstNameAr, two.SecondNameAr, two.ThirdNameAr, two.LastNameAr).ShouldBe(("أحمد", "علي", null, "حسن"));
+            two.FullNameEn.ShouldBe("Ahmed Ali");
+            two.FullNameAr.ShouldBe("أحمد علي حسن");
+
+            var four = await ctx.Employees.SingleAsync(e => e.Code == "FN-4");
+            (four.FirstNameEn, four.SecondNameEn, four.ThirdNameEn, four.LastNameEn)
+                .ShouldBe(("Ahmed", "Ali", "Hassan", "Salem"));
+
+            // Parts typed in the sheet win, and the stored full name follows them.
+            var typed = await ctx.Employees.SingleAsync(e => e.Code == "FN-P");
+            (typed.FirstNameEn, typed.LastNameEn, typed.FullNameEn).ShouldBe(("Typed", "Parts", "Typed Parts"));
+        });
+    }
+
+    [Fact]
+    public async Task Employee_Import_Should_Leave_A_Blank_User_Id_Empty()
+    {
+        await CreateEmployeeForTimeEventAsync("FN-SEED");
+
+        var result = await ImportEmployeesAsync(
+            new[] { "Code", "FullNameEn", "FullNameAr", "Nationality", "UserId", "CivilID" },
+            new[] { "FN-U1", "Ahmed Ali", "أحمد علي", "NAT-FN-SEED", "", "" });
+
+        result.Errors.ShouldBeEmpty();
+        await UsingDbContextAsync(async ctx =>
+        {
+            var employee = await ctx.Employees.SingleAsync(e => e.Code == "FN-U1");
+            employee.UserId.ShouldBeNull();
+            employee.CivilID.ShouldBe(0);
+        });
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Employee_Import_Should_Reject_A_One_Word_Full_Name(bool validateOnly)
+    {
+        await CreateEmployeeForTimeEventAsync("FN-SEED");
+
+        var result = await ImportEmployeesAsync(
+            new[] { "Code", "FullNameEn", "FullNameAr", "Nationality" },
+            validateOnly,
+            new[] { "FN-1", "Ahmed", "أحمد علي", "NAT-FN-SEED" });
+
+        result.Failed.ShouldBe(1);
+        result.Errors.Single().ShouldContain("FullNameEn");
+        await UsingDbContextAsync(async ctx => (await ctx.Employees.AnyAsync(e => e.Code == "FN-1")).ShouldBeFalse());
+    }
+
+    private Task<BulkImportRunResult> ImportEmployeesAsync(string[] headers, params string[][] rows) =>
+        ImportEmployeesAsync(headers, false, rows);
+
+    private Task<BulkImportRunResult> ImportEmployeesAsync(string[] headers, bool validateOnly, params string[][] rows)
+    {
+        using var workbook = new XLWorkbook();
+        var sheet = workbook.Worksheets.Add("Employee");
+        for (var c = 0; c < headers.Length; c++)
+        {
+            sheet.Cell(1, c + 1).SetValue(headers[c]);
+            for (var r = 0; r < rows.Length; r++)
+            {
+                sheet.Cell(r + 2, c + 1).SetValue(rows[r][c]);
+            }
+        }
+
+        using var stream = new MemoryStream();
+        workbook.SaveAs(stream);
+
+        return _service.ImportAsync(new BulkImportRunInput
+        {
+            TenantId = TestTenantId,
+            EntityFullName = EmployeeTypeName,
+            ImportType = BulkImportType.Incremental,
+            FileContent = stream.ToArray(),
+            ValidateOnly = validateOnly,
+            Inline = true
+        });
+    }
+
+    #endregion
+
     #region << Export (legacy DownloadGrid) >>
 
     [Fact]

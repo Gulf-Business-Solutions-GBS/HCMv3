@@ -80,7 +80,7 @@ export class BulkImportExportComponent extends AppComponentBase implements OnIni
     readonly action = signal<BulkAction>('validate');
     readonly importType = signal<BulkImportType>(BulkImportType.Incremental);
     readonly selectedFileName = signal<string>('');
-    private selectedFileBase64: string | undefined;
+    private readonly selectedFileBase64 = signal<string | undefined>(undefined);
 
     // ---- Status panel (legacy CalculateProcessStatus) ----------------------------------------------
     readonly status = signal<BulkImportStatusOutput | undefined>(undefined);
@@ -122,7 +122,7 @@ export class BulkImportExportComponent extends AppComponentBase implements OnIni
     readonly selectedEntity = computed(() => this.entities().find((e) => e.fullName === this.selectedEntityFullName()));
 
     readonly canRunImport = computed(
-        () => !this.busy() && !!this.selectedEntityFullName() && !!this.selectedFileBase64
+        () => !this.busy() && !!this.selectedEntityFullName() && !!this.selectedFileBase64()
     );
 
     readonly canDownload = computed(() => !this.busy() && !!this.selectedEntityFullName());
@@ -153,7 +153,7 @@ export class BulkImportExportComponent extends AppComponentBase implements OnIni
         }
 
         this.selectedFileName.set(file.name);
-        this.readAsBase64(file).then((base64) => (this.selectedFileBase64 = base64));
+        this.readAsBase64(file).then((base64) => this.selectedFileBase64.set(base64));
     }
 
     onTimesheetFileSelected(event: Event): void {
@@ -232,7 +232,7 @@ export class BulkImportExportComponent extends AppComponentBase implements OnIni
             const input = new StartBulkImportInput();
             input.entityFullName = this.selectedEntityFullName();
             input.fileName = this.selectedFileName();
-            input.fileBase64 = this.selectedFileBase64;
+            input.fileBase64 = this.selectedFileBase64();
             input.importType = validateOnly ? BulkImportType.Incremental : this.importType();
             input.validateOnly = validateOnly;
 

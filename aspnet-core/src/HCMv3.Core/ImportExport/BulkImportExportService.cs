@@ -13,6 +13,7 @@ using Abp.Domain.Repositories;
 using Abp.Domain.Uow;
 using Abp.Timing;
 using ClosedXML.Excel;
+using HCMv3.PersonnelAdministration;
 using HCMv3.SystemSecurity;
 using HCMv3.Workflow.Services;
 
@@ -488,6 +489,11 @@ public class BulkImportExportService : HCMv3DomainServiceBase, IBulkImportExport
                         values[property] = ConvertCell(property, row.Cells[header], lookupCaches, errors);
                     }
 
+                    if (type == typeof(Employee))
+                    {
+                        SplitEmployeeFullNames(properties, values, errors);
+                    }
+
                     if (errors.Any())
                     {
                         // Legacy: `msg = string.Format("Excel RowNo : {0} - " + msg, rowNumner)`.
@@ -515,6 +521,12 @@ public class BulkImportExportService : HCMv3DomainServiceBase, IBulkImportExport
                     foreach (var pair in values)
                     {
                         ApplyValue(entity, pair.Key, pair.Value);
+                    }
+
+                    // Stored, not worked out when read, so every path that writes names rebuilds them.
+                    if (entity is Employee employee)
+                    {
+                        employee.ApplyFullNames();
                     }
 
                     if (entity is IMustHaveTenant mustHaveTenant)
@@ -607,6 +619,42 @@ public class BulkImportExportService : HCMv3DomainServiceBase, IBulkImportExport
         return null;
     }
 
+    /// <summary>
+    /// Fills an employee row's name parts from its <c>FullNameEn</c>/<c>FullNameAr</c> cell (see
+    /// <see cref="Employee.SplitFullName"/>). Each language on its own. A row that already carries both the
+    /// first and the last name keeps the parts as typed, so an exported file re-imports unchanged.
+    /// </summary>
+    private void SplitEmployeeFullNames(
+        Dictionary<string, PropertyInfo> properties,
+        Dictionary<PropertyInfo, object> values,
+        List<string> errors)
+    {
+        foreach (var language in new[] { "En", "Ar" })
+        {
+            string Text(string name) =>
+                values.TryGetValue(properties[name + language], out var value) ? value as string : null;
+
+            var fullName = Text("FullName");
+            if (string.IsNullOrWhiteSpace(fullName)
+                || (!string.IsNullOrWhiteSpace(Text("FirstName")) && !string.IsNullOrWhiteSpace(Text("LastName"))))
+            {
+                continue;
+            }
+
+            var parts = Employee.SplitFullName(fullName);
+            if (parts == null)
+            {
+                errors.Add(L("BulkImportFullNameOneWord", "FullName" + language, fullName));
+                continue;
+            }
+
+            values[properties["FirstName" + language]] = parts.Value.First;
+            values[properties["SecondName" + language]] = parts.Value.Second;
+            values[properties["ThirdName" + language]] = parts.Value.Third;
+            values[properties["LastName" + language]] = parts.Value.Last;
+        }
+    }
+
     public async Task RequestStopAsync()
     {
         // Legacy took the FIRST log row and flipped its StopFlag. If the log is empty (stop pressed before
@@ -645,7 +693,8 @@ public class BulkImportExportService : HCMv3DomainServiceBase, IBulkImportExport
     /// Reproduces legacy's per-property type switch inside <c>UploadData</c>'s <c>&lt;&lt; Validation &gt;&gt;</c>
     /// region. Legacy's exact quirks that are kept:
     /// <list type="bullet">
-    /// <item>numeric/blank -&gt; <c>0</c> (legacy <c>SetIfNull(dr[key], 0)</c>), NOT an error;</item>
+    /// <item>numeric/blank -&gt; <c>0</c> (legacy <c>SetIfNull(dr[key], 0)</c>), NOT an error; a blank OPTIONAL
+    /// number is null instead;</item>
     /// <item>bool -&gt; <c>text == "YES"</c>, everything else (including blank and "TRUE") is false;</item>
     /// <item>a blank date, reference or enum cell is NOT an error -- it yields default/null. Legacy had the
     /// "is blank" error branches commented out in all three helpers;</item>
@@ -735,6 +784,13 @@ public class BulkImportExportService : HCMv3DomainServiceBase, IBulkImportExport
             }
 
             errors.Add(L("BulkImportValueNotValid", property.Name));
+            return null;
+        }
+
+        // An optional number left blank is no value, not 0: Employee.UserId = 0 is taken as a real link, and its
+        // unique index then refused every row after the first.
+        if (text.Length == 0 && Nullable.GetUnderlyingType(property.PropertyType) != null)
+        {
             return null;
         }
 

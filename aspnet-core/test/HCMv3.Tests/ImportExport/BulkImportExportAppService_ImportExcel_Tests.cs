@@ -30,6 +30,39 @@ public class BulkImportExportAppService_ImportExcel_Tests : AppTestBase
         _appService = Resolve<IBulkImportExportAppService>();
     }
 
+    /// <summary>
+    /// The numbers behind the status panel. The test database runs LINQ in memory, so this checks the counts,
+    /// not whether SQL Server can translate the query.
+    /// </summary>
+    [Fact]
+    public async Task GetBulkImportStatus_Should_Count_The_Logged_Rows()
+    {
+        await UsingDbContextAsync(async ctx =>
+        {
+            foreach (var status in new[] { 0, 0, 1 })
+            {
+                ctx.BulkUploadLogs.Add(new HCMv3.SystemSecurity.BulkUploadLog
+                {
+                    TenantId = TestTenantId,
+                    Message = "row",
+                    Status = status,
+                    NoOfEmployee = 3,
+                    RunTimeStamp = DateTime.Now,
+                    InPeriod = DateTime.Today
+                });
+            }
+
+            await ctx.SaveChangesAsync();
+        });
+
+        var output = await _appService.GetBulkImportStatus();
+
+        output.SummaryAll.ShouldBe(3);
+        output.SummarySuccess.ShouldBe(2);
+        output.SummaryFailed.ShouldBe(1);
+        output.TotalRecords.ShouldBe(3);
+    }
+
     [Fact]
     public async Task ImportExcel_Should_Import_A_List_Named_By_Its_Short_Entity_Name()
     {
