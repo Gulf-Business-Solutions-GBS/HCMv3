@@ -63,11 +63,6 @@ export const EMPLOYEE_SECTION_CATEGORIES: EmployeeSectionCategory[] = [
                     ),
             },
             {
-                id: 'dates',
-                labelKey: 'EmpSection_Dates',
-                load: () => import('./dates/employee-dates.component').then((m) => m.EmployeeDatesComponent),
-            },
-            {
                 id: 'relationships',
                 labelKey: 'EmpSection_Relationships',
                 load: () =>
