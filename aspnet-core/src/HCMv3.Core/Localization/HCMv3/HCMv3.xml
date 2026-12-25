@@ -8811,5 +8811,23 @@
     <text name="PassportWithdrawalSubmissionStep">Passport Withdrawal Submission Step</text>
     <text name="PassportWithdrawalSubmissionStepHint">Workflow step at which passport withdrawal can be submitted</text>
     <text name="IsWithdrawalReasonMandatoryHint">The employee must say why the document is needed when requesting a withdrawal</text>
+    <text name="EnableRowLevelSecurity">Enable Row Level Security</text>
+    <text name="EnableRowLevelSecurityHint">To enable row level security</text>
+    <text name="EnableAuditLogInTimeEngine">Enable Audit Log In Time Engine</text>
+    <text name="EnableAuditLogInTimeEngineHint">To enable audit log in time engine</text>
+    <text name="EnableAuditLogInPayrollEngine">Enable Audit Log In Payroll Engine</text>
+    <text name="EnableAuditLogInPayrollEngineHint">To enable audit log in payroll engine</text>
+    <text name="EnableAuditLogInProjectCostEngine">Enable Audit Log In Project Cost Engine</text>
+    <text name="EnableAuditLogInProjectCostEngineHint">To enable audit log in project cost engine</text>
+    <text name="EnableAuditLogInCostEngine">Enable Audit Log In Cost Engine</text>
+    <text name="EnableAuditLogInCostEngineHint">To enable audit log in cost engine</text>
+    <text name="EnableAuditLogInGridReport">Enable Audit Log In Grid Report</text>
+    <text name="EnableAuditLogInGridReportHint">To enable audit log in grid report</text>
+    <text name="EnableAuditLogInPrintReport">Enable Audit Log In Print Report</text>
+    <text name="EnableAuditLogInPrintReportHint">To enable audit log in print report</text>
+    <text name="EnableReportExportPwd">Enable Report Export Password</text>
+    <text name="EnableReportExportPwdHint">To enable report export password</text>
+    <text name="EnableLicenseCheck">Enable License Check</text>
+    <text name="EnableLicenseCheckHint">To enable license check</text>
   </texts>
 </localizationDictionary>

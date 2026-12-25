@@ -28,4 +28,11 @@ public class ManageSecuritySettings : FullAuditedEntity, IMustHaveTenant
     public virtual bool EnableAuditLogInPrintReport { get; set; }
 
     public virtual bool EnableReportExportPwd { get; set; }
+
+    /// <summary>
+    /// Legacy <c>EnableLicenseCheck</c>, the last switch on the legacy screen. Stored and shown as in legacy.
+    /// What is licensed (modules, seats, the active employee limit) is the host's edition features
+    /// (<c>HcmFeatures</c>), which a tenant cannot edit.
+    /// </summary>
+    public virtual bool EnableLicenseCheck { get; set; }
 }

@@ -9,6 +9,7 @@ using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
 using HCMv3.SystemSettings.Dto;
+using HCMv3.SystemSettings.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace HCMv3.SystemSettings;
@@ -17,19 +18,33 @@ namespace HCMv3.SystemSettings;
 /// Application service for <see cref="ManageSecuritySettings"/> (ported from legacy XAF
 /// <c>HCM10.Module.BusinessObjects.SysSettings.ManageSecuritySettings</c>). Legacy <c>OnDeleting</c>
 /// unconditionally throws -- ported to <see cref="DeleteSecuritySettings"/>.
+///
+/// <para>
+/// Legacy keeps ONE record per tenant: <c>SysService.GetSecuritySettings</c> creates it on the first read
+/// (seeding <c>EnableRowLevelSecurity</c> from <c>SysTenantConfig</c>) and <c>CustomizeAllActionController</c>
+/// switches New and Delete off for the settings screens. So the list read creates the record when it is
+/// missing, and a second record is refused.
+/// </para>
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_SystemSettings_SecuritySettings)]
 public class ManageSecuritySettingsAppService : HCMv3AppServiceBase, IManageSecuritySettingsAppService
 {
     private readonly IRepository<ManageSecuritySettings> _repository;
+    private readonly ISysSettingsAccessor _sysSettingsAccessor;
 
-    public ManageSecuritySettingsAppService(IRepository<ManageSecuritySettings> repository)
+    public ManageSecuritySettingsAppService(
+        IRepository<ManageSecuritySettings> repository,
+        ISysSettingsAccessor sysSettingsAccessor)
     {
         _repository = repository;
+        _sysSettingsAccessor = sysSettingsAccessor;
     }
 
     public async Task<PagedResultDto<ManageSecuritySettingsListDto>> GetSecuritySettingsList(PagedAndSortedResultRequestDto input)
     {
+        // Legacy GetSecuritySettings: the first read creates the tenant's record.
+        await _sysSettingsAccessor.GetSecuritySettingsAsync();
+
         var query = _repository.GetAll();
 
         var totalCount = await query.CountAsync();
@@ -71,6 +86,11 @@ public class ManageSecuritySettingsAppService : HCMv3AppServiceBase, IManageSecu
 
     private async Task CreateAsync(ManageSecuritySettingsEditDto input)
     {
+        if (await _repository.GetAll().AnyAsync())
+        {
+            throw new UserFriendlyException(L("SystemSettingsRecordAlreadyExists"));
+        }
+
         var entity = MapToEntity(input, new ManageSecuritySettings());
         entity.TenantId = AbpSession.TenantId ?? 0;
 
@@ -95,6 +115,7 @@ public class ManageSecuritySettingsAppService : HCMv3AppServiceBase, IManageSecu
         entity.EnableAuditLogInGridReport = input.EnableAuditLogInGridReport;
         entity.EnableAuditLogInPrintReport = input.EnableAuditLogInPrintReport;
         entity.EnableReportExportPwd = input.EnableReportExportPwd;
+        entity.EnableLicenseCheck = input.EnableLicenseCheck;
 
         return entity;
     }
@@ -111,7 +132,8 @@ public class ManageSecuritySettingsAppService : HCMv3AppServiceBase, IManageSecu
             EnableAuditLogInCostEngine = entity.EnableAuditLogInCostEngine,
             EnableAuditLogInGridReport = entity.EnableAuditLogInGridReport,
             EnableAuditLogInPrintReport = entity.EnableAuditLogInPrintReport,
-            EnableReportExportPwd = entity.EnableReportExportPwd
+            EnableReportExportPwd = entity.EnableReportExportPwd,
+            EnableLicenseCheck = entity.EnableLicenseCheck
         };
     }
 
@@ -127,7 +149,8 @@ public class ManageSecuritySettingsAppService : HCMv3AppServiceBase, IManageSecu
             EnableAuditLogInCostEngine = entity.EnableAuditLogInCostEngine,
             EnableAuditLogInGridReport = entity.EnableAuditLogInGridReport,
             EnableAuditLogInPrintReport = entity.EnableAuditLogInPrintReport,
-            EnableReportExportPwd = entity.EnableReportExportPwd
+            EnableReportExportPwd = entity.EnableReportExportPwd,
+            EnableLicenseCheck = entity.EnableLicenseCheck
         };
     }
 }

@@ -1,16 +1,5 @@
 <div [@routerTransition]>
-    <sub-header [title]="'SecuritySettings' | localize" [description]="'SystemSettings' | localize">
-        <div role="actions">
-            @if ('Pages.SystemSettings.SecuritySettings.Create' | permission) {
-                <button (click)="createRecord()" class="btn btn-primary float-end">
-                    <i class="fa fa-plus btn-md-icon"></i>
-                    <span class="d-none d-md-inline-block">
-                        {{ 'CreateNew' | localize }}
-                    </span>
-                </button>
-            }
-        </div>
-    </sub-header>
+    <sub-header [title]="'SecuritySettings' | localize" [description]="'SystemSettings' | localize" />
 
     <div [class]="containerClass">
         <div class="card card-custom">
@@ -19,6 +8,7 @@
                     <!--<Primeng-TurboTable-Start>-->
                     <p-tieredMenu #actionsMenu [model]="activeMenuItems()" [popup]="true" appendTo="body" />
                     <div class="primeng-datatable-container" [busyIf]="primengTableHelper.isLoading()">
+                        <!-- The columns of the legacy ManageSecuritySettings_ListView, in its order. -->
                         <p-table
                             #dataTable
                             sortMode="multiple"
@@ -29,30 +19,31 @@
                             [lazy]="true"
                             [scrollable]="true"
                             scrollDirection="horizontal"
-                            [tableStyle]="{ 'min-width': '90rem' }"
+                            [tableStyle]="{ 'min-width': '130rem' }"
                             [resizableColumns]="primengTableHelper.resizableColumns">
                             <ng-template #header>
                                 <tr>
                                     <th
                                         style="width: 130px"
-                                        [hidden]="!(['Pages.SystemSettings.SecuritySettings.Edit', 'Pages.SystemSettings.SecuritySettings.Delete'] | permissionAny)">
+                                        [hidden]="!('Pages.SystemSettings.SecuritySettings.Edit' | permission)">
                                         {{ 'Actions' | localize }}
                                     </th>
-                                    <th style="min-width: 150px">{{ 'EnableRowLevelSecurity' | localize }}</th>
-                                    <th style="min-width: 150px">{{ 'EnableAuditLogInTimeEngine' | localize }}</th>
-                                    <th style="min-width: 160px">{{ 'EnableAuditLogInPayrollEngine' | localize }}</th>
-                                    <th style="min-width: 190px">{{ 'EnableAuditLogInProjectCostEngine' | localize }}</th>
-                                    <th style="min-width: 160px">{{ 'EnableAuditLogInCostEngine' | localize }}</th>
-                                    <th style="min-width: 160px">{{ 'EnableAuditLogInGridReport' | localize }}</th>
-                                    <th style="min-width: 160px">{{ 'EnableAuditLogInPrintReport' | localize }}</th>
-                                    <th style="min-width: 150px">{{ 'EnableReportExportPwd' | localize }}</th>
+                                    <th style="min-width: 200px">{{ 'EnableRowLevelSecurity' | localize }}</th>
+                                    <th style="min-width: 220px">{{ 'EnableAuditLogInTimeEngine' | localize }}</th>
+                                    <th style="min-width: 230px">{{ 'EnableAuditLogInPayrollEngine' | localize }}</th>
+                                    <th style="min-width: 260px">{{ 'EnableAuditLogInProjectCostEngine' | localize }}</th>
+                                    <th style="min-width: 220px">{{ 'EnableAuditLogInCostEngine' | localize }}</th>
+                                    <th style="min-width: 220px">{{ 'EnableAuditLogInGridReport' | localize }}</th>
+                                    <th style="min-width: 220px">{{ 'EnableAuditLogInPrintReport' | localize }}</th>
+                                    <th style="min-width: 220px">{{ 'EnableReportExportPwd' | localize }}</th>
+                                    <th style="min-width: 180px">{{ 'EnableLicenseCheck' | localize }}</th>
                                 </tr>
                             </ng-template>
                             <ng-template #body let-record="$implicit">
                                 <tr>
                                     <td
                                         style="width: 130px"
-                                        [hidden]="!(['Pages.SystemSettings.SecuritySettings.Edit', 'Pages.SystemSettings.SecuritySettings.Delete'] | permissionAny)">
+                                        [hidden]="!('Pages.SystemSettings.SecuritySettings.Edit' | permission)">
                                         <button
                                             type="button"
                                             class="btn btn-primary btn-sm dropdown-toggle"
@@ -61,14 +52,15 @@
                                             {{ 'Actions' | localize }}
                                         </button>
                                     </td>
-                                    <td style="min-width: 150px"><i class="fa" [ngClass]="record.enableRowLevelSecurity ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
-                                    <td style="min-width: 150px"><i class="fa" [ngClass]="record.enableAuditLogInTimeEngine ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
-                                    <td style="min-width: 160px"><i class="fa" [ngClass]="record.enableAuditLogInPayrollEngine ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
-                                    <td style="min-width: 190px"><i class="fa" [ngClass]="record.enableAuditLogInProjectCostEngine ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
-                                    <td style="min-width: 160px"><i class="fa" [ngClass]="record.enableAuditLogInCostEngine ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
-                                    <td style="min-width: 160px"><i class="fa" [ngClass]="record.enableAuditLogInGridReport ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
-                                    <td style="min-width: 160px"><i class="fa" [ngClass]="record.enableAuditLogInPrintReport ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
-                                    <td style="min-width: 150px"><i class="fa" [ngClass]="record.enableReportExportPwd ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 200px"><i class="fa" [ngClass]="record.enableRowLevelSecurity ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 220px"><i class="fa" [ngClass]="record.enableAuditLogInTimeEngine ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 230px"><i class="fa" [ngClass]="record.enableAuditLogInPayrollEngine ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 260px"><i class="fa" [ngClass]="record.enableAuditLogInProjectCostEngine ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 220px"><i class="fa" [ngClass]="record.enableAuditLogInCostEngine ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 220px"><i class="fa" [ngClass]="record.enableAuditLogInGridReport ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 220px"><i class="fa" [ngClass]="record.enableAuditLogInPrintReport ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 220px"><i class="fa" [ngClass]="record.enableReportExportPwd ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 180px"><i class="fa" [ngClass]="record.enableLicenseCheck ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
                                 </tr>
                             </ng-template>
                         </p-table>

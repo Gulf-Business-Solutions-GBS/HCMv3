@@ -30462,6 +30462,9 @@ namespace HCMv3.Migrations
                     b.Property<bool>("EnableAuditLogInTimeEngine")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("EnableLicenseCheck")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("EnableReportExportPwd")
                         .HasColumnType("bit");
 

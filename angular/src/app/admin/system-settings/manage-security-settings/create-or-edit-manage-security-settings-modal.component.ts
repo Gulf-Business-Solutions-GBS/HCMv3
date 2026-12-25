@@ -8,14 +8,19 @@ import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
 import { AppBsModalDirective } from '@shared/common/appBsModal/app-bs-modal.directive';
 import { FormsModule } from '@angular/forms';
-import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+
+/** A switch on the screen: its localization key (the legacy property name) and the DTO field behind it. */
+interface SwitchField {
+    key: string;
+    field: keyof ManageSecuritySettingsEditDto;
+}
 
 @Component({
     selector: 'createOrEditManageSecuritySettingsModal',
     templateUrl: './create-or-edit-manage-security-settings-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [AppBsModalDirective, FormsModule, ButtonBusyDirective, LocalizePipe],
 })
 export class CreateOrEditManageSecuritySettingsModalComponent extends AppComponentBase {
     private _service = inject(ManageSecuritySettingsServiceProxy);
@@ -27,27 +32,27 @@ export class CreateOrEditManageSecuritySettingsModalComponent extends AppCompone
     readonly saving = signal<boolean>(false);
     readonly record = signal<ManageSecuritySettingsEditDto>(new ManageSecuritySettingsEditDto());
 
-    show(id?: number): void {
+    /** The nine switches of the legacy detail view, in its order. */
+    readonly switches: SwitchField[] = [
+        { key: 'EnableRowLevelSecurity', field: 'enableRowLevelSecurity' },
+        { key: 'EnableAuditLogInTimeEngine', field: 'enableAuditLogInTimeEngine' },
+        { key: 'EnableAuditLogInPayrollEngine', field: 'enableAuditLogInPayrollEngine' },
+        { key: 'EnableAuditLogInProjectCostEngine', field: 'enableAuditLogInProjectCostEngine' },
+        { key: 'EnableAuditLogInCostEngine', field: 'enableAuditLogInCostEngine' },
+        { key: 'EnableAuditLogInGridReport', field: 'enableAuditLogInGridReport' },
+        { key: 'EnableAuditLogInPrintReport', field: 'enableAuditLogInPrintReport' },
+        { key: 'EnableReportExportPwd', field: 'enableReportExportPwd' },
+        { key: 'EnableLicenseCheck', field: 'enableLicenseCheck' },
+    ];
+
+    /** Edit only: legacy keeps one settings record per tenant, created on the first read. */
+    show(id: number): void {
         this.active.set(true);
 
-        if (!id) {
-            const record = new ManageSecuritySettingsEditDto();
-            record.enableRowLevelSecurity = false;
-            record.enableAuditLogInTimeEngine = false;
-            record.enableAuditLogInPayrollEngine = false;
-            record.enableAuditLogInProjectCostEngine = false;
-            record.enableAuditLogInCostEngine = false;
-            record.enableAuditLogInGridReport = false;
-            record.enableAuditLogInPrintReport = false;
-            record.enableReportExportPwd = false;
-            this.record.set(record);
+        this._service.getSecuritySettingsForEdit(id).subscribe((result) => {
+            this.record.set(result);
             this.modal().show();
-        } else {
-            this._service.getSecuritySettingsForEdit(id).subscribe((result) => {
-                this.record.set(result);
-                this.modal().show();
-            });
-        }
+        });
     }
 
     onShown(): void {

@@ -19,6 +19,8 @@ public class ManageSecuritySettingsListDto : EntityDto
     public bool EnableAuditLogInPrintReport { get; set; }
 
     public bool EnableReportExportPwd { get; set; }
+
+    public bool EnableLicenseCheck { get; set; }
 }
 
 public class ManageSecuritySettingsEditDto : EntityDto
@@ -38,4 +40,6 @@ public class ManageSecuritySettingsEditDto : EntityDto
     public bool EnableAuditLogInPrintReport { get; set; }
 
     public bool EnableReportExportPwd { get; set; }
+
+    public bool EnableLicenseCheck { get; set; }
 }

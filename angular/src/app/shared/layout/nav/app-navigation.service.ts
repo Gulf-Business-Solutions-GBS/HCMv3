@@ -2681,12 +2681,6 @@ export class AppNavigationService {
                         '/app/admin/request-masters'
                     ),
                     new AppMenuItem(
-                        'RequestDetailParallels',
-                        'Pages.Workflow.RequestDetailParallels',
-                        'flaticon-list-3',
-                        '/app/admin/request-detail-parallels'
-                    ),
-                    new AppMenuItem(
                         'WorkflowRequests',
                         'Pages.Workflow.WorkflowRequests',
                         'flaticon-list-3',

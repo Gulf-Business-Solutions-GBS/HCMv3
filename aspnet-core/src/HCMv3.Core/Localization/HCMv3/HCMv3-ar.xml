@@ -8646,5 +8646,23 @@
     <text name="PassportWithdrawalSubmissionStep">خطوة تقديم طلب سحب جواز السفر</text>
     <text name="PassportWithdrawalSubmissionStepHint">خطوة سير العمل التي يمكن عندها تقديم طلب سحب جواز السفر</text>
     <text name="IsWithdrawalReasonMandatoryHint">يجب على الموظف ذكر سبب حاجته للمستند عند طلب السحب</text>
+    <text name="EnableRowLevelSecurity">تفعيل الأمان على مستوى السجلات</text>
+    <text name="EnableRowLevelSecurityHint">لتفعيل الأمان على مستوى السجلات</text>
+    <text name="EnableAuditLogInTimeEngine">تفعيل سجل التدقيق في محرك الوقت</text>
+    <text name="EnableAuditLogInTimeEngineHint">لتفعيل سجل التدقيق في محرك الوقت</text>
+    <text name="EnableAuditLogInPayrollEngine">تفعيل سجل التدقيق في محرك الرواتب</text>
+    <text name="EnableAuditLogInPayrollEngineHint">لتفعيل سجل التدقيق في محرك الرواتب</text>
+    <text name="EnableAuditLogInProjectCostEngine">تفعيل سجل التدقيق في محرك تكاليف المشاريع</text>
+    <text name="EnableAuditLogInProjectCostEngineHint">لتفعيل سجل التدقيق في محرك تكاليف المشاريع</text>
+    <text name="EnableAuditLogInCostEngine">تفعيل سجل التدقيق في محرك التكاليف</text>
+    <text name="EnableAuditLogInCostEngineHint">لتفعيل سجل التدقيق في محرك التكاليف</text>
+    <text name="EnableAuditLogInGridReport">تفعيل سجل التدقيق في التقارير الجدولية</text>
+    <text name="EnableAuditLogInGridReportHint">لتفعيل سجل التدقيق في التقارير الجدولية</text>
+    <text name="EnableAuditLogInPrintReport">تفعيل سجل التدقيق في تقارير الطباعة</text>
+    <text name="EnableAuditLogInPrintReportHint">لتفعيل سجل التدقيق في تقارير الطباعة</text>
+    <text name="EnableReportExportPwd">تفعيل كلمة مرور تصدير التقارير</text>
+    <text name="EnableReportExportPwdHint">لتفعيل كلمة مرور تصدير التقارير</text>
+    <text name="EnableLicenseCheck">تفعيل التحقق من الترخيص</text>
+    <text name="EnableLicenseCheckHint">لتفعيل التحقق من الترخيص</text>
   </texts>
 </localizationDictionary>

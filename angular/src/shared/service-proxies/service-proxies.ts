@@ -306194,6 +306194,7 @@ export class ManageSecuritySettingsEditDto implements IManageSecuritySettingsEdi
     enableAuditLogInGridReport!: boolean;
     enableAuditLogInPrintReport!: boolean;
     enableReportExportPwd!: boolean;
+    enableLicenseCheck!: boolean;
 
     constructor(data?: IManageSecuritySettingsEditDto) {
         if (data) {
@@ -306215,6 +306216,7 @@ export class ManageSecuritySettingsEditDto implements IManageSecuritySettingsEdi
             this.enableAuditLogInGridReport = _data["enableAuditLogInGridReport"];
             this.enableAuditLogInPrintReport = _data["enableAuditLogInPrintReport"];
             this.enableReportExportPwd = _data["enableReportExportPwd"];
+            this.enableLicenseCheck = _data["enableLicenseCheck"];
         }
     }
 
@@ -306236,6 +306238,7 @@ export class ManageSecuritySettingsEditDto implements IManageSecuritySettingsEdi
         data["enableAuditLogInGridReport"] = this.enableAuditLogInGridReport;
         data["enableAuditLogInPrintReport"] = this.enableAuditLogInPrintReport;
         data["enableReportExportPwd"] = this.enableReportExportPwd;
+        data["enableLicenseCheck"] = this.enableLicenseCheck;
         return data;
     }
 }
@@ -306250,6 +306253,7 @@ export interface IManageSecuritySettingsEditDto {
     enableAuditLogInGridReport: boolean;
     enableAuditLogInPrintReport: boolean;
     enableReportExportPwd: boolean;
+    enableLicenseCheck: boolean;
 }
 
 export class ManageSecuritySettingsListDto implements IManageSecuritySettingsListDto {
@@ -306262,6 +306266,7 @@ export class ManageSecuritySettingsListDto implements IManageSecuritySettingsLis
     enableAuditLogInGridReport!: boolean;
     enableAuditLogInPrintReport!: boolean;
     enableReportExportPwd!: boolean;
+    enableLicenseCheck!: boolean;
 
     constructor(data?: IManageSecuritySettingsListDto) {
         if (data) {
@@ -306283,6 +306288,7 @@ export class ManageSecuritySettingsListDto implements IManageSecuritySettingsLis
             this.enableAuditLogInGridReport = _data["enableAuditLogInGridReport"];
             this.enableAuditLogInPrintReport = _data["enableAuditLogInPrintReport"];
             this.enableReportExportPwd = _data["enableReportExportPwd"];
+            this.enableLicenseCheck = _data["enableLicenseCheck"];
         }
     }
 
@@ -306304,6 +306310,7 @@ export class ManageSecuritySettingsListDto implements IManageSecuritySettingsLis
         data["enableAuditLogInGridReport"] = this.enableAuditLogInGridReport;
         data["enableAuditLogInPrintReport"] = this.enableAuditLogInPrintReport;
         data["enableReportExportPwd"] = this.enableReportExportPwd;
+        data["enableLicenseCheck"] = this.enableLicenseCheck;
         return data;
     }
 }
@@ -306318,6 +306325,7 @@ export interface IManageSecuritySettingsListDto {
     enableAuditLogInGridReport: boolean;
     enableAuditLogInPrintReport: boolean;
     enableReportExportPwd: boolean;
+    enableLicenseCheck: boolean;
 }
 
 export class ManpowerPlanningDetailDto implements IManpowerPlanningDetailDto {

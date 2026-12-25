@@ -742,7 +742,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                 screens: [
                     '/app/admin/employee-workflow-roles',
                     '/app/admin/request-masters',
-                    '/app/admin/request-detail-parallels',
                     '/app/admin/workflow-groups',
                     '/app/admin/workflow-roles',
                     '/app/admin/manage-workflow-settings',
