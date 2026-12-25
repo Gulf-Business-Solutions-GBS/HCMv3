@@ -59,6 +59,7 @@
                                     class="form-control"
                                     type="text"
                                     name="FirstNameEn"
+                                    nameArFromNameEn
                                     [ngModel]="employee().firstNameEn"
                                     (ngModelChange)="updateField('firstNameEn', $event)"
                                     required
@@ -72,6 +73,7 @@
                                     class="form-control"
                                     type="text"
                                     name="SecondNameEn"
+                                    nameArFromNameEn
                                     [ngModel]="employee().secondNameEn"
                                     (ngModelChange)="updateField('secondNameEn', $event)"
                                     maxlength="100" />
@@ -83,6 +85,7 @@
                                     class="form-control"
                                     type="text"
                                     name="ThirdNameEn"
+                                    nameArFromNameEn
                                     [ngModel]="employee().thirdNameEn"
                                     (ngModelChange)="updateField('thirdNameEn', $event)"
                                     maxlength="100" />
@@ -95,6 +98,7 @@
                                     class="form-control"
                                     type="text"
                                     name="LastNameEn"
+                                    nameArFromNameEn
                                     [ngModel]="employee().lastNameEn"
                                     (ngModelChange)="updateField('lastNameEn', $event)"
                                     required
@@ -363,6 +367,7 @@
                                     class="form-control"
                                     type="text"
                                     name="FatherNameEn"
+                                    nameArFromNameEn
                                     [ngModel]="employee().fatherNameEn"
                                     (ngModelChange)="updateField('fatherNameEn', $event)"
                                     maxlength="200" />
@@ -386,6 +391,7 @@
                                     class="form-control"
                                     type="text"
                                     name="MotherNameEn"
+                                    nameArFromNameEn
                                     [ngModel]="employee().motherNameEn"
                                     (ngModelChange)="updateField('motherNameEn', $event)"
                                     maxlength="200" />

@@ -15,10 +15,12 @@ import { ValidationMessagesComponent } from '../../../../shared/utils/validation
 import { ButtonBusyDirective } from '../../../../shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
+
 @Component({
     selector: 'createOrEditAttendanceTypeModal',
     templateUrl: './create-or-edit-attendance-type-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [NameArFromNameEnDirective, AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
 })
 export class CreateOrEditAttendanceTypeModalComponent extends AppComponentBase {
     private _attendanceTypesService = inject(AttendanceTypesServiceProxy);

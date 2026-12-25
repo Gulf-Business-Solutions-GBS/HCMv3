@@ -35,10 +35,13 @@ import { SelectModule } from 'primeng/select';
  * Personnel Administration "Visa Info" list (no employee given, chosen here from every employee, as legacy's
  * lookup).</p>
  */
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
+
 @Component({
     selector: 'createOrEditEmployeeVisaInfoModal',
     templateUrl: './create-or-edit-employee-visa-info-modal.component.html',
     imports: [
+        NameArFromNameEnDirective,
         AppBsModalDirective,
         FormsModule,
         ValidationMessagesComponent,

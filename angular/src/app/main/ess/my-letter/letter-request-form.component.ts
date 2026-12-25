@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
 import { EssLookupServiceProxy, SimpleLookupDto } from '@shared/service-proxies/service-proxies';
 import { AttachmentsComponent } from '../../../shared/common/attachments/attachments.component';
 import { EssRequestFormMode } from '../my-exit-permit/exit-permit-form.component';
@@ -57,7 +58,7 @@ export function emptyLetterRequestForm(employeeDisplay = ''): LetterRequestFormV
 @Component({
     selector: 'letter-request-form',
     templateUrl: './letter-request-form.component.html',
-    imports: [DateInputDirective, CommonModule, FormsModule, LocalizePipe, AttachmentsComponent],
+    imports: [DateInputDirective, CommonModule, FormsModule, LocalizePipe, AttachmentsComponent, NameArFromNameEnDirective],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LetterRequestFormComponent extends AppComponentBase implements OnInit {

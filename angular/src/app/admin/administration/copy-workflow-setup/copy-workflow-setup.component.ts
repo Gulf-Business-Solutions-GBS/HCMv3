@@ -25,10 +25,12 @@ import { SubHeaderComponent } from '@app/shared/common/sub-header/sub-header.com
  * RequestMaster.NameAr is required here but legacy's form had no such field, so leaving it blank copies the
  * English name (see CopyWorkflowSetupInput).
  */
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
+
 @Component({
     templateUrl: './copy-workflow-setup.component.html',
     animations: [appModuleAnimation()],
-    imports: [SubHeaderComponent, BusyIfDirective, FormsModule, LocalizePipe, PermissionPipe],
+    imports: [NameArFromNameEnDirective, SubHeaderComponent, BusyIfDirective, FormsModule, LocalizePipe, PermissionPipe],
 })
 export class CopyWorkflowSetupComponent extends AppComponentBase implements OnInit {
     private _workflowAdminToolsService = inject(WorkflowAdminToolsServiceProxy);

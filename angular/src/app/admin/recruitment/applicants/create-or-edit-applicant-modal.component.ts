@@ -31,10 +31,13 @@ import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 
 import { toBase64Payload, toImageSrc } from '@shared/utils/image-data-url';
 
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
+
 @Component({
     selector: 'createOrEditApplicantModal',
     templateUrl: './create-or-edit-applicant-modal.component.html',
     imports: [
+        NameArFromNameEnDirective,
         DateInputDirective,
         AppBsModalDirective,
         FormsModule,
@@ -222,21 +225,6 @@ export class CreateOrEditApplicantModalComponent extends AppComponentBase {
         const next = new CreateOrEditApplicantDto();
         Object.assign(next, current);
         this.record.set(next);
-    }
-
-    /**
-     * Legacy rule on each English name part: when it is left and its Arabic counterpart is still empty, the
-     * Arabic part takes the English text. An Arabic part already filled in is never overwritten.
-     */
-    copyToArabicIfEmpty(
-        englishField: 'firstNameEn' | 'secondNameEn' | 'thirdNameEn' | 'lastNameEn',
-        arabicField: 'firstNameAr' | 'secondNameAr' | 'thirdNameAr' | 'lastNameAr'
-    ): void {
-        const record = this.record();
-        const english = (record[englishField] ?? '').trim();
-        if (english && !(record[arabicField] ?? '').trim()) {
-            this.updateField(arabicField, english);
-        }
     }
 
     /** A date for a date input; the server's "no date" (0001-01-01) shows as empty. */

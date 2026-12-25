@@ -99,9 +99,9 @@
                                     class="form-control"
                                     type="text"
                                     name="FirstNameEn"
+                                    nameArFromNameEn
                                     [ngModel]="record().firstNameEn"
                                     (ngModelChange)="updateField('firstNameEn', $event)"
-                                    (blur)="copyToArabicIfEmpty('firstNameEn', 'firstNameAr')"
                                     required
                                     maxlength="100" />
                                 <validation-messages [formCtrl]="firstNameEnInput" />
@@ -113,9 +113,9 @@
                                     class="form-control"
                                     type="text"
                                     name="SecondNameEn"
+                                    nameArFromNameEn
                                     [ngModel]="record().secondNameEn"
                                     (ngModelChange)="updateField('secondNameEn', $event)"
-                                    (blur)="copyToArabicIfEmpty('secondNameEn', 'secondNameAr')"
                                     maxlength="100" />
                             </div>
                             <div class="col-md-3 mb-5">
@@ -125,9 +125,9 @@
                                     class="form-control"
                                     type="text"
                                     name="ThirdNameEn"
+                                    nameArFromNameEn
                                     [ngModel]="record().thirdNameEn"
                                     (ngModelChange)="updateField('thirdNameEn', $event)"
-                                    (blur)="copyToArabicIfEmpty('thirdNameEn', 'thirdNameAr')"
                                     maxlength="100" />
                             </div>
                             <div class="col-md-3 mb-5">
@@ -138,9 +138,9 @@
                                     class="form-control"
                                     type="text"
                                     name="LastNameEn"
+                                    nameArFromNameEn
                                     [ngModel]="record().lastNameEn"
                                     (ngModelChange)="updateField('lastNameEn', $event)"
-                                    (blur)="copyToArabicIfEmpty('lastNameEn', 'lastNameAr')"
                                     required
                                     maxlength="100" />
                                 <validation-messages [formCtrl]="lastNameEnInput" />

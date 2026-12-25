@@ -17,10 +17,12 @@ import { ValidationMessagesComponent } from '@shared/utils/validation-messages.c
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
+
 @Component({
     selector: 'createOrEditReportSettingDetailModal',
     templateUrl: './create-or-edit-report-setting-detail-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [NameArFromNameEnDirective, AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
 })
 export class CreateOrEditReportSettingDetailModalComponent extends AppComponentBase {
     private _service = inject(ReportSettingDetailsServiceProxy);

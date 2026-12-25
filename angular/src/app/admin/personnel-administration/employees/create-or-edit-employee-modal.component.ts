@@ -39,11 +39,14 @@ interface LookupOption {
 
 import { toBase64Payload, toImageSrc } from '@shared/utils/image-data-url';
 
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
+
 @Component({
     selector: 'createOrEditEmployeeModal',
     templateUrl: './create-or-edit-employee-modal.component.html',
     styleUrl: './create-or-edit-employee-modal.component.css',
     imports: [
+        NameArFromNameEnDirective,
         DateInputDirective,
         AppBsModalDirective,
         FormsModule,

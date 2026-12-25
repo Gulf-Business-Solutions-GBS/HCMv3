@@ -23,10 +23,13 @@ const OPEN_END_DATE = '9999-12-31';
  * <p>The organization units offered are those of the chosen organization unit type, as in legacy. Email Setup is
  * shown but not chosen: emails go out from the tenant's own email settings.</p>
  */
+import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
+
 @Component({
     selector: 'createOrEditAnnouncementModal',
     templateUrl: './create-or-edit-announcement-modal.component.html',
     imports: [
+        NameArFromNameEnDirective,
         DateInputDirective,
         AppBsModalDirective,
         FormsModule,
