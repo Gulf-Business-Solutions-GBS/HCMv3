@@ -17,7 +17,7 @@ export interface MenuModuleLayout {
  * WHERE EACH SCREEN STANDS in the burger menu, the top menu and the left menu: module, sub-menu, screen.
  *
  * Modules, sub-menus and their order are those of the approved "Pinnacle HRMS Proposed Menu Structure" sheet.
- * The ten modules after Administration are the exception: they are menus of their own, as in the legacy HRMS,
+ * The modules after Administration are the exception: they are menus of their own, as in the legacy HRMS,
  * holding the screens that menu holds there, in its order, with the screens only V3 has at the end.
  * Sub-menus that V3 has no screen for yet are left out; V3 screens the sheet does not know stand at the end of the
  * closest sub-menu, or in one of their own before Settings.
@@ -361,7 +361,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                 name: 'Settings',
                 screens: [
                     '/app/admin/org-unit-wage-acc-groups',
-                    '/app/admin/employee-wage-accounts',
                     '/app/admin/absence-deduction-rules',
                     '/app/admin/absence-violation-rules',
                     '/app/admin/payroll-areas',
@@ -388,10 +387,6 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                     '/app/admin/posting-groups',
                     '/app/admin/payslip-configs',
                     '/app/admin/payroll-reason-types',
-                    '/app/admin/cost-elements',
-                    '/app/admin/cost-element-types',
-                    '/app/admin/account-infos',
-                    '/app/admin/account-types',
                 ],
             },
         ],
@@ -1076,6 +1071,23 @@ export const MENU_LAYOUT: MenuModuleLayout[] = [
                     '/app/admin/job-functions',
                     '/app/admin/job-responsibilities',
                     '/app/admin/skills',
+                ],
+            },
+        ],
+    },
+    {
+        // Legacy "Finance Posting Management" menu, in legacy order.
+        name: 'FinancePostingManagement',
+        icon: 'flaticon-coins',
+        groups: [
+            {
+                name: '',
+                screens: [
+                    '/app/admin/employee-wage-accounts',
+                    '/app/admin/cost-elements',
+                    '/app/admin/cost-element-types',
+                    '/app/admin/account-infos',
+                    '/app/admin/account-types',
                 ],
             },
         ],

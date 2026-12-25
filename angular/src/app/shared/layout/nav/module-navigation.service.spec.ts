@@ -37,7 +37,7 @@ describe('ModuleNavigationService', () => {
     const named = (service: ModuleNavigationService, name: string) => service.modules().find((m) => m.name === name);
     const groups = (service: ModuleNavigationService, name: string) => named(service, name).items.map((i) => i.name);
 
-    it('has the modules of the approved sheet in its order, the eleven legacy menus, then self service', () => {
+    it('has the modules of the approved sheet in its order, the twelve legacy menus, then self service', () => {
         expect(build().modules().map((m) => m.name)).toEqual([
             'Home',
             'PeopleManagement',
@@ -60,6 +60,7 @@ describe('ModuleNavigationService', () => {
             'GatePassManagement',
             'SurveyManagement',
             'JobProfileManagement',
+            'FinancePostingManagement',
             'EmployeeSelfService',
         ]);
     });
@@ -177,6 +178,18 @@ describe('ModuleNavigationService', () => {
             '/app/admin/gate-passes',
         ]);
         expect(groups(service, 'PeopleManagement')).not.toContain('GatePassManagement');
+    });
+
+    it('keeps Finance Posting Management a menu of its own, in legacy order', () => {
+        const items = named(build(), 'FinancePostingManagement').items;
+
+        expect(items.map((i) => i.route)).toEqual([
+            '/app/admin/employee-wage-accounts',
+            '/app/admin/cost-elements',
+            '/app/admin/cost-element-types',
+            '/app/admin/account-infos',
+            '/app/admin/account-types',
+        ]);
     });
 
     it('lists the screens of one module with their sub-menu', () => {
