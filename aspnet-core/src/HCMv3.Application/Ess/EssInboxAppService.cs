@@ -508,6 +508,12 @@ public class EssInboxAppService : HCMv3AppServiceBase, IEssInboxAppService
             return false;
         }
 
+        // The chain can ask for a comment at every step, or one step can ask for it alone.
+        if (requestMaster.IsCommentRequire)
+        {
+            return true;
+        }
+
         return await _requestDetailRepository.GetAll()
             .AnyAsync(d => d.RequestMasterId == requestMaster.Id
                            && d.Step == request.WorkflowStep

@@ -29,6 +29,9 @@ import { FormsModule } from '@angular/forms';
 import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
+import { RequestDetailParallelsGridComponent } from './request-detail-parallels-grid.component';
+import { CreateOrEditRequestDetailParallelModalComponent } from '../../request-detail-parallels/create-or-edit-request-detail-parallel-modal.component';
 
 /**
  * The seven per-step notification settings, named so the template can index the DTO by one of them and still
@@ -46,7 +49,16 @@ type NotificationConfigField =
 @Component({
     selector: 'createOrEditRequestDetailModal',
     templateUrl: './create-or-edit-request-detail-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [
+        AppBsModalDirective,
+        FormsModule,
+        ValidationMessagesComponent,
+        ButtonBusyDirective,
+        LocalizePipe,
+        PermissionPipe,
+        RequestDetailParallelsGridComponent,
+        CreateOrEditRequestDetailParallelModalComponent,
+    ],
 })
 export class CreateOrEditRequestDetailModalComponent extends AppComponentBase {
     private _service = inject(RequestDetailsServiceProxy);
@@ -56,6 +68,7 @@ export class CreateOrEditRequestDetailModalComponent extends AppComponentBase {
     private _notificationConfigsService = inject(NotificationConfigsServiceProxy);
 
     readonly modal = viewChild<ModalDirective>('createOrEditModal');
+    readonly parallelsGrid = viewChild(RequestDetailParallelsGridComponent);
     readonly modalSave = output<void>();
 
     readonly active = signal<boolean>(false);
@@ -75,12 +88,24 @@ export class CreateOrEditRequestDetailModalComponent extends AppComponentBase {
     readonly orgLevels = signal<OrganizationUnitTypeDto[]>([]);
     readonly notificationConfigs = signal<NotificationConfigDto[]>([]);
 
+    /** How many steps the chain has besides the one in the form: a new step becomes this plus one. */
+    readonly otherStepCount = signal<number>(0);
+
     /**
-     * Whether the seven per-action notification settings are open. Closed by default: almost every step uses
-     * the standard ones (approver told on arrival and reminded; requester told of each decision), which the
-     * server fills in for any left blank. Opened automatically for a step that already differs.
+     * Whether the Person field is offered. LHRMS hides it from step 2 onwards (Appearance "stepOne",
+     * Criteria "Step>=2"): it says who may RAISE the request, which only the first step decides.
+     *
+     * <p>One exception LHRMS never needed: here steps can be dragged, so a saved creator step may sit lower
+     * down, and hiding its Person would hide the one setting that step exists for.</p>
      */
-    readonly showNotificationDetails = signal<boolean>(false);
+    readonly showPerson = computed(() => {
+        const record = this.record();
+        const step = record.id ? record.step : this.otherStepCount() + 1;
+        const savedCreatorStep =
+            !!record.id && record.approverPerson === WorkflowApproverPersonType.None && !record.workflowRoleId;
+
+        return !(step >= 2) || savedCreatorStep;
+    });
 
     readonly workflowRoleGroups = [
         { value: WorkflowRoleGroup.None, key: 'WorkflowRoleGroupNone' },
@@ -173,9 +198,10 @@ export class CreateOrEditRequestDetailModalComponent extends AppComponentBase {
     });
 
     /**
-     * One notification setting per action, in the order a request meets them: it arrives, somebody acts on it,
-     * and it is chased while nobody does. Listed here rather than repeated seven times in the template, which
-     * is how one of them ends up bound to the wrong field.
+     * One notification setting per action, in the order of the LHRMS Notification Settings group (submit,
+     * approve, reject, assign, send back, reminder), with the remark setting LHRMS left off its layout placed
+     * before the reminder. Listed here rather than repeated seven times in the template, which is how one of
+     * them ends up bound to the wrong field.
      */
     /**
      * `domId` is spelled out rather than derived from `field`: F1 help finds a field by its element id, and a
@@ -185,13 +211,13 @@ export class CreateOrEditRequestDetailModalComponent extends AppComponentBase {
         { field: 'submitNotificationConfigId', domId: 'RequestDetail_SubmitNotificationConfigId', key: 'OnSubmit' },
         { field: 'notificationConfigId', domId: 'RequestDetail_NotificationConfigId', key: 'OnApprove' },
         { field: 'rejectNotificationConfigId', domId: 'RequestDetail_RejectNotificationConfigId', key: 'OnReject' },
+        { field: 'assignNotificationConfigId', domId: 'RequestDetail_AssignNotificationConfigId', key: 'OnReassign' },
         {
             field: 'sendBackNotificationConfigId',
             domId: 'RequestDetail_SendBackNotificationConfigId',
             key: 'OnSendBack',
         },
         { field: 'remarksNotificationConfigId', domId: 'RequestDetail_RemarksNotificationConfigId', key: 'OnRemark' },
-        { field: 'assignNotificationConfigId', domId: 'RequestDetail_AssignNotificationConfigId', key: 'OnReassign' },
         {
             field: 'reminderNotificationConfigId',
             domId: 'RequestDetail_ReminderNotificationConfigId',
@@ -206,7 +232,6 @@ export class CreateOrEditRequestDetailModalComponent extends AppComponentBase {
      */
     show(requestMasterId: number, id?: number): void {
         this.active.set(true);
-        this.showNotificationDetails.set(false);
         this.copiedCreatorStep.set(false);
 
         this._requestMastersService
@@ -236,6 +261,13 @@ export class CreateOrEditRequestDetailModalComponent extends AppComponentBase {
                 })
             )
             .subscribe((result) => {
+                this.otherStepCount.set(result.items.filter((d) => d.id !== id).length);
+
+                // A new step goes on the end of the chain, which is the number the server gives it anyway
+                // (LHRMS fills Step the same way). Shown rather than left blank for the person to guess.
+                if (!id && !this.record().step) {
+                    this.updateField('step', result.items.length + 1);
+                }
                 this.creatorStepTaken.set(
                     result.items.some((d) => d.approverPerson === WorkflowApproverPersonType.None && d.id !== id)
                 );
@@ -270,10 +302,7 @@ export class CreateOrEditRequestDetailModalComponent extends AppComponentBase {
                     filter: undefined,
                 })
             )
-            .subscribe((result) => {
-                this.notificationConfigs.set(result.items);
-                this.openNotificationsIfCustomised();
-            });
+            .subscribe((result) => this.notificationConfigs.set(result.items));
 
         if (!id) {
             this.record.set(
@@ -292,7 +321,6 @@ export class CreateOrEditRequestDetailModalComponent extends AppComponentBase {
         } else {
             this._service.getRequestDetailForEdit(id).subscribe((result) => {
                 this.record.set(this.withRoleShownAsNone(result.requestDetail));
-                this.openNotificationsIfCustomised();
                 this.modal().show();
             });
         }
@@ -318,37 +346,6 @@ export class CreateOrEditRequestDetailModalComponent extends AppComponentBase {
             copy.workflowRoleId = undefined;
             this.record.set(copy);
         });
-    }
-
-    /**
-     * Opens the notification settings when this step uses anything but the standard ones, so a customised
-     * step never hides its differences behind the one-line summary.
-     */
-    private openNotificationsIfCustomised(): void {
-        const configs = this.notificationConfigs();
-        if (configs.length === 0) {
-            return;
-        }
-
-        const idOf = (name: string) => configs.find((c) => c.name === name)?.id;
-        const toApprover = idOf('Workflow - Notify Approver');
-        const toRequester = idOf('Workflow - Notify Requester');
-        const approverFields: NotificationConfigField[] = [
-            'submitNotificationConfigId',
-            'assignNotificationConfigId',
-            'reminderNotificationConfigId',
-        ];
-
-        const record = this.record();
-        const customised = this.notificationActions.some(({ field }) => {
-            const value = record[field];
-            const standard = approverFields.includes(field) ? toApprover : toRequester;
-            return value !== undefined && value !== null && value !== standard;
-        });
-
-        if (customised) {
-            this.showNotificationDetails.set(true);
-        }
     }
 
     /**

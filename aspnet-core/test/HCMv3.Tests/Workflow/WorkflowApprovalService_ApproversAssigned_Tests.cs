@@ -68,7 +68,8 @@ public class WorkflowApprovalService_ApproversAssigned_Tests : WorkflowAppServic
             new WorkflowStepSequence(FakeRepository.For<RequestDetail>(Context)),
             scope,
             platform,
-            settings)
+            settings,
+            Substitute.For<HCMv3.Storage.IAttachmentManager>())
         {
             UnitOfWorkManager = CreateFakeUnitOfWorkManager(),
             LocalizationManager = LocalIocManager.Resolve<ILocalizationManager>()

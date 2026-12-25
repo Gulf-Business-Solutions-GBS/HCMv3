@@ -24,7 +24,10 @@
             <div class="card-body">
                 @if (loaded()) {
                     <form #requestMasterForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
-                        <requestMasterForm [(requestMaster)]="requestMaster" [readOnly]="!editing()" />
+                        <requestMasterForm
+                            [(requestMaster)]="requestMaster"
+                            [readOnly]="!editing()"
+                            [workflowSteps]="workflowSteps()" />
                         @if (editing()) {
                             <div class="d-flex justify-content-end gap-2">
                                 <button type="button" class="btn btn-light fw-bold" [disabled]="saving()" (click)="cancelEditing()">
@@ -46,7 +49,7 @@
             </div>
         </div>
 
-        @if (requestMasterId(); as id) {
+        @if (loaded()) {
             @if (tabs.length > 0) {
                 <div class="card card-custom">
                     <div class="card-body">
@@ -75,7 +78,10 @@
                         <div role="tabpanel">
                             @switch (activeTabId()) {
                                 @case ('steps') {
-                                    <request-master-steps [requestMasterId]="id" />
+                                    <request-master-steps
+                                        [requestMasterId]="requestMasterId()"
+                                        (stepCountChange)="workflowSteps.set($event)"
+                                        (chainNeeded)="addStepToNewChain()" />
                                 }
                             }
                         </div>

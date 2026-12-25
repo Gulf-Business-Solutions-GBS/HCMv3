@@ -22,6 +22,8 @@
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
+                        <!-- Opened from a step: the step is known, so it is not asked for. -->
+                        @if (!fixedRequestDetailId()) {
                         <div class="row">
                             <div class="col-md-12 mb-5">
                                 <label class="form-label required" for="RequestDetailParallel_RequestDetailId">{{ 'RequestDetails' | localize }}</label>
@@ -41,6 +43,7 @@
                                 <validation-messages [formCtrl]="requestDetailIdInput" />
                             </div>
                         </div>
+                        }
                         <div class="row">
                             <div class="col-md-6 mb-5">
                                 <label class="form-label" for="RequestDetailParallel_JobTitleId">{{ 'JobTitle' | localize }}</label>

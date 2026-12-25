@@ -197,6 +197,13 @@ public interface IWorkflowTransactionHandler : IDomainService
     /// type has no such field. Read-only: it is asked while approvers are being resolved.
     /// </summary>
     Task<int?> GetRequestPersonAsync(WorkflowTransactionContext context, string fieldCode);
+
+    /// <summary>
+    /// The owner type this transaction's files are stored under in the attachment store (the
+    /// <c>AppAttachment.EntityType</c> its screens pass), so the engine can tell whether a request has a
+    /// file without knowing what kind of request it is. The files are keyed by the transaction row's id.
+    /// </summary>
+    string AttachmentEntityType { get; }
 }
 
 /// <summary>What was done at a step, for <see cref="IWorkflowTransactionHandler.OnStepActionAsync"/>.</summary>

@@ -174,4 +174,93 @@ public class RequestMastersAppService_Tests : WorkflowAppServiceTestBase
         copy.Code.ShouldBe("LEAVE-NEW-COPY2");
         copy.NameEn.ShouldBe("Leave New (Copy)2");
     }
+
+    [Fact]
+    public async Task Should_Save_And_Return_IsAttachmentRequired()
+    {
+        var service = CreateAppService();
+
+        await service.CreateOrEdit(new CreateOrEditRequestMasterDto
+        {
+            NameEn = "Loan Workflow",
+            NameAr = "سير عمل القرض",
+            SecurityLevel = WorkflowSecurityLevel.Everyone,
+            IsAttachmentRequired = true
+        });
+
+        var saved = Context.RequestMasters.Single(m => m.NameEn == "Loan Workflow");
+        saved.IsAttachmentRequired.ShouldBeTrue();
+
+        var list = await service.GetAll(new GetAllRequestMastersInput());
+        list.Items.Single().IsAttachmentRequired.ShouldBeTrue();
+
+        var forEdit = await service.GetRequestMasterForEdit(new EntityDto(saved.Id));
+        forEdit.RequestMaster.IsAttachmentRequired.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task Should_Return_The_Number_Of_Steps_For_Edit()
+    {
+        var source = SeedChain();
+        var service = CreateAppService();
+
+        var forEdit = await service.GetRequestMasterForEdit(new EntityDto(source.Id));
+
+        forEdit.WorkflowSteps.ShouldBe(2);
+    }
+
+    [Fact]
+    public async Task Should_Number_The_Code_When_It_Is_Left_Blank()
+    {
+        var service = CreateAppService();
+
+        await service.CreateOrEdit(new CreateOrEditRequestMasterDto
+        {
+            Code = "7", NameEn = "First", NameAr = "الأول", SecurityLevel = WorkflowSecurityLevel.Everyone
+        });
+        await service.CreateOrEdit(new CreateOrEditRequestMasterDto
+        {
+            NameEn = "Second", NameAr = "الثاني", SecurityLevel = WorkflowSecurityLevel.Everyone
+        });
+
+        Context.RequestMasters.Single(m => m.NameEn == "Second").Code.ShouldBe("8");
+    }
+
+    [Fact]
+    public async Task Should_Return_The_Id_Of_The_Chain_It_Created()
+    {
+        var service = CreateAppService();
+
+        var created = await service.CreateOrEdit(new CreateOrEditRequestMasterDto
+        {
+            Code = "NEW-ID", NameEn = "Created", NameAr = "جديد", SecurityLevel = WorkflowSecurityLevel.Everyone
+        });
+
+        Context.RequestMasters.Single(m => m.Code == "NEW-ID").Id.ShouldBe(created.Id);
+    }
+
+    [Fact]
+    public async Task Should_Return_The_Same_Id_When_Editing()
+    {
+        var chain = SeedChain();
+        var service = CreateAppService();
+        var dto = (await service.GetRequestMasterForEdit(new EntityDto(chain.Id))).RequestMaster;
+
+        var saved = await service.CreateOrEdit(dto);
+
+        saved.Id.ShouldBe(chain.Id);
+    }
+
+    [Fact]
+    public async Task Should_Copy_IsAttachmentRequired_With_The_Chain()
+    {
+        var source = SeedChain();
+        source.IsAttachmentRequired = true;
+        Context.SaveChanges();
+        var service = CreateAppService();
+
+        var created = await service.Copy(new EntityDto(source.Id));
+
+        Context.RequestMasters.Single(m => m.Id == created.Id).IsAttachmentRequired.ShouldBeTrue();
+    }
 }

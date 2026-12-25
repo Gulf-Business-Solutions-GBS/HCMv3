@@ -8,6 +8,7 @@ using Abp.Extensions;
 using Abp.UI;
 using HCMv3.PersonnelAdministration;
 using HCMv3.PersonnelAdministration.Services;
+using HCMv3.Storage;
 using HCMv3.SystemSettings.Services;
 using HCMv3.TimeManagement.Workflow;
 using Microsoft.EntityFrameworkCore;
@@ -32,6 +33,7 @@ public class WorkflowApprovalService : HCMv3DomainServiceBase, IWorkflowApproval
     private readonly IEmployeeScopeProvider _employeeScopeProvider;
     private readonly IWorkflowPlatformProvider _platformProvider;
     private readonly ISysSettingsAccessor _sysSettingsAccessor;
+    private readonly IAttachmentManager _attachmentManager;
 
     public WorkflowApprovalService(
         IRepository<WorkflowRequest> workflowRequestRepository,
@@ -47,8 +49,10 @@ public class WorkflowApprovalService : HCMv3DomainServiceBase, IWorkflowApproval
         IWorkflowStepSequence stepSequence,
         IEmployeeScopeProvider employeeScopeProvider,
         IWorkflowPlatformProvider platformProvider,
-        ISysSettingsAccessor sysSettingsAccessor)
+        ISysSettingsAccessor sysSettingsAccessor,
+        IAttachmentManager attachmentManager)
     {
+        _attachmentManager = attachmentManager;
         _platformProvider = platformProvider;
         _sysSettingsAccessor = sysSettingsAccessor;
         _stepSequence = stepSequence;
@@ -90,6 +94,9 @@ public class WorkflowApprovalService : HCMv3DomainServiceBase, IWorkflowApproval
 
         var context = new WorkflowTransactionContext(request, actingEmployeeId);
         var handler = _handlerResolver.Resolve(request.RequestType);
+
+        // Legacy WorkFlowServices 143-152 (#5959), and in the same place: before any type-specific rule runs.
+        await EnsureRequiredAttachmentAsync(request, requestMaster, handler);
 
         // The note the requester typed on the form. It lives on the transaction row, in a column only the
         // type's own handler can name, so the engine has to ask for it.
@@ -201,7 +208,13 @@ public class WorkflowApprovalService : HCMv3DomainServiceBase, IWorkflowApproval
         //
         // Enforced here rather than in the screen so it holds for every caller: the inbox, a mobile client,
         // an integration. The screen can still ask first; it just is not what makes the rule true.
-        if (requestDetail != null && requestDetail.IsCommentRequire && remark.IsNullOrWhiteSpace())
+        //
+        // Either flag is enough, as in legacy (RequestMaster.CommentRequired, else RequestDetail.CommentRequired):
+        // the chain can ask for a comment at every step, or one step can ask for it alone.
+        var commentRequired = requestMaster.IsCommentRequire
+                              || (requestDetail != null && requestDetail.IsCommentRequire);
+
+        if (commentRequired && remark.IsNullOrWhiteSpace())
         {
             throw new UserFriendlyException(L("ACommentIsRequiredToApproveAtThisWorkflowStep"));
         }
@@ -865,6 +878,41 @@ public class WorkflowApprovalService : HCMv3DomainServiceBase, IWorkflowApproval
     /// because everything else changes what the request IS.
     /// </para>
     /// </summary>
+    /// <summary>
+    /// Legacy "Please Attach Document." on Submit: a chain flagged <see cref="RequestMaster.IsAttachmentRequired"/>
+    /// takes no request without a file.
+    ///
+    /// <para>
+    /// The files live on the transaction row, under the owner type its handler names. A request with no
+    /// handler or no transaction row has nowhere a file could be, so it is refused as well -- the flag says
+    /// "not without a document", and letting those through would make it mean "unless we cannot check".
+    /// </para>
+    /// </summary>
+    private async Task EnsureRequiredAttachmentAsync(
+        WorkflowRequest request, RequestMaster requestMaster, IWorkflowTransactionHandler handler)
+    {
+        if (!requestMaster.IsAttachmentRequired)
+        {
+            return;
+        }
+
+        var hasAttachment = false;
+
+        if (handler != null && request.TargetEntityId.HasValue && !handler.AttachmentEntityType.IsNullOrWhiteSpace())
+        {
+            var attachments = await _attachmentManager.GetListAsync(
+                handler.AttachmentEntityType,
+                request.TargetEntityId.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
+
+            hasAttachment = attachments != null && attachments.Count > 0;
+        }
+
+        if (!hasAttachment)
+        {
+            throw new UserFriendlyException(L("PleaseAttachDocumentToSubmitRequest"));
+        }
+    }
+
     private async Task<string> GetSubmissionCommentAsync(IWorkflowTransactionHandler handler, WorkflowTransactionContext context)
     {
         try

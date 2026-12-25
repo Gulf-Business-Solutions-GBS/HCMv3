@@ -1,10 +1,14 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { Component, OnInit, computed, inject, signal, viewChild } from '@angular/core';
+import { FormsModule, NgForm } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { AppComponentBase } from '@shared/common/app-component-base';
-import { CreateOrEditRequestMasterDto, RequestMastersServiceProxy } from '@shared/service-proxies/service-proxies';
-import { finalize } from 'rxjs/operators';
+import {
+    CreateOrEditRequestMasterDto,
+    RequestMastersServiceProxy,
+    WorkflowSecurityLevel,
+} from '@shared/service-proxies/service-proxies';
+import { finalize, tap } from 'rxjs/operators';
 import { SubHeaderComponent } from '@app/shared/common/sub-header/sub-header.component';
 import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
@@ -51,6 +55,8 @@ export class RequestMasterDetailComponent extends AppComponentBase implements On
 
     readonly requestMasterId = signal<number | undefined>(undefined);
     readonly requestMaster = signal<CreateOrEditRequestMasterDto>(new CreateOrEditRequestMasterDto());
+    /** The chain's step count: read with the chain, then kept in step with the grid below as steps come and go. */
+    readonly workflowSteps = signal<number>(0);
     readonly loaded = signal<boolean>(false);
     readonly loading = signal<boolean>(false);
     readonly saving = signal<boolean>(false);
@@ -73,6 +79,13 @@ export class RequestMasterDetailComponent extends AppComponentBase implements On
     );
 
     readonly canEdit = this.permission.isGranted('Pages.Workflow.RequestMasters.Edit');
+    readonly canCreate = this.permission.isGranted('Pages.Workflow.RequestMasters.Create');
+
+    readonly form = viewChild<NgForm>('requestMasterForm');
+    readonly steps = viewChild(RequestMasterStepsComponent);
+
+    /** Set while a new chain is being saved because its first step was asked for. */
+    private _addStepAfterLoad = false;
 
     readonly tabs = REQUEST_MASTER_DETAIL_TABS.filter((tab) => this.permission.isGranted(tab.permission));
     readonly activeTabId = signal<string | undefined>(this.tabs[0]?.id);
@@ -83,6 +96,8 @@ export class RequestMasterDetailComponent extends AppComponentBase implements On
             if (id) {
                 this.requestMasterId.set(id);
                 this.loadRequestMaster(id);
+            } else if (params.get('id') === 'new') {
+                this.startNew();
             }
         });
 
@@ -93,6 +108,46 @@ export class RequestMasterDetailComponent extends AppComponentBase implements On
         });
     }
 
+    /**
+     * A chain that does not exist yet (`/request-masters/new`). Same page as an existing one, steps list
+     * included, so adding and editing look alike -- as the LHRMS detail view does. The page opens editable,
+     * since there is nothing to look at.
+     */
+    private startNew(): void {
+        if (!this.canCreate) {
+            this.goBack();
+            return;
+        }
+
+        this.requestMasterId.set(undefined);
+        this.requestMaster.set(
+            new CreateOrEditRequestMasterDto({
+                securityLevel: WorkflowSecurityLevel.EmployeeOnly,
+                autoCloseInDays: 0,
+                dueInDays: 0,
+            } as any)
+        );
+        this._saved = undefined;
+        this.workflowSteps.set(0);
+        this.setSavedTitle(undefined);
+        this.editing.set(true);
+        this.loaded.set(true);
+    }
+
+    /**
+     * The steps list asked for a step on a chain that is not saved yet. A step is filed against a chain's id,
+     * so the chain is saved first and the step dialog opens as soon as it has one.
+     */
+    addStepToNewChain(): void {
+        if (!this.form()?.form.valid) {
+            this.message.warn(this.l('CompleteChainBeforeAddingSteps'));
+            return;
+        }
+
+        this._addStepAfterLoad = true;
+        this.save();
+    }
+
     loadRequestMaster(id: number): void {
         this.loading.set(true);
         this._service
@@ -100,11 +155,17 @@ export class RequestMasterDetailComponent extends AppComponentBase implements On
             .pipe(finalize(() => this.loading.set(false)))
             .subscribe((result) => {
                 this.requestMaster.set(result.requestMaster);
+                this.workflowSteps.set(result.workflowSteps ?? 0);
                 this._saved = this.copy(result.requestMaster);
                 this.editing.set(this.canEdit && this._route.snapshot.queryParamMap.get('edit') === 'true');
                 this.dropEditParam();
                 this.setSavedTitle(result.requestMaster);
                 this.loaded.set(true);
+
+                if (this._addStepAfterLoad) {
+                    this._addStepAfterLoad = false;
+                    this.steps()?.createRecord();
+                }
             });
     }
 
@@ -119,19 +180,29 @@ export class RequestMasterDetailComponent extends AppComponentBase implements On
     }
 
     save(): void {
-        if (!this.canEdit) {
+        const isNew = !this.requestMasterId();
+        if (isNew ? !this.canCreate : !this.canEdit) {
             return;
         }
 
         this.saving.set(true);
         this._service
             .createOrEdit(this.requestMaster())
-            .pipe(finalize(() => this.saving.set(false)))
-            .subscribe(() => {
-                this.setSavedTitle(this.requestMaster());
-                this._saved = this.copy(this.requestMaster());
-                this.editing.set(false);
+            .pipe(
+                finalize(() => this.saving.set(false)),
+                // A refused save must not leave a step dialog waiting to open on the next load.
+                tap({ error: () => (this._addStepAfterLoad = false) })
+            )
+            .subscribe((saved) => {
                 this.notify.info(this.l('SavedSuccessfully'));
+
+                if (isNew) {
+                    // The page becomes the new chain's own: the route reloads it, with its numbered code.
+                    this._router.navigate(['/app/admin/request-masters', saved.id], { replaceUrl: true });
+                } else {
+                    // Read back rather than kept as typed: a blank code was numbered by the server.
+                    this.loadRequestMaster(saved.id);
+                }
             });
     }
 
@@ -163,6 +234,12 @@ export class RequestMasterDetailComponent extends AppComponentBase implements On
 
     /** Throws away unsaved changes and goes back to viewing. */
     cancelEditing(): void {
+        // Nothing to go back to viewing on a chain that was never saved.
+        if (!this.requestMasterId()) {
+            this.goBack();
+            return;
+        }
+
         if (this._saved) {
             this.requestMaster.set(this.copy(this._saved));
         }

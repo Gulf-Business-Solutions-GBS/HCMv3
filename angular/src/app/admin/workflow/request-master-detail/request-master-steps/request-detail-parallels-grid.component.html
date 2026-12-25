@@ -1,0 +1,45 @@
+@if ('Pages.Workflow.RequestDetailParallels.Create' | permission) {
+    <div class="text-end mb-4">
+        <button type="button" class="btn btn-sm btn-primary" (click)="addRequested.emit()">
+            <i class="fa fa-plus"></i>
+            {{ 'Add' | localize }}
+        </button>
+    </div>
+}
+<div class="table-responsive" [busyIf]="loading()">
+    <table class="table table-row-bordered align-middle mb-0">
+        <thead>
+            <tr class="fw-bold text-muted">
+                <th>{{ 'JobTitle' | localize }}</th>
+                <th>{{ 'WorkflowRole' | localize }}</th>
+                <th style="width: 200px"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (record of records(); track record.id) {
+                <tr>
+                    <td>{{ record.jobTitleNameEn }}</td>
+                    <td>{{ record.workflowRoleNameEn }}</td>
+                    <td class="text-end">
+                        @if ('Pages.Workflow.RequestDetailParallels.Edit' | permission) {
+                            <button type="button" class="btn btn-sm btn-light-primary me-2" (click)="editRequested.emit(record.id)">
+                                <i class="fa fa-edit"></i>
+                                {{ 'Edit' | localize }}
+                            </button>
+                        }
+                        @if ('Pages.Workflow.RequestDetailParallels.Delete' | permission) {
+                            <button type="button" class="btn btn-sm btn-light-danger" (click)="remove(record)">
+                                <i class="fa fa-trash"></i>
+                                {{ 'Delete' | localize }}
+                            </button>
+                        }
+                    </td>
+                </tr>
+            } @empty {
+                <tr>
+                    <td colspan="3" class="text-muted text-center">{{ 'NoData' | localize }}</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

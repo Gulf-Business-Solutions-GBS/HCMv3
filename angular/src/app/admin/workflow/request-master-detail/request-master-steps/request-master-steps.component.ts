@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, signal, viewChild, input } from '@angular/core';
+import { Component, computed, effect, inject, signal, viewChild, input, output } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     ApprovalRequire,
@@ -53,6 +53,12 @@ export class RequestMasterStepsComponent extends AppComponentBase {
     private _service = inject(RequestDetailsServiceProxy);
 
     readonly requestMasterId = input<number>();
+
+    /** How many steps the chain has, after every load, so the header's Workflow Steps follows the grid. */
+    readonly stepCountChange = output<number>();
+
+    /** Create was pressed on a chain that has no id yet: the page hosting this list has to save it first. */
+    readonly chainNeeded = output<void>();
 
     readonly createOrEditModal = viewChild<CreateOrEditRequestDetailModalComponent>('createOrEditModal');
     readonly dataTable = viewChild<Table>('dataTable');
@@ -120,6 +126,7 @@ export class RequestMasterStepsComponent extends AppComponentBase {
             .subscribe((result) => {
                 this.primengTableHelper.totalRecordsCount.set(result.totalCount);
                 this.primengTableHelper.records.set(result.items);
+                this.stepCountChange.emit(result.totalCount);
 
                 // The baseline for "has the order changed", and the reset after a save or a discard: a
                 // fresh load is by definition the order the chain has.
@@ -139,6 +146,12 @@ export class RequestMasterStepsComponent extends AppComponentBase {
     }
 
     createRecord(): void {
+        // A step is filed against a chain. On a chain not saved yet, the page saves it first and calls back.
+        if (!this.requestMasterId()) {
+            this.chainNeeded.emit();
+            return;
+        }
+
         this.createOrEditModal().show(this.requestMasterId());
     }
 

@@ -47,7 +47,14 @@ export class CreateOrEditRequestDetailParallelModalComponent extends AppComponen
     readonly jobTitles = signal<SimpleLookupDto[]>([]);
     readonly workflowRoles = signal<WorkflowRoleDto[]>([]);
 
-    show(id?: number): void {
+    /**
+     * The step the row belongs to, when the dialog is opened from that step. The step is then not asked for:
+     * a parallel approver added from a step belongs to that step.
+     */
+    readonly fixedRequestDetailId = signal<number | undefined>(undefined);
+
+    show(id?: number, requestDetailId?: number): void {
+        this.fixedRequestDetailId.set(requestDetailId);
         this.active.set(true);
 
         this._requestMastersService
@@ -92,7 +99,7 @@ export class CreateOrEditRequestDetailParallelModalComponent extends AppComponen
             .subscribe((result) => this.workflowRoles.set(result.items));
 
         if (!id) {
-            this.record.set(new CreateOrEditRequestDetailParallelDto());
+            this.record.set(new CreateOrEditRequestDetailParallelDto({ requestDetailId } as any));
             this.modal().show();
         } else {
             this._service.getRequestDetailParallelForEdit(id).subscribe((result) => {
@@ -103,7 +110,11 @@ export class CreateOrEditRequestDetailParallelModalComponent extends AppComponen
     }
 
     onShown(): void {
-        document.getElementById('RequestDetailParallel_RequestDetailId')?.focus();
+        document
+            .getElementById(
+                this.fixedRequestDetailId() ? 'RequestDetailParallel_JobTitleId' : 'RequestDetailParallel_RequestDetailId'
+            )
+            ?.focus();
     }
 
     requestDetailLabel(detail: RequestDetailDto): string {

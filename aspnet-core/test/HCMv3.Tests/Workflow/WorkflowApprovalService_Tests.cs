@@ -54,7 +54,26 @@ public class WorkflowApprovalService_Tests : WorkflowAppServiceTestBase
             CreateStepSequence(),
             CreateEmployeeScopeProvider(),
             CreatePlatformProvider(),
-            CreateSettingsAccessor());
+            CreateSettingsAccessor(),
+            _attachmentManager);
+    }
+
+    /// <summary>
+    /// The attachment store, substituted: by default it holds no files, which is what a request with nothing
+    /// attached looks like. A test that needs a file on a transaction arranges it here.
+    /// </summary>
+    private readonly HCMv3.Storage.IAttachmentManager _attachmentManager = CreateAttachmentManager();
+
+    /// <summary>The handler every type resolves to. None by default; see <see cref="CreateHandlerResolver"/>.</summary>
+    private IWorkflowTransactionHandler _handler;
+
+    private static HCMv3.Storage.IAttachmentManager CreateAttachmentManager()
+    {
+        var manager = Substitute.For<HCMv3.Storage.IAttachmentManager>();
+        manager.GetListAsync(Arg.Any<string>(), Arg.Any<string>())
+            .Returns(Task.FromResult(new System.Collections.Generic.List<HCMv3.Storage.AppAttachment>()));
+
+        return manager;
     }
 
     /// <summary>
@@ -172,10 +191,10 @@ public class WorkflowApprovalService_Tests : WorkflowAppServiceTestBase
     /// The handler contract itself is covered by <c>LeaveWorkflowTransactionHandler_Tests</c>, and the engine's
     /// interaction with a handler by <c>WorkflowApprovalService_Handler_Tests</c>.
     /// </summary>
-    private static IWorkflowTransactionHandlerResolver CreateHandlerResolver()
+    private IWorkflowTransactionHandlerResolver CreateHandlerResolver()
     {
         var resolver = Substitute.For<IWorkflowTransactionHandlerResolver>();
-        resolver.Resolve(Arg.Any<string>()).Returns((IWorkflowTransactionHandler)null);
+        resolver.Resolve(Arg.Any<string>()).Returns(_ => _handler);
 
         return resolver;
     }
@@ -1112,5 +1131,112 @@ public class WorkflowApprovalService_Tests : WorkflowAppServiceTestBase
 
         var request = await Context.WorkflowRequests.FindAsync(requestId);
         request.RequestStatus.ShouldBe(RequestStatus.Approved);
+    }
+
+    // ------------------------------------------------------------------ chain-level rules (legacy RequestMaster)
+
+    private void SetChainFlags(int masterId, bool attachmentRequired = false, bool commentRequired = false)
+    {
+        var master = Context.RequestMasters.Single(m => m.Id == masterId);
+        master.IsAttachmentRequired = attachmentRequired;
+        master.IsCommentRequire = commentRequired;
+        Context.SaveChanges();
+    }
+
+    /// <summary>A one-step chain with one approver, and a draft request on it.</summary>
+    private (int MasterId, int RequestId, int SubmitterId, int ApproverId) ArrangeSingleStepRequest()
+    {
+        var submitterId = CreateEmployee();
+        var approverId = CreateEmployee();
+        var roleId = CreateWorkflowRole();
+        AssignEmployeeToRole(approverId, roleId);
+
+        var masterId = CreateRequestMaster("LeaveRequest", steps: 1);
+        CreateRequestDetail(masterId, step: 1, workflowRoleId: roleId);
+
+        return (masterId, CreateDraftRequest(submitterId, "LeaveRequest"), submitterId, approverId);
+    }
+
+    [Fact]
+    public async Task Should_Refuse_Submit_Without_Attachment_When_The_Chain_Requires_One()
+    {
+        var arranged = ArrangeSingleStepRequest();
+        SetChainFlags(arranged.MasterId, attachmentRequired: true);
+
+        var service = CreateService();
+
+        await Should.ThrowAsync<UserFriendlyException>(() =>
+            service.SubmitAsync(arranged.RequestId, arranged.SubmitterId));
+
+        Context.WorkflowRequests.Single(r => r.Id == arranged.RequestId)
+            .RequestStatus.ShouldBe(RequestStatus.Draft);
+    }
+
+    [Fact]
+    public async Task Should_Submit_When_The_Required_Attachment_Is_On_The_Transaction()
+    {
+        var arranged = ArrangeSingleStepRequest();
+        SetChainFlags(arranged.MasterId, attachmentRequired: true);
+
+        var request = Context.WorkflowRequests.Single(r => r.Id == arranged.RequestId);
+        request.TargetEntityId = 77;
+        Context.SaveChanges();
+
+        _handler = Substitute.For<IWorkflowTransactionHandler>();
+        _handler.AttachmentEntityType.Returns("EmployeeAbsence");
+        _attachmentManager.GetListAsync("EmployeeAbsence", "77")
+            .Returns(Task.FromResult(new System.Collections.Generic.List<HCMv3.Storage.AppAttachment>
+            {
+                new HCMv3.Storage.AppAttachment()
+            }));
+
+        var service = CreateService();
+
+        await service.SubmitAsync(arranged.RequestId, arranged.SubmitterId);
+
+        Context.WorkflowRequests.Single(r => r.Id == arranged.RequestId)
+            .RequestStatus.ShouldBe(RequestStatus.Open);
+    }
+
+    [Fact]
+    public async Task Should_Not_Ask_For_An_Attachment_When_The_Chain_Does_Not_Require_One()
+    {
+        var arranged = ArrangeSingleStepRequest();
+
+        var service = CreateService();
+
+        await service.SubmitAsync(arranged.RequestId, arranged.SubmitterId);
+
+        await _attachmentManager.DidNotReceive().GetListAsync(Arg.Any<string>(), Arg.Any<string>());
+    }
+
+    [Fact]
+    public async Task Should_Refuse_Approval_Without_A_Comment_When_The_Chain_Requires_One()
+    {
+        var arranged = ArrangeSingleStepRequest();
+        SetChainFlags(arranged.MasterId, commentRequired: true);
+
+        var service = CreateService();
+        await service.SubmitAsync(arranged.RequestId, arranged.SubmitterId);
+
+        await Should.ThrowAsync<UserFriendlyException>(() =>
+            service.ApproveAsync(arranged.RequestId, arranged.ApproverId, "  "));
+
+        Context.WorkflowRequests.Single(r => r.Id == arranged.RequestId)
+            .RequestStatus.ShouldBe(RequestStatus.Open);
+    }
+
+    [Fact]
+    public async Task Should_Approve_With_A_Comment_When_The_Chain_Requires_One()
+    {
+        var arranged = ArrangeSingleStepRequest();
+        SetChainFlags(arranged.MasterId, commentRequired: true);
+
+        var service = CreateService();
+        await service.SubmitAsync(arranged.RequestId, arranged.SubmitterId);
+        await service.ApproveAsync(arranged.RequestId, arranged.ApproverId, "Agreed");
+
+        Context.WorkflowRequests.Single(r => r.Id == arranged.RequestId)
+            .RequestStatus.ShouldBe(RequestStatus.Approved);
     }
 }

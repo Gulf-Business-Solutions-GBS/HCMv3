@@ -28,5 +28,7 @@ public class CreateOrEditRequestMasterDto
 
     public bool IsCommentRequire { get; set; }
 
+    public bool IsAttachmentRequired { get; set; }
+
     public int DueInDays { get; set; }
 }

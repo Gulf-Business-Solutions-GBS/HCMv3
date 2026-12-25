@@ -62,19 +62,25 @@ public class RequestMastersAppService : HCMv3AppServiceBase, IRequestMastersAppS
     public async Task<GetRequestMasterForEditOutput> GetRequestMasterForEdit(EntityDto input)
     {
         var entity = await _repository.GetAsync(input.Id);
-        return new GetRequestMasterForEditOutput { RequestMaster = ToCreateOrEditDto(entity) };
+        return new GetRequestMasterForEditOutput
+        {
+            RequestMaster = ToCreateOrEditDto(entity),
+            WorkflowSteps = entity.WorkflowSteps
+        };
     }
 
-    public async Task CreateOrEdit(CreateOrEditRequestMasterDto input)
+    /// <summary>
+    /// Saves the chain and returns its id, so the screen that created it can go straight on to adding steps.
+    /// </summary>
+    public async Task<EntityDto> CreateOrEdit(CreateOrEditRequestMasterDto input)
     {
         if (input.Id.HasValue)
         {
             await UpdateAsync(input);
+            return new EntityDto(input.Id.Value);
         }
-        else
-        {
-            await CreateAsync(input);
-        }
+
+        return new EntityDto(await CreateAsync(input));
     }
 
     [AbpAuthorize(AppPermissions.Pages_Workflow_RequestMasters_Delete)]
@@ -126,6 +132,7 @@ public class RequestMastersAppService : HCMv3AppServiceBase, IRequestMastersAppS
             AutoCloseInDays = source.AutoCloseInDays,
             DefaultApproverId = source.DefaultApproverId,
             IsCommentRequire = source.IsCommentRequire,
+            IsAttachmentRequired = source.IsAttachmentRequired,
             DueInDays = source.DueInDays
         };
 
@@ -216,7 +223,7 @@ public class RequestMastersAppService : HCMv3AppServiceBase, IRequestMastersAppS
     }
 
     [AbpAuthorize(AppPermissions.Pages_Workflow_RequestMasters_Create)]
-    protected virtual async Task CreateAsync(CreateOrEditRequestMasterDto input)
+    protected virtual async Task<int> CreateAsync(CreateOrEditRequestMasterDto input)
     {
         var entity = MapToEntity(input, new RequestMaster());
         entity.TenantId = AbpSession.TenantId ?? 0;
@@ -224,7 +231,7 @@ public class RequestMastersAppService : HCMv3AppServiceBase, IRequestMastersAppS
         await AssignCodeIfEmptyAsync(entity);
         await ValidateUniquenessAsync(entity);
 
-        await _repository.InsertAsync(entity);
+        return await _repository.InsertAndGetIdAsync(entity);
     }
 
     [AbpAuthorize(AppPermissions.Pages_Workflow_RequestMasters_Edit)]
@@ -286,6 +293,7 @@ public class RequestMastersAppService : HCMv3AppServiceBase, IRequestMastersAppS
         entity.AutoCloseInDays = input.AutoCloseInDays;
         entity.DefaultApproverId = input.DefaultApproverId;
         entity.IsCommentRequire = input.IsCommentRequire;
+        entity.IsAttachmentRequired = input.IsAttachmentRequired;
         entity.DueInDays = input.DueInDays;
         return entity;
     }
@@ -304,6 +312,7 @@ public class RequestMastersAppService : HCMv3AppServiceBase, IRequestMastersAppS
             AutoCloseInDays = entity.AutoCloseInDays,
             DefaultApproverId = entity.DefaultApproverId,
             IsCommentRequire = entity.IsCommentRequire,
+            IsAttachmentRequired = entity.IsAttachmentRequired,
             DueInDays = entity.DueInDays
         };
     }
@@ -321,6 +330,7 @@ public class RequestMastersAppService : HCMv3AppServiceBase, IRequestMastersAppS
             AutoCloseInDays = entity.AutoCloseInDays,
             DefaultApproverId = entity.DefaultApproverId,
             IsCommentRequire = entity.IsCommentRequire,
+            IsAttachmentRequired = entity.IsAttachmentRequired,
             DueInDays = entity.DueInDays
         };
     }

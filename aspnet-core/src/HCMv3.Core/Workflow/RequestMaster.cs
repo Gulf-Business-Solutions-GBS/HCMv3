@@ -43,6 +43,12 @@ public class RequestMaster : FullAuditedEntity, IMustHaveTenant
 
     public virtual bool IsCommentRequire { get; set; }
 
+    /// <summary>
+    /// Legacy <c>RequestMaster.IsAttachmentRequired</c> (#5959): a request on this chain cannot be submitted
+    /// without a file attached to its transaction. Enforced in <c>WorkflowApprovalService.SubmitAsync</c>.
+    /// </summary>
+    public virtual bool IsAttachmentRequired { get; set; }
+
     public virtual int DueInDays { get; set; }
 
     public virtual ICollection<RequestDetail> RequestDetails { get; set; }

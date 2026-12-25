@@ -11,7 +11,7 @@ public interface IRequestMastersAppService : IApplicationService
 
     Task<GetRequestMasterForEditOutput> GetRequestMasterForEdit(EntityDto input);
 
-    Task CreateOrEdit(CreateOrEditRequestMasterDto input);
+    Task<EntityDto> CreateOrEdit(CreateOrEditRequestMasterDto input);
 
     Task Delete(EntityDto input);
 

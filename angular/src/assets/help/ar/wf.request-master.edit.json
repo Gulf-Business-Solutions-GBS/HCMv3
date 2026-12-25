@@ -7,22 +7,26 @@
   "aliasIndex": {
     "loc:Code": "RequestMaster.Code",
     "dom:RequestMaster_Code": "RequestMaster.Code",
-    "loc:SecurityLevel": "RequestMaster.SecurityLevel",
-    "dom:RequestMaster_SecurityLevel": "RequestMaster.SecurityLevel",
     "loc:NameEn": "RequestMaster.NameEn",
     "dom:RequestMaster_NameEn": "RequestMaster.NameEn",
     "loc:NameAr": "RequestMaster.NameAr",
     "dom:RequestMaster_NameAr": "RequestMaster.NameAr",
-    "loc:DefaultApprover": "RequestMaster.DefaultApproverId",
-    "dom:RequestMaster_DefaultApproverId": "RequestMaster.DefaultApproverId",
-    "loc:AutoCloseInDays": "RequestMaster.AutoCloseInDays",
-    "dom:RequestMaster_AutoCloseInDays": "RequestMaster.AutoCloseInDays",
-    "loc:DueInDays": "RequestMaster.DueInDays",
-    "dom:RequestMaster_DueInDays": "RequestMaster.DueInDays",
+    "loc:WorkflowSteps": "RequestMaster.WorkflowSteps",
+    "dom:RequestMaster_WorkflowSteps": "RequestMaster.WorkflowSteps",
+    "loc:SecurityLevel": "RequestMaster.SecurityLevel",
+    "dom:RequestMaster_SecurityLevel": "RequestMaster.SecurityLevel",
     "loc:AutoClose": "RequestMaster.AutoClose",
     "dom:RequestMaster_AutoClose": "RequestMaster.AutoClose",
+    "loc:AutoCloseInDays": "RequestMaster.AutoCloseInDays",
+    "dom:RequestMaster_AutoCloseInDays": "RequestMaster.AutoCloseInDays",
+    "loc:DefaultApprover": "RequestMaster.DefaultApproverId",
+    "dom:RequestMaster_DefaultApproverId": "RequestMaster.DefaultApproverId",
     "loc:IsCommentRequired": "RequestMaster.IsCommentRequire",
-    "dom:RequestMaster_IsCommentRequire": "RequestMaster.IsCommentRequire"
+    "dom:RequestMaster_IsCommentRequire": "RequestMaster.IsCommentRequire",
+    "loc:DueInDays": "RequestMaster.DueInDays",
+    "dom:RequestMaster_DueInDays": "RequestMaster.DueInDays",
+    "loc:IsAttachmentRequired": "RequestMaster.IsAttachmentRequired",
+    "dom:RequestMaster_IsAttachmentRequired": "RequestMaster.IsAttachmentRequired"
   },
   "fields": [
     {
@@ -33,23 +37,9 @@
         "loc:Code",
         "dom:RequestMaster_Code"
       ],
-      "rules": "إلزامي. إذا تُرك فارغاً، يُمنح الرقم التالي عند حفظ السجل. يجب ألا يتكرر في هذه القائمة.",
+      "rules": "اختياري. إذا تُرك فارغاً، يُمنح الرقم التالي عند حفظ السجل. يجب ألا يتكرر في هذه القائمة.",
       "when": null,
       "html": "<p><strong>ما هو.</strong> رمز قصير يعرّف هذا البند في قائمته.</p><p><strong>مثال.</strong> <code>001</code></p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "RequestMaster.SecurityLevel",
-      "label": "SecurityLevel",
-      "section": "RequestMasters",
-      "aliases": [
-        "loc:SecurityLevel",
-        "dom:RequestMaster_SecurityLevel"
-      ],
-      "rules": "إلزامي. إحدى القيم: EmployeeOnly، مدير الموظف، EmployeeDepartment، الجميع.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> من يمكنه رؤية الطلبات على هذه السلسلة.</p><p><strong>لماذا يهم.</strong> لا يُقرأ حالياً.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -82,44 +72,30 @@
       "stub": false
     },
     {
-      "id": "RequestMaster.DefaultApproverId",
-      "label": "DefaultApprover",
+      "id": "RequestMaster.WorkflowSteps",
+      "label": "WorkflowSteps",
       "section": "RequestMasters",
       "aliases": [
-        "loc:DefaultApprover",
-        "dom:RequestMaster_DefaultApproverId"
-      ],
-      "rules": "اختياري. يُختار من قائمة الموظفين.",
-      "when": null,
-      "html": "<p><strong>ما هو.</strong> الموظف الذي يوافق عندما لا تجد الخطوة أحداً.</p><p><strong>مثال.</strong> مدير الموارد البشرية</p><p><strong>لماذا يهم.</strong> يُستخدم كملاذ أخير في أي خطوة: عندما لا يوجد من يشغل دور الخطوة، أو تنتهي سلسلة المديرين، أو يكون كل المرشحين قد وقّعوا خطوة توقيع سابقة. وإذا فوّض هذا الموظف موافقاته، يذهب الطلب إلى من ينوب عنه.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "RequestMaster.AutoCloseInDays",
-      "label": "AutoCloseInDays",
-      "section": "RequestMasters",
-      "aliases": [
-        "loc:AutoCloseInDays",
-        "dom:RequestMaster_AutoCloseInDays"
+        "loc:WorkflowSteps",
+        "dom:RequestMaster_WorkflowSteps"
       ],
       "rules": "اختياري. رقم صحيح.",
       "when": null,
-      "html": "<p><strong>ما هو.</strong> عدد الأيام بعد الموافقة التي يُغلق بعدها الطلب تلقائياً.</p><p><strong>لماذا يهم.</strong> لا يُقرأ حالياً.</p>",
+      "html": "",
       "adminHtml": "",
-      "stub": false
+      "stub": true
     },
     {
-      "id": "RequestMaster.DueInDays",
-      "label": "DueInDays",
+      "id": "RequestMaster.SecurityLevel",
+      "label": "SecurityLevel",
       "section": "RequestMasters",
       "aliases": [
-        "loc:DueInDays",
-        "dom:RequestMaster_DueInDays"
+        "loc:SecurityLevel",
+        "dom:RequestMaster_SecurityLevel"
       ],
-      "rules": "اختياري. رقم صحيح.",
+      "rules": "إلزامي. إحدى القيم: EmployeeOnly، مدير الموظف، EmployeeDepartment، الجميع.",
       "when": null,
-      "html": "<p><strong>ما هو.</strong> عدد الأيام المتاحة لإنجاز الطلب.</p><p><strong>لماذا يهم.</strong> لا يُقرأ حالياً.</p>",
+      "html": "<p><strong>ما هو.</strong> من يمكنه رؤية الطلبات على هذه السلسلة.</p><p><strong>لماذا يهم.</strong> لا يُقرأ حالياً.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -138,6 +114,34 @@
       "stub": false
     },
     {
+      "id": "RequestMaster.AutoCloseInDays",
+      "label": "AutoCloseInDays",
+      "section": "RequestMasters",
+      "aliases": [
+        "loc:AutoCloseInDays",
+        "dom:RequestMaster_AutoCloseInDays"
+      ],
+      "rules": "اختياري. رقم صحيح.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> عدد الأيام بعد الموافقة التي يُغلق بعدها الطلب تلقائياً.</p><p><strong>لماذا يهم.</strong> لا يُقرأ حالياً.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "RequestMaster.DefaultApproverId",
+      "label": "DefaultApprover",
+      "section": "RequestMasters",
+      "aliases": [
+        "loc:DefaultApprover",
+        "dom:RequestMaster_DefaultApproverId"
+      ],
+      "rules": "اختياري. يُختار من قائمة الموظفين.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> الموظف الذي يوافق عندما لا تجد الخطوة أحداً.</p><p><strong>مثال.</strong> مدير الموارد البشرية</p><p><strong>لماذا يهم.</strong> يُستخدم كملاذ أخير في أي خطوة: عندما لا يوجد من يشغل دور الخطوة، أو تنتهي سلسلة المديرين، أو يكون كل المرشحين قد وقّعوا خطوة توقيع سابقة. وإذا فوّض هذا الموظف موافقاته، يذهب الطلب إلى من ينوب عنه.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "RequestMaster.IsCommentRequire",
       "label": "IsCommentRequired",
       "section": "RequestMasters",
@@ -147,7 +151,35 @@
       ],
       "rules": "نعم أو لا.",
       "when": null,
-      "html": "<p><strong>ما هو.</strong> ما إذا كان على المعتمدين كتابة تعليق.</p><p><strong>لماذا يهم.</strong> لا يُقرأ حالياً. الخانة نفسها في كل خطوة هي التي تُطبَّق.</p>",
+      "html": "<p><strong>ما هو.</strong> ما إذا كان على المعتمدين كتابة تعليق.</p><p><strong>لماذا يهم.</strong> عند تفعيله لا يمكن لأحد اعتماد طلب على هذه السلسلة دون تعليق، في أي خطوة. لطلب التعليق في خطوة واحدة فقط، اتركه غير مفعّل واستخدم الخانة نفسها في تلك الخطوة.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "RequestMaster.DueInDays",
+      "label": "DueInDays",
+      "section": "RequestMasters",
+      "aliases": [
+        "loc:DueInDays",
+        "dom:RequestMaster_DueInDays"
+      ],
+      "rules": "اختياري. رقم صحيح.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> عدد الأيام المتاحة لإنجاز الطلب.</p><p><strong>لماذا يهم.</strong> لا يُقرأ حالياً.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "RequestMaster.IsAttachmentRequired",
+      "label": "IsAttachmentRequired",
+      "section": "RequestMasters",
+      "aliases": [
+        "loc:IsAttachmentRequired",
+        "dom:RequestMaster_IsAttachmentRequired"
+      ],
+      "rules": "نعم أو لا.",
+      "when": null,
+      "html": "<p><strong>ما هو.</strong> ما إذا كان يجب إرفاق مستند بالطلب على هذه السلسلة.</p><p><strong>مثال.</strong> مفعّل لسلسلة القروض التي تتطلب اتفاقية موقّعة.</p><p><strong>لماذا يهم.</strong> عند تفعيله لا يمكن إرسال طلب دون ملف مرفق؛ ويُطلب من مقدّم الطلب إرفاق مستند أولاً.</p>",
       "adminHtml": "",
       "stub": false
     }

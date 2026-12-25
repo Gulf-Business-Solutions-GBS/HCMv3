@@ -140,6 +140,13 @@ public abstract class WorkflowTransactionHandlerBase<TEntity> : HCMv3DomainServi
     }
 
     /// <inheritdoc/>
+    /// <remarks>
+    /// The entity's class name, which is what every attachment owner policy uses ("EmployeeAbsence",
+    /// "EmployeeLoan"). Override only for a type whose screens store files under another name.
+    /// </remarks>
+    public virtual string AttachmentEntityType => typeof(TEntity).Name;
+
+    /// <inheritdoc/>
     public virtual Task<string> BuildSnapshotAsync(WorkflowTransactionContext context)
     {
         return Task.FromResult<string>(null);

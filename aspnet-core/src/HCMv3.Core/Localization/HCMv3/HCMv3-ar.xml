@@ -1986,6 +1986,12 @@
     <text name="OnlyAnApprovedLeaveCanBeCancelledThroughApproval">يمكن إلغاء الإجازة المعتمدة فقط بهذه الطريقة. أما الإجازة التي ما زالت بانتظار الاعتماد فيمكن سحبها مباشرة.</text>
     <text name="ReportMyReturn">تسجيل المباشرة</text>
     <text name="PleaseAttachDocument">يجب إرفاق مستند لنوع الإجازة {0}. الرجاء إضافته والمحاولة مرة أخرى.</text>
+    <text name="PleaseAttachDocumentToSubmitRequest">الرجاء إرفاق مستند قبل إرسال هذا الطلب.</text>
+    <text name="PersonSettings">إعدادات الشخص</text>
+    <text name="EscalateInformation">معلومات التصعيد</text>
+    <text name="ParallelApprovers">المعتمدون بالتوازي</text>
+    <text name="SaveStepToAddParallelApprovers">احفظ الخطوة أولاً، ثم افتحها مرة أخرى لإضافة المعتمدين بالتوازي.</text>
+    <text name="CompleteChainBeforeAddingSteps">أكمل الحقول الإلزامية لسلسلة الاعتماد أولاً. تُحفظ السلسلة قبل إضافة خطوتها الأولى.</text>
     <text name="PleaseAddYourComments">هذه الإجازة خارج سياسة الإجازات في الشركة، الرجاء إضافة ملاحظة توضح ذلك.</text>
     <text name="CannotApplyLeaveBeforeCompanyPolicyDate">تتطلب سياسة الشركة تقديم طلب هذه الإجازة مسبقاً، لذا لا يمكن أن تبدأ قبل {0}.</text>
     <text name="CannotExceedMaximumLeavePolicy">تسمح سياسة الشركة بحد أقصى {0} يوماً من هذه الإجازة.</text>

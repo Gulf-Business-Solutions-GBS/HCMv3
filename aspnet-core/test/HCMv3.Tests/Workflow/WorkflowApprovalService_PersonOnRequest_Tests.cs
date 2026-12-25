@@ -49,7 +49,8 @@ public class WorkflowApprovalService_PersonOnRequest_Tests : WorkflowAppServiceT
             new WorkflowStepSequence(FakeRepository.For<RequestDetail>(Context)),
             CreateEmployeeScopeProvider(),
             Substitute.For<IWorkflowPlatformProvider>(),
-            Substitute.For<HCMv3.SystemSettings.Services.ISysSettingsAccessor>());
+            Substitute.For<HCMv3.SystemSettings.Services.ISysSettingsAccessor>(),
+            Substitute.For<HCMv3.Storage.IAttachmentManager>());
 
         service.UnitOfWorkManager = CreateFakeUnitOfWorkManager();
         service.LocalizationManager = LocalIocManager.Resolve<ILocalizationManager>();

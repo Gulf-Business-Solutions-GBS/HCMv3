@@ -7,22 +7,26 @@
   "aliasIndex": {
     "loc:Code": "RequestMaster.Code",
     "dom:RequestMaster_Code": "RequestMaster.Code",
-    "loc:SecurityLevel": "RequestMaster.SecurityLevel",
-    "dom:RequestMaster_SecurityLevel": "RequestMaster.SecurityLevel",
     "loc:NameEn": "RequestMaster.NameEn",
     "dom:RequestMaster_NameEn": "RequestMaster.NameEn",
     "loc:NameAr": "RequestMaster.NameAr",
     "dom:RequestMaster_NameAr": "RequestMaster.NameAr",
-    "loc:DefaultApprover": "RequestMaster.DefaultApproverId",
-    "dom:RequestMaster_DefaultApproverId": "RequestMaster.DefaultApproverId",
-    "loc:AutoCloseInDays": "RequestMaster.AutoCloseInDays",
-    "dom:RequestMaster_AutoCloseInDays": "RequestMaster.AutoCloseInDays",
-    "loc:DueInDays": "RequestMaster.DueInDays",
-    "dom:RequestMaster_DueInDays": "RequestMaster.DueInDays",
+    "loc:WorkflowSteps": "RequestMaster.WorkflowSteps",
+    "dom:RequestMaster_WorkflowSteps": "RequestMaster.WorkflowSteps",
+    "loc:SecurityLevel": "RequestMaster.SecurityLevel",
+    "dom:RequestMaster_SecurityLevel": "RequestMaster.SecurityLevel",
     "loc:AutoClose": "RequestMaster.AutoClose",
     "dom:RequestMaster_AutoClose": "RequestMaster.AutoClose",
+    "loc:AutoCloseInDays": "RequestMaster.AutoCloseInDays",
+    "dom:RequestMaster_AutoCloseInDays": "RequestMaster.AutoCloseInDays",
+    "loc:DefaultApprover": "RequestMaster.DefaultApproverId",
+    "dom:RequestMaster_DefaultApproverId": "RequestMaster.DefaultApproverId",
     "loc:IsCommentRequired": "RequestMaster.IsCommentRequire",
-    "dom:RequestMaster_IsCommentRequire": "RequestMaster.IsCommentRequire"
+    "dom:RequestMaster_IsCommentRequire": "RequestMaster.IsCommentRequire",
+    "loc:DueInDays": "RequestMaster.DueInDays",
+    "dom:RequestMaster_DueInDays": "RequestMaster.DueInDays",
+    "loc:IsAttachmentRequired": "RequestMaster.IsAttachmentRequired",
+    "dom:RequestMaster_IsAttachmentRequired": "RequestMaster.IsAttachmentRequired"
   },
   "fields": [
     {
@@ -33,23 +37,9 @@
         "loc:Code",
         "dom:RequestMaster_Code"
       ],
-      "rules": "Required. Left blank, the next number is assigned when the record is saved. Must be unique in this list.",
+      "rules": "Optional. Left blank, the next number is assigned when the record is saved. Must be unique in this list.",
       "when": null,
       "html": "<p><strong>What it is.</strong> A short code that identifies this item in its list.</p><p><strong>Example.</strong> <code>001</code></p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "RequestMaster.SecurityLevel",
-      "label": "SecurityLevel",
-      "section": "RequestMasters",
-      "aliases": [
-        "loc:SecurityLevel",
-        "dom:RequestMaster_SecurityLevel"
-      ],
-      "rules": "Required. One of: EmployeeOnly, EmployeeManager, EmployeeDepartment, Everyone.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> Who may see requests on this chain.</p><p><strong>Why it matters.</strong> Not read at present.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -82,44 +72,30 @@
       "stub": false
     },
     {
-      "id": "RequestMaster.DefaultApproverId",
-      "label": "DefaultApprover",
+      "id": "RequestMaster.WorkflowSteps",
+      "label": "WorkflowSteps",
       "section": "RequestMasters",
       "aliases": [
-        "loc:DefaultApprover",
-        "dom:RequestMaster_DefaultApproverId"
-      ],
-      "rules": "Optional. Chosen from the employee list.",
-      "when": null,
-      "html": "<p><strong>What it is.</strong> The employee who approves when a step finds nobody.</p><p><strong>Example.</strong> HR Manager</p><p><strong>Why it matters.</strong> Used as the last resort at any step: when the step's role has no holders, the manager chain runs out, or every candidate already signed an earlier signatory step. If that employee has delegated their approvals, the request goes to their stand-in.</p>",
-      "adminHtml": "",
-      "stub": false
-    },
-    {
-      "id": "RequestMaster.AutoCloseInDays",
-      "label": "AutoCloseInDays",
-      "section": "RequestMasters",
-      "aliases": [
-        "loc:AutoCloseInDays",
-        "dom:RequestMaster_AutoCloseInDays"
+        "loc:WorkflowSteps",
+        "dom:RequestMaster_WorkflowSteps"
       ],
       "rules": "Optional. Whole number.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> How many days after approval a request closes by itself.</p><p><strong>Why it matters.</strong> Not read at present.</p>",
+      "html": "",
       "adminHtml": "",
-      "stub": false
+      "stub": true
     },
     {
-      "id": "RequestMaster.DueInDays",
-      "label": "DueInDays",
+      "id": "RequestMaster.SecurityLevel",
+      "label": "SecurityLevel",
       "section": "RequestMasters",
       "aliases": [
-        "loc:DueInDays",
-        "dom:RequestMaster_DueInDays"
+        "loc:SecurityLevel",
+        "dom:RequestMaster_SecurityLevel"
       ],
-      "rules": "Optional. Whole number.",
+      "rules": "Required. One of: EmployeeOnly, EmployeeManager, EmployeeDepartment, Everyone.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> How many days a request has to be completed.</p><p><strong>Why it matters.</strong> Not read at present.</p>",
+      "html": "<p><strong>What it is.</strong> Who may see requests on this chain.</p><p><strong>Why it matters.</strong> Not read at present.</p>",
       "adminHtml": "",
       "stub": false
     },
@@ -138,6 +114,34 @@
       "stub": false
     },
     {
+      "id": "RequestMaster.AutoCloseInDays",
+      "label": "AutoCloseInDays",
+      "section": "RequestMasters",
+      "aliases": [
+        "loc:AutoCloseInDays",
+        "dom:RequestMaster_AutoCloseInDays"
+      ],
+      "rules": "Optional. Whole number.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> How many days after approval a request closes by itself.</p><p><strong>Why it matters.</strong> Not read at present.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "RequestMaster.DefaultApproverId",
+      "label": "DefaultApprover",
+      "section": "RequestMasters",
+      "aliases": [
+        "loc:DefaultApprover",
+        "dom:RequestMaster_DefaultApproverId"
+      ],
+      "rules": "Optional. Chosen from the employee list.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> The employee who approves when a step finds nobody.</p><p><strong>Example.</strong> HR Manager</p><p><strong>Why it matters.</strong> Used as the last resort at any step: when the step's role has no holders, the manager chain runs out, or every candidate already signed an earlier signatory step. If that employee has delegated their approvals, the request goes to their stand-in.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
       "id": "RequestMaster.IsCommentRequire",
       "label": "IsCommentRequired",
       "section": "RequestMasters",
@@ -147,7 +151,35 @@
       ],
       "rules": "Yes or no.",
       "when": null,
-      "html": "<p><strong>What it is.</strong> Whether approvers must write a comment.</p><p><strong>Why it matters.</strong> Not read at present. The same box on each step is the one that is enforced.</p>",
+      "html": "<p><strong>What it is.</strong> Whether approvers must write a comment.</p><p><strong>Why it matters.</strong> When on, nobody can approve a request on this chain without a comment, at any step. To ask for a comment at one step only, leave this off and use the same box on that step.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "RequestMaster.DueInDays",
+      "label": "DueInDays",
+      "section": "RequestMasters",
+      "aliases": [
+        "loc:DueInDays",
+        "dom:RequestMaster_DueInDays"
+      ],
+      "rules": "Optional. Whole number.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> How many days a request has to be completed.</p><p><strong>Why it matters.</strong> Not read at present.</p>",
+      "adminHtml": "",
+      "stub": false
+    },
+    {
+      "id": "RequestMaster.IsAttachmentRequired",
+      "label": "IsAttachmentRequired",
+      "section": "RequestMasters",
+      "aliases": [
+        "loc:IsAttachmentRequired",
+        "dom:RequestMaster_IsAttachmentRequired"
+      ],
+      "rules": "Yes or no.",
+      "when": null,
+      "html": "<p><strong>What it is.</strong> Whether a request on this chain must have a document attached.</p><p><strong>Example.</strong> On for a loan chain that needs a signed agreement.</p><p><strong>Why it matters.</strong> When on, a request with no file attached cannot be submitted; the requester is asked to attach a document first.</p>",
       "adminHtml": "",
       "stub": false
     }

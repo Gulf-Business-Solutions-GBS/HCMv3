@@ -31,6 +31,9 @@ export class RequestMasterFormComponent extends AppComponentBase implements OnIn
     readonly requestMaster = model.required<CreateOrEditRequestMasterDto>();
     readonly readOnly = input<boolean>(false);
 
+    /** How many steps the chain has. Shown, never edited: the server counts the steps itself. */
+    readonly workflowSteps = input<number>(0);
+
     readonly employees = signal<EmployeeDto[]>([]);
 
     readonly securityLevels = [

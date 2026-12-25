@@ -138691,7 +138691,7 @@ export class RequestMastersServiceProxy {
      * @param body (optional) 
      * @return OK
      */
-    createOrEdit(body?: CreateOrEditRequestMasterDto | undefined): Observable<void> {
+    createOrEdit(body?: CreateOrEditRequestMasterDto | undefined): Observable<EntityDto> {
         let url_ = this.baseUrl + "/api/services/app/RequestMasters/CreateOrEdit";
         url_ = url_.replace(/[?&]$/, "");
 
@@ -138703,6 +138703,7 @@ export class RequestMastersServiceProxy {
             responseType: "blob",
             headers: new HttpHeaders({
                 "Content-Type": "application/json",
+                "Accept": "application/json"
             })
         };
 
@@ -138713,14 +138714,14 @@ export class RequestMastersServiceProxy {
                 try {
                     return this.processCreateOrEdit(response_ as any);
                 } catch (e) {
-                    return _observableThrow(e) as any as Observable<void>;
+                    return _observableThrow(e) as any as Observable<EntityDto>;
                 }
             } else
-                return _observableThrow(response_) as any as Observable<void>;
+                return _observableThrow(response_) as any as Observable<EntityDto>;
         }));
     }
 
-    protected processCreateOrEdit(response: HttpResponseBase): Observable<void> {
+    protected processCreateOrEdit(response: HttpResponseBase): Observable<EntityDto> {
         const status = response.status;
         const responseBlob =
             response instanceof HttpResponse ? response.body :
@@ -138729,7 +138730,10 @@ export class RequestMastersServiceProxy {
         let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
         if (status === 200) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
-            return _observableOf(null as any);
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = EntityDto.fromJS(resultData200);
+            return _observableOf(result200);
             }));
         } else if (status !== 200 && status !== 204) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
@@ -210920,6 +210924,7 @@ export class CreateOrEditRequestMasterDto implements ICreateOrEditRequestMasterD
     autoCloseInDays!: number;
     defaultApproverId!: number | undefined;
     isCommentRequire!: boolean;
+    isAttachmentRequired!: boolean;
     dueInDays!: number;
 
     constructor(data?: ICreateOrEditRequestMasterDto) {
@@ -210942,6 +210947,7 @@ export class CreateOrEditRequestMasterDto implements ICreateOrEditRequestMasterD
             this.autoCloseInDays = _data["autoCloseInDays"];
             this.defaultApproverId = _data["defaultApproverId"];
             this.isCommentRequire = _data["isCommentRequire"];
+            this.isAttachmentRequired = _data["isAttachmentRequired"];
             this.dueInDays = _data["dueInDays"];
         }
     }
@@ -210964,6 +210970,7 @@ export class CreateOrEditRequestMasterDto implements ICreateOrEditRequestMasterD
         data["autoCloseInDays"] = this.autoCloseInDays;
         data["defaultApproverId"] = this.defaultApproverId;
         data["isCommentRequire"] = this.isCommentRequire;
+        data["isAttachmentRequired"] = this.isAttachmentRequired;
         data["dueInDays"] = this.dueInDays;
         return data;
     }
@@ -210979,6 +210986,7 @@ export interface ICreateOrEditRequestMasterDto {
     autoCloseInDays: number;
     defaultApproverId: number | undefined;
     isCommentRequire: boolean;
+    isAttachmentRequired: boolean;
     dueInDays: number;
 }
 
@@ -286740,6 +286748,7 @@ export interface IGetRequestDetailParallelForEditOutput {
 
 export class GetRequestMasterForEditOutput implements IGetRequestMasterForEditOutput {
     requestMaster!: CreateOrEditRequestMasterDto;
+    workflowSteps!: number;
 
     constructor(data?: IGetRequestMasterForEditOutput) {
         if (data) {
@@ -286753,6 +286762,7 @@ export class GetRequestMasterForEditOutput implements IGetRequestMasterForEditOu
     init(_data?: any) {
         if (_data) {
             this.requestMaster = _data["requestMaster"] ? CreateOrEditRequestMasterDto.fromJS(_data["requestMaster"]) : undefined as any;
+            this.workflowSteps = _data["workflowSteps"];
         }
     }
 
@@ -286766,12 +286776,14 @@ export class GetRequestMasterForEditOutput implements IGetRequestMasterForEditOu
     toJSON(data?: any) {
         data = typeof data === 'object' ? data : {};
         data["requestMaster"] = this.requestMaster ? this.requestMaster.toJSON() : undefined as any;
+        data["workflowSteps"] = this.workflowSteps;
         return data;
     }
 }
 
 export interface IGetRequestMasterForEditOutput {
     requestMaster: CreateOrEditRequestMasterDto;
+    workflowSteps: number;
 }
 
 export class GetRetroReasonLogForEditOutput implements IGetRetroReasonLogForEditOutput {
@@ -359284,6 +359296,7 @@ export class RequestMasterDto implements IRequestMasterDto {
     autoCloseInDays!: number;
     defaultApproverId!: number | undefined;
     isCommentRequire!: boolean;
+    isAttachmentRequired!: boolean;
     dueInDays!: number;
 
     constructor(data?: IRequestMasterDto) {
@@ -359307,6 +359320,7 @@ export class RequestMasterDto implements IRequestMasterDto {
             this.autoCloseInDays = _data["autoCloseInDays"];
             this.defaultApproverId = _data["defaultApproverId"];
             this.isCommentRequire = _data["isCommentRequire"];
+            this.isAttachmentRequired = _data["isAttachmentRequired"];
             this.dueInDays = _data["dueInDays"];
         }
     }
@@ -359330,6 +359344,7 @@ export class RequestMasterDto implements IRequestMasterDto {
         data["autoCloseInDays"] = this.autoCloseInDays;
         data["defaultApproverId"] = this.defaultApproverId;
         data["isCommentRequire"] = this.isCommentRequire;
+        data["isAttachmentRequired"] = this.isAttachmentRequired;
         data["dueInDays"] = this.dueInDays;
         return data;
     }
@@ -359346,6 +359361,7 @@ export interface IRequestMasterDto {
     autoCloseInDays: number;
     defaultApproverId: number | undefined;
     isCommentRequire: boolean;
+    isAttachmentRequired: boolean;
     dueInDays: number;
 }
 

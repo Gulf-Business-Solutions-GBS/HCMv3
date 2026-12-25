@@ -16,7 +16,6 @@ import { TieredMenu } from 'primeng/tieredmenu';
 import { Tooltip } from 'primeng/tooltip';
 import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs/operators';
-import { CreateOrEditRequestMasterModalComponent } from './create-or-edit-request-master-modal.component';
 import { SubHeaderComponent } from '@app/shared/common/sub-header/sub-header.component';
 import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
@@ -34,7 +33,6 @@ import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
         PaginatorModule,
         TieredMenu,
         Tooltip,
-        CreateOrEditRequestMasterModalComponent,
         LocalizePipe,
         PermissionPipe,
         PermissionAnyPipe,
@@ -44,7 +42,6 @@ export class RequestMastersComponent extends AppComponentBase implements OnInit 
     private _service = inject(RequestMastersServiceProxy);
     private _router = inject(Router);
 
-    readonly createOrEditModal = viewChild<CreateOrEditRequestMasterModalComponent>('createOrEditModal');
     readonly dataTable = viewChild<Table>('dataTable');
     readonly paginator = viewChild<Paginator>('paginator');
 
@@ -90,7 +87,8 @@ export class RequestMastersComponent extends AppComponentBase implements OnInit 
     }
 
     createRecord(): void {
-        this.createOrEditModal().show();
+        // The chain's own page, so its steps list is there while it is being added, as when editing.
+        this._router.navigate(['/app/admin/request-masters', 'new']);
     }
 
     showMenu(event: Event, record: RequestMasterDto, menu: any): void {

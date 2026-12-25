@@ -2001,6 +2001,12 @@
     <text name="OnlyAnApprovedLeaveCanBeCancelledThroughApproval">Only an approved leave can be cancelled this way. A leave still awaiting approval can simply be withdrawn.</text>
     <text name="ReportMyReturn">Report my return</text>
     <text name="PleaseAttachDocument">A document must be attached for {0}. Please add it and try again.</text>
+    <text name="PleaseAttachDocumentToSubmitRequest">Please attach a document before submitting this request.</text>
+    <text name="PersonSettings">Person Settings</text>
+    <text name="EscalateInformation">Escalate Information</text>
+    <text name="ParallelApprovers">Parallel Approvers</text>
+    <text name="SaveStepToAddParallelApprovers">Save the step first, then open it again to add parallel approvers.</text>
+    <text name="CompleteChainBeforeAddingSteps">Fill in the required fields of the approval chain first. It is saved before its first step is added.</text>
     <text name="PleaseAddYourComments">This leave is outside the company leave policy, so please add a comment explaining it.</text>
     <text name="CannotApplyLeaveBeforeCompanyPolicyDate">Company policy requires this leave to be applied for in advance, so it cannot start before {0}.</text>
     <text name="CannotExceedMaximumLeavePolicy">Company policy allows at most {0} day(s) of this leave.</text>

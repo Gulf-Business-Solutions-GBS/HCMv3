@@ -65,6 +65,17 @@ An approval chain: the named sequence of steps a request goes through. Each step
 
 **What it is.** Whether approvers must write a comment.
 
-**Why it matters.** Not read at present. The same box on each step is the one that is enforced.
+**Why it matters.** When on, nobody can approve a request on this chain without a comment, at any step. To ask for a comment at one step only, leave this off and use the same box on that step.
+
+**Rules.** Yes or no.
+
+## IsAttachmentRequired {#RequestMaster.IsAttachmentRequired}
+<!-- alias: loc:IsAttachmentRequired, dom:RequestMaster_IsAttachmentRequired -->
+
+**What it is.** Whether a request on this chain must have a document attached.
+
+**Example.** On for a loan chain that needs a signed agreement.
+
+**Why it matters.** When on, a request with no file attached cannot be submitted; the requester is asked to attach a document first.
 
 **Rules.** Yes or no.

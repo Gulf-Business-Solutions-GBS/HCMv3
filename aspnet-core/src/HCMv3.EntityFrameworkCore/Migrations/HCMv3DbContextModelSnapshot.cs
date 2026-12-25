@@ -35260,6 +35260,9 @@ namespace HCMv3.Migrations
                     b.Property<int>("DueInDays")
                         .HasColumnType("int");
 
+                    b.Property<bool>("IsAttachmentRequired")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsCommentRequire")
                         .HasColumnType("bit");
 

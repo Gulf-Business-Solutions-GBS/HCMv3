@@ -6547,6 +6547,9 @@
     "RequestMaster_IsCommentRequire": [
       "wf.request-master.edit"
     ],
+    "RequestMaster_IsAttachmentRequired": [
+      "wf.request-master.edit"
+    ],
     "WFReadLog_WorkflowRequestId": [
       "wf.wfread-log.edit"
     ],

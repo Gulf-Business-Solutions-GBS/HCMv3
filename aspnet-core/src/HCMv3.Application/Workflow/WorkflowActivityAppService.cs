@@ -1084,7 +1084,7 @@ public class WorkflowActivityAppService : HCMv3AppServiceBase, IWorkflowActivity
 
             result.CanReject = detail?.CanReject ?? false;
             result.CanSendBack = (detail?.CanSendBack ?? false) && sendBackToCreator;
-            result.IsCommentRequired = detail?.IsCommentRequire ?? false;
+            result.IsCommentRequired = master.IsCommentRequire || (detail?.IsCommentRequire ?? false);
         }
         catch (UserFriendlyException)
         {
