@@ -1,4 +1,5 @@
 import { Component, inject, output, signal, viewChild } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     SelfServiceSettingsEditDto,
@@ -9,14 +10,28 @@ import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
 import { AppBsModalDirective } from '@shared/common/appBsModal/app-bs-modal.directive';
 import { FormsModule } from '@angular/forms';
-import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { TabsetComponent, TabDirective } from 'ngx-bootstrap/tabs';
+
+/** A switch on the screen: its localization key (the legacy property name) and the DTO field behind it. */
+interface SwitchField {
+    key: string;
+    field: keyof SelfServiceSettingsEditDto;
+}
 
 @Component({
     selector: 'createOrEditManageSelfServiceSettingsModal',
     templateUrl: './create-or-edit-manage-self-service-settings-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [
+        AppBsModalDirective,
+        FormsModule,
+        ButtonBusyDirective,
+        LocalizePipe,
+        TabsetComponent,
+        TabDirective,
+        NgTemplateOutlet,
+    ],
 })
 export class CreateOrEditManageSelfServiceSettingsModalComponent extends AppComponentBase {
     private _service = inject(ManageSelfServiceSettingsServiceProxy);
@@ -33,6 +48,36 @@ export class CreateOrEditManageSelfServiceSettingsModalComponent extends AppComp
         { value: RedirectAfterWFApproval.ListView, name: 'ListView' },
         { value: RedirectAfterWFApproval.Dashboard, name: 'Dashboard' },
     ];
+
+    readonly emailNotificationSwitch: SwitchField = { key: 'EmailNotification', field: 'emailNotification' };
+
+    /** The Geo Punch tab, in the legacy order. */
+    readonly geoPunchSwitches: SwitchField[] = [
+        { key: 'AllowGeolocationSelfie', field: 'allowGeolocationSelfie' },
+        { key: 'AllowPunchOutsideRange', field: 'allowPunchOutsideRange' },
+        { key: 'AutoLogoutAfterPunch', field: 'autoLogoutAfterPunch' },
+        { key: 'HideGeolocationInfo', field: 'hideGeolocationInfo' },
+        { key: 'HideGeolocationPunchInfo', field: 'hideGeolocationPunchInfo' },
+    ];
+
+    /** The switches of the Leave Request tab, in the legacy order; the submission step follows them. */
+    readonly leaveRequestSwitches: SwitchField[] = [
+        { key: 'ShowLeaveInfo', field: 'showLeaveInfo' },
+        { key: 'ShowEmployeeInfo', field: 'showEmployeeInfo' },
+        { key: 'ShowCurrentLeaveBalance', field: 'showCurrentLeaveBalance' },
+        { key: 'ShowUpdatedLeaveBalance', field: 'showUpdatedLeaveBalance' },
+        { key: 'ShowPaymentDate', field: 'showPaymentDate' },
+        { key: 'IsAttachmentAllowed', field: 'isAttachmentAllowed' },
+        { key: 'IsAdditionalUnpaidLeaveAllowed', field: 'isAdditionalUnpaidLeaveAllowed' },
+        { key: 'EnablePayWithPayroll', field: 'enablePayWithPayroll' },
+        { key: 'EnablePayInAdvance', field: 'enablePayInAdvance' },
+        { key: 'IsPassportWithdrawalRequired', field: 'isPassportWithdrawalRequired' },
+    ];
+
+    readonly withdrawalReasonSwitch: SwitchField = {
+        key: 'IsWithdrawalReasonMandatory',
+        field: 'isWithdrawalReasonMandatory',
+    };
 
     show(id?: number): void {
         this.active.set(true);
@@ -71,7 +116,7 @@ export class CreateOrEditManageSelfServiceSettingsModalComponent extends AppComp
     }
 
     onShown(): void {
-        document.getElementById('SelfServiceSettings_RedirectAfterWFApproval')?.focus();
+        document.getElementById('SelfServiceSettings_DefaultLoginPage')?.focus();
     }
 
     save(): void {

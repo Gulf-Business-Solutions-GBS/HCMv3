@@ -1,16 +1,5 @@
 <div [@routerTransition]>
-    <sub-header [title]="'SelfServiceSettings' | localize" [description]="'SystemSettings' | localize">
-        <div role="actions">
-            @if ('Pages.SystemSettings.SelfServiceSettings.Create' | permission) {
-                <button (click)="createRecord()" class="btn btn-primary float-end">
-                    <i class="fa fa-plus btn-md-icon"></i>
-                    <span class="d-none d-md-inline-block">
-                        {{ 'CreateNew' | localize }}
-                    </span>
-                </button>
-            }
-        </div>
-    </sub-header>
+    <sub-header [title]="'SelfServiceSettings' | localize" [description]="'SystemSettings' | localize" />
 
     <div [class]="containerClass">
         <div class="card card-custom">
@@ -19,6 +8,7 @@
                     <!--<Primeng-TurboTable-Start>-->
                     <p-tieredMenu #actionsMenu [model]="activeMenuItems()" [popup]="true" appendTo="body" />
                     <div class="primeng-datatable-container" [busyIf]="primengTableHelper.isLoading()">
+                        <!-- The columns of the legacy ManageSelfServiceSettings_ListView, in its order. -->
                         <p-table
                             #dataTable
                             sortMode="multiple"
@@ -29,31 +19,31 @@
                             [lazy]="true"
                             [scrollable]="true"
                             scrollDirection="horizontal"
-                            [tableStyle]="{ 'min-width': '110rem' }"
+                            [tableStyle]="{ 'min-width': '120rem' }"
                             [resizableColumns]="primengTableHelper.resizableColumns">
                             <ng-template #header>
                                 <tr>
                                     <th
                                         style="width: 130px"
-                                        [hidden]="!(['Pages.SystemSettings.SelfServiceSettings.Edit', 'Pages.SystemSettings.SelfServiceSettings.Delete'] | permissionAny)">
+                                        [hidden]="!('Pages.SystemSettings.SelfServiceSettings.Edit' | permission)">
                                         {{ 'Actions' | localize }}
                                     </th>
-                                    <th style="min-width: 170px">{{ 'RedirectAfterWFApproval' | localize }}</th>
-                                    <th style="min-width: 170px">{{ 'AllowPunchOutsideRange' | localize }}</th>
-                                    <th style="min-width: 170px">{{ 'AutoLogoutAfterPunch' | localize }}</th>
-                                    <th style="min-width: 150px">{{ 'EmailNotification' | localize }}</th>
-                                    <th style="min-width: 150px">{{ 'ShowLeaveInfo' | localize }}</th>
-                                    <th style="min-width: 170px">{{ 'EnablePayWithPayroll' | localize }}</th>
-                                    <th style="min-width: 170px">{{ 'EnablePayInAdvance' | localize }}</th>
-                                    <th style="min-width: 200px">{{ 'IsPassportWithdrawalRequired' | localize }}</th>
-                                    <th style="min-width: 240px">{{ 'PassportWithdrawalSubmissionStep' | localize }}</th>
+                                    <th style="min-width: 220px">{{ 'RedirectAfterWFApproval' | localize }}</th>
+                                    <th style="min-width: 210px">{{ 'AllowPunchOutsideRange' | localize }}</th>
+                                    <th style="min-width: 200px">{{ 'AutoLogoutAfterPunch' | localize }}</th>
+                                    <th style="min-width: 200px">{{ 'AllowGeolocationSelfie' | localize }}</th>
+                                    <th style="min-width: 190px">{{ 'HideGeolocationInfo' | localize }}</th>
+                                    <th style="min-width: 220px">{{ 'HideGeolocationPunchInfo' | localize }}</th>
+                                    <th style="min-width: 170px">{{ 'EmailNotification' | localize }}</th>
+                                    <th style="min-width: 180px">{{ 'DefaultLoginPage' | localize }}</th>
+                                    <th style="min-width: 180px">{{ 'CaptchaKey' | localize }}</th>
                                 </tr>
                             </ng-template>
                             <ng-template #body let-record="$implicit">
                                 <tr>
                                     <td
                                         style="width: 130px"
-                                        [hidden]="!(['Pages.SystemSettings.SelfServiceSettings.Edit', 'Pages.SystemSettings.SelfServiceSettings.Delete'] | permissionAny)">
+                                        [hidden]="!('Pages.SystemSettings.SelfServiceSettings.Edit' | permission)">
                                         <button
                                             type="button"
                                             class="btn btn-primary btn-sm dropdown-toggle"
@@ -62,15 +52,15 @@
                                             {{ 'Actions' | localize }}
                                         </button>
                                     </td>
-                                    <td style="min-width: 170px">{{ redirectAfterWFApprovalLabels[record.redirectAfterWFApproval] | localize }}</td>
-                                    <td style="min-width: 170px"><i class="fa" [ngClass]="record.allowPunchOutsideRange ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
-                                    <td style="min-width: 170px"><i class="fa" [ngClass]="record.autoLogoutAfterPunch ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
-                                    <td style="min-width: 150px"><i class="fa" [ngClass]="record.emailNotification ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
-                                    <td style="min-width: 150px"><i class="fa" [ngClass]="record.showLeaveInfo ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
-                                    <td style="min-width: 170px"><i class="fa" [ngClass]="record.enablePayWithPayroll ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
-                                    <td style="min-width: 170px"><i class="fa" [ngClass]="record.enablePayInAdvance ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
-                                    <td style="min-width: 200px"><i class="fa" [ngClass]="record.isPassportWithdrawalRequired ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
-                                    <td style="min-width: 240px">{{ record.passportWithdrawalSubmissionStep }}</td>
+                                    <td style="min-width: 220px">{{ redirectAfterWFApprovalLabels[record.redirectAfterWFApproval] | localize }}</td>
+                                    <td style="min-width: 210px"><i class="fa" [ngClass]="record.allowPunchOutsideRange ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 200px"><i class="fa" [ngClass]="record.autoLogoutAfterPunch ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 200px"><i class="fa" [ngClass]="record.allowGeolocationSelfie ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 190px"><i class="fa" [ngClass]="record.hideGeolocationInfo ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 220px"><i class="fa" [ngClass]="record.hideGeolocationPunchInfo ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 170px"><i class="fa" [ngClass]="record.emailNotification ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
+                                    <td style="min-width: 180px">{{ record.defaultLoginPage }}</td>
+                                    <td style="min-width: 180px">{{ record.captchaKey }}</td>
                                 </tr>
                             </ng-template>
                         </p-table>

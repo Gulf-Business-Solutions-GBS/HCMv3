@@ -9,6 +9,7 @@ using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
 using HCMv3.SystemSettings.Dto;
+using HCMv3.SystemSettings.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace HCMv3.SystemSettings;
@@ -17,19 +18,33 @@ namespace HCMv3.SystemSettings;
 /// Application service for <see cref="ManageSelfServiceSettings"/> (ported from legacy XAF
 /// <c>HCM10.Module.BusinessObjects.SysSettings.ManageSelfServiceSettings</c>). Legacy <c>OnDeleting</c>
 /// unconditionally throws -- ported to <see cref="DeleteSelfServiceSettings"/>.
+///
+/// <para>
+/// Legacy keeps ONE record per tenant: <c>SysService.GetSelfServiceSettings</c> creates it on the first read
+/// (seeding it from <c>SysTenantConfig</c>) and <c>CustomizeAllActionController</c> switches New and Delete
+/// off for the settings screens. So the list read creates the record when it is missing, and a second
+/// record is refused.
+/// </para>
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_SystemSettings_SelfServiceSettings)]
 public class ManageSelfServiceSettingsAppService : HCMv3AppServiceBase, IManageSelfServiceSettingsAppService
 {
     private readonly IRepository<ManageSelfServiceSettings> _repository;
+    private readonly ISysSettingsAccessor _sysSettingsAccessor;
 
-    public ManageSelfServiceSettingsAppService(IRepository<ManageSelfServiceSettings> repository)
+    public ManageSelfServiceSettingsAppService(
+        IRepository<ManageSelfServiceSettings> repository,
+        ISysSettingsAccessor sysSettingsAccessor)
     {
         _repository = repository;
+        _sysSettingsAccessor = sysSettingsAccessor;
     }
 
     public async Task<PagedResultDto<SelfServiceSettingsListDto>> GetSelfServiceSettingsList(PagedAndSortedResultRequestDto input)
     {
+        // Legacy GetSelfServiceSettings: the first read creates the tenant's record.
+        await _sysSettingsAccessor.GetSelfServiceSettingsAsync();
+
         var query = _repository.GetAll();
 
         var totalCount = await query.CountAsync();
@@ -71,6 +86,11 @@ public class ManageSelfServiceSettingsAppService : HCMv3AppServiceBase, IManageS
 
     private async Task CreateAsync(SelfServiceSettingsEditDto input)
     {
+        if (await _repository.GetAll().AnyAsync())
+        {
+            throw new UserFriendlyException(L("SystemSettingsRecordAlreadyExists"));
+        }
+
         var entity = MapToEntity(input, new ManageSelfServiceSettings());
         entity.TenantId = AbpSession.TenantId ?? 0;
 

@@ -19,7 +19,6 @@ import { SubHeaderComponent } from '@app/shared/common/sub-header/sub-header.com
 import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
-import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 
 @Component({
     templateUrl: './manage-self-service-settings.component.html',
@@ -36,7 +35,6 @@ import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
         CreateOrEditManageSelfServiceSettingsModalComponent,
         LocalizePipe,
         PermissionPipe,
-        PermissionAnyPipe,
     ],
 })
 export class ManageSelfServiceSettingsComponent extends AppComponentBase implements OnInit {
@@ -85,15 +83,12 @@ export class ManageSelfServiceSettingsComponent extends AppComponentBase impleme
         this.getRecords({ first: this.paginator().getPage() * rows, rows } as LazyLoadEvent);
     }
 
-    createRecord(): void {
-        this.createOrEditModal().show();
-    }
-
     showMenu(event: Event, record: SelfServiceSettingsListDto, menu: any): void {
         this.activeMenuItems.set(this.getMenuItems(record));
         menu.toggle(event);
     }
 
+    /** Edit only: legacy keeps one settings record per tenant, with New and Delete switched off. */
     getMenuItems(record: SelfServiceSettingsListDto): MenuItem[] {
         const items: MenuItem[] = [];
 
@@ -105,25 +100,6 @@ export class ManageSelfServiceSettingsComponent extends AppComponentBase impleme
             });
         }
 
-        if (this.permission.isGranted('Pages.SystemSettings.SelfServiceSettings.Delete')) {
-            items.push({
-                label: this.l('Delete'),
-                icon: 'pi pi-trash',
-                command: () => this.deleteRecord(record),
-            });
-        }
-
         return items;
-    }
-
-    deleteRecord(record: SelfServiceSettingsListDto): void {
-        this.message.confirm(this.l('AreYouSure'), this.l('AreYouSure'), (isConfirmed) => {
-            if (isConfirmed) {
-                this._service.deleteSelfServiceSettings(record.id).subscribe(() => {
-                    this.reloadPage();
-                    this.notify.success(this.l('SuccessfullyDeleted'));
-                });
-            }
-        });
     }
 }
