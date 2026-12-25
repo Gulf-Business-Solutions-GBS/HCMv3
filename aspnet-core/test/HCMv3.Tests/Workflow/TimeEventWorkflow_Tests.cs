@@ -47,6 +47,10 @@ public class TimeEventWorkflow_Tests : AppTestBase
         LoginAsDefaultTenantAdmin();
         _unitOfWorkManager = Resolve<IUnitOfWorkManager>();
         _punches = Resolve<IMyPunchAppService>();
+
+        // Back dated requests allowed and no monthly limit, which is what the tests of the request itself
+        // need; the Skip Punch limits have their own tests at the end and set what they assert.
+        SetSkipPunchLimits(allowBackDatedDays: 3650, noOfTimesPerMonth: 0);
     }
 
     private int TenantId => AbpSession.TenantId ?? 1;
@@ -614,5 +618,131 @@ public class TimeEventWorkflow_Tests : AppTestBase
             .Single(e => e.Id == result.TransactionId));
 
         row.IsDeleted.ShouldBeTrue();
+    }
+
+    // ---------------------------------------------------------------- Skip Punch limits (Workflow Settings)
+    //
+    // Legacy SkipPunchRequest.ValidateSkipPunchRestriction (#6085): ManageWorkflowSettings.SK_AllowBackDatedDays
+    // and SK_NoOfTimesPerMonth.
+
+    /// <summary>Writes the two Skip Punch limits onto the tenant's workflow settings record.</summary>
+    private void SetSkipPunchLimits(int allowBackDatedDays, int noOfTimesPerMonth)
+    {
+        UsingDbContext(context =>
+        {
+            var settings = context.Set<HCMv3.SystemSettings.ManageWorkflowSettings>()
+                .FirstOrDefault(s => s.TenantId == TenantId);
+
+            if (settings == null)
+            {
+                settings = context.Set<HCMv3.SystemSettings.ManageWorkflowSettings>()
+                    .Add(new HCMv3.SystemSettings.ManageWorkflowSettings { TenantId = TenantId }).Entity;
+            }
+
+            settings.SkipPunchAllowBackDatedDays = allowBackDatedDays;
+            settings.SkipPunchNoOfTimesPerMonth = noOfTimesPerMonth;
+        });
+    }
+
+    [Fact]
+    public async Task A_Back_Dated_Punch_Should_Be_Refused_When_No_Back_Dated_Days_Are_Allowed()
+    {
+        // 0 = a back dated request is not allowed at all; today's punch still is.
+        SetSkipPunchLimits(allowBackDatedDays: 0, noOfTimesPerMonth: 0);
+
+        var meId = CreateCurrentUserEmployee("PCH14");
+        var clockIn = CreateTransType(TransTypeCodes.ClockIn, "Clock In");
+        GiveEmployeeADuty(meId, CreateDuty(new TimeSpan(8, 0, 0), new TimeSpan(17, 0, 0)));
+
+        var refused = await Assert.ThrowsAsync<UserFriendlyException>(() => _punches.RequestMissingPunch(
+            new RequestMissingPunchInput
+            {
+                TransTypeId = clockIn,
+                TransDate = DateTime.Today.AddDays(-1)
+            }));
+        refused.Message.ShouldBe("Back dated skip punch request is not allowed.");
+
+        var today = await _punches.RequestMissingPunch(new RequestMissingPunchInput
+        {
+            TransTypeId = clockIn,
+            TransDate = DateTime.Today
+        });
+        today.TransactionId.ShouldBeGreaterThan(0);
+    }
+
+    [Fact]
+    public async Task A_Punch_Should_Be_Allowed_Up_To_The_Back_Dated_Days_And_Refused_Beyond_Them()
+    {
+        SetSkipPunchLimits(allowBackDatedDays: 7, noOfTimesPerMonth: 0);
+
+        var meId = CreateCurrentUserEmployee("PCH15");
+        var clockIn = CreateTransType(TransTypeCodes.ClockIn, "Clock In");
+        GiveEmployeeADuty(meId, CreateDuty(new TimeSpan(8, 0, 0), new TimeSpan(17, 0, 0)));
+
+        var onTheLimit = await _punches.RequestMissingPunch(new RequestMissingPunchInput
+        {
+            TransTypeId = clockIn,
+            TransDate = DateTime.Today.AddDays(-7)
+        });
+        onTheLimit.TransactionId.ShouldBeGreaterThan(0);
+
+        var refused = await Assert.ThrowsAsync<UserFriendlyException>(() => _punches.RequestMissingPunch(
+            new RequestMissingPunchInput
+            {
+                TransTypeId = clockIn,
+                TransDate = DateTime.Today.AddDays(-8)
+            }));
+        refused.Message.ShouldBe("Skip punch request is allowed only up to 7 day(s) back dated.");
+    }
+
+    [Fact]
+    public async Task A_Punch_Should_Be_Refused_Once_The_Requests_Of_The_Month_Reach_The_Limit()
+    {
+        SetSkipPunchLimits(allowBackDatedDays: 3650, noOfTimesPerMonth: 2);
+
+        var meId = CreateCurrentUserEmployee("PCH16");
+        var clockIn = CreateTransType(TransTypeCodes.ClockIn, "Clock In");
+        GiveEmployeeADuty(meId, CreateDuty(new TimeSpan(8, 0, 0), new TimeSpan(17, 0, 0)));
+
+        // Two requests already in March: one still waiting, one granted. Both count.
+        CreatePunch(meId, clockIn, new DateTime(2026, 3, 2), new DateTime(2026, 3, 2, 8, 0, 0), RequestStatus.Open);
+        CreatePunch(meId, clockIn, new DateTime(2026, 3, 3), new DateTime(2026, 3, 3, 8, 0, 0), RequestStatus.Approved);
+
+        var refused = await Assert.ThrowsAsync<UserFriendlyException>(() => _punches.RequestMissingPunch(
+            new RequestMissingPunchInput
+            {
+                TransTypeId = clockIn,
+                TransDate = new DateTime(2026, 3, 12)
+            }));
+        refused.Message.ShouldBe("Only 2 skip punch request(s) are allowed per month. Limit reached for Mar 2026.");
+
+        // The limit is per month, on the punch date: April is untouched.
+        var april = await _punches.RequestMissingPunch(new RequestMissingPunchInput
+        {
+            TransTypeId = clockIn,
+            TransDate = new DateTime(2026, 4, 1)
+        });
+        april.TransactionId.ShouldBeGreaterThan(0);
+    }
+
+    [Fact]
+    public async Task A_Rejected_Punch_Request_Should_Not_Count_Towards_The_Monthly_Limit()
+    {
+        SetSkipPunchLimits(allowBackDatedDays: 3650, noOfTimesPerMonth: 2);
+
+        var meId = CreateCurrentUserEmployee("PCH17");
+        var clockIn = CreateTransType(TransTypeCodes.ClockIn, "Clock In");
+        GiveEmployeeADuty(meId, CreateDuty(new TimeSpan(8, 0, 0), new TimeSpan(17, 0, 0)));
+
+        CreatePunch(meId, clockIn, new DateTime(2026, 3, 2), new DateTime(2026, 3, 2, 8, 0, 0), RequestStatus.Open);
+        CreatePunch(meId, clockIn, new DateTime(2026, 3, 3), new DateTime(2026, 3, 3, 8, 0, 0), RequestStatus.Rejected);
+
+        var result = await _punches.RequestMissingPunch(new RequestMissingPunchInput
+        {
+            TransTypeId = clockIn,
+            TransDate = new DateTime(2026, 3, 12)
+        });
+
+        result.TransactionId.ShouldBeGreaterThan(0);
     }
 }

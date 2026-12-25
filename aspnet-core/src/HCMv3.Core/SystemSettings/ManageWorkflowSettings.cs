@@ -30,4 +30,25 @@ public class ManageWorkflowSettings : FullAuditedEntity, IMustHaveTenant
     public virtual bool SendBackToCreator { get; set; }
 
     public virtual int? DelegateEmployeeListByOrganizationUnitTypeId { get; set; }
+
+    /// <summary>
+    /// Legacy <c>SkipIfSameApprover</c>: when the approver of the next step is the person who has just
+    /// approved (or raised) the request, that step is approved for them by the system. Read by
+    /// <c>WorkflowApprovalService</c>.
+    /// </summary>
+    public virtual bool SkipIfSameApprover { get; set; }
+
+    /// <summary>
+    /// Legacy <c>SK_NoOfTimesPerMonth</c> ("No Of Times Per Month" on the Skip Punch tab): how many missing
+    /// punch requests an employee may raise for one month; 0 means no limit. Read by
+    /// <c>SkipPunchRestrictionValidator</c>.
+    /// </summary>
+    public virtual int SkipPunchNoOfTimesPerMonth { get; set; }
+
+    /// <summary>
+    /// Legacy <c>SK_AllowBackDatedDays</c> ("Allow Back Dated Days" on the Skip Punch tab): how many days
+    /// back a missing punch may be requested for; 0 means a back dated request is not allowed. Read by
+    /// <c>SkipPunchRestrictionValidator</c>.
+    /// </summary>
+    public virtual int SkipPunchAllowBackDatedDays { get; set; }
 }

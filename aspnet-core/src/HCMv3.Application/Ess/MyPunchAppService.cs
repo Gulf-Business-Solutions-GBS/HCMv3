@@ -27,12 +27,14 @@ public class MyPunchAppService : MyTransactionAppServiceBase<TimeEvent>, IMyPunc
 {
     private readonly IRepository<TransType> _transTypeRepository;
     private readonly IPunchDutyResolver _punchDutyResolver;
+    private readonly ISkipPunchRestrictionValidator _skipPunchRestrictionValidator;
 
     public MyPunchAppService(
         IRepository<TimeEvent> repository,
         IRepository<WorkflowRequest> requestRepository,
         IRepository<TransType> transTypeRepository,
         IPunchDutyResolver punchDutyResolver,
+        ISkipPunchRestrictionValidator skipPunchRestrictionValidator,
         IEmployeeScopeProvider employeeScopeProvider,
         IRequestMasterResolver requestMasterResolver,
         IWorkflowApprovalService workflowApprovalService)
@@ -40,6 +42,7 @@ public class MyPunchAppService : MyTransactionAppServiceBase<TimeEvent>, IMyPunc
     {
         _transTypeRepository = transTypeRepository;
         _punchDutyResolver = punchDutyResolver;
+        _skipPunchRestrictionValidator = skipPunchRestrictionValidator;
     }
 
     protected override string RequestType => TimeEventWorkflowTransactionHandler.TimeEventRequestType;
@@ -90,6 +93,10 @@ public class MyPunchAppService : MyTransactionAppServiceBase<TimeEvent>, IMyPunc
             // let an employee pre-book an arrival they have not made.
             throw new UserFriendlyException(L("APunchCannotBeRequestedForAFutureDate"));
         }
+
+        // Workflow Settings, Skip Punch tab: how far back a punch may be asked for, and how many requests a
+        // month. Before anything is created, as legacy checked on save.
+        await _skipPunchRestrictionValidator.ValidateNewRequestAsync(await GetMyEmployeeIdAsync(), input.TransDate);
 
         var result = await CreateAndSubmitAsync(
             employeeId => new TimeEvent

@@ -1,18 +1,22 @@
 import { Component, inject, output, signal, viewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
-import { WorkflowSettingsEditDto, ManageWorkflowSettingsServiceProxy } from '@shared/service-proxies/service-proxies';
+import {
+    WorkflowSettingsEditDto,
+    ManageWorkflowSettingsServiceProxy,
+    SimpleLookupDto,
+} from '@shared/service-proxies/service-proxies';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
 import { AppBsModalDirective } from '@shared/common/appBsModal/app-bs-modal.directive';
 import { FormsModule } from '@angular/forms';
-import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { TabsetComponent, TabDirective } from 'ngx-bootstrap/tabs';
 
 @Component({
     selector: 'createOrEditManageWorkflowSettingsModal',
     templateUrl: './create-or-edit-manage-workflow-settings-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [AppBsModalDirective, FormsModule, ButtonBusyDirective, LocalizePipe, TabsetComponent, TabDirective],
 })
 export class CreateOrEditManageWorkflowSettingsModalComponent extends AppComponentBase {
     private _service = inject(ManageWorkflowSettingsServiceProxy);
@@ -24,8 +28,12 @@ export class CreateOrEditManageWorkflowSettingsModalComponent extends AppCompone
     readonly saving = signal<boolean>(false);
     readonly record = signal<WorkflowSettingsEditDto>(new WorkflowSettingsEditDto());
 
+    /** The organization levels to pick from for "Delegate Employee List By" (legacy shows a lookup). */
+    readonly organizationUnitTypes = signal<SimpleLookupDto[]>([]);
+
     show(id?: number): void {
         this.active.set(true);
+        this.loadOrganizationUnitTypes();
 
         if (!id) {
             const record = new WorkflowSettingsEditDto();
@@ -37,6 +45,9 @@ export class CreateOrEditManageWorkflowSettingsModalComponent extends AppCompone
             record.dynamicWorkflowSteps = false;
             record.sendBackToCreator = false;
             record.delegateEmployeeListByOrganizationUnitTypeId = undefined;
+            record.skipIfSameApprover = false;
+            record.skipPunchNoOfTimesPerMonth = 0;
+            record.skipPunchAllowBackDatedDays = 0;
             this.record.set(record);
             this.modal().show();
         } else {
@@ -80,7 +91,7 @@ export class CreateOrEditManageWorkflowSettingsModalComponent extends AppCompone
         this.updateField(field, value !== null && value !== undefined && value !== '' ? Number(value) : 0);
     }
 
-    updateNullableNumberField(field: keyof WorkflowSettingsEditDto, value: string): void {
-        this.updateField(field, value !== null && value !== undefined && value !== '' ? Number(value) : undefined);
+    private loadOrganizationUnitTypes(): void {
+        this._service.getOrganizationUnitTypesForLookup().subscribe((result) => this.organizationUnitTypes.set(result));
     }
 }

@@ -38,6 +38,8 @@ public class SystemSettingsTestDbContext : DbContext
 
     public DbSet<HCMv3.PayrollManagement.AbsenceViolationRule> AbsenceViolationRules { get; set; }
 
+    public DbSet<HCMv3.OrganizationManagement.OrganizationUnitType> OrganizationUnitTypes { get; set; }
+
     public SystemSettingsTestDbContext(DbContextOptions<SystemSettingsTestDbContext> options) : base(options)
     {
     }

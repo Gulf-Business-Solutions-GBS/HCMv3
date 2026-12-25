@@ -53,7 +53,8 @@ public class WorkflowApprovalService_Tests : WorkflowAppServiceTestBase
             CreateNotificationDispatcher(),
             CreateStepSequence(),
             CreateEmployeeScopeProvider(),
-            CreatePlatformProvider());
+            CreatePlatformProvider(),
+            CreateSettingsAccessor());
     }
 
     /// <summary>
@@ -903,5 +904,213 @@ public class WorkflowApprovalService_Tests : WorkflowAppServiceTestBase
         // Abp repository keeps the superseded row with IsDeleted set, but this harness removes it outright
         // -- and a test that asserted the harness's behaviour would be pinning the double, not the engine.
         // What matters either way is the count the application can see, which is what is checked above.
+    }
+
+    // ---------------------------------------------------------------- Skip If Same Approver
+    //
+    // Legacy ManageWorkflowSettings.SkipIfSameApprover (WorkFlowServices.AssignWF): a step whose only
+    // approver is the person who has just approved the step before it is approved by the system.
+
+    /// <summary>What the engine reads as the tenant's workflow settings; everything off unless a test says so.</summary>
+    private readonly HCMv3.SystemSettings.ManageWorkflowSettings _workflowSettings = new();
+
+    private HCMv3.SystemSettings.Services.ISysSettingsAccessor CreateSettingsAccessor()
+    {
+        var accessor = Substitute.For<HCMv3.SystemSettings.Services.ISysSettingsAccessor>();
+        accessor.GetWorkflowSettingsAsync().Returns(_ => Task.FromResult(_workflowSettings));
+
+        return accessor;
+    }
+
+    /// <summary>A role held by exactly the given employees.</summary>
+    private int CreateRoleHeldBy(params int[] employeeIds)
+    {
+        var roleId = CreateWorkflowRole();
+        foreach (var employeeId in employeeIds)
+        {
+            AssignEmployeeToRole(employeeId, roleId);
+        }
+
+        return roleId;
+    }
+
+    [Fact]
+    public async Task Should_Auto_Approve_The_Next_Step_When_Its_Only_Approver_Has_Just_Approved()
+    {
+        _workflowSettings.SkipIfSameApprover = true;
+
+        var submitterId = CreateEmployee();
+        var sameApproverId = CreateEmployee();
+        var lastApproverId = CreateEmployee();
+
+        var masterId = CreateRequestMaster("LoanRequest", steps: 3);
+        CreateRequestDetail(masterId, step: 1, workflowRoleId: CreateRoleHeldBy(sameApproverId));
+        CreateRequestDetail(masterId, step: 2, workflowRoleId: CreateRoleHeldBy(sameApproverId));
+        CreateRequestDetail(masterId, step: 3, workflowRoleId: CreateRoleHeldBy(lastApproverId));
+
+        var requestId = CreateDraftRequest(submitterId, "LoanRequest");
+        var service = CreateService();
+
+        await service.SubmitAsync(requestId, submitterId);
+        await service.ApproveAsync(requestId, sameApproverId, "ok");
+
+        var request = await Context.WorkflowRequests.FindAsync(requestId);
+        request.RequestStatus.ShouldBe(RequestStatus.Open);
+        request.WorkflowStep.ShouldBe(3);
+        request.ApproverId.ShouldBe(lastApproverId);
+
+        // Legacy's own words on the step the system took.
+        var autoLog = Context.RequestLogs.Single(l => l.WorkflowRequestId == requestId
+                                                      && l.ActionType == RequestActionType.Approved
+                                                      && l.WorkflowStep == 2);
+        autoLog.ActionById.ShouldBe(sameApproverId);
+        autoLog.RequestActionComment.ShouldBe("This step was auto approved by system.");
+    }
+
+    [Fact]
+    public async Task Should_Not_Auto_Approve_The_Next_Step_When_Skip_If_Same_Approver_Is_Off()
+    {
+        var submitterId = CreateEmployee();
+        var sameApproverId = CreateEmployee();
+        var lastApproverId = CreateEmployee();
+
+        var masterId = CreateRequestMaster("LoanRequest", steps: 3);
+        CreateRequestDetail(masterId, step: 1, workflowRoleId: CreateRoleHeldBy(sameApproverId));
+        CreateRequestDetail(masterId, step: 2, workflowRoleId: CreateRoleHeldBy(sameApproverId));
+        CreateRequestDetail(masterId, step: 3, workflowRoleId: CreateRoleHeldBy(lastApproverId));
+
+        var requestId = CreateDraftRequest(submitterId, "LoanRequest");
+        var service = CreateService();
+
+        await service.SubmitAsync(requestId, submitterId);
+        await service.ApproveAsync(requestId, sameApproverId, "ok");
+
+        var request = await Context.WorkflowRequests.FindAsync(requestId);
+        request.WorkflowStep.ShouldBe(2);
+        request.ApproverId.ShouldBe(sameApproverId);
+    }
+
+    [Fact]
+    public async Task Should_Not_Auto_Approve_The_Last_Step_For_The_Same_Approver()
+    {
+        // Legacy: "WorkflowSteps > currentwfstep + 1" -- the final approval is always given by hand.
+        _workflowSettings.SkipIfSameApprover = true;
+
+        var submitterId = CreateEmployee();
+        var sameApproverId = CreateEmployee();
+
+        var masterId = CreateRequestMaster("LoanRequest", steps: 2);
+        CreateRequestDetail(masterId, step: 1, workflowRoleId: CreateRoleHeldBy(sameApproverId));
+        CreateRequestDetail(masterId, step: 2, workflowRoleId: CreateRoleHeldBy(sameApproverId));
+
+        var requestId = CreateDraftRequest(submitterId, "LoanRequest");
+        var service = CreateService();
+
+        await service.SubmitAsync(requestId, submitterId);
+        await service.ApproveAsync(requestId, sameApproverId, "ok");
+
+        var request = await Context.WorkflowRequests.FindAsync(requestId);
+        request.RequestStatus.ShouldBe(RequestStatus.Open);
+        request.WorkflowStep.ShouldBe(2);
+    }
+
+    [Fact]
+    public async Task Should_Not_Auto_Approve_A_Step_The_Same_Approver_Shares_With_Somebody_Else()
+    {
+        // Legacy: "emp.Count == 1" -- only a step that is theirs alone.
+        _workflowSettings.SkipIfSameApprover = true;
+
+        var submitterId = CreateEmployee();
+        var sameApproverId = CreateEmployee();
+        var otherApproverId = CreateEmployee();
+        var lastApproverId = CreateEmployee();
+
+        var masterId = CreateRequestMaster("LoanRequest", steps: 3);
+        CreateRequestDetail(masterId, step: 1, workflowRoleId: CreateRoleHeldBy(sameApproverId));
+        CreateRequestDetail(masterId, step: 2, workflowRoleId: CreateRoleHeldBy(sameApproverId, otherApproverId));
+        CreateRequestDetail(masterId, step: 3, workflowRoleId: CreateRoleHeldBy(lastApproverId));
+
+        var requestId = CreateDraftRequest(submitterId, "LoanRequest");
+        var service = CreateService();
+
+        await service.SubmitAsync(requestId, submitterId);
+        await service.ApproveAsync(requestId, sameApproverId, "ok");
+
+        var request = await Context.WorkflowRequests.FindAsync(requestId);
+        request.WorkflowStep.ShouldBe(2);
+    }
+
+    [Fact]
+    public async Task Should_Not_Auto_Approve_A_Step_That_Asks_For_A_Different_Kind_Of_Approval()
+    {
+        // Legacy: "reqdetail.ApprovalRequire == nextreqdetail.ApprovalRequire".
+        _workflowSettings.SkipIfSameApprover = true;
+
+        var submitterId = CreateEmployee();
+        var sameApproverId = CreateEmployee();
+        var lastApproverId = CreateEmployee();
+
+        var masterId = CreateRequestMaster("LoanRequest", steps: 3);
+        CreateRequestDetail(masterId, step: 1, workflowRoleId: CreateRoleHeldBy(sameApproverId));
+        CreateRequestDetail(masterId, step: 2, workflowRoleId: CreateRoleHeldBy(sameApproverId), approvalRequire: ApprovalRequire.All);
+        CreateRequestDetail(masterId, step: 3, workflowRoleId: CreateRoleHeldBy(lastApproverId));
+
+        var requestId = CreateDraftRequest(submitterId, "LoanRequest");
+        var service = CreateService();
+
+        await service.SubmitAsync(requestId, submitterId);
+        await service.ApproveAsync(requestId, sameApproverId, "ok");
+
+        var request = await Context.WorkflowRequests.FindAsync(requestId);
+        request.WorkflowStep.ShouldBe(2);
+    }
+
+    [Fact]
+    public async Task Should_Auto_Approve_The_First_Step_On_Submit_When_The_Requester_Is_Its_Only_Approver()
+    {
+        _workflowSettings.SkipIfSameApprover = true;
+
+        var requesterId = CreateEmployee();
+        var lastApproverId = CreateEmployee();
+
+        var masterId = CreateRequestMaster("LoanRequest", steps: 2);
+        CreateRequestDetail(masterId, step: 1, workflowRoleId: CreateRoleHeldBy(requesterId));
+        CreateRequestDetail(masterId, step: 2, workflowRoleId: CreateRoleHeldBy(lastApproverId));
+
+        var requestId = CreateDraftRequest(requesterId, "LoanRequest");
+        var service = CreateService();
+
+        await service.SubmitAsync(requestId, requesterId);
+
+        var request = await Context.WorkflowRequests.FindAsync(requestId);
+        request.RequestStatus.ShouldBe(RequestStatus.Open);
+        request.WorkflowStep.ShouldBe(2);
+        request.ApproverId.ShouldBe(lastApproverId);
+    }
+
+    [Fact]
+    public async Task Should_Auto_Approve_Every_Step_Of_A_Mobile_Device_Request_For_The_Same_Approver()
+    {
+        // Legacy treats MobileAppDeviceRequest more freely: the last step too, and a shared step as well.
+        _workflowSettings.SkipIfSameApprover = true;
+
+        const string mobileDeviceType = HCMv3.TimeManagement.Workflow.MobileDeviceWorkflowTransactionHandler.MobileDeviceRequestType;
+
+        var submitterId = CreateEmployee();
+        var sameApproverId = CreateEmployee();
+        var otherApproverId = CreateEmployee();
+
+        var masterId = CreateRequestMaster(mobileDeviceType, steps: 2);
+        CreateRequestDetail(masterId, step: 1, workflowRoleId: CreateRoleHeldBy(sameApproverId));
+        CreateRequestDetail(masterId, step: 2, workflowRoleId: CreateRoleHeldBy(sameApproverId, otherApproverId));
+
+        var requestId = CreateDraftRequest(submitterId, mobileDeviceType);
+        var service = CreateService();
+
+        await service.SubmitAsync(requestId, submitterId);
+        await service.ApproveAsync(requestId, sameApproverId, "ok");
+
+        var request = await Context.WorkflowRequests.FindAsync(requestId);
+        request.RequestStatus.ShouldBe(RequestStatus.Approved);
     }
 }

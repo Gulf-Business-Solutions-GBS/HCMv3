@@ -30816,6 +30816,15 @@ namespace HCMv3.Migrations
                     b.Property<bool>("SendBackToCreator")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("SkipIfSameApprover")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("SkipPunchAllowBackDatedDays")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SkipPunchNoOfTimesPerMonth")
+                        .HasColumnType("int");
+
                     b.Property<int>("TenantId")
                         .HasColumnType("int");
 

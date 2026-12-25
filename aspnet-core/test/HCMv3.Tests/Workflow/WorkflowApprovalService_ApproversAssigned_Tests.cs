@@ -67,7 +67,8 @@ public class WorkflowApprovalService_ApproversAssigned_Tests : WorkflowAppServic
             Substitute.For<IWorkflowNotificationDispatcher>(),
             new WorkflowStepSequence(FakeRepository.For<RequestDetail>(Context)),
             scope,
-            platform)
+            platform,
+            settings)
         {
             UnitOfWorkManager = CreateFakeUnitOfWorkManager(),
             LocalizationManager = LocalIocManager.Resolve<ILocalizationManager>()

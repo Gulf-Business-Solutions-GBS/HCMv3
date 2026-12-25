@@ -4390,6 +4390,32 @@
     <text name="AllowBackdatedRosterChangeHint">To allow backdated shift changes in roster planner request</text>
     <text name="BackdatedRosterChangeDays">Backdated Roster Change Days</text>
     <text name="BackdatedRosterChangeDaysHint">Number of past days for which roster shifts can be changed</text>
+    <text name="EnableWorkflowGroup">Enable Workflow Group</text>
+    <text name="EnableWorkflowGroupHint">To separate fixed workflow from flexible workflow</text>
+    <text name="EnableOrgUnitTypeInWorkflow">Enable Org Unit Type In Workflow</text>
+    <text name="EnableOrgUnitTypeInWorkflowHint">To get employees according to the organization unit type</text>
+    <text name="HideLeavePayDetailsInWorkflow">Hide Leave Pay Details In Workflow</text>
+    <text name="HideLeavePayDetailsInWorkflowHint">To hide leave pay details in workflow</text>
+    <text name="DynamicWorkflowSteps">Dynamic Workflow Steps</text>
+    <text name="DynamicWorkflowStepsHint">To allow configuring steps dynamically in workflow</text>
+    <text name="SendBackToCreator">Send Back To Creator</text>
+    <text name="SendBackToCreatorHint">To send the request back to its creator when Send Back is clicked</text>
+    <text name="SkipIfSameApprover">Skip If Same Approver</text>
+    <text name="SkipIfSameApproverHint">Compare the current approver with the previous and next approvers, and skip the workflow step if the same approver is found.</text>
+    <text name="DelegateEmployeeListBy">Delegate Employee List By</text>
+    <text name="DelegateEmployeeListByHint">List of employees in Delegate To</text>
+    <text name="EnableTravelCostOnWorkflowstep">Enable Travel Cost On Workflow Step</text>
+    <text name="EnableTravelCostOnWorkflowstepHint">To allow adding the travel cost on the defined travel request step</text>
+    <text name="OvertimeRequestModificationStep">Overtime Request Modification Step</text>
+    <text name="OvertimeRequestModificationStepHint">On which step the user can modify the approved hours grid of an overtime request in ESS</text>
+    <text name="SkipPunch">Skip Punch</text>
+    <text name="NoOfTimesPerMonth">No Of Times Per Month</text>
+    <text name="SkipPunchNoOfTimesPerMonthHint">Maximum number of skip punch requests allowed per employee per month (0 = no limit). Example: 3 means the 4th request in the same month is not accepted</text>
+    <text name="SkipPunchAllowBackDatedDaysHint">Number of back dated days allowed for skip punch request (0 = back dated request not allowed). Example: 7 means the request date can be up to 7 days in the past</text>
+    <text name="WorkflowStepAutoApprovedBySystem">This step was auto approved by system.</text>
+    <text name="BackDatedSkipPunchRequestIsNotAllowed">Back dated skip punch request is not allowed.</text>
+    <text name="SkipPunchRequestIsAllowedOnlyUpToDaysBackDated">Skip punch request is allowed only up to {0} day(s) back dated.</text>
+    <text name="OnlySkipPunchRequestsAreAllowedPerMonth">Only {0} skip punch request(s) are allowed per month. Limit reached for {1}.</text>
     <text name="ViolationRule">Violation Rule</text>
     <text name="WorkflowSettings">Workflow settings</text>
     <text name="PayrollDrivers">Payroll drivers</text>

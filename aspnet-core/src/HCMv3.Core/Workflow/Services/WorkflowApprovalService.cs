@@ -8,6 +8,8 @@ using Abp.Extensions;
 using Abp.UI;
 using HCMv3.PersonnelAdministration;
 using HCMv3.PersonnelAdministration.Services;
+using HCMv3.SystemSettings.Services;
+using HCMv3.TimeManagement.Workflow;
 using Microsoft.EntityFrameworkCore;
 
 namespace HCMv3.Workflow.Services;
@@ -29,6 +31,7 @@ public class WorkflowApprovalService : HCMv3DomainServiceBase, IWorkflowApproval
     private readonly IWorkflowStepSequence _stepSequence;
     private readonly IEmployeeScopeProvider _employeeScopeProvider;
     private readonly IWorkflowPlatformProvider _platformProvider;
+    private readonly ISysSettingsAccessor _sysSettingsAccessor;
 
     public WorkflowApprovalService(
         IRepository<WorkflowRequest> workflowRequestRepository,
@@ -43,9 +46,11 @@ public class WorkflowApprovalService : HCMv3DomainServiceBase, IWorkflowApproval
         IWorkflowNotificationDispatcher notificationDispatcher,
         IWorkflowStepSequence stepSequence,
         IEmployeeScopeProvider employeeScopeProvider,
-        IWorkflowPlatformProvider platformProvider)
+        IWorkflowPlatformProvider platformProvider,
+        ISysSettingsAccessor sysSettingsAccessor)
     {
         _platformProvider = platformProvider;
+        _sysSettingsAccessor = sysSettingsAccessor;
         _stepSequence = stepSequence;
         _employeeScopeProvider = employeeScopeProvider;
         _notificationDispatcher = notificationDispatcher;
@@ -120,7 +125,7 @@ public class WorkflowApprovalService : HCMv3DomainServiceBase, IWorkflowApproval
         request.WorkflowStep = firstApproverStep;
         request.RequestStatus = RequestStatus.Open;
 
-        await AssignApproversForStepAsync(request, requestMaster, firstApproverStep, actingEmployeeId);
+        var firstStepApprovers = await AssignApproversForStepAsync(request, requestMaster, firstApproverStep, actingEmployeeId);
 
         // The requester's own words, carried onto the Created entry so the activity feed opens with what
         // they said rather than with a bare "Created" line and their comment nowhere at all.
@@ -165,6 +170,19 @@ public class WorkflowApprovalService : HCMv3DomainServiceBase, IWorkflowApproval
             firstApproverStep,
             WorkflowNotificationAction.Submit,
             actingEmployeeId);
+
+        // Legacy SkipIfSameApprover, on Submit: the person raising the request is also the approver of the
+        // step it has just landed on, so the system approves that step for them.
+        if (await ShouldSkipStepForSameApproverAsync(
+                request,
+                requestMaster,
+                _stepSequence.GetCreatorStep(requestMaster),
+                firstApproverStep,
+                firstStepApprovers,
+                actingEmployeeId))
+        {
+            await ApproveAsync(requestId, actingEmployeeId, L("WorkflowStepAutoApprovedBySystem"));
+        }
     }
 
     public async Task ApproveAsync(int requestId, int actingEmployeeId, string remark)
@@ -242,6 +260,10 @@ public class WorkflowApprovalService : HCMv3DomainServiceBase, IWorkflowApproval
 
         var isFinalApproval = !nextStep.HasValue;
 
+        // Legacy SkipIfSameApprover: set when the step this approval moves the request to belongs to the
+        // same person, who then does not have to open the request a second time.
+        var skipNextStep = false;
+
         if (isFinalApproval)
         {
             request.RequestStatus = RequestStatus.Approved;
@@ -251,7 +273,10 @@ public class WorkflowApprovalService : HCMv3DomainServiceBase, IWorkflowApproval
         {
             request.WorkflowStep = nextStep.Value;
 
-            await AssignApproversForStepAsync(request, requestMaster, nextStep.Value, actingEmployeeId);
+            var nextStepApprovers = await AssignApproversForStepAsync(request, requestMaster, nextStep.Value, actingEmployeeId);
+
+            skipNextStep = await ShouldSkipStepForSameApproverAsync(
+                request, requestMaster, requestDetail, nextStep.Value, nextStepApprovers, actingEmployeeId);
         }
 
         await _workflowRequestRepository.UpdateAsync(request);
@@ -278,6 +303,19 @@ public class WorkflowApprovalService : HCMv3DomainServiceBase, IWorkflowApproval
             actingEmployeeId,
             remark);
 
+        if (skipNextStep)
+        {
+            // The approver rows of the new step were only inserted; they have to be in the database before
+            // the approval below can find them. Nobody is told the request has arrived at this step -- the
+            // one person it arrived at is the one approving it now -- and the log carries legacy's own
+            // words, so the history shows the system took the step, not the approver a second time.
+            await CurrentUnitOfWork.SaveChangesAsync();
+
+            await ApproveAsync(requestId, actingEmployeeId, L("WorkflowStepAutoApprovedBySystem"));
+
+            return;
+        }
+
         if (!isFinalApproval)
         {
             // The step it has just moved TO announces its own arrival, exactly as if the request had been
@@ -288,6 +326,59 @@ public class WorkflowApprovalService : HCMv3DomainServiceBase, IWorkflowApproval
                 WorkflowNotificationAction.Submit,
                 actingEmployeeId);
         }
+    }
+
+    /// <summary>
+    /// Legacy <c>ManageWorkflowSettings.SkipIfSameApprover</c> (<c>WorkFlowServices.AssignWF</c>): whether
+    /// the step a request has just been routed to is approved by the system, because its approver is the
+    /// person who has just approved the step before it (or raised the request).
+    ///
+    /// <para>
+    /// The rule, as legacy has it. The step is skipped only when that person is its ONLY approver, when it
+    /// asks for the same kind of approval (<see cref="ApprovalRequire"/>) as the step just acted on, and
+    /// when it is not the last step of the chain -- the final approval is always given by hand.
+    /// </para>
+    /// <para>
+    /// A mobile device registration is the one type legacy treats more freely: there the step is skipped
+    /// whenever that person is AMONG its approvers, whatever the kind of approval, and the last step too.
+    /// A step that needs every approver still waits for the others.
+    /// </para>
+    /// </summary>
+    private async Task<bool> ShouldSkipStepForSameApproverAsync(
+        WorkflowRequest request,
+        RequestMaster requestMaster,
+        RequestDetail actedStepDetail,
+        int nextStep,
+        List<int> nextStepApprovers,
+        int actingEmployeeId)
+    {
+        var settings = await _sysSettingsAccessor.GetWorkflowSettingsAsync();
+        if (settings == null || !settings.SkipIfSameApprover)
+        {
+            return false;
+        }
+
+        if (request.RequestType == MobileDeviceWorkflowTransactionHandler.MobileDeviceRequestType)
+        {
+            return nextStepApprovers.Contains(actingEmployeeId);
+        }
+
+        if (nextStepApprovers.Count != 1 || nextStepApprovers[0] != actingEmployeeId)
+        {
+            return false;
+        }
+
+        if (!_stepSequence.GetNextApproverStep(requestMaster, nextStep).HasValue)
+        {
+            return false;
+        }
+
+        var nextStepDetail = GetRequestDetail(requestMaster.Id, nextStep);
+
+        // A chain with no creator row has nothing to compare a submission with; legacy's step 1 is a
+        // single-approval step, which is what stands in for it.
+        return nextStepDetail != null
+               && (actedStepDetail?.ApprovalRequire ?? ApprovalRequire.Single) == nextStepDetail.ApprovalRequire;
     }
 
     public async Task RejectAsync(int requestId, int actingEmployeeId, string remark)
@@ -792,7 +883,7 @@ public class WorkflowApprovalService : HCMv3DomainServiceBase, IWorkflowApproval
         }
     }
 
-    private async Task AssignApproversForStepAsync(
+    private async Task<List<int>> AssignApproversForStepAsync(
         WorkflowRequest request, RequestMaster requestMaster, int step, int actingEmployeeId)
     {
         var requestDetail = GetRequestDetail(requestMaster.Id, step);
@@ -840,6 +931,8 @@ public class WorkflowApprovalService : HCMv3DomainServiceBase, IWorkflowApproval
                 step,
                 approverEmployeeIds);
         }
+
+        return approverEmployeeIds;
     }
 
     /// <summary>

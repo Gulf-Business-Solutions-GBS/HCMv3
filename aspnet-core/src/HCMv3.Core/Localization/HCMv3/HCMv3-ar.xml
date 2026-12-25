@@ -4329,6 +4329,32 @@
     <text name="AllowBackdatedRosterChangeHint">للسماح بتغيير الورديات بتاريخ سابق في طلب مخطط المناوبات</text>
     <text name="BackdatedRosterChangeDays">أيام تغيير المناوبات بتاريخ سابق</text>
     <text name="BackdatedRosterChangeDaysHint">عدد الأيام الماضية التي يمكن تغيير ورديات المناوبة فيها</text>
+    <text name="EnableWorkflowGroup">تفعيل مجموعة سير العمل</text>
+    <text name="EnableWorkflowGroupHint">للفصل بين سير العمل الثابت وسير العمل المرن</text>
+    <text name="EnableOrgUnitTypeInWorkflow">تفعيل نوع الوحدة التنظيمية في سير العمل</text>
+    <text name="EnableOrgUnitTypeInWorkflowHint">لجلب الموظفين حسب نوع الوحدة التنظيمية</text>
+    <text name="HideLeavePayDetailsInWorkflow">إخفاء تفاصيل أجر الإجازة في سير العمل</text>
+    <text name="HideLeavePayDetailsInWorkflowHint">لإخفاء تفاصيل أجر الإجازة في سير العمل</text>
+    <text name="DynamicWorkflowSteps">خطوات سير العمل الديناميكية</text>
+    <text name="DynamicWorkflowStepsHint">للسماح بإعداد الخطوات ديناميكياً في سير العمل</text>
+    <text name="SendBackToCreator">الإعادة إلى المنشئ</text>
+    <text name="SendBackToCreatorHint">لإعادة الطلب إلى منشئه عند النقر على إعادة</text>
+    <text name="SkipIfSameApprover">التخطي إذا كان المعتمد نفسه</text>
+    <text name="SkipIfSameApproverHint">مقارنة المعتمد الحالي بالمعتمد السابق والتالي، وتخطي خطوة سير العمل إذا كان المعتمد نفسه.</text>
+    <text name="DelegateEmployeeListBy">قائمة الموظفين المفوَّض إليهم حسب</text>
+    <text name="DelegateEmployeeListByHint">قائمة الموظفين في حقل التفويض إلى</text>
+    <text name="EnableTravelCostOnWorkflowstep">تفعيل تكلفة السفر في خطوة سير العمل</text>
+    <text name="EnableTravelCostOnWorkflowstepHint">للسماح بإضافة تكلفة السفر في خطوة طلب السفر المحددة</text>
+    <text name="OvertimeRequestModificationStep">خطوة تعديل طلب العمل الإضافي</text>
+    <text name="OvertimeRequestModificationStepHint">الخطوة التي يستطيع المستخدم فيها تعديل الساعات المعتمدة في طلب العمل الإضافي في الخدمة الذاتية</text>
+    <text name="SkipPunch">تجاوز البصمة</text>
+    <text name="NoOfTimesPerMonth">عدد المرات في الشهر</text>
+    <text name="SkipPunchNoOfTimesPerMonthHint">الحد الأقصى لعدد طلبات تجاوز البصمة المسموح بها لكل موظف في الشهر (0 = بلا حد). مثال: 3 تعني أن الطلب الرابع في الشهر نفسه لا يُقبل</text>
+    <text name="SkipPunchAllowBackDatedDaysHint">عدد الأيام بأثر رجعي المسموح بها لطلب تجاوز البصمة (0 = لا يُسمح بطلب بأثر رجعي). مثال: 7 تعني أن تاريخ الطلب يمكن أن يكون حتى 7 أيام في الماضي</text>
+    <text name="WorkflowStepAutoApprovedBySystem">تم اعتماد هذه الخطوة تلقائياً من قبل النظام.</text>
+    <text name="BackDatedSkipPunchRequestIsNotAllowed">لا يُسمح بطلب تجاوز البصمة بأثر رجعي.</text>
+    <text name="SkipPunchRequestIsAllowedOnlyUpToDaysBackDated">يُسمح بطلب تجاوز البصمة بأثر رجعي حتى {0} يوم فقط.</text>
+    <text name="OnlySkipPunchRequestsAreAllowedPerMonth">يُسمح بـ {0} طلب تجاوز بصمة فقط في الشهر. تم بلوغ الحد لشهر {1}.</text>
     <text name="ViolationRule">قاعدة المخالفة</text>
     <text name="WorkflowSettings">إعدادات سير العمل</text>
     <text name="PayrollDrivers">محركات الرواتب</text>

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Dynamic.Core;
 using System.Threading.Tasks;
@@ -8,7 +9,10 @@ using Abp.Extensions;
 using Abp.Linq.Extensions;
 using Abp.UI;
 using HCMv3.Authorization;
+using HCMv3.GeneralMasterInfo.Dto;
+using HCMv3.OrganizationManagement;
 using HCMv3.SystemSettings.Dto;
+using HCMv3.SystemSettings.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace HCMv3.SystemSettings;
@@ -17,19 +21,36 @@ namespace HCMv3.SystemSettings;
 /// Application service for <see cref="ManageWorkflowSettings"/> (ported from legacy XAF
 /// <c>HCM10.Module.BusinessObjects.SysSettings.ManageWorkflowSettings</c>). Legacy <c>OnDeleting</c>
 /// unconditionally throws -- ported to <see cref="DeleteWorkflowSettings"/>.
+///
+/// <para>
+/// Legacy keeps ONE record per tenant: <c>SysService.GetWorkflowSettings</c> creates it on the first read
+/// (seeding it from <c>SysTenantConfig</c>) and <c>CustomizeAllActionController</c> switches New and Delete
+/// off for the settings screens. So the list read creates the record when it is missing, and a second
+/// record is refused.
+/// </para>
 /// </summary>
 [AbpAuthorize(AppPermissions.Pages_SystemSettings_WorkflowSettings)]
 public class ManageWorkflowSettingsAppService : HCMv3AppServiceBase, IManageWorkflowSettingsAppService
 {
     private readonly IRepository<ManageWorkflowSettings> _repository;
+    private readonly IRepository<OrganizationUnitType> _organizationUnitTypeRepository;
+    private readonly ISysSettingsAccessor _sysSettingsAccessor;
 
-    public ManageWorkflowSettingsAppService(IRepository<ManageWorkflowSettings> repository)
+    public ManageWorkflowSettingsAppService(
+        IRepository<ManageWorkflowSettings> repository,
+        IRepository<OrganizationUnitType> organizationUnitTypeRepository,
+        ISysSettingsAccessor sysSettingsAccessor)
     {
         _repository = repository;
+        _organizationUnitTypeRepository = organizationUnitTypeRepository;
+        _sysSettingsAccessor = sysSettingsAccessor;
     }
 
     public async Task<PagedResultDto<WorkflowSettingsListDto>> GetWorkflowSettingsList(PagedAndSortedResultRequestDto input)
     {
+        // Legacy GetWorkflowSettings: the first read creates the tenant's record.
+        await _sysSettingsAccessor.GetWorkflowSettingsAsync();
+
         var query = _repository.GetAll();
 
         var totalCount = await query.CountAsync();
@@ -39,9 +60,7 @@ public class ManageWorkflowSettingsAppService : HCMv3AppServiceBase, IManageWork
             .PageBy(input)
             .ToListAsync();
 
-        return new PagedResultDto<WorkflowSettingsListDto>(
-            totalCount,
-            items.Select(ToListDto).ToList());
+        return new PagedResultDto<WorkflowSettingsListDto>(totalCount, items.Select(ToListDto).ToList());
     }
 
     public async Task<WorkflowSettingsEditDto> GetWorkflowSettingsForEdit(EntityDto input)
@@ -69,8 +88,28 @@ public class ManageWorkflowSettingsAppService : HCMv3AppServiceBase, IManageWork
         throw new UserFriendlyException(L("CannotDeleteSystemSettingsRecord"));
     }
 
+    /// <summary>
+    /// The organization levels to pick from for "Delegate Employee List By" (legacy shows a lookup). Served
+    /// here so that the screen needs only its own permission, not the organization master-data one.
+    /// </summary>
+    public async Task<List<SimpleLookupDto>> GetOrganizationUnitTypesForLookup()
+    {
+        var types = await _organizationUnitTypeRepository.GetAll()
+            .OrderBy(t => t.Code)
+            .ToListAsync();
+
+        return types
+            .Select(t => new SimpleLookupDto { Id = t.Id, Code = t.Code, NameEn = t.NameEn, NameAr = t.NameAr })
+            .ToList();
+    }
+
     private async Task CreateAsync(WorkflowSettingsEditDto input)
     {
+        if (await _repository.GetAll().AnyAsync())
+        {
+            throw new UserFriendlyException(L("SystemSettingsRecordAlreadyExists"));
+        }
+
         var entity = MapToEntity(input, new ManageWorkflowSettings());
         entity.TenantId = AbpSession.TenantId ?? 0;
 
@@ -95,6 +134,9 @@ public class ManageWorkflowSettingsAppService : HCMv3AppServiceBase, IManageWork
         entity.DynamicWorkflowSteps = input.DynamicWorkflowSteps;
         entity.SendBackToCreator = input.SendBackToCreator;
         entity.DelegateEmployeeListByOrganizationUnitTypeId = input.DelegateEmployeeListByOrganizationUnitTypeId;
+        entity.SkipIfSameApprover = input.SkipIfSameApprover;
+        entity.SkipPunchNoOfTimesPerMonth = input.SkipPunchNoOfTimesPerMonth;
+        entity.SkipPunchAllowBackDatedDays = input.SkipPunchAllowBackDatedDays;
 
         return entity;
     }
@@ -111,7 +153,10 @@ public class ManageWorkflowSettingsAppService : HCMv3AppServiceBase, IManageWork
             OvertimeRequestModificationStep = entity.OvertimeRequestModificationStep,
             DynamicWorkflowSteps = entity.DynamicWorkflowSteps,
             SendBackToCreator = entity.SendBackToCreator,
-            DelegateEmployeeListByOrganizationUnitTypeId = entity.DelegateEmployeeListByOrganizationUnitTypeId
+            DelegateEmployeeListByOrganizationUnitTypeId = entity.DelegateEmployeeListByOrganizationUnitTypeId,
+            SkipIfSameApprover = entity.SkipIfSameApprover,
+            SkipPunchNoOfTimesPerMonth = entity.SkipPunchNoOfTimesPerMonth,
+            SkipPunchAllowBackDatedDays = entity.SkipPunchAllowBackDatedDays
         };
     }
 
@@ -127,7 +172,10 @@ public class ManageWorkflowSettingsAppService : HCMv3AppServiceBase, IManageWork
             OvertimeRequestModificationStep = entity.OvertimeRequestModificationStep,
             DynamicWorkflowSteps = entity.DynamicWorkflowSteps,
             SendBackToCreator = entity.SendBackToCreator,
-            DelegateEmployeeListByOrganizationUnitTypeId = entity.DelegateEmployeeListByOrganizationUnitTypeId
+            DelegateEmployeeListByOrganizationUnitTypeId = entity.DelegateEmployeeListByOrganizationUnitTypeId,
+            SkipIfSameApprover = entity.SkipIfSameApprover,
+            SkipPunchNoOfTimesPerMonth = entity.SkipPunchNoOfTimesPerMonth,
+            SkipPunchAllowBackDatedDays = entity.SkipPunchAllowBackDatedDays
         };
     }
 }
