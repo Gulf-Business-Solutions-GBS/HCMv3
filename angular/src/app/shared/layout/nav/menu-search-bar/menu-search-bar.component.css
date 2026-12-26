@@ -67,6 +67,64 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/*
+ * What kind of screen a result is. One width for all of them, so they stand in a column at the end of the
+ * row and can be scanned by colour without reading.
+ */
+.global-search__type {
+    flex: 0 0 auto;
+    width: 92px;
+    margin-inline-start: 12px;
+    padding: 2px 0;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* The tag already keeps the ✕ at the far end. */
+.global-search__type + .global-search__remove {
+    margin-inline-start: 4px;
+}
+
+.global-search__type--master {
+    background: var(--bs-primary-light, #e9f3ff);
+    color: var(--bs-primary, #1b84ff);
+}
+
+.global-search__type--transaction {
+    background: var(--bs-success-light, #dfffea);
+    color: var(--bs-success-active, #04b440);
+}
+
+.global-search__type--report {
+    background: var(--bs-info-light, #f8f5ff);
+    color: var(--bs-info, #7239ea);
+}
+
+.global-search__type--dashboard {
+    background: var(--bs-warning-light, #fff8dd);
+    color: var(--bs-warning-active, #c59a00);
+}
+
+.global-search__type--settings {
+    background: var(--bs-gray-200, #eef0f4);
+    color: var(--bs-gray-700, #4b5675);
+}
+
+.global-search__type--controlPanel {
+    background: rgba(0, 150, 136, 0.14);
+    color: #00897b;
+}
+
+.global-search__type--engine {
+    background: var(--bs-danger-light, #ffeef3);
+    color: var(--bs-danger, #f8285a);
 }
 
 .global-search__action-icon {

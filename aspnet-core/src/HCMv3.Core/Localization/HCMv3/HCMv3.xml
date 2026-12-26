@@ -7145,6 +7145,9 @@
     <text name="InvalidRecentSearch">This recent search entry is not valid.</text>
     <text name="RecentSearches">Recent</text>
     <text name="ClearRecentSearches">Clear recent</text>
+    <text name="Master">Master</text>
+    <text name="ControlPanel">Control Panel</text>
+    <text name="Engine">Engine</text>
     <text name="RemoveFromRecentSearches">Remove from recent</text>
     <text name="AbsenceDedRuleDetailsSearchHint">Search by year, date (yyyy-mm-dd) or number</text>
     <text name="PayrollAreaLockedForEditing">Payroll Area : '{0}' is locked for payroll processing. Kindly unlock it to edit this record.</text>

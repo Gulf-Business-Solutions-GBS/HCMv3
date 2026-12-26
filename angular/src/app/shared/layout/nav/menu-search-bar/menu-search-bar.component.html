@@ -57,6 +57,9 @@
                             }
                         </span>
                     </span>
+                    @if (result.type) {
+                        <span class="global-search__type" [class]="'global-search__type--' + result.type">{{ result.typeLabel }}</span>
+                    }
                 }
                 @if (result.recent) {
                     <button

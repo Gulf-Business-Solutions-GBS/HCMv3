@@ -6,6 +6,7 @@ import { ScreenNavigationService } from '../screen-navigation.service';
 import { Router } from '@angular/router';
 
 import { SearchableScreen, searchScreens } from './menu-search';
+import { SCREEN_TYPE_LABELS, ScreenType, screenTypeOf } from './screen-type';
 import { AutoComplete, AutoCompleteModule } from 'primeng/autocomplete';
 import { FormsModule } from '@angular/forms';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
@@ -19,6 +20,8 @@ import {
 
 /** A screen of the menu, ready to be searched and opened. */
 interface MenuScreen extends SearchableScreen {
+    /** The path as localization keys, which is what a screen's type is worked out from. */
+    pathKeys: string[];
     external?: boolean;
     parameters?: any;
 }
@@ -33,6 +36,9 @@ interface GlobalSearchResult {
     subtitle?: string;
     /** Action only. */
     route?: string;
+    /** Action only -- master, transaction, report and so on, shown as a coloured tag. */
+    type?: ScreenType;
+    typeLabel?: string;
     external?: boolean;
     parameters?: any;
     /** Person only -- the employee id the route is built from. */
@@ -328,7 +334,20 @@ export class MenuSearchBarComponent extends AppComponentBase implements OnInit {
             route: screen.route,
             external: screen.external,
             parameters: screen.parameters,
+            ...this.typeOf(screen),
         };
+    }
+
+    /** Derived here, from what the menu and the screen catalogue already say: the server holds no type for a screen. */
+    private typeOf(screen: MenuScreen): { type: ScreenType; typeLabel: string } {
+        const type = screenTypeOf({
+            route: screen.route,
+            key: screen.key,
+            pathKeys: screen.pathKeys,
+            module: this._screenNavigation.screenForRoute(screen.route)?.module,
+        });
+
+        return { type, typeLabel: this.l(SCREEN_TYPE_LABELS[type]) };
     }
 
     private buildPeopleInput(query: string): SearchPeopleInput {
@@ -427,6 +446,7 @@ export class MenuSearchBarComponent extends AppComponentBase implements OnInit {
             key: item.name,
             route: item.route,
             path: path.map((group) => this.l(group)),
+            pathKeys: path,
             external: item.external,
             parameters: item.parameters,
         }));

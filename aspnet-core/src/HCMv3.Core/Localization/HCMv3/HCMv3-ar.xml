@@ -6981,6 +6981,9 @@
     <text name="InvalidRecentSearch">إدخال البحث الأخير هذا غير صالح.</text>
     <text name="RecentSearches">عمليات البحث الأخيرة</text>
     <text name="ClearRecentSearches">مسح عمليات البحث الأخيرة</text>
+    <text name="Master">البيانات الأساسية</text>
+    <text name="ControlPanel">لوحة التحكم</text>
+    <text name="Engine">محرك</text>
     <text name="RemoveFromRecentSearches">إزالة من عمليات البحث الأخيرة</text>
     <text name="AbsenceDedRuleDetailsSearchHint">ابحث بالسنة أو التاريخ (yyyy-mm-dd) أو الرقم</text>
     <text name="PayrollAreaLockedForEditing">منطقة الرواتب '{0}' مقفلة لمعالجة الرواتب. يرجى إلغاء القفل لتعديل هذا السجل.</text>
