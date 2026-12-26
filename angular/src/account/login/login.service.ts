@@ -82,7 +82,12 @@ export class LoginService {
         this.clear();
     }
 
-    authenticate(finallyCallback?: () => void, redirectUrl?: string, captchaResponse?: string): void {
+    authenticate(
+        finallyCallback?: () => void,
+        redirectUrl?: string,
+        captchaResponse?: string,
+        errorCallback?: () => void
+    ): void {
         finallyCallback =
             finallyCallback ||
             (() => {
@@ -103,6 +108,9 @@ export class LoginService {
                 },
                 error: (err: any) => {
                     finallyCallback();
+                    if (errorCallback) {
+                        errorCallback();
+                    }
                 },
             });
         });

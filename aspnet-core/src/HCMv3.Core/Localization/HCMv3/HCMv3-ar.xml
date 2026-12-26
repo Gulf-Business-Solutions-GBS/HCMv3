@@ -111,8 +111,9 @@
     <text name="EmailActivation_SubTitle">تم إرسال هذه الرساله لتأكيد بريدك الإلكتروني.</text>
     <text name="EmailActivation_ClickTheLinkBelowToVerifyYourEmail">يرجى الضغط على الرابط أدناه لتأكيد البريد الإلكتروني:</text>
     <text name="InvalidEmailAddress">البريدالالكتروني غير صحيح</text>
-    <text name="InvalidPasswordResetCode">رمز إعادة تعيين كلمة المرور غير صحيح</text>
-    <text name="InvalidPasswordResetCode_Detail">من فضلك تأكد من دخول هذه الصفحة بالضغط على الرابط المرسل إلى بريدك الإلكتروني.  إذا كان هذا لا يحل المشكلة، يمكنك محاولة إعادة تعيين كلمة المرور مره اخرى</text>
+    <text name="InvalidPasswordResetCode">صفحة كلمة المرور هذه لم تعد صالحة</text>
+    <text name="InvalidPasswordResetCode_Detail">ربما تم تغيير كلمة المرور بالفعل، أو قمت بتسجيل الدخول مرة أخرى بعد فتح هذه الصفحة. يرجى تسجيل الدخول مرة أخرى. إذا وصلت إلى هنا من رسالة إعادة تعيين كلمة المرور، فاطلب رسالة جديدة.</text>
+    <text name="PasswordChangedPleaseLogIn">تم تغيير كلمة المرور. يرجى تسجيل الدخول بكلمة المرور الجديدة.</text>
     <text name="PleaseEnterYourNewPassword">الرجاء إدخال كلمة المرور الجديدة</text>
     <text name="UserEmailIsNotConfirmedAndCanNotLogin">لم يتم تأكيد عنوان بريدك الإلكتروني. يرجى التحقق من بريدك الالكتروني والضغط على رابط تأكيد البريد الإلكتروني لتفعيل حسابك. إذا لم تستلم الرسالة إضغط على "تاكيد البريد الإلكتروني" لإرسال الطلب مره اخرى </text>
     <text name="LoginFailed">لم نتمكن من تسجيل الدخول!</text>

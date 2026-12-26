@@ -160,7 +160,11 @@ public class AccountAppService : HCMv3AppServiceBase, IAccountAppService
         var user = await UserManager.GetUserByIdAsync(input.UserId);
         if (user == null || user.PasswordResetCode.IsNullOrEmpty() || user.PasswordResetCode != input.ResetCode)
         {
-            throw new UserFriendlyException(L("InvalidPasswordResetCode"), L("InvalidPasswordResetCode_Detail"));
+            throw new UserFriendlyException(
+                AccountErrorCodes.InvalidPasswordResetCode,
+                L("InvalidPasswordResetCode"),
+                L("InvalidPasswordResetCode_Detail")
+            );
         }
 
         await UserManager.InitializeOptionsAsync(AbpSession.TenantId);

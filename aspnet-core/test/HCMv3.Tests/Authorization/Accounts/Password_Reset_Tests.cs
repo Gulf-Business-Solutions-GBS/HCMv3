@@ -5,6 +5,7 @@ using Abp.Timing;
 using Abp.UI;
 using Castle.MicroKernel.Registration;
 using Microsoft.AspNetCore.Identity;
+using HCMv3.Authorization;
 using HCMv3.Authorization.Accounts;
 using HCMv3.Authorization.Accounts.Dto;
 using HCMv3.Authorization.Users;
@@ -113,5 +114,108 @@ public class Password_Reset_Tests : AppTestBase
 
         exception.Message.ShouldContain(localizationManager.GetString(HCMv3Consts.LocalizationSourceName,
             "PasswordResetLinkExpired"));
+    }
+
+    [Fact]
+    public async Task Should_Change_Password_With_Code_Issued_At_Login_And_Clear_The_Flag()
+    {
+        //Arrange: what TokenAuthController.Authenticate does for a user who must change password
+        var resetCode = await ArrangeForcedPasswordChangeAsync();
+        var user = await GetCurrentUserAsync();
+        var accountAppService = Resolve<IAccountAppService>();
+
+        //Act
+        var output = await accountAppService.ResetPassword(new ResetPasswordInput
+        {
+            UserId = user.Id,
+            ResetCode = resetCode,
+            Password = "New@Passw0rd",
+            ExpireDate = Clock.Now.AddDays(1)
+        });
+
+        //Assert
+        output.CanLogin.ShouldBeTrue();
+        output.UserName.ShouldBe(user.UserName);
+
+        user = await GetCurrentUserAsync();
+        user.ShouldChangePasswordOnNextLogin.ShouldBeFalse();
+        user.PasswordResetCode.ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task Should_Not_Reset_Password_Twice_With_The_Same_ResetCode()
+    {
+        //Arrange
+        var resetCode = await ArrangeForcedPasswordChangeAsync();
+        var user = await GetCurrentUserAsync();
+        var accountAppService = Resolve<IAccountAppService>();
+
+        var input = new ResetPasswordInput
+        {
+            UserId = user.Id,
+            ResetCode = resetCode,
+            Password = "New@Passw0rd",
+            ExpireDate = Clock.Now.AddDays(1)
+        };
+
+        await accountAppService.ResetPassword(input);
+
+        //Act
+        var exception = await Assert.ThrowsAsync<UserFriendlyException>(
+            async () => await accountAppService.ResetPassword(input)
+        );
+
+        //Assert
+        exception.Code.ShouldBe(AccountErrorCodes.InvalidPasswordResetCode);
+    }
+
+    [Fact]
+    public async Task Should_Not_Reset_Password_With_A_ResetCode_Replaced_By_A_Newer_Login()
+    {
+        //Arrange
+        var oldResetCode = await ArrangeForcedPasswordChangeAsync();
+        var newResetCode = await ArrangeForcedPasswordChangeAsync();
+        newResetCode.ShouldNotBe(oldResetCode);
+
+        var user = await GetCurrentUserAsync();
+        var accountAppService = Resolve<IAccountAppService>();
+
+        //Act
+        var exception = await Assert.ThrowsAsync<UserFriendlyException>(async () =>
+            await accountAppService.ResetPassword(new ResetPasswordInput
+            {
+                UserId = user.Id,
+                ResetCode = oldResetCode,
+                Password = "New@Passw0rd",
+                ExpireDate = Clock.Now.AddDays(1)
+            })
+        );
+
+        //Assert
+        exception.Code.ShouldBe(AccountErrorCodes.InvalidPasswordResetCode);
+
+        var localizationManager = Resolve<ILocalizationManager>();
+        exception.Message.ShouldBe(localizationManager.GetString(HCMv3Consts.LocalizationSourceName,
+            "InvalidPasswordResetCode"));
+
+        user = await GetCurrentUserAsync();
+        user.ShouldChangePasswordOnNextLogin.ShouldBeTrue();
+        user.PasswordResetCode.ShouldBe(newResetCode);
+    }
+
+    private async Task<string> ArrangeForcedPasswordChangeAsync()
+    {
+        var userId = (await GetCurrentUserAsync()).Id;
+        string resetCode = null;
+
+        await UsingDbContextAsync(async context =>
+        {
+            var user = await context.Users.FindAsync(userId);
+            user.ShouldChangePasswordOnNextLogin = true;
+            user.SetNewPasswordResetCode();
+            resetCode = user.PasswordResetCode;
+        });
+
+        return resetCode;
     }
 }

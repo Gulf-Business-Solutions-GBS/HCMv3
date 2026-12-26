@@ -419,8 +419,9 @@
     <text name="EmailActivation_SubTitle">This email is sent you to verify your email.</text>
     <text name="EmailActivation_ClickTheLinkBelowToVerifyYourEmail">Please click the link below to verify your email address:</text>
     <text name="InvalidEmailAddress">Invalid email address</text>
-    <text name="InvalidPasswordResetCode">Invalid password reset code</text>
-    <text name="InvalidPasswordResetCode_Detail">Please be sure you entered this page by clicking the link sent to your email. If this does not solve the problem, you can re-try to request a new password reset link.</text>
+    <text name="InvalidPasswordResetCode">This password page is no longer valid</text>
+    <text name="InvalidPasswordResetCode_Detail">Your password may already have been changed, or you logged in again after this page was opened. Please log in again. If you came here from a password reset email, request a new one.</text>
+    <text name="PasswordChangedPleaseLogIn">Your password has been changed. Please log in with your new password.</text>
     <text name="PasswordResetLinkExpired">Password reset link expired.</text>
     <text name="PleaseEnterYourNewPassword">Please enter your new password.</text>
     <text name="UserEmailIsNotConfirmedAndCanNotLogin">Your email address is not confirmed. Please check your email and click the email confirmation link to activate your account. If you did not receive activation email, click the 'email confirmation' to request a new email.</text>
