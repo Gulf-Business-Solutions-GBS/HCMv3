@@ -8063,6 +8063,8 @@
     <text name="WorkflowRequestStatus_Withdrawn">Withdrawn</text>
     <text name="LockForPayrollProcessing">Lock for Payroll Processing</text>
     <text name="ExitPayroll">Exit Payroll</text>
+    <text name="Release">Release</text>
+    <text name="Exit">Exit</text>
     <text name="PayrollStatus">Payroll Status</text>
     <text name="PayrollStatusOpen">You can do payroll related entries now.</text>
     <text name="PayrollStatusRegular">{0} (Regular)</text>

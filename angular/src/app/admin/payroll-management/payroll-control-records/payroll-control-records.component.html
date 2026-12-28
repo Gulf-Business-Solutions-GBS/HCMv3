@@ -46,7 +46,7 @@
                                         {{ 'Actions' | localize }}
                                     </th>
                                     <th style="min-width: 130px">{{ 'PayrollAreaId' | localize }}</th>
-                                    <th style="min-width: 330px">{{ 'Actions' | localize }}</th>
+                                    <th style="min-width: 400px">{{ 'Action' | localize }}</th>
                                     <th style="min-width: 100px" pSortableColumn="payrollMonth">
                                         {{ 'PayrollMonth' | localize }}
                                         <p-sortIcon field="payrollMonth" />
@@ -55,7 +55,6 @@
                                         {{ 'PayrollYear' | localize }}
                                         <p-sortIcon field="payrollYear" />
                                     </th>
-                                    <th style="min-width: 200px">{{ 'PeriodState' | localize }}</th>
                                     <th style="min-width: 240px">{{ 'PayrollStatus' | localize }}</th>
                                     <th style="min-width: 150px">{{ 'CalendarMonthStart' | localize }}</th>
                                     <th style="min-width: 150px">{{ 'CalendarMonthEnd' | localize }}</th>
@@ -79,46 +78,48 @@
                                     <td style="min-width: 130px">{{ record.payrollAreaName }}</td>
                                     <!--
                                         The three payroll actions as buttons on the row, as they are in the legacy
-                                        screen, rather than inside the cog menu where they were. A button that does
-                                        not apply to the period's state is shown disabled rather than hidden, so the
+                                        screen: the period's state as a coloured badge, and under it the three buttons side by side, the same
+                                        width and the same colour as Create New, each with a
+                                        one-word name and the full name as its tooltip. A button that does not
+                                        apply to the period's state is shown disabled rather than hidden, so the
                                         set of things a control record can do is always the same three.
                                     -->
-                                    <td style="min-width: 330px">
+                                    <td style="min-width: 400px">
+                                        <div class="mb-2">
+                                            <span class="badge" [ngClass]="stateBadgeClass(record)">{{ stateLabel(record) }}</span>
+                                        </div>
                                         @if (canChangeState) {
-                                            <div class="btn-group btn-group-sm" role="group">
+                                            <div class="pcr-actions" role="group" [attr.aria-label]="'Action' | localize">
                                                 <button
                                                     type="button"
-                                                    class="btn btn-outline btn-outline-danger"
-                                                    [disabled]="!canLockForPayroll(record)"
+                                                    class="btn btn-primary pcr-action"
+                                                    [disabled]="!canUse('lock', record)"
+                                                    [title]="'LockForPayrollProcessing' | localize"
                                                     (click)="lockForPayroll(record)">
-                                                    <i class="fa fa-lock me-1"></i>
-                                                    {{ 'LockForPayrollProcessing' | localize }}
+                                                    {{ 'Lock' | localize }}
                                                 </button>
                                                 <button
                                                     type="button"
-                                                    class="btn btn-outline btn-outline-warning"
-                                                    [disabled]="!canReleaseForCorrection(record)"
+                                                    class="btn btn-primary pcr-action"
+                                                    [disabled]="!canUse('release', record)"
+                                                    [title]="'ReleaseForCorrection' | localize"
                                                     (click)="setState(record, PayrollPeriodState.ReleasedForCorrection)">
-                                                    <i class="fa fa-unlock me-1"></i>
-                                                    {{ 'ReleaseForCorrection' | localize }}
+                                                    {{ 'Release' | localize }}
                                                 </button>
                                                 <button
                                                     type="button"
-                                                    class="btn btn-outline btn-outline-dark"
-                                                    [disabled]="!canExitPayroll(record)"
+                                                    class="btn btn-primary pcr-action"
+                                                    [disabled]="!canUse('exit', record)"
+                                                    [title]="'ExitPayroll' | localize"
                                                     (click)="setState(record, PayrollPeriodState.Closed)">
-                                                    <i class="fa fa-sign-out-alt me-1"></i>
-                                                    {{ 'ExitPayroll' | localize }}
+                                                    {{ 'Exit' | localize }}
                                                 </button>
                                             </div>
                                         }
                                     </td>
                                     <td style="min-width: 100px">{{ record.payrollMonth }}</td>
                                     <td style="min-width: 100px">{{ record.payrollYear }}</td>
-                                    <td style="min-width: 200px">
-                                        <span class="badge" [ngClass]="stateBadgeClass(record)">{{ stateLabel(record) }}</span>
-                                    </td>
-                                    <td style="min-width: 240px" class="text-muted">{{ payrollStatus(record) }}</td>
+                                    <td style="min-width: 240px">{{ payrollStatus(record) }}</td>
                                     <td style="min-width: 150px">{{ record.calendarMonthStart | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 150px">{{ record.calendarMonthEnd | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 200px">

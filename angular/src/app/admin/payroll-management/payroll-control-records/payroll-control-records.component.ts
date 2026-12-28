@@ -25,9 +25,11 @@ import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { LuxonFormatPipe } from '../../../../shared/utils/luxon-format.pipe';
 import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
+import { PayrollControlAction, isPayrollControlActionAllowed } from './payroll-control-record-actions';
 
 @Component({
     templateUrl: './payroll-control-records.component.html',
+    styleUrl: './payroll-control-records.component.css',
     animations: [appModuleAnimation()],
     imports: [
         RowActionsComponent,
@@ -135,16 +137,8 @@ export class PayrollControlRecordsComponent extends AppComponentBase implements 
      * back for correction or exited. A period already exited can only be locked again -- which starts the next
      * month. Nothing else is offered: legacy had no "reopen a closed period" and neither has this.
      */
-    canLockForPayroll(record: PayrollControlRecordDto): boolean {
-        return record.periodState !== PayrollPeriodState.ReleasedForPayroll;
-    }
-
-    canReleaseForCorrection(record: PayrollControlRecordDto): boolean {
-        return record.periodState === PayrollPeriodState.ReleasedForPayroll;
-    }
-
-    canExitPayroll(record: PayrollControlRecordDto): boolean {
-        return record.periodState === PayrollPeriodState.ReleasedForPayroll;
+    canUse(action: PayrollControlAction, record: PayrollControlRecordDto): boolean {
+        return isPayrollControlActionAllowed(action, record.periodState);
     }
 
     get canChangeState(): boolean {

@@ -1,0 +1,21 @@
+/*
+ * The three payroll actions on a control record: three buttons of the same width, side by side, in the same
+ * colour as Create New (btn-primary), under the period's state.
+ */
+.pcr-actions {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.pcr-action {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 40px;
+    padding: 0.5rem 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pcr-action:disabled {
+    cursor: not-allowed;
+}

@@ -7898,6 +7898,8 @@
     <text name="WorkflowRequestStatus_Withdrawn">مسحوب</text>
     <text name="LockForPayrollProcessing">قفل لمعالجة الرواتب</text>
     <text name="ExitPayroll">إنهاء الرواتب</text>
+    <text name="Release">فتح</text>
+    <text name="Exit">إنهاء</text>
     <text name="PayrollStatus">حالة الرواتب</text>
     <text name="PayrollStatusOpen">يمكنك إدخال بيانات الرواتب الآن.</text>
     <text name="PayrollStatusRegular">{0} (عادي)</text>
