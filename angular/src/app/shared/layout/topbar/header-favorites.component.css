@@ -1,7 +1,8 @@
 /* Theme variables throughout, and logical properties so Arabic mirrors without extra rules. */
 :host {
     position: relative;
-    display: block;
+    display: flex;
+    align-items: center;
 }
 
 .header-favorites {
