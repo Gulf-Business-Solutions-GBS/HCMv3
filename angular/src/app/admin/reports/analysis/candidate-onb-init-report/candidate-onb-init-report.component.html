@@ -104,8 +104,8 @@
                                     <td style="min-width: 180px">{{ record.vacancyName }}</td>
                                     <td style="min-width: 160px">{{ record.company }}</td>
                                     <td style="min-width: 160px">{{ record.department }}</td>
-                                    <td style="min-width: 140px">{{ record.publishOn | luxonFormat: 'dd/MM/yyyy' }}</td>
-                                    <td style="min-width: 140px">{{ record.closedOn | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                    <td style="min-width: 140px">{{ record.publishOn | luxonFormat: 'date' }}</td>
+                                    <td style="min-width: 140px">{{ record.closedOn | luxonFormat: 'date' }}</td>
                                     @for (col of record.statusCounts; track col.status) {
                                         <td style="min-width: 120px">{{ col.count }}</td>
                                     }

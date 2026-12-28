@@ -46,13 +46,7 @@
                                     <ng-template #body let-record="$implicit">
                                         <tr>
                                             <td>
-                                                <button
-                                                    type="button"
-                                                    class="btn btn-primary btn-sm dropdown-toggle"
-                                                    (click)="showDynamicPropertyMenu($event, record, actionsMenu)">
-                                                    <i class="fa fa-cog"></i>
-                                                    {{ 'Actions' | localize }}
-                                                </button>
+                                                <row-actions [items]="getMenuItemsForDynamicProperty(record)" (more)="showDynamicPropertyMenu($event, record, actionsMenu)" />
                                             </td>
                                             <td>
                                                 {{ record.propertyName }}

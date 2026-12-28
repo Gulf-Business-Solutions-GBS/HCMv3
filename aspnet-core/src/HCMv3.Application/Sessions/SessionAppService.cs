@@ -152,6 +152,13 @@ public class SessionAppService : HCMv3AppServiceBase, ISessionAppService
         var generalSettings = await _sysSettingsAccessor.GetGeneralSettingsAsync();
         tenantLoginInfo.StartupDashboard = generalSettings?.StartupDashboard?.Trim();
 
+        // Legacy Module.cs ("Apply DateTime format") read these four at startup and applied them to every
+        // date and time field, with these same fallbacks for a blank setting.
+        tenantLoginInfo.DateEditMask = ValueOrDefault(generalSettings?.DateEditMask, "dd/MM/yyyy");
+        tenantLoginInfo.DateDisplayFormat = ValueOrDefault(generalSettings?.DateDisplayFormat, "{0:dd/MM/yyyy}");
+        tenantLoginInfo.TimeEditMask = ValueOrDefault(generalSettings?.TimeEditMask, "HH:mm");
+        tenantLoginInfo.TimeDisplayFormat = ValueOrDefault(generalSettings?.TimeDisplayFormat, "{0:HH\\:mm}");
+
         // Legacy Module.cs set NotificationsModule.ShowNotificationsWindow from this setting at logon.
         var notificationSettings = await _sysSettingsAccessor.GetNotificationSettingsAsync();
         tenantLoginInfo.DisableNotificationWindow = notificationSettings?.DisableNotificationWindow ?? false;
@@ -211,6 +218,11 @@ public class SessionAppService : HCMv3AppServiceBase, ISessionAppService
         }
 
         return query.FirstOrDefault();
+    }
+
+    private static string ValueOrDefault(string value, string fallback)
+    {
+        return string.IsNullOrWhiteSpace(value) ? fallback : value.Trim();
     }
 
     private string GetTenantSubscriptionDateString(GetCurrentLoginInformationsOutput output)

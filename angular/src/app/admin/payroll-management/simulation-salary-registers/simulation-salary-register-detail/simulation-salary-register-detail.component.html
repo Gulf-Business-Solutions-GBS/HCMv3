@@ -34,7 +34,7 @@
                         </div>
                         <div class="col-md-3">
                             <label class="form-label">{{ 'ForPeriod' | localize }}:</label>
-                            <input class="form-control form-control-sm" readonly [value]="register.forPeriod | luxonFormat: 'dd/MM/yyyy'" />
+                            <input class="form-control form-control-sm" readonly [value]="register.forPeriod | luxonFormat: 'date'" />
                         </div>
                         <div class="col-md-3">
                             <label class="form-label">{{ 'PayrollRunType' | localize }}:</label>
@@ -49,7 +49,7 @@
                         </div>
                         <div class="col-md-3 offset-md-3">
                             <label class="form-label">{{ 'InPeriod' | localize }}:</label>
-                            <input class="form-control form-control-sm" readonly [value]="register.inPeriod | luxonFormat: 'dd/MM/yyyy'" />
+                            <input class="form-control form-control-sm" readonly [value]="register.inPeriod | luxonFormat: 'date'" />
                         </div>
                         <div class="col-md-3">
                             <label class="form-label">{{ 'PayrollResultType' | localize }}:</label>

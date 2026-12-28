@@ -262,18 +262,12 @@
                                 <ng-template #body let-record="$implicit">
                                     <tr>
                                         <td style="width: 130px">
-                                            <button
-                                                type="button"
-                                                class="btn btn-primary btn-sm dropdown-toggle"
-                                                (click)="showPaymentMenu($event, record, paymentActionsMenu)">
-                                                <i class="fa fa-cog"></i>
-                                                {{ 'Actions' | localize }}
-                                            </button>
+                                            <row-actions [items]="getPaymentMenuItems(record)" (more)="showPaymentMenu($event, record, paymentActionsMenu)" />
                                         </td>
                                         <td style="width: 150px">
                                             @if (record.creationTime) {
                                                 <span>
-                                                    {{ record.creationTime | luxonFormat: 'F' }}
+                                                    {{ record.creationTime | luxonFormat: 'dateTimeSeconds' }}
                                                 </span>
                                             }
                                             @if (!record.creationTime) {

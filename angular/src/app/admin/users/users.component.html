@@ -207,13 +207,7 @@
                                                 ] | permissionAny
                                             )
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showUserMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItemsForUser(record)" (more)="showUserMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 150px">
                                         <div class="w-100">
@@ -265,7 +259,7 @@
                                         }
                                     </td>
                                     <td style="min-width: 200px">
-                                        {{ record.creationTime | luxonFormat: 'F' }}
+                                        {{ record.creationTime | luxonFormat: 'dateTimeSeconds' }}
                                     </td>
                                 </tr>
                             </ng-template>

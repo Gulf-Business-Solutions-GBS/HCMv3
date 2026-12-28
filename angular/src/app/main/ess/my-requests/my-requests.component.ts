@@ -25,6 +25,7 @@ import {
     MyRequestsServiceProxy,
     RequestStatus,
 } from '@shared/service-proxies/service-proxies';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /**
  * Every request this employee has raised, of every type, in one place.
@@ -300,7 +301,7 @@ export class MyRequestsComponent extends AppComponentBase implements OnInit {
             fields: [
                 { label: this.l('RequestNumber'), value: record.requestNumber ?? '' },
                 { label: this.l('RequestType'), value: this.typeName(record) },
-                { label: this.l('SubmittedOn'), value: record.creationTime?.toFormat('yyyy-MM-dd HH:mm') ?? '' },
+                { label: this.l('SubmittedOn'), value: record.creationTime?.toFormat(resolveTenantDateFormat('dateTime')) ?? '' },
                 { label: this.l('Step'), value: record.workflowStep ? String(record.workflowStep) : '' },
             ],
             comments: this.summary(record),

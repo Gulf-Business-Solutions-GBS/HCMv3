@@ -17,12 +17,14 @@ import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { CostElementSlotsService } from '@app/shared/common/cost-element-slots/cost-element-slots.service';
 import { CreateOrEditCostRegisterDetailModalComponent } from '../../cost-register-details/create-or-edit-cost-register-detail-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /** Details tab of the cost register page: the cost distribution lines of this register only. */
 @Component({
     selector: 'costRegisterDetailsTab',
     templateUrl: './cost-register-details-tab.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         TableModule,
         PaginatorModule,

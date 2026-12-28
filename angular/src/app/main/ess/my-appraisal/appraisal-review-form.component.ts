@@ -19,6 +19,7 @@ import {
     SaveMyAppraisalReviewInput,
 } from '@shared/service-proxies/service-proxies';
 import { finalize } from 'rxjs/operators';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /** Which of the three jobs the form is doing, as every self-service request form has. */
 export type AppraisalReviewFormMode = 'create' | 'view' | 'approve';
@@ -259,7 +260,7 @@ export class AppraisalReviewFormComponent extends AppComponentBase implements On
         }
 
         const dated = (name: string, start?: { toFormat(f: string): string }, end?: { toFormat(f: string): string }) =>
-            start && end ? `${name} (${start.toFormat('dd/MM/yyyy')} - ${end.toFormat('dd/MM/yyyy')})` : name;
+            start && end ? `${name} (${start.toFormat(resolveTenantDateFormat('date'))} - ${end.toFormat(resolveTenantDateFormat('date'))})` : name;
 
         switch (this.kpiFrom) {
             case KpiFrom.JobTitle:

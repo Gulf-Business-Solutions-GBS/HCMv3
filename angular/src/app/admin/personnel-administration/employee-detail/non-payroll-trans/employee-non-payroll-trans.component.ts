@@ -16,11 +16,13 @@ import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { CreateOrEditEmployeeNonPayrollTranModalComponent } from './create-or-edit-employee-non-payroll-tran-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 @Component({
     selector: 'employee-non-payroll-trans',
     templateUrl: './employee-non-payroll-trans.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         TableModule,
         PaginatorModule,

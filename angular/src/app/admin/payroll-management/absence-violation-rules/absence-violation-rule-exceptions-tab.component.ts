@@ -16,6 +16,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { CreateOrEditAbsenceViolationRuleExceptionModalComponent } from '../absence-violation-rule-exceptions/create-or-edit-absence-violation-rule-exception-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * Exception tab of the absence violation rule page: employees the rule skips for a period, in LHRMS column order
@@ -25,6 +26,7 @@ import { CreateOrEditAbsenceViolationRuleExceptionModalComponent } from '../abse
     selector: 'absenceViolationRuleExceptionsTab',
     templateUrl: './absence-violation-rule-exceptions-tab.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         TableModule,
         PaginatorModule,

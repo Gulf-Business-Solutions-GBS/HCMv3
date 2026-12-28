@@ -17,6 +17,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
 import { attachEffectiveDatedPrefill } from '@app/shared/common/effective-dated/attach-effective-dated-prefill';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 @Component({
     selector: 'createOrEditBudgetingGroupRateDetailModal',
@@ -54,7 +55,7 @@ export class CreateOrEditBudgetingGroupRateDetailModalComponent extends AppCompo
             record: this.budgetingGroupRateDetail,
             isNew: this.isNew,
             keys: () => ({ BudgetingGroupId: this.budgetingGroupRateDetail().budgetingGroupId }),
-            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat('dd/MM/yyyy'))),
+            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat(resolveTenantDateFormat('date')))),
         });
     }
     readonly budgetingGroups = signal<SimpleLookupDto[]>([]);

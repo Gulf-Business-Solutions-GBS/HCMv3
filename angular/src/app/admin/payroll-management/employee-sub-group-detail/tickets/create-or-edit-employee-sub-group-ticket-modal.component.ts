@@ -18,6 +18,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
 import { attachEffectiveDatedPrefill } from '@app/shared/common/effective-dated/attach-effective-dated-prefill';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 @Component({
     selector: 'createOrEditEmployeeSubGroupTicketModal',
@@ -49,7 +50,7 @@ export class CreateOrEditEmployeeSubGroupTicketModalComponent extends AppCompone
                 EmployeeSubGroupId: this.record().employeeSubGroupId,
                 TicketTypeId: this.record().ticketTypeId,
             }),
-            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat('dd/MM/yyyy'))),
+            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat(resolveTenantDateFormat('date')))),
         });
     }
     readonly ticketTypes = signal<TicketTypeDto[]>([]);

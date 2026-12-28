@@ -16,6 +16,7 @@ import {
     ReportRunStatus,
     ReportDestinationMethod,
 } from '@shared/service-proxies/service-proxies';
+import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 
 /**
  * Run history for one report schedule, with a per-recipient drill-down.
@@ -31,7 +32,7 @@ import {
 @Component({
     templateUrl: './report-schedule-runs.component.html',
     animations: [appModuleAnimation()],
-    imports: [SubHeaderComponent, BusyIfDirective, FormsModule, LocalizePipe, DatePipe],
+    imports: [LuxonFormatPipe, SubHeaderComponent, BusyIfDirective, FormsModule, LocalizePipe, DatePipe],
 })
 export class ReportScheduleRunsComponent extends AppComponentBase implements OnInit {
     private _service = inject(ReportSchedulesServiceProxy);

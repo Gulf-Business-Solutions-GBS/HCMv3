@@ -19,6 +19,8 @@ import { DateTime } from 'luxon';
 import { finalize } from 'rxjs/operators';
 import { SubHeaderComponent } from '../../../shared/common/sub-header/sub-header.component';
 import { BusyIfDirective } from '../../../../shared/utils/busy-if.directive';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /**
  * HR's list of leave plans (legacy back-office <c>LeavePlanner_ListView</c>, "Leave Plan").
@@ -32,6 +34,7 @@ import { BusyIfDirective } from '../../../../shared/utils/busy-if.directive';
     templateUrl: './leave-plans.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         SubHeaderComponent,
         BusyIfDirective,
         NgTemplateOutlet,
@@ -111,15 +114,19 @@ export class LeavePlansComponent extends AppComponentBase {
     }
 
     showMenu(event: Event, record: LeavePlanDto, menu: TieredMenu): void {
-        this.activeMenuItems.set([
+        this.activeMenuItems.set(this.getMenuItems(record));
+        menu.toggle(event);
+    }
+
+    getMenuItems(record: LeavePlanDto): MenuItem[] {
+        return [
             {
                 label: this.l('Delete'),
                 icon: 'pi pi-trash',
                 disabled: !this.permission.isGranted('Pages.PersonnelAdministration.LeavePlans.Delete'),
                 command: () => this.delete(record),
             },
-        ]);
-        menu.toggle(event);
+        ];
     }
 
     delete(record: LeavePlanDto): void {
@@ -141,7 +148,7 @@ export class LeavePlansComponent extends AppComponentBase {
     }
 
     date(value: DateTime | undefined): string {
-        return value && value.year > 1 ? value.toFormat('dd/MM/yyyy') : '';
+        return value && value.year > 1 ? value.toFormat(resolveTenantDateFormat('date')) : '';
     }
 
     /** A plan with no workflow status was recorded without approval; it is not given a status it never had. */

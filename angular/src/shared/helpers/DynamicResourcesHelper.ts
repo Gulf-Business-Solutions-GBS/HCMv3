@@ -51,6 +51,9 @@ export class DynamicResourcesHelper {
             AppConsts.appBaseUrl + '/assets/common/styles/metronic-customize.min.css',
             AppConsts.appBaseUrl + '/assets/common/styles/themes/' + theme + '/metronic-customize.min.css',
             AppConsts.appBaseUrl + '/assets/common/styles/metronic-customize-angular.min.css',
+            // The Pinnacle logo palette and the buttons-on-top dialogs, for every theme. Before the theme's own
+            // extra stylesheets (below), so a theme that has a palette of its own keeps it.
+            AppConsts.appBaseUrl + '/assets/common/styles/pinnacle-brand.min.css',
         ].concat(DynamicResourcesHelper.getAdditionalThemeAssets());
 
         DynamicResourcesHelper.setBodyAttributes();

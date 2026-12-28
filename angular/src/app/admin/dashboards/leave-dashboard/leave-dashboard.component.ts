@@ -36,6 +36,7 @@ import { HelpPageDirective } from '@app/shared/help/help-page.directive';
 import { CountUpDirective } from '../shared/count-up.directive';
 import { DashboardExportMenuComponent } from '../shared/dashboard-export-menu.component';
 import { PERIOD_PRESETS, PeriodPreset, periodOf, presetLabelKey, scopeLabel } from '../shared/dashboard-shared';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /** Which list the detail panel is showing. */
 type DetailKind = 'onLeaveToday' | 'notReturned' | 'startingSoon' | 'returningSoon' | 'pending' | 'period' | 'day';
@@ -222,7 +223,7 @@ export class LeaveDashboardComponent extends AppComponentBase implements OnInit 
             case 'period':
                 return this.l('LeaveDashboard_LeaveInPeriod');
             case 'day':
-                return this.l('LeaveDashboard_OutOnDay', this.detailDay()?.toFormat('dd/MM/yyyy'));
+                return this.l('LeaveDashboard_OutOnDay', this.detailDay()?.toFormat(resolveTenantDateFormat('date')));
             default:
                 return '';
         }

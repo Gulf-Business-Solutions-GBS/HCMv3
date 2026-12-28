@@ -26,7 +26,7 @@
                             [ngModel]="fromDate()"
                             (ngModelChange)="fromDate.set($event)"
                             name="annualLeaveAsOnDate"
-                            dateFormat="dd/mm/yy"
+
                             [showIcon]="true"
                             styleClass="w-100" />
                     </div>
@@ -76,7 +76,7 @@
                                     @for (col of columns(); track col.field) {
                                         <td [style.min-width.px]="col.width">
                                             @if (col.isDate) {
-                                                {{ record[col.field] | luxonFormat: 'dd/MM/yyyy' }}
+                                                {{ record[col.field] | luxonFormat: 'date' }}
                                             } @else {
                                                 {{ record[col.field] }}
                                             }

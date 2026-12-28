@@ -88,12 +88,7 @@
                         <ng-template #body let-record="$implicit">
                             <tr>
                                 <td style="width: 130px" [hidden]="!canChange">
-                                    <button
-                                        type="button"
-                                        class="btn btn-primary btn-sm dropdown-toggle"
-                                        (click)="showMenu($event, record, actionsMenu)">
-                                        <i class="fa fa-cog"></i> {{ 'Actions' | localize }}
-                                    </button>
+                                    <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                 </td>
                                 <td>
                                     @switch (status(record)) {
@@ -111,8 +106,8 @@
                                 <td>{{ record.newsTypeNameEn }}</td>
                                 <td>{{ record.title }}</td>
                                 <td dir="auto">{{ record.titleAr }}</td>
-                                <td>{{ record.issueDate | luxonFormat: 'dd/MM/yyyy' }}</td>
-                                <td>{{ record.expiryDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                <td>{{ record.issueDate | luxonFormat: 'date' }}</td>
+                                <td>{{ record.expiryDate | luxonFormat: 'date' }}</td>
                                 <td>{{ record.organizationUnitTypeNameEn }}</td>
                                 <!-- Only announcements saved before the unit became required have none: everyone sees those. -->
                                 <td>{{ record.organizationUnitDisplayName || ('Everyone' | localize) }}</td>

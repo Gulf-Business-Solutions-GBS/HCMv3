@@ -77,18 +77,12 @@
                                                 ] | permissionAny
                                             )
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 150px">{{ record.employeeProjectId }}</td>
                                     <td style="min-width: 200px">{{ record.projectNameEn }}</td>
-                                    <td style="min-width: 130px">{{ record.startDate | luxonFormat:'yyyy-MM-dd' }}</td>
-                                    <td style="min-width: 130px">{{ record.endDate | luxonFormat:'yyyy-MM-dd' }}</td>
+                                    <td style="min-width: 130px">{{ record.startDate | luxonFormat: 'date' }}</td>
+                                    <td style="min-width: 130px">{{ record.endDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 130px">{{ record.percentage }}</td>
                                 </tr>
                             </ng-template>

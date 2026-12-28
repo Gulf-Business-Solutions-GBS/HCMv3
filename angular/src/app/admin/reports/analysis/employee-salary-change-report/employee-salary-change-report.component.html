@@ -130,10 +130,10 @@
                                     }
                                     <td style="min-width: 130px">{{ employeeStatusLabel(record.status) }}</td>
                                     <td style="min-width: 170px">
-                                        {{ record.parameterStartDate | luxonFormat: 'dd/MM/yyyy' }}
+                                        {{ record.parameterStartDate | luxonFormat: 'date' }}
                                     </td>
                                     <td style="min-width: 170px">
-                                        {{ record.parameterEndDate | luxonFormat: 'dd/MM/yyyy' }}
+                                        {{ record.parameterEndDate | luxonFormat: 'date' }}
                                     </td>
 
                                     @for (component of record.components; track component.wageTypeCode) {

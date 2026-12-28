@@ -24,6 +24,7 @@ import { EssListHeadComponent } from '../shared/ess-list-head.component';
 import { EssListPagerComponent } from '../shared/ess-list-pager.component';
 import { MyRequestComponentBase } from '../my-request-component-base';
 import { HelpPageDirective } from '@app/shared/help/help-page.directive';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /**
  * Self-service missing-punch reports.
@@ -67,7 +68,7 @@ export class MyPunchComponent extends MyRequestComponentBase<MyPunchRequestDto> 
         {
             key: 'punchTime',
             label: 'PunchTime',
-            text: (row) => (row.transTime ? row.transTime.toFormat('HH:mm') : this.l('PunchTimeFromDuty')),
+            text: (row) => (row.transTime ? row.transTime.toFormat(resolveTenantDateFormat('time')) : this.l('PunchTimeFromDuty')),
             sort: (row) => row.transTime?.toFormat('HH:mm'),
         },
         { key: 'status', label: 'Status', text: (row) => this.statusLabel(row), filter: 'select' },
@@ -165,7 +166,7 @@ export class MyPunchComponent extends MyRequestComponentBase<MyPunchRequestDto> 
             { label: this.l('Employee'), value: this.employeeDisplay() },
             { label: this.l('PunchType'), value: this.typeName(row) },
             { label: this.l('PunchDate'), value: this.detailDate(row.transDate) },
-            { label: this.l('PunchTime'), value: row.transTime?.toFormat('HH:mm') ?? '' },
+            { label: this.l('PunchTime'), value: row.transTime?.toFormat(resolveTenantDateFormat('time')) ?? '' },
         ];
     }
 }

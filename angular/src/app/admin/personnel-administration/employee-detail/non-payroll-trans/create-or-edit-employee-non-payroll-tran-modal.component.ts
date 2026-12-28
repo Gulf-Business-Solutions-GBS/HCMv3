@@ -19,6 +19,7 @@ import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
 import { SelectModule } from 'primeng/select';
+import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 
 /**
  * One non-payroll transaction, laid out as legacy (LHRMS) EmployeeNonPayrollTrans: Employee, Wage Type, Amount,
@@ -32,6 +33,7 @@ import { SelectModule } from 'primeng/select';
     selector: 'createOrEditEmployeeNonPayrollTranModal',
     templateUrl: './create-or-edit-employee-non-payroll-tran-modal.component.html',
     imports: [
+        DateInputDirective,
         AppBsModalDirective,
         FormsModule,
         ValidationMessagesComponent,

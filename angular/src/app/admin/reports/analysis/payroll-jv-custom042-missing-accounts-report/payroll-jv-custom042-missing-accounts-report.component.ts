@@ -19,6 +19,7 @@ import {
     PayrollRunType,
 } from '@shared/service-proxies/service-proxies';
 import { GridReportFilterComponent } from '../shared/grid-report-filter.component';
+import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 
 /**
  * Payroll JV (Custom 042) "Missing Accounts" analysis grid report -- an exception listing of salary
@@ -29,6 +30,7 @@ import { GridReportFilterComponent } from '../shared/grid-report-filter.componen
     templateUrl: './payroll-jv-custom042-missing-accounts-report.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        LuxonFormatPipe,
         SubHeaderComponent,
         BusyIfDirective,
         FormsModule,

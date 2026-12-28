@@ -15,7 +15,7 @@
                         <strong>{{ presetLabel(preset()) }}</strong>
                         @if (dashboard(); as d) {
                             <span class="text-muted">
-                                {{ d.fromDate | luxonFormat: 'dd/MM/yyyy' }} – {{ d.toDate | luxonFormat: 'dd/MM/yyyy' }}
+                                {{ d.fromDate | luxonFormat: 'date' }} – {{ d.toDate | luxonFormat: 'date' }}
                             </span>
                         }
                     </span>
@@ -89,11 +89,11 @@
                         <div class="row g-3 mb-3">
                             <div class="col-6">
                                 <label class="form-label">{{ 'FromDate' | localize }}</label>
-                                <p-datepicker [ngModel]="draftFrom()" (ngModelChange)="draftFrom.set($event)" dateFormat="dd/mm/yy" [showIcon]="true" styleClass="w-100" />
+                                <p-datepicker [ngModel]="draftFrom()" (ngModelChange)="draftFrom.set($event)" [showIcon]="true" styleClass="w-100" />
                             </div>
                             <div class="col-6">
                                 <label class="form-label">{{ 'ToDate' | localize }}</label>
-                                <p-datepicker [ngModel]="draftTo()" (ngModelChange)="draftTo.set($event)" dateFormat="dd/mm/yy" [showIcon]="true" styleClass="w-100" />
+                                <p-datepicker [ngModel]="draftTo()" (ngModelChange)="draftTo.set($event)" [showIcon]="true" styleClass="w-100" />
                             </div>
                         </div>
                     } @else {
@@ -158,7 +158,7 @@
                         <button data-help-loc="LeaveDashboard_LeaveDaysInPeriod" type="button" class="ld-kpi" [class.active]="detailKind() === 'period'" (click)="showDetail('period')">
                             <span class="ld-kpi-value" [countUp]="d.kpis.leaveDaysInPeriod" [countUpDecimals]="1"></span>
                             <span class="ld-kpi-label">{{ 'LeaveDashboard_LeaveDaysInPeriod' | localize }}</span>
-                            <span class="ld-kpi-sub">{{ d.fromDate | luxonFormat: 'dd/MM/yyyy' }} – {{ d.toDate | luxonFormat: 'dd/MM/yyyy' }}</span>
+                            <span class="ld-kpi-sub">{{ d.fromDate | luxonFormat: 'date' }} – {{ d.toDate | luxonFormat: 'date' }}</span>
                         </button>
                     </div>
 
@@ -318,7 +318,7 @@
                                                             <div class="text-muted fs-7">{{ r.employeeCode }} · {{ r.organizationUnitName }}</div>
                                                         </td>
                                                         <td>{{ typeNameOf(r) }}</td>
-                                                        <td class="text-nowrap">{{ r.endDate.plus({ days: 1 }) | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                                        <td class="text-nowrap">{{ r.endDate.plus({ days: 1 }) | luxonFormat: 'date' }}</td>
                                                     </tr>
                                                 }
                                             </tbody>
@@ -359,7 +359,7 @@
                                                             <div class="text-muted fs-7">{{ r.employeeCode }} · {{ r.organizationUnitName }}</div>
                                                         </td>
                                                         <td>{{ typeNameOf(r) }}</td>
-                                                        <td class="text-nowrap">{{ r.endDate.plus({ days: 1 }) | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                                        <td class="text-nowrap">{{ r.endDate.plus({ days: 1 }) | luxonFormat: 'date' }}</td>
                                                         <td class="text-end fw-bold text-danger">{{ r.daysOverdue }}</td>
                                                     </tr>
                                                 }
@@ -409,8 +409,8 @@
                                         <td>{{ employeeName(r) }}</td>
                                         <td>{{ r.organizationUnitName }}</td>
                                         <td>{{ typeNameOf(r) }}</td>
-                                        <td>{{ r.startDate | luxonFormat: 'dd/MM/yyyy' }}</td>
-                                        <td>{{ r.endDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                        <td>{{ r.startDate | luxonFormat: 'date' }}</td>
+                                        <td>{{ r.endDate | luxonFormat: 'date' }}</td>
                                         <td class="text-end">{{ r.totalLeaveDays | number: '1.0-1' }}</td>
                                         @if (detailKind() === 'notReturned') {
                                             <td class="text-end fw-bold text-danger">{{ r.daysOverdue }}</td>

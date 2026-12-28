@@ -51,16 +51,10 @@
                                     ] | permissionAny
                                 )
                             ">
-                            <button
-                                type="button"
-                                class="btn btn-primary btn-sm dropdown-toggle"
-                                (click)="showMenu($event, record, actionsMenu)">
-                                <i class="fa fa-cog"></i>
-                                {{ 'Actions' | localize }}
-                            </button>
+                            <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                         </td>
-                        <td>{{ record.accountedTo | luxonFormat: 'yyyy-MM-dd' }}</td>
-                        <td>{{ record.runPayrollUpto | luxonFormat: 'yyyy-MM-dd' }}</td>
+                        <td>{{ record.accountedTo | luxonFormat: 'date' }}</td>
+                        <td>{{ record.runPayrollUpto | luxonFormat: 'date' }}</td>
                         <td>
                             <i class="fa" [class.fa-check]="record.personLocked" [class.fa-times]="!record.personLocked"></i>
                         </td>

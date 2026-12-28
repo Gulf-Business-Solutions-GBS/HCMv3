@@ -37,7 +37,7 @@
                             <div class="mb-5">
                                 <label class="form-label" for="StartEndRange">{{ 'DateRange' | localize }}</label>
                                 <p-datepicker
-                                    dateFormat="dd/mm/yy"
+
                                     inputId="StartEndRange"
                                     name="StartEndRange"
                                     dateRangePickerLuxonModifier
@@ -123,7 +123,7 @@
                                         {{ record.browserInfo }}
                                     </td>
                                     <td>
-                                        {{ record.creationTime | luxonFormat: 'F' }}
+                                        {{ record.creationTime | luxonFormat: 'dateTimeSeconds' }}
                                     </td>
                                     <td>
                                         @if (record.result === 'Success') {

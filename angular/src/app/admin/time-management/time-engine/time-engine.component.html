@@ -145,7 +145,7 @@
                             <ng-template #body let-record="$implicit">
                                 <tr>
                                     <td style="min-width: 170px">
-                                        {{ record.actionDateTime | luxonFormat: 'yyyy-MM-dd HH:mm' }}
+                                        {{ record.actionDateTime | luxonFormat: 'dateTime' }}
                                     </td>
                                     <td style="min-width: 150px">{{ record.userName }}</td>
                                     <td style="min-width: 130px">{{ statusText(record.executionStatus) }}</td>

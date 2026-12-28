@@ -22,6 +22,7 @@ import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { EmployeeBasicPayFormComponent } from './employee-basic-pay-form.component';
 import { attachEffectiveDatedPrefill } from '@app/shared/common/effective-dated/attach-effective-dated-prefill';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /** A Basic Pay Detail line being edited; the key identifies it on screen, as a new line has no id yet. */
 interface BasicPayLineRow {
@@ -91,7 +92,7 @@ export class CreateOrEditEmployeeBasicPayModalComponent extends AppComponentBase
             record: this.record,
             isNew: this.isNew,
             keys: () => ({ EmployeeId: this.employeeId() }),
-            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat('dd/MM/yyyy'))),
+            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat(resolveTenantDateFormat('date')))),
         });
     }
 

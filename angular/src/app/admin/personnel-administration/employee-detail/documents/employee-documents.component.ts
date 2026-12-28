@@ -18,11 +18,13 @@ import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { CreateOrEditEmployeeDocumentModalComponent } from './create-or-edit-employee-document-modal.component';
 import { EmployeeDocumentMovementsModalComponent } from './employee-document-movements-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 @Component({
     selector: 'employee-documents',
     templateUrl: './employee-documents.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         TableModule,
         PaginatorModule,

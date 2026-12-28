@@ -23,6 +23,7 @@ import { CookieConsentService } from '@shared/common/session/cookie-consent.serv
 import { LocaleMappingService } from '@shared/locale-mapping.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { DateTimeService } from '@app/shared/common/timing/date-time.service';
+import { luxonFormatToPrimeNg, tenantDateFormats } from '@shared/utils/tenant-date-format';
 
 export function appInitializerFactory(injector: Injector, platformLocation: PlatformLocation) {
     return () => {
@@ -210,6 +211,14 @@ function registerLocales(
 }
 
 async function registerPrimeNGLocale(injector: Injector): Promise<void> {
+    await loadPrimeNGLocale(injector);
+
+    // After the language file, which carries a date format of its own: the calendar component shows and
+    // accepts dates in the tenant's Date Edit Mask (General Settings), like every other date field.
+    injector.get(PrimeNG).setTranslation({ dateFormat: luxonFormatToPrimeNg(tenantDateFormats().dateEdit) });
+}
+
+async function loadPrimeNGLocale(injector: Injector): Promise<void> {
     const primeNGLocale = convertAbpLocaleToPrimeNGLocale(abp.localization.currentLanguage.name);
 
     if (primeNGLocale === 'en') {

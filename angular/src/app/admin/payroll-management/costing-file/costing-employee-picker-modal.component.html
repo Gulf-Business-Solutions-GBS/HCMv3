@@ -32,7 +32,7 @@
                         @if (args()?.payInDate) {
                             <div>
                                 <span class="text-muted me-2">{{ 'EndDate' | localize }}:</span>
-                                <span class="fw-bold">{{ args()?.payInDate | luxonFormat: 'dd/MM/yyyy' }}</span>
+                                <span class="fw-bold">{{ args()?.payInDate | luxonFormat: 'date' }}</span>
                             </div>
                         }
                         <div class="ms-auto">

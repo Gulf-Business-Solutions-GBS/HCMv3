@@ -42,6 +42,7 @@ import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 import { PayrollRunEmployeePickerModalComponent } from './payroll-run-employee-picker-modal.component';
 import { PayrollRetroReviewModalComponent } from './payroll-retro-review-modal.component';
 import { HelpPageDirective } from '@app/shared/help/help-page.directive';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /**
  * Port of the legacy Payroll Engine run screen
@@ -627,7 +628,7 @@ export class PayrollEngineComponent extends AppComponentBase implements OnInit, 
     /** A date input's "yyyy-MM-dd" as the engine's "dd/MM/yyyy" text (RunPayrollEngineInput.PayrollEngineDateFormat). */
     private toEngineDate(dateInput: string): string {
         // Locale pinned to 'en': under Arabic the default locale would write Arabic-Indic digits the server cannot read.
-        return DateTime.fromFormat(dateInput, 'yyyy-MM-dd', { locale: 'en' }).toFormat('dd/MM/yyyy');
+        return DateTime.fromFormat(dateInput, 'yyyy-MM-dd', { locale: 'en' }).toFormat(resolveTenantDateFormat('date'));
     }
 
     private toDateInput(value: DateTime | undefined): string {
@@ -635,7 +636,7 @@ export class PayrollEngineComponent extends AppComponentBase implements OnInit, 
     }
 
     private formatDate(value: DateTime | undefined): string {
-        return value ? value.toFormat('dd/MM/yyyy') : '';
+        return value ? value.toFormat(resolveTenantDateFormat('date')) : '';
     }
 
     private splitCodes(codes: string): string[] {

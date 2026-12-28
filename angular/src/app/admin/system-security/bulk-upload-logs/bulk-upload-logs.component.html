@@ -84,20 +84,14 @@
                                         [hidden]="
                                             !(['Pages.SystemSecurity.BulkUploadLogs.Edit', 'Pages.SystemSecurity.BulkUploadLogs.Delete'] | permissionAny)
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 150px">{{ 'ProfilePhoto' | localize }}</td>
                                     <td style="min-width: 200px">
                                         <span pTooltip="{{ record.employeeFullName }}" class="hide-overflown">{{ record.employeeFullName }}</span>
                                     </td>
-                                    <td style="min-width: 130px">{{ record.runTimeStamp | luxonFormat: 'yyyy-MM-dd HH:mm' }}</td>
-                                    <td style="min-width: 130px">{{ record.inPeriod | luxonFormat: 'yyyy-MM-dd' }}</td>
+                                    <td style="min-width: 130px">{{ record.runTimeStamp | luxonFormat: 'dateTime' }}</td>
+                                    <td style="min-width: 130px">{{ record.inPeriod | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 100px">{{ record.status }}</td>
                                     <td style="min-width: 110px">
                                         <i class="fa" [class.fa-check]="record.stopFlag" [class.text-success]="record.stopFlag" [class.fa-times]="!record.stopFlag" [class.text-muted]="!record.stopFlag"></i>

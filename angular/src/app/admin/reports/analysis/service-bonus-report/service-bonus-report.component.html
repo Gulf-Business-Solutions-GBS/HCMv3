@@ -53,8 +53,8 @@
                                     @if (orgLevels.isShown(1)) {
                                         <td>{{ record.orgLevel1 }}</td>
                                     }
-                                    <td>{{ record.joiningDate | luxonFormat: 'dd/MM/yyyy' }}</td>
-                                    <td>{{ record.serviceDueDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                    <td>{{ record.joiningDate | luxonFormat: 'date' }}</td>
+                                    <td>{{ record.serviceDueDate | luxonFormat: 'date' }}</td>
                                     <td>{{ record.servicePeriod }}</td>
                                     <td>{{ record.amount }}</td>
                                     <td>{{ record.arrearAmount }}</td>

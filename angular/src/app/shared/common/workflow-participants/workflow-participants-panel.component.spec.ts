@@ -129,7 +129,7 @@ describe('WorkflowParticipantsPanelComponent delegations', () => {
         const rows = Array.from(fixture.nativeElement.querySelectorAll('.wf-parts__row')) as HTMLElement[];
         const submitted = rows.find((r) => (r.textContent || '').includes('Dummy Adam Carter'));
 
-        expect(submitted?.querySelector('.wf-parts__status .wf-parts__when')?.textContent).toContain('01 Mar 2026 09:05');
+        expect(submitted?.querySelector('.wf-parts__status .wf-parts__when')?.textContent).toContain('01/03/2026 09:05');
     });
 
     it('shows no date against an approver who has not acted yet', () => {

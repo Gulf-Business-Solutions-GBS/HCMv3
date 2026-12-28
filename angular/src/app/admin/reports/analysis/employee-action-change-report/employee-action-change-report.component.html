@@ -114,8 +114,8 @@
                                     </td>
                                     <td style="min-width: 220px">{{ record.employeeName }}</td>
                                     <td style="min-width: 180px">{{ record.actionTypeName }}</td>
-                                    <td style="min-width: 140px">{{ record.startDate | luxonFormat: 'dd/MM/yyyy' }}</td>
-                                    <td style="min-width: 140px">{{ record.endDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                    <td style="min-width: 140px">{{ record.startDate | luxonFormat: 'date' }}</td>
+                                    <td style="min-width: 140px">{{ record.endDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 180px">{{ record.component }}</td>
                                     @if (showValueColumns()) {
                                         <td style="min-width: 150px">{{ record.originalValue }}</td>
@@ -124,10 +124,10 @@
                                     }
                                     <td style="min-width: 160px">{{ record.createdBy }}</td>
                                     <td style="min-width: 160px">
-                                        {{ record.createdOn | luxonFormat: 'dd/MM/yyyy HH:mm' }}
+                                        {{ record.createdOn | luxonFormat: 'dateTime' }}
                                     </td>
                                     <td style="min-width: 160px">
-                                        {{ record.modifiedOn | luxonFormat: 'dd/MM/yyyy HH:mm' }}
+                                        {{ record.modifiedOn | luxonFormat: 'dateTime' }}
                                     </td>
                                     <td style="min-width: 160px">{{ record.modifiedBy }}</td>
                                 </tr>

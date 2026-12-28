@@ -20,6 +20,8 @@ import { BusyIfDirective } from '../../../../shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { CreateOrEditOvertimeBatchModalComponent } from './create-or-edit-overtime-batch-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /**
  * Department overtime batches (legacy Overtime Request): a manager or HR picks a unit and dates, enters the
@@ -30,6 +32,7 @@ import { CreateOrEditOvertimeBatchModalComponent } from './create-or-edit-overti
     templateUrl: './overtime-batches.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         SubHeaderComponent,
         BusyIfDirective,
         TableModule,
@@ -193,6 +196,6 @@ export class OvertimeBatchesComponent extends AppComponentBase implements OnInit
     }
 
     date(value: { toFormat(format: string): string; year?: number } | undefined): string {
-        return !value || (value.year !== undefined && value.year <= 1) ? '' : value.toFormat('yyyy-MM-dd');
+        return !value || (value.year !== undefined && value.year <= 1) ? '' : value.toFormat(resolveTenantDateFormat('date'));
     }
 }

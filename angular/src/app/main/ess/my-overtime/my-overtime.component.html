@@ -68,7 +68,7 @@
                                     @for (row of list.view(); track row.id) {
                                         <tr>
                                             <td>{{ typeName(row) }}</td>
-                                            <td>{{ row.effectiveDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                                            <td>{{ row.effectiveDate | luxonFormat: 'date' }}</td>
                                             <td>{{ row.overtimeHours }}</td>
                                             <td>
                                                 <!-- Blank until somebody has actually decided, so a pending

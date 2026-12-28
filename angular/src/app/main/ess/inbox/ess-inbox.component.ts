@@ -35,6 +35,8 @@ import {
     EssRequestDecision,
     EssRequestDetailModalComponent,
 } from '../shared/ess-request-detail-modal.component';
+import { DateInputDirective } from '@shared/common/dates/date-input.directive';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /** One inbox row, flattened for the grid: sortable scalars rather than nested bilingual pairs. */
 export interface EssInboxRow {
@@ -92,6 +94,8 @@ export interface EssInboxRow {
     styleUrls: ['./ess-inbox.component.less'],
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
+        DateInputDirective,
         CommonModule,
         FormsModule,
         TableModule,
@@ -660,7 +664,7 @@ export class EssInboxComponent extends AppComponentBase {
         this.act(() => this._inboxService.sendBack(input), 'RequestSentBack');
     }
 
-    private getMenuItems(row: EssInboxRow): MenuItem[] {
+    getMenuItems(row: EssInboxRow): MenuItem[] {
         const items: MenuItem[] = [
             {
                 label: this.l('Details'),

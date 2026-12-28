@@ -12,7 +12,7 @@
         <tbody>
             @for (record of records(); track record.id) {
                 <tr>
-                    <td>{{ record.period | luxonFormat: 'dd/MM/yyyy' }}</td>
+                    <td>{{ record.period | luxonFormat: 'date' }}</td>
                     <td class="text-end">{{ record.rate | number: '1.0-6' }}</td>
                     <td class="text-end">{{ record.number | number: '1.0-6' }}</td>
                     <td class="text-end">{{ record.amount | number: '1.0-6' }}</td>

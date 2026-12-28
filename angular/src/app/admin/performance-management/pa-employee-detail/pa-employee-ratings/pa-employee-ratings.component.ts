@@ -15,11 +15,13 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { CreateOrEditPAEmployeeRatingModalComponent } from './create-or-edit-pa-employee-rating-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 @Component({
     selector: 'pa-employee-ratings',
     templateUrl: './pa-employee-ratings.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         TableModule,
         PaginatorModule,

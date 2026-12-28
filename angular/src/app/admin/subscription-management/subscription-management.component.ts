@@ -33,11 +33,13 @@ import { BusyIfDirective } from '../../../shared/utils/busy-if.directive';
 import { ShowDetailModalComponent } from './show-detail-modal.component';
 import { LuxonFormatPipe } from '../../../shared/utils/luxon-format.pipe';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 @Component({
     templateUrl: './subscription-management.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         SubHeaderComponent,
         TabsetComponent,
         TabDirective,

@@ -18,6 +18,7 @@ import { ValidationMessagesComponent } from '@shared/utils/validation-messages.c
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { SelectModule } from 'primeng/select';
+import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 
 /**
  * Assigns one employee to one workflow role for a date range, laid out as legacy (LHRMS) EmployeeWorkflowRole:
@@ -33,7 +34,7 @@ import { SelectModule } from 'primeng/select';
 @Component({
     selector: 'createOrEditEmployeeWorkflowRoleModal',
     templateUrl: './create-or-edit-employee-workflow-role-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe, SelectModule],
+    imports: [DateInputDirective, AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe, SelectModule],
 })
 export class CreateOrEditEmployeeWorkflowRoleModalComponent extends AppComponentBase {
     private _service = inject(EmployeeWorkflowRolesServiceProxy);

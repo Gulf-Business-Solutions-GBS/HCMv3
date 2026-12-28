@@ -15,11 +15,13 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { CreateOrEditJobDescriptionResponsibilityModalComponent } from './create-or-edit-job-description-responsibility-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 @Component({
     selector: 'job-description-responsibilities',
     templateUrl: './job-description-responsibilities.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         TableModule,
         PaginatorModule,

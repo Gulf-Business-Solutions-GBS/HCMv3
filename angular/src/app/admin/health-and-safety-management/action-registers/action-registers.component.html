@@ -78,15 +78,9 @@
                                                 ] | permissionAny
                                             )
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
-                                    <td style="min-width: 130px">{{ record.actionDate | luxonFormat: 'DD' }}</td>
+                                    <td style="min-width: 130px">{{ record.actionDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 220px">{{ record.description }}</td>
                                     <td style="min-width: 100px">{{ record.incidentId }}</td>
                                     <td style="min-width: 100px">{{ record.riskId }}</td>

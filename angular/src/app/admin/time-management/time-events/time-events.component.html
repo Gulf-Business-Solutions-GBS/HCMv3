@@ -81,22 +81,16 @@
                                                 ] | permissionAny
                                             )
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 200px">
                                         <span pTooltip="{{ record.employeeFullNameEn }}" class="hide-overflown">{{ record.employeeFullNameEn }}</span>
                                     </td>
                                     <td style="min-width: 130px">
-                                        {{ record.transDate | luxonFormat:'yyyy-MM-dd' }}
+                                        {{ record.transDate | luxonFormat: 'date' }}
                                     </td>
                                     <td style="min-width: 110px">
-                                        {{ record.transTime | luxonFormat:'HH:mm' }}
+                                        {{ record.transTime | luxonFormat: 'time' }}
                                     </td>
                                     <td style="min-width: 150px">
                                         <span pTooltip="{{ record.transTypeName }}" class="hide-overflown">{{ record.transTypeName }}</span>

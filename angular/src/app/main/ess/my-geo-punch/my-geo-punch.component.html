@@ -209,7 +209,7 @@
                                     @for (row of ctx.todaysPunches; track row.id) {
                                         <tr>
                                             <td>{{ typeName(row) }}</td>
-                                            <td>{{ row.transTime | luxonFormat: 'HH:mm' }}</td>
+                                            <td>{{ row.transTime | luxonFormat: 'time' }}</td>
                                             <td>{{ rowWorkLocationName(row) || '-' }}</td>
                                             <td>
                                                 @if (row.workLocationNameEn && !row.punchInRange) {

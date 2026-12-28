@@ -54,13 +54,7 @@
                                     ] | permissionAny
                                 )
                             ">
-                            <button
-                                type="button"
-                                class="btn btn-primary btn-sm dropdown-toggle"
-                                (click)="showMenu($event, record, actionsMenu)">
-                                <i class="fa fa-cog"></i>
-                                {{ 'Actions' | localize }}
-                            </button>
+                            <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                         </td>
                         <td>{{ record.course }}</td>
                         <td>{{ record.institutionName }}</td>
@@ -68,8 +62,8 @@
                         <td>{{ record.certificate }}</td>
                         <td>{{ record.grade }}</td>
                         <td>{{ (record.certificationType === 1 ? 'Training' : 'Professional') | localize }}</td>
-                        <td>{{ record.startDate | luxonFormat: 'DD' }}</td>
-                        <td>{{ record.endDate | luxonFormat: 'DD' }}</td>
+                        <td>{{ record.startDate | luxonFormat: 'date' }}</td>
+                        <td>{{ record.endDate | luxonFormat: 'date' }}</td>
                     </tr>
                 </ng-template>
             </p-table>

@@ -40,6 +40,7 @@ import { AutoCompleteModule } from 'primeng/autocomplete';
 import { DateTime } from 'luxon';
 import { AttachmentsComponent } from '../../../shared/common/attachments/attachments.component';
 import { EssRequestFormMode } from '../my-exit-permit/exit-permit-form.component';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /** A colleague as the delegation search boxes show one: the id that is sent, and "1042 - Name". */
 export interface LeaveDelegateOption {
@@ -501,7 +502,7 @@ export class LeaveRequestFormComponent extends AppComponentBase implements OnIni
     returnKindMessage(preview: ReturnFromLeavePreviewDto): string {
         switch (preview.kind) {
             case LeaveReturnKind.Early:
-                return this.l('LeaveReturnKind_Early', preview.newEndDate?.toFormat('dd/MM/yyyy'));
+                return this.l('LeaveReturnKind_Early', preview.newEndDate?.toFormat(resolveTenantDateFormat('date')));
             case LeaveReturnKind.Late:
                 return this.l('LeaveReturnKind_Late', preview.daysDifference);
             default:

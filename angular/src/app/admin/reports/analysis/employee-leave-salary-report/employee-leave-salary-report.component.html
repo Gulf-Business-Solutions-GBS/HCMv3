@@ -75,8 +75,8 @@
                                     </td>
                                     <td style="min-width: 180px">{{ record.employeeName }}</td>
                                     <td style="min-width: 140px">{{ record.absenceTypeName }}</td>
-                                    <td style="min-width: 120px">{{ record.startDate | luxonFormat: 'dd/MM/yyyy' }}</td>
-                                    <td style="min-width: 120px">{{ record.endDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                    <td style="min-width: 120px">{{ record.startDate | luxonFormat: 'date' }}</td>
+                                    <td style="min-width: 120px">{{ record.endDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 100px">{{ record.startTime }}</td>
                                     <td style="min-width: 100px">{{ record.endTime }}</td>
                                     <td style="min-width: 120px">{{ record.absenceHours }}</td>

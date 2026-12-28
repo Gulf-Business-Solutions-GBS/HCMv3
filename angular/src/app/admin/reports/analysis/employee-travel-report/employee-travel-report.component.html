@@ -76,8 +76,8 @@
                                     <td style="min-width: 160px">{{ record.applicant }}</td>
                                     <td style="min-width: 140px">{{ record.travelCode }}</td>
                                     <td style="min-width: 140px">{{ record.travelType }}</td>
-                                    <td style="min-width: 140px">{{ record.startDate | luxonFormat: 'dd/MM/yyyy' }}</td>
-                                    <td style="min-width: 140px">{{ record.endDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                    <td style="min-width: 140px">{{ record.startDate | luxonFormat: 'date' }}</td>
+                                    <td style="min-width: 140px">{{ record.endDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 160px">{{ record.jobTitle }}</td>
                                     <td style="min-width: 160px">{{ record.workLocation }}</td>
                                     @if (orgLevels.isShown(1)) {

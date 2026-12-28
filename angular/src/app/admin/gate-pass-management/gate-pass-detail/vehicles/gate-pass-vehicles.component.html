@@ -53,17 +53,11 @@
                                     ] | permissionAny
                                 )
                             ">
-                            <button
-                                type="button"
-                                class="btn btn-primary btn-sm dropdown-toggle"
-                                (click)="showMenu($event, record, actionsMenu)">
-                                <i class="fa fa-cog"></i>
-                                {{ 'Actions' | localize }}
-                            </button>
+                            <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                         </td>
                         <td>{{ record.vehicleTypeNameEn }}</td>
                         <td>{{ record.vehiclePlateNumber }}</td>
-                        <td>{{ record.vehicleDocExpiryDate | luxonFormat: 'DD' }}</td>
+                        <td>{{ record.vehicleDocExpiryDate | luxonFormat: 'date' }}</td>
                         <td>{{ record.vehicleBrandNameEn }}</td>
                         <td>{{ record.vehicleModelNameEn }}</td>
                     </tr>

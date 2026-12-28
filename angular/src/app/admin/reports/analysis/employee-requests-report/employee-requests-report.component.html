@@ -90,7 +90,7 @@
                                 <tr>
                                     <td style="min-width: 140px">{{ record.requestNumber }}</td>
                                     <td style="min-width: 140px">
-                                        {{ record.createdDate | luxonFormat: 'dd/MM/yyyy' }}
+                                        {{ record.createdDate | luxonFormat: 'date' }}
                                     </td>
                                     <td style="min-width: 120px">
                                         <span pTooltip="{{ record.employeeCode }}" class="hide-overflown">

@@ -261,14 +261,7 @@
                                             </td>
                                         }
                                         <td style="min-width: 110px" (click)="$event.stopPropagation()">
-                                            <button
-                                                type="button"
-                                                class="btn btn-primary btn-sm dropdown-toggle"
-                                                data-help-loc="Actions"
-                                                (click)="showMenu($event, record, actionsMenu)">
-                                                <i class="fa fa-cog"></i>
-                                                {{ 'Actions' | localize }}
-                                            </button>
+                                            <row-actions data-help-loc="Actions" [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                         </td>
                                         <td style="min-width: 160px">
                                             {{ record.typeName }}
@@ -300,7 +293,7 @@
                                             <span pTooltip="{{ record.summary }}">{{ record.summary }}</span>
                                         </td>
                                         <td style="min-width: 150px">
-                                            {{ record.submittedOn | luxonFormat: 'dd MMM yyyy' }}
+                                            {{ record.submittedOn | luxonFormat: 'date' }}
                                         </td>
                                         <td style="min-width: 120px" data-help-loc="Step">{{ record.stepLabel }}</td>
                                         <td style="min-width: 150px">

@@ -36,11 +36,13 @@ import { SelectModule } from 'primeng/select';
  * lookup).</p>
  */
 import { NameArFromNameEnDirective } from '@shared/utils/name-ar-from-name-en.directive';
+import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 
 @Component({
     selector: 'createOrEditEmployeeVisaInfoModal',
     templateUrl: './create-or-edit-employee-visa-info-modal.component.html',
     imports: [
+        DateInputDirective,
         NameArFromNameEnDirective,
         AppBsModalDirective,
         FormsModule,

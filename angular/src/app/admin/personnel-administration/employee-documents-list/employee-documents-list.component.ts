@@ -22,6 +22,7 @@ import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * Every employee's documents in one list (legacy Transactions > Personnel Administration > "Document",
@@ -32,6 +33,7 @@ import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
     templateUrl: './employee-documents-list.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         SubHeaderComponent,
         BusyIfDirective,
         FormsModule,

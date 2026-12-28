@@ -94,7 +94,7 @@
                                         </span>
                                     </td>
                                     <td style="min-width: 220px">{{ record.employeeName }}</td>
-                                    <td style="min-width: 140px">{{ record.startDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                    <td style="min-width: 140px">{{ record.startDate | luxonFormat: 'date' }}</td>
                                     @if (orgLevels.isShown(1)) {
                                         <td style="min-width: 160px">{{ record.orgLevel1 }}</td>
                                     }

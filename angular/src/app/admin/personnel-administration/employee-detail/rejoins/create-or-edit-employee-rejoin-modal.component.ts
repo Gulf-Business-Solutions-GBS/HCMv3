@@ -19,6 +19,7 @@ import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { DateTime } from 'luxon';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 import { SelectModule } from 'primeng/select';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /** What saving does with one balance, given the ticks. */
 type Outcome = 'none' | 'kept' | 'zeroed' | 'opened' | 'notCarried' | 'recovered' | 'merged';
@@ -192,7 +193,7 @@ export class CreateOrEditEmployeeRejoinModalComponent extends AppComponentBase {
             case 'kept':
                 return this.l('RejoinBalanceKept');
             case 'zeroed':
-                return this.l('RejoinBalanceSetToZero', this.dayBefore()?.toFormat('dd/MM/yyyy') ?? '');
+                return this.l('RejoinBalanceSetToZero', this.dayBefore()?.toFormat(resolveTenantDateFormat('date')) ?? '');
             case 'opened':
                 return this.l('RejoinBalanceOpenedOnNewEmployee');
             case 'notCarried':

@@ -36,6 +36,7 @@ import {
     isPersonalDataFieldChanged,
     toPersonalDataFormValues,
 } from './personal-data-form.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * Self-service personnel-file updates (legacy Personal Data Update Request).
@@ -54,6 +55,7 @@ import {
     templateUrl: './my-personal-data.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         CommonModule,
         SubHeaderComponent,
         LocalizePipe,
@@ -200,7 +202,7 @@ export class MyPersonalDataComponent extends MyRequestComponentBase<MyPersonalDa
      * Every action, on every row, in the same order: the ones that do not apply to the row are greyed out
      * rather than left out, so the menu always looks the same.
      */
-    private menuItems(row: MyPersonalDataChangeDto): MenuItem[] {
+    menuItems(row: MyPersonalDataChangeDto): MenuItem[] {
         const item = (key: string, enabled: boolean, command: () => void): MenuItem => ({
             label: this.l(key),
             disabled: !enabled,

@@ -53,16 +53,10 @@
                                     ] | permissionAny
                                 )
                             ">
-                            <button
-                                type="button"
-                                class="btn btn-primary btn-sm dropdown-toggle"
-                                (click)="showMenu($event, record, actionsMenu)">
-                                <i class="fa fa-cog"></i>
-                                {{ 'Actions' | localize }}
-                            </button>
+                            <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                         </td>
                         <td>
-                            <a href="javascript:;" (click)="openRecord(record)">{{ record.startDate | luxonFormat: 'yyyy-MM-dd' }}</a>
+                            <a href="javascript:;" (click)="openRecord(record)">{{ record.startDate | luxonFormat: 'date' }}</a>
                         </td>
                         <td>{{ record.amount }}</td>
                         <td>{{ payTypeName(record.payType) }}</td>

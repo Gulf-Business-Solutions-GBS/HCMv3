@@ -15,6 +15,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { CreateOrEditDisciplinaryTypeDetailModalComponent } from '../disciplinary-type-details/create-or-edit-disciplinary-type-detail-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * Detail tab of the violation type page: its escalation steps (count and deduction type), as LHRMS showed them
@@ -24,6 +25,7 @@ import { CreateOrEditDisciplinaryTypeDetailModalComponent } from '../disciplinar
     selector: 'disciplinaryTypeStepsTab',
     templateUrl: './disciplinary-type-steps-tab.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         TableModule,
         PaginatorModule,

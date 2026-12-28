@@ -77,7 +77,7 @@
                                             <!-- Masked server-side: the full number is never sent to a list. -->
                                             <td>{{ row.accountNumMasked }}</td>
                                             <td>{{ row.ibanMasked }}</td>
-                                            <td>{{ row.startDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                                            <td>{{ row.startDate | luxonFormat: 'date' }}</td>
                                             <td>
                                                 <span class="badge" [ngClass]="statusClass(row)">{{ statusLabel(row) }}</span>
                                             </td>

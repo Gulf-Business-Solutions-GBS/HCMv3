@@ -20,6 +20,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { CreateOrEditAbsenceDedRuleDetailModalComponent } from '../../absence-ded-rule-details/create-or-edit-absence-ded-rule-detail-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * Details tab of the absence deduction rule page: the dated deduction lines of this rule.
@@ -31,6 +32,7 @@ import { CreateOrEditAbsenceDedRuleDetailModalComponent } from '../../absence-de
     selector: 'absenceDeductionRuleDetailsTab',
     templateUrl: './absence-deduction-rule-details-tab.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         FormsModule,
         TableModule,

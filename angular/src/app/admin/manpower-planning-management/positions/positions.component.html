@@ -117,13 +117,7 @@
                                                 ] | permissionAny
                                             )
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 100px">{{ record.code }}</td>
                                     <td style="min-width: 200px">
@@ -134,8 +128,8 @@
                                     </td>
                                     <td style="min-width: 180px">{{ record.jobTitleNameEn }}</td>
                                     <td style="min-width: 180px">{{ record.organizationUnitDisplayName }}</td>
-                                    <td style="min-width: 130px">{{ record.startDate | luxonFormat:'yyyy-MM-dd' }}</td>
-                                    <td style="min-width: 130px">{{ record.endDate | luxonFormat:'yyyy-MM-dd' }}</td>
+                                    <td style="min-width: 130px">{{ record.startDate | luxonFormat: 'date' }}</td>
+                                    <td style="min-width: 130px">{{ record.endDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 100px">
                                         <i class="fa" [class.fa-check]="record.vacant" [class.fa-times]="!record.vacant"></i>
                                     </td>

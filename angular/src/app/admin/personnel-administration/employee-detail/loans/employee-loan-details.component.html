@@ -77,8 +77,8 @@
                             </button>
                         }
                     </td>
-                    <td>{{ record.startDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                    <td>{{ installmentEndDate(record) | luxonFormat: 'yyyy-MM-dd' }}</td>
+                    <td>{{ record.startDate | luxonFormat: 'date' }}</td>
+                    <td>{{ installmentEndDate(record) | luxonFormat: 'date' }}</td>
                     <td>{{ record.amount }}</td>
                     <td>{{ record.remark }}</td>
                 </tr>
@@ -139,7 +139,7 @@
                             }
                         }
                     </td>
-                    <td>{{ record.recoveryDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                    <td>{{ record.recoveryDate | luxonFormat: 'date' }}</td>
                     <td>{{ record.recoveryAmount }}</td>
                     <td>{{ recoveryMethodName(record.loanRecoveryMethod) | localize }}</td>
                     <td>{{ record.comments }}</td>
@@ -193,7 +193,7 @@
                             </button>
                         }
                     </td>
-                    <td>{{ record.exemptionDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                    <td>{{ record.exemptionDate | luxonFormat: 'date' }}</td>
                     <td>{{ requestStatusLabel(record.workflowStatus) }}</td>
                     <td>{{ record.comments }}</td>
                 </tr>

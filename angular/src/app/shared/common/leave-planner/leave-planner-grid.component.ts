@@ -10,6 +10,7 @@ import {
     LeavePlannerRowDto,
 } from '@shared/service-proxies/service-proxies';
 import { Tooltip } from 'primeng/tooltip';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /** One column of the grid: a day of the month. */
 interface PlannerDay {
@@ -106,7 +107,7 @@ export class LeavePlannerGridComponent extends AppComponentBase {
     }
 
     private entryLabel(entry: LeavePlannerEntryDto): string {
-        const range = `${entry.startDate.toFormat('dd/MM/yyyy')} – ${entry.endDate.toFormat('dd/MM/yyyy')}`;
+        const range = `${entry.startDate.toFormat(resolveTenantDateFormat('date'))} – ${entry.endDate.toFormat(resolveTenantDateFormat('date'))}`;
         const type = this.isRtl ? entry.leaveTypeNameAr || entry.leaveTypeNameEn : entry.leaveTypeNameEn;
 
         switch (entry.kind) {

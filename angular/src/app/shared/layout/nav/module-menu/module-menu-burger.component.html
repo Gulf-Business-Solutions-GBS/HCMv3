@@ -10,7 +10,9 @@
 </button>
 
 @if (isOpen()) {
+    <div class="module-list-backdrop" aria-hidden="true" (click)="close()"></div>
     <nav id="module-burger-list" class="module-list module-list--burger" [attr.aria-label]="'Modules' | localize">
+        <div class="module-list__hint">{{ 'ModuleMenuHint' | localize }}</div>
         @for (module of moduleNavigation.modules(); track module.name) {
             <button
                 type="button"
@@ -18,7 +20,7 @@
                 [class.module-list__item--active]="module.name === moduleNavigation.activeModule()?.name"
                 [attr.aria-current]="module.name === moduleNavigation.activeModule()?.name ? 'true' : null"
                 (click)="select(module)">
-                <i [ngClass]="module.icon" aria-hidden="true"></i>
+                <i [ngClass]="module.icon | menuLineIcon" aria-hidden="true"></i>
                 <span>{{ module.name | localize }}</span>
             </button>
         }

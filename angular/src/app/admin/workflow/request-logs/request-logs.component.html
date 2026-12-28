@@ -47,10 +47,7 @@
                             <ng-template #body let-record="$implicit">
                                 <tr>
                                     <td style="width: 100px" [hidden]="!('Pages.Workflow.RequestLogs.Delete' | permission)">
-                                        <button type="button" class="btn btn-primary btn-sm dropdown-toggle" (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 100px">{{ record.workflowRequestId }}</td>
                                     <td style="min-width: 150px">{{ record.actionByNameEn }}</td>
@@ -59,7 +56,7 @@
                                     <td style="min-width: 100px">{{ record.actionDays }}</td>
                                     <td style="min-width: 120px">{{ platformLabel(record.platform) }}</td>
                                     <td style="min-width: 200px">{{ record.requestActionComment }}</td>
-                                    <td style="min-width: 160px">{{ record.actionDateTime | luxonFormat: 'yyyy-MM-dd HH:mm' }}</td>
+                                    <td style="min-width: 160px">{{ record.actionDateTime | luxonFormat: 'dateTime' }}</td>
                                 </tr>
                             </ng-template>
                         </p-table>

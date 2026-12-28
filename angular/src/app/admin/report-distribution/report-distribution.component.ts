@@ -20,6 +20,7 @@ import {
     ReportBurstDimension,
     EntityDto,
 } from '@shared/service-proxies/service-proxies';
+import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 
 /**
  * Report Distribution: the list of report schedules, with the row actions from the customer's
@@ -33,6 +34,7 @@ import {
     templateUrl: './report-distribution.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        LuxonFormatPipe,
         SubHeaderComponent,
         BusyIfDirective,
         FormsModule,

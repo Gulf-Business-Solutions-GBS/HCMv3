@@ -62,13 +62,7 @@
                             <ng-template #body let-record="$implicit">
                                 <tr>
                                     <td style="width: 130px; text-align: center">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showLanguageMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItemsForLanguage(record)" (more)="showLanguageMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td>
                                         <span [ngClass]="{ 'text-bold': defaultLanguageName === record.name }">
@@ -109,7 +103,7 @@
                                         }
                                     </td>
                                     <td>
-                                        {{ record.creationTime | luxonFormat: 'F' }}
+                                        {{ record.creationTime | luxonFormat: 'dateTimeSeconds' }}
                                     </td>
                                 </tr>
                             </ng-template>

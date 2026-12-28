@@ -17,6 +17,7 @@ import { BusyIfDirective } from '../../../../shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * The payee bank details of one bank, shown inside that bank's detail view (legacy Bank.PayeeBankDetail collection).
@@ -26,6 +27,7 @@ import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
     selector: 'payee-bank-details',
     templateUrl: './payee-bank-details.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         TableModule,
         PaginatorModule,

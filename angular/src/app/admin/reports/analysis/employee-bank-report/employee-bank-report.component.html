@@ -120,7 +120,7 @@
                                     <td style="min-width: 150px">{{ record.civilId }}</td>
                                     <td style="min-width: 180px">{{ record.bankName }}</td>
                                     <td style="min-width: 150px">
-                                        {{ record.effectiveDate | luxonFormat: 'dd/MM/yyyy' }}
+                                        {{ record.effectiveDate | luxonFormat: 'date' }}
                                     </td>
                                     @if (orgLevels.isShown(1)) {
                                         <td style="min-width: 160px">{{ record.orgLevel1 }}</td>

@@ -29,6 +29,7 @@ import { SubHeaderComponent } from '@app/shared/common/sub-header/sub-header.com
 import { EngineRunProgressComponent } from '@app/shared/common/engine-run-progress/engine-run-progress.component';
 import { ProjectCostEngineEmployeePickerModalComponent } from './project-cost-engine-employee-picker-modal.component';
 import { HelpPageDirective } from '@app/shared/help/help-page.directive';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /**
  * Port of the legacy Project Cost Engine screen as reworked in July-August 2026
@@ -472,7 +473,7 @@ export class ProjectCostEngineComponent extends AppComponentBase implements OnIn
     }
 
     private formatDate(value: DateTime | undefined): string {
-        return value ? value.toFormat('dd/MM/yyyy') : '';
+        return value ? value.toFormat(resolveTenantDateFormat('date')) : '';
     }
 
     private splitCodes(codes: string): string[] {

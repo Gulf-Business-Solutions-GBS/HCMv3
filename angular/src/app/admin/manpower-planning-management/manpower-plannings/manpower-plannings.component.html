@@ -59,13 +59,7 @@
                             <ng-template #body let-record="$implicit">
                                 <tr class="cursor-pointer" (click)="viewDetails(record)">
                                     <td style="width: 130px" (click)="$event.stopPropagation()">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 200px">{{ record.employeeFullNameEn }}</td>
                                     <td style="min-width: 200px">{{ record.organizationUnitDisplayName }}</td>

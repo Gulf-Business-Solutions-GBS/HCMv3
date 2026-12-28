@@ -21,6 +21,8 @@ import { SubHeaderComponent } from '@app/shared/common/sub-header/sub-header.com
 import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /**
  * Every employee's leave in one list (legacy Payroll Transaction > "Leave Transaction" menu item,
@@ -31,6 +33,7 @@ import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
     templateUrl: './employee-absences-list.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         SubHeaderComponent,
         BusyIfDirective,
         FormsModule,
@@ -142,7 +145,7 @@ export class EmployeeAbsencesListComponent extends AppComponentBase implements O
 
     /** The server sends an unset DateTime as 0001-01-01; legacy's list showed those as blank. */
     formatDate(value: DateTime | undefined): string {
-        return value?.isValid && value.year > 1 ? value.toFormat('yyyy-MM-dd') : '';
+        return value?.isValid && value.year > 1 ? value.toFormat(resolveTenantDateFormat('date')) : '';
     }
 
     /** Localization keys, as used in the edit form's drop-downs. */

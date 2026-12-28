@@ -20,6 +20,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
 import { attachEffectiveDatedPrefill } from '@app/shared/common/effective-dated/attach-effective-dated-prefill';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 @Component({
     selector: 'createOrEditRosterGroupScheduleModal',
@@ -59,7 +60,7 @@ export class CreateOrEditRosterGroupScheduleModalComponent extends AppComponentB
                 RosterGroupId: this.rosterGroupSchedule().rosterGroupId,
                 DutyPeriodId: this.rosterGroupSchedule().dutyPeriodId,
             }),
-            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat('dd/MM/yyyy'))),
+            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat(resolveTenantDateFormat('date')))),
         });
     }
     readonly rosterGroups = signal<RosterGroupDto[]>([]);

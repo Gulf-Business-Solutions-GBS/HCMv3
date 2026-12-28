@@ -88,10 +88,10 @@
                                         {{ record.documentTypeName }}
                                     </td>
                                     <td style="min-width: 140px">
-                                        {{ record.issueDate | luxonFormat: 'dd/MM/yyyy' }}
+                                        {{ record.issueDate | luxonFormat: 'date' }}
                                     </td>
                                     <td style="min-width: 140px">
-                                        {{ record.expiryDate | luxonFormat: 'dd/MM/yyyy' }}
+                                        {{ record.expiryDate | luxonFormat: 'date' }}
                                     </td>
                                     <td style="min-width: 160px">
                                         <span pTooltip="{{ record.documentPlace }}" class="hide-overflown">

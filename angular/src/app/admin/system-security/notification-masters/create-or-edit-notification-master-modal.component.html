@@ -159,7 +159,7 @@
                                                     @for (sample of result.samples ?? []; track sample.recordId) {
                                                         <tr>
                                                             <td>{{ sample.label }}</td>
-                                                            <td class="text-end text-muted">{{ sample.subjectDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                                                            <td class="text-end text-muted">{{ sample.subjectDate | luxonFormat: 'date' }}</td>
                                                         </tr>
                                                     }
                                                 </tbody>

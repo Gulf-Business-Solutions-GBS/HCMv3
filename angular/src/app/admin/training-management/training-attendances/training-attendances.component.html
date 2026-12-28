@@ -52,19 +52,13 @@
                                     <td
                                         style="width: 130px"
                                         [hidden]="!(['Pages.TrainingManagement.TrainingAttendances.Edit', 'Pages.TrainingManagement.TrainingAttendances.Delete'] | permissionAny)">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 200px">{{ record.trainingScheduleNameEn }}</td>
                                     <td style="min-width: 200px">
                                         <span pTooltip="{{ record.employeeCode }}" class="hide-overflown">{{ record.employeeCode }}</span>
                                     </td>
-                                    <td style="min-width: 130px">{{ record.dayDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                                    <td style="min-width: 130px">{{ record.dayDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 150px">{{ (record.attendance === 0 ? 'Present' : 'Absent') | localize }}</td>
                                 </tr>
                             </ng-template>

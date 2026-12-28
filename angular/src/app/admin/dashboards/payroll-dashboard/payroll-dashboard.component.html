@@ -14,7 +14,7 @@
                     <strong>{{ presetLabel(preset()) }}</strong>
                     @if (dashboard(); as d) {
                         <span class="text-muted">
-                            {{ d.fromDate | luxonFormat: 'dd/MM/yyyy' }} – {{ d.toDate | luxonFormat: 'dd/MM/yyyy' }}
+                            {{ d.fromDate | luxonFormat: 'date' }} – {{ d.toDate | luxonFormat: 'date' }}
                         </span>
                     }
                 </span>
@@ -81,11 +81,11 @@
                     <div class="row g-3 mb-3">
                         <div class="col-6">
                             <label class="form-label">{{ 'FromDate' | localize }}</label>
-                            <p-datepicker [ngModel]="draftFrom()" (ngModelChange)="draftFrom.set($event)" dateFormat="dd/mm/yy" [showIcon]="true" styleClass="w-100" />
+                            <p-datepicker [ngModel]="draftFrom()" (ngModelChange)="draftFrom.set($event)" [showIcon]="true" styleClass="w-100" />
                         </div>
                         <div class="col-6">
                             <label class="form-label">{{ 'ToDate' | localize }}</label>
-                            <p-datepicker [ngModel]="draftTo()" (ngModelChange)="draftTo.set($event)" dateFormat="dd/mm/yy" [showIcon]="true" styleClass="w-100" />
+                            <p-datepicker [ngModel]="draftTo()" (ngModelChange)="draftTo.set($event)" [showIcon]="true" styleClass="w-100" />
                         </div>
                     </div>
                 } @else {
@@ -497,7 +497,7 @@
                         <span class="text-muted fs-7">
                             {{ c.organizationUnitName }}
                             @if (c.joiningDate) {
-                                · {{ 'JoiningDate' | localize }}: {{ c.joiningDate | luxonFormat: 'dd/MM/yyyy' }}
+                                · {{ 'JoiningDate' | localize }}: {{ c.joiningDate | luxonFormat: 'date' }}
                             }
                             @if (c.month) {
                                 · {{ 'PayrollDashboard_CostCardHint' | localize: (c.month | luxonFormat: 'MMMM yyyy') }}

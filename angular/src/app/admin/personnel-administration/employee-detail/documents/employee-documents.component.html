@@ -40,13 +40,7 @@
                 <ng-template #body let-record="$implicit">
                     <tr>
                         <td>
-                            <button
-                                type="button"
-                                class="btn btn-primary btn-sm dropdown-toggle"
-                                (click)="showMenu($event, record, actionsMenu)">
-                                <i class="fa fa-cog"></i>
-                                {{ 'Actions' | localize }}
-                            </button>
+                            <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                         </td>
                         <td>{{ record.documentTypeName }}</td>
                         <td>
@@ -59,9 +53,9 @@
                             }
                         </td>
                         <td>{{ record.documentNum }}</td>
-                        <td>{{ record.issueDate | luxonFormat: 'DD' }}</td>
+                        <td>{{ record.issueDate | luxonFormat: 'date' }}</td>
                         <td>{{ record.description }}</td>
-                        <td>{{ record.expiryDate | luxonFormat: 'DD' }}</td>
+                        <td>{{ record.expiryDate | luxonFormat: 'date' }}</td>
                         <td>{{ record.docPlaceName }}</td>
                         <td>{{ record.daysLeft }}</td>
                         <td>

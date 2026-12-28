@@ -26,6 +26,7 @@ import {
     DocumentRequestFormValue,
     emptyDocumentRequestForm,
 } from './document-request-form.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * Self-service document requests, with the scan attached (legacy DocumentRequest.DocAttachment).
@@ -42,6 +43,7 @@ import {
     selector: 'ess-documents',
     templateUrl: './my-document.component.html',
     imports: [
+        RowActionsComponent,
         CommonModule,
         LocalizePipe,
         LuxonFormatPipe,
@@ -192,7 +194,7 @@ export class MyDocumentComponent extends MyRequestComponentBase<MyDocumentReques
      * Every action, on every row, in the same order: the ones that do not apply to the row are greyed out
      * rather than left out, so the menu always looks the same.
      */
-    private menuItems(row: MyDocumentRequestDto): MenuItem[] {
+    menuItems(row: MyDocumentRequestDto): MenuItem[] {
         const item = (key: string, enabled: boolean, command: () => void): MenuItem => ({
             label: this.l(key),
             disabled: !enabled,

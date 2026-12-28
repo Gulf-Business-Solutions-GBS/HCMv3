@@ -94,7 +94,7 @@
                                                 </div>
                                                 <div class="col-md-4 mb-5">
                                                     <label class="form-label">{{ 'BirthDate' | localize }}</label>
-                                                    <div class="form-control-plaintext">{{ summary.birthDate | luxonFormat: 'yyyy-MM-dd' }}</div>
+                                                    <div class="form-control-plaintext">{{ summary.birthDate | luxonFormat: 'date' }}</div>
                                                 </div>
                                                 <div class="col-md-4 mb-5">
                                                     <label class="form-label">{{ 'Nationality' | localize }}</label>
@@ -118,7 +118,7 @@
                                                 </div>
                                                 <div class="col-md-4 mb-5">
                                                     <label class="form-label">{{ 'UploadDate' | localize }}</label>
-                                                    <div class="form-control-plaintext">{{ summary.cvUploadDate | luxonFormat: 'yyyy-MM-dd' }}</div>
+                                                    <div class="form-control-plaintext">{{ summary.cvUploadDate | luxonFormat: 'date' }}</div>
                                                 </div>
                                             </div>
                                         } @else {

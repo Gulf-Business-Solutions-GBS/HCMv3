@@ -84,20 +84,14 @@
                             <ng-template #body let-record="$implicit">
                                 <tr>
                                     <td style="width: 130px">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td>{{ record.employeeCode }}</td>
                                     <td>{{ record.employeeFullNameEn }}</td>
                                     <td>{{ record.loanTypeName }}</td>
-                                    <td>{{ record.startDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                                    <td>{{ record.endDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                                    <td>{{ record.recoveryStartDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                                    <td>{{ record.startDate | luxonFormat: 'date' }}</td>
+                                    <td>{{ record.endDate | luxonFormat: 'date' }}</td>
+                                    <td>{{ record.recoveryStartDate | luxonFormat: 'date' }}</td>
                                     <td>{{ record.actualAmount }}</td>
                                     <td>{{ record.dueAmount }}</td>
                                     <td>{{ record.balanceDueAmount }}</td>

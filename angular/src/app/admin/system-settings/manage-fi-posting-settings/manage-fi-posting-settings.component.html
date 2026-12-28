@@ -38,13 +38,7 @@
                                     <td
                                         style="width: 130px"
                                         [hidden]="!('Pages.SystemSettings.FIPostingSettings.Edit' | permission)">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 200px">
                                         <i class="fa" [ngClass]="record.separateProvisionPosting ? 'fa-check text-success' : 'fa-times text-muted'"></i>

@@ -72,19 +72,13 @@
                                         [hidden]="
                                             !(['Pages.SystemSecurity.RetroReasonLogs.Edit', 'Pages.SystemSecurity.RetroReasonLogs.Delete'] | permissionAny)
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 200px">
                                         <span pTooltip="{{ record.employeeFullName }}" class="hide-overflown">{{ record.employeeFullName }}</span>
                                     </td>
-                                    <td style="min-width: 130px">{{ record.changedOn | luxonFormat: 'yyyy-MM-dd' }}</td>
-                                    <td style="min-width: 130px">{{ record.retroDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                                    <td style="min-width: 130px">{{ record.changedOn | luxonFormat: 'date' }}</td>
+                                    <td style="min-width: 130px">{{ record.retroDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 180px">
                                         <span pTooltip="{{ record.entityObjectName }}" class="hide-overflown">{{ record.entityObjectName }}</span>
                                     </td>

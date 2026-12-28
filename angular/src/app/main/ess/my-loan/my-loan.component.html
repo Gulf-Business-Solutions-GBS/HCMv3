@@ -83,8 +83,8 @@
                                             <td>{{ typeName(row) }}</td>
                                             <td>{{ row.actualAmount }}</td>
                                             <td>{{ row.fixedAmount }}</td>
-                                            <td>{{ row.startDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                                            <td>{{ row.endDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                                            <td>{{ row.startDate | luxonFormat: 'date' }}</td>
+                                            <td>{{ row.endDate | luxonFormat: 'date' }}</td>
                                             <td>
                                                 <span class="badge" [ngClass]="statusClass(row)">{{ statusLabel(row) }}</span>
                                             </td>

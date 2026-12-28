@@ -22,6 +22,8 @@ import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
+import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 
 /**
  * Create, view or correct one department overtime batch (legacy Overtime Request form): pick the department and
@@ -32,6 +34,7 @@ import { DateTime } from 'luxon';
     selector: 'createOrEditOvertimeBatchModal',
     templateUrl: './create-or-edit-overtime-batch-modal.component.html',
     imports: [
+        DateInputDirective,
         AppBsModalDirective,
         FormsModule,
         Tooltip,
@@ -246,10 +249,10 @@ export class CreateOrEditOvertimeBatchModalComponent extends AppComponentBase {
     }
 
     date(value: DateTime | undefined): string {
-        return !value || value.year <= 1 ? '' : value.toFormat('yyyy-MM-dd');
+        return !value || value.year <= 1 ? '' : value.toFormat(resolveTenantDateFormat('date'));
     }
 
     time(value: DateTime | undefined): string {
-        return !value || value.year <= 1900 ? '' : value.toFormat('HH:mm');
+        return !value || value.year <= 1900 ? '' : value.toFormat(resolveTenantDateFormat('time'));
     }
 }

@@ -108,7 +108,7 @@
                                 <tr>
                                     <td>{{ record.empCode }}</td>
                                     <td>{{ record.employee }}</td>
-                                    <td>{{ record.runTimeStamp | luxonFormat: 'dd/MM/yyyy HH:mm:ss' }}</td>
+                                    <td>{{ record.runTimeStamp | luxonFormat: 'dateTimeSeconds' }}</td>
                                     <td>
                                         @if (record.status === 0) {
                                             <span class="badge badge-light-success">{{ 'Success' | localize }}</span>

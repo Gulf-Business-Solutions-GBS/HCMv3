@@ -92,13 +92,7 @@
                                     <td
                                         style="width: 130px"
                                         [hidden]="!(['Pages.TrainingManagement.TrainingSchedules.Edit', 'Pages.TrainingManagement.TrainingSchedules.Delete'] | permissionAny)">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 120px">
                                         <span pTooltip="{{ record.code }}" class="hide-overflown">{{ record.code }}</span>
@@ -106,8 +100,8 @@
                                     <td style="min-width: 200px">{{ record.nameEn }}</td>
                                     <td style="min-width: 200px">{{ record.nameAr }}</td>
                                     <td style="min-width: 180px">{{ record.trainingCourseNameEn }}</td>
-                                    <td style="min-width: 130px">{{ record.startDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                                    <td style="min-width: 130px">{{ record.endDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                                    <td style="min-width: 130px">{{ record.startDate | luxonFormat: 'date' }}</td>
+                                    <td style="min-width: 130px">{{ record.endDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 100px">{{ unitName(record.unit) | localize }}</td>
                                     <td style="min-width: 100px">{{ record.number }}</td>
                                 </tr>

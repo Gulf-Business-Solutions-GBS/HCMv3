@@ -17,11 +17,13 @@ import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { CreateOrEditEmployeeRejoinModalComponent } from './create-or-edit-employee-rejoin-modal.component';
 import { RouterLink } from '@angular/router';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 @Component({
     selector: 'employee-rejoins',
     templateUrl: './employee-rejoins.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         TableModule,
         PaginatorModule,

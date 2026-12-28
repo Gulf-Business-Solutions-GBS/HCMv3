@@ -75,19 +75,13 @@
                                                 ] | permissionAny
                                             )
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 220px">{{ record.message }}</td>
-                                    <td style="min-width: 150px">{{ record.runTimeStamp | luxonFormat:'yyyy-MM-dd HH:mm' }}</td>
+                                    <td style="min-width: 150px">{{ record.runTimeStamp | luxonFormat: 'dateTime' }}</td>
                                     <td style="min-width: 180px">{{ record.employeeName }}</td>
                                     <td style="min-width: 100px">{{ record.status }}</td>
-                                    <td style="min-width: 130px">{{ record.inPeriod | luxonFormat:'yyyy-MM-dd' }}</td>
+                                    <td style="min-width: 130px">{{ record.inPeriod | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 110px">
                                         <i class="fa" [ngClass]="record.stopFlag ? 'fa-check text-success' : 'fa-times text-danger'"></i>
                                     </td>

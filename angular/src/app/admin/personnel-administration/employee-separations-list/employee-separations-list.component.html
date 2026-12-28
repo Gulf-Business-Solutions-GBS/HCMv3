@@ -110,19 +110,13 @@
                                                 ] | permissionAny
                                             )
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td>{{ record.employeeCode }}</td>
                                     <td>{{ record.employeeFullNameEn }}</td>
-                                    <td>{{ record.submissionDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                    <td>{{ record.submissionDate | luxonFormat: 'date' }}</td>
                                     <td>{{ record.noticePeriodDays }}</td>
-                                    <td>{{ record.lastDayInService | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                    <td>{{ record.lastDayInService | luxonFormat: 'date' }}</td>
                                     <td>{{ getSeparationTypeLabel(record.separationType) }}</td>
                                     <td>{{ record.separationReasonName }}</td>
                                 </tr>

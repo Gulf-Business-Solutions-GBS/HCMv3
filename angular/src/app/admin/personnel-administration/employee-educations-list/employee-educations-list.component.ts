@@ -19,6 +19,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * Every employee's education records in one list (legacy Personnel Administration "Education Details" menu item).
@@ -29,6 +30,7 @@ import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
     templateUrl: './employee-educations-list.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         SubHeaderComponent,
         BusyIfDirective,
         FormsModule,

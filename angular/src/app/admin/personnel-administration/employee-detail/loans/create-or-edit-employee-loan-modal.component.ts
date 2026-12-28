@@ -23,6 +23,7 @@ import { RecordDirectlyCheckComponent } from '@app/shared/common/record-directly
 import { AttachmentsComponent } from '@app/shared/common/attachments/attachments.component';
 import { EmployeeLoanDetailsComponent } from './employee-loan-details.component';
 import { SelectModule } from 'primeng/select';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 @Component({
     selector: 'createOrEditEmployeeLoanModal',
@@ -63,7 +64,7 @@ export class CreateOrEditEmployeeLoanModalComponent extends AppComponentBase {
             record: this.record,
             isNew: this.isNew,
             keys: () => ({ EmployeeId: this.record().employeeId }),
-            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat('dd/MM/yyyy'))),
+            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat(resolveTenantDateFormat('date')))),
         });
     }
 

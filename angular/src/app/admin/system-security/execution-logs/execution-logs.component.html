@@ -89,18 +89,12 @@
                                         [hidden]="
                                             !(['Pages.SystemSecurity.ExecutionLogs.Edit', 'Pages.SystemSecurity.ExecutionLogs.Delete'] | permissionAny)
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 150px">
                                         <span pTooltip="{{ record.userName }}" class="hide-overflown">{{ record.userName }}</span>
                                     </td>
-                                    <td style="min-width: 150px">{{ record.actionDateTime | luxonFormat: 'yyyy-MM-dd HH:mm' }}</td>
+                                    <td style="min-width: 150px">{{ record.actionDateTime | luxonFormat: 'dateTime' }}</td>
                                     <td style="min-width: 110px">{{ actionNames[record.action] | localize }}</td>
                                     <td style="min-width: 140px">{{ moduleNames[record.module] | localize }}</td>
                                     <td style="min-width: 150px">

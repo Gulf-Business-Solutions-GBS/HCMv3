@@ -134,7 +134,7 @@
                         <label class="form-label">{{ 'StartDate' | localize }} - {{ 'EndDate' | localize }}</label>
                         <div class="form-control bg-light">
                             @if (periodEnd()) {
-                                {{ periodStart() | luxonFormat: 'dd/MM/yyyy' }} - {{ periodEnd() | luxonFormat: 'dd/MM/yyyy' }}
+                                {{ periodStart() | luxonFormat: 'date' }} - {{ periodEnd() | luxonFormat: 'date' }}
                             } @else {
                                 &nbsp;
                             }

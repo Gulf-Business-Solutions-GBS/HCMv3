@@ -83,13 +83,7 @@
                                     <td
                                         style="width: 130px"
                                         [hidden]="!(['Pages.Workflow.RequestMasters.Edit', 'Pages.Workflow.RequestMasters.Delete'] | permissionAny)">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 120px">
                                         <span pTooltip="{{ record.code }}" class="hide-overflown">{{ record.code }}</span>

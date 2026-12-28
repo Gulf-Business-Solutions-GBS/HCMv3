@@ -76,20 +76,14 @@
                                                 ] | permissionAny
                                             )
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 130px">
-                                        <a href="javascript:;" (click)="viewDetails(record)">{{ record.auditDate | luxonFormat: 'DD' }}</a>
+                                        <a href="javascript:;" (click)="viewDetails(record)">{{ record.auditDate | luxonFormat: 'date' }}</a>
                                     </td>
                                     <td style="min-width: 180px">{{ record.locationName }}</td>
                                     <td style="min-width: 180px">{{ record.conductedByCode }}</td>
-                                    <td style="min-width: 130px">{{ record.reassessmentDate | luxonFormat: 'DD' }}</td>
+                                    <td style="min-width: 130px">{{ record.reassessmentDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 220px">{{ record.comments }}</td>
                                 </tr>
                             </ng-template>

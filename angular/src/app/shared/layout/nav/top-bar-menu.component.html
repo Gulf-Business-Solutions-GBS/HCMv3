@@ -101,7 +101,7 @@
 <ng-template #kt_menu_item_inner let-item="item" let-parentItem="parentItem">
     <!-- if menu item has icon -->
     @if (item.icon) {
-        <i class="menu-icon" [ngClass]="item.icon"></i>
+        <i class="menu-icon" [ngClass]="item.icon | menuLineIcon"></i>
     }
 
     <ng-container>

@@ -1,7 +1,7 @@
 <div [@routerTransition]>
     <sub-header [title]="'Notifications' | localize">
         <div role="actions">
-            <button class="btn btn-success" (click)="openNotificationSettingsModal()">
+            <button class="btn btn-primary" (click)="openNotificationSettingsModal()">
                 <i class="fa fa-cog btn-md-icon"></i>
                 <span class="d-none d-md-inline-block">
                     {{ 'NotificationSettings' | localize }}
@@ -22,7 +22,7 @@
                     <div class="row mb-4">
                         <div class="col-xl-6">
                             <p-datepicker
-                                dateFormat="dd/mm/yy"
+
                                 inputId="StartEndRange"
                                 name="StartEndRange"
                                 dateRangePickerLuxonModifier
@@ -53,7 +53,7 @@
                     <div class="row">
                         <div class="col-xl-12 text-end">
                             <div class="mb-5">
-                                <button class="btn btn-danger" (click)="deleteNotifications()">
+                                <button class="btn btn-primary" (click)="deleteNotifications()">
                                     <i class="la la-times"></i>
                                     {{ 'DeleteListedNotifications' | localize }}
                                 </button>

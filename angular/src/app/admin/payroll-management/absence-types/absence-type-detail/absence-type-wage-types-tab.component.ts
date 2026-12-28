@@ -18,12 +18,14 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { CreateOrEditWageTypeLeaveModalComponent } from '../../wage-type-leaves/create-or-edit-wage-type-leave-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /** Wage Types tab of the absence type detail page: wage types whose leave pay / provision uses this absence type. */
 @Component({
     selector: 'absenceTypeWageTypesTab',
     templateUrl: './absence-type-wage-types-tab.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         FormsModule,
         TableModule,

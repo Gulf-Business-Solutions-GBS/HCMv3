@@ -88,17 +88,11 @@
                                                 ] | permissionAny
                                             )
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 130px">{{ record.employeeCode }}</td>
                                     <td style="min-width: 220px">{{ record.employeeName }}</td>
-                                    <td style="min-width: 130px">{{ record.period | luxonFormat:'yyyy-MM-dd' }}</td>
+                                    <td style="min-width: 130px">{{ record.period | luxonFormat: 'date' }}</td>
                                 </tr>
                             </ng-template>
                         </p-table>

@@ -82,17 +82,11 @@
                             <ng-template #body let-record="$implicit">
                                 <tr>
                                     <td style="width: 130px">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td>{{ record.employeeCode }}</td>
                                     <td>{{ record.employeeFullNameEn }}</td>
-                                    <td>{{ record.effectiveDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                                    <td>{{ record.effectiveDate | luxonFormat: 'date' }}</td>
                                     <td>{{ record.overtimeTypeNameEn }}</td>
                                     <td>{{ record.overtimeHours }}</td>
                                     <td>{{ record.actualOvertimeHours }}</td>

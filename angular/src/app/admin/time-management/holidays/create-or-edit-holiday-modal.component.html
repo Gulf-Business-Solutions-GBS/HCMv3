@@ -139,7 +139,7 @@
                                         <tbody>
                                             @for (holidayPeriod of holidayPeriods(); track holidayPeriod.id) {
                                                 <tr>
-                                                    <td>{{ holidayPeriod.holidayDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                                    <td>{{ holidayPeriod.holidayDate | luxonFormat: 'date' }}</td>
                                                     <td class="text-end text-nowrap">
                                                         @if ('Pages.TimeManagement.HolidayPeriods.Edit' | permission) {
                                                             <button

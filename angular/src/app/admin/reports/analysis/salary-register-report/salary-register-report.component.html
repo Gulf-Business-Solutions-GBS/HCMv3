@@ -49,7 +49,7 @@
                                     @for (column of columns; track column.field) {
                                         <td style="min-width: 180px">
                                             @if (column.field === dateField) {
-                                                {{ record[column.field] | luxonFormat: 'dd/MM/yyyy' }}
+                                                {{ record[column.field] | luxonFormat: 'date' }}
                                             } @else {
                                                 <span pTooltip="{{ record[column.field] }}" class="hide-overflown">
                                                     {{ record[column.field] }}

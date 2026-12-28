@@ -20,6 +20,7 @@ import { CopyEmployeeSubGroupModalComponent } from './copy-employee-sub-group-mo
 import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * The sub groups of one employee group. Shown as a tab on the group's page -- a sub group always belongs to
@@ -29,6 +30,7 @@ import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
     selector: 'employee-sub-groups',
     templateUrl: './employee-sub-groups.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         FormsModule,
         NgClass,

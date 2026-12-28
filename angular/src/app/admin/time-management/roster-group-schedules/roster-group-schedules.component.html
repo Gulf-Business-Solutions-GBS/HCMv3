@@ -77,13 +77,7 @@
                                                 ] | permissionAny
                                             )
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 180px">
                                         <span pTooltip="{{ record.rosterGroupName }}" class="hide-overflown">{{ record.rosterGroupName }}</span>
@@ -92,10 +86,10 @@
                                         <span pTooltip="{{ record.dutyPeriodName }}" class="hide-overflown">{{ record.dutyPeriodName }}</span>
                                     </td>
                                     <td style="min-width: 130px">
-                                        {{ record.startDate | luxonFormat:'yyyy-MM-dd' }}
+                                        {{ record.startDate | luxonFormat: 'date' }}
                                     </td>
                                     <td style="min-width: 130px">
-                                        {{ record.endDate | luxonFormat:'yyyy-MM-dd' }}
+                                        {{ record.endDate | luxonFormat: 'date' }}
                                     </td>
                                     <td style="min-width: 100px">
                                         {{ record.startPoint }}

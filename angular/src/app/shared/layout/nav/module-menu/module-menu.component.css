@@ -29,8 +29,61 @@
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
 }
 
+/*
+ * The burger's panel: a wide sheet that hangs from the header at the edge of the screen, over a dimmed
+ * page, with roomy rows. The dropdown of the top menu (--more) keeps the compact list above.
+ */
 .module-list--burger {
+    position: fixed;
+    top: var(--bs-app-header-height, 60px);
     inset-inline-start: 0;
+    width: 380px;
+    max-width: 100%;
+    max-height: min(820px, calc(100vh - var(--bs-app-header-height, 60px) - 16px));
+    padding: 12px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: 12px 12px 32px rgba(18, 35, 74, 0.24);
+}
+
+.module-list-backdrop {
+    position: fixed;
+    inset: var(--bs-app-header-height, 60px) 0 0 0;
+    z-index: 105;
+    background: rgba(18, 35, 74, 0.42);
+}
+
+.module-list__hint {
+    padding: 6px 12px 10px;
+    color: var(--bs-gray-600);
+    font-size: 13px;
+}
+
+.module-list--burger .module-list__item {
+    gap: 14px;
+    min-height: 46px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.module-list--burger .module-list__item i {
+    flex: 0 0 22px;
+    color: var(--bs-primary);
+    font-size: 20px;
+    text-align: center;
+}
+
+.module-list--burger .module-list__item--active,
+.module-list--burger .module-list__item--active:hover {
+    background: var(--bs-primary-light);
+    color: var(--bs-body-color);
+    font-weight: 600;
+}
+
+.module-list--burger .module-list__item--active i {
+    color: var(--bs-primary);
 }
 
 .module-list--more {

@@ -17,6 +17,7 @@ import { BusyIfDirective } from '../../../../shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * Asset Types. Was a shared simple-lookup screen; legacy AssetType also has "Include In Workflow" (assets of
@@ -26,6 +27,7 @@ import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
     templateUrl: './asset-types.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         SubHeaderComponent,
         BusyIfDirective,
         FormsModule,

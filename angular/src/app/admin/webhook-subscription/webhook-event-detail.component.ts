@@ -17,12 +17,14 @@ import { MenuItem } from 'primeng/api';
 import { CreateOrEditWebhookSubscriptionModalComponent } from './create-or-edit-webhook-subscription-modal.component';
 import { LuxonFormatPipe } from '../../../shared/utils/luxon-format.pipe';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 @Component({
     templateUrl: './webhook-event-detail.component.html',
     styleUrls: ['./webhook-event-detail.component.css'],
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         SubHeaderComponent,
         BusyIfDirective,
         TableModule,

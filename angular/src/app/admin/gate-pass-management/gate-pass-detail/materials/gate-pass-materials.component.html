@@ -53,18 +53,12 @@
                                     ] | permissionAny
                                 )
                             ">
-                            <button
-                                type="button"
-                                class="btn btn-primary btn-sm dropdown-toggle"
-                                (click)="showMenu($event, record, actionsMenu)">
-                                <i class="fa fa-cog"></i>
-                                {{ 'Actions' | localize }}
-                            </button>
+                            <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                         </td>
                         <td>{{ record.itemCode }}</td>
                         <td>{{ record.itemName }}</td>
                         <td>{{ record.quantity }}</td>
-                        <td>{{ record.expectedReturnDate | luxonFormat: 'DD' }}</td>
+                        <td>{{ record.expectedReturnDate | luxonFormat: 'date' }}</td>
                         <td>{{ record.returnedQuantity }}</td>
                     </tr>
                 </ng-template>

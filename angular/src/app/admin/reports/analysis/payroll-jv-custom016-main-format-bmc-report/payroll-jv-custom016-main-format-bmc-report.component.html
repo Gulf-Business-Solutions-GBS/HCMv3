@@ -87,7 +87,7 @@
                                 <tr>
                                     <td style="min-width: 70px">{{ record.lineNumber }}</td>
                                     <td style="min-width: 120px">{{ record.journalRef }}</td>
-                                    <td style="min-width: 120px">{{ record.date | date: 'dd/MM/yyyy' }}</td>
+                                    <td style="min-width: 120px">{{ record.date | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 160px">{{ record.account }}</td>
                                     <td style="min-width: 120px">{{ record.suffix }}</td>
                                     <td style="min-width: 120px">{{ record.amount }}</td>

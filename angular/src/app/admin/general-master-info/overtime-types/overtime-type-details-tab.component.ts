@@ -17,6 +17,7 @@ import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { CreateOrEditOvertimeTypeDetailModalComponent } from '../overtime-type-details/create-or-edit-overtime-type-detail-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * Detail tab of the Overtime Type page: its dated rate rows (Start Date, End Date, Rate Type, Rate), as LHRMS
@@ -26,6 +27,7 @@ import { CreateOrEditOvertimeTypeDetailModalComponent } from '../overtime-type-d
     selector: 'overtimeTypeDetailsTab',
     templateUrl: './overtime-type-details-tab.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         TableModule,
         PaginatorModule,

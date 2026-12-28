@@ -51,15 +51,9 @@
                                     <td
                                         style="width: 130px"
                                         [hidden]="!('Pages.SystemSettings.TimeSettings.Edit' | permission)">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
-                                    <td style="min-width: 170px">{{ record.earliestEvaluationDate?.year > 1 ? (record.earliestEvaluationDate | luxonFormat:'yyyy-MM-dd') : '' }}</td>
+                                    <td style="min-width: 170px">{{ record.earliestEvaluationDate?.year > 1 ? (record.earliestEvaluationDate | luxonFormat: 'date') : '' }}</td>
                                     <td style="min-width: 170px">{{ record.futureEvaluationInDays }}</td>
                                     <td style="min-width: 150px"><i class="fa" [ngClass]="record.enableRosterDuty ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
                                     <td style="min-width: 220px"><i class="fa" [ngClass]="record.readonlyFiltersInRosterPlanner ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>

@@ -20,6 +20,8 @@ import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { DateTime } from 'luxon';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /**
  * Every employee's attendance in one list (legacy Transactions > Payroll Management > "Attendance" menu item). The
@@ -30,6 +32,7 @@ import { DateTime } from 'luxon';
     templateUrl: './employee-attendances-list.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         SubHeaderComponent,
         BusyIfDirective,
         FormsModule,
@@ -90,7 +93,7 @@ export class EmployeeAttendancesListComponent extends AppComponentBase implement
 
     /** A stored time as HH:mm, blank when none was entered (stored as the year-1 default or legacy's 1800-01-01). */
     timeText(value: DateTime | undefined): string {
-        return value && value.isValid && value.year > 1900 ? value.toFormat('HH:mm') : '';
+        return value && value.isValid && value.year > 1900 ? value.toFormat(resolveTenantDateFormat('time')) : '';
     }
 
     createRecord(): void {

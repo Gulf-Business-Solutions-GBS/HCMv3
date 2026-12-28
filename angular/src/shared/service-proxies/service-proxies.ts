@@ -371774,6 +371774,10 @@ export class TenantLoginInfoDto implements ITenantLoginInfoDto {
     creationTimeString!: string | undefined;
     startupDashboard!: string | undefined;
     disableNotificationWindow!: boolean;
+    dateEditMask!: string | undefined;
+    dateDisplayFormat!: string | undefined;
+    timeEditMask!: string | undefined;
+    timeDisplayFormat!: string | undefined;
 
     constructor(data?: ITenantLoginInfoDto) {
         if (data) {
@@ -371813,6 +371817,10 @@ export class TenantLoginInfoDto implements ITenantLoginInfoDto {
             this.creationTimeString = _data["creationTimeString"];
             this.startupDashboard = _data["startupDashboard"];
             this.disableNotificationWindow = _data["disableNotificationWindow"];
+            this.dateEditMask = _data["dateEditMask"];
+            this.dateDisplayFormat = _data["dateDisplayFormat"];
+            this.timeEditMask = _data["timeEditMask"];
+            this.timeDisplayFormat = _data["timeDisplayFormat"];
         }
     }
 
@@ -371852,6 +371860,10 @@ export class TenantLoginInfoDto implements ITenantLoginInfoDto {
         data["creationTimeString"] = this.creationTimeString;
         data["startupDashboard"] = this.startupDashboard;
         data["disableNotificationWindow"] = this.disableNotificationWindow;
+        data["dateEditMask"] = this.dateEditMask;
+        data["dateDisplayFormat"] = this.dateDisplayFormat;
+        data["timeEditMask"] = this.timeEditMask;
+        data["timeDisplayFormat"] = this.timeDisplayFormat;
         return data;
     }
 }
@@ -371880,6 +371892,10 @@ export interface ITenantLoginInfoDto {
     creationTimeString: string | undefined;
     startupDashboard: string | undefined;
     disableNotificationWindow: boolean;
+    dateEditMask: string | undefined;
+    dateDisplayFormat: string | undefined;
+    timeEditMask: string | undefined;
+    timeDisplayFormat: string | undefined;
 }
 
 export class TenantManagementSettingsEditDto implements ITenantManagementSettingsEditDto {

@@ -1,0 +1,24 @@
+<div class="row-actions">
+    @for (item of direct(); track item.label) {
+        <button
+            type="button"
+            class="row-actions__button"
+            [disabled]="item.disabled"
+            [title]="item.label"
+            [attr.aria-label]="item.label"
+            (click)="run(item, $event)">
+            <i [class]="item.icon" aria-hidden="true"></i>
+        </button>
+    }
+    @if (hasMore()) {
+        <button
+            type="button"
+            class="row-actions__button"
+            aria-haspopup="menu"
+            [title]="'MoreActions' | localize"
+            [attr.aria-label]="'MoreActions' | localize"
+            (click)="more.emit($event)">
+            <i class="pi pi-ellipsis-v" aria-hidden="true"></i>
+        </button>
+    }
+</div>

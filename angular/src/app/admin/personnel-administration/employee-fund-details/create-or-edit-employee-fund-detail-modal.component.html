@@ -39,7 +39,7 @@
                                     <option [ngValue]="undefined"></option>
                                     @for (fund of employeeFunds(); track fund.id) {
                                         <option [ngValue]="fund.id">
-                                            {{ fund.employeeCode }} - {{ fund.employeeFullNameEn }} ({{ fund.startDate | luxonFormat: 'yyyy-MM-dd' }} - {{ fund.endDate | luxonFormat: 'yyyy-MM-dd' }})
+                                            {{ fund.employeeCode }} - {{ fund.employeeFullNameEn }} ({{ fund.startDate | luxonFormat: 'date' }} - {{ fund.endDate | luxonFormat: 'date' }})
                                         </option>
                                     }
                                 </select>

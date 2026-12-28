@@ -29,7 +29,7 @@
                             [readOnly]="!editing()"
                             [workflowSteps]="workflowSteps()" />
                         @if (editing()) {
-                            <div class="d-flex justify-content-end gap-2">
+                            <div class="hcm-form-actions d-flex justify-content-end gap-2">
                                 <button type="button" class="btn btn-light fw-bold" [disabled]="saving()" (click)="cancelEditing()">
                                     {{ 'Cancel' | localize }}
                                 </button>

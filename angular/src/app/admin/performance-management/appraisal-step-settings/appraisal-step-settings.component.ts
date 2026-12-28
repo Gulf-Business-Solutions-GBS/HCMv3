@@ -18,6 +18,7 @@ import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { CreateOrEditAppraisalStepSettingModalComponent } from './create-or-edit-appraisal-step-setting-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * "Appraisal WF Setup" (legacy PARequest): per request master and step, what the people on that step of an
@@ -28,6 +29,7 @@ import { CreateOrEditAppraisalStepSettingModalComponent } from './create-or-edit
     templateUrl: './appraisal-step-settings.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         SubHeaderComponent,
         BusyIfDirective,
         FormsModule,

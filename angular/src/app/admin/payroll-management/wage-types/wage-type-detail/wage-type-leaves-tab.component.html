@@ -55,10 +55,7 @@
                     <td
                         style="width: 130px"
                         [hidden]="!(['Pages.PayrollManagement.WageTypeLeaves.Edit', 'Pages.PayrollManagement.WageTypeLeaves.Delete'] | permissionAny)">
-                        <button type="button" class="btn btn-primary btn-sm dropdown-toggle" (click)="showMenu($event, record, actionsMenu)">
-                            <i class="fa fa-cog"></i>
-                            {{ 'Actions' | localize }}
-                        </button>
+                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                     </td>
                     <td style="min-width: 220px">{{ record.absenceTypeName }}</td>
                 </tr>

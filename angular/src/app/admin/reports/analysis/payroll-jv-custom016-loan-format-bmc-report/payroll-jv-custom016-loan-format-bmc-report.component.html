@@ -100,8 +100,8 @@
                                         }}</span>
                                     </td>
                                     <td style="min-width: 100px">{{ record.mcsr }}</td>
-                                    <td style="min-width: 130px">{{ record.documentDate | date: 'dd/MM/yyyy' }}</td>
-                                    <td style="min-width: 130px">{{ record.dueDate | date: 'dd/MM/yyyy' }}</td>
+                                    <td style="min-width: 130px">{{ record.documentDate | luxonFormat: 'date' }}</td>
+                                    <td style="min-width: 130px">{{ record.dueDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 90px">{{ record.vat }}</td>
                                     <td style="min-width: 130px">{{ record.baseValue }}</td>
                                     <td style="min-width: 60px">{{ record.eColumn }}</td>

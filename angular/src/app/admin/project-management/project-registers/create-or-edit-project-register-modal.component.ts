@@ -23,6 +23,7 @@ import { ValidationMessagesComponent } from '@shared/utils/validation-messages.c
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
+import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 
 /** A Project Register Detail line being edited; the key identifies it on screen, as a new line has no id yet. */
 interface ProjectRegisterLineRow {
@@ -41,7 +42,7 @@ interface ProjectRegisterLineRow {
 @Component({
     selector: 'createOrEditProjectRegisterModal',
     templateUrl: './create-or-edit-project-register-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [DateInputDirective, AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
 })
 export class CreateOrEditProjectRegisterModalComponent extends AppComponentBase {
     private _service = inject(ProjectRegistersServiceProxy);

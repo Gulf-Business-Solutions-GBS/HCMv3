@@ -19,6 +19,7 @@ import {
     PayrollRunType,
 } from '@shared/service-proxies/service-proxies';
 import { GridReportFilterComponent } from '../shared/grid-report-filter.component';
+import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 
 /**
  * Payroll JV (Custom 016) "Main Format - BMC" (also covers "Main Format-New" for BMC) analysis grid
@@ -35,6 +36,7 @@ import { GridReportFilterComponent } from '../shared/grid-report-filter.componen
     templateUrl: './payroll-jv-custom016-main-format-bmc-report.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        LuxonFormatPipe,
         SubHeaderComponent,
         BusyIfDirective,
         FormsModule,

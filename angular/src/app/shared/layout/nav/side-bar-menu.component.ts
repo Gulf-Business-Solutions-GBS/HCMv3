@@ -15,13 +15,14 @@ import { MenuComponent, DrawerComponent, ToggleComponent, ScrollComponent } from
 import { NgTemplateOutlet, NgClass } from '@angular/common';
 import { Tooltip } from 'primeng/tooltip';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { MenuLineIconPipe } from './menu-line-icon.pipe';
 
 @Component({
     templateUrl: './side-bar-menu.component.html',
     selector: 'side-bar-menu',
     styleUrl: './side-bar-menu.component.css',
     encapsulation: ViewEncapsulation.None,
-    imports: [NgTemplateOutlet, NgClass, RouterLinkActive, Tooltip, RouterLink, LocalizePipe],
+    imports: [MenuLineIconPipe, NgTemplateOutlet, NgClass, RouterLinkActive, Tooltip, RouterLink, LocalizePipe],
 })
 export class SideBarMenuComponent extends AppComponentBase implements OnInit, AfterViewInit {
     private router = inject(Router);

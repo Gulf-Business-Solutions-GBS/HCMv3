@@ -150,7 +150,7 @@
                                     <td style="min-width: 220px">{{ record.employeeName }}</td>
                                     <td style="min-width: 120px">{{ record.status }}</td>
                                     <td style="min-width: 140px">
-                                        {{ record.joiningDate | luxonFormat: 'dd/MM/yyyy' }}
+                                        {{ record.joiningDate | luxonFormat: 'date' }}
                                     </td>
                                     <td style="min-width: 180px">{{ record.jobTitleName }}</td>
                                     @if (orgLevels.isShown(1)) {
@@ -175,7 +175,7 @@
                                         <td style="min-width: 160px">{{ record.orgLevel7 }}</td>
                                     }
                                     <td style="min-width: 150px">
-                                        {{ record.effectiveDate | luxonFormat: 'dd/MM/yyyy' }}
+                                        {{ record.effectiveDate | luxonFormat: 'date' }}
                                     </td>
                                     @for (wageTypeName of wageTypeNames(); track wageTypeName) {
                                         <td style="min-width: 150px">
@@ -189,13 +189,13 @@
                                     <td style="min-width: 180px">{{ record.sponsorName }}</td>
                                     <td style="min-width: 170px">{{ record.separationType }}</td>
                                     <td style="min-width: 160px">
-                                        {{ record.submissionDate | luxonFormat: 'dd/MM/yyyy' }}
+                                        {{ record.submissionDate | luxonFormat: 'date' }}
                                     </td>
                                     <td style="min-width: 170px">
-                                        {{ record.lastDayInService | luxonFormat: 'dd/MM/yyyy' }}
+                                        {{ record.lastDayInService | luxonFormat: 'date' }}
                                     </td>
                                     <td style="min-width: 150px">
-                                        {{ record.revokeDate | luxonFormat: 'dd/MM/yyyy' }}
+                                        {{ record.revokeDate | luxonFormat: 'date' }}
                                     </td>
                                     <td style="min-width: 160px">{{ record.serviceDuration }}</td>
                                     <td style="min-width: 100px">{{ record.age | number: '1.1-1' }}</td>

@@ -93,13 +93,7 @@
                                         [hidden]="
                                             !(['Pages.SystemSecurity.SysTenantConfigs.Edit', 'Pages.SystemSecurity.SysTenantConfigs.Delete'] | permissionAny)
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 150px">
                                         <span pTooltip="{{ record.key }}" class="hide-overflown">{{ record.key }}</span>
@@ -108,8 +102,8 @@
                                         <span pTooltip="{{ record.keyValue }}" class="hide-overflown">{{ record.keyValue }}</span>
                                     </td>
                                     <td style="min-width: 140px">{{ categoryNames[record.configCategory] | localize }}</td>
-                                    <td style="min-width: 130px">{{ record.startDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                                    <td style="min-width: 130px">{{ record.endDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                                    <td style="min-width: 130px">{{ record.startDate | luxonFormat: 'date' }}</td>
+                                    <td style="min-width: 130px">{{ record.endDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 220px">
                                         <span pTooltip="{{ record.configDescription }}" class="hide-overflown">{{ record.configDescription }}</span>
                                     </td>

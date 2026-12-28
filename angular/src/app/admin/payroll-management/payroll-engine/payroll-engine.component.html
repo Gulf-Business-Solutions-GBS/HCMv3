@@ -101,11 +101,11 @@
                                     </div>
                                     <div>
                                         <span class="text-muted me-2">{{ 'StartDate' | localize }}:</span>
-                                        <span class="fw-bold">{{ ctx.calendarMonthStart | luxonFormat: 'dd/MM/yyyy' }}</span>
+                                        <span class="fw-bold">{{ ctx.calendarMonthStart | luxonFormat: 'date' }}</span>
                                     </div>
                                     <div>
                                         <span class="text-muted me-2">{{ 'EndDate' | localize }}:</span>
-                                        <span class="fw-bold">{{ ctx.calendarMonthEnd | luxonFormat: 'dd/MM/yyyy' }}</span>
+                                        <span class="fw-bold">{{ ctx.calendarMonthEnd | luxonFormat: 'date' }}</span>
                                     </div>
                                 }
                             </div>
@@ -235,8 +235,8 @@
                                             {{ 'StartDate' | localize }} - {{ 'EndDate' | localize }}
                                         </div>
                                         <div class="fw-bold">
-                                            {{ simulationStart() | luxonFormat: 'dd/MM/yyyy' }} -
-                                            {{ simulationEnd() | luxonFormat: 'dd/MM/yyyy' }}
+                                            {{ simulationStart() | luxonFormat: 'date' }} -
+                                            {{ simulationEnd() | luxonFormat: 'date' }}
                                         </div>
                                     </div>
                                 }
@@ -327,7 +327,7 @@
                             <ng-template #body let-record="$implicit">
                                 <tr>
                                     <td style="min-width: 170px">
-                                        {{ record.actionDateTime | luxonFormat: 'yyyy-MM-dd HH:mm' }}
+                                        {{ record.actionDateTime | luxonFormat: 'dateTime' }}
                                     </td>
                                     <td style="min-width: 150px">{{ record.userName }}</td>
                                     <td style="min-width: 130px">{{ executionStatusText(record.executionStatus) }}</td>

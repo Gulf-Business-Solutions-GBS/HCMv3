@@ -93,13 +93,7 @@
                                                 ] | permissionAny
                                             )
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 120px">{{ record.code }}</td>
                                     <td style="min-width: 200px">
@@ -111,8 +105,8 @@
                                         }
                                     </td>
                                     <td style="min-width: 160px">{{ record.travelTypeNameEn }}</td>
-                                    <td style="min-width: 130px">{{ record.startDate | luxonFormat:'yyyy-MM-dd' }}</td>
-                                    <td style="min-width: 130px">{{ record.endDate | luxonFormat:'yyyy-MM-dd' }}</td>
+                                    <td style="min-width: 130px">{{ record.startDate | luxonFormat: 'date' }}</td>
+                                    <td style="min-width: 130px">{{ record.endDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 150px">{{ record.totalTravelCost }}</td>
                                     <td style="min-width: 220px">
                                         <span pTooltip="{{ record.comments }}" class="hide-overflown">{{ record.comments }}</span>

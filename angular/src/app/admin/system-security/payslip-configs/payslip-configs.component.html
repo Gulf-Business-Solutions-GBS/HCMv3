@@ -53,13 +53,7 @@
                                         [hidden]="
                                             !(['Pages.SystemSecurity.PayslipConfigs.Edit', 'Pages.SystemSecurity.PayslipConfigs.Delete'] | permissionAny)
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 220px">
                                         <span pTooltip="{{ record.emailTemplateNameEn }}" class="hide-overflown">{{ record.emailTemplateNameEn }}</span>

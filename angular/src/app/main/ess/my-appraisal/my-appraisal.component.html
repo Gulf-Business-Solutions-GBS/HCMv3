@@ -41,7 +41,7 @@
                                             <td>{{ employeeLabel(row) }}</td>
                                             <td>{{ pick(row.paCycleNameEn, row.paCycleNameAr) }}</td>
                                             <td>{{ pick(row.formTypeNameEn, row.formTypeNameAr) }}</td>
-                                            <td>{{ row.creationTime | luxonFormat: 'yyyy-MM-dd' }}</td>
+                                            <td>{{ row.creationTime | luxonFormat: 'date' }}</td>
                                             <td>
                                                 <span class="badge" [ngClass]="statusClass(row)">{{ statusLabel(row) }}</span>
                                             </td>

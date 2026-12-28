@@ -16,11 +16,13 @@ import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { CreateOrEditEmployeeSubGroupBenefitModalComponent } from './create-or-edit-employee-sub-group-benefit-modal.component';
 import { EmployeeSubGroupBenefitDetailsComponent } from './benefit-details/employee-sub-group-benefit-details.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 @Component({
     selector: 'employee-sub-group-benefits',
     templateUrl: './employee-sub-group-benefits.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         TableModule,
         PaginatorModule,

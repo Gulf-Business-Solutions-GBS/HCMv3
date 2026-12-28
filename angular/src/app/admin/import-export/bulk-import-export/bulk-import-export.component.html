@@ -311,7 +311,7 @@
                         <ng-template pTemplate="body" let-entry>
                             <tr>
                                 <td>{{ entry.recordNo }}</td>
-                                <td>{{ entry.runTimeStamp | luxonFormat: 'dd/MM/yyyy HH:mm:ss' }}</td>
+                                <td>{{ entry.runTimeStamp | luxonFormat: 'dateTimeSeconds' }}</td>
                                 <td>
                                     <!-- Legacy stored a raw int (0 = success, 1 = failure) and rendered no
                                          badge at all; the two grids were simply pre-filtered. -->

@@ -11,6 +11,10 @@
                         [attr.aria-pressed]="viewMode() === mode"
                         (click)="setViewMode(mode)">
                         @switch (mode) {
+                            @case ('tabs') {
+                                <i class="fa fa-folder-open"></i>
+                                <span class="d-none d-md-inline">{{ 'WorkbenchViewTabs' | localize }}</span>
+                            }
                             @case ('drawer') {
                                 <i class="fa fa-outdent"></i>
                                 <span class="d-none d-md-inline">{{ 'WorkbenchViewDrawer' | localize }}</span>
@@ -106,7 +110,7 @@
                             }
                         </div>
                         <div class="text-muted fs-7">
-                            <span>{{ 'JoiningDate' | localize }}: {{ emp.joiningDate | luxonFormat: 'DD' }}</span>
+                            <span>{{ 'JoiningDate' | localize }}: {{ emp.joiningDate | luxonFormat: 'date' }}</span>
                             @if (emp.payrollAreaName) {
                                 <span class="workbench-dot">{{ 'PayrollArea' | localize }}: {{ emp.payrollAreaName }}</span>
                             }
@@ -116,7 +120,7 @@
                         <span class="badge badge-light-danger fs-7 px-4 py-2">
                             {{ 'ExEmployee' | localize }}
                             @if (emp.lastDayInService) {
-                                &middot; {{ 'LastDayInService' | localize }} {{ emp.lastDayInService | luxonFormat: 'DD' }}
+                                &middot; {{ 'LastDayInService' | localize }} {{ emp.lastDayInService | luxonFormat: 'date' }}
                             }
                         </span>
                     } @else {
@@ -125,7 +129,7 @@
                 </div>
             </div>
 
-            <div class="workbench-body" [class.workbench-body--split]="isSplitOpen()">
+            <div class="workbench-body" [class.workbench-body--split]="isSplitOpen()" [class.workbench-body--tabs]="isTabs()">
                 <div #tilesGrid class="workbench-tiles" [style.--wb-tile-height.px]="tileHeight()">
                     @for (tile of tiles(); track tile.id) {
                         <button
@@ -141,7 +145,7 @@
                     }
                 </div>
 
-                @if (isSplitOpen()) {
+                @if (isInlineOpen()) {
                     <div class="card card-custom workbench-split">
                         <div class="card-body">
                             <ng-container [ngTemplateOutlet]="detail" />
@@ -196,9 +200,11 @@
                 <div class="text-muted fs-7">{{ employee()?.code }} &middot; {{ name(employee()?.fullNameEn, employee()?.fullNameAr) }}</div>
             </div>
             <span class="flex-grow-1"></span>
-            <button type="button" class="btn btn-icon btn-sm btn-light" [attr.aria-label]="'Close' | localize" (click)="closeTile()">
-                <i class="fa fa-times"></i>
-            </button>
+            @if (!isTabs()) {
+                <button type="button" class="btn btn-icon btn-sm btn-light" [attr.aria-label]="'Close' | localize" (click)="closeTile()">
+                    <i class="fa fa-times"></i>
+                </button>
+            }
         </div>
 
         <ul class="nav nav-tabs nav-line-tabs nav-stretch mb-5 fs-6 flex-nowrap text-nowrap overflow-auto">

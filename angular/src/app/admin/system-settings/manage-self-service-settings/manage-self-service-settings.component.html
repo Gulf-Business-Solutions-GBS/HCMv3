@@ -44,13 +44,7 @@
                                     <td
                                         style="width: 130px"
                                         [hidden]="!('Pages.SystemSettings.SelfServiceSettings.Edit' | permission)">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 220px">{{ redirectAfterWFApprovalLabels[record.redirectAfterWFApproval] | localize }}</td>
                                     <td style="min-width: 210px"><i class="fa" [ngClass]="record.allowPunchOutsideRange ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>

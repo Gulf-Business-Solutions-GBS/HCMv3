@@ -23,7 +23,7 @@
                         <div class="row align-items-center">
                             <div class="col-xl-12">
                                 <p-datepicker
-                                    dateFormat="dd/mm/yy"
+
                                     inputId="StartEndRange"
                                     name="StartEndRange"
                                     dateRangePickerLuxonModifier
@@ -99,7 +99,7 @@
                                         </span>
                                     </td>
                                     <td style="max-width: 250px">
-                                        {{ record.creationTime | luxonFormat: 'F' }}
+                                        {{ record.creationTime | luxonFormat: 'dateTimeSeconds' }}
                                     </td>
                                     <td style="max-width: 150px">
                                         @if (record.isPublished) {

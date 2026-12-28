@@ -338,8 +338,8 @@
                                                 </button>
                                             </td>
                                             <td>{{ typeName(row) }}</td>
-                                            <td>{{ row.startDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                                            <td>{{ row.endDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                                            <td>{{ row.startDate | luxonFormat: 'date' }}</td>
+                                            <td>{{ row.endDate | luxonFormat: 'date' }}</td>
                                             <td>{{ row.travelPurpose }}</td>
                                             <td class="text-end">{{ row.totalTravelCost | number: '1.3-3' }}</td>
                                             <td>
@@ -385,12 +385,12 @@
                                                                     <tr>
                                                                         <td>{{ legRoute(leg) }}</td>
                                                                         <td>
-                                                                            {{ leg.departureDate | luxonFormat: 'yyyy-MM-dd' }}
-                                                                            {{ leg.departureTime | luxonFormat: 'HH:mm' }}
+                                                                            {{ leg.departureDate | luxonFormat: 'date' }}
+                                                                            {{ leg.departureTime | luxonFormat: 'time' }}
                                                                         </td>
                                                                         <td>
-                                                                            {{ leg.arrivalDate | luxonFormat: 'yyyy-MM-dd' }}
-                                                                            {{ leg.arrivalTime | luxonFormat: 'HH:mm' }}
+                                                                            {{ leg.arrivalDate | luxonFormat: 'date' }}
+                                                                            {{ leg.arrivalTime | luxonFormat: 'time' }}
                                                                         </td>
                                                                         <td>{{ leg.totalNights }}</td>
                                                                         <td>

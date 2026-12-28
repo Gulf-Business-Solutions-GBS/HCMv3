@@ -118,7 +118,7 @@
                                     <td style="min-width: 220px">{{ record.employeeName }}</td>
                                     <td style="min-width: 130px">{{ employeeStatusLabel(record.status) }}</td>
                                     <td style="min-width: 150px">
-                                        {{ record.joiningDate | luxonFormat: 'dd/MM/yyyy' }}
+                                        {{ record.joiningDate | luxonFormat: 'date' }}
                                     </td>
                                     <td style="min-width: 180px">{{ record.jobTitleName }}</td>
                                     @if (orgLevels.isShown(1)) {
@@ -149,9 +149,9 @@
                                     <td style="min-width: 180px">{{ record.transportationTypeName }}</td>
                                     <td style="min-width: 150px">{{ record.serviceDurationYears }}</td>
                                     <td style="min-width: 160px">
-                                        {{ record.lastWorkingDay | luxonFormat: 'dd/MM/yyyy' }}
+                                        {{ record.lastWorkingDay | luxonFormat: 'date' }}
                                     </td>
-                                    <td style="min-width: 140px">{{ record.birthDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                    <td style="min-width: 140px">{{ record.birthDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 100px">{{ record.age }}</td>
                                 </tr>
                             </ng-template>

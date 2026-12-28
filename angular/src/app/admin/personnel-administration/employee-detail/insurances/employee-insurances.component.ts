@@ -17,11 +17,13 @@ import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { CreateOrEditEmployeeInsuranceModalComponent } from './create-or-edit-employee-insurance-modal.component';
 import { EmployeeInsuranceInstallmentsModalComponent } from './employee-insurance-installments-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 @Component({
     selector: 'employee-insurances',
     templateUrl: './employee-insurances.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         TableModule,
         PaginatorModule,

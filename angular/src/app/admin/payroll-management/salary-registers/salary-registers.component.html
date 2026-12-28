@@ -118,13 +118,7 @@
                                                 | permissionAny
                                             )
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 150px">
                                         <a [routerLink]="['/app/admin/salary-registers', record.id]" [title]="record.employeeName ?? ''">{{
@@ -132,8 +126,8 @@
                                         }}</a>
                                     </td>
                                     <td style="min-width: 160px">{{ record.payrollAreaName }}</td>
-                                    <td style="min-width: 140px">{{ record.forPeriod | luxonFormat: 'DD' }}</td>
-                                    <td style="min-width: 140px">{{ record.inPeriod | luxonFormat: 'DD' }}</td>
+                                    <td style="min-width: 140px">{{ record.forPeriod | luxonFormat: 'date' }}</td>
+                                    <td style="min-width: 140px">{{ record.inPeriod | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 140px">{{ record.payrollRunType === 0 ? ('Regular' | localize) : ('OffCycle' | localize) }}</td>
                                     <td style="min-width: 140px">
                                         {{
@@ -147,7 +141,7 @@
                                     <td style="min-width: 180px">{{ record.payrollReasonTypeName }}</td>
                                     <td style="min-width: 160px">
                                         @if (isSet(record.offCyclePaymentDate)) {
-                                            {{ record.offCyclePaymentDate | luxonFormat: 'DD' }}
+                                            {{ record.offCyclePaymentDate | luxonFormat: 'date' }}
                                         }
                                     </td>
                                     <td style="min-width: 100px">

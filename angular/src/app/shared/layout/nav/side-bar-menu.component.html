@@ -81,7 +81,7 @@
             <span class="menu-item-here"></span>
             @if (item.icon) {
                 <span class="menu-icon m-auto">
-                    <i [ngClass]="item.icon"></i>
+                    <i [ngClass]="item.icon | menuLineIcon"></i>
                 </span>
             }
             <span class="menu-title">{{ item.name | localize }}</span>
@@ -94,7 +94,7 @@
                     [class.menu-fav-on]="isFavorite(screen.screenKey)"
                     (click)="toggleFavorite($event, screen)"
                     [title]="(isFavorite(screen.screenKey) ? 'RemoveFromFavorites' : 'AddToFavorites') | localize">
-                    <i class="fa" [class.fa-star]="isFavorite(screen.screenKey)" [class.fa-star-o]="!isFavorite(screen.screenKey)"></i>
+                    <i class="pi" [class.pi-star-fill]="isFavorite(screen.screenKey)" [class.pi-star]="!isFavorite(screen.screenKey)"></i>
                 </span>
             }
         </a>
@@ -112,7 +112,7 @@
             <!-- if menu item has icon -->
             @if (item.icon) {
                 <span class="menu-icon m-auto">
-                    <i [ngClass]="item.icon"></i>
+                    <i [ngClass]="item.icon | menuLineIcon"></i>
                 </span>
             }
             <ng-container>
@@ -128,7 +128,7 @@
                     [class.menu-fav-on]="isFavorite(screen.screenKey)"
                     (click)="toggleFavorite($event, screen)"
                     [title]="(isFavorite(screen.screenKey) ? 'RemoveFromFavorites' : 'AddToFavorites') | localize">
-                    <i class="fa" [class.fa-star]="isFavorite(screen.screenKey)" [class.fa-star-o]="!isFavorite(screen.screenKey)"></i>
+                    <i class="pi" [class.pi-star-fill]="isFavorite(screen.screenKey)" [class.pi-star]="!isFavorite(screen.screenKey)"></i>
                 </span>
             }
                 }
@@ -154,7 +154,7 @@
             <!-- if menu item has icon -->
             @if (item.icon) {
                 <span class="menu-icon m-auto">
-                    <i [ngClass]="item.icon"></i>
+                    <i [ngClass]="item.icon | menuLineIcon"></i>
                 </span>
             }
             <ng-container>
@@ -170,7 +170,7 @@
                     [class.menu-fav-on]="isFavorite(screen.screenKey)"
                     (click)="toggleFavorite($event, screen)"
                     [title]="(isFavorite(screen.screenKey) ? 'RemoveFromFavorites' : 'AddToFavorites') | localize">
-                    <i class="fa" [class.fa-star]="isFavorite(screen.screenKey)" [class.fa-star-o]="!isFavorite(screen.screenKey)"></i>
+                    <i class="pi" [class.pi-star-fill]="isFavorite(screen.screenKey)" [class.pi-star]="!isFavorite(screen.screenKey)"></i>
                 </span>
             }
                 }

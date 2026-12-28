@@ -43,6 +43,7 @@ import { attachEffectiveDatedPrefill } from '@app/shared/common/effective-dated/
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 import { injectOrgLevelCaptions } from '@app/admin/reports/analysis/shared/org-level-captions';
 import { isUnderOrgUnit, orgLevelPath } from './org-level-path';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 const ORG_LEVELS = [1, 2, 3, 4, 5, 6, 7];
 
@@ -88,7 +89,7 @@ export class CreateOrEditEmployeeOrgAssignmentModalComponent extends AppComponen
             record: this.record,
             isNew: this.isNew,
             keys: () => ({ EmployeeId: this.record().employeeId }),
-            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat('dd/MM/yyyy'))),
+            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat(resolveTenantDateFormat('date')))),
         });
     }
 

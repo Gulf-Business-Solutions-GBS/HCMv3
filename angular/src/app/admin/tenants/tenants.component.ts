@@ -33,12 +33,14 @@ import { LuxonFormatPipe } from '../../../shared/utils/luxon-format.pipe';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { TieredMenu } from 'primeng/tieredmenu';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 @Component({
     templateUrl: './tenants.component.html',
     encapsulation: ViewEncapsulation.None,
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         SubHeaderComponent,
         FormsModule,
         EditionComboComponent,

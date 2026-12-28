@@ -80,7 +80,7 @@
                                     id="TravelCancellationRequest_StartDate"
                                     class="form-control"
                                     type="text"
-                                    [value]="(selectedTravel()?.startDate | luxonFormat: 'yyyy-MM-dd') ?? ''"
+                                    [value]="(selectedTravel()?.startDate | luxonFormat: 'date') ?? ''"
                                     disabled />
                             </div>
                             <div class="col-md-4 mb-5">
@@ -89,7 +89,7 @@
                                     id="TravelCancellationRequest_EndDate"
                                     class="form-control"
                                     type="text"
-                                    [value]="(selectedTravel()?.endDate | luxonFormat: 'yyyy-MM-dd') ?? ''"
+                                    [value]="(selectedTravel()?.endDate | luxonFormat: 'date') ?? ''"
                                     disabled />
                             </div>
                         </div>

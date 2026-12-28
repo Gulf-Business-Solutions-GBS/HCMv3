@@ -51,21 +51,15 @@
                                     ] | permissionAny
                                 )
                             ">
-                            <button
-                                type="button"
-                                class="btn btn-primary btn-sm dropdown-toggle"
-                                (click)="showMenu($event, record, actionsMenu)">
-                                <i class="fa fa-cog"></i>
-                                {{ 'Actions' | localize }}
-                            </button>
+                            <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                         </td>
-                        <td>{{ record.submissionDate | luxonFormat: 'DD' }}</td>
-                        <td>{{ record.lastDayInService | luxonFormat: 'DD' }}</td>
+                        <td>{{ record.submissionDate | luxonFormat: 'date' }}</td>
+                        <td>{{ record.lastDayInService | luxonFormat: 'date' }}</td>
                         <td>
                             <span class="badge badge-light-primary">{{ getSeparationTypeLabel(record.separationType) }}</span>
                         </td>
                         <td>{{ record.separationReasonName }}</td>
-                        <td>{{ record.revokeDate | luxonFormat: 'DD' }}</td>
+                        <td>{{ record.revokeDate | luxonFormat: 'date' }}</td>
                     </tr>
                 </ng-template>
             </p-table>

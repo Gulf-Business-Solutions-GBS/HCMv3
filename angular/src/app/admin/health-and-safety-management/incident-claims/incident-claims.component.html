@@ -80,19 +80,13 @@
                                                 ] | permissionAny
                                             )
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
-                                    <td style="min-width: 130px">{{ record.claimDate | luxonFormat: 'DD' }}</td>
+                                    <td style="min-width: 130px">{{ record.claimDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 100px">{{ record.incidentId }}</td>
                                     <td style="min-width: 120px">{{ record.amount }}</td>
                                     <td style="min-width: 120px">{{ record.currencyNameEn }}</td>
-                                    <td style="min-width: 130px">{{ record.paymentDate | luxonFormat: 'DD' }}</td>
+                                    <td style="min-width: 130px">{{ record.paymentDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 150px">{{ record.claimStatusNameEn }}</td>
                                 </tr>
                             </ng-template>

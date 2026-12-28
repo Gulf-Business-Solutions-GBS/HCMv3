@@ -42,6 +42,8 @@ import { EssListHeadComponent } from '../shared/ess-list-head.component';
 import { EssListPagerComponent } from '../shared/ess-list-pager.component';
 import { HelpPageDirective } from '@app/shared/help/help-page.directive';
 import { LeaveFormValue, LeaveRequestFormComponent, emptyLeaveForm } from './leave-request-form.component';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * Self-service leave, laid out like every other self-service request (the exit permit is the model): a list
@@ -62,6 +64,7 @@ import { LeaveFormValue, LeaveRequestFormComponent, emptyLeaveForm } from './lea
     styleUrls: ['./my-leave.component.less'],
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         CommonModule,
         FormsModule,
         SubHeaderComponent,
@@ -609,7 +612,7 @@ export class MyLeaveComponent extends AppComponentBase implements OnInit {
      * Every action, on every row, in the same order: the ones that do not apply to the row are greyed out
      * rather than left out, so the menu always looks the same.
      */
-    private menuItems(row: MyLeaveDto): MenuItem[] {
+    menuItems(row: MyLeaveDto): MenuItem[] {
         const pendingWithMe = !!row.hasPendingAmendment && (!!row.pendingIsDraft || !!row.pendingIsSentBack);
         const leaveWithMe = !!row.isDraft || !!row.isSentBack;
         const item = (key: string, enabled: boolean, command: () => void): MenuItem => ({
@@ -839,7 +842,7 @@ export class MyLeaveComponent extends AppComponentBase implements OnInit {
     // ------------------------------------------------------------------ small helpers
 
     fmt(value: DateTime | undefined): string {
-        return value ? value.toFormat('dd/MM/yyyy') : '';
+        return value ? value.toFormat(resolveTenantDateFormat('date')) : '';
     }
 
     private toDate(value: string): DateTime | undefined {

@@ -2,6 +2,7 @@ import { Component, DestroyRef, ElementRef, HostListener, computed, inject, sign
 import { NgClass } from '@angular/common';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { AppModule, ModuleNavigationService } from '../module-navigation.service';
+import { MenuLineIconPipe } from '../menu-line-icon.pipe';
 
 /**
  * Modules as tabs across the top. There is room for ten: when there are more modules than that, the tenth tab
@@ -11,7 +12,7 @@ import { AppModule, ModuleNavigationService } from '../module-navigation.service
     selector: 'module-menu-top',
     templateUrl: './module-menu-top.component.html',
     styleUrl: './module-menu.component.css',
-    imports: [LocalizePipe, NgClass],
+    imports: [MenuLineIconPipe, LocalizePipe, NgClass],
 })
 export class ModuleMenuTopComponent {
     static readonly MaxTabs = 10;

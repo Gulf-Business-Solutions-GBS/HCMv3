@@ -30,6 +30,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { ButtonModule } from 'primeng/button';
 import { TieredMenu } from 'primeng/tieredmenu';
 import { MenuItem } from 'primeng/api';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 @Component({
     templateUrl: './audit-logs.component.html',
@@ -37,6 +38,7 @@ import { MenuItem } from 'primeng/api';
     encapsulation: ViewEncapsulation.None,
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         SubHeaderComponent,
         TabsetComponent,
         TabDirective,

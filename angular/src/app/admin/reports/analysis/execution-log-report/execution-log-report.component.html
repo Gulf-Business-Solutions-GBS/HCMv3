@@ -86,7 +86,7 @@
                             <ng-template #body let-record="$implicit">
                                 <tr>
                                     <td style="min-width: 160px">{{ record.userName }}</td>
-                                    <td style="min-width: 140px">{{ record.actionDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                    <td style="min-width: 140px">{{ record.actionDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 120px">{{ record.actionTime }}</td>
                                     <td style="min-width: 120px">{{ record.action }}</td>
                                     <td style="min-width: 140px">{{ record.module }}</td>

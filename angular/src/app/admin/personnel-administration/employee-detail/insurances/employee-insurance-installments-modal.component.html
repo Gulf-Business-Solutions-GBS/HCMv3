@@ -14,7 +14,7 @@
                     <h4 class="modal-title">
                         {{ 'InsuranceInstallments' | localize }}
                         <small class="text-muted ms-2">
-                            {{ insurance.insurancePlanNameEn }} ({{ insurance.startDate | luxonFormat: 'yyyy-MM-dd' }})
+                            {{ insurance.insurancePlanNameEn }} ({{ insurance.startDate | luxonFormat: 'date' }})
                         </small>
                     </h4>
                     <button type="button" class="btn-close" (click)="close()"></button>
@@ -96,7 +96,7 @@
                                             }
                                         }
                                     </td>
-                                    <td>{{ record.installmentDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                                    <td>{{ record.installmentDate | luxonFormat: 'date' }}</td>
                                     <td>{{ record.installmentAmount }}</td>
                                     <td>{{ installmentTypeName(record.installmentType) | localize }}</td>
                                 </tr>
@@ -160,7 +160,7 @@
                                             }
                                         }
                                     </td>
-                                    <td>{{ record.installmentDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                                    <td>{{ record.installmentDate | luxonFormat: 'date' }}</td>
                                     <td>{{ record.installmentAmount }}</td>
                                     <td>{{ installmentTypeName(record.installmentType) | localize }}</td>
                                 </tr>

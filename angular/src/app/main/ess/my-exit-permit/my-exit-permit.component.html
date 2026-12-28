@@ -45,8 +45,8 @@
                                         <tr>
                                             <td>{{ row.externalRequestNumber }}</td>
                                             <td>{{ travelReasonLabel(row.travelReason) }}</td>
-                                            <td>{{ row.startDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                                            <td>{{ row.exitDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                                            <td>{{ row.startDate | luxonFormat: 'date' }}</td>
+                                            <td>{{ row.exitDate | luxonFormat: 'date' }}</td>
                                             <td>
                                                 <span class="badge" [ngClass]="statusClass(row)">{{ statusLabel(row) }}</span>
                                             </td>

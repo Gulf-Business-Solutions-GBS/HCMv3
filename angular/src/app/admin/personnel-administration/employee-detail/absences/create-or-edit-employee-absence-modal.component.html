@@ -458,6 +458,15 @@
                         <button [disabled]="saving()" type="button" class="btn btn-light-primary fw-bold" (click)="close()">
                             {{ 'Cancel' | localize }}
                         </button>
+                        @if (!record().id) {
+                            <button
+                                type="button"
+                                class="btn btn-light-primary fw-bold"
+                                [disabled]="!recordForm.form.valid || saving()"
+                                (click)="save(true, recordForm)">
+                                {{ 'SaveAndNew' | localize }}
+                            </button>
+                        }
                         <button
                             type="submit"
                             class="btn btn-primary fw-bold"

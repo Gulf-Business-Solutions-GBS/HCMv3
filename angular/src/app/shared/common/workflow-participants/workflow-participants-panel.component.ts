@@ -24,6 +24,7 @@ import {
 import { DateTime } from 'luxon';
 import { finalize } from 'rxjs/operators';
 import { WorkflowParticipantProfileModalComponent } from './workflow-participant-profile-modal.component';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /** Which of the three lists is on show. */
 export type WorkflowParticipantsTab = 'approvers' | 'readLog' | 'log';
@@ -312,11 +313,11 @@ export class WorkflowParticipantsPanelComponent extends AppComponentBase {
     }
 
     dateTime(value: DateTime | undefined): string {
-        return value?.toFormat('dd MMM yyyy HH:mm') ?? '';
+        return value?.toFormat(resolveTenantDateFormat('dateTime')) ?? '';
     }
 
     dateOnly(value: DateTime | undefined): string {
-        return value?.toFormat('dd MMM yyyy') ?? '';
+        return value?.toFormat(resolveTenantDateFormat('date')) ?? '';
     }
 
     /**

@@ -38,7 +38,7 @@
                                         <option [ngValue]="undefined"></option>
                                         @for (basicPay of employeeBasicPays(); track basicPay.id) {
                                             <option [ngValue]="basicPay.id">
-                                                {{ basicPay.employeeCode }} - {{ basicPay.employeeFullNameEn }} ({{ basicPay.startDate | luxonFormat: 'yyyy-MM-dd' }} - {{ basicPay.endDate | luxonFormat: 'yyyy-MM-dd' }})
+                                                {{ basicPay.employeeCode }} - {{ basicPay.employeeFullNameEn }} ({{ basicPay.startDate | luxonFormat: 'date' }} - {{ basicPay.endDate | luxonFormat: 'date' }})
                                             </option>
                                         }
                                     </select>

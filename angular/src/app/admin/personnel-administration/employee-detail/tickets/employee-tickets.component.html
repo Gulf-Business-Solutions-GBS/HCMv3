@@ -61,17 +61,11 @@
                                     ] | permissionAny
                                 )
                             ">
-                            <button
-                                type="button"
-                                class="btn btn-primary btn-sm dropdown-toggle"
-                                (click)="showMenu($event, record, actionsMenu)">
-                                <i class="fa fa-cog"></i>
-                                {{ 'Actions' | localize }}
-                            </button>
+                            <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                         </td>
                         <td>{{ record.ticketTypeName }}</td>
-                        <td>{{ record.ticketDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                        <td>{{ record.paymentDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                        <td>{{ record.ticketDate | luxonFormat: 'date' }}</td>
+                        <td>{{ record.paymentDate | luxonFormat: 'date' }}</td>
                         <td>{{ record.compensate }}</td>
                         <td>{{ (record.ticketPaymentType === 1 ? 'PayInAdvance' : 'PayWithPayroll') | localize }}</td>
                         <td>{{ record.amount | number: '1.3-3' }}</td>

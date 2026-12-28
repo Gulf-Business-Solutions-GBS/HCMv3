@@ -62,18 +62,12 @@
                                     ] | permissionAny
                                 )
                             ">
-                            <button
-                                type="button"
-                                class="btn btn-primary btn-sm dropdown-toggle"
-                                (click)="showMenu($event, record, actionsMenu)">
-                                <i class="fa fa-cog"></i>
-                                {{ 'Actions' | localize }}
-                            </button>
+                            <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                         </td>
                         <td>{{ record.taskTypeNameEn }}</td>
-                        <td>{{ record.taskDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                        <td>{{ record.taskDate | luxonFormat: 'date' }}</td>
                         <td>{{ record.taskStatus }}</td>
-                        <td>{{ record.reminderDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                        <td>{{ record.reminderDate | luxonFormat: 'date' }}</td>
                         <td>{{ record.monitoringType }}</td>
                         <td>{{ record.monitoringCount }}</td>
                         <td>{{ record.monitoringUnit }}</td>

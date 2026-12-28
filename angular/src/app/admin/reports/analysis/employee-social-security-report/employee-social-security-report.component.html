@@ -16,7 +16,7 @@
                         <label class="form-label">{{ 'AsOfDate' | localize }}</label>
                         <p-datePicker
                             [(ngModel)]="asOfDate"
-                            dateFormat="dd/mm/yy"
+
                             [showIcon]="true"
                             styleClass="w-100" />
                     </div>
@@ -67,7 +67,7 @@
                                         <span pTooltip="{{ record.employeeCode }}" class="hide-overflown">{{ record.employeeCode }}</span>
                                     </td>
                                     <td style="min-width: 180px">{{ record.employeeName }}</td>
-                                    <td style="min-width: 140px">{{ record.effectiveDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                    <td style="min-width: 140px">{{ record.effectiveDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 100px">{{ record.gender }}</td>
                                     <td style="min-width: 140px">{{ record.maritalStatusName }}</td>
                                     <td style="min-width: 130px">{{ record.basicSalary }}</td>

@@ -38,10 +38,10 @@
                         <td>
                             @switch (column.type) {
                                 @case ('date') {
-                                    {{ isBlankDate(value) ? '' : ($any(value) | luxonFormat: 'DD') }}
+                                    {{ isBlankDate(value) ? '' : ($any(value) | luxonFormat: 'date') }}
                                 }
                                 @case ('time') {
-                                    {{ isBlankDate(value) ? '—' : ($any(value) | luxonFormat: 'HH:mm') }}
+                                    {{ isBlankDate(value) ? '—' : ($any(value) | luxonFormat: 'time') }}
                                 }
                                 @case ('month') {
                                     {{ isBlankDate(value) ? '' : ($any(value) | luxonFormat: 'MMM yyyy') }}

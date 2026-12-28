@@ -40,6 +40,7 @@ import { HelpPageDirective } from '@app/shared/help/help-page.directive';
 import { CountUpDirective } from '../shared/count-up.directive';
 import { DashboardExportMenuComponent } from '../shared/dashboard-export-menu.component';
 import { PERIOD_PRESETS, PeriodPreset, periodOf, presetLabelKey, scopeLabel } from '../shared/dashboard-shared';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 interface ChartItem {
     name: string;
@@ -210,7 +211,7 @@ export class AttendanceDashboardComponent extends AppComponentBase implements On
             return this.l('AttendanceDashboard_PunchRequests');
         }
         if (list.day) {
-            return this.l('AttendanceDashboard_ExceptionsOnDay', list.day.toFormat('dd/MM/yyyy'));
+            return this.l('AttendanceDashboard_ExceptionsOnDay', list.day.toFormat(resolveTenantDateFormat('date')));
         }
         switch (list.exceptionKind) {
             case AttendanceExceptionKind.Absent:

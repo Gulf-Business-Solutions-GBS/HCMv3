@@ -17,11 +17,14 @@ import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { CreateOrEditEmployeeAttendanceModalComponent } from './create-or-edit-employee-attendance-modal.component';
 import { DateTime } from 'luxon';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 @Component({
     selector: 'employee-attendances',
     templateUrl: './employee-attendances.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         TableModule,
         PaginatorModule,
@@ -93,7 +96,7 @@ export class EmployeeAttendancesComponent extends AppComponentBase {
 
     /** A stored time as HH:mm, blank when none was entered (stored as the year-1 default or legacy's 1800-01-01). */
     timeText(value: DateTime | undefined): string {
-        return value && value.isValid && value.year > 1900 ? value.toFormat('HH:mm') : '';
+        return value && value.isValid && value.year > 1900 ? value.toFormat(resolveTenantDateFormat('time')) : '';
     }
 
     createRecord(): void {

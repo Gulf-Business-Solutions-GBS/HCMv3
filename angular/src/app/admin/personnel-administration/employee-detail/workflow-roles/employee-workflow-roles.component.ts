@@ -16,6 +16,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * Which workflow roles this employee holds, and between which dates.
@@ -31,6 +32,7 @@ import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
     selector: 'employee-workflow-roles',
     templateUrl: './employee-workflow-roles.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         TableModule,
         PaginatorModule,

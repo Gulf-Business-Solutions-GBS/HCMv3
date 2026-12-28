@@ -2,6 +2,7 @@ import { Component, ElementRef, HostListener, inject, output, signal } from '@an
 import { NgClass } from '@angular/common';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { AppModule, ModuleNavigationService } from '../module-navigation.service';
+import { MenuLineIconPipe } from '../menu-line-icon.pipe';
 
 /**
  * The burger button in the header and the list of modules it opens. Names only, by request.
@@ -14,7 +15,7 @@ import { AppModule, ModuleNavigationService } from '../module-navigation.service
     selector: 'module-menu-burger',
     templateUrl: './module-menu-burger.component.html',
     styleUrl: './module-menu.component.css',
-    imports: [LocalizePipe, NgClass],
+    imports: [MenuLineIconPipe, LocalizePipe, NgClass],
 })
 export class ModuleMenuBurgerComponent {
     readonly moduleNavigation = inject(ModuleNavigationService);

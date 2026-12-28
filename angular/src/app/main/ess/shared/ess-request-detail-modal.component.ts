@@ -24,6 +24,7 @@ import { DateTime } from 'luxon';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
 import { findRequestForm } from './ess-request-forms';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /**
  * Stands in for the requester's name while "Initiated by {0} on {1}" is being translated, so the name can be
@@ -400,7 +401,7 @@ export class EssRequestDetailModalComponent extends AppComponentBase {
             return undefined;
         }
 
-        const sentence = this.l('InitiatedBy', InitiatedByMarker, on ? on.toFormat('dd MMM yyyy') : '');
+        const sentence = this.l('InitiatedBy', InitiatedByMarker, on ? on.toFormat(resolveTenantDateFormat('date')) : '');
         const at = sentence.indexOf(InitiatedByMarker);
 
         if (at < 0) {

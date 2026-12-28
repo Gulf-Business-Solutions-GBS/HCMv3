@@ -16,6 +16,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { CreateOrEditAbsenceViolationRuleDetailModalComponent } from '../absence-violation-rule-details/create-or-edit-absence-violation-rule-detail-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * Detail tab of the absence violation rule page: the rule's escalation steps, in LHRMS column order
@@ -25,6 +26,7 @@ import { CreateOrEditAbsenceViolationRuleDetailModalComponent } from '../absence
     selector: 'absenceViolationRuleDetailsTab',
     templateUrl: './absence-violation-rule-details-tab.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         TableModule,
         PaginatorModule,

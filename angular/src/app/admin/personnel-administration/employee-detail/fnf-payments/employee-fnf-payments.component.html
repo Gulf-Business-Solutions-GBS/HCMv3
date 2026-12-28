@@ -57,17 +57,11 @@
                                     ] | permissionAny
                                 )
                             ">
-                            <button
-                                type="button"
-                                class="btn btn-primary btn-sm dropdown-toggle"
-                                (click)="showMenu($event, record, actionsMenu)">
-                                <i class="fa fa-cog"></i>
-                                {{ 'Actions' | localize }}
-                            </button>
+                            <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                         </td>
-                        <td>{{ record.compensationDate | luxonFormat: 'dd/MM/yyyy' }}</td>
-                        <td>{{ record.joiningDate | luxonFormat: 'dd/MM/yyyy' }}</td>
-                        <td>{{ record.lastDayInService | luxonFormat: 'dd/MM/yyyy' }}</td>
+                        <td>{{ record.compensationDate | luxonFormat: 'date' }}</td>
+                        <td>{{ record.joiningDate | luxonFormat: 'date' }}</td>
+                        <td>{{ record.lastDayInService | luxonFormat: 'date' }}</td>
                         <td>{{ record.leaveCompensateDays }}</td>
                         <td>{{ record.gratuityCompensateDays }}</td>
                     </tr>

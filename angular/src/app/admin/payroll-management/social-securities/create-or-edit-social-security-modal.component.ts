@@ -18,6 +18,7 @@ import { DateTime } from 'luxon';
 import { attachEffectiveDatedPrefill } from '@app/shared/common/effective-dated/attach-effective-dated-prefill';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 import { SocialSecurityTabsComponent } from './social-security-tabs.component';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 @Component({
     selector: 'createOrEditSocialSecurityModal',
@@ -58,7 +59,7 @@ export class CreateOrEditSocialSecurityModalComponent extends AppComponentBase {
             record: this.socialSecurity,
             isNew: this.isNew,
             keys: () => ({ NationalityId: this.socialSecurity().nationalityId }),
-            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat('dd/MM/yyyy'))),
+            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat(resolveTenantDateFormat('date')))),
         });
     }
     readonly nationalities = signal<NationalityDto[]>([]);

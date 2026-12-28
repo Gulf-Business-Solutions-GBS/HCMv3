@@ -1,0 +1,29 @@
+<div class="d-flex align-items-center ms-1 ms-lg-3">
+    <button
+        type="button"
+        class="btn btn-icon btn-custom btn-icon-muted btn-active-light btn-active-color-primary w-35px h-35px w-md-40px h-md-40px position-relative"
+        aria-controls="header-favorites-list"
+        [attr.aria-label]="'Favorites' | localize"
+        [title]="'Favorites' | localize"
+        [attr.aria-expanded]="isOpen()"
+        (click)="toggle()">
+        <i class="pi pi-star fs-3" aria-hidden="true"></i>
+    </button>
+</div>
+
+@if (isOpen()) {
+    <nav id="header-favorites-list" class="header-favorites" [attr.aria-label]="'Favorites' | localize">
+        <div class="header-favorites__head">{{ 'Favorites' | localize }}</div>
+        @for (screen of favorites(); track screen.screenKey) {
+            <a class="header-favorites__item" [routerLink]="[screen.route]" (click)="close()">
+                <i class="pi pi-star-fill" aria-hidden="true"></i>
+                <span class="header-favorites__name">{{ screen.nameKey | localize }}</span>
+                @if (showScreenCodes()) {
+                    <span class="header-favorites__code">{{ screen.code }}</span>
+                }
+            </a>
+        } @empty {
+            <div class="header-favorites__empty">{{ 'QuickLinksManageHint' | localize }}</div>
+        }
+    </nav>
+}

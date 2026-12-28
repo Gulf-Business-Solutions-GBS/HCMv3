@@ -68,7 +68,7 @@
                             <tbody>
                                 @for (day of days(); track $index) {
                                     <tr>
-                                        <td>{{ day.dayDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                        <td>{{ day.dayDate | luxonFormat: 'date' }}</td>
                                         <td>
                                             @if (day.succeeded) {
                                                 <span class="badge bg-success">{{ 'Successfull' | localize }}</span>
@@ -79,7 +79,7 @@
                                         <td [class.text-danger]="!day.succeeded">
                                             <span class="text-break">{{ day.message }}</span>
                                         </td>
-                                        <td>{{ day.runTimeStamp | luxonFormat: 'dd/MM/yyyy HH:mm:ss' }}</td>
+                                        <td>{{ day.runTimeStamp | luxonFormat: 'dateTimeSeconds' }}</td>
                                     </tr>
                                 }
                             </tbody>

@@ -61,16 +61,10 @@
                                                 ] | permissionAny
                                             )
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td>{{ record.employeeLoanId }}</td>
-                                    <td>{{ record.exemptionDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                                    <td>{{ record.exemptionDate | luxonFormat: 'date' }}</td>
                                 </tr>
                             </ng-template>
                         </p-table>

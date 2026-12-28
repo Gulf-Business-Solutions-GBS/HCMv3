@@ -118,8 +118,8 @@
                                             <div class="text-muted fs-7">{{ 'Period' | localize }}</div>
                                             <div class="fw-semibold">
                                                 @if (balance().periodFrom) {
-                                                    {{ balance().periodFrom | luxonFormat: 'dd/MM/yyyy' }} -
-                                                    {{ balance().periodTo | luxonFormat: 'dd/MM/yyyy' }}
+                                                    {{ balance().periodFrom | luxonFormat: 'date' }} -
+                                                    {{ balance().periodTo | luxonFormat: 'date' }}
                                                 } @else {
                                                     -
                                                 }

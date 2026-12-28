@@ -14,7 +14,7 @@
                     <div class="mb-5 row">
                         <label class="col-2 col-form-label">{{ 'CreationTime' | localize }}</label>
                         <div class="col-10">
-                            {{ webhookEvent.creationTime | luxonFormat: 'F' }}
+                            {{ webhookEvent.creationTime | luxonFormat: 'dateTimeSeconds' }}
                         </div>
                     </div>
                     <div class="row mb-2">
@@ -86,12 +86,7 @@
                             <ng-template #body let-record="$implicit">
                                 <tr>
                                     <td>
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showSendAttemptMenu($event, record, sendAttemptActionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                        </button>
+                                        <row-actions [items]="getSendAttemptMenuItems(record)" (more)="showSendAttemptMenu($event, record, sendAttemptActionsMenu)" />
                                     </td>
                                     <td>
                                         {{ record.webhookSubscriptionId }}
@@ -100,7 +95,7 @@
                                         {{ record.webhookUri }}
                                     </td>
                                     <td>
-                                        {{ record.creationTime | luxonFormat: 'yyyy-LL-dd HH:mm:ss' }}
+                                        {{ record.creationTime | luxonFormat: 'dateTimeSeconds' }}
                                     </td>
                                     <td>
                                         {{ record.responseStatusCode }}

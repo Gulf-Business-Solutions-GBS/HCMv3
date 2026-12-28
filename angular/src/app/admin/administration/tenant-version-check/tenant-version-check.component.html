@@ -25,7 +25,7 @@
                         <div class="fs-2 fw-bold">{{ s.currentVersion }}</div>
                         @if (s.builtOn) {
                             <div class="text-muted">
-                                {{ 'SetupCheckBuiltOn' | localize: (s.builtOn | luxonFormat: 'dd-MM-yyyy HH:mm') }}
+                                {{ 'SetupCheckBuiltOn' | localize: (s.builtOn | luxonFormat: 'dateTime') }}
                             </div>
                         }
                     </div>
@@ -35,7 +35,7 @@
                         <div class="fs-2 fw-bold">{{ s.previousVersion ?? ('WhatsNewNoPreviousVersion' | localize) }}</div>
                         @if (s.previousVersion && s.updatedOn) {
                             <div class="text-muted">
-                                {{ 'WhatsNewUpdatedFrom' | localize: s.previousVersion : (s.updatedOn | luxonFormat: 'dd-MM-yyyy') }}
+                                {{ 'WhatsNewUpdatedFrom' | localize: s.previousVersion : (s.updatedOn | luxonFormat: 'date') }}
                             </div>
                         }
                     </div>
@@ -68,7 +68,7 @@
                                 }
                                 @for (build of s.builds; track build.version) {
                                     <option [value]="build.version">
-                                        {{ build.version }} &middot; {{ build.date | luxonFormat: 'dd-MM-yyyy' }} &middot;
+                                        {{ build.version }} &middot; {{ build.date | luxonFormat: 'date' }} &middot;
                                         {{ build.subject }}
                                     </option>
                                 }
@@ -199,7 +199,7 @@
                                         @for (change of c.changes; track $index) {
                                             <tr>
                                                 <td>{{ change.version }}</td>
-                                                <td>{{ change.date | luxonFormat: 'dd-MM-yyyy' }}</td>
+                                                <td>{{ change.date | luxonFormat: 'date' }}</td>
                                                 <td>{{ change.moduleName }}</td>
                                                 <td>
                                                     {{ change.subject }}

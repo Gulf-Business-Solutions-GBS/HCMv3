@@ -12,6 +12,7 @@ import { ValidationMessagesComponent } from '@shared/utils/validation-messages.c
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
+import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 
 /**
  * One row of a loan's instalment schedule: the amount recovered from a month onward. Always opened from inside
@@ -22,7 +23,7 @@ import { DateTime } from 'luxon';
 @Component({
     selector: 'createOrEditEmployeeLoanInstallmentModal',
     templateUrl: './create-or-edit-employee-loan-installment-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
+    imports: [DateInputDirective, AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe],
 })
 export class CreateOrEditEmployeeLoanInstallmentModalComponent extends AppComponentBase {
     private _service = inject(EmployeeLoanInstallmentsServiceProxy);

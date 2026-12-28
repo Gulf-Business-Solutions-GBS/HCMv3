@@ -63,17 +63,11 @@
                                     ] | permissionAny
                                 )
                             ">
-                            <button
-                                type="button"
-                                class="btn btn-primary btn-sm dropdown-toggle"
-                                (click)="showMenu($event, record, actionsMenu)">
-                                <i class="fa fa-cog"></i>
-                                {{ 'Actions' | localize }}
-                            </button>
+                            <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                         </td>
                         <td>{{ record.attendanceTypeName }}</td>
-                        <td>{{ record.startDate | luxonFormat: 'dd/MM/yyyy' }}</td>
-                        <td>{{ record.endDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                        <td>{{ record.startDate | luxonFormat: 'date' }}</td>
+                        <td>{{ record.endDate | luxonFormat: 'date' }}</td>
                         <td>{{ timeText(record.startTime) }}</td>
                         <td>{{ timeText(record.endTime) }}</td>
                         <td>{{ record.attendanceHours }}</td>

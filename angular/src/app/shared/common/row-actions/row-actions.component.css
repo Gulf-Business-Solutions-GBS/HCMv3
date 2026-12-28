@@ -1,0 +1,41 @@
+.row-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+/* Quiet until pointed at: on a page of ten rows, thirty filled buttons would outweigh the data. */
+.row-actions__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background-color: transparent;
+    color: var(--bs-gray-700);
+    cursor: pointer;
+}
+
+.row-actions__button i {
+    font-size: 1.1rem;
+    color: inherit;
+}
+
+.row-actions__button:hover:not(:disabled),
+.row-actions__button:focus-visible {
+    background-color: var(--bs-primary-light);
+    color: var(--bs-primary);
+}
+
+.row-actions__button:focus-visible {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: 1px;
+}
+
+.row-actions__button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}

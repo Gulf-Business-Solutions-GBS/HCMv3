@@ -43,8 +43,8 @@
                                             {{ record.deviceInfo || ('Unknown' | localize) }}
                                         </td>
                                         <td>{{ record.ipAddress || '-' }}</td>
-                                        <td>{{ record.signInTime | luxonFormat: 'F' }}</td>
-                                        <td>{{ record.lastActivityTime | luxonFormat: 'F' }}</td>
+                                        <td>{{ record.signInTime | luxonFormat: 'dateTimeSeconds' }}</td>
+                                        <td>{{ record.lastActivityTime | luxonFormat: 'dateTimeSeconds' }}</td>
                                         <td>
                                             @if (record.isCurrent) {
                                                 <span class="badge badge-success">

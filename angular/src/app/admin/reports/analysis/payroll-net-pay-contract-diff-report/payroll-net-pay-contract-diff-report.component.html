@@ -66,7 +66,7 @@
                                     @if (orgLevels.isShown(1)) {
                                         <td>{{ record.orgLevel1 }}</td>
                                     }
-                                    <td>{{ record.payDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                    <td>{{ record.payDate | luxonFormat: 'date' }}</td>
                                     <td>{{ record.contractPay }}</td>
                                     <td>{{ record.netPay }}</td>
                                     <td>{{ record.difference }}</td>

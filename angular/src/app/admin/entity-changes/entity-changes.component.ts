@@ -5,12 +5,13 @@ import { EntityAndPropertyChangeListDto, EntityChangeServiceProxy } from '@share
 import { ActivatedRoute } from '@angular/router';
 import { NgClass, DatePipe } from '@angular/common';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 
 @Component({
     templateUrl: './entity-changes.component.html',
     styleUrls: ['./entity-changes.component.less'],
     animations: [appModuleAnimation()],
-    imports: [NgClass, DatePipe, LocalizePipe],
+    imports: [LuxonFormatPipe, NgClass, DatePipe, LocalizePipe],
 })
 export class EntityChangesComponent extends AppComponentBase implements OnInit {
     private _entityChangeService = inject(EntityChangeServiceProxy);

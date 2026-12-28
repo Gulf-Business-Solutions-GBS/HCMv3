@@ -15,6 +15,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { NewsServiceProxy, NewsDto, GetAllNewsInput } from '@shared/service-proxies/service-proxies';
 import { CreateOrEditAnnouncementModalComponent } from './create-or-edit-announcement-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * Post and manage announcements (legacy Transactions > Personnel Management > "Announcements", News_ListView) --
@@ -24,6 +25,7 @@ import { CreateOrEditAnnouncementModalComponent } from './create-or-edit-announc
     templateUrl: './announcements.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         SubHeaderComponent,
         BusyIfDirective,
         FormsModule,
@@ -84,6 +86,11 @@ export class AnnouncementsComponent extends AppComponentBase {
     }
 
     showMenu(event: Event, record: NewsDto, menu: TieredMenu): void {
+        this.activeMenuItems.set(this.getMenuItems(record));
+        menu.toggle(event);
+    }
+
+    getMenuItems(record: NewsDto): MenuItem[] {
         const items: MenuItem[] = [];
         if (this.canEdit) {
             items.push({
@@ -95,8 +102,7 @@ export class AnnouncementsComponent extends AppComponentBase {
         if (this.canDelete) {
             items.push({ label: this.l('Delete'), icon: 'pi pi-trash', command: () => this.deleteRecord(record) });
         }
-        this.activeMenuItems.set(items);
-        menu.toggle(event);
+        return items;
     }
 
     /** Worked out from the dates, which is what decides whether the dashboard shows it right now. */

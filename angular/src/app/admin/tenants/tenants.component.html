@@ -60,7 +60,7 @@
                                         </span>
                                     </label>
                                     <p-datepicker
-                                        dateFormat="dd/mm/yy"
+
                                         inputId="SubscriptionEndDateRange"
                                         name="SubscriptionEndDateRange"
                                         dateRangePickerLuxonModifier
@@ -90,7 +90,7 @@
                                         </span>
                                     </label>
                                     <p-datepicker
-                                        dateFormat="dd/mm/yy"
+
                                         inputId="CreationDateRange"
                                         name="CreationDateRange"
                                         dateRangePickerLuxonModifier
@@ -161,13 +161,7 @@
                             <ng-template #body let-record="$implicit">
                                 <tr>
                                     <td style="width: 130px">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showTenantMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItemsForTenant(record)" (more)="showTenantMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td>
                                         @if (record.connectionString) {
@@ -184,7 +178,7 @@
                                     <td>
                                         {{
                                             record.subscriptionEndDateUtc
-                                                ? (record.subscriptionEndDateUtc | luxonFormat: 'F')
+                                                ? (record.subscriptionEndDateUtc | luxonFormat: 'dateTimeSeconds')
                                                 : '-'
                                         }}
                                     </td>
@@ -201,7 +195,7 @@
                                         }
                                     </td>
                                     <td>
-                                        {{ record.creationTime | luxonFormat: 'F' }}
+                                        {{ record.creationTime | luxonFormat: 'dateTimeSeconds' }}
                                     </td>
                                 </tr>
                             </ng-template>

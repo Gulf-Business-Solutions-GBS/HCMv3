@@ -56,17 +56,11 @@
                                     ] | permissionAny
                                 )
                             ">
-                            <button
-                                type="button"
-                                class="btn btn-primary btn-sm dropdown-toggle"
-                                (click)="showMenu($event, record, actionsMenu)">
-                                <i class="fa fa-cog"></i>
-                                {{ 'Actions' | localize }}
-                            </button>
+                            <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                         </td>
                         <td>{{ record.absenceTypeName }}</td>
-                        <td>{{ record.startDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                        <td>{{ record.endDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                        <td>{{ record.startDate | luxonFormat: 'date' }}</td>
+                        <td>{{ record.endDate | luxonFormat: 'date' }}</td>
                         <td>{{ record.changeYear }}</td>
                         <td>{{ record.totalDays }}</td>
                         <td>{{ record.maxLimit }}</td>

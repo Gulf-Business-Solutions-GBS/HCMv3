@@ -169,7 +169,7 @@
                                             </td>
                                             <td>{{ requestSummary(request) }}</td>
                                             <td class="text-nowrap text-muted">
-                                                {{ request.submittedOn | luxonFormat: 'DD' }}
+                                                {{ request.submittedOn | luxonFormat: 'date' }}
                                             </td>
                                             <td class="text-nowrap">
                                                 <span class="badge" [ngClass]="statusClass(request)">

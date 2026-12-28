@@ -6,7 +6,7 @@
             }
             @if (s.startedAt) {
                 <span class="text-muted">
-                    {{ 'EngineRunStartedAt' | localize }}: {{ s.startedAt | luxonFormat: 'dd/MM/yyyy HH:mm' }}
+                    {{ 'EngineRunStartedAt' | localize }}: {{ s.startedAt | luxonFormat: 'dateTime' }}
                     @if (s.startedBy) {
                         &middot; {{ 'EngineRunStartedBy' | localize }}: {{ s.startedBy }}
                     }
@@ -48,7 +48,7 @@
                     <span>
                         {{ 'EngineRunEstimatedRemaining' | localize }}: {{ remainingText() }}
                         @if (s.estimatedCompletion) {
-                            ({{ s.estimatedCompletion | luxonFormat: 'dd/MM/yyyy HH:mm' }})
+                            ({{ s.estimatedCompletion | luxonFormat: 'dateTime' }})
                         }
                     </span>
                 }

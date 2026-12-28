@@ -37,11 +37,11 @@
                                 @for (item of movements(); track item.id) {
                                     <tr>
                                         <td class="text-nowrap">{{ statusLabel(item) }}</td>
-                                        <td class="text-nowrap">{{ item.withdrawDate | luxonFormat: 'DD' }}</td>
-                                        <td class="text-nowrap">{{ item.actualWithdrawDate | luxonFormat: 'DD' }}</td>
+                                        <td class="text-nowrap">{{ item.withdrawDate | luxonFormat: 'date' }}</td>
+                                        <td class="text-nowrap">{{ item.actualWithdrawDate | luxonFormat: 'date' }}</td>
                                         <td class="text-nowrap">{{ item.handedOverByUserName }}</td>
-                                        <td class="text-nowrap">{{ item.returnDate | luxonFormat: 'DD' }}</td>
-                                        <td class="text-nowrap">{{ item.actualReturnDate | luxonFormat: 'DD' }}</td>
+                                        <td class="text-nowrap">{{ item.returnDate | luxonFormat: 'date' }}</td>
+                                        <td class="text-nowrap">{{ item.actualReturnDate | luxonFormat: 'date' }}</td>
                                         <td class="text-nowrap">{{ item.receivedByUserName }}</td>
                                         <td class="text-nowrap">
                                             @if (item.isOverdue) {
@@ -93,10 +93,10 @@
                                                     <tbody>
                                                         @for (extension of item.extensions; track extension.id) {
                                                             <tr>
-                                                                <td class="text-nowrap">{{ extension.withdrawDate | luxonFormat: 'DD' }}</td>
-                                                                <td class="text-nowrap">{{ extension.returnDate | luxonFormat: 'DD' }}</td>
+                                                                <td class="text-nowrap">{{ extension.withdrawDate | luxonFormat: 'date' }}</td>
+                                                                <td class="text-nowrap">{{ extension.returnDate | luxonFormat: 'date' }}</td>
                                                                 <td class="text-nowrap">{{ extension.requestNumber }}</td>
-                                                                <td class="text-nowrap">{{ extension.supersededOn | luxonFormat: 'DD' }}</td>
+                                                                <td class="text-nowrap">{{ extension.supersededOn | luxonFormat: 'date' }}</td>
                                                             </tr>
                                                         }
                                                     </tbody>

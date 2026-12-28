@@ -110,13 +110,7 @@
                                                 ] | permissionAny
                                             )
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 120px">
                                         <span pTooltip="{{ record.code }}" class="hide-overflown">{{ record.code }}</span>
@@ -137,7 +131,7 @@
                                         {{ (record.reportCategory === 1 ? 'Custom' : 'Default') | localize }}
                                     </td>
                                     <td style="min-width: 120px">{{ record.customPercentage }}</td>
-                                    <td style="min-width: 130px">{{ record.reportCreatedOn | luxonFormat: 'DD' }}</td>
+                                    <td style="min-width: 130px">{{ record.reportCreatedOn | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 100px">
                                         <span [class]="record.isActive ? 'badge badge-success' : 'badge badge-secondary'">
                                             {{ (record.isActive ? 'Yes' : 'No') | localize }}

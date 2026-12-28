@@ -72,13 +72,7 @@
                     <td
                         style="width: 130px"
                         [hidden]="!(['Pages.Workflow.RequestDetails.Edit', 'Pages.Workflow.RequestDetails.Delete'] | permissionAny)">
-                        <button
-                            type="button"
-                            class="btn btn-primary btn-sm dropdown-toggle"
-                            (click)="showMenu($event, record, actionsMenu)">
-                            <i class="fa fa-cog"></i>
-                            {{ 'Actions' | localize }}
-                        </button>
+                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                     </td>
                     <td style="min-width: 90px">{{ rowIndex + 1 }}</td>
 

@@ -19,6 +19,7 @@ import { EssListHeadComponent } from '../shared/ess-list-head.component';
 import { EssListPagerComponent } from '../shared/ess-list-pager.component';
 import { AppraisalReviewModalComponent } from './appraisal-review-modal.component';
 import { HelpPageDirective } from '@app/shared/help/help-page.directive';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /**
  * Self-service 360 appraisals (legacy ESS "360 Degree Appraisal"): three lists -- my own appraisals, the
@@ -75,7 +76,7 @@ export class MyAppraisalComponent extends AppComponentBase implements OnInit {
         {
             key: 'createdOn',
             label: 'CreatedOn',
-            text: (row) => row.creationTime?.toFormat('yyyy-MM-dd'),
+            text: (row) => row.creationTime?.toFormat(resolveTenantDateFormat('date')),
             sort: (row) => row.creationTime?.toMillis(),
         },
         { key: 'status', label: 'RequestStatus', text: (row) => this.statusLabel(row), filter: 'select' },

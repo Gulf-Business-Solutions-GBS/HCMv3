@@ -31,6 +31,8 @@
     <text name="RolesHeaderInfo">إستخدم الأدوار لإنشاء مجموعة إذونات</text>
     <text name="Static">مـثبّت</text>
     <text name="Actions">إجراءات</text>
+    <text name="MoreActions">إجراءات أخرى</text>
+    <text name="ModuleMenuHint">اختر وحدة، وستُفتح قائمتها في الجانب.</text>
     <text name="Delete">حـذف</text>
     <text name="SavedSuccessfully">تم الحفظ بنجاح.</text>
     <text name="AreYouSure">هل أنت متأكد؟</text>
@@ -7422,6 +7424,7 @@
     <text name="RecordDirectlyNoApproval">تسجيل مباشر — بدون اعتماد</text>
     <text name="EmployeeWorkbench">منصة عمل الموظف</text>
     <text name="WorkbenchView">طريقة العرض</text>
+    <text name="WorkbenchViewTabs">تبويبات</text>
     <text name="WorkbenchViewDrawer">لوحة جانبية</text>
     <text name="WorkbenchViewPopup">نافذة منبثقة</text>
     <text name="WorkbenchViewSplit">عرض مقسّم</text>

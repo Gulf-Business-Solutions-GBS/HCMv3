@@ -48,7 +48,7 @@
                             </ng-template>
                             <ng-template #body let-record="$implicit">
                                 <tr>
-                                    <td style="min-width: 120px">{{ record.sentDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                                    <td style="min-width: 120px">{{ record.sentDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 220px">{{ record.notificationDisplayName }}</td>
                                     <td style="min-width: 120px">{{ record.sourceCode }} #{{ record.recordId }}</td>
                                     <td style="min-width: 110px">{{ record.recipientCount }}</td>

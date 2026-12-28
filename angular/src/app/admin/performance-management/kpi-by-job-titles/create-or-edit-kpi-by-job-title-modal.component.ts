@@ -17,6 +17,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
 import { attachEffectiveDatedPrefill } from '@app/shared/common/effective-dated/attach-effective-dated-prefill';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 @Component({
     selector: 'createOrEditKpiByJobTitleModal',
@@ -52,7 +53,7 @@ export class CreateOrEditKpiByJobTitleModalComponent extends AppComponentBase {
             record: this.kpiByJobTitle,
             isNew: this.isNew,
             keys: () => ({ JobTitleId: this.kpiByJobTitle().jobTitleId }),
-            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat('dd/MM/yyyy'))),
+            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat(resolveTenantDateFormat('date')))),
         });
     }
     readonly jobTitles = signal<SimpleLookupDto[]>([]);

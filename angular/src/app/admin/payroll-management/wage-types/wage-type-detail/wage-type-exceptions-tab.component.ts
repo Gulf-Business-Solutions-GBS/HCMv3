@@ -18,12 +18,14 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { CreateOrEditWageTypeExceptionModalComponent } from '../../wage-type-exceptions/create-or-edit-wage-type-exception-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /** Wage Type Exceptions tab of the wage type detail page: wage types excepted from this one. */
 @Component({
     selector: 'wageTypeExceptionsTab',
     templateUrl: './wage-type-exceptions-tab.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         FormsModule,
         TableModule,

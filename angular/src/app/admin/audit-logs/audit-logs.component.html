@@ -34,7 +34,7 @@
                                             {{ 'DateRange' | localize }}
                                         </label>
                                         <p-datepicker
-                                            dateFormat="dd/mm/yy"
+
                                             inputId="StartEndRange"
                                             name="StartEndRange"
                                             dateRangePickerLuxonModifier
@@ -259,7 +259,7 @@
                                                 </span>
                                             </td>
                                             <td style="width: 150px">
-                                                {{ record.executionTime | luxonFormat: 'F' }}
+                                                {{ record.executionTime | luxonFormat: 'dateTimeSeconds' }}
                                             </td>
                                         </tr>
                                     </ng-template>
@@ -315,7 +315,7 @@
                                             {{ 'DateRange' | localize }}
                                         </label>
                                         <p-datepicker
-                                            dateFormat="dd/mm/yy"
+
                                             inputId="StartEndRangeEntityChange"
                                             name="StartEndRangeEntityChange"
                                             dateRangePickerLuxonModifier
@@ -411,15 +411,7 @@
                                     <ng-template #body let-record="$implicit">
                                         <tr>
                                             <td>
-                                                <button
-                                                    type="button"
-                                                    class="btn btn-primary btn-sm dropdown-toggle"
-                                                    (click)="
-                                                        showEntityChangeMenu($event, record, entityChangeActionsMenu)
-                                                    ">
-                                                    <i class="fa fa-cog"></i>
-                                                    {{ 'Actions' | localize }}
-                                                </button>
+                                                <row-actions [items]="getMenuItemsForEntityChange(record)" (more)="showEntityChangeMenu($event, record, entityChangeActionsMenu)" />
                                             </td>
                                             <td style="width: 150px">
                                                 <span title="{{ record.changeTypeName }}">
@@ -439,7 +431,7 @@
                                                 {{ record.impersonatorUserName }}
                                             </td>
                                             <td style="width: 150px">
-                                                {{ record.changeTime | luxonFormat: 'yyyy-LL-dd HH:mm:ss' }}
+                                                {{ record.changeTime | luxonFormat: 'dateTimeSeconds' }}
                                             </td>
                                         </tr>
                                     </ng-template>

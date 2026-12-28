@@ -21,6 +21,7 @@ import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { CostElementSlotsService } from '@app/shared/common/cost-element-slots/cost-element-slots.service';
 import { CreateOrEditEmployeeWageAccountModalComponent } from '../../personnel-administration/employee-detail/wage-accounts/create-or-edit-employee-wage-account-modal.component';
 import { CopyEmployeeWageAccountsModalComponent } from './copy-employee-wage-accounts-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * Finance Posting Management > "WageAccount Assignment": every employee's wage account rows in one list (legacy
@@ -31,6 +32,7 @@ import { CopyEmployeeWageAccountsModalComponent } from './copy-employee-wage-acc
     templateUrl: './employee-wage-accounts-list.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         SubHeaderComponent,
         BusyIfDirective,
         FormsModule,

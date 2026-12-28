@@ -128,12 +128,7 @@
                                                 ('Pages.Administration.WebhookSubscription.Edit' | permission)) ||
                                             ('Pages.Administration.WebhookSubscription.ChangeActivity' | permission)
                                         ) {
-                                            <button
-                                                type="button"
-                                                class="btn btn-primary btn-sm dropdown-toggle"
-                                                (click)="showSendAttemptMenu($event, record, sendAttemptActionsMenu)">
-                                                <i class="fa fa-cog"></i>
-                                            </button>
+                                            <row-actions [items]="getSendAttemptMenuItems(record)" (more)="showSendAttemptMenu($event, record, sendAttemptActionsMenu)" />
                                         }
                                     </td>
                                     <td>
@@ -143,7 +138,7 @@
                                         {{ record.webhookEventId }}
                                     </td>
                                     <td>
-                                        {{ record.creationTime | luxonFormat: 'yyyy-LL-dd HH:mm:ss' }}
+                                        {{ record.creationTime | luxonFormat: 'dateTimeSeconds' }}
                                     </td>
                                     <td style="text-align: center">
                                         {{ record.responseStatusCode }}

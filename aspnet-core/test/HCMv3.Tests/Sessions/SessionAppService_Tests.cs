@@ -89,4 +89,62 @@ public class SessionAppService_Tests : AppTestBase
         //Assert
         output.Tenant.DisableNotificationWindow.ShouldBeFalse();
     }
+
+    /// <summary>
+    /// Legacy <c>Module.cs</c> applied the General Settings date and time formats to every field at startup;
+    /// the client gets them with the session so its screens can do the same.
+    /// </summary>
+    [Fact]
+    public async Task Should_Send_The_Date_And_Time_Formats_Of_General_Settings_With_The_Tenant()
+    {
+        //Arrange
+        var tenantId = AbpSession.TenantId.Value;
+        UsingDbContext(context =>
+        {
+            context.ManageGeneralSettingses.Add(new ManageGeneralSettings
+            {
+                TenantId = tenantId,
+                DateEditMask = " dd-MMM-yyyy ",
+                DateDisplayFormat = "{0:dd-MMM-yyyy}",
+                TimeEditMask = "hh:mm tt",
+                TimeDisplayFormat = "{0:hh\\:mm tt}"
+            });
+        });
+
+        //Act
+        var output = await _sessionAppService.GetCurrentLoginInformations();
+
+        //Assert
+        output.Tenant.DateEditMask.ShouldBe("dd-MMM-yyyy");
+        output.Tenant.DateDisplayFormat.ShouldBe("{0:dd-MMM-yyyy}");
+        output.Tenant.TimeEditMask.ShouldBe("hh:mm tt");
+        output.Tenant.TimeDisplayFormat.ShouldBe("{0:hh\\:mm tt}");
+    }
+
+    [Fact]
+    public async Task Should_Send_The_Legacy_Default_Formats_When_General_Settings_Leaves_Them_Blank()
+    {
+        //Arrange
+        var tenantId = AbpSession.TenantId.Value;
+        UsingDbContext(context =>
+        {
+            context.ManageGeneralSettingses.Add(new ManageGeneralSettings
+            {
+                TenantId = tenantId,
+                DateEditMask = "",
+                DateDisplayFormat = null,
+                TimeEditMask = "  ",
+                TimeDisplayFormat = ""
+            });
+        });
+
+        //Act
+        var output = await _sessionAppService.GetCurrentLoginInformations();
+
+        //Assert
+        output.Tenant.DateEditMask.ShouldBe("dd/MM/yyyy");
+        output.Tenant.DateDisplayFormat.ShouldBe("{0:dd/MM/yyyy}");
+        output.Tenant.TimeEditMask.ShouldBe("HH:mm");
+        output.Tenant.TimeDisplayFormat.ShouldBe("{0:HH\\:mm}");
+    }
 }

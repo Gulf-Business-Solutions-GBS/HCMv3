@@ -46,19 +46,13 @@
                                     <td
                                         style="width: 130px"
                                         [hidden]="!('Pages.SystemSettings.ReportSettings.Edit' | permission)">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 170px"><i class="fa" [ngClass]="record.showSubordinatesPayslip ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
                                     <td style="min-width: 170px"><i class="fa" [ngClass]="record.exportGridReportWithHeader ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
                                     <td style="min-width: 170px"><i class="fa" [ngClass]="record.exportGridReportWithFooter ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
                                     <td style="min-width: 150px">{{ record.showPayslipOnDay }}</td>
-                                    <td style="min-width: 150px">{{ record.showPayslipFromDate?.year > 1 ? (record.showPayslipFromDate | luxonFormat:'yyyy-MM-dd') : '' }}</td>
+                                    <td style="min-width: 150px">{{ record.showPayslipFromDate?.year > 1 ? (record.showPayslipFromDate | luxonFormat: 'date') : '' }}</td>
                                     <td style="min-width: 140px">{{ record.decimalInReports }}</td>
                                     <td style="min-width: 170px"><i class="fa" [ngClass]="record.showPeriodInPayrollSheet ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>
                                     <td style="min-width: 180px"><i class="fa" [ngClass]="record.showPeriodInLeaveProvision ? 'fa-check text-success' : 'fa-times text-muted'"></i></td>

@@ -31,9 +31,14 @@ import { debounceTime, finalize } from 'rxjs/operators';
 import { WORKBENCH_TILES, WorkbenchSubView, WorkbenchTile } from './employee-workbench.tiles';
 import { WorkbenchGridComponent } from './workbench-grid.component';
 
-export type WorkbenchViewMode = 'drawer' | 'popup' | 'split';
+export type WorkbenchViewMode = 'tabs' | 'drawer' | 'popup' | 'split';
 
-const VIEW_MODES: WorkbenchViewMode[] = ['drawer', 'popup', 'split'];
+/**
+ * 'tabs' comes first and is what a browser with no saved choice gets: the six areas sit as tabs under the
+ * employee's header and the open one shows below them, so who is being worked on never leaves the screen.
+ * The other three keep the areas as tiles and open one in a drawer, a popup or beside the tiles.
+ */
+const VIEW_MODES: WorkbenchViewMode[] = ['tabs', 'drawer', 'popup', 'split'];
 
 /** Per browser, as agreed: a convenience, not a setting anyone else needs to see. */
 const VIEW_MODE_STORAGE_KEY = 'hcmv3.employeeWorkbench.viewMode';
@@ -113,6 +118,11 @@ export class EmployeeWorkbenchComponent extends AppComponentBase implements OnIn
 
     readonly isSplitOpen = computed(() => this.viewMode() === 'split' && !!this.openTile());
 
+    readonly isTabs = computed(() => this.viewMode() === 'tabs');
+
+    /** The open area is shown in the page itself (below the tabs, or beside the tiles) rather than over it. */
+    readonly isInlineOpen = computed(() => (this.isTabs() || this.viewMode() === 'split') && !!this.openTile());
+
     private readonly _searchInput = new Subject<void>();
     private _search: Subscription | undefined;
 
@@ -161,7 +171,7 @@ export class EmployeeWorkbenchComponent extends AppComponentBase implements OnIn
         if (document.querySelector('.modal.show')) {
             return;
         }
-        if (this.openTile() && this.viewMode() !== 'split') {
+        if (this.openTile() && (this.viewMode() === 'drawer' || this.viewMode() === 'popup')) {
             this.closeTile();
         }
     }
@@ -235,6 +245,7 @@ export class EmployeeWorkbenchComponent extends AppComponentBase implements OnIn
             .pipe(finalize(() => this.loadingEmployee.set(false)))
             .subscribe((header) => {
                 this.employee.set(header);
+                this.openFirstTabIfNeeded();
                 // The header strip has just changed height, which moves the tiles.
                 setTimeout(() => this.fitTiles());
             });
@@ -257,7 +268,20 @@ export class EmployeeWorkbenchComponent extends AppComponentBase implements OnIn
         } catch {
             // Private windows and blocked storage: the choice just lasts until the page is left.
         }
+        this.openFirstTabIfNeeded();
         setTimeout(() => this.fitTiles());
+    }
+
+    /** With tabs there is always one open: the first the user may see, until they pick another. */
+    private openFirstTabIfNeeded(): void {
+        if (!this.isTabs() || !this.employee() || this.openTile()) {
+            return;
+        }
+
+        const first = this.tiles()[0];
+        if (first) {
+            this.openTileById(first.id);
+        }
     }
 
     name(en: string | undefined, ar: string | undefined): string {
@@ -277,9 +301,9 @@ export class EmployeeWorkbenchComponent extends AppComponentBase implements OnIn
     private readViewMode(): WorkbenchViewMode {
         try {
             const stored = localStorage.getItem(VIEW_MODE_STORAGE_KEY) as WorkbenchViewMode;
-            return VIEW_MODES.includes(stored) ? stored : 'drawer';
+            return VIEW_MODES.includes(stored) ? stored : 'tabs';
         } catch {
-            return 'drawer';
+            return 'tabs';
         }
     }
 }

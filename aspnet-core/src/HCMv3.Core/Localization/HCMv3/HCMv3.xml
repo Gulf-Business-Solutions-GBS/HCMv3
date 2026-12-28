@@ -337,6 +337,8 @@
     <text name="RolesHeaderInfo">Use roles to group permissions.</text>
     <text name="Static">Static</text>
     <text name="Actions">Actions</text>
+    <text name="MoreActions">More actions</text>
+    <text name="ModuleMenuHint">Choose a module. Its menu opens on the left.</text>
     <text name="Delete">Delete</text>
     <text name="SavedSuccessfully">Saved successfully.</text>
     <text name="AreYouSure">Are you sure?</text>
@@ -7587,6 +7589,7 @@
     <text name="RecordDirectlyNoApproval">Record directly — no approval</text>
     <text name="EmployeeWorkbench">Employee Workbench</text>
     <text name="WorkbenchView">View</text>
+    <text name="WorkbenchViewTabs">Tabs</text>
     <text name="WorkbenchViewDrawer">Drawer</text>
     <text name="WorkbenchViewPopup">Popup</text>
     <text name="WorkbenchViewSplit">Split</text>

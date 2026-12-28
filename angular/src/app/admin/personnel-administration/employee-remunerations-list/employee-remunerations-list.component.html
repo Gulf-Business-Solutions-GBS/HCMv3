@@ -82,17 +82,11 @@
                             <ng-template #body let-record="$implicit">
                                 <tr>
                                     <td style="width: 130px">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td>{{ record.employeeCode }}</td>
                                     <td>{{ record.employeeFullNameEn }}</td>
-                                    <td>{{ record.paymentDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                                    <td>{{ record.paymentDate | luxonFormat: 'date' }}</td>
                                     <td>{{ record.paymentNumber | number: '1.0-10' }}</td>
                                     <td>{{ paymentUnitName(record.paymentUnit) | localize }}</td>
                                     <td class="text-truncate" style="max-width: 300px" [title]="record.comments ?? ''">

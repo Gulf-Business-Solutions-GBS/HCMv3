@@ -73,16 +73,10 @@
                                                 ] | permissionAny
                                             )
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 220px">{{ record.simulationSalaryRegisterDetailId }}</td>
-                                    <td style="min-width: 140px">{{ record.period | luxonFormat: 'DD' }}</td>
+                                    <td style="min-width: 140px">{{ record.period | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 100px">{{ record.rate }}</td>
                                     <td style="min-width: 100px">{{ record.number }}</td>
                                     <td style="min-width: 120px">{{ record.amount }}</td>

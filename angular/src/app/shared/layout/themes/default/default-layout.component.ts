@@ -12,6 +12,7 @@ import { ActiveDelegatedUsersComboComponent } from '../../topbar/active-delegate
 import { SubscriptionNotificationBarComponent } from '../../topbar/subscription-notification-bar.component';
 import { QuickThemeSelectionComponent } from '../../topbar/quick-theme-selection.component';
 import { LanguageSwitchDropdownComponent } from '../../topbar/language-switch-dropdown.component';
+import { HeaderFavoritesComponent } from '../../topbar/header-favorites.component';
 import { HeaderNotificationsComponent } from '../../notifications/header-notifications.component';
 import { ChatToggleButtonComponent } from '../../topbar/chat-toggle-button.component';
 import { ToggleDarkModeComponent } from '../../toggle-dark-mode/toggle-dark-mode.component';
@@ -37,6 +38,7 @@ import { MenuSearchBarComponent } from '../../nav/menu-search-bar/menu-search-ba
         SubscriptionNotificationBarComponent,
         QuickThemeSelectionComponent,
         LanguageSwitchDropdownComponent,
+        HeaderFavoritesComponent,
         HeaderNotificationsComponent,
         ChatToggleButtonComponent,
         ToggleDarkModeComponent,

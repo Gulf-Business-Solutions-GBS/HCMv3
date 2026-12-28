@@ -20,6 +20,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * Every employee's rejoins in one list (legacy Masters > Personnel Administration > "Employee Rejoin",
@@ -30,6 +31,7 @@ import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
     templateUrl: './employee-rejoins-list.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         SubHeaderComponent,
         BusyIfDirective,
         FormsModule,

@@ -49,13 +49,7 @@
                                             {{ 'Details' | localize }}
                                         </button>
                                     }
-                                    <button
-                                        type="button"
-                                        class="btn btn-light btn-sm dropdown-toggle ms-2"
-                                        data-help-loc="Actions"
-                                        (click)="showMenu($event, row, actionsMenu)">
-                                        {{ 'Actions' | localize }}
-                                    </button>
+                                    <row-actions data-help-loc="Actions" [items]="menuItems(row)" (more)="showMenu($event, row, actionsMenu)" />
                                 </td>
                             </tr>
                             @if (expandedId() === row.id) {

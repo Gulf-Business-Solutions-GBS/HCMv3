@@ -34,12 +34,14 @@ import { HelpService } from '@app/shared/help/help.service';
  * this one.
  */
 import { toBase64Payload, toImageSrc } from '@shared/utils/image-data-url';
+import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 
 @Component({
     selector: 'employee-personal-info',
     templateUrl: './employee-personal-info.component.html',
     styleUrl: './employee-personal-info.component.css',
     imports: [
+        LuxonFormatPipe,
         BusyIfDirective,
         LocalizePipe,
         PermissionPipe,

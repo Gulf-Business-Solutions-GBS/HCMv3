@@ -24,6 +24,8 @@ import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
+import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 
 /**
  * The rule list -- HCMv3's equivalent of the SuccessFactors Business Rules admin screen.
@@ -37,6 +39,8 @@ import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
     templateUrl: './business-rules.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        LuxonFormatPipe,
+        RowActionsComponent,
         DateInputDirective,
         SubHeaderComponent,
         BusyIfDirective,

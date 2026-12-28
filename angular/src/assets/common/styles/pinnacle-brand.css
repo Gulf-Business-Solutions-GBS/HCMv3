@@ -1,0 +1,338 @@
+/* ============================================================================
+   Pinnacle brand layer -- loaded for EVERY theme, after the Metronic bundle and the customize sheets.
+
+   1. COLOURS. The palette of the Pinnacle logo: navy, white and black. It is set through Bootstrap's and
+      Metronic's own tokens rather than a rule per component, so buttons, links, badges, checkboxes,
+      pagination and the 450 list screens follow without being named. Screens that already read
+      var(--bs-primary) -- the org charts, the detail pages -- follow for the same reason.
+
+   2. DETAIL SCREEN BUTTONS ON TOP. Every create/edit dialog keeps its buttons under the title and in
+      view while the dialog scrolls. See the second half of this file.
+
+   Theme14 (the legacy self-service skin) sets its own palette on [data-hcm-skin='legacy-ess'], which is
+   closer to the content than :root, so it keeps its colours. The button placement applies there too.
+   ============================================================================ */
+
+html:root,
+html[data-bs-theme='light'] {
+    --pin-navy: #1f3864;
+    --pin-navy-dark: #162a4d;
+    --pin-navy-soft: #e8edf5;
+    --pin-navy-line: #b9c5da;
+    --pin-black: #111111;
+
+    --bs-primary: var(--pin-navy);
+    --bs-primary-rgb: 31, 56, 100;
+    --bs-primary-active: var(--pin-navy-dark);
+    --bs-primary-active-rgb: 22, 42, 77;
+    --bs-primary-light: var(--pin-navy-soft);
+    --bs-primary-inverse: #ffffff;
+    --bs-primary-clarity: rgba(31, 56, 100, 0.2);
+    --bs-primary-bg-subtle: var(--pin-navy-soft);
+    --bs-primary-border-subtle: var(--pin-navy-line);
+    --bs-primary-text-emphasis: var(--pin-navy-dark);
+    --bs-text-primary: var(--pin-navy);
+
+    --bs-link-color: var(--pin-navy);
+    --bs-link-color-rgb: 31, 56, 100;
+    --bs-link-hover-color: var(--pin-navy-dark);
+    --bs-link-hover-color-rgb: 22, 42, 77;
+
+    --bs-component-active-bg: var(--pin-navy);
+    --bs-component-checked-bg: var(--pin-navy);
+    --bs-component-hover-color: var(--pin-navy);
+    --bs-menu-link-color-hover: var(--pin-navy);
+    --bs-menu-link-color-show: var(--pin-navy);
+    --bs-menu-link-color-here: var(--pin-navy);
+    --bs-menu-link-color-active: var(--pin-navy);
+    --bs-nav-pills-link-active-bg: var(--pin-navy);
+    --bs-progress-bar-bg: var(--pin-navy);
+    --bs-ribbon-label-bg: var(--pin-navy);
+    --bs-scrolltop-bg-color: var(--pin-navy);
+    --bs-scrolltop-bg-color-hover: var(--pin-navy-dark);
+
+    /* PrimeNG (paginator, checkboxes, date picker, menus) has its own primary and would stay green. */
+    --p-primary-color: var(--pin-navy);
+    --p-primary-hover-color: var(--pin-navy-dark);
+    --p-primary-active-color: var(--pin-navy-dark);
+    --p-primary-contrast-color: #ffffff;
+    --p-highlight-background: var(--pin-navy-soft);
+    --p-highlight-focus-background: var(--pin-navy-soft);
+    --p-highlight-color: var(--pin-navy);
+    --p-highlight-focus-color: var(--pin-navy-dark);
+}
+
+/* Black for what is read, as in the logo's tagline. Light mode only: dark mode keeps its light text. */
+html[data-bs-theme='light'] {
+    --bs-body-color: var(--pin-black);
+    --bs-heading-color: var(--pin-black);
+    --bs-text-dark: var(--pin-black);
+    --bs-gray-900: var(--pin-black);
+    --bs-text-gray-900: var(--pin-black);
+}
+
+/* Navy on a dark page would not be readable, so dark mode gets the same hue, lighter. */
+html[data-bs-theme='dark'] {
+    --bs-primary: #6f8fcb;
+    --bs-primary-rgb: 111, 143, 203;
+    --bs-primary-active: #8aa5d8;
+    --bs-primary-active-rgb: 138, 165, 216;
+    --bs-primary-light: #1a2740;
+    --bs-primary-inverse: #0d1626;
+    --bs-primary-clarity: rgba(111, 143, 203, 0.2);
+    --bs-primary-bg-subtle: #1a2740;
+    --bs-primary-border-subtle: #2f4572;
+    --bs-primary-text-emphasis: #a9bde3;
+    --bs-text-primary: #6f8fcb;
+
+    --bs-link-color: #6f8fcb;
+    --bs-link-color-rgb: 111, 143, 203;
+    --bs-link-hover-color: #8aa5d8;
+    --bs-link-hover-color-rgb: 138, 165, 216;
+
+    --bs-component-active-bg: #6f8fcb;
+    --bs-component-checked-bg: #6f8fcb;
+    --bs-component-hover-color: #6f8fcb;
+    --bs-menu-link-color-hover: #6f8fcb;
+    --bs-menu-link-color-show: #6f8fcb;
+    --bs-menu-link-color-here: #6f8fcb;
+    --bs-menu-link-color-active: #6f8fcb;
+    --bs-nav-pills-link-active-bg: #6f8fcb;
+    --bs-progress-bar-bg: #6f8fcb;
+
+    --p-primary-color: #6f8fcb;
+    --p-primary-hover-color: #8aa5d8;
+    --p-primary-active-color: #8aa5d8;
+    --p-primary-contrast-color: #0d1626;
+}
+
+/* The few places where Metronic writes its blue as a literal instead of a token. */
+.form-check-input:checked,
+.form-check-input[type='checkbox']:indeterminate,
+.form-check.form-check-solid .form-check-input[type='checkbox']:indeterminate {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+}
+
+.form-range::-webkit-slider-thumb {
+    background-color: var(--bs-primary);
+}
+
+.form-range::-moz-range-thumb {
+    background-color: var(--bs-primary);
+}
+
+.separator.separator-content.border-primary::after,
+.separator.separator-content.border-primary::before {
+    border-color: var(--bs-primary) !important;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-color: var(--bs-primary-inverse);
+    --bs-btn-hover-bg: var(--bs-primary);
+    --bs-btn-hover-border-color: var(--bs-primary);
+    --bs-btn-active-color: var(--bs-primary-inverse);
+    --bs-btn-active-bg: var(--bs-primary-active);
+    --bs-btn-active-border-color: var(--bs-primary-active);
+    --bs-btn-disabled-color: var(--bs-primary);
+    --bs-btn-disabled-border-color: var(--bs-primary);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--bs-primary);
+}
+
+/* The header and the left menu take the logo's navy in light and dark alike, as they did the old blue.
+   Two classes so this wins over the shell's own default without !important; theme14's selector is
+   longer still and keeps its navy. */
+.hcm-module-shell.hcm-module-shell {
+    --hcm-header-bg: #1f3864;
+}
+
+/* ============================================================================
+   Detail screens: the buttons sit in the title bar, beside the close button, and stay in view.
+
+   A create/edit dialog is  .modal-content > form > header, body, footer  (a few have no form, and the
+   three sit directly in .modal-content). The header is  title | close button  on all of them. The footer
+   holds Cancel and Save and used to come last, so on a long form Save was below the fold.
+
+   No template changes: the 450 dialogs are rearranged from here.
+
+   - The form becomes a three-column grid:  title | buttons | close.  The header spans all three and
+     lends its columns to its own children (subgrid), so the title lands in the first and the close
+     button in the third. The footer is laid over the header's empty middle column. Because it is still
+     the last element, the tab order still ends on the buttons, where a keyboard user finishes the form.
+   - Header and footer both stick to the top of the window while the dialog scrolls up and down.
+     Sideways scrolling happens inside the dialog's tables, never on the dialog, so they do not move
+     with it either.
+   - Metronic gives .modal-content `overflow: hidden` in some layouts, which would make it the scroll
+     box and stop the bar sticking to the window; `clip` cuts the corners the same way without that.
+   ============================================================================ */
+.modal .modal-content {
+    overflow: clip;
+}
+
+.modal .modal-content > form,
+.modal .modal-content:has(> .modal-footer) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-auto-rows: auto;
+    align-content: start;
+    min-height: 0;
+}
+
+/* Everything takes the full width, one under the other, as it did in the column it replaces. */
+.modal .modal-content > form > *,
+.modal .modal-content:has(> .modal-footer) > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.modal .modal-content > form > .modal-header,
+.modal .modal-content:has(> .modal-footer) > .modal-header {
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background-color: var(--bs-modal-bg, var(--bs-body-bg));
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+}
+
+.modal .modal-content > form > .modal-header > *,
+.modal .modal-content:has(> .modal-footer) > .modal-header > * {
+    grid-column: 1;
+    min-width: 0;
+}
+
+/* The close button: last in the header on every dialog, whatever class it carries. */
+.modal .modal-content > form > .modal-header > :last-child:not(:first-child),
+.modal .modal-content:has(> .modal-footer) > .modal-header > :last-child:not(:first-child) {
+    grid-column: 3;
+    justify-self: end;
+    margin: 0;
+}
+
+.modal .modal-content > form > .modal-footer,
+.modal .modal-content:has(> .modal-footer) > .modal-footer {
+    grid-row: 1;
+    grid-column: 2;
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    align-self: stretch;
+    align-items: center;
+    flex-wrap: nowrap;
+    margin: 0;
+    padding: 0 0.75rem 0 1rem;
+    border: 0;
+    background-color: transparent;
+}
+
+.modal .modal-content > form > .modal-footer > *,
+.modal .modal-content:has(> .modal-footer) > .modal-footer > * {
+    margin-top: 0;
+    margin-bottom: 0;
+    white-space: nowrap;
+}
+
+/* On a phone the title, the buttons and the close button do not fit on one line: the buttons take a
+   line of their own under the title bar and stay pinned with it. */
+@media (max-width: 767.98px) {
+    .modal .modal-content > form > .modal-footer,
+    .modal .modal-content:has(> .modal-footer) > .modal-footer {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        padding: 0.5rem 1rem;
+        border-bottom: 1px solid var(--bs-border-color);
+        background-color: var(--bs-modal-bg, var(--bs-body-bg));
+        position: static;
+    }
+}
+
+/* A dialog whose body scrolls by itself (modal-dialog-scrollable): the bar is already in view, the body
+   just has to be the part that scrolls. */
+.modal .modal-dialog-scrollable .modal-content > form {
+    grid-template-rows: auto minmax(0, 1fr);
+    max-height: 100%;
+    overflow: hidden;
+}
+
+.modal .modal-dialog-scrollable .modal-content > form > .modal-body {
+    min-height: 0;
+    overflow-y: auto;
+}
+
+/* ============================================================================
+   Lists: the Actions column stays in view while the list scrolls sideways.
+
+   A list table scrolls inside .p-datatable-table-container. The cell that holds the row's action icons
+   (<row-actions>), and the heading above it, stick to the start edge of that box, so Edit and More are
+   always under the hand however far the columns are scrolled. "Start" is the left in English and the
+   right in Arabic. Only where Actions is the first column: a list that keeps it at the end of the row
+   (the self-service lists) is left as it is.
+
+   A cell has no background of its own (the row carries it), so the pinned cell takes its row's: that
+   keeps the hover and striping colours and stops the columns scrolling underneath from showing through.
+   ============================================================================ */
+.p-datatable .p-datatable-tbody > tr > td:first-child:has(> row-actions),
+.p-datatable:has(td:first-child > row-actions) .p-datatable-thead > tr > th:first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    box-shadow: 1px 0 0 var(--bs-border-color);
+}
+
+[dir='rtl'] .p-datatable .p-datatable-tbody > tr > td:first-child:has(> row-actions),
+[dir='rtl'] .p-datatable:has(td:first-child > row-actions) .p-datatable-thead > tr > th:first-child {
+    box-shadow: -1px 0 0 var(--bs-border-color);
+}
+
+.p-datatable .p-datatable-tbody > tr > td:first-child:has(> row-actions) {
+    background-color: inherit;
+}
+
+/* Above the pinned cells, for a list whose heading row is itself pinned to the top. */
+.p-datatable:has(td:first-child > row-actions) .p-datatable-thead > tr > th:first-child {
+    z-index: 2;
+}
+
+/* ============================================================================
+   Full-page detail screens (Wage Type, Absence Type, Request Master...): Cancel and Save on top, in view.
+
+   These are pages, not dialogs. Their buttons are the last thing in the form (.hcm-form-actions), which on
+   a long form is below the fold. The form is laid out as a column with the buttons first, and they stick
+   under the application header while the page scrolls. They are still last in the tab order.
+   ============================================================================ */
+form:has(> .hcm-form-actions) {
+    display: flex;
+    flex-direction: column;
+}
+
+form > .hcm-form-actions {
+    order: -1;
+    position: sticky;
+    /* Under the application header, which is fixed over the page. */
+    top: var(--bs-app-header-height, 0px);
+    z-index: 4;
+    margin: -0.5rem 0 1.25rem;
+    padding: 0.75rem 0;
+    background-color: var(--bs-card-bg, var(--bs-body-bg));
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+/* Every popup opens in the middle of the screen, not against its top edge. A dialog taller than the
+   window still starts at the top and scrolls, so its title bar and buttons are never cut off. */
+.modal .modal-dialog {
+    display: flex;
+    align-items: center;
+    min-height: calc(100% - var(--bs-modal-margin, 0.5rem) * 2);
+}

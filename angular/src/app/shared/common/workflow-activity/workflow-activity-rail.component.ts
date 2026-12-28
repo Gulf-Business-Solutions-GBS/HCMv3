@@ -16,6 +16,7 @@ import {
 } from '@shared/service-proxies/service-proxies';
 import { DateTime } from 'luxon';
 import { finalize } from 'rxjs/operators';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /**
  * One post in the conversation, after the two things that can produce one -- a server activity, and the
@@ -341,7 +342,7 @@ export class WorkflowActivityRailComponent extends AppComponentBase implements O
      * takes a non-nullable DateTime, which strict template checking rejects.</p>
      */
     timeExact(occurredAt: DateTime | undefined): string {
-        return occurredAt?.toFormat('dd MMM yyyy HH:mm') ?? '';
+        return occurredAt?.toFormat(resolveTenantDateFormat('dateTime')) ?? '';
     }
 
     /**

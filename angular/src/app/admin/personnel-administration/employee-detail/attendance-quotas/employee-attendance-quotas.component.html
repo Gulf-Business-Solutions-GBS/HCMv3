@@ -59,16 +59,10 @@
                                     ] | permissionAny
                                 )
                             ">
-                            <button
-                                type="button"
-                                class="btn btn-primary btn-sm dropdown-toggle"
-                                (click)="showMenu($event, record, actionsMenu)">
-                                <i class="fa fa-cog"></i>
-                                {{ 'Actions' | localize }}
-                            </button>
+                            <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                         </td>
-                        <td>{{ record.entitlementFrom | luxonFormat: 'dd/MM/yyyy' }}</td>
-                        <td>{{ record.entitlementTo | luxonFormat: 'dd/MM/yyyy' }}</td>
+                        <td>{{ record.entitlementFrom | luxonFormat: 'date' }}</td>
+                        <td>{{ record.entitlementTo | luxonFormat: 'date' }}</td>
                         <td>{{ record.quotaAccrued }}</td>
                         <td>{{ record.quotaUsed }}</td>
                         <td>{{ record.quotaBalance }}</td>

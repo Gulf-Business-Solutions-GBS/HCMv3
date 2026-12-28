@@ -74,13 +74,7 @@
                                                 ] | permissionAny
                                             )
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 130px">{{ record.payrollAreaName }}</td>
                                     <!--
@@ -125,12 +119,12 @@
                                         <span class="badge" [ngClass]="stateBadgeClass(record)">{{ stateLabel(record) }}</span>
                                     </td>
                                     <td style="min-width: 240px" class="text-muted">{{ payrollStatus(record) }}</td>
-                                    <td style="min-width: 150px">{{ record.calendarMonthStart | luxonFormat:'yyyy-MM-dd' }}</td>
-                                    <td style="min-width: 150px">{{ record.calendarMonthEnd | luxonFormat:'yyyy-MM-dd' }}</td>
+                                    <td style="min-width: 150px">{{ record.calendarMonthStart | luxonFormat: 'date' }}</td>
+                                    <td style="min-width: 150px">{{ record.calendarMonthEnd | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 200px">
                                         @if (record.stateChangedUserName) {
                                             {{ record.stateChangedUserName }}
-                                            <span class="text-muted">{{ record.stateChangedTime | luxonFormat: 'yyyy-MM-dd HH:mm' }}</span>
+                                            <span class="text-muted">{{ record.stateChangedTime | luxonFormat: 'dateTime' }}</span>
                                         }
                                     </td>
                                 </tr>

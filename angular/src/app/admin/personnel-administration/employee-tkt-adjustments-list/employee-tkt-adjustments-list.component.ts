@@ -20,6 +20,7 @@ import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * Every employee's ticket adjustments in one list (legacy menu "Ticket Adjustment",
@@ -29,6 +30,7 @@ import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
     templateUrl: './employee-tkt-adjustments-list.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         SubHeaderComponent,
         BusyIfDirective,
         FormsModule,

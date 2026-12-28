@@ -121,13 +121,7 @@
                                                 ] | permissionAny
                                             )
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 120px">
                                         <span pTooltip="{{ record.code }}" class="hide-overflown">{{ record.code }}</span>
@@ -135,8 +129,8 @@
                                     <td style="min-width: 200px">{{ record.vacancyTitle }}</td>
                                     <td style="min-width: 160px">{{ record.jobTitleNameEn }}</td>
                                     <td style="min-width: 160px">{{ record.workLocationNameEn }}</td>
-                                    <td style="min-width: 140px">{{ record.requestionDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                                    <td style="min-width: 140px">{{ record.closingDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                                    <td style="min-width: 140px">{{ record.requestionDate | luxonFormat: 'date' }}</td>
+                                    <td style="min-width: 140px">{{ record.closingDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 140px">{{ vacancyStatusKey(record.vacancyStatus) | localize }}</td>
                                     <td style="min-width: 140px">
                                         {{ vacancyEmploymentTypeKey(record.employmentType) | localize }}

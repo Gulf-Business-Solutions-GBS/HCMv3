@@ -16,6 +16,7 @@ import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { CreateOrEditEmployeeAssetInvoiceModalComponent } from './create-or-edit-employee-asset-invoice-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * Employee-record section for asset invoices (legacy EmployeeAssetInvoice): bills for an asset issued
@@ -25,6 +26,7 @@ import { CreateOrEditEmployeeAssetInvoiceModalComponent } from './create-or-edit
     selector: 'employee-asset-invoices',
     templateUrl: './employee-asset-invoices.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         TableModule,
         PaginatorModule,

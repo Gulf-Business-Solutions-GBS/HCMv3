@@ -62,6 +62,24 @@ public class TenantLoginInfoDto : EntityDto
     /// </summary>
     public bool DisableNotificationWindow { get; set; }
 
+    /// <summary>
+    /// Legacy <c>ManageGeneralSettings.DateEditMask</c> (<c>Module.cs</c>, "Apply DateTime format"): the format
+    /// a date is typed in, in every date field. "dd/MM/yyyy" when the setting is blank, as in legacy.
+    /// </summary>
+    public string DateEditMask { get; set; }
+
+    /// <summary>
+    /// Legacy <c>ManageGeneralSettings.DateDisplayFormat</c>: the format a date is shown in. Kept as it is
+    /// stored, a .NET composite format such as <c>{0:dd/MM/yyyy}</c>; the client takes the part inside.
+    /// </summary>
+    public string DateDisplayFormat { get; set; }
+
+    /// <summary>Legacy <c>ManageGeneralSettings.TimeEditMask</c>; "HH:mm" when blank.</summary>
+    public string TimeEditMask { get; set; }
+
+    /// <summary>Legacy <c>ManageGeneralSettings.TimeDisplayFormat</c>; <c>{0:HH\:mm}</c> when blank.</summary>
+    public string TimeDisplayFormat { get; set; }
+
     public TenantLoginInfoDto()
     {
         FeatureValues = new List<NameValueDto>();

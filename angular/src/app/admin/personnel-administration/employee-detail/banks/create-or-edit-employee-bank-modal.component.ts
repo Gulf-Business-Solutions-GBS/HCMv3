@@ -29,6 +29,7 @@ import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 import { RecordDirectlyCheckComponent } from '@app/shared/common/record-directly/record-directly-check.component';
 import { SelectModule } from 'primeng/select';
 import { AttachmentsComponent } from '@app/shared/common/attachments/attachments.component';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /** Legacy CurrencyService.GetDefaultCurrency, which the server's CurrencyService also uses. */
 const DefaultCurrencyCode = 'KWD';
@@ -86,7 +87,7 @@ export class CreateOrEditEmployeeBankModalComponent extends AppComponentBase {
                 }
                 // The prefill writes a copy taken before the lookups landed, so the default may need setting again.
                 this.applyDefaultCurrency();
-                this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat('dd/MM/yyyy')));
+                this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat(resolveTenantDateFormat('date'))));
             },
         });
     }

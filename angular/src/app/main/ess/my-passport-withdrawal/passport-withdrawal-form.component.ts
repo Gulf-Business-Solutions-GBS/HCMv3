@@ -22,6 +22,7 @@ import {
 } from '@shared/service-proxies/service-proxies';
 import { DateTime } from 'luxon';
 import { EssRequestFormMode } from '../my-exit-permit/exit-permit-form.component';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /**
  * The passport withdrawal as the form holds it, for both of its requests: asking for the document out, and
@@ -279,7 +280,7 @@ export class PassportWithdrawalFormComponent extends AppComponentBase implements
 
     /** A date as the form's own read-only fields show it. Empty rather than "Invalid DateTime" when unset. */
     private formDate(value: DateTime | undefined): string {
-        return value && value.year > 1 ? value.toFormat('dd/MM/yyyy') : '';
+        return value && value.year > 1 ? value.toFormat(resolveTenantDateFormat('date')) : '';
     }
 
     /** A stored date shown the way the rest of the system shows one, as text so no time zone can move it. */

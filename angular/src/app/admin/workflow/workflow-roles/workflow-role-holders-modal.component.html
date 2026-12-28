@@ -23,8 +23,8 @@
                                 <tr>
                                     <td>{{ holder.employeeCode }}</td>
                                     <td>{{ holder.employeeFullNameEn }}</td>
-                                    <td>{{ holder.startDate | luxonFormat: 'dd/MM/yyyy' }}</td>
-                                    <td>{{ holder.endDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                    <td>{{ holder.startDate | luxonFormat: 'date' }}</td>
+                                    <td>{{ holder.endDate | luxonFormat: 'date' }}</td>
                                 </tr>
                             }
                         </tbody>

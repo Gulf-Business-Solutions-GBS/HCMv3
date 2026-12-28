@@ -19,6 +19,7 @@ import {
     PayrollRunType,
 } from '@shared/service-proxies/service-proxies';
 import { GridReportFilterComponent } from '../shared/grid-report-filter.component';
+import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 
 /**
  * Payroll JV (Custom 016) "Detail" (SuperAdmin-only, legacy line 250-256) analysis grid report.
@@ -34,6 +35,7 @@ import { GridReportFilterComponent } from '../shared/grid-report-filter.componen
     templateUrl: './payroll-jv-custom016-detail-report.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        LuxonFormatPipe,
         SubHeaderComponent,
         BusyIfDirective,
         FormsModule,

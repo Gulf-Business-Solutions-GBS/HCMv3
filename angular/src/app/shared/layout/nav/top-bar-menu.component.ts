@@ -12,12 +12,13 @@ import { FormattedStringValueExtracter } from '@shared/helpers/FormattedStringVa
 import { NgTemplateOutlet, NgClass } from '@angular/common';
 import { MenuSearchBarComponent } from './menu-search-bar/menu-search-bar.component';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { MenuLineIconPipe } from './menu-line-icon.pipe';
 
 @Component({
     templateUrl: './top-bar-menu.component.html',
     selector: 'top-bar-menu',
     encapsulation: ViewEncapsulation.None,
-    imports: [MenuSearchBarComponent, NgTemplateOutlet, NgClass, RouterLink, LocalizePipe],
+    imports: [MenuLineIconPipe, MenuSearchBarComponent, NgTemplateOutlet, NgClass, RouterLink, LocalizePipe],
 })
 export class TopBarMenuComponent extends AppComponentBase implements OnInit {
     private router = inject(Router);

@@ -22,6 +22,7 @@ import { DateTime } from 'luxon';
 import { AttachmentsComponent } from '@app/shared/common/attachments/attachments.component';
 import { SelectModule } from 'primeng/select';
 import { BusyIfDirective } from '@shared/utils/busy-if.directive';
+import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 
 /**
  * One health reimburse claim, laid out as legacy (LHRMS) EmployeeHealthReimburse: Employee, Payment Date, Amount;
@@ -38,6 +39,7 @@ import { BusyIfDirective } from '@shared/utils/busy-if.directive';
     selector: 'createOrEditEmployeeHealthReimburseModal',
     templateUrl: './create-or-edit-employee-health-reimburse-modal.component.html',
     imports: [
+        DateInputDirective,
         AppBsModalDirective,
         FormsModule,
         ValidationMessagesComponent,

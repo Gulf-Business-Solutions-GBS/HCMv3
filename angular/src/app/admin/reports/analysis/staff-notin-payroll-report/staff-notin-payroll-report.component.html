@@ -60,7 +60,7 @@
                                 <tr>
                                     <td>{{ record.employeeCode }}</td>
                                     <td>{{ record.employeeName }}</td>
-                                    <td>{{ record.joiningDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                    <td>{{ record.joiningDate | luxonFormat: 'date' }}</td>
                                     <td>{{ record.payrollAreaName }}</td>
                                     <td>{{ record.jobTitle }}</td>
                                     @if (orgLevels.isShown(1)) {

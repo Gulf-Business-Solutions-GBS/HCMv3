@@ -11,6 +11,7 @@ import { ActivatedRoute } from '@angular/router';
 import { EMPTY, Observable, of } from 'rxjs';
 import { catchError, finalize, shareReplay, switchMap, tap } from 'rxjs/operators';
 import { EssRequestDetailField, EssRequestDetailModalComponent } from './shared/ess-request-detail-modal.component';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /**
  * The parts every self-service request screen shares: loading state, the unlinked-employee case, the status
@@ -207,7 +208,7 @@ export abstract class MyRequestComponentBase<
             return '';
         }
 
-        return value.toFormat('yyyy-MM-dd');
+        return value.toFormat(resolveTenantDateFormat('date'));
     }
 
     reload(): void {

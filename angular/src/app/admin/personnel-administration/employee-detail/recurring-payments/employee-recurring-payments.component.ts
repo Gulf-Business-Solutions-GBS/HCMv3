@@ -17,6 +17,7 @@ import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { CreateOrEditEmployeeRecurringPaymentModalComponent } from './create-or-edit-employee-recurring-payment-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * Employee-record section for recurring payments (legacy EmployeeRecurringPayment): a fixed amount of a
@@ -26,6 +27,7 @@ import { CreateOrEditEmployeeRecurringPaymentModalComponent } from './create-or-
     selector: 'employee-recurring-payments',
     templateUrl: './employee-recurring-payments.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         TableModule,
         PaginatorModule,

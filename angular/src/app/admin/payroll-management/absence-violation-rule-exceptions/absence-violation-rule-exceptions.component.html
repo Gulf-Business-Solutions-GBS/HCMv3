@@ -73,13 +73,7 @@
                                                 ] | permissionAny
                                             )
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 220px">
                                         <span pTooltip="{{ record.absenceViolationRuleName }}" class="hide-overflown">{{ record.absenceViolationRuleName }}</span>
@@ -88,10 +82,10 @@
                                         <span pTooltip="{{ record.employeeName }}" class="hide-overflown">{{ record.employeeName }}</span>
                                     </td>
                                     <td style="min-width: 130px">
-                                        {{ record.startDate | luxonFormat:'yyyy-MM-dd' }}
+                                        {{ record.startDate | luxonFormat: 'date' }}
                                     </td>
                                     <td style="min-width: 130px">
-                                        {{ record.endDate | luxonFormat:'yyyy-MM-dd' }}
+                                        {{ record.endDate | luxonFormat: 'date' }}
                                     </td>
                                 </tr>
                             </ng-template>

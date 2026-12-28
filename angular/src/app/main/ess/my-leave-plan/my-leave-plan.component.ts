@@ -26,6 +26,7 @@ import { EssListHeadComponent } from '../shared/ess-list-head.component';
 import { EssListPagerComponent } from '../shared/ess-list-pager.component';
 import { HelpPageDirective } from '@app/shared/help/help-page.directive';
 import { LeavePlanFormComponent, LeavePlanFormValue, emptyLeavePlanForm } from './leave-plan-form.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * Self-service leave plans (legacy ESS <c>LeavePlannerController</c>, "Leave Planner Request").
@@ -41,6 +42,7 @@ import { LeavePlanFormComponent, LeavePlanFormValue, emptyLeavePlanForm } from '
     templateUrl: './my-leave-plan.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         CommonModule,
         SubHeaderComponent,
         LocalizePipe,
@@ -168,7 +170,7 @@ export class MyLeavePlanComponent extends MyRequestComponentBase<MyLeavePlanDto>
     }
 
     /** Every action on every row, in the same order; an inapplicable one is greyed out, never hidden. */
-    private menuItems(row: MyLeavePlanDto): MenuItem[] {
+    menuItems(row: MyLeavePlanDto): MenuItem[] {
         return [
             { label: this.l('Edit'), disabled: !row.canEdit, command: () => this.continueDraft(row) },
             { label: this.l('Details'), disabled: row.isDraft, command: () => this.openDetail(row) },

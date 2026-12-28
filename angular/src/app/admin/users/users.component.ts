@@ -38,6 +38,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { TieredMenu } from 'primeng/tieredmenu';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 @Component({
     templateUrl: './users.component.html',
@@ -45,6 +46,7 @@ import { TieredMenu } from 'primeng/tieredmenu';
     styleUrls: ['./users.component.less'],
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         SubHeaderComponent,
         FileUploadModule,
         FormsModule,

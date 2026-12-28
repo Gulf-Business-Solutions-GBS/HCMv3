@@ -21,7 +21,7 @@ import { ModalDirective } from 'ngx-bootstrap/modal';
 import { Observable, Subject, firstValueFrom, of } from 'rxjs';
 import { catchError, debounceTime, switchMap } from 'rxjs/operators';
 import { AppBsModalDirective } from '@shared/common/appBsModal/app-bs-modal.directive';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { ValidationMessagesComponent } from '@shared/utils/validation-messages.component';
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
@@ -129,6 +129,9 @@ export class CreateOrEditEmployeeAbsenceModalComponent extends AppComponentBase 
      */
     readonly choosesEmployee = signal<boolean>(false);
 
+    /** The employee the dialog was opened for (none when the employee is chosen in it); Save and New reopens with it. */
+    private shownForEmployeeId: number | undefined;
+
     readonly employees = signal<SimpleLookupDto[]>([]);
 
     /** The dropdown's entries, "code - name", searchable inside the dropdown itself. */
@@ -178,6 +181,7 @@ export class CreateOrEditEmployeeAbsenceModalComponent extends AppComponentBase 
     }
 
     show(employeeId: number | undefined, id?: number): void {
+        this.shownForEmployeeId = employeeId;
         this.active.set(true);
         this.preview.set(undefined);
         this.activeTab.set('return');
@@ -280,7 +284,12 @@ export class CreateOrEditEmployeeAbsenceModalComponent extends AppComponentBase 
         document.getElementById(this.choosesEmployee() ? 'EmployeeAbsence_EmployeeId' : 'EmployeeAbsence_AbsenceTypeId')?.focus();
     }
 
-    async save(): Promise<void> {
+    /**
+     * Saves the leave. With andNew (the Save and New button, offered for a new leave only) the dialog stays open
+     * on a fresh leave for the same employee, or with the employee still to choose when it was opened that way,
+     * so several leaves can be entered one after another.
+     */
+    async save(andNew = false, form?: NgForm): Promise<void> {
         this.saving.set(true);
         try {
             // Legacy CheckQuota on commit (controller 365-858): more days than available → offer the unpaid split.
@@ -299,6 +308,17 @@ export class CreateOrEditEmployeeAbsenceModalComponent extends AppComponentBase 
             await firstValueFrom(this._service.createOrEdit(this.record()));
             this.notify.info(this.l('SavedSuccessfully'));
             this.stagedAttachments()?.clearPending();
+
+            if (andNew) {
+                this.modalSave.emit();
+                this.show(this.shownForEmployeeId);
+                // The emptied fields were not left empty by the user: no "required" messages on the new leave.
+                form?.form.markAsPristine();
+                form?.form.markAsUntouched();
+                this.onShown();
+                return;
+            }
+
             this.close();
             this.modalSave.emit();
         } catch {

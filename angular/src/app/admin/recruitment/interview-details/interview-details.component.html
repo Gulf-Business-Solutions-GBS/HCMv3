@@ -93,13 +93,10 @@
                         <td
                             style="width: 130px"
                             [hidden]="!(['Pages.Recruitment.InterviewDetails.Edit', 'Pages.Recruitment.InterviewDetails.Delete'] | permissionAny)">
-                            <button type="button" class="btn btn-primary btn-sm dropdown-toggle" (click)="showMenu($event, record, actionsMenu)">
-                                <i class="fa fa-cog"></i>
-                                {{ 'Actions' | localize }}
-                            </button>
+                            <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                         </td>
-                        <td style="min-width: 140px">{{ record.interviewDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                        <td style="min-width: 120px">{{ record.interviewTime | luxonFormat: 'HH:mm' }}</td>
+                        <td style="min-width: 140px">{{ record.interviewDate | luxonFormat: 'date' }}</td>
+                        <td style="min-width: 120px">{{ record.interviewTime | luxonFormat: 'time' }}</td>
                         <td style="min-width: 160px">{{ record.place }}</td>
                         <td style="min-width: 220px">{{ interviewerLabel(record.interviewer1Code, record.interviewer1FullNameEn, record.interviewer1FullNameAr) }}</td>
                         <td style="min-width: 220px">{{ interviewerLabel(record.interviewer2Code, record.interviewer2FullNameEn, record.interviewer2FullNameAr) }}</td>

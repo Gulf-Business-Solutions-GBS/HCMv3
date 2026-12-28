@@ -15,11 +15,13 @@ import { DynamicEntityPropertyListComponent } from './dynamic-entity-properties/
 import { DynamicPropertyValueModalComponent as DynamicPropertyValueModalComponent_1 } from './dynamic-property-value/dynamic-property-value-modal.component';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 @Component({
     templateUrl: './dynamic-property.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         SubHeaderComponent,
         TabsetComponent,
         TabDirective,

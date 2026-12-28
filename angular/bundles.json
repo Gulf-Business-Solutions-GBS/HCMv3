@@ -19,6 +19,12 @@
       ]
     },
     {
+      "output": "src/assets/common/styles/pinnacle-brand.min.css",
+      "input": [
+        "src/assets/common/styles/pinnacle-brand.css"
+      ]
+    },
+    {
       "output": "src/assets/common/styles/metronic-customize-angular.min.css",
       "input": [
         "src/assets/common/styles/metronic-customize-angular.css"

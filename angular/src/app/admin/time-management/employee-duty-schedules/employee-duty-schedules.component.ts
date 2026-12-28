@@ -19,6 +19,7 @@ import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { CreateOrEditEmployeeDutyScheduleModalComponent } from '../../personnel-administration/employee-detail/duty-schedules/create-or-edit-employee-duty-schedule-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * Duty Schedule (legacy Administration > Time Management > Duty Schedule): every employee's roster duty
@@ -29,6 +30,7 @@ import { CreateOrEditEmployeeDutyScheduleModalComponent } from '../../personnel-
     templateUrl: './employee-duty-schedules.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         SubHeaderComponent,
         BusyIfDirective,
         FormsModule,

@@ -72,13 +72,7 @@
                                                 ] | permissionAny) || entityHistoryEnabled()
                                             )
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showRoleMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItemsForRole(record)" (more)="showRoleMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td>
                                         <span>
@@ -102,7 +96,7 @@
                                         </span>
                                     </td>
                                     <td>
-                                        {{ record.creationTime | luxonFormat: 'F' }}
+                                        {{ record.creationTime | luxonFormat: 'dateTimeSeconds' }}
                                     </td>
                                 </tr>
                             </ng-template>

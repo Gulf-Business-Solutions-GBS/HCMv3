@@ -25,6 +25,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
 import { attachEffectiveDatedPrefill } from '@app/shared/common/effective-dated/attach-effective-dated-prefill';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /** A Project Detail row being edited; the key identifies it on screen, as a new row has no id yet. */
 interface ProjectDetailRow {
@@ -101,7 +102,7 @@ export class CreateOrEditEmployeeProjectModalComponent extends AppComponentBase 
             record: this.record,
             isNew: this.isNew,
             keys: () => ({ EmployeeId: this.record().employeeId }),
-            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat('dd/MM/yyyy'))),
+            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat(resolveTenantDateFormat('date')))),
         });
     }
 

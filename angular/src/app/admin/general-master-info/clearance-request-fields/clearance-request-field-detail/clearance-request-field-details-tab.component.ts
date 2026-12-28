@@ -15,6 +15,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { CreateOrEditClearanceRequestFieldDetailModalComponent } from '../../clearance-request-field-details/create-or-edit-clearance-request-field-detail-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * Details tab of the clearance request field page: which workflow roles (departments) answer this checklist
@@ -24,6 +25,7 @@ import { CreateOrEditClearanceRequestFieldDetailModalComponent } from '../../cle
     selector: 'clearanceRequestFieldDetailsTab',
     templateUrl: './clearance-request-field-details-tab.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         TableModule,
         PaginatorModule,

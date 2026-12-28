@@ -17,6 +17,8 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
 import { attachEffectiveDatedPrefill } from '@app/shared/common/effective-dated/attach-effective-dated-prefill';
 import { SelectModule } from 'primeng/select';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
+import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 
 /**
  * One payroll hold, laid out as legacy (LHRMS) EmployeeOnHold: Employee, Start Date, End Date, Bank Transfer; then
@@ -33,6 +35,7 @@ import { SelectModule } from 'primeng/select';
     selector: 'createOrEditEmployeeOnHoldModal',
     templateUrl: './create-or-edit-employee-on-hold-modal.component.html',
     imports: [
+        DateInputDirective,
         AppBsModalDirective,
         FormsModule,
         ValidationMessagesComponent,
@@ -86,7 +89,7 @@ export class CreateOrEditEmployeeOnHoldModalComponent extends AppComponentBase {
             record: this.record,
             isNew: this.isNew,
             keys: () => ({ EmployeeId: this.record().employeeId }),
-            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat('dd/MM/yyyy'))),
+            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat(resolveTenantDateFormat('date')))),
         });
     }
 

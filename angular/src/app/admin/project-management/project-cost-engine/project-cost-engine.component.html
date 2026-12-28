@@ -122,7 +122,7 @@
                                 class="form-control bg-light"
                                 name="StartDate"
                                 readonly
-                                [value]="period()?.calendarMonthStart | luxonFormat: 'dd/MM/yyyy'" />
+                                [value]="period()?.calendarMonthStart | luxonFormat: 'date'" />
                             <input
                                 id="ProjectCostEngine_EndDate"
                                 type="text"
@@ -130,7 +130,7 @@
                                 name="EndDate"
                                 readonly
                                 [attr.aria-label]="l('EndDate')"
-                                [value]="period()?.calendarMonthEnd | luxonFormat: 'dd/MM/yyyy'" />
+                                [value]="period()?.calendarMonthEnd | luxonFormat: 'date'" />
                         </div>
                     </div>
                 </div>
@@ -274,7 +274,7 @@
                                     <td style="min-width: 120px">{{ record.employeeCode }}</td>
                                     <td style="min-width: 200px">{{ record.employeeName }}</td>
                                     <td style="min-width: 170px">
-                                        {{ record.runTimeStamp | luxonFormat: 'dd/MM/yyyy HH:mm:ss' }}
+                                        {{ record.runTimeStamp | luxonFormat: 'dateTimeSeconds' }}
                                     </td>
                                     <td style="min-width: 120px">
                                         @if (record.status === 0) {
@@ -284,7 +284,7 @@
                                         }
                                     </td>
                                     <td style="min-width: 320px">{{ record.message }}</td>
-                                    <td style="min-width: 120px">{{ record.inPeriod | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                    <td style="min-width: 120px">{{ record.inPeriod | luxonFormat: 'date' }}</td>
                                 </tr>
                             </ng-template>
                         </p-table>

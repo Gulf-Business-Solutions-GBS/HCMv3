@@ -140,7 +140,7 @@
                                 </div>
                                 @if (balances(); as b) {
                                     <div class="d-flex flex-wrap gap-5 mb-3 text-muted">
-                                        <span>{{ 'JoiningDate' | localize }}: <strong>{{ b.joiningDate | luxonFormat: 'dd/MM/yyyy' }}</strong></span>
+                                        <span>{{ 'JoiningDate' | localize }}: <strong>{{ b.joiningDate | luxonFormat: 'date' }}</strong></span>
                                         <span>{{ 'EmployeeStatus' | localize }}: <strong>{{ (b.status === 1 ? 'Active' : 'Inactive') | localize }}</strong></span>
                                     </div>
                                     <table class="table table-row-bordered table-sm align-middle mb-0">

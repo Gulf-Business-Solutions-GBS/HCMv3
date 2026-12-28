@@ -195,7 +195,7 @@
                                             @if (column.amount) {
                                                 {{ record[column.field] | number: amountFormat() }}
                                             } @else if (column.date) {
-                                                {{ record[column.field] | luxonFormat: 'dd/MM/yyyy' }}
+                                                {{ record[column.field] | luxonFormat: 'date' }}
                                             } @else {
                                                 <span pTooltip="{{ record[column.field] }}" class="hide-overflown">
                                                     {{ record[column.field] }}

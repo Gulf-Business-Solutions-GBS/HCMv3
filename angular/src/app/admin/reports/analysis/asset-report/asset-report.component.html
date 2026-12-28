@@ -80,7 +80,7 @@
                                     <td style="min-width: 140px">{{ record.serial }}</td>
                                     <td style="min-width: 140px">{{ record.plateNumber }}</td>
                                     <td style="min-width: 140px">{{ record.barcode }}</td>
-                                    <td style="min-width: 140px">{{ record.expiryDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                    <td style="min-width: 140px">{{ record.expiryDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 120px">{{ record.value }}</td>
                                 </tr>
                             </ng-template>

@@ -69,8 +69,8 @@
                                 <tr>
                                     <td style="min-width: 120px">{{ record.code }}</td>
                                     <td style="min-width: 220px">{{ record.name }}</td>
-                                    <td style="min-width: 140px">{{ record.startDate | luxonFormat: 'dd/MM/yyyy' }}</td>
-                                    <td style="min-width: 140px">{{ record.endDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                    <td style="min-width: 140px">{{ record.startDate | luxonFormat: 'date' }}</td>
+                                    <td style="min-width: 140px">{{ record.endDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 120px">{{ record.completePercent }}%</td>
                                 </tr>
                             </ng-template>

@@ -53,15 +53,9 @@
                                     ] | permissionAny
                                 )
                             ">
-                            <button
-                                type="button"
-                                class="btn btn-primary btn-sm dropdown-toggle"
-                                (click)="showMenu($event, record, actionsMenu)">
-                                <i class="fa fa-cog"></i>
-                                {{ 'Actions' | localize }}
-                            </button>
+                            <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                         </td>
-                        <td>{{ record.paymentDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                        <td>{{ record.paymentDate | luxonFormat: 'date' }}</td>
                         <td>{{ record.amount }}</td>
                         <td>{{ record.comments }}</td>
                     </tr>

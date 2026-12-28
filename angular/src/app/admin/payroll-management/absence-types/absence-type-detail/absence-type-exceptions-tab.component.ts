@@ -18,12 +18,14 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { CreateOrEditAbsenceTypeExceptionModalComponent } from '../../absence-type-exceptions/create-or-edit-absence-type-exception-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /** Absence Type Exceptions tab of the absence type detail page: absence types excepted from this one. */
 @Component({
     selector: 'absenceTypeExceptionsTab',
     templateUrl: './absence-type-exceptions-tab.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         FormsModule,
         TableModule,

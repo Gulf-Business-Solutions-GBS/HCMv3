@@ -108,13 +108,7 @@
                                     <td
                                         style="width: 130px"
                                         [hidden]="!(['Pages.BusinessRules.Edit', 'Pages.BusinessRules.Delete'] | permissionAny)">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 180px">
                                         <span pTooltip="{{ record.code }}" class="hide-overflown">{{ record.code }}</span>
@@ -128,9 +122,9 @@
                                     <td style="min-width: 160px">{{ record.baseObjectDisplayName }}</td>
                                     <td style="min-width: 120px">{{ purposeLabel(record.purpose) }}</td>
                                     <td style="min-width: 200px">
-                                        {{ record.effectiveFrom | date: 'dd/MM/yyyy' }}
+                                        {{ record.effectiveFrom | luxonFormat: 'date' }}
                                         &ndash;
-                                        {{ record.effectiveTo ? (record.effectiveTo | date: 'dd/MM/yyyy') : ('Open' | localize) }}
+                                        {{ record.effectiveTo ? (record.effectiveTo | luxonFormat: 'date') : ('Open' | localize) }}
                                     </td>
                                     <td style="min-width: 120px">
                                         @if (!record.isActive) {

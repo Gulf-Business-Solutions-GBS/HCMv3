@@ -18,12 +18,14 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { CreateOrEditWageTypeSecurityRoleModalComponent } from '../../wage-type-security-roles/create-or-edit-wage-type-security-role-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /** Security Roles tab of the wage type detail page: the roles allowed to see this wage type. */
 @Component({
     selector: 'wageTypeSecurityRolesTab',
     templateUrl: './wage-type-security-roles-tab.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         FormsModule,
         TableModule,

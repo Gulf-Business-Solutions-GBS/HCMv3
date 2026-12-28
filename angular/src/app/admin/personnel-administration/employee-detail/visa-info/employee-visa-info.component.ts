@@ -16,6 +16,7 @@ import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { CreateOrEditEmployeeVisaInfoModalComponent } from './create-or-edit-employee-visa-info-modal.component';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * The employee's visa history. Legacy kept many visa records per employee (each renewal or sponsor
@@ -26,6 +27,7 @@ import { CreateOrEditEmployeeVisaInfoModalComponent } from './create-or-edit-emp
     selector: 'employee-visa-info',
     templateUrl: './employee-visa-info.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         TableModule,
         PaginatorModule,

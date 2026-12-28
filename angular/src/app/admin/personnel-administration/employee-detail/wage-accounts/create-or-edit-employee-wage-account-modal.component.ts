@@ -24,6 +24,7 @@ import { DateTime } from 'luxon';
 import { attachEffectiveDatedPrefill } from '@app/shared/common/effective-dated/attach-effective-dated-prefill';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 import { SelectModule } from 'primeng/select';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /**
  * One "WageAccount Assignment" row, laid out as legacy (LHRMS) EmployeeWageAccount_DetailView: an
@@ -79,7 +80,7 @@ export class CreateOrEditEmployeeWageAccountModalComponent extends AppComponentB
             record: this.record,
             isNew: this.isNew,
             keys: () => ({ EmployeeId: this.record().employeeId, WageTypeId: this.record().wageTypeId }),
-            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat('dd/MM/yyyy'))),
+            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat(resolveTenantDateFormat('date')))),
         });
     }
 

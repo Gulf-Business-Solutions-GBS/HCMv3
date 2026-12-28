@@ -96,8 +96,8 @@
                                     <td style="min-width: 70px">{{ record.lineNumber }}</td>
                                     <td style="min-width: 90px">{{ record.costCenter }}</td>
                                     <td style="min-width: 100px">{{ record.exp }}</td>
-                                    <td style="min-width: 120px">{{ record.date | date: 'dd/MM/yyyy' }}</td>
-                                    <td style="min-width: 120px">{{ record.docDate | date: 'dd/MM/yyyy' }}</td>
+                                    <td style="min-width: 120px">{{ record.date | luxonFormat: 'date' }}</td>
+                                    <td style="min-width: 120px">{{ record.docDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 80px">{{ record.source }}</td>
                                     <td style="min-width: 60px">{{ record.company }}</td>
                                     <td style="min-width: 120px">{{ record.suffix }}</td>

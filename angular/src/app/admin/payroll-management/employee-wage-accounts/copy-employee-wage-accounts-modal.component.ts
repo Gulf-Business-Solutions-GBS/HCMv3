@@ -16,6 +16,7 @@ import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { SelectModule } from 'primeng/select';
 import { DateTime } from 'luxon';
+import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 
 /**
  * Legacy "Copy WageAccount Assignment" popup (EmployeeWageAccountCopy_DetailView). Copy Type picks the fields:
@@ -24,7 +25,7 @@ import { DateTime } from 'luxon';
 @Component({
     selector: 'copyEmployeeWageAccountsModal',
     templateUrl: './copy-employee-wage-accounts-modal.component.html',
-    imports: [AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe, SelectModule],
+    imports: [DateInputDirective, AppBsModalDirective, FormsModule, ValidationMessagesComponent, ButtonBusyDirective, LocalizePipe, SelectModule],
 })
 export class CopyEmployeeWageAccountsModalComponent extends AppComponentBase {
     private _service = inject(EmployeeWageAccountsServiceProxy);

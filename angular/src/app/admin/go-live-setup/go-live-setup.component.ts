@@ -51,6 +51,7 @@ import { PasteGridComponent } from './shared/paste-grid/paste-grid.component';
 import { PasteGridColumn, PasteGridIssue, PasteGridRow, isRowEmpty } from './shared/paste-grid/paste-grid.types';
 import { FormsModule } from '@angular/forms';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /** One line in the log: a press of Run payroll, a set-up step, or a load of employees. */
 interface Attempt {
@@ -1349,7 +1350,7 @@ export class GoLiveSetupComponent extends AppComponentBase implements OnInit, On
     }
 
     payPeriod(result: GoLiveRunPayrollOutput): string | null {
-        return result.payInDate ? this.l('GoLivePaidUpTo', result.payInDate.toFormat('dd/MM/yyyy')) : null;
+        return result.payInDate ? this.l('GoLivePaidUpTo', result.payInDate.toFormat(resolveTenantDateFormat('date'))) : null;
     }
 
     /** "Set up September 2026 for Default Payroll Area" -- the button says exactly what it will do. */
@@ -1370,8 +1371,8 @@ export class GoLiveSetupComponent extends AppComponentBase implements OnInit, On
               )
             : this.l('GoLiveSetUpUsedArea', setUp.payrollAreaName);
 
-        const from = setUp.monthStart.toFormat('dd/MM/yyyy');
-        const to = setUp.monthEnd.toFormat('dd/MM/yyyy');
+        const from = setUp.monthStart.toFormat(resolveTenantDateFormat('date'));
+        const to = setUp.monthEnd.toFormat(resolveTenantDateFormat('date'));
         const record = setUp.controlRecordCreated
             ? this.l('GoLiveSetUpCreatedControlRecord', from, to)
             : this.l('GoLiveSetUpKeptControlRecord', from, to);

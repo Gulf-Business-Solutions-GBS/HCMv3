@@ -45,7 +45,7 @@
                 <i class="fa fa-file text-muted me-2"></i>
                 <a href="javascript:;" class="flex-grow-1 text-truncate" (click)="download(item)">{{ item.fileName }}</a>
                 <small class="text-muted mx-2">{{ formatSize(item.size) }}</small>
-                <small class="text-muted mx-2">{{ item.creationTime | luxonFormat: 'yyyy-MM-dd' }}</small>
+                <small class="text-muted mx-2">{{ item.creationTime | luxonFormat: 'date' }}</small>
                 <button type="button" class="btn btn-sm btn-link p-0 mx-1" [title]="'Download' | localize" (click)="download(item)">
                     <i class="fa fa-download"></i>
                 </button>

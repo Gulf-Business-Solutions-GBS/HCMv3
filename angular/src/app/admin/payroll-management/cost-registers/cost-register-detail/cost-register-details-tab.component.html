@@ -58,10 +58,7 @@
                         [hidden]="
                             !(['Pages.PayrollManagement.CostRegisterDetails.Edit', 'Pages.PayrollManagement.CostRegisterDetails.Delete'] | permissionAny)
                         ">
-                        <button type="button" class="btn btn-primary btn-sm dropdown-toggle" (click)="showMenu($event, record, actionsMenu)">
-                            <i class="fa fa-cog"></i>
-                            {{ 'Actions' | localize }}
-                        </button>
+                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                     </td>
                     <td style="min-width: 180px">{{ record.wageTypeName }}</td>
                     <td style="min-width: 200px">{{ codeWithName(record.accountInfoCode, record.accountInfoName) }}</td>

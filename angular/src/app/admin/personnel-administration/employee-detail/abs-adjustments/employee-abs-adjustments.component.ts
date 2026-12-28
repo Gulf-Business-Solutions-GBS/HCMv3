@@ -17,11 +17,13 @@ import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { CreateOrEditEmployeeAbsAdjustmentModalComponent } from './create-or-edit-employee-abs-adjustment-modal.component';
 import { adjustmentPaymentTypeKey, adjustmentTypeKey } from './abs-adjustment-labels';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 @Component({
     selector: 'employee-abs-adjustments',
     templateUrl: './employee-abs-adjustments.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         TableModule,
         PaginatorModule,

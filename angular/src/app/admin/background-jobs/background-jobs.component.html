@@ -19,7 +19,7 @@
                 }
 
                 <div class="text-muted small mb-3">
-                    {{ l('BgUpdatedAt', (data.generatedTime | luxonFormat: 'dd/MM/yyyy HH:mm:ss')) }}
+                    {{ l('BgUpdatedAt', (data.generatedTime | luxonFormat: 'dateTimeSeconds')) }}
                 </div>
 
                 <!--begin::Scheduled tasks-->
@@ -58,7 +58,7 @@
                                             <td>{{ interval(task.intervalMinutes) }}</td>
                                             <td>
                                                 @if (task.hasRun) {
-                                                    <div>{{ task.lastEndTime | luxonFormat: 'dd/MM/yyyy HH:mm' }}</div>
+                                                    <div>{{ task.lastEndTime | luxonFormat: 'dateTime' }}</div>
                                                     <div class="text-muted small">{{ task.lastEndTime | luxonFromNow }}</div>
                                                 } @else {
                                                     <span class="text-muted">{{ 'BgNotRunYet' | localize }}</span>
@@ -73,8 +73,8 @@
                                                     <span class="badge badge-light">—</span>
                                                 }
                                             </td>
-                                            <td>{{ task.lastSuccessTime | luxonFormat: 'dd/MM/yyyy HH:mm' }}</td>
-                                            <td>{{ task.lastFailureTime | luxonFormat: 'dd/MM/yyyy HH:mm' }}</td>
+                                            <td>{{ task.lastSuccessTime | luxonFormat: 'dateTime' }}</td>
+                                            <td>{{ task.lastFailureTime | luxonFormat: 'dateTime' }}</td>
                                             <td class="text-end">{{ task.runCount }}</td>
                                             <td class="text-end" [class.text-danger]="task.failureCount > 0">{{ task.failureCount }}</td>
                                             <td class="bg-jobs-error">
@@ -132,11 +132,11 @@
                                                     <span class="badge" [class]="stateClass(job.state)">{{ stateLabel(job.state) }}</span>
                                                 </td>
                                                 <td class="text-end">{{ job.tryCount }}</td>
-                                                <td>{{ job.creationTime | luxonFormat: 'dd/MM/yyyy HH:mm' }}</td>
-                                                <td>{{ job.lastTryTime | luxonFormat: 'dd/MM/yyyy HH:mm' }}</td>
+                                                <td>{{ job.creationTime | luxonFormat: 'dateTime' }}</td>
+                                                <td>{{ job.lastTryTime | luxonFormat: 'dateTime' }}</td>
                                                 <td>
                                                     @if (job.state !== QueuedJobState.Abandoned) {
-                                                        {{ job.nextTryTime | luxonFormat: 'dd/MM/yyyy HH:mm' }}
+                                                        {{ job.nextTryTime | luxonFormat: 'dateTime' }}
                                                     }
                                                 </td>
                                                 <td class="bg-jobs-error">
@@ -181,7 +181,7 @@
                                     <tbody>
                                         @for (failure of failures(); track $index) {
                                             <tr>
-                                                <td>{{ failure.failedTime | luxonFormat: 'dd/MM/yyyy HH:mm' }}</td>
+                                                <td>{{ failure.failedTime | luxonFormat: 'dateTime' }}</td>
                                                 <td class="fw-semibold">{{ failure.displayName }}</td>
                                                 @if (isHost()) {
                                                     <td>{{ failure.tenantName }}</td>

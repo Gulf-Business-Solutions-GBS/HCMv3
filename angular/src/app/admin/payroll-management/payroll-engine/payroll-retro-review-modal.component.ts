@@ -21,6 +21,7 @@ import {
 } from '@shared/service-proxies/service-proxies';
 import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /** Legacy's four radio tabs. 'Changed' lists edits not yet saved, which only this dialog knows about. */
 export type RetroTab = 'All' | 'Retro' | 'NoRetro' | 'Changed';
@@ -324,7 +325,7 @@ export class PayrollRetroReviewModalComponent extends AppComponentBase {
 
     /** dd/MM/yyyy for an ISO date, as legacy's grid column. */
     formatDate(iso: string | null): string {
-        return iso ? DateTime.fromISO(iso).toFormat('dd/MM/yyyy') : '';
+        return iso ? DateTime.fromISO(iso).toFormat(resolveTenantDateFormat('date')) : '';
     }
 
     private showChanged(): void {

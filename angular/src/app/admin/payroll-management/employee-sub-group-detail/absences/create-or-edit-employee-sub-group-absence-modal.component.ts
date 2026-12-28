@@ -19,6 +19,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
 import { attachEffectiveDatedPrefill } from '@app/shared/common/effective-dated/attach-effective-dated-prefill';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 @Component({
     selector: 'createOrEditEmployeeSubGroupAbsenceModal',
@@ -51,7 +52,7 @@ export class CreateOrEditEmployeeSubGroupAbsenceModalComponent extends AppCompon
                 EmployeeSubGroupId: this.record().employeeSubGroupId,
                 AbsenceTypeId: this.record().absenceTypeId,
             }),
-            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat('dd/MM/yyyy'))),
+            onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat(resolveTenantDateFormat('date')))),
         });
     }
     readonly absenceTypes = signal<AbsenceTypeDto[]>([]);

@@ -40,13 +40,7 @@
                             [hidden]="
                                 !(['Pages.Recruitment.CVLanguages.Edit', 'Pages.Recruitment.CVLanguages.Delete'] | permissionAny)
                             ">
-                            <button
-                                type="button"
-                                class="btn btn-primary btn-sm dropdown-toggle"
-                                (click)="showMenu($event, record, actionsMenu)">
-                                <i class="fa fa-cog"></i>
-                                {{ 'Actions' | localize }}
-                            </button>
+                            <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                         </td>
                         <td>{{ record.languageInfoNameEn }}</td>
                         <td>{{ record.proficiency }}</td>

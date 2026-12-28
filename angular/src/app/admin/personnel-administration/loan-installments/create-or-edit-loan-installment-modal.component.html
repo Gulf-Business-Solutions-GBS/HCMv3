@@ -37,7 +37,7 @@
                                     <option [ngValue]="undefined"></option>
                                     @for (loan of employeeLoans(); track loan.id) {
                                         <option [ngValue]="loan.id">
-                                            {{ loan.employeeCode }} - {{ loan.employeeFullNameEn }} - {{ loan.loanTypeName }} ({{ loan.startDate | luxonFormat: 'yyyy-MM-dd' }})
+                                            {{ loan.employeeCode }} - {{ loan.employeeFullNameEn }} - {{ loan.loanTypeName }} ({{ loan.startDate | luxonFormat: 'date' }})
                                         </option>
                                     }
                                 </select>

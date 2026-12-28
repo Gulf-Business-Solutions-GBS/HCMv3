@@ -14,7 +14,7 @@
                     <strong>{{ presetLabel(preset()) }}</strong>
                     @if (dashboard(); as d) {
                         <span class="text-muted">
-                            {{ d.fromDate | luxonFormat: 'dd/MM/yyyy' }} – {{ d.toDate | luxonFormat: 'dd/MM/yyyy' }}
+                            {{ d.fromDate | luxonFormat: 'date' }} – {{ d.toDate | luxonFormat: 'date' }}
                         </span>
                     }
                 </span>
@@ -82,11 +82,11 @@
                     <div class="row g-3 mb-3">
                         <div class="col-6">
                             <label class="form-label">{{ 'FromDate' | localize }}</label>
-                            <p-datepicker [ngModel]="draftFrom()" (ngModelChange)="draftFrom.set($event)" dateFormat="dd/mm/yy" [showIcon]="true" styleClass="w-100" />
+                            <p-datepicker [ngModel]="draftFrom()" (ngModelChange)="draftFrom.set($event)" [showIcon]="true" styleClass="w-100" />
                         </div>
                         <div class="col-6">
                             <label class="form-label">{{ 'ToDate' | localize }}</label>
-                            <p-datepicker [ngModel]="draftTo()" (ngModelChange)="draftTo.set($event)" dateFormat="dd/mm/yy" [showIcon]="true" styleClass="w-100" />
+                            <p-datepicker [ngModel]="draftTo()" (ngModelChange)="draftTo.set($event)" [showIcon]="true" styleClass="w-100" />
                         </div>
                     </div>
                 } @else {
@@ -123,7 +123,7 @@
                     <div data-help-loc="WorkforceDashboard_AverageAge" class="ld-kpi">
                         <span class="ld-kpi-value" [countUp]="d.kpis.averageAge" [countUpDecimals]="1"></span>
                         <span class="ld-kpi-label">{{ 'WorkforceDashboard_AverageAge' | localize }}</span>
-                        <span class="ld-kpi-sub">{{ 'WorkforceDashboard_AsOf' | localize: (d.asOfDate | luxonFormat: 'dd/MM/yyyy') }}</span>
+                        <span class="ld-kpi-sub">{{ 'WorkforceDashboard_AsOf' | localize: (d.asOfDate | luxonFormat: 'date') }}</span>
                     </div>
                     <div data-help-loc="WorkforceDashboard_AverageService" class="ld-kpi">
                         <span class="ld-kpi-value" [countUp]="d.kpis.averageServiceYears" [countUpDecimals]="1"></span>
@@ -571,9 +571,9 @@
                                     <td>{{ genderLabel(r.gender) }}</td>
                                     <td class="text-end">{{ r.age ?? '—' }}</td>
                                     <td class="text-end">{{ r.serviceYears }}</td>
-                                    <td>{{ r.joiningDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                    <td>{{ r.joiningDate | luxonFormat: 'date' }}</td>
                                     @if (detailKind() === Kind.Leavers) {
-                                        <td>{{ r.lastDayInService | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                        <td>{{ r.lastDayInService | luxonFormat: 'date' }}</td>
                                     }
                                 </tr>
                             </ng-template>
@@ -626,8 +626,8 @@
                                         <td>{{ r.employeeCode }}</td>
                                         <td>{{ pick(r.employeeNameEn, r.employeeNameAr) }}</td>
                                         <td>{{ r.organizationUnitName }}</td>
-                                        <td>{{ r.date | luxonFormat: 'dd/MM/yyyy' }}</td>
-                                        <td>{{ r.endDate ? (r.endDate | luxonFormat: 'dd/MM/yyyy') : '' }}</td>
+                                        <td>{{ r.date | luxonFormat: 'date' }}</td>
+                                        <td>{{ r.endDate ? (r.endDate | luxonFormat: 'date') : '' }}</td>
                                     </tr>
                                 </ng-template>
                                 <ng-template #emptymessage>
@@ -654,7 +654,7 @@
                                         <td>{{ r.organizationUnitName }}</td>
                                         <td>{{ pick(r.documentTypeNameEn, r.documentTypeNameAr) }}</td>
                                         <td>{{ r.documentNum }}</td>
-                                        <td [class.text-danger]="r.status === DocumentStatus.Expired">{{ r.expiryDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                        <td [class.text-danger]="r.status === DocumentStatus.Expired">{{ r.expiryDate | luxonFormat: 'date' }}</td>
                                         <td class="text-end" [class.text-danger]="r.status === DocumentStatus.Expired">{{ r.daysLeft }}</td>
                                     </tr>
                                 </ng-template>

@@ -42,7 +42,7 @@
                         <a href="javascript:;" (click)="openCv(cv.id)">{{ cv.cvName || '-' }}</a>
                     </td>
                     <td>{{ cv.jobTitleNameEn }}</td>
-                    <td>{{ cv.uploadDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                    <td>{{ cv.uploadDate | luxonFormat: 'date' }}</td>
                 </tr>
             }
         </tbody>

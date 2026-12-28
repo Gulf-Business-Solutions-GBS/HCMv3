@@ -18,6 +18,8 @@ import { SubHeaderComponent } from '../../../shared/common/sub-header/sub-header
 import { AttachmentsComponent } from '../../../shared/common/attachments/attachments.component';
 import { BusyIfDirective } from '../../../../shared/utils/busy-if.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 /**
  * HR's list of letter requests, and where an approved one is printed (legacy: the Print Letter action on the
@@ -28,6 +30,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
     templateUrl: './employee-letter-requests.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         SubHeaderComponent,
         BusyIfDirective,
         TableModule,
@@ -202,6 +205,6 @@ export class EmployeeLetterRequestsComponent extends AppComponentBase implements
     }
 
     date(value: { toFormat(format: string): string; year?: number } | undefined): string {
-        return !value || (value.year !== undefined && value.year <= 1) ? '' : value.toFormat('yyyy-MM-dd');
+        return !value || (value.year !== undefined && value.year <= 1) ? '' : value.toFormat(resolveTenantDateFormat('date'));
     }
 }

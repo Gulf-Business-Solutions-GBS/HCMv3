@@ -23,7 +23,7 @@
                             [ngModel]="fromDate()"
                             (ngModelChange)="fromDate.set($event)"
                             name="sponsorAsOnDate"
-                            dateFormat="dd/mm/yy"
+
                             [showIcon]="true"
                             styleClass="w-100" />
                     </div>
@@ -142,8 +142,8 @@
                                     <td style="min-width: 200px">{{ record.govtJobTitleEn }}</td>
                                     <td style="min-width: 200px">{{ record.govtJobTitleAr }}</td>
                                     <td style="min-width: 200px">{{ record.govtJobTitleCategoryName }}</td>
-                                    <td style="min-width: 140px">{{ record.startDate | luxonFormat: 'dd/MM/yyyy' }}</td>
-                                    <td style="min-width: 140px">{{ record.endDate | luxonFormat: 'dd/MM/yyyy' }}</td>
+                                    <td style="min-width: 140px">{{ record.startDate | luxonFormat: 'date' }}</td>
+                                    <td style="min-width: 140px">{{ record.endDate | luxonFormat: 'date' }}</td>
                                     <td style="min-width: 150px">{{ record.contractSalary }}</td>
                                     <td style="min-width: 160px">{{ record.salaryCurrencyName }}</td>
                                     <td style="min-width: 200px">{{ record.employeeSponsorRelation }}</td>
@@ -152,10 +152,10 @@
                                     <td style="min-width: 180px">{{ record.nationalityGroupName }}</td>
                                     <td style="min-width: 180px">{{ record.contractTypeName }}</td>
                                     <td style="min-width: 170px">
-                                        {{ record.contractStartDate | luxonFormat: 'dd/MM/yyyy' }}
+                                        {{ record.contractStartDate | luxonFormat: 'date' }}
                                     </td>
                                     <td style="min-width: 170px">
-                                        {{ record.contractEndDate | luxonFormat: 'dd/MM/yyyy' }}
+                                        {{ record.contractEndDate | luxonFormat: 'date' }}
                                     </td>
                                     <td style="min-width: 160px">{{ record.residencyType }}</td>
                                 </tr>

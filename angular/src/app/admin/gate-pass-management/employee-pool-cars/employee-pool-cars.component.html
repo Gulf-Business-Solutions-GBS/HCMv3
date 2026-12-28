@@ -72,22 +72,16 @@
                                                 ] | permissionAny
                                             )
                                         ">
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-sm dropdown-toggle"
-                                            (click)="showMenu($event, record, actionsMenu)">
-                                            <i class="fa fa-cog"></i>
-                                            {{ 'Actions' | localize }}
-                                        </button>
+                                        <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                                     </td>
                                     <td style="min-width: 200px">
                                         <span pTooltip="{{ record.driverFullName }}" class="hide-overflown">{{ record.driverFullName }}</span>
                                     </td>
                                     <td style="min-width: 160px">{{ record.poolCarPlateNumber }}</td>
-                                    <td style="min-width: 130px">{{ record.startDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                                    <td style="min-width: 130px">{{ record.endDate | luxonFormat: 'yyyy-MM-dd' }}</td>
-                                    <td style="min-width: 130px">{{ record.startTime | luxonFormat: 'HH:mm' }}</td>
-                                    <td style="min-width: 130px">{{ record.endTime | luxonFormat: 'HH:mm' }}</td>
+                                    <td style="min-width: 130px">{{ record.startDate | luxonFormat: 'date' }}</td>
+                                    <td style="min-width: 130px">{{ record.endDate | luxonFormat: 'date' }}</td>
+                                    <td style="min-width: 130px">{{ record.startTime | luxonFormat: 'time' }}</td>
+                                    <td style="min-width: 130px">{{ record.endTime | luxonFormat: 'time' }}</td>
                                     <td style="min-width: 120px">
                                         <i class="fa" [ngClass]="record.isReturned ? 'fa-check text-success' : 'fa-times text-danger'"></i>
                                     </td>

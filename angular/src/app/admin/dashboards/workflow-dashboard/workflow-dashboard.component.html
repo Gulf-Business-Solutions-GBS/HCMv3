@@ -14,7 +14,7 @@
                     <strong>{{ presetLabel(preset()) }}</strong>
                     @if (dashboard(); as d) {
                         <span class="text-muted">
-                            {{ d.fromDate | luxonFormat: 'dd/MM/yyyy' }} – {{ d.toDate | luxonFormat: 'dd/MM/yyyy' }}
+                            {{ d.fromDate | luxonFormat: 'date' }} – {{ d.toDate | luxonFormat: 'date' }}
                         </span>
                     }
                 </span>
@@ -81,11 +81,11 @@
                     <div class="row g-3 mb-3">
                         <div class="col-6">
                             <label class="form-label">{{ 'FromDate' | localize }}</label>
-                            <p-datepicker [ngModel]="draftFrom()" (ngModelChange)="draftFrom.set($event)" dateFormat="dd/mm/yy" [showIcon]="true" styleClass="w-100" />
+                            <p-datepicker [ngModel]="draftFrom()" (ngModelChange)="draftFrom.set($event)" [showIcon]="true" styleClass="w-100" />
                         </div>
                         <div class="col-6">
                             <label class="form-label">{{ 'ToDate' | localize }}</label>
-                            <p-datepicker [ngModel]="draftTo()" (ngModelChange)="draftTo.set($event)" dateFormat="dd/mm/yy" [showIcon]="true" styleClass="w-100" />
+                            <p-datepicker [ngModel]="draftTo()" (ngModelChange)="draftTo.set($event)" [showIcon]="true" styleClass="w-100" />
                         </div>
                     </div>
                 } @else {
@@ -410,11 +410,11 @@
                                     <td>{{ typeName(r.requestType) }}</td>
                                     <td>{{ r.employeeCode }} · {{ pick(r.employeeNameEn, r.employeeNameAr) }}</td>
                                     <td>{{ r.organizationUnitName }}</td>
-                                    <td>{{ r.creationTime | luxonFormat: 'dd/MM/yyyy HH:mm' }}</td>
+                                    <td>{{ r.creationTime | luxonFormat: 'dateTime' }}</td>
                                     <td>{{ statusLabel(r.status) }}</td>
                                     <td>{{ pick(r.waitingWithEn, r.waitingWithAr) }}</td>
                                     <td class="text-end">{{ r.days != null ? (r.days | number: '1.0-1') : '' }}</td>
-                                    <td [class.text-danger]="r.isOverdue">{{ r.dueDate ? (r.dueDate | luxonFormat: 'dd/MM/yyyy') : '' }}</td>
+                                    <td [class.text-danger]="r.isOverdue">{{ r.dueDate ? (r.dueDate | luxonFormat: 'date') : '' }}</td>
                                 </tr>
                             </ng-template>
                             <ng-template #emptymessage>

@@ -17,11 +17,13 @@ import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { CreateOrEditEmployeeWageAccountModalComponent } from './create-or-edit-employee-wage-account-modal.component';
 import { CostElementSlotsService } from '@app/shared/common/cost-element-slots/cost-element-slots.service';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 @Component({
     selector: 'employee-wage-accounts',
     templateUrl: './employee-wage-accounts.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         TableModule,
         PaginatorModule,

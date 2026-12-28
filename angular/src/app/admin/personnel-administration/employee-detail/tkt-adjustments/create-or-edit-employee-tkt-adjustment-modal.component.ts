@@ -25,6 +25,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { DateTime } from 'luxon';
 import { TKT_ADJUSTMENT_TYPES, TKT_PAYMENT_TYPES } from './tkt-adjustment-labels';
+import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 
 /**
  * Ticket adjustment form (legacy EmployeeTktAdjustment_DetailView): Employee / Ticket Type / Adjustment Type /
@@ -38,6 +39,7 @@ import { TKT_ADJUSTMENT_TYPES, TKT_PAYMENT_TYPES } from './tkt-adjustment-labels
     selector: 'createOrEditEmployeeTktAdjustmentModal',
     templateUrl: './create-or-edit-employee-tkt-adjustment-modal.component.html',
     imports: [
+        DateInputDirective,
         AppBsModalDirective,
         FormsModule,
         DecimalPipe,

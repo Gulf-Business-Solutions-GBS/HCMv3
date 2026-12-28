@@ -52,16 +52,10 @@
                                     ] | permissionAny
                                 )
                             ">
-                            <button
-                                type="button"
-                                class="btn btn-primary btn-sm dropdown-toggle"
-                                (click)="showMenu($event, record, actionsMenu)">
-                                <i class="fa fa-cog"></i>
-                                {{ 'Actions' | localize }}
-                            </button>
+                            <row-actions [items]="getMenuItems(record)" (more)="showMenu($event, record, actionsMenu)" />
                         </td>
                         <td>{{ record.absenceTypeName }}</td>
-                        <td>{{ record.effectiveDate | luxonFormat: 'yyyy-MM-dd' }}</td>
+                        <td>{{ record.effectiveDate | luxonFormat: 'date' }}</td>
                         <td>{{ record.quotaForfeited }}</td>
                     </tr>
                 </ng-template>

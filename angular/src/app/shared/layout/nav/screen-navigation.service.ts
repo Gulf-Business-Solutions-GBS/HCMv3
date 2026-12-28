@@ -52,7 +52,14 @@ export class ScreenNavigationService {
         return map;
     });
 
-    private readonly favoriteKeys = computed(() => new Set(this.favorites().map((f) => f.screenKey)));
+    /**
+     * Only what the user starred. The server pads `favorites` with most-visited screens (isFavorite false) when
+     * somebody has starred nothing; counting those here lit the star on screens nobody had starred, and the first
+     * click on such a star then "removed" a favourite that never was one.
+     */
+    private readonly favoriteKeys = computed(
+        () => new Set(this.favorites().filter((f) => f.isFavorite).map((f) => f.screenKey))
+    );
 
     /**
      * True while the bootstrap request is on its way. The side menu and the Home quick links both call load() when
@@ -155,7 +162,8 @@ export class ScreenNavigationService {
         if (wasFavorite) {
             this.favorites.set(this.favorites().filter((f) => f.screenKey !== screen.screenKey));
         } else {
-            const existing = this.favorites();
+            // Minus the same screen as a most-visited entry: starred, it is listed once.
+            const existing = this.favorites().filter((f) => f.screenKey !== screen.screenKey);
             const added = new ScreenUsageDto();
             added.screenKey = screen.screenKey;
             added.isFavorite = true;

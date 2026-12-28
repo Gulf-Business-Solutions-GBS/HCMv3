@@ -20,6 +20,7 @@ import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { DecimalPipe } from '@angular/common';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
 
 /**
  * Every employee's Full & Final payments in one list (legacy Masters > Personnel Administration > "End of Service").
@@ -29,6 +30,7 @@ import { DecimalPipe } from '@angular/common';
     templateUrl: './employee-fnf-payments-list.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        RowActionsComponent,
         SubHeaderComponent,
         BusyIfDirective,
         FormsModule,

@@ -19,11 +19,14 @@ import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { CreateOrEditEmployeeAbsenceModalComponent } from './create-or-edit-employee-absence-modal.component';
 import { WorkflowHistoryModalComponent } from '@app/shared/common/workflow-activity/workflow-history-modal.component';
 import { DateTime } from 'luxon';
+import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
+import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
 
 @Component({
     selector: 'employee-absences',
     templateUrl: './employee-absences.component.html',
     imports: [
+        RowActionsComponent,
         BusyIfDirective,
         TableModule,
         PaginatorModule,
@@ -101,14 +104,14 @@ export class EmployeeAbsencesComponent extends AppComponentBase {
 
     /** The server sends an unset DateTime as 0001-01-01; legacy's list showed those as blank. */
     formatDate(value: DateTime | undefined): string {
-        return value?.isValid && value.year > 1 ? value.toFormat('yyyy-MM-dd') : '';
+        return value?.isValid && value.year > 1 ? value.toFormat(resolveTenantDateFormat('date')) : '';
     }
 
     formatTime(value: DateTime | undefined): string {
         if (!value?.isValid || (value.year <= 1 && value.hour === 0 && value.minute === 0)) {
             return '';
         }
-        return value.toFormat('HH:mm');
+        return value.toFormat(resolveTenantDateFormat('time'));
     }
 
     /** Localization key of the payment type, as used in the edit form's drop-down. */

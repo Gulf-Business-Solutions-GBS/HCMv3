@@ -190,9 +190,9 @@
                         <label class="form-label text-muted">{{ 'EngineRunEstimatedCompletion' | localize }}</label>
                         <div class="fw-bold">
                             @if (run.estimatedCompletionTime) {
-                                ~{{ run.estimatedCompletionTime | luxonFormat: 'yyyy-MM-dd HH:mm:ss' }}
+                                ~{{ run.estimatedCompletionTime | luxonFormat: 'dateTimeSeconds' }}
                             } @else if (run.completedAt) {
-                                {{ run.completedAt | luxonFormat: 'yyyy-MM-dd HH:mm:ss' }}
+                                {{ run.completedAt | luxonFormat: 'dateTimeSeconds' }}
                             } @else {
                                 <span class="text-muted">{{ 'EngineRunEstimating' | localize }}</span>
                             }
@@ -210,7 +210,7 @@
                 <div class="row">
                     <div class="col-md-3 col-6 mb-3">
                         <label class="form-label text-muted">{{ 'EngineRunStartedAt' | localize }}</label>
-                        <div class="fw-bold">{{ run.startedAt | luxonFormat: 'yyyy-MM-dd HH:mm:ss' }}</div>
+                        <div class="fw-bold">{{ run.startedAt | luxonFormat: 'dateTimeSeconds' }}</div>
                     </div>
                     <div class="col-md-3 col-6 mb-3">
                         <label class="form-label text-muted">{{ 'EngineRunStartedBy' | localize }}</label>
@@ -347,10 +347,10 @@
                                 <span class="text-break">{{ record.message }}</span>
                             </td>
                             <td style="min-width: 170px">
-                                {{ record.startedAt | luxonFormat: 'yyyy-MM-dd HH:mm:ss' }}
+                                {{ record.startedAt | luxonFormat: 'dateTimeSeconds' }}
                             </td>
                             <td style="min-width: 170px">
-                                {{ record.completedAt | luxonFormat: 'yyyy-MM-dd HH:mm:ss' }}
+                                {{ record.completedAt | luxonFormat: 'dateTimeSeconds' }}
                             </td>
                             <td style="min-width: 120px">{{ formatDuration(record.elapsedSeconds) }}</td>
                             @if (showEmployeeDays()) {
