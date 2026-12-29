@@ -4,7 +4,9 @@
             <h5 class="mb-0">{{ 'EngineRunProgress' | localize }}</h5>
 
             <div class="d-flex gap-2">
-                <button type="button" class="btn btn-sm btn-secondary fw-bold" (click)="refreshStatus()">
+                <button type="button" class="btn btn-sm fw-bold"
+                    [class.btn-secondary]="!standardButtons()"
+                    [class.btn-light-primary]="standardButtons()" (click)="refreshStatus()">
                     <i class="fa fa-sync"></i>
                     <span>{{ 'Refresh' | localize }}</span>
                 </button>
@@ -35,7 +37,9 @@
                     @if (status()?.hasRun && !status()?.isRunning) {
                         <button
                             type="button"
-                            class="btn btn-sm btn-light-danger fw-bold"
+                            class="btn btn-sm fw-bold"
+                            [class.btn-light-danger]="!standardButtons()"
+                            [class.btn-light-primary]="standardButtons()"
                             [disabled]="working()"
                             (click)="clearProgress()">
                             <i class="fa fa-eraser"></i>
@@ -74,6 +78,149 @@
                     <div class="alert alert-danger mb-5">{{ run.failureMessage }}</div>
                 }
 
+                @if (ringLayout()) {
+                <!-- Ring layout: a circular gauge, five counter cards, the timings, then the parameters. Colour is
+                     only on the left edge of each counter card. -->
+                <div class="d-flex flex-wrap align-items-center gap-6 mb-6">
+                    <div
+                        class="erp-ring"
+                        role="progressbar"
+                        [attr.aria-valuenow]="run.progressPercent"
+                        aria-valuemin="0"
+                        aria-valuemax="100">
+                        <svg viewBox="0 0 120 120" aria-hidden="true">
+                            <circle class="erp-ring-track" cx="60" cy="60" [attr.r]="ringRadius" />
+                            <circle
+                                class="erp-ring-arc"
+                                cx="60"
+                                cy="60"
+                                [attr.r]="ringRadius"
+                                [attr.stroke-dasharray]="ringCircumference"
+                                [attr.stroke-dashoffset]="ringDashOffset(run.progressPercent)" />
+                        </svg>
+                        <div class="erp-ring-label">
+                            <span class="fw-bold fs-2">{{ run.progressPercent }}%</span>
+                            <span class="text-muted fs-8">{{ headlineStatusText() }}</span>
+                        </div>
+                    </div>
+
+                    <div class="flex-grow-1" style="min-width: 0">
+                        <div class="fw-bold fs-5 mb-3">
+                            @if (isCounting()) {
+                                {{ 'EngineRunCountingEmployees' | localize }}
+                            } @else {
+                                @if (run.completedAt) {
+                                    <i class="far fa-check-circle text-gray-700 me-1"></i>
+                                }
+                                {{ 'EngineRunProcessedOfTotal' | localize: run.processedEmployees : run.totalEmployees }}
+                            }
+                        </div>
+
+                        <div class="erp-cards">
+                            <div class="erp-card erp-card-total">
+                                <div class="text-muted fs-8">{{ 'EngineRunTotalEmployees' | localize }}</div>
+                                <div class="fw-bold fs-4">
+                                    @if (isCounting()) {
+                                        <span class="text-muted fs-7">{{ 'EngineRunCounting' | localize }}</span>
+                                    } @else {
+                                        {{ run.totalEmployees }}
+                                    }
+                                </div>
+                            </div>
+                            <div class="erp-card erp-card-succeeded">
+                                <div class="text-muted fs-8">{{ 'Successfull' | localize }}</div>
+                                <div class="fw-bold fs-4">{{ run.succeededEmployees }}</div>
+                            </div>
+                            <div class="erp-card erp-card-failed">
+                                <div class="text-muted fs-8">{{ 'Failed' | localize }}</div>
+                                <div class="fw-bold fs-4">{{ run.failedEmployees }}</div>
+                            </div>
+                            <div class="erp-card erp-card-skipped">
+                                <div class="text-muted fs-8">{{ 'EngineRunSkipped' | localize }}</div>
+                                <div class="fw-bold fs-4">{{ run.skippedEmployees }}</div>
+                            </div>
+                            <div class="erp-card">
+                                <div class="text-muted fs-8">{{ 'EngineRunRemaining' | localize }}</div>
+                                <div class="fw-bold fs-4">{{ run.remainingEmployees }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="erp-timings border-top pt-5 mb-5">
+                    <div>
+                        <div class="text-muted fs-8">{{ 'EngineRunElapsed' | localize }}</div>
+                        <div class="fw-bold">{{ formatDuration(run.elapsedSeconds) }}</div>
+                        <div class="text-muted fs-8">
+                            @if (run.completedAt) {
+                                {{ 'EngineRunActualTotalTime' | localize }}
+                            } @else {
+                                {{ 'EngineRunSoFar' | localize }}
+                            }
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="text-muted fs-8">{{ 'EngineRunAveragePerEmployee' | localize }}</div>
+                        <div class="fw-bold">
+                            @if (
+                                run.averageSecondsPerEmployee === undefined || run.averageSecondsPerEmployee === null
+                            ) {
+                                <span class="text-muted">{{ 'EngineRunEstimating' | localize }}</span>
+                            } @else {
+                                {{ formatDuration(run.averageSecondsPerEmployee) }}
+                            }
+                        </div>
+                        <div class="text-muted fs-8">{{ 'EngineRunMeasured' | localize }}</div>
+                    </div>
+
+                    <div>
+                        <div class="text-muted fs-8">{{ 'EngineRunStartedAt' | localize }}</div>
+                        <div class="fw-bold">{{ run.startedAt | luxonFormat: 'dateTimeSeconds' }}</div>
+                    </div>
+
+                    <div>
+                        <div class="text-muted fs-8">{{ 'EngineRunEstimatedCompletion' | localize }}</div>
+                        <div class="fw-bold">
+                            @if (run.estimatedCompletionTime) {
+                                ~{{ run.estimatedCompletionTime | luxonFormat: 'dateTimeSeconds' }}
+                            } @else if (run.completedAt) {
+                                {{ run.completedAt | luxonFormat: 'dateTimeSeconds' }}
+                            } @else {
+                                <span class="text-muted">{{ 'EngineRunEstimating' | localize }}</span>
+                            }
+                        </div>
+                        <div class="text-muted fs-8">
+                            @if (run.completedAt) {
+                                {{ 'EngineRunCompletedAt' | localize }}
+                            } @else if (
+                                run.estimatedSecondsRemaining !== undefined && run.estimatedSecondsRemaining !== null
+                            ) {
+                                <!-- The time left, which the bar layout shows in a box of its own. -->
+                                {{ 'EngineRunEstimatedRemaining' | localize }}:
+                                ~{{ formatDuration(run.estimatedSecondsRemaining) }}
+                            } @else {
+                                {{ 'EngineRunEstimateCaveat' | localize }}
+                            }
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="text-muted fs-8">{{ 'EngineRunCurrentEmployee' | localize }}</div>
+                        <div class="fw-bold text-break">{{ run.currentEmployee || '-' }}</div>
+                    </div>
+
+                    <div>
+                        <div class="text-muted fs-8">{{ 'EngineRunStartedBy' | localize }}</div>
+                        <div class="fw-bold">{{ run.startedByUserName || '-' }}</div>
+                    </div>
+                </div>
+
+                <details class="erp-parameters" open>
+                    <summary class="fw-bold">{{ 'Parameters' | localize }}</summary>
+                    <div class="text-muted text-break mt-2">{{ run.parameters || '-' }}</div>
+                </details>
+                } @else {
                 <!-- Progress gauge -->
                 <div class="mb-2 d-flex align-items-center justify-content-between">
                     <span class="fw-bold">
@@ -221,6 +368,7 @@
                         <div class="fw-bold text-break">{{ run.parameters || '-' }}</div>
                     </div>
                 </div>
+                }
             }
         }
     </div>

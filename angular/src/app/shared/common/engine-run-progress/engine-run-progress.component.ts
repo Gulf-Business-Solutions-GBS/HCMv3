@@ -23,6 +23,7 @@ import {
 } from '@shared/service-proxies/service-proxies';
 import { BusyIfDirective } from '@shared/utils/busy-if.directive';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
+import { ENGINE_RUN_RING_CIRCUMFERENCE, ENGINE_RUN_RING_RADIUS, engineRunRingDashOffset } from './engine-run-ring';
 
 /**
  * Operator-facing live progress panel for an engine run.
@@ -48,6 +49,7 @@ import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 @Component({
     selector: 'engine-run-progress',
     templateUrl: './engine-run-progress.component.html',
+    styleUrls: ['./engine-run-progress.component.css'],
     imports: [
         BusyIfDirective,
         FormsModule,
@@ -75,6 +77,16 @@ export class EngineRunProgressComponent extends AppComponentBase implements OnIn
 
     /** Show a "Days" button on each employee row; pressing it emits employeeDaysRequested. Off by default. */
     readonly showEmployeeDays = input<boolean>(false);
+
+    /** Refresh and Clear Progress in the standard secondary style (btn-light-primary) instead of grey / light red. */
+    readonly standardButtons = input<boolean>(false);
+
+    /** The ring layout: a circular gauge and counter cards instead of the striped bar and plain counters. */
+    readonly ringLayout = input<boolean>(false);
+
+    readonly ringRadius = ENGINE_RUN_RING_RADIUS;
+    readonly ringCircumference = ENGINE_RUN_RING_CIRCUMFERENCE;
+    readonly ringDashOffset = engineRunRingDashOffset;
 
     /** The employee row whose day-level log the host screen should show. */
     readonly employeeDaysRequested = output<EngineRunEmployeeDto>();

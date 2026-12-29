@@ -258,7 +258,7 @@
                         </button>
                     }
 
-                    <button type="button" class="btn btn-secondary fw-bold" (click)="reloadPage()">
+                    <button type="button" class="btn btn-light-primary fw-bold" (click)="reloadPage()">
                         <i class="fa fa-sync"></i>
                         <span>{{ 'Refresh' | localize }}</span>
                     </button>
@@ -266,7 +266,7 @@
                     <!-- Legacy UpdateShowRetroButtonText and its retro popup. -->
                     <button
                         type="button"
-                        class="btn btn-light-warning fw-bold"
+                        class="btn btn-light-primary fw-bold"
                         [disabled]="!payrollAreaName()"
                         (click)="showRetro()">
                         <i class="fa fa-history"></i>
@@ -276,7 +276,7 @@
                     <!-- Legacy btnExportPayrollLog_Click: the per-employee results below, as filtered there. -->
                     <button
                         type="button"
-                        class="btn btn-light-success fw-bold"
+                        class="btn btn-light-primary fw-bold"
                         [disabled]="exporting()"
                         [busyIf]="exporting()"
                         (click)="exportRunEmployeesToExcel()">
@@ -289,7 +289,7 @@
 
         <!-- Live per-run progress: gauge, counters, timings and the per-employee grid. Shared with the
              other engine screen -- both engines expose the identical EngineRunStatusDto contract. -->
-        <engine-run-progress #engineProgress [engine]="EngineType.PayrollEngine"></engine-run-progress>
+        <engine-run-progress #engineProgress [engine]="EngineType.PayrollEngine" [standardButtons]="true" [ringLayout]="true"></engine-run-progress>
 
         <div class="card card-custom mt-5">
             <div class="card-body">
