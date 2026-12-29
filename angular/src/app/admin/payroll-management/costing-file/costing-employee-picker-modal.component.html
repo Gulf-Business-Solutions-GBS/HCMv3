@@ -108,6 +108,8 @@
 
                     <!--<Primeng-TurboTable-Start>-->
                     <div class="primeng-datatable-container" [busyIf]="primengTableHelper.isLoading()">
+                        <!-- Holds its height whatever the list holds, so the dialog does not shrink when a filter finds nothing. -->
+                        <div class="hcm-picker-rows">
                         <p-table
                             #dataTable
                             sortMode="multiple"
@@ -167,6 +169,7 @@
                                 {{ 'NoData' | localize }}
                             </div>
                         }
+                        </div>
                         <div class="primeng-paging-container">
                             <p-paginator
                                 [rows]="primengTableHelper.defaultRecordsCountPerPage"

@@ -336,3 +336,10 @@ form > .hcm-form-actions {
     align-items: center;
     min-height: calc(100% - var(--bs-modal-margin, 0.5rem) * 2);
 }
+
+/* Employee pickers of the engines (Select Employees): the list keeps the height of a full page of rows, so the
+   dialog is the same size whether a filter finds ten employees or none. 400px is the height the table
+   scrolls within, header included. */
+.hcm-picker-rows {
+    min-height: 400px;
+}
