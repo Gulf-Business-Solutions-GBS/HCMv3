@@ -8,7 +8,7 @@
     aria-labelledby="createOrEditModal"
     aria-hidden="true"
     [config]="{ backdrop: 'static', keyboard: !saving() }">
-    <div class="modal-dialog modal-xl">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
         <div class="modal-content">
             @if (active()) {
                 <form #employeeForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
@@ -27,7 +27,7 @@
                             [attr.aria-label]="l('Close')"
                             [disabled]="saving()"></button>
                     </div>
-                    <div class="modal-body" style="max-height: 70vh; overflow-y: auto">
+                    <div class="modal-body">
                         <!-- Photo first, above every section: it is the first thing on the record. -->
                         <!-- As on the legacy form: centred, no caption, 150px high, and the picture itself is the
                              control -- click it or drop a file on it to change it. -->

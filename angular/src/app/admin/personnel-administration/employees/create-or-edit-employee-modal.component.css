@@ -185,3 +185,11 @@
         opacity: 1;
     }
 }
+
+/* The dialog fills the window and only its body scrolls. On a phone the buttons take a row of their own
+   under the title (pinnacle-brand.css), so there the scrolling body is the third row, not the second. */
+@media (max-width: 767.98px) {
+    .modal .modal-dialog-scrollable .modal-content > form {
+        grid-template-rows: auto auto minmax(0, 1fr);
+    }
+}

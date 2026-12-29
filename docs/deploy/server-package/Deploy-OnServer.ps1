@@ -121,8 +121,12 @@ foreach ($s in @('hcm-api','hcm-web')) {
         Stop-Website -Name $s -ErrorAction SilentlyContinue
     }
 }
-if (Test-Path IIS:\AppPools\hcm-api-pool) {
-    Stop-WebAppPool -Name hcm-api-pool -ErrorAction SilentlyContinue
+# Stop-WebAppPool throws a terminating error on a pool that is already stopped, and
+# -ErrorAction SilentlyContinue does not catch that, so only stop a pool that is running.
+if ((Test-Path IIS:\AppPools\hcm-api-pool) -and
+    (Get-WebAppPoolState -Name hcm-api-pool).Value -ne 'Stopped') {
+    try { Stop-WebAppPool -Name hcm-api-pool -ErrorAction Stop }
+    catch { Warn "Could not stop hcm-api-pool: $($_.Exception.Message)" }
 }
 Start-Sleep -Seconds 5   # let w3wp actually exit and release its handles
 Ok 'Sites stopped so files can be replaced'
