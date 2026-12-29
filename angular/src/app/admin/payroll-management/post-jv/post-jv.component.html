@@ -185,7 +185,7 @@
                 </div>
 
                 <!-- Legacy status panel: status, progress, counters, Show details (every header / batch row). -->
-                <financeRunStatus [status]="status()" (showDetails)="showDetails()"></financeRunStatus>
+                <financeRunStatus [status]="status()" (refresh)="refreshStatus()" (showDetails)="showDetails()"></financeRunStatus>
 
                 <!-- JV preview -->
                 @if (lines().length) {

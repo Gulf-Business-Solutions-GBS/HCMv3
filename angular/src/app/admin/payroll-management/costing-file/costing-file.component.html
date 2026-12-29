@@ -5,8 +5,8 @@
         <div class="card card-custom" [busyIf]="busy()">
             <div class="card-body">
                 <!-- Parameter block: legacy uscCostingFile.ascx filter panel. -->
-                <div class="row mb-2">
-                    <div class="col-md-3 mb-4">
+                <div class="row">
+                    <div class="col-md-3 mb-5">
                         <label class="form-label required" for="CostingFile_PayrollArea">{{ 'PayrollArea' | localize }}</label>
                         <select
                             id="CostingFile_PayrollArea"
@@ -27,7 +27,7 @@
                         }
                     </div>
 
-                    <div class="col-md-3 mb-4">
+                    <div class="col-md-3 mb-5">
                         <label class="form-label" for="CostingFile_EmployeeCode">{{ 'EmployeeCode' | localize }}</label>
                         <div class="input-group">
                             <input
@@ -50,7 +50,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-2 mb-4">
+                    <div class="col-md-3 mb-5">
                         <label class="form-label required" for="CostingFile_RunType">{{ 'PayrollRunType' | localize }}</label>
                         <select
                             id="CostingFile_RunType"
@@ -63,7 +63,7 @@
                         </select>
                     </div>
 
-                    <div class="col-md-2 mb-4">
+                    <div class="col-md-3 mb-5">
                         <label class="form-label required" for="CostingFile_PostingDate">{{ 'PostingDate' | localize }}</label>
                         <input
                             id="CostingFile_PostingDate"
@@ -147,74 +147,101 @@
                     }
                 </div>
 
-                <div class="row mb-4">
-                    <div class="col-12 d-flex flex-wrap gap-2">
+                <div class="row">
+                    <div class="col-12 d-flex flex-wrap gap-3">
                         @if ('Pages.PayrollManagement.CostingFile.Run' | permission) {
                             <button
                                 type="button"
-                                class="btn btn-primary"
+                                class="btn btn-primary fw-bold"
                                 [disabled]="!canSubmit() || isRunning()"
                                 (click)="generateCostingFile()">
-                                <i class="fa fa-cogs btn-md-icon"></i>
+                                <i class="fa fa-cogs"></i>
                                 <span>{{ 'GenerateCostingFile' | localize }}</span>
                             </button>
 
-                            <button type="button" class="btn btn-warning" [disabled]="!isCostingRunning()" (click)="requestStop()">
-                                <i class="fa fa-stop btn-md-icon"></i>
+                            <button
+                                type="button"
+                                class="btn fw-bold"
+                                [class.btn-danger]="isCostingRunning()"
+                                [class.btn-light-primary]="!isCostingRunning()"
+                                [disabled]="!isCostingRunning()"
+                                (click)="requestStop()">
+                                <i class="fa fa-stop"></i>
                                 <span>{{ 'StopCostingFile' | localize }}</span>
                             </button>
                         }
 
                         <!-- Legacy Clear Status empties the one log that both runs share. -->
                         @if (('Pages.PayrollManagement.CostingFile.Run' | permission) || ('Pages.PayrollManagement.PostJv.Post' | permission)) {
-                            <button type="button" class="btn btn-light" [disabled]="isRunning()" (click)="clearStatus()">
-                                <i class="fa fa-eraser btn-md-icon"></i>
+                            <button type="button" class="btn btn-light-primary fw-bold" [disabled]="isRunning()" (click)="clearStatus()">
+                                <i class="fa fa-eraser"></i>
                                 <span>{{ 'ClearStatus' | localize }}</span>
                             </button>
                         }
 
                         @if ('Pages.PayrollManagement.CostingFile.Export' | permission) {
-                            <button type="button" class="btn btn-success" [disabled]="!canSubmit()" (click)="exportCostingFile()">
-                                <i class="fa fa-file-excel btn-md-icon"></i>
+                            <button type="button" class="btn btn-light-primary fw-bold" [disabled]="!canSubmit()" (click)="exportCostingFile()">
+                                <i class="fa fa-file-excel"></i>
                                 <span>{{ 'ExportCostingFile' | localize }}</span>
                             </button>
                         }
 
                         <!-- Not in legacy: Post JV posts only a JV that has been previewed and is still current. -->
-                        <button type="button" class="btn btn-secondary" [disabled]="!canSubmit()" (click)="previewJournalVoucher()">
-                            <i class="fa fa-table btn-md-icon"></i>
+                        <button type="button" class="btn btn-light-primary fw-bold" [disabled]="!canSubmit()" (click)="previewJournalVoucher()">
+                            <i class="fa fa-table"></i>
                             <span>{{ 'JournalVoucher' | localize }}</span>
                         </button>
 
-                        <button type="button" class="btn btn-secondary" [disabled]="!canSubmit()" (click)="validateJournalVoucher()">
-                            <i class="fa fa-check btn-md-icon"></i>
+                        <button type="button" class="btn btn-light-primary fw-bold" [disabled]="!canSubmit()" (click)="validateJournalVoucher()">
+                            <i class="fa fa-check"></i>
                             <span>{{ 'ValidateJV' | localize }}</span>
                         </button>
 
                         @if ('Pages.PayrollManagement.PostJv.Post' | permission) {
                             <button
                                 type="button"
-                                class="btn btn-primary"
+                                class="btn btn-primary fw-bold"
                                 [disabled]="!canPost()"
                                 [pTooltip]="postBlockedReason()"
                                 (click)="postJournalVoucher()">
-                                <i class="fa fa-paper-plane btn-md-icon"></i>
+                                <i class="fa fa-paper-plane"></i>
                                 <span>{{ 'PostJv' | localize }}</span>
                             </button>
 
-                            <button type="button" class="btn btn-warning" [disabled]="!isPostJvRunning()" (click)="requestStop()">
-                                <i class="fa fa-stop btn-md-icon"></i>
+                            <button
+                                type="button"
+                                class="btn fw-bold"
+                                [class.btn-danger]="isPostJvRunning()"
+                                [class.btn-light-primary]="!isPostJvRunning()"
+                                [disabled]="!isPostJvRunning()"
+                                (click)="requestStop()">
+                                <i class="fa fa-stop"></i>
                                 <span>{{ 'StopPostJV' | localize }}</span>
                             </button>
                         }
                     </div>
                 </div>
+            </div>
+        </div>
 
-                <!-- Legacy status panel: status, progress, counters, Show details. -->
-                <financeRunStatus [status]="status()" (showDetails)="showDetails()"></financeRunStatus>
+        <!-- Legacy status panel: status, progress, counters, Show details. Same ring layout as the Payroll Engine. -->
+        @if (status()) {
+            <div class="card card-custom mt-5">
+                <div class="card-body">
+                    <financeRunStatus
+                        [status]="status()"
+                        (refresh)="refreshStatus()"
+                        (showDetails)="showDetails()"></financeRunStatus>
+                </div>
+            </div>
+        }
 
-                <!-- JV preview -->
-                @if (lines().length) {
+        <!-- JV preview -->
+        @if (lines().length) {
+            <div class="card card-custom mt-5">
+                <div class="card-body">
+                    <h5 class="mb-5">{{ 'JournalVoucher' | localize }}</h5>
+
                     <div class="row mb-3">
                         <div class="col-md-4">
                             <div class="alert alert-light mb-0">
@@ -288,9 +315,9 @@
                             </ng-template>
                         </p-table>
                     </div>
-                }
+                </div>
             </div>
-        </div>
+        }
     </div>
 
     <financeRunLogModal #logModal></financeRunLogModal>

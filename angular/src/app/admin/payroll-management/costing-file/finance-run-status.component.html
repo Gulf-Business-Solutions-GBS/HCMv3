@@ -1,76 +1,110 @@
 @if (status(); as s) {
-    <div class="rounded border border-dashed p-4 mb-4">
-        <div class="d-flex flex-wrap align-items-center gap-4 mb-3">
-            @if (statusKey()) {
-                <span [class]="statusClass()">{{ statusKey() | localize }}</span>
-            }
-            @if (s.startedAt) {
-                <span class="text-muted">
-                    {{ 'EngineRunStartedAt' | localize }}: {{ s.startedAt | luxonFormat: 'dateTime' }}
-                    @if (s.startedBy) {
-                        &middot; {{ 'EngineRunStartedBy' | localize }}: {{ s.startedBy }}
-                    }
-                </span>
-            }
-            <button type="button" class="btn btn-sm btn-light-primary ms-auto" (click)="showDetails.emit()">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-5">
+        <h5 class="mb-0">{{ 'EngineRunProgress' | localize }}</h5>
+
+        <div class="d-flex gap-2">
+            <button type="button" class="btn btn-sm btn-light-primary fw-bold" (click)="refresh.emit()">
+                <i class="fa fa-sync"></i>
+                <span>{{ 'Refresh' | localize }}</span>
+            </button>
+            <button type="button" class="btn btn-sm btn-light-primary fw-bold" (click)="showDetails.emit()">
                 <i class="fa fa-list"></i>
-                {{ 'ShowDetails' | localize }}
+                <span>{{ 'ShowDetails' | localize }}</span>
             </button>
         </div>
+    </div>
 
+    @if (!statusKey()) {
+        <!-- Never run, or cleared: an empty state, not a 0% ring. -->
+        <div class="text-center text-muted py-10">
+            <i class="fa fa-gauge-high fs-2x d-block mb-3"></i>
+            <div>{{ 'EngineRunNoRunsYet' | localize }}</div>
+        </div>
+    } @else {
         @if (s.stopRequested && s.isRunning) {
-            <div class="alert alert-warning py-2 mb-3">{{ 'EngineRunStopRequestedNotice' | localize }}</div>
+            <div class="alert alert-info mb-5">{{ 'EngineRunStopRequestedNotice' | localize }}</div>
         }
 
-        @if (s.isRunning) {
-            <div class="progress mb-2" style="height: 18px">
-                <div
-                    class="progress-bar progress-bar-striped progress-bar-animated"
-                    role="progressbar"
-                    [style.width.%]="progress()"
-                    [attr.aria-valuenow]="progress()"
-                    aria-valuemin="0"
-                    aria-valuemax="100">
-                    {{ progress() }}%
+        <div class="d-flex flex-wrap align-items-center gap-6 mb-6">
+            <div
+                class="erp-ring"
+                role="progressbar"
+                [attr.aria-valuenow]="progress()"
+                aria-valuemin="0"
+                aria-valuemax="100">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="erp-ring-track" cx="60" cy="60" [attr.r]="ringRadius" />
+                    <circle
+                        class="erp-ring-arc"
+                        cx="60"
+                        cy="60"
+                        [attr.r]="ringRadius"
+                        [attr.stroke-dasharray]="ringCircumference"
+                        [attr.stroke-dashoffset]="ringDashOffset(progress())" />
+                </svg>
+                <div class="erp-ring-label">
+                    <span class="fw-bold fs-2">{{ progress() }}%</span>
+                    <span class="text-muted fs-8">{{ statusKey() | localize }}</span>
                 </div>
             </div>
-            <div class="d-flex flex-wrap gap-5 mb-3 text-muted">
+
+            <div class="flex-grow-1" style="min-width: 0">
                 @if (s.noOfEmployee) {
-                    <span>{{ 'EngineRunProcessedOfTotal' | localize: s.totalRecords : s.noOfEmployee }}</span>
+                    <div class="fw-bold fs-5 mb-3">
+                        {{ 'EngineRunProcessedOfTotal' | localize: s.totalRecords : s.noOfEmployee }}
+                    </div>
                 }
-                @if (s.currentEmployee) {
-                    <span>{{ 'EngineRunCurrentEmployee' | localize }}: <strong>{{ s.currentEmployee }}</strong></span>
-                }
-                @if (s.speedPerMinute) {
-                    <span>{{ s.speedPerMinute }} / min</span>
-                }
-                @if (remainingText()) {
-                    <span>
-                        {{ 'EngineRunEstimatedRemaining' | localize }}: {{ remainingText() }}
-                        @if (s.estimatedCompletion) {
-                            ({{ s.estimatedCompletion | luxonFormat: 'dateTime' }})
-                        }
-                    </span>
-                }
-            </div>
-        }
 
-        <div class="row g-3">
-            <div class="col-md-4">
-                <div class="alert alert-info mb-0 py-2">
-                    {{ 'AllRecords' | localize }}: <strong>{{ s.totalRecords }}</strong>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="alert alert-success mb-0 py-2">
-                    {{ 'SuccessfulRecords' | localize }}: <strong>{{ s.successRecords }}</strong>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="alert alert-danger mb-0 py-2">
-                    {{ 'FailedRecords' | localize }}: <strong>{{ s.failedRecords }}</strong>
+                <!-- Four cards, not the shared five: they share the full width, and wrap on a phone. -->
+                <div class="erp-cards" style="grid-template-columns: repeat(auto-fit, minmax(110px, 1fr))">
+                    <div class="erp-card erp-card-total">
+                        <div class="text-muted fs-8">{{ 'AllRecords' | localize }}</div>
+                        <div class="fw-bold fs-4">{{ s.totalRecords }}</div>
+                    </div>
+                    <div class="erp-card erp-card-succeeded">
+                        <div class="text-muted fs-8">{{ 'SuccessfulRecords' | localize }}</div>
+                        <div class="fw-bold fs-4">{{ s.successRecords }}</div>
+                    </div>
+                    <div class="erp-card erp-card-failed">
+                        <div class="text-muted fs-8">{{ 'FailedRecords' | localize }}</div>
+                        <div class="fw-bold fs-4">{{ s.failedRecords }}</div>
+                    </div>
+                    <div class="erp-card">
+                        <div class="text-muted fs-8">{{ 'EngineRunRemaining' | localize }}</div>
+                        <div class="fw-bold fs-4">{{ s.noOfEmployee ? remainingRecords() : '-' }}</div>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
+
+        <div class="erp-timings border-top pt-5">
+            <div>
+                <div class="text-muted fs-8">{{ 'EngineRunStartedAt' | localize }}</div>
+                <div class="fw-bold">{{ s.startedAt ? (s.startedAt | luxonFormat: 'dateTimeSeconds') : '-' }}</div>
+            </div>
+            <div>
+                <div class="text-muted fs-8">{{ 'EngineRunStartedBy' | localize }}</div>
+                <div class="fw-bold">{{ s.startedBy || '-' }}</div>
+            </div>
+            <div>
+                <div class="text-muted fs-8">{{ 'EngineRunCurrentEmployee' | localize }}</div>
+                <div class="fw-bold text-break">{{ s.currentEmployee || '-' }}</div>
+            </div>
+            @if (s.isRunning) {
+                <div>
+                    <div class="text-muted fs-8">{{ 'EngineRunEstimatedRemaining' | localize }}</div>
+                    <div class="fw-bold">{{ remainingText() || '-' }}</div>
+                    @if (s.speedPerMinute) {
+                        <div class="text-muted fs-8">{{ s.speedPerMinute }} / min</div>
+                    }
+                </div>
+                <div>
+                    <div class="text-muted fs-8">{{ 'EngineRunEstimatedCompletion' | localize }}</div>
+                    <div class="fw-bold">
+                        {{ s.estimatedCompletion ? (s.estimatedCompletion | luxonFormat: 'dateTimeSeconds') : '-' }}
+                    </div>
+                </div>
+            }
+        </div>
+    }
 }
