@@ -6,8 +6,7 @@ namespace HCMv3.PersonnelAdministration;
 
 /// <summary>
 /// Date-bound Employee-Manager assignment (ported from legacy XAF
-/// <c>HCM10.Module.BusinessObjects.PersonnelAdministration.EmployeeManager</c>). The legacy
-/// <c>EmployeeAction</c> FK is omitted (Wave B, not ported yet). The EndDate auto-chaining
+/// <c>HCM10.Module.BusinessObjects.PersonnelAdministration.EmployeeManager</c>). The EndDate auto-chaining
 /// (<c>SetEndDate</c>) and no-duplicate-StartDate validation are ported in
 /// <c>EmployeeManagersAppService</c>.
 /// </summary>
@@ -26,4 +25,9 @@ public class EmployeeManager : FullAuditedEntity, IMustHaveTenant, IEmployeeDate
     public virtual DateTime StartDate { get; set; }
 
     public virtual DateTime EndDate { get; set; }
+
+    /// <summary>Optional link to the <see cref="EmployeeAction"/> that produced this record.</summary>
+    public virtual int? EmployeeActionId { get; set; }
+
+    public virtual EmployeeAction EmployeeAction { get; set; }
 }

@@ -11,7 +11,10 @@ public interface IEmployeeActionsAppService : IApplicationService
 
     Task<GetEmployeeActionForEditOutput> GetEmployeeActionForEdit(EntityDto input);
 
-    Task CreateOrEdit(CreateOrEditEmployeeActionDto input);
+    /// <summary>The records this action asks for and the ones already entered from it.</summary>
+    Task<EmployeeActionDataDto> GetEmployeeActionData(EntityDto input);
+
+    Task<SaveEmployeeActionOutput> CreateOrEdit(CreateOrEditEmployeeActionDto input);
 
     Task Delete(EntityDto input);
 }

@@ -1,3 +1,4 @@
+using System;
 using Abp.Application.Services.Dto;
 using Abp.Extensions;
 using Abp.Runtime.Validation;
@@ -78,4 +79,13 @@ public class GetSelectableBasicPayWageTypesInput
 {
     /// <summary>The wage type already on the line being edited; kept in the list even if it no longer qualifies.</summary>
     public int? CurrentWageTypeId { get; set; }
+
+    /// <summary>
+    /// The employee and effective date of the basic pay being entered. With both given, the list is narrowed to
+    /// the wage types allowed for the employee's sub group on that date, when the sub group lists any (legacy
+    /// <c>EmpWageType</c>). Left out, the list is not narrowed.
+    /// </summary>
+    public int? EmployeeId { get; set; }
+
+    public DateTime? StartDate { get; set; }
 }

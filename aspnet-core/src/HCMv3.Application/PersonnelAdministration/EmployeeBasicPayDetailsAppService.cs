@@ -54,6 +54,7 @@ public class EmployeeBasicPayDetailsAppService : HCMv3AppServiceBase, IEmployeeB
     public async Task<List<BasicPayWageTypeLookupDto>> GetSelectableWageTypes(GetSelectableBasicPayWageTypesInput input)
     {
         var currentId = input?.CurrentWageTypeId;
+        var allowedIds = await GetSubGroupWageTypeIdsAsync(input?.EmployeeId, input?.StartDate);
 
         return await _wageTypeRepository.GetAll()
             .AsNoTracking()
@@ -61,7 +62,8 @@ public class EmployeeBasicPayDetailsAppService : HCMv3AppServiceBase, IEmployeeB
                          && w.IncludeInBasicPay
                          && !w.IncludeInArrearPay
                          && !w.IncludeInCalculatedPay
-                         && w.BillingType == BillingType.Earning)
+                         && w.BillingType == BillingType.Earning
+                         && (allowedIds == null || allowedIds.Contains(w.Id)))
                         || (currentId.HasValue && w.Id == currentId.Value))
             .OrderBy(w => w.NameEn)
             .Select(w => new BasicPayWageTypeLookupDto
@@ -73,6 +75,43 @@ public class EmployeeBasicPayDetailsAppService : HCMv3AppServiceBase, IEmployeeB
             })
             .ToListAsync();
     }
+
+    /// <summary>
+    /// Legacy <c>EmployeeBasicPayDetail.EmpWageType</c>: the employee's sub group, taken from the org assignment
+    /// covering the basic pay's effective date, may list the wage types it allows. When it lists any, only those
+    /// are offered. Null means "no narrowing": no employee or date given, no org assignment or sub group on that
+    /// date, or a sub group that lists nothing.
+    /// </summary>
+    private async Task<List<int>> GetSubGroupWageTypeIdsAsync(int? employeeId, DateTime? startDate)
+    {
+        if (!employeeId.HasValue || !startDate.HasValue)
+        {
+            return null;
+        }
+
+        var date = startDate.Value.Date;
+        var subGroupId = await OrgAssignmentRepository.GetAll()
+            .Where(a => a.EmployeeId == employeeId.Value && a.StartDate <= date && a.EndDate >= date)
+            .OrderByDescending(a => a.StartDate)
+            .Select(a => a.EmployeeSubGroupId)
+            .FirstOrDefaultAsync();
+        if (!subGroupId.HasValue)
+        {
+            return null;
+        }
+
+        var ids = await SubGroupWageTypeRepository.GetAll()
+            .Where(s => s.EmployeeSubGroupId == subGroupId.Value && s.WageTypeId.HasValue)
+            .Select(s => s.WageTypeId.Value)
+            .ToListAsync();
+
+        return ids.Count == 0 ? null : ids;
+    }
+
+    /// <summary>Property-injected, so the constructor used across the code base and tests stays as it is.</summary>
+    public IRepository<EmployeeOrgAssignment> OrgAssignmentRepository { get; set; }
+
+    public IRepository<EmployeeSubGroupWageType> SubGroupWageTypeRepository { get; set; }
 
     [HttpPost]
     public async Task<PagedResultDto<EmployeeBasicPayDetailDto>> GetAll(GetAllEmployeeBasicPayDetailsInput input)

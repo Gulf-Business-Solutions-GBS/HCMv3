@@ -32,6 +32,9 @@ public class CreateOrEditEmployeeContractDto
 
     [Required]
     public DateTime EndDate { get; set; }
+
+    /// <summary>The Employee Action this record was entered from; null when entered on its own.</summary>
+    public int? EmployeeActionId { get; set; }
 }
 
 public class GetEmployeeContractForEditOutput

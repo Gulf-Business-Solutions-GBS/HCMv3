@@ -1,4 +1,5 @@
-import { Component, computed, inject, output, signal, viewChild } from '@angular/core';
+import { Component, computed, effect, inject, output, signal, untracked, viewChild } from '@angular/core';
+import { EmployeeActionContext } from '../actions/employee-action-context';
 import { FormsModule } from '@angular/forms';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
@@ -94,10 +95,43 @@ export class CreateOrEditEmployeeBasicPayModalComponent extends AppComponentBase
             keys: () => ({ EmployeeId: this.employeeId() }),
             onPrefilled: (sourceDate) => this.notify.info(this.l('PrefilledFrom', sourceDate.toFormat(resolveTenantDateFormat('date')))),
         });
+
+        // Legacy EmpWageType: once the employee and effective date are known, only the wage types the employee's
+        // sub group allows on that date are offered. A wage type already on a line stays in the list.
+        let lastNarrowed: string | null = null;
+        effect(() => {
+            const employeeId = this.employeeId();
+            const startDate = this.record().startDate;
+            if (!this.active() || !this.canSeeLines || !employeeId || !startDate || !startDate.isValid) {
+                lastNarrowed = null;
+                return;
+            }
+
+            const stamp = employeeId + '|' + startDate.toISODate();
+            if (stamp === lastNarrowed) {
+                return;
+            }
+            lastNarrowed = stamp;
+
+            untracked(() => {
+                this._detailsService
+                    .getSelectableWageTypes(
+                        new GetSelectableBasicPayWageTypesInput({ currentWageTypeId: undefined, employeeId, startDate })
+                    )
+                    .subscribe((selectable) => {
+                        const known = this.wageTypes();
+                        const onLines = this.lines()
+                            .map((line) => known.find((type) => type.id === line.wageTypeId))
+                            .filter((type) => !!type && !selectable.some((s) => s.id === type.id));
+                        this.wageTypes.set([...selectable, ...onLines]);
+                    });
+            });
+        });
     }
 
     /** Opens only once the record and its dropdown lists have all arrived, so no field shows blank meanwhile. */
-    show(employeeId: number, id?: number): void {
+    /** `action` is given when opened from an Employee Action: a new basic pay is linked to it and starts on its date. */
+    show(employeeId: number, id?: number, action?: EmployeeActionContext): void {
         if (this.loading()) {
             return;
         }
@@ -106,7 +140,7 @@ export class CreateOrEditEmployeeBasicPayModalComponent extends AppComponentBase
         forkJoin({
             record: id
                 ? this._service.getEmployeeBasicPayForEdit(id).pipe(map((result) => result.employeeBasicPay))
-                : of(this.newRecord(employeeId)),
+                : of(this.newRecord(employeeId, action)),
             lookups: this.canSeeLines ? this.loadLineLookups() : of(undefined),
         })
             .pipe(finalize(() => this.loading.set(false)))
@@ -201,9 +235,13 @@ export class CreateOrEditEmployeeBasicPayModalComponent extends AppComponentBase
         this.modal().hide();
     }
 
-    private newRecord(employeeId: number): CreateOrEditEmployeeBasicPayDto {
+    private newRecord(employeeId: number, action?: EmployeeActionContext): CreateOrEditEmployeeBasicPayDto {
         const record = new CreateOrEditEmployeeBasicPayDto();
         record.employeeId = employeeId;
+        if (action) {
+            record.employeeActionId = action.employeeActionId;
+            record.startDate = action.startDate;
+        }
         record.payType = PayType.Regular;
         record.payInterval = PayInterval.Monthly;
         return record;
@@ -212,7 +250,11 @@ export class CreateOrEditEmployeeBasicPayModalComponent extends AppComponentBase
     private loadLineLookups() {
         return forkJoin({
             wageTypes: this._detailsService.getSelectableWageTypes(
-                new GetSelectableBasicPayWageTypesInput({ currentWageTypeId: undefined })
+                new GetSelectableBasicPayWageTypesInput({
+                    currentWageTypeId: undefined,
+                    employeeId: undefined,
+                    startDate: undefined,
+                })
             ),
             currencies: this._currenciesService
                 .getAll(

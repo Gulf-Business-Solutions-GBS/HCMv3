@@ -15,6 +15,7 @@ import { ValidationMessagesComponent } from '@shared/utils/validation-messages.c
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
+import { EmployeeActionContext } from '../actions/employee-action-context';
 import { attachEffectiveDatedPrefill } from '@app/shared/common/effective-dated/attach-effective-dated-prefill';
 import { SelectModule } from 'primeng/select';
 import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
@@ -97,7 +98,8 @@ export class CreateOrEditEmployeeOnHoldModalComponent extends AppComponentBase {
      * @param employeeId whose record this is, or undefined to choose the employee in the dialog.
      * @param id the hold to edit, or omitted to add one.
      */
-    show(employeeId: number | undefined, id?: number): void {
+    /** `action` is given when the record is opened from an Employee Action: a new record is linked to it and starts on its date. */
+    show(employeeId: number | undefined, id?: number, action?: EmployeeActionContext): void {
         this.isNew.set(!id);
         this.choosesEmployee.set(!employeeId);
         this.employeeName.set('');
@@ -123,6 +125,12 @@ export class CreateOrEditEmployeeOnHoldModalComponent extends AppComponentBase {
             record.startDate = this.monthStart(today);
             record.endDate = this.monthEnd(today);
             record.bankTransfer = OnHoldStatus.NA;
+            if (action) {
+                // The whole-month rule applies to the action's date as it does to today.
+                record.employeeActionId = action.employeeActionId;
+                record.startDate = this.monthStart(action.startDate);
+                record.endDate = this.monthEnd(action.startDate);
+            }
             this.record.set(record);
             this.modal().show();
         } else {

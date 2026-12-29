@@ -22,63 +22,69 @@
                         <button type="button" class="btn-close" (click)="close()" [disabled]="saving()"></button>
                     </div>
                     <div class="modal-body">
-                        <div class="mb-5">
-                            <label class="form-label required" for="EmployeeAction_StartDate">{{ 'StartDate' | localize }}</label>
-                            <input
-                                id="EmployeeAction_StartDate"
-                                #startDateInput="ngModel"
-                                class="form-control"
-                                type="date"
-                                name="StartDate"
-                                [ngModel]="record().startDate?.toISODate()"
-                                (ngModelChange)="updateStartDate($event)"
-                                required />
-                            <validation-messages [formCtrl]="startDateInput" />
-                        </div>
-                        <div class="mb-5">
-                            <label class="form-label required" for="EmployeeAction_PersonalActionId">{{ 'PersonalAction' | localize }}</label>
-                            <select
-                                id="EmployeeAction_PersonalActionId"
-                                #personalActionInput="ngModel"
-                                class="form-select"
-                                name="PersonalActionId"
-                                [ngModel]="record().personalActionId"
-                                (ngModelChange)="updateField('personalActionId', $event)"
-                                required>
-                                <option [ngValue]="undefined"></option>
-                                @for (item of personalActions(); track item.id) {
-                                    <option [ngValue]="item.id">{{ item.nameEn }}</option>
-                                }
-                            </select>
-                            <validation-messages [formCtrl]="personalActionInput" />
-                        </div>
-                        <div class="mb-5">
-                            <label class="form-label required" for="EmployeeAction_ActionReasonId">{{ 'ActionReason' | localize }}</label>
-                            <select
-                                id="EmployeeAction_ActionReasonId"
-                                #actionReasonInput="ngModel"
-                                class="form-select"
-                                name="ActionReasonId"
-                                [ngModel]="record().actionReasonId"
-                                (ngModelChange)="updateField('actionReasonId', $event)"
-                                required>
-                                <option [ngValue]="undefined"></option>
-                                @for (item of personalActionReasons(); track item.id) {
-                                    <option [ngValue]="item.id">{{ item.nameEn }}</option>
-                                }
-                            </select>
-                            <validation-messages [formCtrl]="actionReasonInput" />
-                        </div>
-                        <div class="mb-5">
-                            <label class="form-label" for="EmployeeAction_RecommendedBy">{{ 'RecommendedBy' | localize }}</label>
-                            <input
-                                id="EmployeeAction_RecommendedBy"
-                                class="form-control"
-                                type="text"
-                                name="RecommendedBy"
-                                maxlength="256"
-                                [ngModel]="record().recommendedBy"
-                                (ngModelChange)="updateField('recommendedBy', $event)" />
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-5">
+                                    <label class="form-label required" for="EmployeeAction_PersonalActionId">{{ 'PersonalAction' | localize }}</label>
+                                    <select
+                                        id="EmployeeAction_PersonalActionId"
+                                        #personalActionInput="ngModel"
+                                        class="form-select"
+                                        name="PersonalActionId"
+                                        [ngModel]="record().personalActionId"
+                                        (ngModelChange)="updatePersonalAction($event)"
+                                        required>
+                                        <option [ngValue]="undefined"></option>
+                                        @for (item of personalActions(); track item.id) {
+                                            <option [ngValue]="item.id">{{ item.nameEn }}</option>
+                                        }
+                                    </select>
+                                    <validation-messages [formCtrl]="personalActionInput" />
+                                </div>
+                                <div class="mb-5">
+                                    <label class="form-label required" for="EmployeeAction_ActionReasonId">{{ 'ActionReason' | localize }}</label>
+                                    <select
+                                        id="EmployeeAction_ActionReasonId"
+                                        #actionReasonInput="ngModel"
+                                        class="form-select"
+                                        name="ActionReasonId"
+                                        [ngModel]="record().actionReasonId"
+                                        (ngModelChange)="updateField('actionReasonId', $event)"
+                                        required>
+                                        <option [ngValue]="undefined"></option>
+                                        @for (item of reasonsOfAction(); track item.id) {
+                                            <option [ngValue]="item.id">{{ item.nameEn }}</option>
+                                        }
+                                    </select>
+                                    <validation-messages [formCtrl]="actionReasonInput" />
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-5">
+                                    <label class="form-label required" for="EmployeeAction_StartDate">{{ 'EffectiveDate' | localize }}</label>
+                                    <input
+                                        id="EmployeeAction_StartDate"
+                                        #startDateInput="ngModel"
+                                        class="form-control"
+                                        type="date"
+                                        name="StartDate"
+                                        [ngModel]="record().startDate?.toISODate()"
+                                        (ngModelChange)="updateStartDate($event)"
+                                        required />
+                                    <validation-messages [formCtrl]="startDateInput" />
+                                </div>
+                                <div class="mb-5">
+                                    <label class="form-label" for="EmployeeAction_RecommendedBy">{{ 'RecommendedBy' | localize }}</label>
+                                    <input
+                                        id="EmployeeAction_RecommendedBy"
+                                        class="form-control"
+                                        type="text"
+                                        name="RecommendedBy"
+                                        maxlength="256"
+                                        [ngModel]="record().recommendedBy"
+                                        (ngModelChange)="updateField('recommendedBy', $event)" />
+                                </div>
+                            </div>
                         </div>
                         <div class="mb-5">
                             <label class="form-label" for="EmployeeAction_Comments">{{ 'Comments' | localize }}</label>
@@ -87,8 +93,29 @@
                                 class="form-control"
                                 rows="3"
                                 name="Comments"
+                                maxlength="1000"
                                 [ngModel]="record().comments"
                                 (ngModelChange)="updateField('comments', $event)"></textarea>
+                        </div>
+                        <div class="separator separator-dashed my-5"></div>
+                        <h5 class="mb-4">{{ 'ActionData' | localize }}</h5>
+                        <div class="d-flex flex-wrap gap-3">
+                            @for (button of dataButtons(); track button.kind) {
+                                <button
+                                    type="button"
+                                    class="btn btn-sm"
+                                    [class.btn-light-success]="!!button.enteredId"
+                                    [class.btn-light-primary]="!button.enteredId"
+                                    [attr.id]="'EmployeeAction_Open_' + button.kind"
+                                    [attr.title]="button.enteredId ? ('ActionDataEntered' | localize) : null"
+                                    [disabled]="!button.required || !button.allowed || !recordForm.form.valid || saving()"
+                                    (click)="openData(button)">
+                                    @if (button.enteredId) {
+                                        <i class="fa fa-check"></i>
+                                    }
+                                    {{ button.label | localize }}
+                                </button>
+                            }
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -110,3 +137,11 @@
         </div>
     </div>
 </div>
+
+<createOrEditEmployeeOrgAssignmentModal #orgAssignmentModal (modalSave)="onDataSaved()" />
+<createOrEditEmployeeBasicPayModal #basicPayModal (modalSave)="onDataSaved()" />
+<createOrEditEmployeeContractModal #contractModal (modalSave)="onDataSaved()" />
+<createOrEditEmployeeManagerModal #managerModal (modalSave)="onDataSaved()" />
+<createOrEditEmployeeOnHoldModal #onHoldModal (modalSave)="onDataSaved()" />
+<createOrEditEmployeeSeparationModal #separationModal (modalSave)="onDataSaved()" />
+<createOrEditEmployeeFnFPaymentModal #fnfPaymentModal (modalSave)="onDataSaved()" />

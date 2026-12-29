@@ -87,7 +87,11 @@ export class CreateOrEditEmployeeBasicPayDetailModalComponent extends AppCompone
                 switchMap((record) =>
                     forkJoin({
                         wageTypes: this._service.getSelectableWageTypes(
-                            new GetSelectableBasicPayWageTypesInput({ currentWageTypeId: record.wageTypeId })
+                            new GetSelectableBasicPayWageTypesInput({
+                                currentWageTypeId: record.wageTypeId,
+                                employeeId: undefined,
+                                startDate: undefined,
+                            })
                         ),
                         currencies: this._currenciesService.getAll(
                             new GetAllCurrenciesInput({

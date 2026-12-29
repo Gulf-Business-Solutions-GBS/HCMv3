@@ -33,6 +33,10 @@ public class EffectiveDatedPrefillAppService : HCMv3AppServiceBase, IEffectiveDa
         "Id", "TenantId", "StartDate", "EndDate", "EffectiveDate",
         "CreationTime", "CreatorUserId", "LastModificationTime", "LastModifierUserId",
         "IsDeleted", "DeleterUserId", "DeletionTime",
+
+        // The Employee Action a record was entered from is that record's own: a new record starting from its
+        // values must not also be handed its action, or deleting that action would take the new record with it.
+        "EmployeeActionId",
     };
 
     private static readonly ConcurrentDictionary<Type, PropertyInfo[]> CopyableProperties = new();

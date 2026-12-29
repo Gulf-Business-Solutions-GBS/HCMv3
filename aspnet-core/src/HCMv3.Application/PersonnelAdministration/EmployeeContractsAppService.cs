@@ -62,7 +62,8 @@ public class EmployeeContractsAppService : HCMv3AppServiceBase, IEmployeeContrac
                 EmployeeId = entity.EmployeeId,
                 ContractTypeId = entity.ContractTypeId,
                 StartDate = entity.StartDate,
-                EndDate = entity.EndDate
+                EndDate = entity.EndDate,
+                EmployeeActionId = entity.EmployeeActionId
             }
         };
     }
@@ -138,6 +139,7 @@ public class EmployeeContractsAppService : HCMv3AppServiceBase, IEmployeeContrac
         entity.ContractTypeId = input.ContractTypeId;
         entity.StartDate = input.StartDate.Date;
         entity.EndDate = input.EndDate.Date;
+        entity.EmployeeActionId = input.EmployeeActionId ?? entity.EmployeeActionId;
         return entity;
     }
 

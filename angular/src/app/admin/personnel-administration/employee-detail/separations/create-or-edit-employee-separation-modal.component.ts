@@ -3,6 +3,7 @@ import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     CreateOrEditEmployeeSeparationDto,
     EmployeeSeparationsServiceProxy,
+    GetAllEmployeeSeparationsInput,
     GetAllSeparationReasonsInput,
     GetEmployeeSeparationEmployeesInput,
     GetEmployeeSeparationNoticePeriodInput,
@@ -20,6 +21,7 @@ import { ValidationMessagesComponent } from '@shared/utils/validation-messages.c
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
+import { EmployeeActionContext } from '../actions/employee-action-context';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 import { AttachmentsComponent } from '@app/shared/common/attachments/attachments.component';
 import { SelectModule } from 'primeng/select';
@@ -102,7 +104,8 @@ export class CreateOrEditEmployeeSeparationModalComponent extends AppComponentBa
      * @param employeeId whose exit this is, or undefined to choose the employee in the dialog.
      * @param id the exit to edit, or omitted to add one.
      */
-    show(employeeId: number | undefined, id?: number): void {
+    /** `action` is given when the record is opened from an Employee Action: a new record is linked to it and starts on its date. */
+    show(employeeId: number | undefined, id?: number, action?: EmployeeActionContext): void {
         this.choosesEmployee.set(!employeeId);
         this.employeeName.set('');
         this.active.set(true);
@@ -141,8 +144,18 @@ export class CreateOrEditEmployeeSeparationModalComponent extends AppComponentBa
             record.noticePeriodDays = 1;
             record.separationType = SeparationType.Resignation;
             record.bankTransfer = OnHoldStatus.NA;
+            if (action) {
+                // Legacy: the exit is submitted on the action's date; the other dates follow it.
+                record.employeeActionId = action.employeeActionId;
+                record.submissionDate = action.startDate;
+                record.lastDayInService = action.startDate;
+                record.plannedLastDayInService = action.startDate;
+            }
             this.record.set(record);
             this.modal().show();
+            if (action && employeeId) {
+                this.copyFromPreviousExit(employeeId, action.startDate);
+            }
         } else {
             this._service.getEmployeeSeparationForEdit(id).subscribe((result) => {
                 this.record.set(result.employeeSeparation);
@@ -239,6 +252,48 @@ export class CreateOrEditEmployeeSeparationModalComponent extends AppComponentBa
                 })
             )
             .subscribe((days) => this.updateField('noticePeriodDays', days));
+    }
+
+    /**
+     * Legacy btnOpenSeparation: an exit opened from an Employee Action starts from the employee's previous exit --
+     * its separation type and reason and its on-hold choices. The previous exit's dates are not carried over:
+     * they lie before this exit's submission date, which the save refuses.
+     */
+    private copyFromPreviousExit(employeeId: number, before: DateTime): void {
+        this._service
+            .getAll(
+                new GetAllEmployeeSeparationsInput({
+                    maxResultCount: 1000,
+                    skipCount: 0,
+                    sorting: 'SubmissionDate DESC',
+                    employeeId,
+                    filter: undefined,
+                })
+            )
+            .subscribe((result) => {
+                const previous = result.items.find((item) => item.submissionDate < before);
+                if (!previous) {
+                    return;
+                }
+
+                this._service.getEmployeeSeparationForEdit(previous.id).subscribe((edit) => {
+                    const source = edit.employeeSeparation;
+                    const next = new CreateOrEditEmployeeSeparationDto();
+                    Object.assign(next, this.record(), {
+                        separationType: source.separationType,
+                        separationReasonId: source.separationReasonId,
+                        onHoldAll: source.onHoldAll,
+                        onHoldBasicPay: source.onHoldBasicPay,
+                        onHoldLeavePay: source.onHoldLeavePay,
+                        onHoldIndemnityPay: source.onHoldIndemnityPay,
+                        onHoldAirTicketPay: source.onHoldAirTicketPay,
+                        onHoldLoanDeduction: source.onHoldLoanDeduction,
+                        onHoldAllEarnings: source.onHoldAllEarnings,
+                        onHoldAllDeductions: source.onHoldAllDeductions,
+                    });
+                    this.record.set(next);
+                });
+            });
     }
 
     private employeeLabel(code: string | undefined, name: string | undefined): string {

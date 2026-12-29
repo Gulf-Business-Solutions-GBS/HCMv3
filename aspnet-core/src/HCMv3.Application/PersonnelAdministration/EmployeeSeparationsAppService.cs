@@ -120,7 +120,8 @@ public class EmployeeSeparationsAppService : HCMv3AppServiceBase, IEmployeeSepar
                 OnHoldAllDeductions = entity.OnHoldAllDeductions,
                 BankTransfer = entity.BankTransfer,
                 RevokeComments = entity.RevokeComments,
-                Comments = entity.Comments
+                Comments = entity.Comments,
+                EmployeeActionId = entity.EmployeeActionId
             }
         };
     }
@@ -310,6 +311,7 @@ public class EmployeeSeparationsAppService : HCMv3AppServiceBase, IEmployeeSepar
         entity.BankTransfer = input.BankTransfer;
         entity.RevokeComments = input.RevokeComments;
         entity.Comments = input.Comments;
+        entity.EmployeeActionId = input.EmployeeActionId ?? entity.EmployeeActionId;
         return entity;
     }
 

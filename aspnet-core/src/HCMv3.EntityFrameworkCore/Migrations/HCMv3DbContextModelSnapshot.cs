@@ -22753,6 +22753,9 @@ namespace HCMv3.Migrations
                     b.Property<DateTime?>("DeletionTime")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("EmployeeActionId")
+                        .HasColumnType("int");
+
                     b.Property<int>("EmployeeId")
                         .HasColumnType("int");
 
@@ -22778,6 +22781,8 @@ namespace HCMv3.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("EmployeeActionId");
 
                     b.HasIndex("EmployeeId");
 
@@ -40624,6 +40629,10 @@ namespace HCMv3.Migrations
 
             modelBuilder.Entity("HCMv3.PersonnelAdministration.EmployeeManager", b =>
                 {
+                    b.HasOne("HCMv3.PersonnelAdministration.EmployeeAction", "EmployeeAction")
+                        .WithMany()
+                        .HasForeignKey("EmployeeActionId");
+
                     b.HasOne("HCMv3.PersonnelAdministration.Employee", "Employee")
                         .WithMany()
                         .HasForeignKey("EmployeeId")
@@ -40639,6 +40648,8 @@ namespace HCMv3.Migrations
                         .HasConstraintName("FK_EmployeeManagers_Employees_ManagerId");
 
                     b.Navigation("Employee");
+
+                    b.Navigation("EmployeeAction");
 
                     b.Navigation("Manager");
                 });

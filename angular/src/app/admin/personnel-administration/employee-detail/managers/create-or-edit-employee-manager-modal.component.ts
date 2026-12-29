@@ -15,6 +15,7 @@ import { ValidationMessagesComponent } from '@shared/utils/validation-messages.c
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
+import { EmployeeActionContext } from '../actions/employee-action-context';
 import { attachEffectiveDatedPrefill } from '@app/shared/common/effective-dated/attach-effective-dated-prefill';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
@@ -58,7 +59,8 @@ export class CreateOrEditEmployeeManagerModalComponent extends AppComponentBase 
     }
     readonly employees = signal<EmployeeDto[]>([]);
 
-    show(employeeId: number, id?: number): void {
+    /** `action` is given when the record is opened from an Employee Action: a new record is linked to it and starts on its date. */
+    show(employeeId: number, id?: number, action?: EmployeeActionContext): void {
         this.isNew.set(!id);
         this.active.set(true);
 
@@ -73,6 +75,10 @@ export class CreateOrEditEmployeeManagerModalComponent extends AppComponentBase 
             record.employeeId = employeeId;
             // Today by default, as on every effective-dated record: most changes take effect now.
             record.startDate = DateTime.now().startOf('day');
+            if (action) {
+                record.employeeActionId = action.employeeActionId;
+                record.startDate = action.startDate;
+            }
             this.record.set(record);
             this.modal().show();
         } else {

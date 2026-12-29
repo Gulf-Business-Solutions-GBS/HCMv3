@@ -19,8 +19,7 @@ namespace HCMv3.PersonnelAdministration;
 /// Application service for the date-bound Employee-Manager assignment (ported from legacy XAF
 /// EmployeeManager business object). Ports the legacy EndDate auto-chaining (<c>SetEndDate</c> --
 /// recalculates the previous record's EndDate to (new StartDate - 1 day) when a new record starts) and
-/// the no-duplicate-StartDate validation. The legacy <c>EmployeeAction</c> FK is out of scope (Wave B).
-/// </summary>
+/// the no-duplicate-StartDate validation./// </summary>
 [AbpAuthorize(AppPermissions.Pages_PersonnelAdministration_EmployeeManagers)]
 public class EmployeeManagersAppService : HCMv3AppServiceBase, IEmployeeManagersAppService
 {
@@ -64,7 +63,8 @@ public class EmployeeManagersAppService : HCMv3AppServiceBase, IEmployeeManagers
                 Id = entity.Id,
                 EmployeeId = entity.EmployeeId,
                 ManagerId = entity.ManagerId,
-                StartDate = entity.StartDate
+                StartDate = entity.StartDate,
+                EmployeeActionId = entity.EmployeeActionId
             }
         };
     }
@@ -90,7 +90,8 @@ public class EmployeeManagersAppService : HCMv3AppServiceBase, IEmployeeManagers
             EmployeeId = input.EmployeeId,
             ManagerId = input.ManagerId,
             StartDate = input.StartDate.Date,
-            EndDate = InfiniteEndDate
+            EndDate = InfiniteEndDate,
+            EmployeeActionId = input.EmployeeActionId
         };
 
         await ValidateAsync(entity);
@@ -107,6 +108,7 @@ public class EmployeeManagersAppService : HCMv3AppServiceBase, IEmployeeManagers
         entity.EmployeeId = input.EmployeeId;
         entity.ManagerId = input.ManagerId;
         entity.StartDate = input.StartDate.Date;
+        entity.EmployeeActionId = input.EmployeeActionId ?? entity.EmployeeActionId;
 
         await ValidateAsync(entity);
         await _employeeManagerRepository.UpdateAsync(entity);

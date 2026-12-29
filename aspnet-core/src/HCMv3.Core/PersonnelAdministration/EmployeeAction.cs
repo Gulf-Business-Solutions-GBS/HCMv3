@@ -15,13 +15,11 @@ namespace HCMv3.PersonnelAdministration;
 /// The legacy <c>EndDate</c> property is not an independently-stored value -- its getter always just
 /// returns <c>StartDate</c> -- so no EndDate column is ported here.
 ///
-/// DEFERRED (not ported): the <c>PayrollArea</c>/<c>PayrollControlRecord.CheckIfPayrollAreaLocked</c>
-/// check (Payroll module not ported); <c>CheckPersonalActionData</c>/<c>CheckPersonalActionDataDuplicate</c>
-/// (defined in the legacy source but never actually called from <c>OnSaving</c> -- dead/unreachable code).
-/// The legacy cascade-delete of dependent <c>EmployeeBasicPay</c>/<c>EmployeeOnHold</c>/
-/// <c>EmployeeSeparation</c>/<c>EmployeeFnFPayment</c> records is skipped (those entities aren't ported
-/// this wave); only the <see cref="EmployeeOrgAssignment"/>/<see cref="EmployeeContract"/> cascade
-/// branches are ported, in <c>EmployeeActionsAppService.Delete</c>.
+/// The payroll-area-locked check runs on every save of a payroll-sensitive record
+/// (<c>PayrollLockEntityHook</c>), so it is not repeated here. The records entered from an action -- org
+/// assignment, basic pay, contract, manager, on hold, separation, full and final payment -- carry its id and
+/// are deleted with it in <c>EmployeeActionsAppService.Delete</c>. NOT ported:
+/// <c>CheckPersonalActionData</c>/<c>CheckPersonalActionDataDuplicate</c>, which legacy defines but never calls.
 /// </summary>
 public class EmployeeAction : FullAuditedEntity, IMustHaveTenant, IHasEmployeeId, IWorkflowEnabledEntity
 {

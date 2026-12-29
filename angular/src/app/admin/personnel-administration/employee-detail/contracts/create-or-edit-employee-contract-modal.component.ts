@@ -15,6 +15,7 @@ import { ValidationMessagesComponent } from '@shared/utils/validation-messages.c
 import { ButtonBusyDirective } from '@shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { DateTime } from 'luxon';
+import { EmployeeActionContext } from '../actions/employee-action-context';
 import { attachEffectiveDatedPrefill } from '@app/shared/common/effective-dated/attach-effective-dated-prefill';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 import { resolveTenantDateFormat } from '@shared/utils/tenant-date-format';
@@ -58,7 +59,8 @@ export class CreateOrEditEmployeeContractModalComponent extends AppComponentBase
     }
     readonly contractTypes = signal<SimpleLookupDto[]>([]);
 
-    show(employeeId: number, id?: number): void {
+    /** `action` is given when the record is opened from an Employee Action: a new record is linked to it and starts on its date. */
+    show(employeeId: number, id?: number, action?: EmployeeActionContext): void {
         this.isNew.set(!id);
         this.active.set(true);
 
@@ -76,6 +78,12 @@ export class CreateOrEditEmployeeContractModalComponent extends AppComponentBase
         if (!id) {
             const record = new CreateOrEditEmployeeContractDto();
             record.employeeId = employeeId;
+            if (action) {
+                // Legacy: the contract starts and, until changed, ends on the action's date.
+                record.employeeActionId = action.employeeActionId;
+                record.startDate = action.startDate;
+                record.endDate = action.startDate;
+            }
             this.record.set(record);
             this.modal().show();
         } else {

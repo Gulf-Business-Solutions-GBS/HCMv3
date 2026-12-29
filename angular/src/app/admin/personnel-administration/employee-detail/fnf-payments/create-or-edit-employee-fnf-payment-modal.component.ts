@@ -20,6 +20,7 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { LuxonFormatPipe } from '@shared/utils/luxon-format.pipe';
 import { DecimalPipe } from '@angular/common';
 import { DateTime } from 'luxon';
+import { EmployeeActionContext } from '../actions/employee-action-context';
 import { DateInputDirective } from '@shared/common/dates/date-input.directive';
 import { SelectModule } from 'primeng/select';
 
@@ -94,7 +95,8 @@ export class CreateOrEditEmployeeFnFPaymentModalComponent extends AppComponentBa
      * @param employeeId whose entry this is, or undefined to choose the employee in the dialog.
      * @param id the entry to edit, or omitted to add one.
      */
-    show(employeeId: number | undefined, id?: number): void {
+    /** `action` is given when the record is opened from an Employee Action: a new record is linked to it and starts on its date. */
+    show(employeeId: number | undefined, id?: number, action?: EmployeeActionContext): void {
         this.choosesEmployee.set(!employeeId);
         this.employeeName.set('');
         this.balances.set(undefined);
@@ -119,6 +121,11 @@ export class CreateOrEditEmployeeFnFPaymentModalComponent extends AppComponentBa
             record.compensateBonusPay = 0;
             // Not stored: it only tells the save whether to recover the open loans (legacy's own tick box).
             record.settleLoanInEndOfService = false;
+            if (action) {
+                // Legacy: the compensation date is the action's date.
+                record.employeeActionId = action.employeeActionId;
+                record.compensationDate = action.startDate;
+            }
             this.record.set(record);
 
             // Legacy EmpEmployee: only employees with an open exit and no F&F since are offered.

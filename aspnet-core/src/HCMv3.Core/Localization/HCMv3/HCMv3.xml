@@ -8846,5 +8846,9 @@
     <text name="EnableReportExportPwdHint">To enable report export password</text>
     <text name="EnableLicenseCheck">Enable License Check</text>
     <text name="EnableLicenseCheckHint">To enable license check</text>
+    <text name="ActionData">Action Data</text>
+    <text name="FullAndFinalPayment">Full &amp; Final Payment</text>
+    <text name="ActionDataEntered">Entered</text>
+    <text name="EmployeeActionSentForApproval">The action was sent for approval. Its data can be entered once it is approved.</text>
   </texts>
 </localizationDictionary>

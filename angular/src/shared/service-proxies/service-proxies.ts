@@ -33468,10 +33468,66 @@ export class EmployeeActionsServiceProxy {
     }
 
     /**
+     * @param id (optional) 
+     * @return OK
+     */
+    getEmployeeActionData(id?: number | undefined): Observable<EmployeeActionDataDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmployeeActions/GetEmployeeActionData?";
+        if (id === null)
+            throw new globalThis.Error("The parameter 'id' cannot be null.");
+        else if (id !== undefined)
+            url_ += "Id=" + encodeURIComponent("" + id) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetEmployeeActionData(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetEmployeeActionData(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<EmployeeActionDataDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<EmployeeActionDataDto>;
+        }));
+    }
+
+    protected processGetEmployeeActionData(response: HttpResponseBase): Observable<EmployeeActionDataDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = EmployeeActionDataDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
      * @param body (optional) 
      * @return OK
      */
-    createOrEdit(body?: CreateOrEditEmployeeActionDto | undefined): Observable<void> {
+    createOrEdit(body?: CreateOrEditEmployeeActionDto | undefined): Observable<SaveEmployeeActionOutput> {
         let url_ = this.baseUrl + "/api/services/app/EmployeeActions/CreateOrEdit";
         url_ = url_.replace(/[?&]$/, "");
 
@@ -33483,6 +33539,7 @@ export class EmployeeActionsServiceProxy {
             responseType: "blob",
             headers: new HttpHeaders({
                 "Content-Type": "application/json",
+                "Accept": "application/json"
             })
         };
 
@@ -33493,14 +33550,14 @@ export class EmployeeActionsServiceProxy {
                 try {
                     return this.processCreateOrEdit(response_ as any);
                 } catch (e) {
-                    return _observableThrow(e) as any as Observable<void>;
+                    return _observableThrow(e) as any as Observable<SaveEmployeeActionOutput>;
                 }
             } else
-                return _observableThrow(response_) as any as Observable<void>;
+                return _observableThrow(response_) as any as Observable<SaveEmployeeActionOutput>;
         }));
     }
 
-    protected processCreateOrEdit(response: HttpResponseBase): Observable<void> {
+    protected processCreateOrEdit(response: HttpResponseBase): Observable<SaveEmployeeActionOutput> {
         const status = response.status;
         const responseBlob =
             response instanceof HttpResponse ? response.body :
@@ -33509,7 +33566,10 @@ export class EmployeeActionsServiceProxy {
         let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
         if (status === 200) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
-            return _observableOf(null as any);
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = SaveEmployeeActionOutput.fromJS(resultData200);
+            return _observableOf(result200);
             }));
         } else if (status !== 200 && status !== 204) {
             return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
@@ -197700,6 +197760,7 @@ export class CreateOrEditEmployeeContractDto implements ICreateOrEditEmployeeCon
     contractTypeId!: number;
     startDate!: DateTime;
     endDate!: DateTime;
+    employeeActionId!: number | undefined;
 
     constructor(data?: ICreateOrEditEmployeeContractDto) {
         if (data) {
@@ -197717,6 +197778,7 @@ export class CreateOrEditEmployeeContractDto implements ICreateOrEditEmployeeCon
             this.contractTypeId = _data["contractTypeId"];
             this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
             this.endDate = _data["endDate"] ? DateTime.fromISO(_data["endDate"].toString()) : undefined as any;
+            this.employeeActionId = _data["employeeActionId"];
         }
     }
 
@@ -197734,6 +197796,7 @@ export class CreateOrEditEmployeeContractDto implements ICreateOrEditEmployeeCon
         data["contractTypeId"] = this.contractTypeId;
         data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
         data["endDate"] = this.endDate ? this.endDate.toString() : undefined as any;
+        data["employeeActionId"] = this.employeeActionId;
         return data;
     }
 }
@@ -197744,6 +197807,7 @@ export interface ICreateOrEditEmployeeContractDto {
     contractTypeId: number;
     startDate: DateTime;
     endDate: DateTime;
+    employeeActionId: number | undefined;
 }
 
 export class CreateOrEditEmployeeCostDistributionDto implements ICreateOrEditEmployeeCostDistributionDto {
@@ -200015,6 +200079,7 @@ export class CreateOrEditEmployeeManagerDto implements ICreateOrEditEmployeeMana
     employeeId!: number;
     managerId!: number;
     startDate!: DateTime;
+    employeeActionId!: number | undefined;
 
     constructor(data?: ICreateOrEditEmployeeManagerDto) {
         if (data) {
@@ -200031,6 +200096,7 @@ export class CreateOrEditEmployeeManagerDto implements ICreateOrEditEmployeeMana
             this.employeeId = _data["employeeId"];
             this.managerId = _data["managerId"];
             this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
+            this.employeeActionId = _data["employeeActionId"];
         }
     }
 
@@ -200047,6 +200113,7 @@ export class CreateOrEditEmployeeManagerDto implements ICreateOrEditEmployeeMana
         data["employeeId"] = this.employeeId;
         data["managerId"] = this.managerId;
         data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
+        data["employeeActionId"] = this.employeeActionId;
         return data;
     }
 }
@@ -200056,6 +200123,7 @@ export interface ICreateOrEditEmployeeManagerDto {
     employeeId: number;
     managerId: number;
     startDate: DateTime;
+    employeeActionId: number | undefined;
 }
 
 export class CreateOrEditEmployeeNonPayrollTransDto implements ICreateOrEditEmployeeNonPayrollTransDto {
@@ -200241,6 +200309,7 @@ export class CreateOrEditEmployeeOrgAssignmentDto implements ICreateOrEditEmploy
     employeeSubGroupId!: number | undefined;
     payrollAreaId!: number | undefined;
     workflowGroupId!: number | undefined;
+    employeeActionId!: number | undefined;
 
     constructor(data?: ICreateOrEditEmployeeOrgAssignmentDto) {
         if (data) {
@@ -200267,6 +200336,7 @@ export class CreateOrEditEmployeeOrgAssignmentDto implements ICreateOrEditEmploy
             this.employeeSubGroupId = _data["employeeSubGroupId"];
             this.payrollAreaId = _data["payrollAreaId"];
             this.workflowGroupId = _data["workflowGroupId"];
+            this.employeeActionId = _data["employeeActionId"];
         }
     }
 
@@ -200293,6 +200363,7 @@ export class CreateOrEditEmployeeOrgAssignmentDto implements ICreateOrEditEmploy
         data["employeeSubGroupId"] = this.employeeSubGroupId;
         data["payrollAreaId"] = this.payrollAreaId;
         data["workflowGroupId"] = this.workflowGroupId;
+        data["employeeActionId"] = this.employeeActionId;
         return data;
     }
 }
@@ -200312,6 +200383,7 @@ export interface ICreateOrEditEmployeeOrgAssignmentDto {
     employeeSubGroupId: number | undefined;
     payrollAreaId: number | undefined;
     workflowGroupId: number | undefined;
+    employeeActionId: number | undefined;
 }
 
 export class CreateOrEditEmployeeOvertimeDto implements ICreateOrEditEmployeeOvertimeDto {
@@ -201154,6 +201226,7 @@ export class CreateOrEditEmployeeSeparationDto implements ICreateOrEditEmployeeS
     bankTransfer!: OnHoldStatus;
     revokeComments!: string | undefined;
     comments!: string | undefined;
+    employeeActionId!: number | undefined;
 
     constructor(data?: ICreateOrEditEmployeeSeparationDto) {
         if (data) {
@@ -201189,6 +201262,7 @@ export class CreateOrEditEmployeeSeparationDto implements ICreateOrEditEmployeeS
             this.bankTransfer = _data["bankTransfer"];
             this.revokeComments = _data["revokeComments"];
             this.comments = _data["comments"];
+            this.employeeActionId = _data["employeeActionId"];
         }
     }
 
@@ -201224,6 +201298,7 @@ export class CreateOrEditEmployeeSeparationDto implements ICreateOrEditEmployeeS
         data["bankTransfer"] = this.bankTransfer;
         data["revokeComments"] = this.revokeComments;
         data["comments"] = this.comments;
+        data["employeeActionId"] = this.employeeActionId;
         return data;
     }
 }
@@ -201252,6 +201327,7 @@ export interface ICreateOrEditEmployeeSeparationDto {
     bankTransfer: OnHoldStatus;
     revokeComments: string | undefined;
     comments: string | undefined;
+    employeeActionId: number | undefined;
 }
 
 export class CreateOrEditEmployeeSignatureDto implements ICreateOrEditEmployeeSignatureDto {
@@ -222753,6 +222829,106 @@ export interface IEmployeeActionChangeReportRowDto {
     createdOn: DateTime | undefined;
     modifiedOn: DateTime | undefined;
     modifiedBy: string | undefined;
+}
+
+export class EmployeeActionDataDto implements IEmployeeActionDataDto {
+    employeeActionId!: number;
+    employeeId!: number;
+    startDate!: DateTime;
+    reqOrgAssignment!: boolean;
+    reqBasicPay!: boolean;
+    reqContract!: boolean;
+    reqManager!: boolean;
+    reqOnHold!: boolean;
+    reqSeparation!: boolean;
+    reqFnFPayment!: boolean;
+    orgAssignmentId!: number | undefined;
+    basicPayId!: number | undefined;
+    contractId!: number | undefined;
+    managerId!: number | undefined;
+    onHoldId!: number | undefined;
+    separationId!: number | undefined;
+    fnFPaymentId!: number | undefined;
+
+    constructor(data?: IEmployeeActionDataDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.employeeActionId = _data["employeeActionId"];
+            this.employeeId = _data["employeeId"];
+            this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
+            this.reqOrgAssignment = _data["reqOrgAssignment"];
+            this.reqBasicPay = _data["reqBasicPay"];
+            this.reqContract = _data["reqContract"];
+            this.reqManager = _data["reqManager"];
+            this.reqOnHold = _data["reqOnHold"];
+            this.reqSeparation = _data["reqSeparation"];
+            this.reqFnFPayment = _data["reqFnFPayment"];
+            this.orgAssignmentId = _data["orgAssignmentId"];
+            this.basicPayId = _data["basicPayId"];
+            this.contractId = _data["contractId"];
+            this.managerId = _data["managerId"];
+            this.onHoldId = _data["onHoldId"];
+            this.separationId = _data["separationId"];
+            this.fnFPaymentId = _data["fnFPaymentId"];
+        }
+    }
+
+    static fromJS(data: any): EmployeeActionDataDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new EmployeeActionDataDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["employeeActionId"] = this.employeeActionId;
+        data["employeeId"] = this.employeeId;
+        data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
+        data["reqOrgAssignment"] = this.reqOrgAssignment;
+        data["reqBasicPay"] = this.reqBasicPay;
+        data["reqContract"] = this.reqContract;
+        data["reqManager"] = this.reqManager;
+        data["reqOnHold"] = this.reqOnHold;
+        data["reqSeparation"] = this.reqSeparation;
+        data["reqFnFPayment"] = this.reqFnFPayment;
+        data["orgAssignmentId"] = this.orgAssignmentId;
+        data["basicPayId"] = this.basicPayId;
+        data["contractId"] = this.contractId;
+        data["managerId"] = this.managerId;
+        data["onHoldId"] = this.onHoldId;
+        data["separationId"] = this.separationId;
+        data["fnFPaymentId"] = this.fnFPaymentId;
+        return data;
+    }
+}
+
+export interface IEmployeeActionDataDto {
+    employeeActionId: number;
+    employeeId: number;
+    startDate: DateTime;
+    reqOrgAssignment: boolean;
+    reqBasicPay: boolean;
+    reqContract: boolean;
+    reqManager: boolean;
+    reqOnHold: boolean;
+    reqSeparation: boolean;
+    reqFnFPayment: boolean;
+    orgAssignmentId: number | undefined;
+    basicPayId: number | undefined;
+    contractId: number | undefined;
+    managerId: number | undefined;
+    onHoldId: number | undefined;
+    separationId: number | undefined;
+    fnFPaymentId: number | undefined;
 }
 
 export class EmployeeActionDto implements IEmployeeActionDto {
@@ -288076,6 +288252,8 @@ export interface IGetSalesSummaryOutput {
 
 export class GetSelectableBasicPayWageTypesInput implements IGetSelectableBasicPayWageTypesInput {
     currentWageTypeId!: number | undefined;
+    employeeId!: number | undefined;
+    startDate!: DateTime | undefined;
 
     constructor(data?: IGetSelectableBasicPayWageTypesInput) {
         if (data) {
@@ -288089,6 +288267,8 @@ export class GetSelectableBasicPayWageTypesInput implements IGetSelectableBasicP
     init(_data?: any) {
         if (_data) {
             this.currentWageTypeId = _data["currentWageTypeId"];
+            this.employeeId = _data["employeeId"];
+            this.startDate = _data["startDate"] ? DateTime.fromISO(_data["startDate"].toString()) : undefined as any;
         }
     }
 
@@ -288102,12 +288282,16 @@ export class GetSelectableBasicPayWageTypesInput implements IGetSelectableBasicP
     toJSON(data?: any) {
         data = typeof data === 'object' ? data : {};
         data["currentWageTypeId"] = this.currentWageTypeId;
+        data["employeeId"] = this.employeeId;
+        data["startDate"] = this.startDate ? this.startDate.toString() : undefined as any;
         return data;
     }
 }
 
 export interface IGetSelectableBasicPayWageTypesInput {
     currentWageTypeId: number | undefined;
+    employeeId: number | undefined;
+    startDate: DateTime | undefined;
 }
 
 export class GetSeparationReasonForEditOutput implements IGetSeparationReasonForEditOutput {
@@ -364480,6 +364664,46 @@ export interface ISaveDocumentDraftInput {
     issueDate: DateTime | undefined;
     expiryDate: DateTime | undefined;
     comments: string | undefined;
+}
+
+export class SaveEmployeeActionOutput implements ISaveEmployeeActionOutput {
+    id!: number;
+    isPendingApproval!: boolean;
+
+    constructor(data?: ISaveEmployeeActionOutput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.id = _data["id"];
+            this.isPendingApproval = _data["isPendingApproval"];
+        }
+    }
+
+    static fromJS(data: any): SaveEmployeeActionOutput {
+        data = typeof data === 'object' ? data : {};
+        let result = new SaveEmployeeActionOutput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["isPendingApproval"] = this.isPendingApproval;
+        return data;
+    }
+}
+
+export interface ISaveEmployeeActionOutput {
+    id: number;
+    isPendingApproval: boolean;
 }
 
 export class SaveExitPermitDraftInput implements ISaveExitPermitDraftInput {

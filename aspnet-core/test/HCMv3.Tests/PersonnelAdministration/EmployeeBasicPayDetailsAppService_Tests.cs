@@ -305,4 +305,105 @@ public class EmployeeBasicPayDetailsAppService_Tests : AppTestBase
         //Assert
         result.Select(w => w.Id).ShouldContain(inactive.Id);
     }
+
+    private int CreateSubGroupFor(int employeeId, DateTime startDate, string code)
+    {
+        var subGroupId = 0;
+        UsingDbContext(context =>
+        {
+            var group = context.Set<EmployeeGroup>().Add(new EmployeeGroup
+            {
+                TenantId = AbpSession.TenantId ?? 1, Code = code + "G", NameEn = code + "G", NameAr = code + "G"
+            }).Entity;
+            context.SaveChanges();
+
+            var subGroup = context.Set<EmployeeSubGroup>().Add(new EmployeeSubGroup
+            {
+                TenantId = AbpSession.TenantId ?? 1, EmployeeGroupId = group.Id, Code = code, NameEn = code, NameAr = code
+            }).Entity;
+            context.SaveChanges();
+
+            context.Set<EmployeeOrgAssignment>().Add(new EmployeeOrgAssignment
+            {
+                TenantId = AbpSession.TenantId ?? 1,
+                EmployeeId = employeeId,
+                StartDate = startDate,
+                EndDate = new DateTime(9999, 12, 31),
+                EmployeeGroupId = group.Id,
+                EmployeeSubGroupId = subGroup.Id
+            });
+            context.SaveChanges();
+            subGroupId = subGroup.Id;
+        });
+        return subGroupId;
+    }
+
+    [Fact]
+    public async Task Should_List_Only_WageTypes_Allowed_For_The_Employees_SubGroup()
+    {
+        //Arrange
+        var employee = CreateTestEmployee("SGW100");
+        var allowed = CreateLookupWageType("SGW-OK", _ => { });
+        var notAllowed = CreateLookupWageType("SGW-NO", _ => { });
+        var subGroupId = CreateSubGroupFor(employee.Id, new DateTime(2020, 1, 1), "SGW1");
+        UsingDbContext(context => context.Set<EmployeeSubGroupWageType>().Add(new EmployeeSubGroupWageType
+        {
+            TenantId = AbpSession.TenantId ?? 1, EmployeeSubGroupId = subGroupId, WageTypeId = allowed.Id
+        }));
+
+        //Act
+        var result = await _appService.GetSelectableWageTypes(new GetSelectableBasicPayWageTypesInput
+        {
+            EmployeeId = employee.Id,
+            StartDate = new DateTime(2021, 1, 1)
+        });
+
+        //Assert
+        var ids = result.Select(w => w.Id).ToList();
+        ids.ShouldContain(allowed.Id);
+        ids.ShouldNotContain(notAllowed.Id);
+    }
+
+    [Fact]
+    public async Task Should_Not_Narrow_WageTypes_When_SubGroup_Lists_None()
+    {
+        //Arrange
+        var employee = CreateTestEmployee("SGW200");
+        var wageType = CreateLookupWageType("SGW-ANY", _ => { });
+        CreateSubGroupFor(employee.Id, new DateTime(2020, 1, 1), "SGW2");
+
+        //Act
+        var result = await _appService.GetSelectableWageTypes(new GetSelectableBasicPayWageTypesInput
+        {
+            EmployeeId = employee.Id,
+            StartDate = new DateTime(2021, 1, 1)
+        });
+
+        //Assert
+        result.Select(w => w.Id).ShouldContain(wageType.Id);
+    }
+
+    [Fact]
+    public async Task Should_Not_Narrow_WageTypes_Before_The_Employee_Has_An_Org_Assignment()
+    {
+        //Arrange
+        var employee = CreateTestEmployee("SGW300");
+        var allowed = CreateLookupWageType("SGW3-OK", _ => { });
+        var other = CreateLookupWageType("SGW3-OTH", _ => { });
+        var subGroupId = CreateSubGroupFor(employee.Id, new DateTime(2022, 1, 1), "SGW3");
+        UsingDbContext(context => context.Set<EmployeeSubGroupWageType>().Add(new EmployeeSubGroupWageType
+        {
+            TenantId = AbpSession.TenantId ?? 1, EmployeeSubGroupId = subGroupId, WageTypeId = allowed.Id
+        }));
+
+        //Act
+        var result = await _appService.GetSelectableWageTypes(new GetSelectableBasicPayWageTypesInput
+        {
+            EmployeeId = employee.Id,
+            StartDate = new DateTime(2021, 1, 1)
+        });
+
+        //Assert
+        result.Select(w => w.Id).ShouldContain(other.Id);
+    }
 }

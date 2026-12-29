@@ -8681,5 +8681,9 @@
     <text name="EnableReportExportPwdHint">لتفعيل كلمة مرور تصدير التقارير</text>
     <text name="EnableLicenseCheck">تفعيل التحقق من الترخيص</text>
     <text name="EnableLicenseCheckHint">لتفعيل التحقق من الترخيص</text>
+    <text name="ActionData">بيانات الإجراء</text>
+    <text name="FullAndFinalPayment">التسوية النهائية</text>
+    <text name="ActionDataEntered">تم الإدخال</text>
+    <text name="EmployeeActionSentForApproval">تم إرسال الإجراء للاعتماد. يمكن إدخال بياناته بعد اعتماده.</text>
   </texts>
 </localizationDictionary>

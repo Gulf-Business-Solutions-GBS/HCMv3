@@ -67,6 +67,16 @@ public class EffectiveDatedPrefill_Tests : AppTestBase
     }
 
     [Fact]
+    public async Task Should_Not_Carry_The_Employee_Action_Of_The_Previous_Record_Forward()
+    {
+        // The action a record was entered from is its own: a new record must not be linked to it too.
+        var result = await PrefillAsync(new DateTime(2027, 1, 1));
+
+        result.Found.ShouldBeTrue();
+        result.Values.Keys.ShouldNotContain("employeeActionId");
+    }
+
+    [Fact]
     public async Task Should_Find_Nothing_Before_The_History_Starts()
     {
         var result = await PrefillAsync(new DateTime(2024, 6, 1));

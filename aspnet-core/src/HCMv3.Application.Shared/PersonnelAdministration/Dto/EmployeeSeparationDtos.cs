@@ -88,6 +88,9 @@ public class CreateOrEditEmployeeSeparationDto
 
     [StringLength(500)]
     public string Comments { get; set; }
+
+    /// <summary>The Employee Action this record was entered from; null when entered on its own.</summary>
+    public int? EmployeeActionId { get; set; }
 }
 
 public class GetEmployeeSeparationForEditOutput

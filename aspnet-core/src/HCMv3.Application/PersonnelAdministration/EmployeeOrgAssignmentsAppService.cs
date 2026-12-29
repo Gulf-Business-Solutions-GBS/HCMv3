@@ -168,7 +168,8 @@ public class EmployeeOrgAssignmentsAppService : HCMv3AppServiceBase, IEmployeeOr
                 EmployeeGroupId = entity.EmployeeGroupId,
                 EmployeeSubGroupId = entity.EmployeeSubGroupId,
                 PayrollAreaId = entity.PayrollAreaId,
-                WorkflowGroupId = entity.WorkflowGroupId
+                WorkflowGroupId = entity.WorkflowGroupId,
+                EmployeeActionId = entity.EmployeeActionId
             }
         };
     }
@@ -204,7 +205,8 @@ public class EmployeeOrgAssignmentsAppService : HCMv3AppServiceBase, IEmployeeOr
             EmployeeGroupId = input.EmployeeGroupId,
             EmployeeSubGroupId = input.EmployeeSubGroupId,
             PayrollAreaId = input.PayrollAreaId,
-            WorkflowGroupId = input.WorkflowGroupId
+            WorkflowGroupId = input.WorkflowGroupId,
+            EmployeeActionId = input.EmployeeActionId
         };
 
         await PrefillFromPreviousAsync(entity);
@@ -341,6 +343,7 @@ public class EmployeeOrgAssignmentsAppService : HCMv3AppServiceBase, IEmployeeOr
         entity.PayrollAreaId = input.PayrollAreaId;
         entity.WorkflowGroupId = input.WorkflowGroupId;
         entity.PositionId = input.PositionId;
+        entity.EmployeeActionId = input.EmployeeActionId ?? entity.EmployeeActionId;
 
         if (entity.PositionId != previousPositionId)
         {
