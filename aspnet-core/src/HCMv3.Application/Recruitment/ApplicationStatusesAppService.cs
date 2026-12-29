@@ -32,6 +32,7 @@ public class ApplicationStatusesAppService : HCMv3AppServiceBase, IApplicationSt
     private readonly IRepository<Employee> _employeeRepository;
     private readonly IEmployeeCodeGenerator _employeeCodeGenerator;
     private readonly IEmployeeValidator _employeeValidator;
+    private readonly IEmployeeUserProvisioner _employeeUserProvisioner;
     private readonly IRepository<City> _cityRepository;
 
     public ApplicationStatusesAppService(
@@ -40,8 +41,10 @@ public class ApplicationStatusesAppService : HCMv3AppServiceBase, IApplicationSt
         IRepository<Employee> employeeRepository,
         IEmployeeCodeGenerator employeeCodeGenerator,
         IEmployeeValidator employeeValidator,
-        IRepository<City> cityRepository)
+        IRepository<City> cityRepository,
+        IEmployeeUserProvisioner employeeUserProvisioner)
     {
+        _employeeUserProvisioner = employeeUserProvisioner;
         _applicationStatusRepository = applicationStatusRepository;
         _applicantCVRepository = applicantCVRepository;
         _employeeRepository = employeeRepository;
@@ -274,10 +277,15 @@ public class ApplicationStatusesAppService : HCMv3AppServiceBase, IApplicationSt
         employee.ApplyFullNames();
         _employeeCodeGenerator.AssignCodeIfEmpty(employee);
 
+        // Legacy's emp.Save() also ran Employee.AddSystemUser: Login ID = the code, and a user of that name.
+        _employeeUserProvisioner.AssignLoginIdIfEmpty(employee);
+
         // Same save-time rules as the employee screen (legacy ran PerformValidation from Employee.OnSaving):
         // a clash on civil ID, access ID or login ID, or impossible dates, stops the status change instead of
         // creating an employee the employee screen would refuse to save.
         _employeeValidator.Validate(employee);
+
+        await _employeeUserProvisioner.EnsureUserAsync(employee);
 
         await _employeeRepository.InsertAsync(employee);
     }

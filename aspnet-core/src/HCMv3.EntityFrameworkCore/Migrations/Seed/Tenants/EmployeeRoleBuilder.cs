@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 namespace HCMv3.Migrations.Seed.Tenants;
 
 /// <summary>
-/// Creates the tenant's "Employee" role and grants it the Employee Self Service permissions.
+/// Creates the tenant's "Default Users" role (legacy HRMS name; formerly "Employee") and grants it the Employee Self Service permissions.
 ///
 /// <para>
 /// This role is what makes a single application serve both HR and employees. It is granted <c>Ess.*</c> and
@@ -67,14 +67,19 @@ public class EmployeeRoleBuilder
     {
         var employeeRole = _context.Roles
             .IgnoreQueryFilters()
-            .FirstOrDefault(r => r.TenantId == _tenantId && r.Name == StaticRoleNames.Tenants.Employee);
+            .FirstOrDefault(r => r.TenantId == _tenantId && r.Name == StaticRoleNames.Tenants.DefaultUsers);
+
+        if (employeeRole == null)
+        {
+            employeeRole = RenameFormerEmployeeRole();
+        }
 
         if (employeeRole == null)
         {
             // IsDefault false: this role is assigned when a user is linked to an employee, not handed to
             // every new account.
             employeeRole = _context.Roles.Add(
-                new Role(_tenantId, StaticRoleNames.Tenants.Employee, StaticRoleNames.Tenants.Employee)
+                new Role(_tenantId, StaticRoleNames.Tenants.DefaultUsers, StaticRoleNames.Tenants.DefaultUsers)
                 {
                     IsStatic = true,
                     IsDefault = false
@@ -109,5 +114,34 @@ public class EmployeeRoleBuilder
         {
             _context.SaveChanges();
         }
+    }
+
+    /// <summary>
+    /// The role was seeded as "Employee" before it took legacy's name. Renamed in place, so the users who hold
+    /// it and the permissions granted to it stay exactly as they are. Only the static role this builder created
+    /// is touched; a role an administrator happened to call "Employee" is left alone.
+    /// </summary>
+    private Role RenameFormerEmployeeRole()
+    {
+        var former = _context.Roles
+            .IgnoreQueryFilters()
+            .FirstOrDefault(r =>
+                r.TenantId == _tenantId &&
+                r.Name == StaticRoleNames.Tenants.FormerEmployee &&
+                r.IsStatic &&
+                !r.IsDeleted);
+
+        if (former == null)
+        {
+            return null;
+        }
+
+        former.Name = StaticRoleNames.Tenants.DefaultUsers;
+        former.DisplayName = StaticRoleNames.Tenants.DefaultUsers;
+        former.SetNormalizedName();
+
+        _context.SaveChanges();
+
+        return former;
     }
 }

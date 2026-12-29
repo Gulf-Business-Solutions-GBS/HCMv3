@@ -33,8 +33,17 @@ public static class StaticRoleNames
         /// requires the user to be linked to an <c>Employee</c> via <c>Employee.UserId</c>; an unlinked user
         /// with this role resolves to an empty employee scope and sees nothing.
         /// </para>
+        ///
+        /// <para>
+        /// Named as in legacy HRMS, where <c>Employee.AddSystemUser</c> gave every new employee's user the role
+        /// "Default Users". It was called "Employee" here until that name was restored;
+        /// <c>EmployeeRoleBuilder</c> renames the role in tenants that still have the old name.
+        /// </para>
         /// </summary>
-        public const string Employee = "Employee";
+        public const string DefaultUsers = "Default Users";
+
+        /// <summary>What <see cref="DefaultUsers"/> was called before; only the seeder's rename reads it.</summary>
+        public const string FormerEmployee = "Employee";
     }
 }
 

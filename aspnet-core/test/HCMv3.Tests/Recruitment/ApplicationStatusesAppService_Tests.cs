@@ -6,6 +6,7 @@ using HCMv3.PersonnelAdministration;
 using HCMv3.PersonnelAdministration.Services;
 using HCMv3.Recruitment;
 using HCMv3.Recruitment.Dto;
+using NSubstitute;
 using Shouldly;
 using Xunit;
 
@@ -14,6 +15,8 @@ namespace HCMv3.Tests.Recruitment;
 // ReSharper disable once InconsistentNaming
 public class ApplicationStatusesAppService_Tests : RecruitmentAppServiceTestBase
 {
+    private readonly IEmployeeUserProvisioner _employeeUserProvisioner = Substitute.For<IEmployeeUserProvisioner>();
+
     private ApplicationStatusesAppService CreateAppService()
     {
         var employeeRepository = FakeRepository.For<Employee>(Context);
@@ -24,7 +27,9 @@ public class ApplicationStatusesAppService_Tests : RecruitmentAppServiceTestBase
             employeeRepository,
             new EmployeeCodeGenerator(employeeRepository, FakeRepository.For<HCMv3.GeneralMasterInfo.NumberSeries>(Context)),
             new EmployeeValidator(employeeRepository, FakeRepository.For<HCMv3.PayrollManagement.SalaryRegister>(Context)),
-            FakeRepository.For<HCMv3.GeneralMasterInfo.City>(Context)));
+            FakeRepository.For<HCMv3.GeneralMasterInfo.City>(Context),
+            // The real one is covered by EmployeeUserProvisioner_Tests; here it only has to be called.
+            _employeeUserProvisioner));
     }
 
     /// <summary>An applicant with all four name parts in both languages and the dates Joined requires.</summary>
@@ -183,6 +188,22 @@ public class ApplicationStatusesAppService_Tests : RecruitmentAppServiceTestBase
         var employee = Context.Employees.SingleOrDefault(e => e.FirstNameEn == "John");
         employee.ShouldNotBeNull();
         employee.JoiningDate.ShouldBe(new DateTime(2026, 1, 1));
+    }
+
+    [Fact]
+    public async Task Should_Ask_For_A_Login_ID_And_A_User_For_The_New_Employee_When_Joined()
+    {
+        var applicantCVId = CreateJoinableApplicantCV();
+        var service = CreateAppService();
+
+        await service.CreateOrEdit(new CreateOrEditApplicationStatusDto
+        {
+            ApplicantCVId = applicantCVId,
+            AppStatus = AppStatus.Joined
+        });
+
+        _employeeUserProvisioner.Received(1).AssignLoginIdIfEmpty(Arg.Is<Employee>(e => e.FirstNameEn == "John"));
+        await _employeeUserProvisioner.Received(1).EnsureUserAsync(Arg.Is<Employee>(e => e.FirstNameEn == "John"));
     }
 
     [Fact]

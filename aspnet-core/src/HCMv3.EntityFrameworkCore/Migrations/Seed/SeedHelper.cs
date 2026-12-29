@@ -59,7 +59,7 @@ public static class SeedHelper
             //Approvals list fills while the bell stays empty.
             new WorkflowNotificationConfigBuilder(context, tenantId).Create();
 
-            //The "Employee" role, granted Ess.* and nothing else. This is what lets one application serve HR
+            //The "Default Users" role (formerly "Employee"), granted Ess.* and nothing else. This is what lets one application serve HR
             //and employees without a separate ESS project.
             //
             //Also per tenant, and for the same reason: a tenant without it has no role to give employees, so

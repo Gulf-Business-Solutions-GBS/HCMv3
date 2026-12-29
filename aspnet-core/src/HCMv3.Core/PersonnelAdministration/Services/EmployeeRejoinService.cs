@@ -107,6 +107,7 @@ public class EmployeeRejoinService : HCMv3DomainServiceBase, IEmployeeRejoinServ
     private readonly ISysSettingsAccessor _settings;
     private readonly IEmployeeCodeGenerator _employeeCodeGenerator;
     private readonly IEmployeeValidator _employeeValidator;
+    private readonly IEmployeeUserProvisioner _employeeUserProvisioner;
     private readonly ICurrencyService _currencyService;
     private readonly HCMv3.Licensing.IActiveEmployeeLimitChecker _activeEmployeeLimitChecker;
     private readonly IEmployeeGratuityQuotaService _gratuityQuotaService;
@@ -139,8 +140,10 @@ public class EmployeeRejoinService : HCMv3DomainServiceBase, IEmployeeRejoinServ
         ICurrencyService currencyService,
         HCMv3.Licensing.IActiveEmployeeLimitChecker activeEmployeeLimitChecker,
         IEmployeeGratuityQuotaService gratuityQuotaService,
-        IEmployeeTktAdjustmentQuotaService tktAdjustmentQuotaService)
+        IEmployeeTktAdjustmentQuotaService tktAdjustmentQuotaService,
+        IEmployeeUserProvisioner employeeUserProvisioner)
     {
+        _employeeUserProvisioner = employeeUserProvisioner;
         _employeeRepository = employeeRepository;
         _rejoinRepository = rejoinRepository;
         _separationRepository = separationRepository;
@@ -395,7 +398,7 @@ public class EmployeeRejoinService : HCMv3DomainServiceBase, IEmployeeRejoinServ
     }
 
     /// <summary>
-    /// Legacy 460-520: the new employee. Photo, passport, access ID, login, org assignment, salary and bank are NOT
+    /// Legacy 460-520: the new employee. Photo, passport, access ID, the old login, org assignment, salary and bank are NOT
     /// copied (legacy, and design decision 5); HR enters them as for any new joiner.
     /// </summary>
     private async Task<Employee> CreateNewEmployeeAsync(Employee old, DateTime rejoinDate)
@@ -447,7 +450,12 @@ public class EmployeeRejoinService : HCMv3DomainServiceBase, IEmployeeRejoinServ
         // Legacy Employee.OnSaving generated the code whenever it was blank, whatever DisableAutoEmpcode says (that
         // setting only unlocks the code editor), as the recruitment Joined hand-off does.
         _employeeCodeGenerator.AssignCodeIfEmpty(employee);
+
+        // Legacy Employee.AddSystemUser ran for this new record too: the old login stays with the old code, and
+        // the new code gets its own Login ID and user.
+        _employeeUserProvisioner.AssignLoginIdIfEmpty(employee);
         _employeeValidator.Validate(employee);
+        await _employeeUserProvisioner.EnsureUserAsync(employee);
 
         employee.Id = await _employeeRepository.InsertAndGetIdAsync(employee);
         return employee;

@@ -543,8 +543,9 @@ public class EmployeesAppService_Tests : AppTestBase
         exception.Message.ShouldContain("leaver.login");
         exception.Message.ShouldContain("E940");
 
+        // The refused edit left the joiner on the Login ID it was created with: its own code.
         UsingDbContext(context =>
-            context.Set<Employee>().Single(e => e.Id == joinerId).LoginID.ShouldBeNull());
+            context.Set<Employee>().Single(e => e.Id == joinerId).LoginID.ShouldBe("E941"));
     }
 
     [Fact]
@@ -574,7 +575,7 @@ public class EmployeesAppService_Tests : AppTestBase
     [Fact]
     public async Task Should_Allow_Many_Employees_With_No_LoginID()
     {
-        // Most employees have no login at all -- blank must never count as a duplicate.
+        // A blank Login ID becomes the employee's own code, so leaving it blank must never count as a duplicate.
         var nationality = CreateTestNationality();
 
         var first = ValidCreateDto(nationality.Id, "E930");

@@ -244,8 +244,10 @@ public class EmployeeRejoinService_Tests : FullAndFinalTestBase
         created.BloodGroup.ShouldBe("O+");
 
         created.AccessID.ShouldBeNull();
-        created.LoginID.ShouldBeNull();
-        created.UserId.ShouldBeNull();
+        // The old login is not copied; the new record gets its own (legacy Employee.AddSystemUser), covered by
+        // Should_Give_The_New_Employee_Its_Code_As_Login_ID_And_A_User.
+        created.LoginID.ShouldBe(created.Code);
+        created.LoginID.ShouldNotBe(old.LoginID);
     }
 
     /// <summary>
@@ -535,6 +537,19 @@ public class EmployeeRejoinService_Tests : FullAndFinalTestBase
         await Should.ThrowAsync<UserFriendlyException>(() => _appService.CreateOrEdit(Rejoin(oldId, newCode: true)));
 
         NewEmployeesOf(oldId).ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task Should_Give_The_New_Employee_Its_Code_As_Login_ID_And_A_User()
+    {
+        var oldId = SeedFormerEmployee();
+
+        await _appService.CreateOrEdit(Rejoin(oldId, newCode: true));
+
+        var created = NewEmployeesOf(oldId).ShouldHaveSingleItem();
+        created.LoginID.ShouldBe(created.Code);
+        created.UserId.ShouldNotBeNull();
+        UsingDbContext(c => c.Users.Single(u => u.Id == created.UserId).UserName).ShouldBe(created.Code);
     }
 
     [Fact]

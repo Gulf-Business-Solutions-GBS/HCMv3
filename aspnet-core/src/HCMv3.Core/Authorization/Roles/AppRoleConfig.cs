@@ -46,7 +46,7 @@ public static class AppRoleConfig
         // for every NEW tenant too.
         roleManagementConfig.StaticRoles.Add(
             new StaticRoleDefinition(
-                StaticRoleNames.Tenants.Employee,
+                StaticRoleNames.Tenants.DefaultUsers,
                 MultiTenancySides.Tenant)
             );
     }

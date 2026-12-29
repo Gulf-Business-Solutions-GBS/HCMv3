@@ -54,7 +54,7 @@ public class RoleAppService_Tests : AppTestBase
                 StaticRoleNames.Tenants.Admin,
                 StaticRoleNames.Tenants.User,
                 StaticRoleNames.Tenants.Candidate,
-                StaticRoleNames.Tenants.Employee
+                StaticRoleNames.Tenants.DefaultUsers
             },
             ignoreOrder: true);
     }

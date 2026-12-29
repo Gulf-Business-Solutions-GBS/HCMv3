@@ -38,6 +38,7 @@ public class EmployeesAppService : HCMv3AppServiceBase, IEmployeesAppService
     private readonly HCMv3.PersonnelAdministration.Services.IEmployeeJoiningDateChangeService _joiningDateChangeService;
 
     private readonly HCMv3.PersonnelAdministration.Services.IProbationEndDateService _probationEndDateService;
+    private readonly HCMv3.PersonnelAdministration.Services.IEmployeeUserProvisioner _employeeUserProvisioner;
 
     public EmployeesAppService(
         IRepository<Employee> employeeRepository,
@@ -48,8 +49,10 @@ public class EmployeesAppService : HCMv3AppServiceBase, IEmployeesAppService
         IRepository<HCMv3.PayrollManagement.EmployeeWageAccount> employeeWageAccountRepository,
         IActiveEmployeeLimitChecker activeEmployeeLimitChecker,
         HCMv3.PersonnelAdministration.Services.IEmployeeJoiningDateChangeService joiningDateChangeService,
-        HCMv3.PersonnelAdministration.Services.IProbationEndDateService probationEndDateService)
+        HCMv3.PersonnelAdministration.Services.IProbationEndDateService probationEndDateService,
+        HCMv3.PersonnelAdministration.Services.IEmployeeUserProvisioner employeeUserProvisioner)
     {
+        _employeeUserProvisioner = employeeUserProvisioner;
         _probationEndDateService = probationEndDateService;
         _joiningDateChangeService = joiningDateChangeService;
         _activeEmployeeLimitChecker = activeEmployeeLimitChecker;
@@ -167,8 +170,15 @@ public class EmployeesAppService : HCMv3AppServiceBase, IEmployeesAppService
         employee.Status = EmployeeStatus.Active;
 
         await AssignEmployeeCodeAsync(employee);
+
+        // Legacy Employee.AddSystemUser: a blank Login ID becomes the code, before the duplicate Login ID rule runs.
+        _employeeUserProvisioner.AssignLoginIdIfEmpty(employee);
+
         ApplyComputedFields(employee);
         _employeeValidator.Validate(employee);
+
+        // ...and the user of that name is created (password, role and licences as legacy) and linked.
+        await _employeeUserProvisioner.EnsureUserAsync(employee);
 
         // The file name carries the employee id, so the row is inserted first.
         await _employeeRepository.InsertAndGetIdAsync(employee);

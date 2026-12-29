@@ -1816,6 +1816,7 @@
     <text name="DuplicateCivilIdFound">البطاقة المدنية مكررة للموظف: {0}.</text>
     <text name="DuplicateAccessIdFound">معرّف الوصول مكرر للموظف: {0}.</text>
     <text name="DuplicateLoginIdFound">رمز الدخول '{0}' مخصص مسبقاً للموظف {1}. لا يمكن أن ينتمي رمز الدخول لأكثر من موظف واحد — الرجاء إزالته من الموظف الآخر أولاً.</text>
+    <text name="EmployeeUserRoleNotFound">الدور "{0}" غير موجود، لذلك لا يمكن إنشاء مستخدم للموظف. أنشئ الدور من الإدارة &gt; الأدوار ثم احفظ مرة أخرى.</text>
     <text name="BirthDateCannotBeFutureOrCurrent">لا يمكن أن يكون تاريخ الميلاد في المستقبل أو اليوم نفسه.</text>
     <text name="JoiningDateCannotBeEarlierThanBirthDate">لا يمكن أن يكون تاريخ الالتحاق قبل تاريخ الميلاد أو مساوياً له.</text>
     <text name="JoiningDateLockedBySalaryRegister">تمت معالجة سجل الرواتب لهذا الموظف بالفعل، ولذلك لا يمكن تغيير تاريخ الالتحاق. يرجى التواصل مع مسؤول النظام بهذا الشأن.</text>
