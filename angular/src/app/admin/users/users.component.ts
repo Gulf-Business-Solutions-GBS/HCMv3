@@ -15,7 +15,6 @@ import { Paginator, PaginatorModule } from 'primeng/paginator';
 import { Table, TableModule } from 'primeng/table';
 import { CreateOrEditUserModalComponent } from './create-or-edit-user-modal.component';
 import { EditUserPermissionsModalComponent } from './edit-user-permissions-modal.component';
-import { ImpersonationService } from './impersonation.service';
 import { HttpClient } from '@angular/common/http';
 import { FileUpload, FileUploadModule } from 'primeng/fileupload';
 import { finalize } from 'rxjs/operators';
@@ -77,7 +76,6 @@ export class UsersComponent extends AppComponentBase implements AfterViewInit {
     private _localStorageService = inject(LocalStorageService);
     private _dateTimeService = inject(DateTimeService);
 
-    _impersonationService = inject(ImpersonationService);
 
     readonly createOrEditUserModal = viewChild<CreateOrEditUserModalComponent>('createOrEditUserModal');
     readonly editUserPermissionsModal = viewChild<EditUserPermissionsModalComponent>('editUserPermissionsModal');
@@ -111,16 +109,8 @@ export class UsersComponent extends AppComponentBase implements AfterViewInit {
     getMenuItemsForUser(user: UserListDto): MenuItem[] {
         const items: MenuItem[] = [];
 
-        if (
-            this.permission.isGranted('Pages.Administration.Users.Impersonation') &&
-            user.id !== this.appSession.userId
-        ) {
-            items.push({
-                label: this.l('LoginAsThisUser'),
-                icon: 'pi pi-sign-in',
-                command: () => this._impersonationService.impersonateUser(user.id, this.appSession.tenantId),
-            });
-        }
+        // "Login as this user" is deliberately not offered here: signing in as an employee would act on
+        // their self-service records under their name.
 
         if (this.permission.isGranted('Pages.Administration.Users.Edit')) {
             items.push({

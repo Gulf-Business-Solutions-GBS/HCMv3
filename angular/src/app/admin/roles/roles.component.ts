@@ -19,11 +19,15 @@ import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
 import { TieredMenu } from 'primeng/tieredmenu';
 import { MenuItem } from 'primeng/api';
 import { RowActionsComponent } from '@app/shared/common/row-actions/row-actions.component';
+import { FormsModule } from '@angular/forms';
+import { AutoFocusDirective } from '../../../shared/utils/auto-focus.directive';
 
 @Component({
     templateUrl: './roles.component.html',
     animations: [appModuleAnimation()],
     imports: [
+        FormsModule,
+        AutoFocusDirective,
         RowActionsComponent,
         SubHeaderComponent,
         PermissionTreeModalComponent,
@@ -49,6 +53,28 @@ export class RolesComponent extends AppComponentBase implements OnInit {
     _entityTypeFullName = 'HCMv3.Authorization.Roles.Role';
     readonly entityHistoryEnabled = signal<boolean>(false);
     readonly activeRoleMenuItems = signal<MenuItem[]>([]);
+    readonly filterText = signal<string>('');
+
+    // The API returns every role in one unpaged list, so the search narrows that list in the browser.
+    private _allRoles: RoleListDto[] = [];
+
+    onFilterTextChange(value: string): void {
+        this.filterText.set(value ?? '');
+        this.applyFilter();
+    }
+
+    private applyFilter(): void {
+        const term = this.filterText().trim().toLowerCase();
+        const roles = term
+            ? this._allRoles.filter(
+                  (r) =>
+                      (r.displayName ?? '').toLowerCase().includes(term) || (r.name ?? '').toLowerCase().includes(term)
+              )
+            : this._allRoles;
+
+        this.primengTableHelper.records.set(roles);
+        this.primengTableHelper.totalRecordsCount.set(roles.length);
+    }
 
     showRoleMenu(event: Event, role: RoleListDto, menu: any): void {
         this.activeRoleMenuItems.set(this.getMenuItemsForRole(role));
@@ -97,8 +123,8 @@ export class RolesComponent extends AppComponentBase implements OnInit {
             .getRoles(new GetRolesInput({ permissions: selectedPermissions }))
             .pipe(finalize(() => this.primengTableHelper.hideLoadingIndicator()))
             .subscribe((result) => {
-                this.primengTableHelper.records.set(result.items);
-                this.primengTableHelper.totalRecordsCount.set(result.items.length);
+                this._allRoles = result.items ?? [];
+                this.applyFilter();
                 this.primengTableHelper.hideLoadingIndicator();
             });
     }

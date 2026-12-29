@@ -16,6 +16,23 @@
         <div class="card card-custom">
             <div class="card-body">
                 <div class="form">
+                    <div class="row align-items-center mb-4">
+                        <div class="col-xl-12">
+                            <div class="input-group">
+                                <input
+                                    [ngModel]="filterText()"
+                                    (ngModelChange)="onFilterTextChange($event)"
+                                    name="filterText"
+                                    autoFocus
+                                    class="form-control m-input"
+                                    [placeholder]="l('SearchWithThreeDot')"
+                                    type="text" />
+                                <span class="input-group-text">
+                                    <i class="flaticon-search-1" [attr.aria-label]="l('Search')"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
                     <div class="row">
                         <div class="col-6">
                             <div class="mb-5">

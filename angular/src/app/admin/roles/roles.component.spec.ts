@@ -61,4 +61,46 @@ describe('RolesComponent', () => {
         expect(helper.records()).not.toBe(undefined);
         expect(helper.records().length).toBe(2);
     });
+
+    it('should narrow the list to roles matching the search text, ignoring case', () => {
+        let component = fixture.debugElement.componentInstance as RolesComponent;
+        component.getRoles();
+
+        component.onFilterTextChange('  ADM ');
+
+        let helper = component.primengTableHelper;
+        expect(helper.records().length).toBe(1);
+        expect(helper.records()[0].displayName).toBe('Admin');
+        expect(helper.totalRecordsCount()).toBe(1);
+    });
+
+    it('should show no roles when nothing matches the search text', () => {
+        let component = fixture.debugElement.componentInstance as RolesComponent;
+        component.getRoles();
+
+        component.onFilterTextChange('zzz');
+
+        expect(component.primengTableHelper.records().length).toBe(0);
+        expect(component.primengTableHelper.totalRecordsCount()).toBe(0);
+    });
+
+    it('should restore the full list when the search text is cleared', () => {
+        let component = fixture.debugElement.componentInstance as RolesComponent;
+        component.getRoles();
+        component.onFilterTextChange('test');
+
+        component.onFilterTextChange('');
+
+        expect(component.primengTableHelper.records().length).toBe(2);
+    });
+
+    it('should keep the search applied when the list is reloaded', () => {
+        let component = fixture.debugElement.componentInstance as RolesComponent;
+        component.onFilterTextChange('test');
+
+        component.getRoles();
+
+        expect(component.primengTableHelper.records().length).toBe(1);
+        expect(component.primengTableHelper.records()[0].name).toBe('test');
+    });
 });
