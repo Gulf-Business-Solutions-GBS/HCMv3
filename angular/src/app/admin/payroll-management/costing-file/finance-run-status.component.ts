@@ -8,6 +8,7 @@ import {
     ENGINE_RUN_RING_RADIUS,
     engineRunRingDashOffset,
 } from '@app/shared/common/engine-run-progress/engine-run-ring';
+import { financeRunProgress } from './finance-run-progress';
 
 /**
  * Legacy status panel of uscCostingFile.ascx (CalculateProcessStatus, lines 2484-2585; status label, lines
@@ -53,22 +54,9 @@ export class FinanceRunStatusComponent extends AppComponentBase {
         }
     });
 
-    /** A finished run is 100%, even when another engine has since emptied the log the server works it out from. */
     readonly progress = computed(() => {
         const status = this.status();
-        if (
-            status?.runStatus === FinanceRunStatus.Completed ||
-            status?.runStatus === FinanceRunStatus.CompletedWithErrors
-        ) {
-            return 100;
-        }
-
-        return Math.max(0, Math.min(100, status?.progressPercent ?? 0));
-    });
-
-    readonly remainingRecords = computed(() => {
-        const status = this.status();
-        return Math.max(0, (status?.noOfEmployee ?? 0) - (status?.totalRecords ?? 0));
+        return status ? financeRunProgress(status) : undefined;
     });
 
     /** Legacy's "hh : mm" estimate. */
