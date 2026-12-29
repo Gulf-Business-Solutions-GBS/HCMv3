@@ -157,20 +157,22 @@
 
                         <button
                             type="button"
-                            class="btn btn-danger fw-bold"
+                            class="btn fw-bold"
+                            [class.btn-danger]="isEngineRunning()"
+                            [class.btn-light-primary]="!isEngineRunning()"
                             [disabled]="!isEngineRunning()"
                             (click)="stopProjectCostEngine()">
                             <i class="fa fa-stop"></i>
                             <span>{{ 'StopProjectCosting' | localize }}</span>
                         </button>
 
-                        <button type="button" class="btn btn-warning fw-bold" (click)="clearStatus()">
+                        <button type="button" class="btn btn-light-primary fw-bold" (click)="clearStatus()">
                             <i class="fa fa-eraser"></i>
                             <span>{{ 'ClearStatus' | localize }}</span>
                         </button>
                     }
 
-                    <button type="button" class="btn btn-secondary fw-bold" (click)="refresh()">
+                    <button type="button" class="btn btn-light-primary fw-bold" (click)="refresh()">
                         <i class="fa fa-sync"></i>
                         <span>{{ 'Refresh' | localize }}</span>
                     </button>
@@ -180,7 +182,7 @@
 
         <!-- Live per-run progress: gauge, counters, timings, stale detection, Abandon and the per-employee grid --
              the same shared panel the Time and Payroll Engine screens use. -->
-        <engine-run-progress #engineProgress [engine]="EngineType.ProjectCostEngine"></engine-run-progress>
+        <engine-run-progress #engineProgress [engine]="EngineType.ProjectCostEngine" [standardButtons]="true" [ringLayout]="true"></engine-run-progress>
 
         <!-- Legacy log popup (grid_Payroll over ProjectLog): the current run's log, with its export. -->
         <div class="card card-custom mt-5">
@@ -219,7 +221,7 @@
                         <!-- Legacy btnExportPayrollLog: the log as filtered here. -->
                         <button
                             type="button"
-                            class="btn btn-sm btn-light-success fw-bold"
+                            class="btn btn-sm btn-light-primary fw-bold"
                             [disabled]="exporting() || primengTableHelper.totalRecordsCount() == 0"
                             [busyIf]="exporting()"
                             (click)="exportLogsToExcel()">
