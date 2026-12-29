@@ -210,9 +210,25 @@ body:not([data-kt-app-sidebar-minimize='on']) .menu-by-module .menu-icon,
     background-color: rgba(255, 255, 255, 0.08) !important;
 }
 
-/* The page you are on. */
-.hcm-module-shell .menu-by-module .menu-link.active {
-    background-color: rgba(255, 255, 255, 0.2) !important;
+/* The page you are on: a white pill with the pane's own colour as its text, so it reads as cut out of the
+   pane rather than as one more tinted row. `.menu-item >` is there for weight: the current item also
+   carries `show`, and the tint rule for open groups just above would otherwise win. */
+.hcm-module-shell .menu-by-module .menu-item > .menu-link.active,
+.hcm-module-shell .menu-by-module .menu-item > .menu-link.active:hover {
+    background-color: #ffffff !important;
+}
+
+.hcm-module-shell .menu-by-module .menu-item > .menu-link.active .menu-title,
+.hcm-module-shell .menu-by-module .menu-item > .menu-link.active .menu-chevron,
+.hcm-module-shell .menu-by-module .menu-item > .menu-link.active .menu-icon i,
+.hcm-module-shell .menu-by-module .menu-item > .menu-link.active .menu-fav {
+    color: var(--hcm-header-bg, #1e3a6b) !important;
+}
+
+/* The screen code on the white pill: the same quiet tag, tinted for a light ground. */
+.hcm-module-shell .menu-by-module .menu-item > .menu-link.active .menu-scode {
+    color: #3f4f6b;
+    background: #e4e9f2;
 }
 
 /* The drawer's own logo row on a phone: the logo is drawn for a light page, so it keeps a white plate. */

@@ -262,15 +262,15 @@ public class LeaveWorkflowTransactionHandler : WorkflowTransactionHandlerBase<Em
     }
 
     /// <summary>
-    /// Refuses an amendment that pulls the leave's end date IN, for an absence type flagged as not returnable
-    /// early.
+    /// Refuses a RETURN FROM LEAVE that pulls the leave's end date in, for an absence type flagged as not
+    /// returnable early.
     ///
     /// <para>
-    /// Checked for ANY shortening amendment, not only for one raised through the return-from-leave screen.
-    /// Some types must be taken in full -- maternity is the usual example -- and a rule enforced only on the
-    /// return path would be bypassed by raising a plain amendment instead, which produces exactly the same
-    /// result on the row. Extending or moving a leave is untouched by this: the rule is about cutting a leave
-    /// short, not about changing when it falls.
+    /// Only a return is judged. "Allow To Return Early" is a rule about coming back before the leave is over;
+    /// an ordinary amendment that shortens a leave is the employee re-planning it, goes through the same
+    /// approval chain, and is the approver's to accept or refuse. Applying the flag there refused every
+    /// shortening amendment of annual leave with a message about returning early, which is not what the
+    /// employee was doing.
     /// </para>
     /// <para>
     /// Judged against the type the leave was GRANTED under, not the proposed one. "This leave must be taken in
@@ -280,7 +280,7 @@ public class LeaveWorkflowTransactionHandler : WorkflowTransactionHandlerBase<Em
     /// </summary>
     private void EnsureEarlyReturnIsAllowed(EmployeeAbsence leave, LeaveAmendment proposed)
     {
-        if (proposed.EndDate.Date >= leave.EndDate.Date)
+        if (!proposed.IsReturned || proposed.EndDate.Date >= leave.EndDate.Date)
         {
             return;
         }

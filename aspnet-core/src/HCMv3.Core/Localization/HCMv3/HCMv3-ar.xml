@@ -8418,7 +8418,7 @@
     <text name="LoanTypeCopied">تم نسخ نوع القرض.</text>
     <text name="LeaveInformation">معلومات الإجازة</text>
     <text name="PartialLeave">إجازة جزئية</text>
-    <text name="ExtraUnpaidLeaveInformation">معلومات الإجازة الإضافية غير المدفوعة</text>
+    <text name="ExtraUnpaidLeave">الإجازة الإضافية غير المدفوعة</text>
     <text name="ReturnInformation">معلومات العودة</text>
     <text name="SickLeaveUnpaidInformation">معلومات الإجازة المرضية غير المدفوعة</text>
     <text name="EmployeeLeaves">إجازات الموظفين</text>

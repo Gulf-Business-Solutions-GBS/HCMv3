@@ -300,6 +300,86 @@ public class WorkflowNotifications_Tests : EssLeaveWorkflowTestBase
         data["workflowRequestId"].ShouldBe(request.Id);
     }
 
+    [Fact]
+    public async Task Approving_A_Step_Should_Tell_The_Next_Approver_Not_The_One_Who_Just_Approved()
+    {
+        // The recipient list is read from the database. If the move to step 2 has not been saved when the
+        // notice goes out, the database still shows step 1 pending with the first approver, and they are the
+        // one told -- about a request they have just approved.
+        var employeeId = Activate(CreateCurrentUserEmployee("NTF320"));
+        var firstApproverId = Activate(EnableLeaveWorkflowWithApprover("NTF320APP1"));
+        var firstApproverUserId = CreateUserForNotifications();
+        var secondApproverUserId = CreateUserForNotifications();
+        var secondApproverId = Activate(CreateEmployee("NTF320APP2", secondApproverUserId));
+
+        UsingDbContext(context =>
+        {
+            context.Set<Employee>().Single(e => e.Id == firstApproverId).UserId = firstApproverUserId;
+
+            var master = context.Set<RequestMaster>().Single(m => m.Code == "LEAVE-RET");
+            master.WorkflowSteps = 2;
+
+            var role = context.Set<WorkflowRole>().Add(new WorkflowRole
+            {
+                TenantId = TenantId,
+                Code = Guid.NewGuid().ToString("N").Substring(0, 6),
+                NameEn = "Second approver",
+                NameAr = "Second approver"
+            }).Entity;
+
+            context.SaveChanges();
+
+            context.Set<RequestDetail>().Add(new RequestDetail
+            {
+                TenantId = TenantId,
+                RequestMasterId = master.Id,
+                Step = 2,
+                WorkflowRoleId = role.Id,
+                ApproverPerson = WorkflowApproverPersonType.Person,
+                ApprovalRequire = ApprovalRequire.Single,
+                CanReject = true,
+                CanSendBack = true
+            });
+
+            context.Set<EmployeeWorkflowRole>().Add(new EmployeeWorkflowRole
+            {
+                TenantId = TenantId,
+                EmployeeId = secondApproverId,
+                WorkflowRoleId = role.Id,
+                StartDate = DateTime.Today.AddYears(-1),
+                EndDate = DateTime.Today.AddYears(2)
+            });
+        });
+
+        var config = GivenAConfig(c =>
+        {
+            c.SendToApprover = true;
+            c.SendNotification = true;
+        });
+
+        SetStepConfig(step: 2, d => d.SubmitNotificationConfigId = config.Id);
+
+        var typeId = CreateAbsenceType();
+        CreateQuota(employeeId, typeId, accrued: 30);
+
+        var start = DateTime.Today.AddDays(30);
+        var result = await _myLeaveAppService.ApplyForLeave(new HCMv3.Ess.Dto.ApplyForLeaveInput
+        {
+            AbsenceTypeId = typeId,
+            StartDate = start,
+            EndDate = start.AddDays(1),
+            Comments = "two-step"
+        });
+
+        // Resolved here, not taken from the base class: that one was built before the capturing notifier
+        // was registered, so its dispatcher still talks to the real one.
+        var approvalService = Resolve<IWorkflowApprovalService>();
+
+        await approvalService.ApproveAsync(result.WorkflowRequestId.Value, firstApproverId, "ok");
+
+        _notifier.LastUserId.ShouldBe(secondApproverUserId);
+    }
+
     // ------------------------------------------------------------------------------- arrange helpers
 
     /// <summary>
@@ -485,9 +565,13 @@ public class WorkflowNotifications_Tests : EssLeaveWorkflowTestBase
 
         public string LastMessage { get; private set; }
 
+        /// <summary>Who the last message carrying data was addressed to.</summary>
+        public long? LastUserId { get; private set; }
+
         public Task SendMessageAsync(UserIdentifier user, string message, IDictionary<string, object> data,
             NotificationSeverity severity = NotificationSeverity.Info)
         {
+            LastUserId = user?.UserId;
             LastMessage = message;
             LastData = data;
 

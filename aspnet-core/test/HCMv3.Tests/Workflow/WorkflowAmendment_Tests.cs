@@ -99,11 +99,10 @@ public class WorkflowAmendment_Tests : AppTestBase
     private int CreateCurrentUserEmployee(string code) => CreateEmployee(code, AbpSession.UserId);
 
     /// <summary>
-    /// An ordinary leave type. <c>AllowToReturnEarly</c> is set explicitly rather than left at its
-    /// <c>false</c> default, because the handler now refuses any amendment that pulls a leave's end date in
-    /// for a type that must be taken in full -- and most of the amendments in this file do exactly that while
-    /// testing something else entirely (balance, snapshot, summary). The types that forbid it are the special
-    /// case, covered on its own in <c>ReturnFromLeave_Tests</c>.
+    /// An ordinary leave type. <c>AllowToReturnEarly</c> governs a return from leave only, so an amendment is
+    /// unaffected by it either way (see
+    /// <c>Shortening_Amendment_Should_Be_Allowed_For_A_Type_That_Forbids_Returning_Early</c>); the return
+    /// itself is covered in <c>ReturnFromLeave_Tests</c>.
     /// </summary>
     private int CreateAbsenceType(string nameEn = "Annual", bool allowToReturnEarly = true)
     {
@@ -725,6 +724,25 @@ public class WorkflowAmendment_Tests : AppTestBase
         await _approvalService.ApproveAsync(requestId, approverId, "ok");
 
         // Three, not eight. The original five are released before the new figure is taken.
+        QuotaUsedOf(meId, typeId).ShouldBe(3);
+    }
+
+    [Fact]
+    public async Task Shortening_Amendment_Should_Be_Allowed_For_A_Type_That_Forbids_Returning_Early()
+    {
+        // "Allow To Return Early" is about coming back before the leave is over. Re-planning an approved
+        // leave to fewer days is an amendment, and the approver decides it.
+        var meId = CreateCurrentUserEmployee("QTA125");
+        var approverId = EnableLeaveWorkflowWithApprover("QTA125APP");
+        var typeId = CreateAbsenceType(allowToReturnEarly: false);
+        CreateQuota(meId, typeId, accrued: 30);
+
+        var start = DateTime.Today.AddDays(30);
+        var leaveId = await CreateApprovedLeaveAsync(typeId, start, days: 5, approverId);
+
+        var requestId = await _myLeaveAppService.AmendMyLeave(Amend(leaveId, typeId, start, days: 3));
+        await _approvalService.ApproveAsync(requestId, approverId, "ok");
+
         QuotaUsedOf(meId, typeId).ShouldBe(3);
     }
 

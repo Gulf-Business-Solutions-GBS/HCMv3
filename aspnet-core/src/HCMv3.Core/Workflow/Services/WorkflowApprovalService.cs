@@ -309,6 +309,13 @@ public class WorkflowApprovalService : HCMv3DomainServiceBase, IWorkflowApproval
             }
         }
 
+        // Flush before dispatching, for the same reason SubmitAsync does. The recipient list is read back with
+        // a database query -- "who is this request pending with?" -- and until the unit of work is saved the
+        // database still has the request on the OLD step with the approver who has just acted shown as
+        // pending. Without this the "it has arrived with you" notice below went to the person who had just
+        // approved, and the next approver, the one person who now has to act, was never told.
+        await CurrentUnitOfWork.SaveChangesAsync();
+
         await _notificationDispatcher.DispatchAsync(
             request,
             currentStep,

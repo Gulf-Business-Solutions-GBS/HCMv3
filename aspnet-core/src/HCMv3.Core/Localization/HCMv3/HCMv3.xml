@@ -8583,7 +8583,7 @@
     <text name="LoanTypeCopied">Loan type copied.</text>
     <text name="LeaveInformation">Leave Information</text>
     <text name="PartialLeave">Partial Leave</text>
-    <text name="ExtraUnpaidLeaveInformation">Extra Unpaid Leave Information</text>
+    <text name="ExtraUnpaidLeave">Extra Unpaid Leave</text>
     <text name="ReturnInformation">Return Information</text>
     <text name="SickLeaveUnpaidInformation">Sick Leave Unpaid Information</text>
     <text name="EmployeeLeaves">Employee Leaves</text>

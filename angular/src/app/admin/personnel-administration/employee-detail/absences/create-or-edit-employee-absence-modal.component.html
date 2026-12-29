@@ -28,8 +28,10 @@
                          Read-only figures are worked out by the server and refreshed as the user types. -->
                     @let calc = preview();
                     <div class="modal-body">
-                        <!-- Leave Information -->
-                        <div class="card card-bordered mb-5">
+                        <!-- Leave Information, Partial Leave and Extra Unpaid Leave Information side by side -->
+                        <div class="row">
+                        <div class="col-lg-7 d-flex">
+                        <div class="card card-bordered mb-5 flex-fill">
                             <div class="card-header min-h-45px">
                                 <h6 class="card-title m-0">{{ 'LeaveInformation' | localize }}</h6>
                             </div>
@@ -186,9 +188,11 @@
                                 </div>
                             </div>
                         </div>
+                        </div>
 
                         <!-- Partial Leave -->
-                        <div class="card card-bordered mb-5">
+                        <div class="col-lg-2 d-flex">
+                        <div class="card card-bordered mb-5 flex-fill">
                             <div class="card-header min-h-45px">
                                 <h6 class="card-title m-0">{{ 'PartialLeave' | localize }}</h6>
                             </div>
@@ -197,7 +201,7 @@
                                     <!-- Legacy: Half Day Type only with auto half-day leave on; half day and times only
                                          for a type allowing partial leave; a half day's times come from the duty. -->
                                     @if (showHalfDay()) {
-                                        <div class="col-md-3 mb-5">
+                                        <div class="col-12 mb-5">
                                             <label class="form-label" for="EmployeeAbsence_HalfdayType">{{ 'HalfdayType' | localize }}</label>
                                             <select
                                                 id="EmployeeAbsence_HalfdayType"
@@ -212,7 +216,7 @@
                                             </select>
                                         </div>
                                     }
-                                    <div class="col-md-3 mb-5">
+                                    <div class="col-12 mb-5">
                                         <label class="form-label" for="EmployeeAbsence_StartTime">{{ 'StartTime' | localize }}</label>
                                         <input
                                             id="EmployeeAbsence_StartTime"
@@ -224,7 +228,7 @@
                                             [ngModel]="getTimeValue('startTime')"
                                             (ngModelChange)="updateTimeField('startTime', $event)" />
                                     </div>
-                                    <div class="col-md-3 mb-5">
+                                    <div class="col-12 mb-5">
                                         <label class="form-label" for="EmployeeAbsence_EndTime">{{ 'EndTime' | localize }}</label>
                                         <input
                                             id="EmployeeAbsence_EndTime"
@@ -236,23 +240,25 @@
                                             [ngModel]="getTimeValue('endTime')"
                                             (ngModelChange)="updateTimeField('endTime', $event)" />
                                     </div>
-                                    <div class="col-md-3 mb-5">
+                                    <div class="col-12 mb-5">
                                         <label class="form-label" for="EmployeeAbsence_AbsenceHours">{{ 'AbsenceHours' | localize }}</label>
                                         <input id="EmployeeAbsence_AbsenceHours" class="form-control form-control-solid" readonly [value]="formatNumber(calc?.absenceHours)" />
                                     </div>
                                 </div>
                             </div>
                         </div>
+                        </div>
 
                         <!-- Extra Unpaid Leave Information -->
-                        <div class="card card-bordered mb-5">
+                        <div class="col-lg-3 d-flex">
+                        <div class="card card-bordered mb-5 flex-fill">
                             <div class="card-header min-h-45px">
-                                <h6 class="card-title m-0">{{ 'ExtraUnpaidLeaveInformation' | localize }}</h6>
+                                <h6 class="card-title m-0">{{ 'ExtraUnpaidLeave' | localize }}</h6>
                             </div>
                             <div class="card-body py-4">
                                 <div class="row">
                                     <!-- Legacy keeps the type read-only: it is chosen by the quota-exceeded split on save. -->
-                                    <div class="col-md-3 mb-5">
+                                    <div class="col-12 mb-5">
                                         <label class="form-label" for="EmployeeAbsence_ExtAbsenceTypeName">{{ 'LeaveType' | localize }}</label>
                                         <input
                                             id="EmployeeAbsence_ExtAbsenceTypeName"
@@ -260,7 +266,7 @@
                                             readonly
                                             [value]="extAbsenceTypeName()" />
                                     </div>
-                                    <div class="col-md-3 mb-5">
+                                    <div class="col-12 mb-5">
                                         <label class="form-label" for="EmployeeAbsence_ExtStartDate">{{ 'StartDate' | localize }}</label>
                                         <input
                                             id="EmployeeAbsence_ExtStartDate"
@@ -270,7 +276,7 @@
                                             [ngModel]="dateValue(record().extStartDate)"
                                             (ngModelChange)="updateDateField('extStartDate', $event)" />
                                     </div>
-                                    <div class="col-md-2 mb-5">
+                                    <div class="col-12 mb-5">
                                         <label class="form-label" for="EmployeeAbsence_ExtEndDate">{{ 'EndDate' | localize }}</label>
                                         <input
                                             id="EmployeeAbsence_ExtEndDate"
@@ -280,16 +286,18 @@
                                             [ngModel]="dateValue(record().extEndDate)"
                                             (ngModelChange)="updateDateField('extEndDate', $event)" />
                                     </div>
-                                    <div class="col-md-2 mb-5">
+                                    <div class="col-12 mb-5">
                                         <label class="form-label" for="EmployeeAbsence_ExtTotalLeaveDays">{{ 'TotalLeaveDays' | localize }}</label>
                                         <input id="EmployeeAbsence_ExtTotalLeaveDays" class="form-control form-control-solid" readonly [value]="formatNumber(calc?.extTotalLeaveDays)" />
                                     </div>
-                                    <div class="col-md-2 mb-5">
+                                    <div class="col-12 mb-5">
                                         <label class="form-label" for="EmployeeAbsence_ExtCalendarDays">{{ 'CalendarDays' | localize }}</label>
                                         <input id="EmployeeAbsence_ExtCalendarDays" class="form-control form-control-solid" readonly [value]="formatNumber(calc?.extCalendarDays)" />
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                        </div>
                         </div>
 
                         <!-- Return Information / Sick Leave Unpaid Information tabs -->
