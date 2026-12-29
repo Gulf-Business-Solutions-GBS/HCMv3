@@ -29,150 +29,40 @@
                     </div>
                     <div class="modal-body" style="max-height: 70vh; overflow-y: auto">
                         <!-- Photo first, above every section: it is the first thing on the record. -->
-                        <div class="row">
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_Photo">{{ 'Photo' | localize }}</label>
-                                <input id="Employee_Photo" class="form-control" type="file" accept="image/*" (change)="onPhotoSelected($event)" />
+                        <!-- As on the legacy form: centred, no caption, 150px high, and the picture itself is the
+                             control -- click it or drop a file on it to change it. -->
+                        <div class="emp-photo">
+                            <label
+                                class="emp-photo-box"
+                                [class.emp-photo-empty]="!employee().photo"
+                                [title]="'Photo' | localize"
+                                (dragover)="$event.preventDefault()"
+                                (drop)="onPhotoDropped($event)">
                                 @if (employee().photo) {
-                                    <img [src]="toImageSrc(employee().photo)" style="max-height: 80px; margin-top: 8px" alt="photo" />
+                                    <img [src]="toImageSrc(employee().photo)" [alt]="'Photo' | localize" />
+                                } @else {
+                                    <i class="fa fa-user" aria-hidden="true"></i>
+                                    <span>{{ 'Upload' | localize }}</span>
                                 }
-                            </div>
+                                <input
+                                    id="Employee_Photo"
+                                    type="file"
+                                    accept="image/*"
+                                    [attr.aria-label]="'Photo' | localize"
+                                    (change)="onPhotoSelected($event)" />
+                            </label>
+                            @if (employee().photo) {
+                                <button
+                                    type="button"
+                                    class="emp-photo-clear"
+                                    [title]="'Clear' | localize"
+                                    [attr.aria-label]="'Clear' | localize"
+                                    (click)="updateField('photo', undefined)">
+                                    <i class="fa fa-times" aria-hidden="true"></i>
+                                </button>
+                            }
                         </div>
-                        <div class="emp-acc-section">
-                            <button
-                                type="button"
-                                class="emp-acc-head"
-                                [class.emp-acc-open]="isSectionOpen('names')"
-                                [attr.aria-expanded]="isSectionOpen('names')"
-                                (click)="toggleSection('names')">
-                                <i
-                                    class="fa emp-acc-chevron"
-                                    [class.fa-angle-down]="isSectionOpen('names')"
-                                    [class.fa-angle-right]="!isSectionOpen('names')"
-                                    aria-hidden="true"></i>
-                                <span class="emp-acc-title">{{ 'Names' | localize }}</span>
-                                @if (sectionInvalidCount(employeeForm, 'names'); as missing) {
-                                    <span class="emp-acc-badge" [title]="'EmpFormSectionIncomplete' | localize">{{ missing }}</span>
-                                }
-                            </button>
-                            <!-- [hidden], NOT @if: @if would DESTROY the controls, Angular would drop
-                                 them from the form, and a collapsed section with an empty required
-                                 field would make the form report itself valid. Save would then submit a
-                                 record the server rejects. Hidden controls stay registered. -->
-                            <div class="emp-acc-body" [hidden]="!isSectionOpen('names')">
-                        <div class="row">
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="Employee_FirstNameEn">{{ 'FirstNameEn' | localize }}</label>
-                                <input
-                                    id="Employee_FirstNameEn"
-                                    #firstNameEnInput="ngModel"
-                                    class="form-control"
-                                    type="text"
-                                    name="FirstNameEn"
-                                    nameArFromNameEn
-                                    [ngModel]="employee().firstNameEn"
-                                    (ngModelChange)="updateField('firstNameEn', $event)"
-                                    required
-                                    maxlength="100" />
-                                <validation-messages [formCtrl]="firstNameEnInput" />
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_SecondNameEn">{{ 'SecondNameEn' | localize }}</label>
-                                <input
-                                    id="Employee_SecondNameEn"
-                                    class="form-control"
-                                    type="text"
-                                    name="SecondNameEn"
-                                    nameArFromNameEn
-                                    [ngModel]="employee().secondNameEn"
-                                    (ngModelChange)="updateField('secondNameEn', $event)"
-                                    maxlength="100" />
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_ThirdNameEn">{{ 'ThirdNameEn' | localize }}</label>
-                                <input
-                                    id="Employee_ThirdNameEn"
-                                    class="form-control"
-                                    type="text"
-                                    name="ThirdNameEn"
-                                    nameArFromNameEn
-                                    [ngModel]="employee().thirdNameEn"
-                                    (ngModelChange)="updateField('thirdNameEn', $event)"
-                                    maxlength="100" />
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="Employee_LastNameEn">{{ 'LastNameEn' | localize }}</label>
-                                <input
-                                    id="Employee_LastNameEn"
-                                    #lastNameEnInput="ngModel"
-                                    class="form-control"
-                                    type="text"
-                                    name="LastNameEn"
-                                    nameArFromNameEn
-                                    [ngModel]="employee().lastNameEn"
-                                    (ngModelChange)="updateField('lastNameEn', $event)"
-                                    required
-                                    maxlength="100" />
-                                <validation-messages [formCtrl]="lastNameEnInput" />
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="Employee_FirstNameAr">{{ 'FirstNameAr' | localize }}</label>
-                                <input
-                                    id="Employee_FirstNameAr"
-                                    #firstNameArInput="ngModel"
-                                    class="form-control"
-                                    type="text"
-                                    dir="rtl"
-                                    name="FirstNameAr"
-                                    [ngModel]="employee().firstNameAr"
-                                    (ngModelChange)="updateField('firstNameAr', $event)"
-                                    required
-                                    maxlength="100" />
-                                <validation-messages [formCtrl]="firstNameArInput" />
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_SecondNameAr">{{ 'SecondNameAr' | localize }}</label>
-                                <input
-                                    id="Employee_SecondNameAr"
-                                    class="form-control"
-                                    type="text"
-                                    dir="rtl"
-                                    name="SecondNameAr"
-                                    [ngModel]="employee().secondNameAr"
-                                    (ngModelChange)="updateField('secondNameAr', $event)"
-                                    maxlength="100" />
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_ThirdNameAr">{{ 'ThirdNameAr' | localize }}</label>
-                                <input
-                                    id="Employee_ThirdNameAr"
-                                    class="form-control"
-                                    type="text"
-                                    dir="rtl"
-                                    name="ThirdNameAr"
-                                    [ngModel]="employee().thirdNameAr"
-                                    (ngModelChange)="updateField('thirdNameAr', $event)"
-                                    maxlength="100" />
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="Employee_LastNameAr">{{ 'LastNameAr' | localize }}</label>
-                                <input
-                                    id="Employee_LastNameAr"
-                                    #lastNameArInput="ngModel"
-                                    class="form-control"
-                                    type="text"
-                                    dir="rtl"
-                                    name="LastNameAr"
-                                    [ngModel]="employee().lastNameAr"
-                                    (ngModelChange)="updateField('lastNameAr', $event)"
-                                    required
-                                    maxlength="100" />
-                                <validation-messages [formCtrl]="lastNameArInput" />
-                            </div>
-                        </div>
-                            </div>
-                        </div>
-
+                        <!-- Groups and field order follow the legacy employee form. -->
                         <div class="emp-acc-section">
                             <button
                                 type="button"
@@ -196,7 +86,7 @@
                                  record the server rejects. Hidden controls stay registered. -->
                             <div class="emp-acc-body" [hidden]="!isSectionOpen('personal')">
                         <div class="row">
-                            <div class="col-md-6 mb-5">
+                            <div class="col-md-6 col-lg-3 mb-5">
                                 <label class="form-label" for="Employee_Code">{{ 'Code' | localize }}</label>
                                 <input
                                     id="Employee_Code"
@@ -208,7 +98,20 @@
                                     maxlength="50"
                                     [placeholder]="l('AutoGeneratedIfEmpty')" />
                             </div>
-                            <div class="col-md-6 mb-5">
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_Status">{{ 'Status' | localize }}</label>
+                                <select
+                                    id="Employee_Status"
+                                    class="form-select"
+                                    name="Status"
+                                    [ngModel]="employee().status"
+                                    (ngModelChange)="updateField('status', $event)">
+                                    @for (item of statuses; track item.value) {
+                                        <option [ngValue]="item.value">{{ item.name | localize }}</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
                                 <label class="form-label" for="Employee_TitleId">{{ 'Title' | localize }}</label>
                                 <div class="input-group">
                                     <select
@@ -234,20 +137,129 @@
                                     }
                                 </div>
                             </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="Employee_BirthDate">{{ 'BirthDate' | localize }}</label>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label required" for="Employee_CivilID">{{ 'CivilID' | localize }}</label>
                                 <input
-                                    id="Employee_BirthDate"
-                                    #birthDateInput="ngModel"
+                                    id="Employee_CivilID"
+                                    #civilIdInput="ngModel"
                                     class="form-control"
-                                    type="date"
-                                    name="BirthDate"
-                                    [ngModel]="employee().birthDate?.toISODate()"
-                                    (ngModelChange)="updateDateField('birthDate', $event)"
+                                    type="number"
+                                    name="CivilID"
+                                    min="1"
+                                    [ngModel]="employee().civilID"
+                                    (ngModelChange)="updateField('civilID', $event)"
                                     required />
-                                <validation-messages [formCtrl]="birthDateInput" />
+                                <validation-messages [formCtrl]="civilIdInput" />
                             </div>
-                            <div class="col-md-6 mb-5">
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label required" for="Employee_FirstNameEn">{{ 'FirstNameEn' | localize }}</label>
+                                <input
+                                    id="Employee_FirstNameEn"
+                                    #firstNameEnInput="ngModel"
+                                    class="form-control"
+                                    type="text"
+                                    name="FirstNameEn"
+                                    nameArFromNameEn
+                                    [ngModel]="employee().firstNameEn"
+                                    (ngModelChange)="updateField('firstNameEn', $event)"
+                                    required
+                                    maxlength="100" />
+                                <validation-messages [formCtrl]="firstNameEnInput" />
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_SecondNameEn">{{ 'SecondNameEn' | localize }}</label>
+                                <input
+                                    id="Employee_SecondNameEn"
+                                    class="form-control"
+                                    type="text"
+                                    name="SecondNameEn"
+                                    nameArFromNameEn
+                                    [ngModel]="employee().secondNameEn"
+                                    (ngModelChange)="updateField('secondNameEn', $event)"
+                                    maxlength="100" />
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_ThirdNameEn">{{ 'ThirdNameEn' | localize }}</label>
+                                <input
+                                    id="Employee_ThirdNameEn"
+                                    class="form-control"
+                                    type="text"
+                                    name="ThirdNameEn"
+                                    nameArFromNameEn
+                                    [ngModel]="employee().thirdNameEn"
+                                    (ngModelChange)="updateField('thirdNameEn', $event)"
+                                    maxlength="100" />
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label required" for="Employee_LastNameEn">{{ 'LastNameEn' | localize }}</label>
+                                <input
+                                    id="Employee_LastNameEn"
+                                    #lastNameEnInput="ngModel"
+                                    class="form-control"
+                                    type="text"
+                                    name="LastNameEn"
+                                    nameArFromNameEn
+                                    [ngModel]="employee().lastNameEn"
+                                    (ngModelChange)="updateField('lastNameEn', $event)"
+                                    required
+                                    maxlength="100" />
+                                <validation-messages [formCtrl]="lastNameEnInput" />
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label required" for="Employee_FirstNameAr">{{ 'FirstNameAr' | localize }}</label>
+                                <input
+                                    id="Employee_FirstNameAr"
+                                    #firstNameArInput="ngModel"
+                                    class="form-control"
+                                    type="text"
+                                    dir="rtl"
+                                    name="FirstNameAr"
+                                    [ngModel]="employee().firstNameAr"
+                                    (ngModelChange)="updateField('firstNameAr', $event)"
+                                    required
+                                    maxlength="100" />
+                                <validation-messages [formCtrl]="firstNameArInput" />
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_SecondNameAr">{{ 'SecondNameAr' | localize }}</label>
+                                <input
+                                    id="Employee_SecondNameAr"
+                                    class="form-control"
+                                    type="text"
+                                    dir="rtl"
+                                    name="SecondNameAr"
+                                    [ngModel]="employee().secondNameAr"
+                                    (ngModelChange)="updateField('secondNameAr', $event)"
+                                    maxlength="100" />
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_ThirdNameAr">{{ 'ThirdNameAr' | localize }}</label>
+                                <input
+                                    id="Employee_ThirdNameAr"
+                                    class="form-control"
+                                    type="text"
+                                    dir="rtl"
+                                    name="ThirdNameAr"
+                                    [ngModel]="employee().thirdNameAr"
+                                    (ngModelChange)="updateField('thirdNameAr', $event)"
+                                    maxlength="100" />
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label required" for="Employee_LastNameAr">{{ 'LastNameAr' | localize }}</label>
+                                <input
+                                    id="Employee_LastNameAr"
+                                    #lastNameArInput="ngModel"
+                                    class="form-control"
+                                    type="text"
+                                    dir="rtl"
+                                    name="LastNameAr"
+                                    [ngModel]="employee().lastNameAr"
+                                    (ngModelChange)="updateField('lastNameAr', $event)"
+                                    required
+                                    maxlength="100" />
+                                <validation-messages [formCtrl]="lastNameArInput" />
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
                                 <label class="form-label" for="Employee_Gender">{{ 'Gender' | localize }}</label>
                                 <select
                                     id="Employee_Gender"
@@ -260,7 +272,34 @@
                                     }
                                 </select>
                             </div>
-                            <div class="col-md-6 mb-5">
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label required" for="Employee_BirthDate">{{ 'BirthDate' | localize }}</label>
+                                <input
+                                    id="Employee_BirthDate"
+                                    #birthDateInput="ngModel"
+                                    class="form-control"
+                                    type="date"
+                                    name="BirthDate"
+                                    [ngModel]="employee().birthDate?.toISODate()"
+                                    (ngModelChange)="updateDateField('birthDate', $event)"
+                                    required />
+                                <validation-messages [formCtrl]="birthDateInput" />
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_BirthPlaceId">{{ 'BirthPlace' | localize }}</label>
+                                <select
+                                    id="Employee_BirthPlaceId"
+                                    class="form-select"
+                                    name="BirthPlaceId"
+                                    [ngModel]="employee().birthPlaceId"
+                                    (ngModelChange)="updateField('birthPlaceId', $event)">
+                                    <option [ngValue]="undefined"></option>
+                                    @for (item of cities(); track item.id) {
+                                        <option [ngValue]="item.id">{{ item.nameEn }}</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
                                 <label class="form-label" for="Employee_MaritalStatusId">{{ 'MaritalStatus' | localize }}</label>
                                 <select
                                     id="Employee_MaritalStatusId"
@@ -274,7 +313,21 @@
                                     }
                                 </select>
                             </div>
-                            <div class="col-md-6 mb-5">
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_ReligionId">{{ 'Religion' | localize }}</label>
+                                <select
+                                    id="Employee_ReligionId"
+                                    class="form-select"
+                                    name="ReligionId"
+                                    [ngModel]="employee().religionId"
+                                    (ngModelChange)="updateField('religionId', $event)">
+                                    <option [ngValue]="undefined"></option>
+                                    @for (item of religions(); track item.id) {
+                                        <option [ngValue]="item.id">{{ item.nameEn }}</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
                                 <label class="form-label required" for="Employee_NationalityId">{{ 'Nationality' | localize }}</label>
                                 <div class="input-group">
                                     <select
@@ -303,21 +356,58 @@
                                 </div>
                                 <validation-messages [formCtrl]="nationalityInput" />
                             </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_ReligionId">{{ 'Religion' | localize }}</label>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_BloodGroup">{{ 'BloodGroup' | localize }}</label>
+                                <input
+                                    id="Employee_BloodGroup"
+                                    class="form-control"
+                                    type="text"
+                                    name="BloodGroup"
+                                    [ngModel]="employee().bloodGroup"
+                                    (ngModelChange)="updateField('bloodGroup', $event)"
+                                    maxlength="20" />
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_EmploymentType">{{ 'EmploymentType' | localize }}</label>
                                 <select
-                                    id="Employee_ReligionId"
+                                    id="Employee_EmploymentType"
                                     class="form-select"
-                                    name="ReligionId"
-                                    [ngModel]="employee().religionId"
-                                    (ngModelChange)="updateField('religionId', $event)">
-                                    <option [ngValue]="undefined"></option>
-                                    @for (item of religions(); track item.id) {
-                                        <option [ngValue]="item.id">{{ item.nameEn }}</option>
+                                    name="EmploymentType"
+                                    [ngModel]="employee().employmentType"
+                                    (ngModelChange)="updateField('employmentType', $event)">
+                                    @for (item of employmentTypes; track item.value) {
+                                        <option [ngValue]="item.value">{{ item.name | localize }}</option>
                                     }
                                 </select>
                             </div>
-                            <div class="col-md-6 mb-5">
+                        </div>
+                            </div>
+                        </div>
+
+                        <div class="emp-acc-section">
+                            <button
+                                type="button"
+                                class="emp-acc-head"
+                                [class.emp-acc-open]="isSectionOpen('company')"
+                                [attr.aria-expanded]="isSectionOpen('company')"
+                                (click)="toggleSection('company')">
+                                <i
+                                    class="fa emp-acc-chevron"
+                                    [class.fa-angle-down]="isSectionOpen('company')"
+                                    [class.fa-angle-right]="!isSectionOpen('company')"
+                                    aria-hidden="true"></i>
+                                <span class="emp-acc-title">{{ 'CompanyRelatedInformation' | localize }}</span>
+                                @if (sectionInvalidCount(employeeForm, 'company'); as missing) {
+                                    <span class="emp-acc-badge" [title]="'EmpFormSectionIncomplete' | localize">{{ missing }}</span>
+                                }
+                            </button>
+                            <!-- [hidden], NOT @if: @if would DESTROY the controls, Angular would drop
+                                 them from the form, and a collapsed section with an empty required
+                                 field would make the form report itself valid. Save would then submit a
+                                 record the server rejects. Hidden controls stay registered. -->
+                            <div class="emp-acc-body" [hidden]="!isSectionOpen('company')">
+                        <div class="row">
+                            <div class="col-md-6 col-lg-3 mb-5">
                                 <label class="form-label" for="Employee_QualificationId">{{ 'Qualification' | localize }}</label>
                                 <select
                                     id="Employee_QualificationId"
@@ -331,92 +421,114 @@
                                     }
                                 </select>
                             </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_BloodGroup">{{ 'BloodGroup' | localize }}</label>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label required" for="Employee_JoiningDate">{{ 'JoiningDate' | localize }}</label>
                                 <input
-                                    id="Employee_BloodGroup"
+                                    id="Employee_JoiningDate"
+                                    #joiningDateInput="ngModel"
                                     class="form-control"
-                                    type="text"
-                                    name="BloodGroup"
-                                    [ngModel]="employee().bloodGroup"
-                                    (ngModelChange)="updateField('bloodGroup', $event)"
-                                    maxlength="20" />
+                                    type="date"
+                                    name="JoiningDate"
+                                    [ngModel]="employee().joiningDate?.toISODate()"
+                                    (ngModelChange)="updateDateField('joiningDate', $event)"
+                                    required />
+                                <validation-messages [formCtrl]="joiningDateInput" />
                             </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="Employee_CivilID">{{ 'CivilID' | localize }}</label>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_ProbationDays">{{ 'ProbationDays' | localize }}</label>
                                 <input
-                                    id="Employee_CivilID"
-                                    #civilIdInput="ngModel"
+                                    id="Employee_ProbationDays"
                                     class="form-control"
                                     type="number"
-                                    name="CivilID"
-                                    min="1"
-                                    [ngModel]="employee().civilID"
-                                    (ngModelChange)="updateField('civilID', $event)"
-                                    required />
-                                <validation-messages [formCtrl]="civilIdInput" />
+                                    name="ProbationDays"
+                                    min="0"
+                                    [ngModel]="employee().probationDays"
+                                    (ngModelChange)="updateField('probationDays', $event)" />
                             </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_BirthPlaceId">{{ 'BirthPlace' | localize }}</label>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_ProbationEndDate">{{ 'ProbationEndDate' | localize }}</label>
+                                <input
+                                    id="Employee_ProbationEndDate"
+                                    class="form-control"
+                                    type="date"
+                                    [ngModel]="probationEndDate()?.toISODate()"
+                                    [ngModelOptions]="{ standalone: true }"
+                                    readonly
+                                    disabled />
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_RecruitmentTypeId">{{ 'RecruitmentType' | localize }}</label>
                                 <select
-                                    id="Employee_BirthPlaceId"
+                                    id="Employee_RecruitmentTypeId"
                                     class="form-select"
-                                    name="BirthPlaceId"
-                                    [ngModel]="employee().birthPlaceId"
-                                    (ngModelChange)="updateField('birthPlaceId', $event)">
+                                    name="RecruitmentTypeId"
+                                    [ngModel]="employee().recruitmentTypeId"
+                                    (ngModelChange)="updateField('recruitmentTypeId', $event)">
                                     <option [ngValue]="undefined"></option>
-                                    @for (item of cities(); track item.id) {
+                                    @for (item of recruitmentTypes(); track item.id) {
                                         <option [ngValue]="item.id">{{ item.nameEn }}</option>
                                     }
                                 </select>
                             </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_FatherNameEn">{{ 'FatherNameEn' | localize }}</label>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_LoginID">{{ 'LoginID' | localize }}</label>
                                 <input
-                                    id="Employee_FatherNameEn"
+                                    id="Employee_LoginID"
                                     class="form-control"
                                     type="text"
-                                    name="FatherNameEn"
-                                    nameArFromNameEn
-                                    [ngModel]="employee().fatherNameEn"
-                                    (ngModelChange)="updateField('fatherNameEn', $event)"
-                                    maxlength="200" />
+                                    name="LoginID"
+                                    [ngModel]="employee().loginID"
+                                    (ngModelChange)="updateField('loginID', $event)" />
                             </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_FatherNameAr">{{ 'FatherNameAr' | localize }}</label>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_AccessID">{{ 'AccessID' | localize }}</label>
                                 <input
-                                    id="Employee_FatherNameAr"
+                                    id="Employee_AccessID"
                                     class="form-control"
                                     type="text"
-                                    dir="rtl"
-                                    name="FatherNameAr"
-                                    [ngModel]="employee().fatherNameAr"
-                                    (ngModelChange)="updateField('fatherNameAr', $event)"
-                                    maxlength="200" />
+                                    name="AccessID"
+                                    [ngModel]="employee().accessID"
+                                    (ngModelChange)="updateField('accessID', $event)" />
                             </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_MotherNameEn">{{ 'MotherNameEn' | localize }}</label>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_ReferenceCode">{{ 'ReferenceCode' | localize }}</label>
                                 <input
-                                    id="Employee_MotherNameEn"
+                                    id="Employee_ReferenceCode"
                                     class="form-control"
                                     type="text"
-                                    name="MotherNameEn"
-                                    nameArFromNameEn
-                                    [ngModel]="employee().motherNameEn"
-                                    (ngModelChange)="updateField('motherNameEn', $event)"
-                                    maxlength="200" />
+                                    name="ReferenceCode"
+                                    [ngModel]="employee().referenceCode"
+                                    (ngModelChange)="updateField('referenceCode', $event)" />
                             </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_MotherNameAr">{{ 'MotherNameAr' | localize }}</label>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_BusinessLandline">{{ 'BusinessLandline' | localize }}</label>
                                 <input
-                                    id="Employee_MotherNameAr"
+                                    id="Employee_BusinessLandline"
                                     class="form-control"
                                     type="text"
-                                    dir="rtl"
-                                    name="MotherNameAr"
-                                    [ngModel]="employee().motherNameAr"
-                                    (ngModelChange)="updateField('motherNameAr', $event)"
-                                    maxlength="200" />
+                                    name="BusinessLandline"
+                                    [ngModel]="employee().businessLandline"
+                                    (ngModelChange)="updateField('businessLandline', $event)" />
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_BusinessExtension">{{ 'BusinessExtension' | localize }}</label>
+                                <input
+                                    id="Employee_BusinessExtension"
+                                    class="form-control"
+                                    type="text"
+                                    name="BusinessExtension"
+                                    [ngModel]="employee().businessExtension"
+                                    (ngModelChange)="updateField('businessExtension', $event)" />
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_PreviousEmpCode">{{ 'PreviousEmpCode' | localize }}</label>
+                                <input
+                                    id="Employee_PreviousEmpCode"
+                                    class="form-control"
+                                    type="text"
+                                    name="PreviousEmpCode"
+                                    [ngModel]="employee().previousEmpCode"
+                                    (ngModelChange)="updateField('previousEmpCode', $event)" />
                             </div>
                         </div>
                             </div>
@@ -426,16 +538,16 @@
                             <button
                                 type="button"
                                 class="emp-acc-head"
-                                [class.emp-acc-open]="isSectionOpen('address')"
-                                [attr.aria-expanded]="isSectionOpen('address')"
-                                (click)="toggleSection('address')">
+                                [class.emp-acc-open]="isSectionOpen('contact')"
+                                [attr.aria-expanded]="isSectionOpen('contact')"
+                                (click)="toggleSection('contact')">
                                 <i
                                     class="fa emp-acc-chevron"
-                                    [class.fa-angle-down]="isSectionOpen('address')"
-                                    [class.fa-angle-right]="!isSectionOpen('address')"
+                                    [class.fa-angle-down]="isSectionOpen('contact')"
+                                    [class.fa-angle-right]="!isSectionOpen('contact')"
                                     aria-hidden="true"></i>
-                                <span class="emp-acc-title">{{ 'Address' | localize }}</span>
-                                @if (sectionInvalidCount(employeeForm, 'address'); as missing) {
+                                <span class="emp-acc-title">{{ 'ContactInformation' | localize }}</span>
+                                @if (sectionInvalidCount(employeeForm, 'contact'); as missing) {
                                     <span class="emp-acc-badge" [title]="'EmpFormSectionIncomplete' | localize">{{ missing }}</span>
                                 }
                             </button>
@@ -443,89 +555,23 @@
                                  them from the form, and a collapsed section with an empty required
                                  field would make the form report itself valid. Save would then submit a
                                  record the server rejects. Hidden controls stay registered. -->
-                            <div class="emp-acc-body" [hidden]="!isSectionOpen('address')">
+                            <div class="emp-acc-body" [hidden]="!isSectionOpen('contact')">
                         <div class="row">
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_FlatNumn">{{ 'FlatNumber' | localize }}</label>
-                                <input
-                                    id="Employee_FlatNumn"
-                                    class="form-control"
-                                    type="text"
-                                    name="FlatNumn"
-                                    [ngModel]="employee().flatNumn"
-                                    (ngModelChange)="updateField('flatNumn', $event)" />
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_CountryId">{{ 'Country' | localize }}</label>
+                                <select
+                                    id="Employee_CountryId"
+                                    class="form-select"
+                                    name="CountryId"
+                                    [ngModel]="employee().countryId"
+                                    (ngModelChange)="updateField('countryId', $event)">
+                                    <option [ngValue]="undefined"></option>
+                                    @for (item of countries(); track item.id) {
+                                        <option [ngValue]="item.id">{{ item.nameEn }}</option>
+                                    }
+                                </select>
                             </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_FloorNum">{{ 'FloorNumber' | localize }}</label>
-                                <input
-                                    id="Employee_FloorNum"
-                                    class="form-control"
-                                    type="text"
-                                    name="FloorNum"
-                                    [ngModel]="employee().floorNum"
-                                    (ngModelChange)="updateField('floorNum', $event)" />
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_BuildingNum">{{ 'BuildingNumber' | localize }}</label>
-                                <input
-                                    id="Employee_BuildingNum"
-                                    class="form-control"
-                                    type="text"
-                                    name="BuildingNum"
-                                    [ngModel]="employee().buildingNum"
-                                    (ngModelChange)="updateField('buildingNum', $event)" />
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_StreetNum">{{ 'StreetNumber' | localize }}</label>
-                                <input
-                                    id="Employee_StreetNum"
-                                    class="form-control"
-                                    type="text"
-                                    name="StreetNum"
-                                    [ngModel]="employee().streetNum"
-                                    (ngModelChange)="updateField('streetNum', $event)" />
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_BlockNum">{{ 'BlockNumber' | localize }}</label>
-                                <input
-                                    id="Employee_BlockNum"
-                                    class="form-control"
-                                    type="text"
-                                    name="BlockNum"
-                                    [ngModel]="employee().blockNum"
-                                    (ngModelChange)="updateField('blockNum', $event)" />
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_LaneNumber">{{ 'LaneNumber' | localize }}</label>
-                                <input
-                                    id="Employee_LaneNumber"
-                                    class="form-control"
-                                    type="text"
-                                    name="LaneNumber"
-                                    [ngModel]="employee().laneNumber"
-                                    (ngModelChange)="updateField('laneNumber', $event)" />
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_PaciNumber">{{ 'PaciNumber' | localize }}</label>
-                                <input
-                                    id="Employee_PaciNumber"
-                                    class="form-control"
-                                    type="text"
-                                    name="PaciNumber"
-                                    [ngModel]="employee().paciNumber"
-                                    (ngModelChange)="updateField('paciNumber', $event)" />
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_ZipCode">{{ 'ZipCode' | localize }}</label>
-                                <input
-                                    id="Employee_ZipCode"
-                                    class="form-control"
-                                    type="text"
-                                    name="ZipCode"
-                                    [ngModel]="employee().zipCode"
-                                    (ngModelChange)="updateField('zipCode', $event)" />
-                            </div>
-                            <div class="col-md-6 mb-5">
+                            <div class="col-md-6 col-lg-3 mb-5">
                                 <label class="form-label" for="Employee_City">{{ 'City' | localize }}</label>
                                 <input
                                     id="Employee_City"
@@ -549,68 +595,87 @@
                                     }
                                 </select>
                             </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_CountryId">{{ 'Country' | localize }}</label>
-                                <select
-                                    id="Employee_CountryId"
-                                    class="form-select"
-                                    name="CountryId"
-                                    [ngModel]="employee().countryId"
-                                    (ngModelChange)="updateField('countryId', $event)">
-                                    <option [ngValue]="undefined"></option>
-                                    @for (item of countries(); track item.id) {
-                                        <option [ngValue]="item.id">{{ item.nameEn }}</option>
-                                    }
-                                </select>
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_CurrentAddress">{{ 'CurrentAddress' | localize }}</label>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_LaneNumber">{{ 'LaneNumber' | localize }}</label>
                                 <input
-                                    id="Employee_CurrentAddress"
+                                    id="Employee_LaneNumber"
                                     class="form-control"
                                     type="text"
-                                    name="CurrentAddress"
-                                    [ngModel]="employee().currentAddress"
-                                    (ngModelChange)="updateField('currentAddress', $event)" />
+                                    name="LaneNumber"
+                                    [ngModel]="employee().laneNumber"
+                                    (ngModelChange)="updateField('laneNumber', $event)" />
                             </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_PermanentAddress">{{ 'PermanentAddress' | localize }}</label>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_BlockNum">{{ 'BlockNumber' | localize }}</label>
                                 <input
-                                    id="Employee_PermanentAddress"
+                                    id="Employee_BlockNum"
                                     class="form-control"
                                     type="text"
-                                    name="PermanentAddress"
-                                    [ngModel]="employee().permanentAddress"
-                                    (ngModelChange)="updateField('permanentAddress', $event)" />
+                                    name="BlockNum"
+                                    [ngModel]="employee().blockNum"
+                                    (ngModelChange)="updateField('blockNum', $event)" />
                             </div>
-                        </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_StreetNum">{{ 'StreetNumber' | localize }}</label>
+                                <input
+                                    id="Employee_StreetNum"
+                                    class="form-control"
+                                    type="text"
+                                    name="StreetNum"
+                                    [ngModel]="employee().streetNum"
+                                    (ngModelChange)="updateField('streetNum', $event)" />
                             </div>
-                        </div>
-
-                        <div class="emp-acc-section">
-                            <button
-                                type="button"
-                                class="emp-acc-head"
-                                [class.emp-acc-open]="isSectionOpen('contact')"
-                                [attr.aria-expanded]="isSectionOpen('contact')"
-                                (click)="toggleSection('contact')">
-                                <i
-                                    class="fa emp-acc-chevron"
-                                    [class.fa-angle-down]="isSectionOpen('contact')"
-                                    [class.fa-angle-right]="!isSectionOpen('contact')"
-                                    aria-hidden="true"></i>
-                                <span class="emp-acc-title">{{ 'Contact' | localize }}</span>
-                                @if (sectionInvalidCount(employeeForm, 'contact'); as missing) {
-                                    <span class="emp-acc-badge" [title]="'EmpFormSectionIncomplete' | localize">{{ missing }}</span>
-                                }
-                            </button>
-                            <!-- [hidden], NOT @if: @if would DESTROY the controls, Angular would drop
-                                 them from the form, and a collapsed section with an empty required
-                                 field would make the form report itself valid. Save would then submit a
-                                 record the server rejects. Hidden controls stay registered. -->
-                            <div class="emp-acc-body" [hidden]="!isSectionOpen('contact')">
-                        <div class="row">
-                            <div class="col-md-6 mb-5">
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_BuildingNum">{{ 'BuildingNumber' | localize }}</label>
+                                <input
+                                    id="Employee_BuildingNum"
+                                    class="form-control"
+                                    type="text"
+                                    name="BuildingNum"
+                                    [ngModel]="employee().buildingNum"
+                                    (ngModelChange)="updateField('buildingNum', $event)" />
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_FloorNum">{{ 'FloorNumber' | localize }}</label>
+                                <input
+                                    id="Employee_FloorNum"
+                                    class="form-control"
+                                    type="text"
+                                    name="FloorNum"
+                                    [ngModel]="employee().floorNum"
+                                    (ngModelChange)="updateField('floorNum', $event)" />
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_FlatNumn">{{ 'FlatNumber' | localize }}</label>
+                                <input
+                                    id="Employee_FlatNumn"
+                                    class="form-control"
+                                    type="text"
+                                    name="FlatNumn"
+                                    [ngModel]="employee().flatNumn"
+                                    (ngModelChange)="updateField('flatNumn', $event)" />
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_PaciNumber">{{ 'PaciNumber' | localize }}</label>
+                                <input
+                                    id="Employee_PaciNumber"
+                                    class="form-control"
+                                    type="text"
+                                    name="PaciNumber"
+                                    [ngModel]="employee().paciNumber"
+                                    (ngModelChange)="updateField('paciNumber', $event)" />
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_ZipCode">{{ 'ZipCode' | localize }}</label>
+                                <input
+                                    id="Employee_ZipCode"
+                                    class="form-control"
+                                    type="text"
+                                    name="ZipCode"
+                                    [ngModel]="employee().zipCode"
+                                    (ngModelChange)="updateField('zipCode', $event)" />
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
                                 <label class="form-label" for="Employee_Telephone">{{ 'Telephone' | localize }}</label>
                                 <input
                                     id="Employee_Telephone"
@@ -620,7 +685,7 @@
                                     [ngModel]="employee().telephone"
                                     (ngModelChange)="updateField('telephone', $event)" />
                             </div>
-                            <div class="col-md-6 mb-5">
+                            <div class="col-md-6 col-lg-3 mb-5">
                                 <label class="form-label" for="Employee_Mobile">{{ 'Mobile' | localize }}</label>
                                 <input
                                     id="Employee_Mobile"
@@ -630,17 +695,7 @@
                                     [ngModel]="employee().mobile"
                                     (ngModelChange)="updateField('mobile', $event)" />
                             </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_PermanentTelephone">{{ 'PermanentTelephone' | localize }}</label>
-                                <input
-                                    id="Employee_PermanentTelephone"
-                                    class="form-control"
-                                    type="number"
-                                    name="PermanentTelephone"
-                                    [ngModel]="employee().permanentTelephone"
-                                    (ngModelChange)="updateField('permanentTelephone', $event)" />
-                            </div>
-                            <div class="col-md-6 mb-5">
+                            <div class="col-md-6 col-lg-3 mb-5">
                                 <label class="form-label" for="Employee_Email">{{ 'Email' | localize }}</label>
                                 <input
                                     id="Employee_Email"
@@ -651,7 +706,7 @@
                                     (ngModelChange)="updateField('email', $event)"
                                     maxlength="200" />
                             </div>
-                            <div class="col-md-6 mb-5">
+                            <div class="col-md-6 col-lg-3 mb-5">
                                 <label class="form-label" for="Employee_AlternateEmail">{{ 'AlternateEmail' | localize }}</label>
                                 <input
                                     id="Employee_AlternateEmail"
@@ -662,45 +717,120 @@
                                     (ngModelChange)="updateField('alternateEmail', $event)"
                                     maxlength="200" />
                             </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_LoginID">{{ 'LoginID' | localize }}</label>
+                            <div class="col-12 mb-5">
+                                <label class="form-label" for="Employee_CurrentAddress">{{ 'CurrentAddress' | localize }}</label>
                                 <input
-                                    id="Employee_LoginID"
+                                    id="Employee_CurrentAddress"
                                     class="form-control"
                                     type="text"
-                                    name="LoginID"
-                                    [ngModel]="employee().loginID"
-                                    (ngModelChange)="updateField('loginID', $event)" />
+                                    name="CurrentAddress"
+                                    [ngModel]="employee().currentAddress"
+                                    (ngModelChange)="updateField('currentAddress', $event)" />
                             </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_AccessID">{{ 'AccessID' | localize }}</label>
+                            <div class="col-12 mb-5">
+                                <label class="form-label" for="Employee_PermanentAddress">{{ 'PermanentAddress' | localize }}</label>
                                 <input
-                                    id="Employee_AccessID"
+                                    id="Employee_PermanentAddress"
                                     class="form-control"
                                     type="text"
-                                    name="AccessID"
-                                    [ngModel]="employee().accessID"
-                                    (ngModelChange)="updateField('accessID', $event)" />
+                                    name="PermanentAddress"
+                                    [ngModel]="employee().permanentAddress"
+                                    (ngModelChange)="updateField('permanentAddress', $event)" />
                             </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_BusinessLandline">{{ 'BusinessLandline' | localize }}</label>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_PermanentTelephone">{{ 'PermanentTelephone' | localize }}</label>
                                 <input
-                                    id="Employee_BusinessLandline"
+                                    id="Employee_PermanentTelephone"
                                     class="form-control"
-                                    type="text"
-                                    name="BusinessLandline"
-                                    [ngModel]="employee().businessLandline"
-                                    (ngModelChange)="updateField('businessLandline', $event)" />
+                                    type="number"
+                                    name="PermanentTelephone"
+                                    [ngModel]="employee().permanentTelephone"
+                                    (ngModelChange)="updateField('permanentTelephone', $event)" />
                             </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_BusinessExtension">{{ 'BusinessExtension' | localize }}</label>
+                        </div>
+                            </div>
+                        </div>
+
+                        <div class="emp-acc-section">
+                            <button
+                                type="button"
+                                class="emp-acc-head"
+                                [class.emp-acc-open]="isSectionOpen('other')"
+                                [attr.aria-expanded]="isSectionOpen('other')"
+                                (click)="toggleSection('other')">
+                                <i
+                                    class="fa emp-acc-chevron"
+                                    [class.fa-angle-down]="isSectionOpen('other')"
+                                    [class.fa-angle-right]="!isSectionOpen('other')"
+                                    aria-hidden="true"></i>
+                                <span class="emp-acc-title">{{ 'OtherInformation' | localize }}</span>
+                                @if (sectionInvalidCount(employeeForm, 'other'); as missing) {
+                                    <span class="emp-acc-badge" [title]="'EmpFormSectionIncomplete' | localize">{{ missing }}</span>
+                                }
+                            </button>
+                            <!-- [hidden], NOT @if: @if would DESTROY the controls, Angular would drop
+                                 them from the form, and a collapsed section with an empty required
+                                 field would make the form report itself valid. Save would then submit a
+                                 record the server rejects. Hidden controls stay registered. -->
+                            <div class="emp-acc-body" [hidden]="!isSectionOpen('other')">
+                        <div class="row">
+                            <div class="col-12 mb-5">
+                                <label class="form-label" for="Employee_CriticalIllness">{{ 'CriticalIllness' | localize }}</label>
                                 <input
-                                    id="Employee_BusinessExtension"
+                                    id="Employee_CriticalIllness"
                                     class="form-control"
                                     type="text"
-                                    name="BusinessExtension"
-                                    [ngModel]="employee().businessExtension"
-                                    (ngModelChange)="updateField('businessExtension', $event)" />
+                                    name="CriticalIllness"
+                                    [ngModel]="employee().criticalIllness"
+                                    (ngModelChange)="updateField('criticalIllness', $event)" />
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_FatherNameEn">{{ 'FatherNameEn' | localize }}</label>
+                                <input
+                                    id="Employee_FatherNameEn"
+                                    class="form-control"
+                                    type="text"
+                                    name="FatherNameEn"
+                                    nameArFromNameEn
+                                    [ngModel]="employee().fatherNameEn"
+                                    (ngModelChange)="updateField('fatherNameEn', $event)"
+                                    maxlength="200" />
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_FatherNameAr">{{ 'FatherNameAr' | localize }}</label>
+                                <input
+                                    id="Employee_FatherNameAr"
+                                    class="form-control"
+                                    type="text"
+                                    dir="rtl"
+                                    name="FatherNameAr"
+                                    [ngModel]="employee().fatherNameAr"
+                                    (ngModelChange)="updateField('fatherNameAr', $event)"
+                                    maxlength="200" />
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_MotherNameEn">{{ 'MotherNameEn' | localize }}</label>
+                                <input
+                                    id="Employee_MotherNameEn"
+                                    class="form-control"
+                                    type="text"
+                                    name="MotherNameEn"
+                                    nameArFromNameEn
+                                    [ngModel]="employee().motherNameEn"
+                                    (ngModelChange)="updateField('motherNameEn', $event)"
+                                    maxlength="200" />
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-5">
+                                <label class="form-label" for="Employee_MotherNameAr">{{ 'MotherNameAr' | localize }}</label>
+                                <input
+                                    id="Employee_MotherNameAr"
+                                    class="form-control"
+                                    type="text"
+                                    dir="rtl"
+                                    name="MotherNameAr"
+                                    [ngModel]="employee().motherNameAr"
+                                    (ngModelChange)="updateField('motherNameAr', $event)"
+                                    maxlength="200" />
                             </div>
                         </div>
                             </div>
@@ -718,7 +848,7 @@
                                     [class.fa-angle-down]="isSectionOpen('emergency')"
                                     [class.fa-angle-right]="!isSectionOpen('emergency')"
                                     aria-hidden="true"></i>
-                                <span class="emp-acc-title">{{ 'EmergencyContactSection' | localize }}</span>
+                                <span class="emp-acc-title">{{ 'EmergencyContactInformation' | localize }}</span>
                                 @if (sectionInvalidCount(employeeForm, 'emergency'); as missing) {
                                     <span class="emp-acc-badge" [title]="'EmpFormSectionIncomplete' | localize">{{ missing }}</span>
                                 }
@@ -739,7 +869,7 @@
                                     [ngModel]="employee().emergencyContact"
                                     (ngModelChange)="updateField('emergencyContact', $event)" />
                             </div>
-                            <div class="col-md-6 mb-5">
+                            <div class="col-md-6 col-lg-3 mb-5">
                                 <label class="form-label" for="Employee_EmergencyNumber">{{ 'EmergencyNumber' | localize }}</label>
                                 <input
                                     id="Employee_EmergencyNumber"
@@ -749,7 +879,7 @@
                                     [ngModel]="employee().emergencyNumber"
                                     (ngModelChange)="updateField('emergencyNumber', $event)" />
                             </div>
-                            <div class="col-md-6 mb-5">
+                            <div class="col-md-6 col-lg-3 mb-5">
                                 <label class="form-label" for="Employee_EmergencyRelation">{{ 'EmergencyRelation' | localize }}</label>
                                 <input
                                     id="Employee_EmergencyRelation"
@@ -759,7 +889,7 @@
                                     [ngModel]="employee().emergencyRelation"
                                     (ngModelChange)="updateField('emergencyRelation', $event)" />
                             </div>
-                            <div class="col-md-6 mb-5">
+                            <div class="col-12 mb-5">
                                 <label class="form-label" for="Employee_EmergencyContactAddress">{{ 'EmergencyContactAddress' | localize }}</label>
                                 <input
                                     id="Employee_EmergencyContactAddress"
@@ -768,138 +898,6 @@
                                     name="EmergencyContactAddress"
                                     [ngModel]="employee().emergencyContactAddress"
                                     (ngModelChange)="updateField('emergencyContactAddress', $event)" />
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_CriticalIllness">{{ 'CriticalIllness' | localize }}</label>
-                                <input
-                                    id="Employee_CriticalIllness"
-                                    class="form-control"
-                                    type="text"
-                                    name="CriticalIllness"
-                                    [ngModel]="employee().criticalIllness"
-                                    (ngModelChange)="updateField('criticalIllness', $event)" />
-                            </div>
-                        </div>
-                            </div>
-                        </div>
-
-                        <div class="emp-acc-section">
-                            <button
-                                type="button"
-                                class="emp-acc-head"
-                                [class.emp-acc-open]="isSectionOpen('employment')"
-                                [attr.aria-expanded]="isSectionOpen('employment')"
-                                (click)="toggleSection('employment')">
-                                <i
-                                    class="fa emp-acc-chevron"
-                                    [class.fa-angle-down]="isSectionOpen('employment')"
-                                    [class.fa-angle-right]="!isSectionOpen('employment')"
-                                    aria-hidden="true"></i>
-                                <span class="emp-acc-title">{{ 'Employment' | localize }}</span>
-                                @if (sectionInvalidCount(employeeForm, 'employment'); as missing) {
-                                    <span class="emp-acc-badge" [title]="'EmpFormSectionIncomplete' | localize">{{ missing }}</span>
-                                }
-                            </button>
-                            <!-- [hidden], NOT @if: @if would DESTROY the controls, Angular would drop
-                                 them from the form, and a collapsed section with an empty required
-                                 field would make the form report itself valid. Save would then submit a
-                                 record the server rejects. Hidden controls stay registered. -->
-                            <div class="emp-acc-body" [hidden]="!isSectionOpen('employment')">
-                        <div class="row">
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_Status">{{ 'Status' | localize }}</label>
-                                <select
-                                    id="Employee_Status"
-                                    class="form-select"
-                                    name="Status"
-                                    [ngModel]="employee().status"
-                                    (ngModelChange)="updateField('status', $event)">
-                                    @for (item of statuses; track item.value) {
-                                        <option [ngValue]="item.value">{{ item.name | localize }}</option>
-                                    }
-                                </select>
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_EmploymentType">{{ 'EmploymentType' | localize }}</label>
-                                <select
-                                    id="Employee_EmploymentType"
-                                    class="form-select"
-                                    name="EmploymentType"
-                                    [ngModel]="employee().employmentType"
-                                    (ngModelChange)="updateField('employmentType', $event)">
-                                    @for (item of employmentTypes; track item.value) {
-                                        <option [ngValue]="item.value">{{ item.name | localize }}</option>
-                                    }
-                                </select>
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label required" for="Employee_JoiningDate">{{ 'JoiningDate' | localize }}</label>
-                                <input
-                                    id="Employee_JoiningDate"
-                                    #joiningDateInput="ngModel"
-                                    class="form-control"
-                                    type="date"
-                                    name="JoiningDate"
-                                    [ngModel]="employee().joiningDate?.toISODate()"
-                                    (ngModelChange)="updateDateField('joiningDate', $event)"
-                                    required />
-                                <validation-messages [formCtrl]="joiningDateInput" />
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_ProbationDays">{{ 'ProbationDays' | localize }}</label>
-                                <input
-                                    id="Employee_ProbationDays"
-                                    class="form-control"
-                                    type="number"
-                                    name="ProbationDays"
-                                    min="0"
-                                    [ngModel]="employee().probationDays"
-                                    (ngModelChange)="updateField('probationDays', $event)" />
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_ProbationEndDate">{{ 'ProbationEndDate' | localize }}</label>
-                                <input
-                                    id="Employee_ProbationEndDate"
-                                    class="form-control"
-                                    type="date"
-                                    [ngModel]="probationEndDate()?.toISODate()"
-                                    [ngModelOptions]="{ standalone: true }"
-                                    readonly
-                                    disabled />
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_RecruitmentTypeId">{{ 'RecruitmentType' | localize }}</label>
-                                <select
-                                    id="Employee_RecruitmentTypeId"
-                                    class="form-select"
-                                    name="RecruitmentTypeId"
-                                    [ngModel]="employee().recruitmentTypeId"
-                                    (ngModelChange)="updateField('recruitmentTypeId', $event)">
-                                    <option [ngValue]="undefined"></option>
-                                    @for (item of recruitmentTypes(); track item.id) {
-                                        <option [ngValue]="item.id">{{ item.nameEn }}</option>
-                                    }
-                                </select>
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_PreviousEmpCode">{{ 'PreviousEmpCode' | localize }}</label>
-                                <input
-                                    id="Employee_PreviousEmpCode"
-                                    class="form-control"
-                                    type="text"
-                                    name="PreviousEmpCode"
-                                    [ngModel]="employee().previousEmpCode"
-                                    (ngModelChange)="updateField('previousEmpCode', $event)" />
-                            </div>
-                            <div class="col-md-6 mb-5">
-                                <label class="form-label" for="Employee_ReferenceCode">{{ 'ReferenceCode' | localize }}</label>
-                                <input
-                                    id="Employee_ReferenceCode"
-                                    class="form-control"
-                                    type="text"
-                                    name="ReferenceCode"
-                                    [ngModel]="employee().referenceCode"
-                                    (ngModelChange)="updateField('referenceCode', $event)" />
                             </div>
                         </div>
                             </div>

@@ -94,7 +94,7 @@ export class CreateOrEditEmployeeModalComponent extends AppComponentBase {
     });
 
     /**
-     * The form's six groups, with the controls in each.
+     * The form's five groups, with the controls in each: the legacy form's groups, in its order.
      *
      * The groups already existed as `<h6>` headings; all this adds is the ability to collapse them, so
      * 121 fields stop arriving as one scroll. The control lists exist for one reason: a collapsed
@@ -103,9 +103,13 @@ export class CreateOrEditEmployeeModalComponent extends AppComponentBase {
      */
     private static readonly FormSections: { id: string; labelKey: string; controls: string[] }[] = [
         {
-            id: 'names',
-            labelKey: 'Names',
+            id: 'personal',
+            labelKey: 'PersonalInfo',
             controls: [
+                'Code',
+                'Status',
+                'TitleId',
+                'CivilID',
                 'FirstNameEn',
                 'SecondNameEn',
                 'ThirdNameEn',
@@ -114,23 +118,61 @@ export class CreateOrEditEmployeeModalComponent extends AppComponentBase {
                 'SecondNameAr',
                 'ThirdNameAr',
                 'LastNameAr',
+                'Gender',
+                'BirthDate',
+                'BirthPlaceId',
+                'MaritalStatusId',
+                'ReligionId',
+                'NationalityId',
+                'BloodGroup',
+                'EmploymentType',
             ],
         },
         {
-            id: 'personal',
-            labelKey: 'PersonalInfo',
+            id: 'company',
+            labelKey: 'CompanyRelatedInformation',
             controls: [
-                'Code',
-                'TitleId',
-                'BirthDate',
-                'Gender',
-                'MaritalStatusId',
-                'NationalityId',
-                'ReligionId',
                 'QualificationId',
-                'BloodGroup',
-                'CivilID',
-                'BirthPlaceId',
+                'JoiningDate',
+                'ProbationDays',
+                'RecruitmentTypeId',
+                'LoginID',
+                'AccessID',
+                'ReferenceCode',
+                'BusinessLandline',
+                'BusinessExtension',
+                'PreviousEmpCode',
+            ],
+        },
+        {
+            id: 'contact',
+            labelKey: 'ContactInformation',
+            controls: [
+                'CountryId',
+                'City',
+                'GovernorateId',
+                'LaneNumber',
+                'BlockNum',
+                'StreetNum',
+                'BuildingNum',
+                'FloorNum',
+                'FlatNumn',
+                'PaciNumber',
+                'ZipCode',
+                'Telephone',
+                'Mobile',
+                'Email',
+                'AlternateEmail',
+                'CurrentAddress',
+                'PermanentAddress',
+                'PermanentTelephone',
+            ],
+        },
+        {
+            id: 'other',
+            labelKey: 'OtherInformation',
+            controls: [
+                'CriticalIllness',
                 'FatherNameEn',
                 'FatherNameAr',
                 'MotherNameEn',
@@ -138,71 +180,23 @@ export class CreateOrEditEmployeeModalComponent extends AppComponentBase {
             ],
         },
         {
-            id: 'address',
-            labelKey: 'Address',
-            controls: [
-                'FlatNumn',
-                'FloorNum',
-                'BuildingNum',
-                'StreetNum',
-                'BlockNum',
-                'LaneNumber',
-                'PaciNumber',
-                'ZipCode',
-                'City',
-                'GovernorateId',
-                'CountryId',
-                'CurrentAddress',
-                'PermanentAddress',
-            ],
-        },
-        {
-            id: 'contact',
-            labelKey: 'Contact',
-            controls: [
-                'Telephone',
-                'Mobile',
-                'PermanentTelephone',
-                'Email',
-                'AlternateEmail',
-                'LoginID',
-                'AccessID',
-                'BusinessLandline',
-                'BusinessExtension',
-            ],
-        },
-        {
             id: 'emergency',
-            labelKey: 'EmergencyContactSection',
+            labelKey: 'EmergencyContactInformation',
             controls: [
                 'EmergencyContact',
                 'EmergencyNumber',
                 'EmergencyRelation',
                 'EmergencyContactAddress',
-                'CriticalIllness',
-            ],
-        },
-        {
-            id: 'employment',
-            labelKey: 'Employment',
-            controls: [
-                'Status',
-                'EmploymentType',
-                'JoiningDate',
-                'ProbationDays',
-                'RecruitmentTypeId',
-                'PreviousEmpCode',
-                'ReferenceCode',
             ],
         },
     ];
 
     /**
-     * Which sections are expanded. Names and Personal open by default -- between them they hold every
+     * Which sections are expanded. Personal and Company open by default -- between them they hold every
      * required field, so the common path stays a straight run down the form rather than a hunt through
-     * six collapsed panels.
+     * five collapsed panels.
      */
-    readonly openSections = signal<Set<string>>(new Set(['names', 'personal']));
+    readonly openSections = signal<Set<string>>(new Set(['personal', 'company']));
 
     readonly nationalities = signal<LookupOption[]>([]);
     readonly religions = signal<SimpleLookupDto[]>([]);
@@ -279,7 +273,7 @@ export class CreateOrEditEmployeeModalComponent extends AppComponentBase {
 
         // Reset the panels each time the modal opens: carrying the last record's expansion over would
         // have somebody editing a different employee through whatever shape they left behind.
-        this.openSections.set(new Set(['names', 'personal']));
+        this.openSections.set(new Set(['personal', 'company']));
 
         if (!employeeId) {
             const employee = new CreateOrEditEmployeeDto();
@@ -476,8 +470,19 @@ export class CreateOrEditEmployeeModalComponent extends AppComponentBase {
 
     onPhotoSelected(event: Event): void {
         const input = event.target as HTMLInputElement;
-        const file = input.files && input.files.length ? input.files[0] : null;
-        if (!file) {
+        this.readPhoto(input.files?.[0]);
+        // So that choosing the same file again after clearing the photo still raises a change.
+        input.value = '';
+    }
+
+    onPhotoDropped(event: DragEvent): void {
+        // Always, or the browser leaves the form to open the dropped file.
+        event.preventDefault();
+        this.readPhoto(event.dataTransfer?.files?.[0]);
+    }
+
+    private readPhoto(file: File | undefined): void {
+        if (!file || !file.type.startsWith('image/')) {
             return;
         }
 
